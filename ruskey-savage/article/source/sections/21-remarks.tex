@@ -1,0 +1,11 @@
+\section{Concluding remarks}\label{sec:remarks}
+
+\emph{The threshold.} We made no attempt to compute $n_0$. Appendix~\ref{app:constants} shows why it is enormous. The reserve needs a ratio below $q^{50}$ with $q$ about $n^{-1/100000}$, and at several places a constant factor has to be smaller than a power of $n$ with a comparably small exponent. Already the inequality $n^\kappa\ge100$ means that $n\ge10^{200000}$. In addition the number of levels depends on all exponents chosen before. The fixed point argument in Lemma~\ref{lem:optimum} is not constructive, but it is applied to each matching separately and has no influence on $n_0$.
+
+\emph{Small dimensions.} The methods of this paper say nothing about small $n$. Closing the gap between the dimensions treated by other methods and our threshold would require new ideas, and even a moderate explicit threshold would be interesting.
+
+\emph{Prescribed pairs that are not edges.} Fink's theorem~\cite{Fin07} on perfect matchings holds for pairs of vertices that need not be adjacent. We use in an essential way that the matching consists of edges of the cube, for instance when we translate it in Section~\ref{sec:reserve}. We do not know whether our approach extends to partial matchings of the complete graph on $\{0,1\}^n$.
+
+\emph{Hamilton paths.} One can ask for Hamilton paths with prescribed ends that contain a given matching; see~\cite{GNS18,FH26} for results and conjectures. The final part of our proof leaves much freedom in the choice of the links, but we have not pursued this question.
+
+\emph{Algorithms.} Most steps of the proof are random choices that can be made algorithmic, or solutions of linear programs of size $2^{O(n)}$. We have not tried to turn the proof into an efficient algorithm.

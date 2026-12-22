@@ -1,0 +1,160 @@
+\section{Combining the ranks}\label{sec:ranks}
+
+This section is independent of the cube. We are given finitely many finite sequences of random variables, one for each rank. We want to correlate them so that certain pairs of unlikely values never occur together. There are two conditions. The law of every single sequence must not change, and sums over many ranks should remain concentrated, as if the ranks were independent.
+
+\subsection{Two variables}\label{subsec:twovariables}
+We begin with the simplest case. Let $X$ and $Y$ be two variables that take the values $0$ and $1$, with $\Prob(X=1)=\alpha_1$ and $\Prob(Y=1)=\beta_1$. The pair $(1,1)$ is forbidden. If $\alpha_1+\beta_1\le1$, the following joint law respects this and has the right marginals:
+\[
+\begin{array}{c|cc}&Y=0&Y=1\\\hline X=0&1-\alpha_1-\beta_1&\beta_1\\X=1&\alpha_1&0\end{array}
+\]
+Compared with the product law, the mass $\alpha_1\beta_1$ has been moved away from the forbidden pair: it is put on $(1,0)$ and on $(0,1)$, and it is taken away from $(0,0)$ to restore the total.
+
+In general let $X$ and $Y$ have laws $\alpha$ and $\beta$. Both can take the value $0$; all other values are called \emph{letters}. Suppose that some pairs of letters are forbidden. Start with the product law, and move the mass $\alpha_h\beta_g$ in the same way for every forbidden pair $(h,g)$. In terms of matrices, with unit vectors $\mathsf e_h$, the new law is
+\begin{equation}\label{eq:coupling}
+  \alpha\beta^{\mathsf T}-\sum_{(h,g)\text{ forbidden}}\alpha_h\beta_g\,(\mathsf e_h-\mathsf e_0)(\mathsf e_g-\mathsf e_0)^{\mathsf T}.
+\end{equation}
+The marginals are unchanged, and the forbidden pairs have probability zero. If letters are unlikely, then the entry at $(0,0)$ remains positive.
+
+Something does change. In the example, if we learn that $Y=0$, the conditional probability of $X=1$ increases from $\alpha_1$ to $\alpha_1/(1-\beta_1)$. With many ranks there are many increases of this kind, and we have to control their product.
+
+\subsection{The statement}\label{subsec:intervalstatement}
+Every rank $\varrho$ comes with a probability law $\mu_\varrho$ on a finite sequence of variables with finite ranges, written from left to right as
+\[
+  O_1,\dots,O_l,\quad C,\quad E_{l'},\dots,E_1 .
+\]
+In the application, $O$ is the reading for the odd vertices, $C$ is the selection, and $E$ is the reading for the even vertices, written backwards. In this section, $O$, $C$ and $E$ are just names for the three parts. Lengths and laws may depend on the rank. We write the sequences of all ranks one after the other, in the order of the ranks, and let $X_i$ be the variable at position $i$ of the long sequence (Figure~\ref{fig:positions}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \x/\n in {0/{lower rank},8.4/{higher rank}}{
+  \draw[fill=white] (\x,0) rectangle (\x+1.7,.6); \draw[fill=gray!15] (\x+1.7,0) rectangle (\x+2.4,.6); \draw[fill=white] (\x+2.4,0) rectangle (\x+4.1,.6);
+  \node at (\x+1.2,.3) {$O$}; \node at (\x+2.05,.3) {$C$};
+  \node at (\x+2.05,-.95) {\n};}
+\node at (2.75,.3) {$E$}; \node at (11.65,.3) {$E$};
+\draw[gray,densely dotted] (4.1,.3)--(8.4,.3); \node[fill=white] at (6.25,.3) {ranks in between};
+\fill[blue!12] (3.55,.02) rectangle (4.08,.58); \fill[blue!12] (8.42,.02) rectangle (8.95,.58);
+\fill[blue!70!black] (3.45,.3) circle (2pt); \node[below] at (3.45,0) {$i$};
+\fill[blue!70!black] (9.05,.3) circle (2pt); \node[below] at (9.05,0) {$j$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (3.55,.75)--(8.95,.75) node[midway,above=5pt]{the variables strictly between $i$ and $j$};
+\draw[arr] (0,1.35)--(1.7,1.35) node[midway,above]{read $O$}; \draw[arr] (12.5,1.35)--(10.8,1.35) node[midway,above]{read $E$};
+\end{tikzpicture}
+\caption{Two ranks in the long sequence. The part $O$ is read from the left, the part $E$ from the right. For the position $i$, the variables between $i$ and $j$ in the same rank are exactly those that were read before $i$. The same is true for $j$.}
+\label{fig:positions}
+\end{figure}
+
+We read the part $O$ from the left and the part $E$ from the right. Some positions of these two parts are called \emph{early}. At an early position $i$ the value $0$ is distinguished, and the other values are called letters. Let $p_{ig}$ be the probability of the letter $g$ under the law $\mu_\varrho$ of its rank, given the variables of the same rank that are read before $i$, that is, those to the left of $i$ if $i$ is in the part $O$, and those to the right of $i$ if $i$ is in the part $E$. We assume $\sum_{g\ne0}p_{ig}\le\epsilon_0=10^{-3}$.
+
+Let $i<j$ be early positions, $i$ in the part $E$ of a rank and $j$ in the part $O$ of a higher rank. For such pairs we may \emph{forbid} some pairs $(h,g)$ of letters. The set $\mathrm{Forb}_{ij}$ of forbidden pairs may depend on the variables strictly between $i$ and $j$, and on nothing else. The forbidden pairs must be unlikely in the following sense: along every sequence obtained by concatenating possible sequences of the ranks,
+\begin{equation}\label{eq:danger}
+  \sum_{j>i}\ \sum_{g:\,(h,g)\in\mathrm{Forb}_{ij}}p_{jg}\le\epsilon_0,\qquad\sum_{i<j}\ \sum_{h:\,(h,g)\in\mathrm{Forb}_{ij}}p_{ih}\le\epsilon_0
+\end{equation}
+for every position $i$ and letter $h$ in the first sum, and every position $j$ and letter $g$ in the second. In other words, a letter that occurs at $i$ would have only a small probability of meeting a forbidden partner, even if we add up over the entire rest of the sequence.
+
+\begin{theorem}[Interval law]\label{thm:intervals}
+There is a law $\mu$ of the entire sequence with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item No forbidden pair occurs, and the law of every rank $\varrho$ is $\mu_\varrho$.
+\item At an early position $i$, condition on the variables that are read before $i$ in the same rank, and on all ranks already passed in this direction. The conditional probability of a letter $g$ is at most $2p_{ig}$.
+\item At all other positions of the parts $O$ and $E$, the same conditional law is that of the rank alone. In particular, if the first position of a rank is not early, its variable is independent of all ranks already passed.
+\item For all nonnegative functions $F_\varrho$ of the variables of rank $\varrho$,
+\begin{equation}\label{eq:intervalproduct}
+  \E_\mu\prod_\varrho F_\varrho\le\prod_\varrho\bigl(\E_{\mu_\varrho}F_\varrho^2\bigr)^{1/2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The last property replaces independence: exponential moments of a sum over ranks are bounded as if the ranks were independent, up to doubling the parameter.
+
+\subsection{Construction of the law}\label{subsec:intervalconstruction}
+We define the law of the variables $X_i,\dots,X_j$ for all intervals $[i,j]$ of positions, by induction on the length. For intervals inside one rank we take the given law. Let $i$ and $j$ lie in different ranks. The laws on $[i,j)$ and on $(i,j]$ are already defined, and they induce the same law on the interior $(i,j)$. Choose the variables of the interior first. Given them, let $\alpha$ and $\beta$ be the conditional laws of $X_i$ and of $X_j$. Combine $\alpha$ and $\beta$ by~\eqref{eq:coupling}, with the pairs in $\mathrm{Forb}_{ij}$ as forbidden pairs. This is possible because $\mathrm{Forb}_{ij}$ depends only on the interior. If no pair is forbidden, this is the product law.
+
+The next lemma says that the conditional probabilities of letters never become much larger than they were in their own rank. By~\eqref{eq:danger} the increases that we saw in the example have a bounded product.
+
+\begin{lemma}\label{lem:intervallaw}
+The construction is well defined, and the resulting law $\mu$ has the properties \textup{(i)}, \textup{(ii)} and \textup{(iii)} of Theorem~\ref{thm:intervals}. Moreover, in every step the laws $\alpha,\beta$ of two early positions satisfy $\alpha_h\le2p_{ih}$ and $\beta_g\le2p_{jg}$ for all letters, and $\alpha_0,\beta_0\ge1-2\epsilon_0$.
+\end{lemma}
+
+\begin{proof}
+All assertions are proved together, by induction on the length of the interval $[i,j]$, where the bounds on $\alpha$ and on $\beta$ are part of the induction hypothesis for shorter intervals.
+
+The law on $[i,j]$ induces the given laws on $[i,j)$ and $(i,j]$, so the laws of all intervals are consistent. An interval inside a rank has the law of this rank. No forbidden pair occurs, since the law~\eqref{eq:coupling} gives it mass zero when the interval $[i,j]$ is constructed, and later steps do not change the law on this interval. This is property (i).
+
+Let $i$ be a position in the part $E$ of a rank. Its past in its own rank consists of the positions to the right of $i$ in this rank. We extend this past to the right, one position $j$ at a time. The conditional law of $X_i$ changes from $\alpha$, given the interior $(i,j)$, to the conditional law given $(i,j]$. If no pair is forbidden, nothing changes. This is always the case if $i$ is not early. Otherwise, by~\eqref{eq:coupling}, the probability of a letter $h$ does not increase if $X_j\ne0$, and if $X_j=0$ it is multiplied by
+\[
+  1+\sum_{g:\,(h,g)\in\mathrm{Forb}_{ij}}\frac{\beta_g}{\beta_0}\le1+3\sum_{g:\,(h,g)\in\mathrm{Forb}_{ij}}p_{jg}.
+\]
+Here we used the bounds on $\beta$ for the shorter interval $(i,j]$, which hold by induction. By~\eqref{eq:danger}, the product of these factors over all $j$ is at most $e^{3\epsilon_0}<2$. Hence $\alpha_h\le2p_{ih}$ always, and $\alpha_0\ge1-2\epsilon_0$. (In~\eqref{eq:danger} we consider sequences composed of possible sequences of all ranks. Every partial sequence that occurs here can be completed to one, because the laws of the ranks are preserved.) The same argument applies to the part $O$, extending to the left. With these bounds, the entry of~\eqref{eq:coupling} at $(0,0)$ is at least $(1-2\epsilon_0)^2-4\epsilon_0^2>0$, and all other entries are nonnegative. The law on $[i,j]$ is therefore well defined, and the induction can continue. Extending the past by entire ranks gives (ii) and (iii).
+\end{proof}
+
+\subsection{Reduction to an entropy inequality}\label{subsec:entropyreduction}
+It remains to prove~\eqref{eq:intervalproduct}. By duality it is equivalent to an inequality between relative entropies, which is easier to prove step by step. For a law $\nu$ on sequences that is supported on the support of $\mu$, let $\nu_\varrho$ be its marginal on the rank $\varrho$. Let
+\[
+  \varphi(x)=x\log x-x+1\quad(x\ge0),\qquad\mathsf e(a|\alpha)=\alpha\,\varphi(a/\alpha),\qquad\mathsf D(\nu|\mu)=\sum_x\mathsf e(\nu(x)|\mu(x)),
+\]
+with $0\log0=0$ and $\mathsf e(0|0)=0$. Then $\mathsf D(\nu|\mu)=\E_\nu\log(\nu/\mu)$ is the relative entropy, written as a sum of nonnegative \emph{entropy terms}. The function $\mathsf e$ is jointly convex.
+
+\begin{lemma}[Entropy of the marginals]\label{lem:entropy}
+For every law $\nu$ supported on the support of $\mu$, $\ \sum_\varrho\mathsf D(\nu_\varrho|\mu_\varrho)\le2\,\mathsf D(\nu|\mu)$.
+\end{lemma}
+
+If the ranks were independent under $\mu$, this would hold with the factor $1$ in place of $2$. We first show how the lemma implies~\eqref{eq:intervalproduct}.
+
+\begin{proof}[Proof of~\eqref{eq:intervalproduct}, given Lemma~\ref{lem:entropy}]
+By continuity we may assume $F_\varrho>0$. Let $\nu$ be proportional to $\mu\prod_\varrho F_\varrho$. By Jensen's inequality for the logarithm,
+\[
+  2\E_\nu\log F_\varrho-\mathsf D(\nu_\varrho|\mu_\varrho)=\E_{\nu_\varrho}\log\frac{F_\varrho^2\mu_\varrho}{\nu_\varrho}\le\log\E_{\mu_\varrho}F_\varrho^2 .
+\]
+We sum over $\varrho$. Since $\sum_\varrho\E_\nu\log F_\varrho-\mathsf D(\nu|\mu)=\log\E_\mu\prod_\varrho F_\varrho$, Lemma~\ref{lem:entropy} shows that the left-hand sides add up to at least $2\log\E_\mu\prod_\varrho F_\varrho$.
+\end{proof}
+
+\subsection{Proof of the entropy inequality}\label{subsec:entropyproof}
+We pass from $\sum_\varrho\mathsf D(\nu_\varrho|\mu_\varrho)$ to $\mathsf D(\nu|\mu)$ in small steps, by extending the past of every position as in the proof of Lemma~\ref{lem:intervallaw}. Without forbidden pairs the entropy can only increase in such a step. A forbidden pair may cause a small loss. We compensate for these losses by giving the entropy terms coefficients that increase slowly, from $\frac12$ to at most $1$. The factor $2$ in the lemma is the quotient of the two.
+
+\step{Two decompositions}
+The relative entropy of a sequence is the sum of the expected relative entropies of its variables, each conditional on its past. We may take the past on the left or on the right. For every position $i$, every value $h$ of $X_i$, and each of the two directions, we consider the entropy term $\mathsf e(a|\alpha)$, where $a$ and $\alpha$ are the conditional probabilities of $X_i=h$ under $\nu$ and $\mu$, given the past in this direction. At the beginning the past is restricted to the rank of $i$. We extend it, one position at a time, to the entire past. The expected entropy terms add up to
+\[
+  2\sum_\varrho\mathsf D(\nu_\varrho|\mu_\varrho)\ \text{ at the beginning},\qquad2\,\mathsf D(\nu|\mu)\ \text{ at the end}.
+\]
+
+\step{One extension}
+Let $i<j$ be in different ranks. In the \emph{extension for $(i,j)$}, the past of $i$ on the right is extended from $(i,j)$ to $(i,j]$, and the past of $j$ on the left from $(i,j)$ to $[i,j)$. We carry out all extensions in the order of increasing length $j-i$. When the extension for $(i,j)$ is made, the past of $i$ on the right and the past of $j$ on the left are then both equal to $(i,j)$.
+
+For given variables in the interior $(i,j)$, let $\alpha,\beta$ be the laws of $X_i$ and $X_j$ under $\mu$, and let $a,b$ be those under $\nu$. After the extension, let $\alpha'_h$ and $a_h'$ be the conditional probabilities of $X_i=h$, and put $\bar\alpha_h=\E_\nu\alpha_h'$, where the mean is taken for the given interior. Since $\E_\nu a_h'=a_h$, convexity and $\log x\le x-1$ give
+\begin{equation}\label{eq:drop}
+  \mathsf e(a_h|\alpha_h)-\E_\nu\mathsf e(a_h'|\alpha_h')\le\mathsf e(a_h|\alpha_h)-\mathsf e(a_h|\bar\alpha_h)\le\Bigl(\frac{a_h}{\alpha_h}-1\Bigr)(\bar\alpha_h-\alpha_h)
+\end{equation}
+for $\alpha_h>0$. If $\alpha_h=0$, all terms vanish; if $\bar\alpha_h=0$, then $a_h=0$ and~\eqref{eq:drop} remains true. If no pair is forbidden, then $\bar\alpha=\alpha$, and the expected entropy term does not decrease.
+
+\step{The effect of a forbidden pair}
+Put $x_h=a_h/\alpha_h$ and $y_g=b_g/\beta_g$. For a forbidden pair $(h,g)$ let $\mathsf m=\alpha_h\beta_g$ be the mass that is moved in~\eqref{eq:coupling}. Divide each column of~\eqref{eq:coupling} by its sum and take the mean with respect to $b$. We see that this pair contributes $\mathsf m(y_0-y_g)$ to $\bar\alpha_h-\alpha_h$, and $-\mathsf m(y_0-y_g)$ to $\bar\alpha_0-\alpha_0$. The contributions for $X_j$ are analogous. In the bounds~\eqref{eq:drop} for the four values $h,0$ of $X_i$ and $g,0$ of $X_j$, the pair thus contributes $\mathsf m$ times
+\begin{equation}\label{eq:fourterms}
+  (x_h-1)(y_0-y_g),\quad(x_0-1)(y_g-y_0),\quad(y_g-1)(x_0-x_h),\quad(y_0-1)(x_h-x_0).
+\end{equation}
+We claim that the positive parts of these four numbers add up to at most
+\begin{equation}\label{eq:thirtytwo}
+  32\bigl(\varphi(x_h)+\varphi(x_0)+\varphi(y_g)+\varphi(y_0)\bigr).
+\end{equation}
+Note that $x_0,y_0\le2$, because $\alpha_0,\beta_0\ge\frac12$. If $u,v\ge0$ and at least one of them is at most $2$, then
+\[
+  |u-1||v-1|\le4(\varphi(u)+\varphi(v)).
+\]
+Indeed $\varphi(u)\ge\frac14(u-1)^2$ on $[0,2]$, since $\varphi''(u)=\frac1u\ge\frac12$ there, and $\varphi(u)\ge\frac14(u-1)$ for $u\ge2$, by convexity and $\varphi(2)\ge\frac14$. Now write each difference in~\eqref{eq:fourterms} as a difference of two deviations from $1$, and expand. All resulting products have a factor with $x_0$ or $y_0$, except for $-(x_h-1)(y_g-1)$, which occurs twice. If $x_h$ and $y_g$ are both larger than $2$, this product is negative; otherwise the bound applies. Hence the positive part of each of the four numbers is at most $8$ times the sum of the four values of $\varphi$.
+
+\step{Coefficients}
+We give each entropy term a coefficient, separately for each position, value and direction. All coefficients are $\frac12$ at the beginning. In the extension for $(i,j)$, every forbidden pair $(h,g)$ with $\mathsf m>0$ increases the four corresponding coefficients, for the values $h,0$ of $X_i$ and $g,0$ of $X_j$, by
+\[
+   \frac{32\mathsf m}{\alpha_h},\qquad\frac{32\mathsf m}{\alpha_0},\qquad\frac{32\mathsf m}{\beta_g},\qquad\frac{32\mathsf m}{\beta_0}.
+\]
+These numbers depend on the variables in the interior $(i,j)$ only. The same is true for the coefficients that were collected before for these two positions and directions, because they come from shorter intervals $(i,j')$ and $(i',j)$ contained in $(i,j)$. This is why the order of the extensions matters.
+
+\emph{The coefficients never exceed one.} For a letter $h$ at position $i$, the total increase is $32\sum\beta_g\le64\sum p_{jg}\le64\epsilon_0$ by Lemma~\ref{lem:intervallaw} and~\eqref{eq:danger}, where the sums run over all $j$ and $g$ with $(h,g)\in\mathrm{Forb}_{ij}$. For the value $0$ the increase caused by $(h,g)$ is that for $h$ times $\alpha_h/\alpha_0\le4p_{ih}$. Summing first over $j$ and $g$, and then over $h$, gives at most $256\epsilon_0^2$. The same holds for the other direction. As $\epsilon_0=10^{-3}$, all coefficients stay below $\frac12+\frac1{10}$.
+
+\emph{The weighted sum does not decrease in the mean.} In the extension for $(i,j)$, let $\mathsf e_s$ and $\mathsf e_s'$ be the entropy terms before and after, and $\mathsf w_s,\mathsf w'_s$ their coefficients, where $s$ runs over the values of $X_i$ and of $X_j$. By~\eqref{eq:drop} the difference $\mathsf e_s-\E_\nu\mathsf e_s'$ is at most the sum of the contributions of the forbidden pairs. We replace each contribution by its positive part. Then we can multiply by $\mathsf w'_s\in[0,1]$, and~\eqref{eq:thirtytwo} gives
+\[
+  \sum_s\mathsf w_s'\bigl(\mathsf e_s-\E_\nu\mathsf e_s'\bigr)\le\sum_{(h,g)}32\mathsf m\bigl(\varphi(x_h)+\varphi(x_0)+\varphi(y_g)+\varphi(y_0)\bigr)=\sum_s(\mathsf w'_s-\mathsf w_s)\mathsf e_s .
+\]
+The equality holds because $\mathsf e(a_h|\alpha_h)=\alpha_h\varphi(x_h)$, and similarly for the other values. Hence $\E_\nu\sum_s\mathsf w'_s\mathsf e'_s\ge\sum_s\mathsf w_s\mathsf e_s$.
+
+\step{Conclusion}
+Every extension of a past occurs exactly once. Therefore the weighted sum of the expected entropy terms is at least as large at the end as at the beginning. At the beginning it is $\frac12\cdot2\sum_\varrho\mathsf D(\nu_\varrho|\mu_\varrho)$, and at the end at most $1\cdot2\,\mathsf D(\nu|\mu)$. This proves Lemma~\ref{lem:entropy}, and with it Theorem~\ref{thm:intervals}.\qed

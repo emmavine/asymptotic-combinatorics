@@ -1,0 +1,31 @@
+\section*{List of notation}
+
+Table~\ref{tab:notation} contains the notation that is used across sections. All other notation is local to a section or to a proof.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{3.0cm}L{9.2cm}L{1.7cm}@{}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+$V$, $N$, $v^i$, $\sigma_v$ & vertex set of $Q_n$; $N=2^n$; $v$ with bit $i$ flipped; $+1$ for even and $-1$ for odd $v$ & \S\ref{subsec:maximal}\\
+$M$, $U$, $R$, $b_v$ & maximal matching, uncovered vertices, free edges, demand $2-\deg_M(v)$ & \S\ref{subsec:maximal}\\
+$M(v)$, $\Nb_H(v)$ & partner of a covered vertex $v$ in $M$; neighborhood of $v$ in the graph $H$ & \S\ref{subsec:maximal}\\
+region $\Lambda$, $m$ & $V$ or one of two half-cubes; number of free edges that cross between the half-cubes & \S\ref{subsec:regions}\\
+$\deg_Y$, $\eta(Y)$, $\lambda(Y)$ & degrees, ratio and spectral gap of a weight $Y$ & \S\ref{subsec:weights}, \S\ref{subsec:gap}\\
+$\Dt$, (L1)--(L4) & graph of short detours; the four lists of small configurations & \S\ref{subsec:detours}\\
+$\cP$, (P1)--(P4) & linear forest containing $M$, and the properties that Part~II needs & \S\ref{subsec:prepared}\\
+$j(a,p)$ & number of steps after which a walk is dispersed & \eqref{eq:jap}\\
+$\tau$, $\delta$, $w$, $\kappa$, $q$ & fixed small powers of $n$, and $w=1-10\delta$ & \eqref{eq:parameters}\\
+$k(v)$, $S$, $\Mlev$ & rank of $v$; ends of descending and set of flat matching edges & \S\ref{sec:ordering}\\
+$x$, $Y$, $r$, $\cB$ & weight on the forest; reserve and its degrees $r=b-w\deg_x$; free edges on which only a weaker ratio bound is known & \S\ref{sec:grid}\\
+$G$, $d$, $\ell_v$ & selected edges; $d=b-w\deg_G$; $\ell_v=d_v/r_v$ & \S\ref{sec:selection}\\
+$\cT$, $J$, $\zeta$ & unresolved vertices; chords whose path contains none of them; $\zeta=q^{1/3}$ & \S\ref{sec:selection}\\
+$V_*$, $\theta$ & marked vertices; $\theta=n^{-1/10}$ & \S\ref{subsec:cutting}\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Notation used across sections. Part~II uses its own notation, except for the first eight rows. In Section~\ref{sec:nearlyfull}, letters are used independently of the rest of the paper.}
+\label{tab:notation}
+\end{table}

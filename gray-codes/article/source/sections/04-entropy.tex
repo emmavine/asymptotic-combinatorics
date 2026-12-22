@@ -1,0 +1,39 @@
+\section{An entropy inequality with directional weights}\label{sec:entropy}
+
+For Theorem~\ref{thm:spectrum} the directions must be used with prescribed frequencies, so we replace the uniform permutations by weighted ones. We need two facts: such permutations have essentially no more entropy than $-V$ plus the cross-entropy of the weights, and some law with the right marginals attains this value. The first fact also controls the number of cycles.
+
+For a random variable we write $\HH(\cdot)$ for its entropy. A square matrix is \emph{doubly stochastic} if its entries are nonnegative and every row and column sums to one.
+
+\begin{lemma}\label{lem:entropy}
+Let $W$ be a doubly stochastic matrix of order $V$ with largest entry $\delta\le1/2$. Let $\pi$ be a random permutation with $W_{i,\pi(i)}>0$ for all $i$, and let $\kappa(\pi)$ be its number of cycles. Then
+\begin{equation}\label{eq:entropy}
+     \HH(\pi)+\E\sum_i\log W_{i,\pi(i)}+(\log2)\,\E\,\kappa(\pi)\le-V+O\bigl(V\delta\log(\e/\delta)\bigr).
+\end{equation}
+Moreover, there is such a random permutation with $\PP(\pi(i)=j)=W_{ij}$ for all $i,j$ and $\HH(\pi)+\E\sum_i\log W_{i,\pi(i)}\ge-V$.
+\end{lemma}
+
+\begin{proof}
+\emph{The inequality.} Reveal the images $\pi(i)$ one row at a time, in a random order given by independent uniform times in $[0,1]$. The part of $\pi$ already revealed is a union of disjoint cycles and paths. Hence, when row $i$ is revealed, at most one of the images still available would close a cycle. Give each available image $j$ the weight $W_{ij}$, doubled if it closes a cycle. By the nonnegativity of relative entropy, the entropy of the next choice plus the mean logarithm of its weight is at most the mean logarithm of the sum of the weights. This sum is at most the available mass of row $i$ plus $\delta$. Conditionally on $\pi$ and on the time $t$ of row $i$, the image $\pi(i)$ is available, and any other $j$ is available with probability $1-t$. So the expected available mass is
+\[
+     W_{i,\pi(i)}+(1-t)\bigl(1-W_{i,\pi(i)}\bigr)\le1-t+\delta.
+\]
+Every cycle is closed exactly once. By Jensen's inequality, integration over $t$ and the chain rule for entropy, the left side of~\eqref{eq:entropy} is at most $V\int_0^1\log(1-t+2\delta)\,\dif t$, which gives~\eqref{eq:entropy}.
+
+\emph{The law.} Among the laws of random permutations on the support of $W$ with marginals $W$, which exist by the Birkhoff--von Neumann theorem, take one of maximal entropy. It gives positive probability to every permutation $\sigma$ on the support: subtracting a small multiple of the matrix of $\sigma$ from $W$ and decomposing the rescaled remainder gives a feasible law that charges $\sigma$, and the derivative of the entropy is infinite at zero probability. So the maximum is interior, and by Lagrange multipliers the probability of $\sigma$ is proportional to $\prod_iU_{i,\sigma(i)}$ for some matrix $U$ that is positive on the support of $W$ and zero elsewhere. Therefore
+\[
+     \HH(\pi)=\log\per U-\sum_{ij}W_{ij}\log U_{ij},
+\]
+where the sum is over the support. Next, $U$ can be scaled by positive row and column factors to a doubly stochastic matrix $P$: minimize $\sum_{ij}P_{ij}\log(P_{ij}/U_{ij})$ over doubly stochastic matrices on the support. The feasibility of $W$ shows as above that the minimum has full support, and stationarity gives the factors. The expression for $\HH(\pi)$ does not change under this scaling. Hence
+\[
+     \HH(\pi)+\sum_{ij}W_{ij}\log W_{ij}=\log\per P+\sum_{ij}W_{ij}\log\frac{W_{ij}}{P_{ij}}\ge-V,
+\]
+by the van der Waerden bound $\per P\ge V!/V^V$~\cite{Ego81,Fal81} and the nonnegativity of the relative entropy of the rows.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:spectrum}]
+Orient each cycle of spectrum $c$ by a fixed rule and let $\pi$ be uniform among the resulting $H_n(c)$ permutations. Take $W_{x,x^i}=p_i$, where $x^i$ is $x$ with bit $i$ flipped. A cycle of spectrum $c$ has $c_i$ arcs in direction $i$, so $\sum_x\log W_{x,\pi(x)}=\sum_ic_i\log p_i=-N\,\HH(p)$. Here $\delta=\theta$, and~\eqref{eq:entropy} gives
+\[
+     \frac1N\log H_n(c)\le\HH(p)-1+O\bigl(\theta\log(\e/\theta)\bigr).
+\]
+Since $\theta\ge1/n$, the error is $O(\theta\log^2n)$.
+\end{proof}

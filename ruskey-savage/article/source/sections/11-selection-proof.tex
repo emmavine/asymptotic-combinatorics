@@ -1,0 +1,229 @@
+\section{Proof of the selection theorem}\label{sec:selectionproof}
+
+We return to the cube and combine the last two sections. Let selection data be given. In every rank we take the selection rule of Section~\ref{sec:tree}. Given the selection in this rank, we draw a reading for the odd vertices and a reading for the even vertices from their conditional laws, independently of each other. (A reading contains more than the selection, namely designations, certificates and coins.) We write the odd reading on the left, the selection in the center, and the even reading on the right, in reverse order, as in Figure~\ref{fig:positions}. When we go through the ranks in increasing order, we thus meet the announcements of doubled odd vertices, and in decreasing order those of doubled even vertices. The early positions are those of Section~\ref{subsec:treereading}. In particular, the first variable of a reading, which consists of the certificates, is not early.
+
+Recall that a vertex of $U\cup S$ can be announced. For $v\in S$ the announcement says that the only possible edge of $G$ at $v$ has been selected; the artificial edge is not part of $G$.
+
+\subsection{Forbidden pairs}\label{subsec:forbidden}
+We forbid some pairs of early announcements, one of an even vertex $h$ in a lower rank and one of an odd vertex $g$ in a higher rank.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Descending edges.} We forbid the pair if $h$ and $g$ are the two ends of the same descending edge. Note that the odd end of a descending edge has the higher rank.
+\item \emph{Cycles.} Let $h,g\in U$. The \emph{test graph} of the two announcements is the union of $M$, of the edges proposed by the two announcements, of the edges of all vertices of $U$ that were announced before in the two readings concerned, and of the entire selection in all ranks strictly between those of $h$ and $g$. We forbid the pair if $h$ and $g$ lie on a common cycle of the test graph.
+\end{enumerate}
+The test graph depends only on the two announcements and on what lies strictly between them. This is what Theorem~\ref{thm:intervals} requires. We only forbid pairs of letters that are possible given the variables read before them; these variables lie in the interior. All degrees in the test graph are therefore at most two.
+
+Many announcements could complete a cycle, and we have to show that they are unlikely \emph{together}. The following lemma is the heart of the matter. It says that along any given course of events, only one vertex is dangerous.
+
+\begin{lemma}[Only one vertex to watch]\label{lem:watch}
+Fix one of the two announcements in \textup{(2)}. Along every possible sequence, all possible early announcements at the other end that would complete a cycle in the test graph concern the same vertex.
+\end{lemma}
+
+The reason is as follows (Figure~\ref{fig:watch}). Suppose that an announcement of $g_0$ would close a cycle. Then the rest of this cycle is a path between two neighbors $s_1$ and $s_2$ of $g_0$, and this path is already there. Now suppose that the announcement does not come. By Proposition~\ref{prop:reading}(ii), $g_0$ will still be joined to $s_1$ or to $s_2$, and to nothing else. Every later cycle through the same path therefore has to pass through $g_0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \x/\k in {0/0,6.4/1}{
+ \begin{scope}[xshift=\x cm]
+ \coordinate (s) at (0,1.2); \coordinate (t) at (4.2,1.2); \coordinate (g) at (2.1,2.2);
+ \draw[gray!70!black,line width=1pt] (s) .. controls (-.6,-.4) and (4.8,-.4) .. (t);
+ \ifnum\k=0 \draw[add] (s)--(g)--(t);\else \draw[add] (s)--(g); \draw[gray,densely dotted] (g)--(t);\fi
+ \node[od,minimum size=8pt] at (g) {}; \node[ev] at (s) {}; \node[ev] at (t) {};
+ \node[ev,minimum size=8pt] (h) at (2.1,0) {}; \node[below=4pt] at (h) {$h$};
+ \node[left=2pt] at (s) {$s_1$}; \node[right=2pt] at (t) {$s_2$}; \node[above=4pt] at (g) {$g_0$};
+ \end{scope}}
+\node at (2.1,-1.0) {(a) the announcement of $g_0$ closes a cycle};
+\node at (8.5,-1.0) {(b) $g_0$ is joined to $s_1$ only};
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:watch}. In case (b) the component of $h$ is a path with end $g_0$. It cannot be closed by another vertex.}
+\label{fig:watch}
+\end{figure}
+
+\begin{proof}
+Let $h$ be the vertex of the fixed announcement. Fix a possible sequence of events and two announcements at the other end that would complete a cycle, the second one at the same position as the first or later. For $i=0,1$ let the $i$th announcement concern the vertex $g_i$, in the rank $k_i$, and let $\mathcal K_i$ be its test graph. Let $s_1,s_2$ be the neighbors of $g_0$ proposed by the first announcement. We have to show that $g_1=g_0$.
+
+\step{Three facts}
+The second announcement is possible. Hence there is a complete reading of the rank $k_1$ that begins as in the given sequence and continues with this announcement. Complete also the reading of the fixed announcement, and keep the given sequence in all other ranks. Let $\mathcal H$ be the union of $M$ and of all edges selected in this way. All degrees in $\mathcal H$ are at most two, and $\mathcal K_1\subseteq\mathcal H$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item In $\mathcal H$ the vertex $g_0$ is joined to $s_1$, or to $s_2$, or to both, and to no other vertex. This is Proposition~\ref{prop:reading}(ii), since the reading of the rank $k_0$ in $\mathcal H$ begins as it did before the first announcement.
+\item Every edge of $\mathcal K_0$ that does not contain $g_0$ belongs to $\mathcal K_1$. This is clear for the edges of $M$, for those that belong to the fixed announcement or were announced before it, and for the ranks that had already been passed at the first test. The remaining edges are those of vertices announced in the rank $k_0$ before the first announcement. If $k_1=k_0$, they were also announced before the second one. Otherwise the rank $k_0$ has been passed at the second test, and its entire selection belongs to $\mathcal K_1$.
+\item If $g_1\ne g_0$, then no edge of $\mathcal K_0$ contains $g_1$. Such an edge would be free, because $g_1\in U$, and it would have the rank $k_1$. This is only possible if $k_1=k_0$, and then it would be an edge of a vertex of $U$ announced not later than the first announcement. As $U$ is independent, this vertex would be $g_1$ itself, and $g_1$ would be announced twice, which is impossible.
+\end{enumerate}
+
+\step{Cycles}
+A cycle of $\mathcal K_0$ passes through the fixed vertex $h$ and through $g_0$. Without $g_0$ it is a path $p$ from $s_1$ to $s_2$ through $h$, and $p\subseteq\mathcal K_1$ by (b). A cycle $\mathcal Z$ of $\mathcal K_1$ passes through $h$ and $g_1$. As the degrees in $\mathcal H$ are at most two, $\mathcal Z$ is the entire component of $h$ in $\mathcal H$. It therefore contains $p$, and it contains $g_0$ by (a). Since $g_0$ has two neighbors on $\mathcal Z$, these are $s_1$ and $s_2$, and $\mathcal Z$ consists of $p$ and $g_0$. Every vertex of $p$ lies on an edge of $\mathcal K_0$. Hence $g_1=g_0$ by (c).
+\end{proof}
+
+By Proposition~\ref{prop:reading}(iii), the probabilities of the dangerous announcements in (1) and (2) add up to $O(\zeta)$, along every possible sequence. Thus~\eqref{eq:danger} holds for $n$ large, and Theorem~\ref{thm:intervals} provides a joint law of the readings and selections in all ranks, in which no forbidden pair occurs. Let $G$ be the set of all selected edges. A doubled vertex is \emph{unresolved} if its announcement in the reading of its parity is late, and $\cT$ is the set of all unresolved vertices. We may omit states of probability zero. It remains to verify the properties (S1)--(S6) of Theorem~\ref{thm:selection}.
+
+\subsection{Cycles and unresolved vertices}\label{subsec:proofS15}
+We begin with the properties that follow directly from the construction. The main point is (S4). A cycle without unresolved vertices would show both its extreme ranks to the test (2), and the corresponding pair of announcements was forbidden.
+
+\begin{proposition}[Properties (S1), (S2), (S4)]\label{prop:sel}
+The pair $(G,\cT)$ satisfies \textup{(S1)}, \textup{(S2)} and \textup{(S4)}.
+\end{proposition}
+
+\begin{proof}
+(S1) By Theorem~\ref{thm:intervals}(i) every rank has its own law, so it suffices to consider one tree. Only edges of positive weight are selected. An ordinary vertex has at most one selected edge, and a critical one at most two. A covered vertex outside $S$ is ordinary, so $\deg_G\le1$ there. On $U$ we have $\deg_G\le2$. At a vertex of $S$ one of the at most two selected edges is artificial, so $\deg_G\le1$. Altogether $\deg_G\le b$. Every edge is selected with probability equal to its weight. The assertions on $\cT$ are part of the definition.
+
+(S2) By Lemma~\ref{lem:treeconcentration}, applied to $2\sum_va_v\mathsf g_v$ in each rank, and by~\eqref{eq:intervalproduct}, the left-hand side of (S2) is at most $\frac12\sum_v(2a_v)^2$.
+
+(S4) Suppose that a cycle $\Gamma$ of $M\cup G$ contains no unresolved vertex. If it contained a vertex of $S$, it would contain a descending edge. Both ends of this edge have degree two, so they are doubled and were announced early, but this pair is forbidden. Hence $\Gamma$ avoids $S$. By (D4), $k_-<k_+$, every edge of $\Gamma$ of rank $k_+$ in $G$ contains a doubled odd vertex of $U$, and every edge of rank $k_-$ contains a doubled even vertex of $U$. Consider the last of these odd vertices that is announced in the odd reading of the rank $k_+$, and the last of these even vertices in the even reading of the rank $k_-$. Both announcements are early. The test graph of these two announcements contains all edges of $\Gamma$: those of $M$, those of the ranks between $k_-$ and $k_+$, and those of the two extreme ranks, since they belong to vertices that were announced not later than the two in question. This pair is therefore forbidden, a contradiction.
+\end{proof}
+
+\begin{proposition}[Property (S5)]\label{prop:unresolved}
+Every vertex of $U\cup S$ is unresolved with probability at most $e^{-L_0}$, where $L_0=1/\zeta$. There is an absolute constant $C$ such that $\E e^{|\cT\cap X|}\le\exp(C|X|e^{-L_0})$ for every set $X\subseteq U\cup S$. The pair $(G,\cT)$ satisfies \textup{(S5)}, with
+\[
+  u_n(H,p)=2^{n+1}e^{-n^2}+2n^pe^{-L_0}\quad\text{for $n$ large in terms of $H$}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first assertion is contained in Proposition~\ref{prop:reading}; recall $L_0=1/\zeta$. Let $X'$ be the set of vertices of $X$ of one rank and one parity. Expanding a product, and using the last assertion of Proposition~\ref{prop:reading}, we get
+\[
+  \E e^{4|\cT\cap X'|}=\E\prod_{v\in X'}\bigl(1+(e^4-1)\1_{\{v\in\cT\}}\bigr)\le\bigl(1+(e^4-1)e^{-L_0}\bigr)^{|X'|}\le\exp\bigl((e^4-1)|X'|e^{-L_0}\bigr).
+\]
+By~\eqref{eq:intervalproduct} for the different ranks, and by the Cauchy--Schwarz inequality for the two parities in one rank, the second assertion follows with $C=\frac14(e^4-1)$.
+
+A ball of radius $H$ contains at most $(n+1)^H$ vertices. Since $L_0\ge n^{\kappa/3}$, the second assertion bounds $\E e^{|\cT\cap X|}$ by $2$ for such a ball $X$ and $n$ large. By Markov's inequality the ball contains more than $n^2$ unresolved vertices with probability at most $2e^{-n^2}$. Sum over the $2^n$ centers. In case (b), the free crossing edges have $2m$ ends. The expected number of unresolved vertices among them is at most $2me^{-L_0}$, and hence it exceeds $mn^{-p}$ with probability at most $2n^pe^{-L_0}$. Both bounds hold simultaneously with probability at least $1-u_n(H,p)$, and $u_n(H,p)\to0$.
+\end{proof}
+
+\subsection{The excess of a set}\label{subsec:excess}
+Property (S3) says that the excess of $d$ on a set $A$ hardly fluctuates if $\bd(A)$ is small, no matter how large $A$ is. The signed degrees in a tree add up to zero, and the signed degrees on one side of an edge $e$ add up to $\pm1$ or $0$, depending on whether $e$ is selected. The sum over a set of vertices therefore only depends on the edges that leave this set. By the sign of the covariances, the variance of the sum is at most the sum of the variances of these edges.
+
+\begin{lemma}[Property (S3)]\label{lem:excess}
+The pair $(G,\cT)$ satisfies \textup{(S3)}, with $C=\frac14$.
+\end{lemma}
+
+\begin{proof}
+Let $A\subseteq V$, and recall from~\eqref{eq:hat} the function $\widehat A$, which exchanges $A$ and its complement on the odd vertices. Consider one rank $\varrho$. Let $X$ be the set of its vertices with $\widehat A=1$, and $X^c$ the set of its other vertices. Put $\mathsf z_v=\sigma_v\deg_G(v)$ and $\mathsf z(X)=\sum_{v\in X}\mathsf z_v$. The sum of all $\mathsf z_v$ in a tree is zero. For real $s$, multiply the law of this rank by $e^{s\,\mathsf z(X)}$ and normalize; we write $\Var_s$ and $\Cov_s$ for this law. By Lemma~\ref{lem:treeconcentration}, $\Cov_s(\mathsf z_v,\mathsf z_{v'})\le0$ for $v\ne v'$, because the signs $\sigma$ compensate the sign for opposite parities. Artificial edges only add constants to degrees and do not matter here. Since the $\mathsf z_v$ add up to zero in every tree,
+\[
+  \Var_s\mathsf z(X)=-\Cov_s(\mathsf z(X),\mathsf z(X^c))=\sum_{v\in X,\,v'\in X^c}-\Cov_s(\mathsf z_v,\mathsf z_{v'}).
+\]
+All terms are nonnegative, and pairs in different trees do not contribute. For all other pairs, the path from $v$ to $v'$ in the tree contains an edge $e$ at whose ends $\widehat A$ is different. We bound the sum by adding, for each such edge $e$, all terms $-\Cov_s(\mathsf z_v,\mathsf z_{v'})$ for pairs separated by $e$. For a fixed $e$ this gives the variance of the sum of $\mathsf z$ on one side of $e$. This sum is $\pm\1_{\{e\in G\}}$, since all other edges on this side cancel, and its variance is at most $\frac14$. Hence $\Var_s\mathsf z(X)\le\frac14\mathsf n_\varrho$, where $\mathsf n_\varrho$ is the number of forest edges of this rank on which $\widehat A$ changes.
+
+This variance is the second derivative of $\log\E e^{s\,\mathsf z(X)}$. Integrating twice, $\log\E e^{s(\mathsf z(X)-\E\mathsf z(X))}\le\frac{s^2}8\mathsf n_\varrho$. Now $d-r=-w(\deg_G-\deg_x)$ has balance zero. By~\eqref{eq:excessbalance}, $\mathrm{ex}_{d-r}(A)=\sum_v\sigma_v(d_v-r_v)\widehat A_v$ is the sum over all ranks of $-w(\mathsf z(X)-\E\mathsf z(X))$. The numbers $\mathsf n_\varrho$ add up to at most $\bd(A)$. By~\eqref{eq:intervalproduct}, with $s=2w\lambda$ in each rank, $\log\E\exp(\lambda\,\mathrm{ex}_{d-r}(A))\le\frac12\cdot\frac{(2\lambda)^2}8\bd(A)=\frac14\lambda^2\bd(A)$.
+\end{proof}
+
+\subsection{Lists fixed in advance: the idea}\label{subsec:lists}
+We turn to (S6). A matching $\cL\subseteq R$ with $l$ edges and numbers $0\le y_e\le1$ are given. If no edge had to be excluded, then we would only need concentration for $\sum y_{uv}\ell_u\ell_v$. But we have to exclude the chords in $\cB$ whose path contains no unresolved vertex. They depend on the entire selection, and we must show that they carry only a small part of the weight.
+
+We go through the ranks. An edge $uv$ of the list can become a chord only when a certain vertex is announced, and we will show that the probabilities of these announcements add up to $O(\zeta)$. In this sense each edge pays a fraction $O(\zeta)$ of its weight $y_{uv}\ell_u\ell_v$. There is one problem: we can only add up such payments if the weight is known, at least approximately, \emph{before} the announcement is made. Suppose that $k(v)<k(u)$ and that we go upwards. After the rank of $v$ has been passed, $\ell_v$ is known, but $\ell_u$ is not. When the rank of $u$ is reached, its certificates are read first, and they give a lower bound $\ell'_u$ for $\ell_u$. We therefore proceed in two periods (Figure~\ref{fig:periods}). In the first period, between the two ranks, we replace $\ell_u$ by the mean of $\ell'_u$. In the second period we use $\ell'_u$ itself.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\draw[-{Latex[length=2mm]}] (0,0)--(13.2,0) node[below]{rank};
+\foreach \x/\n in {3.0/{$k(v)$},8.2/{$k(u)$}}{\draw[line width=1pt] (\x,-.12)--(\x,.12); \node[below=3pt] at (\x,-.05) {\n};}
+\fill[blue!12] (3.15,.12) rectangle (8.05,.55); \fill[blue!25] (8.35,.12) rectangle (12.6,.55);
+\node at (1.5,.35) {nothing to pay}; \node at (5.6,.33) {first period}; \node at (10.5,.33) {second period};
+\node[align=center] at (5.6,1.05) {weight $y_{uv}\,\ell_v\,\E\ell'_u$\\($\ell_v$ is known)};
+\node[align=center] at (10.6,1.05) {weight $y_{uv}\,\ell_v\,\ell'_u$\\($\ell'_u$ is known)};
+\draw[arr] (8.2,1.75)--(8.2,.2); \node at (8.2,1.95) {certificates of the rank of $u$ are read};
+\end{tikzpicture}
+\caption{How an edge $uv$ of the list pays for possibly becoming a chord, for $v$ odd and $k(v)<k(u)$. The payments in each period are a fraction $O(\zeta)$ of the weight indicated.}
+\label{fig:periods}
+\end{figure}
+
+\emph{Conventions.} Write $L_1=\frac3q$, so that $\ell_v\le L_1$ by~\eqref{eq:immediate}. We may assume $z\le l$, since otherwise the probability in (S6) is zero. In the rest of this section, an \emph{error} $O(z)$ is a quantity that is at most a constant times $z$, except with probability at most $C\exp(-cq^4z^2/l)$. We will add only a fixed number of errors. At the end we replace $z$ by a constant multiple.
+
+\emph{Four parts of the list.} For each edge $e\in\cL$ we choose names for its ends. If $e$ meets $S$, let $u$ be an end in $S$ and $v$ the other end. Otherwise let $v$ be a covered end, which exists because $U$ is independent, and let $u$ be the other end. We divide $\cL$ into two parts according to the parity of $v$. If $v$ is odd, we go through the ranks in increasing order and use the odd reading; then $k(v)\le k(u)$ by (D1). If $v$ is even, we go through the ranks in decreasing order and use the even reading. By symmetry it suffices to treat the first part. We divide it once more, into the edges with $k(v)=k(u)$ and those with $k(v)<k(u)$.
+
+\subsection{Lists fixed in advance: when does an edge become a chord?}\label{subsec:listlemmas}
+We need a test that detects announcements which would turn a given free edge into a chord. It is similar to the test in Section~\ref{subsec:forbidden}, but it forbids nothing.
+
+\emph{The chord test.} Let $uv\in\cB$ with $u$ even, $v$ odd, and $u,v\notin S$. There are two tests, one for each direction. The \emph{increasing} test is defined if $v$ is covered. We go through the ranks in increasing order and consider announcements of odd vertices $g\in U$ in ranks above $k(v)$. The test graph is the union of $M$, of the edges proposed by the announcement, of the edges of all vertices of $U$ announced before in the reading of this rank, and of the entire selection in all lower ranks. The test \emph{succeeds for} $uv$ if the \emph{component} of $g$ in the test graph is a path whose two ends are $u$ and $v$. The \emph{decreasing} test is defined if $u$ is covered. It is symmetric: we go through the ranks in decreasing order and consider announcements of even vertices in ranks below $k(u)$.
+
+Again only one vertex has to be watched.
+
+\begin{lemma}[Chord tests]\label{lem:watchchord}
+The chord tests have the following two properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Fix an edge $uv$ and one of the two chord tests. Along every possible sequence, all possible early announcements for which the test succeeds for $uv$ concern the same vertex.
+\item A given announcement at a given position succeeds, for a given direction of the test, for at most one edge.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We proceed as in the proof of Lemma~\ref{lem:watch}. Fix a possible sequence and two announcements for which the test succeeds for $uv$, the second one at the same position as the first or later. Define $g_i$, $k_i$, $\mathcal K_i$, $s_1$, $s_2$ and $\mathcal H$ as there, except that there is no fixed announcement now. The facts (a), (b) and (c) hold again, with the same proofs.
+
+In $\mathcal K_0$, the component of $g_0$ is a path with ends $u$ and $v$. Without $g_0$ it consists of two paths $p_1$, from $u$ to $s_1$, and $p_2$, from $s_2$ to $v$, if we name $s_1,s_2$ appropriately. The vertices $s_1$ and $s_2$ are covered, because $U$ is independent. They therefore have degree two in $\mathcal K_0$ and are different from $u$ and $v$. By (b), $p_1$ and $p_2$ belong to $\mathcal K_1$. In $\mathcal K_1$ the component $\mathcal Z$ of $g_1$ is a path with ends $u$ and $v$. It begins with $p_1$ and ends with $p_2$. By (a), $g_0$ is joined to $s_1$ or to $s_2$ in $\mathcal H$, say to $s_1$. As $s_1$ is not an end of $\mathcal Z$, this path continues after $p_1$ along an edge at $s_1$, and this can only be $s_1g_0$. Thus $g_0$ is on $\mathcal Z$. It is not an end of $\mathcal Z$: in the increasing test, for instance, $g_0$ is odd and uncovered, while $u$ is even and $v$ is covered. Therefore $g_0$ has two neighbors on $\mathcal Z$, these are $s_1$ and $s_2$, and $\mathcal Z$ consists of $p_1$, $g_0$ and $p_2$. Every vertex of $p_1$ and $p_2$ lies on an edge of $\mathcal K_0$, and again $g_1=g_0$ by (c).
+
+(ii) The test graph does not depend on $uv$, and the component of $g$ in it determines its two ends.
+\end{proof}
+
+In the rest of this subsection $e=uv$ is an edge of the list with $v$ odd. The next lemma says that a chord in $J\cap\cB$ is always indicated by an early announcement in a rank above $k(v)$.
+
+\begin{lemma}[Early witness]\label{lem:witness}
+Let $uv\in J\cap\cB$. If $u\notin S$, then the increasing chord test succeeds for $uv$ at some early announcement in a rank above $k(v)$. If $u\in S$, then the odd vertex $M(u)$ is announced early, and $k(M(u))>k(v)$.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma$ be the component of $M\cup G$ with ends $u$ and $v$. It contains no unresolved vertex, by the definition of $J$ in (S6).
+
+Let $u\notin S$; then $v\notin S$ as well, and $v$ is covered. If $\Gamma$ contained a vertex of $S$, it would contain a descending edge whose ends are both interior vertices of $\Gamma$. They would be doubled and announced early, which is forbidden. Hence $\Gamma$ avoids $S$. By (D4), $k_+>k(v)$, and every edge of $G$ in $\Gamma$ of rank $k_+$ contains a doubled odd vertex of $U$ in the interior of $\Gamma$. All of these vertices are announced early. The test graph of the last of these announcements contains $\Gamma$: the edges of $M$, the edges of lower ranks, and those of rank $k_+$. It is contained in $M\cup G$. Therefore $\Gamma$ is a component of the test graph, and the test succeeds.
+
+Let $u\in S$. Since $u$ is a covered end of $\Gamma$, its edge in $\Gamma$ is $uM(u)$. Since $uv$ is free, we have $M(u)\ne v$, and $M(u)$ is an interior vertex of $\Gamma$. It is therefore doubled, and it is announced early. The edge $uM(u)$ is descending and $M(u)$ is its odd end, so $k(M(u))>k(u)\ge k(v)$.
+\end{proof}
+
+We say that an edge $uv\in\cB$ of the list is \emph{hit} by an early announcement if one of the two events in Lemma~\ref{lem:witness} takes place: the increasing chord test succeeds for $uv$ in a rank above $k(v)$, or $M(u)$ is announced, where $u\in S$. All edges of $J\cap\cB$ are hit. We exclude \emph{all} edges that are hit; then we do not have to know $J$.
+
+The following lemma computes the price. Every edge pays a fraction $O(\zeta)$ of an upper bound for its weight.
+
+\begin{lemma}[Price of the hits]\label{lem:hits}
+Suppose that, whenever an early announcement is about to be read, a \emph{price} $\mathsf{pr}_e\in[0,L_1^2]$ is attached to every edge $e$ of the list, depending only on what has been read before. Suppose that there are numbers $\overline{\mathsf{pr}}_e$, which may depend on the entire sequence, such that $\mathsf{pr}_e\le\overline{\mathsf{pr}}_e$ at all times. Whenever $e$ is hit, its current price has to be paid. Then the total payment is at most $C\zeta\sum_e\overline{\mathsf{pr}}_e+O(z)$.
+\end{lemma}
+
+In the applications we put $\mathsf{pr}_e=0$ outside the period in which the hits of $e$ are counted. No knowledge about the future is needed.
+
+\begin{proof}
+Let $\mathsf Z$ be the total payment, and let $\mathsf V$ be the sum of the conditional means of the payments, each taken just before the announcement is read. The conditional probabilities of a hit of a given edge $e$ add up to $O(\zeta)$ along every sequence. This follows from Proposition~\ref{prop:reading}(iii) and Theorem~\ref{thm:intervals}(ii), together with Lemma~\ref{lem:watchchord}(i) if $u\notin S$, and applied to the single vertex $M(u)$ if $u\in S$. Hence $\mathsf V\le C\zeta\sum_e\overline{\mathsf{pr}}_e$. A single announcement hits at most one edge: in the first case by Lemma~\ref{lem:watchchord}(ii), and in the second case because $\cL$ is a matching. Every payment is therefore in $[0,L_1^2]$. Since $e^x\le1+(e-1)x$ on $[0,1]$, successive conditioning gives $\E\exp\bigl((\mathsf Z-(e-1)\mathsf V)/L_1^2\bigr)\le1$. Consequently $\mathsf Z>(e-1)\mathsf V+z$ has probability at most $e^{-z/L_1^2}$, and this is small enough because $z\le l$.
+\end{proof}
+
+The last lemma allows us to replace the lower bound $\ell'_u$ by its mean, even with coefficients that depend on lower ranks.
+
+\begin{lemma}[Use of the certificates]\label{lem:usecertificates}
+For even $u$, let $\ell_u'=\min\ell_u+(\max\ell_u-\min\ell_u)\,\mathsf c_u$, where $\mathsf c_u$ is the certificate of $u$ in the odd reading. Then $\ell'_u\le\ell_u$, and $\bar\ell'_u:=\E\ell_u'\in[1-\zeta,1]$. Suppose that for at most $l$ distinct even vertices $u$ coefficients $\mathsf a_u\in[0,L_1]$ are given, where $\mathsf a_u$ depends only on what was read in the ranks below $k(u)$. Then $\sum_u\mathsf a_u\ell_u'=\sum_u\mathsf a_u\bar\ell'_u+O(z)$.
+\end{lemma}
+
+\begin{proof}
+The multiplier $\ell_u$ decreases with the degree of $u$. Therefore $\ell_u=\min\ell_u+\mathrm{osc}_u\,\mathsf i_u$, where $\mathrm{osc}_u=\max\ell_u-\min\ell_u$ is the oscillation of $\ell_u$ and $\mathsf i_u$ indicates that the degree is minimal. By definition $\mathsf c_u=\mathsf i_u\mathsf f_u\le\mathsf i_u$, and $\E\mathsf c_u=(1-\zeta)\E\mathsf i_u$. As $\E\ell_u=1$, we get $\bar\ell'_u=1-\zeta+\zeta\min\ell_u$.
+
+The certificates are the first variable of a rank in the odd reading, and this position is not early. By Theorem~\ref{thm:intervals}(iii) they are independent of all lower ranks. The selection of the rank, on the other hand, is \emph{not} independent of the lower ranks, because some pairs are forbidden. But $\ell'_u$ depends on the certificate of $u$ only. For fixed values of the coefficients $\mathsf a_u$ we may therefore compute with the law $\mu_\varrho$ of the rank alone. Under this law we have the following identity, in which $\mathsf i_u$ and $\ell_u$ come from the selection of the rank:
+\[
+  \sum_u\mathsf a_u(\ell_u'-\bar\ell'_u)=\sum_u\mathsf a_u\,\mathrm{osc}_u\,\mathsf i_u(\mathsf f_u-1+\zeta)+(1-\zeta)\sum_u\mathsf a_u(\ell_u-1).
+\]
+We bound the exponential moment of $s$ times this sum. For a fixed selection, the $\mathsf f_u$ are independent, and the first sum contributes at most $\exp(\frac{s^2}8L_1^4l')$, where $l'$ is the number of vertices $u$ in this rank. In the second sum, $\ell_u-1=-\frac w{r_u}(\deg_G(u)-\deg_x(u))$, and $r_u\ge q$ unless this is always zero, by~\eqref{eq:rlarge}. Lemma~\ref{lem:treeconcentration} therefore bounds its contribution by $\exp(s^2L_1^4l')$. These bounds hold for all choices of the $\mathsf a_u$. Multiplying over the ranks and choosing $s$ optimally gives the claim.
+\end{proof}
+
+\subsection{Lists fixed in advance: conclusion}\label{subsec:listproof}
+
+\begin{proposition}[Property (S6)]\label{prop:lists}
+The pair $(G,\cT)$ satisfies \textup{(S6)}.
+\end{proposition}
+
+\begin{proof}
+We consider the edges of the list with odd $v$. It suffices to show, for the two sublists with $k(v)=k(u)$ and with $k(v)<k(u)$, that the edges that are not hit satisfy
+\begin{equation}\label{eq:listgoal}
+  \sum_{\text{not hit}}y_{uv}\ell_u\ell_v\ge(1-C\zeta)\sum y_{uv}-O(z).
+\end{equation}
+
+\step{Equal ranks}
+Let $\mathsf S=\sum y_{uv}\ell_u\ell_v$. As $\ell$ is a decreasing affine function of the degree, and as degrees at vertices of opposite parities have nonnegative covariance, $\E(\ell_u\ell_v)\ge1$. The functions $\ell_u/L_1$ and $\ell_v/L_1$ are decreasing with values in $[0,1]$, so Lemma~\ref{lem:treeconcentration} applies to the sum of the products in each rank. With~\eqref{eq:intervalproduct} we get $\log\E e^{s(\mathsf S-\E\mathsf S)}\le2s^2L_1^4l$, and hence $\mathsf S\ge\sum y_{uv}-O(z)$. An edge can only be hit in a rank above $k(v)=k(u)$, when $\ell_u$ and $\ell_v$ are already known; we may therefore charge it the price $y_{uv}\ell_u\ell_v$. By Lemma~\ref{lem:hits} the total payment is at most $O(\zeta)\mathsf S+O(z)$.
+
+\step{Different ranks: first period}
+Let $k(v)<k(u)$ on the entire sublist. Let
+\[
+  \mathsf S_1=\sum y_{uv}\ell_v\bar\ell'_u .
+\]
+By~\eqref{eq:rlarge}, $\ell_v-1$ is either always zero or equal to $-\frac w{r_v}(\deg_G(v)-\deg_x(v))$ with $r_v\ge q$. Property (S2) therefore gives $\mathsf S_1=\sum y_{uv}\bar\ell'_u+O(z)\ge(1-\zeta)\sum y_{uv}-O(z)$. We exclude the edges that are hit in ranks strictly between $k(v)$ and $k(u)$. During this period $\ell_v$ is known, and we attach the price $y_{uv}\ell_v\bar\ell'_u$ to $uv$. By Lemma~\ref{lem:hits} the total payment is at most $O(\zeta)\mathsf S_1+O(z)$.
+
+\step{Different ranks: second period}
+When we reach the rank of $u$, we know whether $uv$ has survived. We apply Lemma~\ref{lem:usecertificates} with $\mathsf a_u=y_{uv}\ell_v$ for the surviving edges and $\mathsf a_u=0$ for the others. It shows that
+\[
+  \mathsf S_2:=\sum_{\text{survived}}y_{uv}\ell_v\ell_u'\ge(1-O(\zeta))\mathsf S_1-O(z).
+\]
+In each rank, the certificates are read before all announcements. The summands of $\mathsf S_2$ are therefore known before any hit in the rank of $u$ or later. In this period we attach the price $y_{uv}\ell_v\ell'_u$ to each surviving edge. By Lemma~\ref{lem:hits} the total payment is at most $O(\zeta)\mathsf S_2+O(z)$. Since $\ell'_u\le\ell_u$, the remaining edges satisfy~\eqref{eq:listgoal}.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:selection}.

@@ -1,0 +1,96 @@
+% ---------------------------------------------------------------------------
+% Packages, theorem environments, notation and drawing styles.
+% ---------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing,positioning}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+% --- Statements ------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}            % Theorems 1 to 4
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+
+% --- Operators and notation -------------------------------------------------
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\bal}{bal}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Vp}{V^{+}}                      % even vertices
+\newcommand{\Vm}{V^{-}}                      % odd vertices
+\newcommand{\En}{\mathcal{E}}                % energy
+\newcommand{\Dt}{\mathcal{D}}                % detour graph
+\DeclareMathOperator{\Nb}{Nb}                % neighborhood
+\newcommand{\cP}{\mathcal{P}}                % linear forest
+\newcommand{\cT}{\mathcal{T}}                % unresolved vertices
+\newcommand{\cB}{\mathcal{B}}                % edges with a weaker ratio bound
+\DeclareMathOperator{\bd}{bd}                % number of free edges inside A or inside its complement
+\DeclareMathOperator{\capn}{cap}             % caps of Section 5
+\newcommand{\Yfull}{Y^{\mathrm{full}}}       % exact weight of Section 5
+\newcommand{\Yres}{Y^{\mathrm{res}}}         % its spread part
+\newcommand{\Ybg}{Y^{\mathrm{bg}}}           % background
+\newcommand{\Ytr}{Y^{\mathrm{tr}}}           % translated matching edges
+\newcommand{\Ysc}{Y^{\mathrm{sc}}}           % scaled weights
+\newcommand{\Ycap}{Y^{\mathrm{cap}}}         % capped weights
+\newcommand{\Yhold}{Y^{\mathrm{hold}}}       % part held back by the program
+\newcommand{\Ymov}{Y^{\mathrm{mov}}}         % part moved from the forest
+\newcommand{\Min}{M_{\mathrm{in}}}           % matching edges inside I
+\newcommand{\Mout}{M_{\mathrm{out}}}         % matching edges outside I
+\newcommand{\dfo}{\mathrm{def}^{\mathrm{out}}_i}  % the three kinds of defects of direction i (Section 5)
+\newcommand{\dfi}{\mathrm{def}^{\mathrm{in}}_i}
+\newcommand{\dfu}{\mathrm{def}^{\mathrm{unc}}_i}
+\newcommand{\dft}{\mathrm{def}_i}            % their sum
+\newcommand{\ty}{\mathsf t}                    % type of an end
+\newcommand{\Occ}{\mathcal X}                 % occupied paths (Section 18)
+\newcommand{\Lcut}{L_{\mathrm{cut}}}         % length of the blocks
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\Mlev}{M^{=}}                    % flat matching edges
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+% --- Drawing styles (same code of colors in all figures) --------------------
+% white = even, black = odd, red = matching, blue = added edges, gray = cube
+\tikzset{
+  ev/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5pt},
+  od/.style={circle,draw,fill=black,inner sep=0pt,minimum size=5pt},
+  any/.style={circle,draw=gray!70!black,fill=gray!45,inner sep=0pt,minimum size=5pt},
+  mat/.style={red!75!black,line width=1.3pt},
+  add/.style={blue!70!black,line width=1.1pt},
+  cub/.style={gray!60,line width=0.4pt},
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,font=\footnotesize},
+  arr/.style={-{Latex[length=2mm]},gray!60!black},
+}

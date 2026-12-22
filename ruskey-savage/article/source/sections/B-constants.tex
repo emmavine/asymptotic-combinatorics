@@ -1,0 +1,60 @@
+\section{Order of the constants}\label{app:constants}
+
+The constants are chosen in the order of the rows of Table~\ref{tab:constants}. Each of them depends only on constants that come earlier, and never on $n$, on the matching, or on random choices. (Rows 1 and 6 also contain fixed powers of $n$; there the exponent is the constant.) A \emph{precision} is an exponent $p$ such that certain errors are required to be at most $n^{-p}$. It is chosen in terms of the exponents fixed before, and it determines a number of steps of a walk by~\eqref{eq:jap}. The values given for the precisions are sufficient, and larger values are possible as well.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rL{9.3cm}L{3.9cm}@{}}
+\toprule
+& Constants & Where\\
+\midrule
+1 & $\tau=n^{-1/1000}$, then $\rho=\tau^2$, $\delta=\tau^6$, $w=1-10\delta$, $\kappa=10^{-5}$ and $q$ & \eqref{eq:tau}, \eqref{eq:parameters}\\
+2 & floor exponent $B_0=33$ after the rounding to the grid & Section~\ref{subsec:parameters}\\
+3 & the constants $c,C$ and the sequences $u_n(H,p)$ of the selection & Theorem~\ref{thm:selection}\\
+4 & precision $10$ of the tests on representatives; exponent $300>4(10+B_0+30)$ for the size of the families; then the number of steps in their construction; $B_1=B_0+20=53$ & Lemmas~\ref{lem:representatives}, \ref{lem:cuttests}, Theorem~\ref{thm:flow}\\
+5 & (S5) with $p=2B_1+3=109$ and radius $j+2$, where $j=\lfloor4(B_1+8)/\kappa\rfloor+1$; floor exponent $B_1+1$ & Lemma~\ref{lem:open}\\
+6 & $\theta=n^{-1/10}$; precision $2B_1+5=111$; floor exponent $B_1+2$ & Proposition~\ref{prop:marks}\\
+7 & gap exponent $2(B_1+3)+7$ of the provisional weight; precision $3B_1+20=179$; floor exponent $B_1+3$ & Proposition~\ref{prop:ends}\\
+8 & two regions: Lemma~\ref{lem:small} with gap exponent $2B_1+14=120$; precision $2B_1+18=124$ in Step 7 & Proposition~\ref{prop:crossing}\\
+9 & $a_0=\kappa/64$ and $B_0'=B_1+5=58$ in (P1); then the radius of Proposition~\ref{prop:removal} for these exponents; then $C_0'$ in (P4) & Theorem~\ref{thm:paths}\\
+10 & precision $2B_0'+10=126$; then $a=a_0/2$, $B=2B_0'+8=124$ and $C=C_0'+1$ for the levels, not depending on $k$ & Theorem~\ref{thm:levels}\\
+11 & $B_{\mathrm m}=B+C+2$, $F$, $E_0$, $H_0$, $J_1$, $J_2$, $H$, $d$, $t$, in this order & Section~\ref{subsec:mergeparameters}, \eqref{eq:mergeconstants}\\
+12 & $C_1$ of Theorem~\ref{thm:circuits} for the exponents $\frac a2$ and $B+1$; then $b$, $p$, $r_1$, $k_0$ of Section~\ref{subsec:landmarkend}; then the number $k\ge\max(k_0,\,10t+10J_2+1)$ of levels & Theorems~\ref{thm:circuits}, \ref{thm:landmarks}\\
+13 & $n_0$, the maximum of all thresholds & Section~\ref{subsec:threetheorems}\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Order in which the constants are chosen. The threshold for case \textup{(c)}, Theorem~\ref{thm:nearlyfull}, does not depend on any of them.}
+\label{tab:constants}
+\end{table}
+
+In rows 10 to 12, the letters $a,B,C$ refer to Theorem~\ref{thm:levels}; the exponents of (P1) and (P4) are written $a_0,B_0',C_0'$, as in this theorem. There are four places where a circular choice might be suspected. In row 4, the sizes of the tested lists do not depend on the number of steps used in the construction of the families. In row 5, the floor exponent $B_1$ depends neither on the radius nor on the precision in (S5). In rows 10 to 12, the exponents of Theorem~\ref{thm:levels} do not depend on $k$; only thresholds for $n$ do, and $n_0$ is chosen last. In row 11, Proposition~\ref{prop:removal} is applied with $c_0=2(6J_2+4)$, a number that is fixed after its radius $H_0$. This is allowed, because $H_0$ depends only on $a$ and $B$; only the threshold for $n$ depends on $c_0$. If there is one region, row 8 is omitted.
+
+\subsection*{The precisions}
+If a weight has gap at least $n^{-B}$, then Lemma~\ref{lem:diffusion} multiplies the remaining error, divided by the degrees, by $O(n^{B+1})$. If the crossing edges have total weight at least $mn^{-B'}$ and a balance of absolute value at most $2mn^{-p}$ has to be moved, then Lemma~\ref{lem:balance} changes the crossing weights by a fraction of at most $2n^{B'-p}$, and the degrees by $O(n^{B'-p})$. In each case the total cost has to be $o(1)$, and $O(n^{-a/4})$ in Theorem~\ref{thm:choice}, where we may assume $a\le1$.
+
+\emph{Row 5, opening.} The floor is $n^{-B_1}$, so the horizontal gaps are at least $n^{-B_1-1}$ by Lemma~\ref{lem:gap}(i). In Proposition~\ref{prop:stars} we take $a=\frac\kappa2$, $B=B_1+1$, $B'=B_1$ and $C=3$. This gives $p=2B_1+3$ and the stated $j$. Since $H_C=42\le j+1$, the radius required for the centers is $j+1$, and for the unresolved vertices it is $j+2$.
+
+\emph{Row 6, cutting and marking.} The floor is $n^{-B_1-1}$, so the gaps are at least $n^{-B_1-2}$, and $B'=B_1+1$. The second test in~\eqref{eq:errortests} costs $O(n^{B_1+3-p})$. The error in the balance is divided by degrees that are at least $n^{-1/100}$ and costs $O(n^{(B_1+3)+(B_1+1+1/100)-p})$. For $p=2B_1+5$ this is $O(n^{-99/100})$.
+
+\emph{Row 7, blocks.} The provisional weight has the floor $n^{-B_1-3}$. By Lemma~\ref{lem:gap}(ii) with $C=B_1+3$ and degrees at most $4$, its gaps are at least $\frac14n^{-2B_1-13}\ge n^{-2B_1-14}$. There are at least $cm\theta^2$ marked free crossing edges, so $B'=B_1+4$. The horizontal degrees are at least a constant. The cost is $O(n^{(2B_1+15)+(B_1+4)-p})=O(n^{-1})$ for $p=3B_1+20$.
+
+\emph{Row 8, crossing.} The horizontal weight is at least a constant times $n^{-B_1-2}$ at the beginning. Six applications of Lemma~\ref{lem:small}, the positive multipliers and the numbers $c_{uv}$ of Step~7 cost a constant factor. The floor $n^{-B_1-3}$ therefore holds throughout, for $n$ large, and the gaps are at least $n^{-2B_1-14}$. There are no crossing edges in the applications of Lemma~\ref{lem:small} and Theorem~\ref{thm:choice}. The cost in Step~7 is $O(n^{2B_1+15-p})=O(n^{-3})$ for $p=2B_1+18$.
+
+\emph{Row 9.} The ratio exponent is halved five times and the floor exponent increases by five, starting from $\frac\kappa2$ and $B_1$: at the three steps in~\eqref{eq:exponents}, at the crossing, and at the creation of the four types.
+
+\emph{Row 10, levels.} In Section~\ref{sec:levels} the gaps of the provisional weights are at least $\frac12n^{-2B_0'-7}\ge n^{-2B_0'-8}$ with $B_0'=58$, and there are no crossing links. The cost is $O(n^{2B_0'+9-p})=O(n^{-1})$ for $p=2B_0'+10$.
+
+\emph{Row 11, merging.} The constants of Section~\ref{sec:merging} are chosen as follows, in this order:
+\begin{equation}\label{eq:mergeconstants}
+\begin{aligned}
+ &F>B_{\mathrm m}+C+30,\qquad E_0=10F+100,\\
+ &H_0\ \text{ the radius in Proposition~\ref{prop:removal} for the exponents $a$ and $B$},\\
+ &J_1=\max\bigl(E_0+H_0+3,\ j(a,E_0+5)\bigr),\qquad J_2=\max\bigl(J_1+3,\ j(a,E_0+5J_1+20)\bigr),\\
+ &H=20J_2,\qquad d=10H+100,\qquad\chi=n^{-d},\\
+ &t\ \text{ even},\qquad t>2J_2,\qquad\tfrac{at}{16}>d+2,\qquad\tfrac t2\ge j(a,5d+200),\\
+ &k\ge\max(10t+10J_2+1,\,k_0),
+\end{aligned}
+\end{equation}
+where $k_0$ is the number of Theorem~\ref{thm:landmarks} for $a/2$, $B+1$, $d$ and $t$. Since $T_0\le n^{B_{\mathrm m}+24}$ by Lemma~\ref{lem:mix}, the first condition gives $3T_0+k\le n^F$ for $n$ large. The conditions that involve the numbers $j(a,p)$ of~\eqref{eq:jap} give the three bounds in~\eqref{eq:threescales}.

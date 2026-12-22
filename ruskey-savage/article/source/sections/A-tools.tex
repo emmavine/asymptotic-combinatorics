@@ -1,0 +1,233 @@
+\section{Standard tools, with proofs}\label{app:tools}
+
+This appendix contains the proofs that were postponed, standard facts in the form in which we use them, and in Appendix~\ref{app:removal} a proposition that is used at several places of the paper.
+
+\subsection{Edges of the cube}\label{app:isoperimetry}
+
+\begin{lemma}\label{lem:iso}
+A set of $s\ge1$ vertices of a cube spans at most $\frac12s\log_2s$ edges.
+\end{lemma}
+
+This is classical~\cite{Har64,Hart76}; see also~\cite{RR19}. Here is a short proof.
+
+\begin{proof}
+We use induction on the dimension. Split the cube along a coordinate, and let $\alpha\le\beta$ be the sizes of the two parts of the set. There are at most $\alpha$ edges between the two parts. So it suffices to show that
+\[
+  \alpha\log_2\alpha+\beta\log_2\beta+2\alpha\le(\alpha+\beta)\log_2(\alpha+\beta),
+\]
+with $0\log_20=0$. After division by $\alpha+\beta$ this becomes $-x\log_2x-(1-x)\log_2(1-x)\ge2x$ for $x=\frac\alpha{\alpha+\beta}\in[0,\frac12]$. The left-hand side is concave, and equality holds at $0$ and at $\frac12$.
+\end{proof}
+
+\subsection{Concentration}\label{app:concentration}
+McDiarmid's inequality~\eqref{eq:mcdiarmid} is proved in~\cite{McD89}. It goes back to the work of Hoeffding~\cite{Hoe63} and Azuma~\cite{Azu67}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:smallsums}]
+Let $X$ be one of the terms, with $0\le X\le h$. By convexity $e^{tX}\le1+\frac Xh(e^{th}-1)$, so
+\[
+  \log\E e^{t(X-\E X)}\le\frac{\E X}h\bigl(e^{th}-1-th\bigr)\le\E X\cdot t^2h\qquad\text{if }|th|\le\tfrac12 ,
+\]
+because $e^z-1-z\le z^2$ for $|z|\le\frac12$. Multiplying over the independent terms and using $\E S\le1$ we get $\E e^{t(S-\E S)}\le e^{t^2h}$. Take $t=\pm\frac u{2h}$, which is allowed since $u\le1$. Markov's inequality bounds the probability of each of the events $\pm(S-\E S)>u$ by $\exp(-\frac{u^2}{2h}+\frac{u^2}{4h})$.
+\end{proof}
+
+\subsection{The local lemma with conditioning}\label{app:lll}
+The Lov\'asz local lemma~\cite{EL75,Spe77} is needed in the following form, which also bounds probabilities conditionally on the absence of all unwanted events. The conditional bound is well known; see~\cite{HSS11}.
+
+\begin{lemma}\label{lem:lll}
+Let $(B_i)$ be a finite family of events, each defined by some of the variables of a family of independent random variables. Let $\Nb(i)$ be the set of all $j\ne i$ such that $B_i$ and $B_j$ use a common variable. Suppose that there are numbers $x_i\in[0,1)$ with
+\[
+  \Prob(B_i)\le x_i\prod_{j\in\Nb(i)}(1-x_j).
+\]
+Then the event $\cG$ that no $B_i$ occurs has positive probability. If an event $A$ shares variables only with the $B_i$, $i\in I_A$, then
+\begin{equation}\label{eq:lllcond}
+  \Prob(A\mid\cG)\le\Prob(A)\prod_{i\in I_A}(1-x_i)^{-1}.
+\end{equation}
+If $Z_1,Z_2,\dots$ are finitely many nonnegative random variables with finite ranges, and $\Delta_i$ is the product of $(1-x_j)^{-1}$ over all $B_j$ that share a variable with $Z_i$, then
+\begin{equation}\label{eq:lllmoment}
+  \E\Bigl[\prod_i(1+Z_i)\,\Big|\,\cG\Bigr]\le\E\prod_i(1+\Delta_iZ_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a set $I$ of indices let $\cG_I$ be the event that no $B_j$ with $j\in I$ occurs. We show by induction on $|I|$ that $\Prob(\cG_I)>0$ and $\Prob(B_i\mid\cG_I)\le x_i$ for $i\notin I$. Let $I'=I\setminus\Nb(i)$. The event $B_i$ is independent of $\cG_{I'}$, so
+\[
+  \Prob(B_i\mid\cG_I)\le\frac{\Prob(B_i\mid\cG_{I'})}{\Prob(\cG_I\mid\cG_{I'})}=\frac{\Prob(B_i)}{\Prob(\cG_I\mid\cG_{I'})}.
+\]
+Adding the conditions $j\in I\cap\Nb(i)$ one after the other, the induction hypothesis shows that the denominator is at least the product of the corresponding $1-x_j$. This proves the claim. The same quotient with $A$ in place of $B_i$ gives~\eqref{eq:lllcond}. For~\eqref{eq:lllmoment}, expand the product and write each $Z_i$ as an integral of indicators of the events $\{Z_i>s\}$. For a product of such indicators with $i\in I$, the factor in~\eqref{eq:lllcond} is at most $\prod_{i\in I}\Delta_i$.
+\end{proof}
+
+\subsection{Flows and roundings}\label{app:flows}
+For a capacity function $c$ on the edges of a graph and a set $I$ of vertices, $c[I]$ is the sum of the capacities of the edges with both ends in $I$.
+
+\begin{lemma}[Cut criterion]\label{lem:cut}
+Let $H$ be a finite bipartite graph with classes $V^+,V^-$. Let demands $d_v\ge0$ with $d(V^+)=d(V^-)$ and capacities $c_e\in[0,\infty]$ be given. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a weight on $H$ with degrees $d$ that is at most $c$.
+\item For every set $I$ of vertices, $\sum_{v\in I}d_v-\frac12\sum_vd_v\le c[I]$.
+\item For every $J\subseteq V^-$, $\ \sum_{v\in J}d_v\le\sum_{v\in V^+}\min\bigl(d_v,\sum_{u\in J}c_{vu}\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Join a source to every $v\in V^+$ with capacity $d_v$ and every $v\in V^-$ to a sink with capacity $d_v$, and direct the edges of $H$ from $V^+$ to $V^-$. Property (i) says that there is a flow of value $d(V^+)$. By the max-flow min-cut theorem~\cite{FF56} this holds if and only if every cut has at least this capacity. A cut is given by the set $I_+\subseteq V^+$ on the side of the source and the set $J\subseteq V^-$ on the side of the sink. Its capacity is
+\[
+  d(V^+\setminus I_+)+c[I_+\cup J]+d(V^-\setminus J).
+\]
+Since $d(V^+)=d(V^-)=\frac12d(V)$, the condition that this is at least $d(V^+)$ is (ii) for $I=I_+\cup J$. For fixed $J$, minimizing over $I_+$ separately for each vertex of $V^+$ gives (iii).
+\end{proof}
+
+\begin{lemma}[Rounding]\label{lem:rounding}
+Let $f\ge0$ be a weight on a finite bipartite graph and let $h>0$. Then all values and all degrees of $f$ can be rounded simultaneously to multiples of $h$, each of them to one of the two neighboring multiples. Values and degrees that are multiples of $h$ do not change.
+\end{lemma}
+
+\begin{proof}
+Divide by $h$, so that $h=1$. As in the previous proof, regard $f$ as a flow from a source to a sink, whose values on the additional arcs are the degrees of $f$, and add an arc from the sink to the source to obtain a circulation. If some value is not an integer, consider the arcs with nonintegral values. By conservation, no vertex lies on exactly one such arc, so they contain a cycle, if we ignore directions. Increase the values along the arcs that are traversed forwards and decrease them along the others by the same amount, until some value becomes an integer. No value leaves the interval between its two neighboring integers. Repeat this.
+\end{proof}
+
+In particular, every bistochastic weight can be rounded, with $h=1$, to a perfect matching of its support.
+
+\subsection{Multipliers}\label{app:multipliers}
+
+\begin{proof}[Proof of Lemma~\ref{lem:multipliers}]
+Let $I_*\subseteq I_1$ be the set of inequalities that hold with equality at $x_*$. Let $\mathcal K$ be the cone of all combinations of the $a_j$, $j\in I_0\cup I_*$, with nonnegative coefficients for $j\in I_*$. This is the set of nonnegative combinations of the finite family formed by $\pm a_j$, $j\in I_0$, and $a_j$, $j\in I_*$.
+
+The cone $\mathcal K$ is closed. Indeed, in a nonnegative combination we can achieve that the vectors with positive coefficients are linearly independent: otherwise subtract a suitable multiple of a linear relation until a coefficient vanishes, and repeat. Hence $\mathcal K$ is a finite union of images of closed orthants under injective linear maps.
+
+Suppose that $c\notin\mathcal K$. Let $p$ be the point of $\mathcal K$ closest to $c$, and let $g=c-p\ne0$. Moving from $p$ along $sp$, $s\ge0$, gives $\ip gp=0$. Moving along $p+su$ with $u\in\mathcal K$ and $s\ge0$ gives $\ip gu\le0$. Consequently $\ip{a_j}g=0$ for $j\in I_0$, $\ip{a_j}g\le0$ for $j\in I_*$, and $\ip cg=\norm g^2>0$. For small $s>0$, the point $x_*+sg$ satisfies all constraints and has a larger objective, a contradiction. Hence $c\in\mathcal K$. Put $y_j=0$ for $j\in I_1\setminus I_*$.
+\end{proof}
+
+Brouwer's fixed point theorem~\cite{Bro11} is used in Lemma~\ref{lem:optimum} for a box $\prod_e[0,\bar\alpha_e]$. Factors with $\bar\alpha_e=0$ can be omitted, and a box with positive side lengths is homeomorphic to a ball.
+
+\subsection{Proof of the Poincar\'e inequality with relays}\label{app:relay}
+
+\begin{proof}[Proof of Lemma~\ref{lem:relay}]
+We write $\nu=n_\Lambda\le n$ for the dimension of $\Lambda$, and $\En=\En_\Omega(g)$. For every vertex $x\in\Lambda$ choose a relay $r(x)\in A_x$, and put $\hat g(x)=g_{r(x)}$. We first bound the variation of $\hat g$, which is defined on all of $\Lambda$. Then we return to $g$. For functions $f$ on $\Lambda$ let $\norm f^2=\sum_\Lambda f^2$.
+
+\step{Good pairs}
+Let $\{x,x^i\}$ be a good pair. By (i) and (ii), $r(x)$ and $r(x^i)$ are joined in $H$ by a path with at most $2s_0+1$ edges. Every edge of this path has an end above a vertex at distance at most $\rho_0$ from $x$ or $x^i$. Conversely, a given edge of $H$ is used for at most $2\nu(\nu+1)^{\rho_0}$ good pairs, because a ball of radius $\rho_0$ has at most $(\nu+1)^{\rho_0}$ vertices. By the Cauchy--Schwarz inequality on each path, and since $\Omega\ge n^{-C}$,
+\begin{equation}\label{eq:relaygood}
+  \sum_{\{x,x^i\}\text{ good}}\bigl(\hat g(x)-\hat g(x^i)\bigr)^2\le(2s_0+1)\,2\nu(\nu+1)^{\rho_0}n^C\En\le n^{C+\rho_0+2}\En
+\end{equation}
+for $n$ large in terms of $s_0$ and $\rho_0$.
+
+\step{Components of degree at least two}
+Decompose $\hat g=\bar g_0+\sum_ia_i\chi_{\{i\}}+g''$, where $\bar g_0$ is the mean of $\hat g$ on $\Lambda$ and $g''$ collects the components $\chi_S$ with $|S|\ge2$. By~\eqref{eq:fourier}, the sum of $(\hat g(x)-\hat g(x^i))^2$ over all pairs is $\sum_S2|S|\norm{\hat g_S}^2$, where $\hat g_S$ is the component for $S$. The pairs that are not good form a matching by Lemma~\ref{lem:lists}(i), so they contribute at most $2\norm{\hat g-\bar g_0}^2$. Together with~\eqref{eq:relaygood},
+\begin{equation}\label{eq:relayhigh}
+  n^{C+\rho_0+2}\En\ge\sum_{S\ne\emptyset}(2|S|-2)\norm{\hat g_S}^2\ge2\norm{g''}^2 .
+\end{equation}
+
+\step{Components of degree one}
+Let $\{x,x^i\}$ be a pair counted in (iii), below an edge $st$ of $H$, where $s$ is above $x$ and $t$ above $x^i$. By (i), $s$ is adjacent to $r(x)$ and $t$ to $r(x^i)$. The difference $\hat g(x)-\hat g(x^i)$ is therefore a sum of three differences of $g$ along edges of $H$. We choose one edge $st$ for every pair. It is used once, and an edge between $s$ and $r(x)$ is used for at most $2\nu$ pairs. Hence the sum of $(\hat g(x)-\hat g(x^i))^2$ over all pairs in (iii), for all directions, is at most $3(2\nu+1)n^C\En\le n^{C+2}\En$. On the other hand this difference equals $\pm2a_i+g''(x)-g''(x^i)$. So
+\[
+  4a_i^2\le2\bigl(\hat g(x)-\hat g(x^i)\bigr)^2+4g''(x)^2+4g''(x^i)^2 .
+\]
+Pairs of the same direction are disjoint. Summing over the at least $n^{-C}|\Lambda|$ pairs of direction $i$ and over $i$, we get
+\[
+  4n^{-C}|\Lambda|\sum_ia_i^2\le2n^{C+2}\En+4n\norm{g''}^2 .
+\]
+With~\eqref{eq:relayhigh} this gives $|\Lambda|\sum_ia_i^2\le n^{2C+\rho_0+3}\En$, and therefore $\norm{\hat g-\bar g_0}^2\le2n^{2C+\rho_0+3}\En$.
+
+\step{Back to the sites}
+A site $s$ above $x$ is adjacent to $r(x)$, and an edge of $H$ is used at most twice in this way. There are at most two sites above each vertex. Hence
+\[
+  \sum_s(g_s-\bar g_0)^2\le4n^C\En+4\norm{\hat g-\bar g_0}^2\le12\,n^{2C+\rho_0+3}\En\le n^{C'}\En .
+\]
+Finally, the mean $\bar g$ minimizes the left-hand side among all constants.
+\end{proof}
+
+\subsection{One step from a small set}\label{app:onestep}
+We prove Lemma~\ref{lem:dispersionseq} and Lemma~\ref{lem:onestep}. Both follow from an estimate for a single step.
+
+\begin{lemma}\label{lem:step}
+Let $P$ be a matrix with entries in $[0,\beta]$ and with row and column sums at most one. Its rows and columns are placed at vertices of a cube, at most $c_0$ rows and at most $c_0$ columns at each vertex, and nonzero entries follow edges of the cube. Let $x$ be a row vector supported on a set $A$ of rows, and let $A'$ be the set of columns that have a nonzero entry in a row of $A$. If $|A|+|A'|\le s$, where $s\ge2$, then
+\[
+  \norm{xP}_2^2\le8c_0^2\beta\log_2(s)\,\norm x_2^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A_1\subseteq A$ and $A_1'\subseteq A'$, not both empty, and let $t=|A_1|+|A_1'|$. These rows and columns sit at no more than $t$ vertices. By Lemma~\ref{lem:iso} there are at most $t\log_2s$ ordered pairs of adjacent vertices among them, and each pair carries at most $c_0^2$ entries. The submatrix on $A_1\times A_1'$ therefore has at most $c_0^2t\log_2s$ nonzero entries, and one of its $t$ rows and columns has at most $\kappa=2c_0^2\log_2s$ of them.
+
+Remove such a row or column from $A\times A'$, and repeat until nothing is left. Every nonzero entry disappears either with its row or with its column. This gives a decomposition $P=P'+P''$ on the rows of $A$, where every row of $P'$ and every column of $P''$ has at most $\kappa$ nonzero entries. Hence the row sums of $P'$ are at most $\kappa\beta$, and its column sums are at most one. By the Cauchy--Schwarz inequality,
+\[
+  \norm{xP'}_2^2\le\sum_v\Bigl(\sum_uP'_{uv}\Bigr)\Bigl(\sum_ux_u^2P'_{uv}\Bigr)\le\kappa\beta\norm x_2^2 .
+\]
+The same bound holds for $P''$, with the roles of the two factors exchanged. Finally $\norm{xP}_2^2\le2\norm{xP'}_2^2+2\norm{xP''}_2^2$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:onestep} and of Lemma~\ref{lem:dispersionseq}]
+At most $c_0n$ entries in a row are nonzero. After $i'\le i$ steps the vector is thus supported on at most $n^e(c_0n)^{i'}$ states. Applying Lemma~\ref{lem:step} $i$ times, with $\beta=c_0n^{-a}$ and with $s$ a fixed power of $n$, gives~\eqref{eq:onestep}.
+
+For Lemma~\ref{lem:dispersionseq}, start from a single state, so $\norm x_2=1$. After $j=j(a,p)$ steps, the squared norm is at most $O(n^{-aj}(\log n)^j)\le n^{-2p}$ for $n$ large, because $aj>2p+2$. Hence every entry of the product is at most $n^{-p}$. Further steps cannot increase the largest entry.
+\end{proof}
+
+\subsection{Removing sites or links}\label{app:removal}
+At several places we delete a few vertices or edges from a graph that carries a spread bistochastic weight. If the places where this happens are far apart, the damage can be repaired.
+
+\begin{proposition}[Removing sites or links]\label{prop:removal}
+Let $a,B>0$ and $c_0\ge1$. There is an integer $H_0$, depending only on $a$ and $B$, and there are a threshold $n(a,B,c_0)$ and a sequence $\eps_n\to0$, depending only on $a,B,c_0$, such that the following holds for $n\ge n(a,B,c_0)$.
+
+Let $Y$ be a bistochastic weight on a bipartite graph whose vertices are sites above vertices of $Q_n$, at most two per vertex, and whose edges lie above edges of the cube. Suppose that $Y\le n^{-a}$ and $\lambda(Y)\ge n^{-B}$. Remove equally many sites from both classes, and possibly some edges. Suppose that, for every site $v$,
+\begin{equation}\label{eq:removal}
+ \begin{gathered}
+ \text{at most $c_0$ sites within $H_0$ steps of $v$ in the graph of $Y$}\\
+ \text{are removed or incident to a removed edge.}
+ \end{gathered}
+\end{equation}
+Then what remains of the graph carries a bistochastic weight $Y'$ with
+\[
+  |Y'_e-Y_e|\le\eps_nY_e\ \text{ for all remaining edges }e,\qquad\lambda(Y')\ge(1-\eps_n)\lambda(Y).
+\]
+\end{proposition}
+
+Deleting a few vertices has two effects: it changes degrees, and it may reduce the spectral gap. The following lemma controls the second effect.
+
+\begin{lemma}[Loss of energy]\label{lem:energyloss}
+Let $Y$ be a weight on a finite graph with degrees $r_v>0$, walk $P$ and spectral gap $\lambda>0$, and let $j\ge1$ be an integer. Remove a set $S$ of vertices, and possibly some edges between the remaining vertices. For a remaining vertex $v$ let $h_v$ be the fraction of its degree that is lost, and let $h=0$ on $S$. Then the remaining weight $Y'$ satisfies
+\begin{equation}\label{eq:energyloss}
+  \lambda(Y')\ge\Bigl(1-8j^2\norm h_\infty-\frac4\lambda\norm{P^jh}_\infty\Bigr)\lambda .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a function on the remaining vertices. After subtracting a constant we may assume $\sum_vr_vf_v=0$, where the sum runs over the remaining vertices. Extend $f$ by zero to $S$. Then $\norm f_r^2\le\lambda^{-1}\En_Y(f)$. Since $(f_u-f_v)^2\le2f_u^2+2f_v^2$, the energy that is lost is at most $2\norm{\sqrt hf}_r^2$. Write $f=(I-P^j)f+P^jf$. First,
+\[
+  \norm{(I-P^j)f}_r^2\le j^2\norm{(I-P)f}_r^2\le2j^2\En_Y(f),
+\]
+because $|1-x^j|\le j|1-x|$ and $(1-x)^2\le2(1-x)$ on $[-1,1]$. Second, by Jensen's inequality and reversibility,
+\[
+  \norm{\sqrt hP^jf}_r^2\le\sum_vr_vh_v(P^jf^2)_v=\sum_vr_v(P^jh)_vf_v^2\le\norm{P^jh}_\infty\norm f_r^2 .
+\]
+Hence the loss is at most $8j^2\norm h_\infty\En_Y(f)+4\norm{P^jh}_\infty\norm f_r^2$, and
+\[
+  \En_{Y'}(f)\ge\Bigl(1-8j^2\norm h_\infty-\frac4\lambda\norm{P^jh}_\infty\Bigr)\En_Y(f).
+\]
+Now use $\En_Y(f)\ge\lambda\norm f_r^2$, and note that the degrees of $Y'$ are at most those of $Y$. If the bracket is negative, there is nothing to prove.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:removal}]
+Let $j=j(a,B+7)$ and $H_0=j+1$. Let $v$ be a remaining site. The removed neighbors of $v$, and the other ends of the removed edges at $v$, are within one step of $v$, so $h_v\le c_0n^{-a}$ by~\eqref{eq:removal}. If $h_v\ne0$, then $v$ is adjacent to a removed site or incident to a removed edge. All degrees in the graph of $Y$ are at most $2n$, so there are at most $(2n+1)c_0$ such sites $v$ within $j$ steps of a given site. A step of the walk goes to the sites above a given vertex with probability at most $2n^{-a}$. By Lemma~\ref{lem:dispersion}, $\norm{P^jh}_\infty\le(2n+1)c_0n^{-B-7}\le n^{-B-5}$. Now Lemma~\ref{lem:energyloss} gives $\lambda(Y')\ge(1-o(1))\lambda(Y)$ for the remaining weight, before any correction.
+
+The remaining weight has degrees $1-h$. Both classes have lost equally many sites, so $h$ has balance zero. We apply Lemma~\ref{lem:diffusion} to the remaining weight, with $z=h$ and with this $j$. The transition probabilities of its walk are still $O(n^{-a})$, and the walk follows edges of the graph of $Y$. The same calculation therefore bounds the function $f$ of that lemma after $j$ steps by $O(n^{-B-5})$. The relative change of the weights is $O(n^{-a}+n^{B+2}n^{-B-5})=o(1)$. Such a change affects energies, degrees and hence the spectral gap by factors $1+o(1)$. Finally, every site has at least $n^a$ neighbors, since $Y\le n^{-a}$, and at most $c_0$ of them are removed, so that no site becomes isolated.
+\end{proof}
+
+\subsection{Centers that are far apart}\label{app:stars}
+
+\begin{proof}[Proof of Lemma~\ref{lem:stars}]
+Consider the subgraph of $Q_n$ induced by $E$ and all neighbors of $E$. We claim that every nonempty subgraph of it has a vertex of degree less than $n^{1/8}$, if $n$ is large. Suppose that some subgraph has minimum degree at least $n^{1/8}$. Fix one of its vertices $x$ and let $j=\lceil8(C+2)\rceil+1$. Starting at $x$, make $j$ steps in the subgraph such that the distance from $x$ increases in every step. At distance $i$ from $x$, only $i$ neighbors are closer to $x$, so there are at least $n^{1/8}-i$ choices for the next step. A vertex at distance $j$ from $x$ is reached by at most $j!$ such walks. Hence the ball of radius $j$ around $x$ contains at least $\frac1{j!}\prod_{i<j}(n^{1/8}-i)$ vertices of the subgraph. For $n$ large this is more than $(n+1)n^C$. But each of these vertices is at distance at most one from an element of $E$ in the ball of radius $j+1=H_C$, and there are at most $n^C$ such elements. This is a contradiction.
+
+By the claim we can remove the vertices one by one such that each removed vertex has fewer than $n^{1/8}$ neighbors among those still present. Assign to $s\in E$ all its allowed neighbors that are removed before $s$. When $s$ is removed, fewer than $n^{1/8}$ of its neighbors are still present, so at least $cn-n^{1/8}\ge\frac c2n$ allowed neighbors are assigned to $s$. A vertex $v$ is assigned only to elements of $E$ that are still present when $v$ is removed, and there are fewer than $n^{1/8}$ of them. The last assertion follows by counting the assigned pairs.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stars}]
+Lemma~\ref{lem:stars} assigns to every center $s$ at least $cn/2$ allowed neighbors. Distribute $t_s$ evenly over the edges from $s$ to these neighbors. Each edge receives at most $\frac4{cn}$. No edge is used twice: if $s$ and $s'$ are adjacent centers, then one of them was removed first, and only this one can be assigned to the other. Therefore the weight $Y^\star$ formed by these stars satisfies the required bound. Its degrees are $t+u$, where $u_v$ is the amount that $v$ receives as a neighbor of centers. By Lemma~\ref{lem:stars}, $u_v\le n^{1/8}\cdot\frac4{cn}=O(n^{-7/8})$.
+
+It remains to change $Y$ into a weight $Y''$ with degrees $d-u$. As $Y^\star$ is horizontal, $t+u$ has balance zero in every region, and $-u$ has the same balance as $t$ in every region.
+
+If there are two regions, we first apply Lemma~\ref{lem:balance} to $Y$ and $z=-u$. The relative change of the crossing edges is at most $mn^{-p}/(mn^{-B'})=n^{B'-p}$, and the degrees change by at most $3n^{B'-p}$. The remaining defect has balance zero in every region. We apply Lemma~\ref{lem:diffusion} to the horizontal part of $Y$ in every region, with the number $j$ of~\eqref{eq:starparameters}. Let $f$ be the function in that lemma. The horizontal degrees are at least $n^{-1/20}/K_0$. We can therefore write $f=f_1+f_2$, where $f_1=O(n^{-7/8+1/20})$ comes from $u$ and $f_2=O(n^{B'-p+1/20})$ comes from the change of the balance.
+
+The horizontal walk moves to a given neighbor with probability at most $3K_0^2n^{-a}$. Since $j=j(a,B+C+3)$, all entries of its $j$th power are at most $n^{-(B+C+3)}$, by Lemma~\ref{lem:dispersion}. A ball of radius $j$ contains at most $n^C(n+1)$ vertices $v$ with $u_v\ne0$, because each of them is a neighbor of a center in the ball of radius $j+1$. Hence $\norm{P^jf_1}_\infty\le n^{C+2}\cdot n^{-(B+C+3)}\norm{f_1}_\infty$. By~\eqref{eq:diffusion} the relative change of the weights is
+\[
+  O\Bigl(\norm{f}_\infty+n^{B+1}\norm{P^jf_1}_\infty+n^{B+1}\norm{f_2}_\infty\Bigr)=O\bigl(n^{-7/8+1/20}+n^{B+1+B'-p+1/20}\bigr)=O(n^{-4/5}),
+\]
+since $p=B+B'+2$. This proves the proposition.
+\end{proof}

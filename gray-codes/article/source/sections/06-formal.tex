@@ -1,0 +1,13 @@
+\section{Formal verification}\label{sec:formal}
+
+Theorem~\ref{thm:main} has been formalized in Lean~4~\cite{Lean4} with the library Mathlib~\cite{mathlib20}, using version 4.36.0 of both.
+
+The formal statement is \lean{Statement.MainTheorem}, in the file \lean{Audit/Statement.lean} of the accompanying project. That file imports only Mathlib: it defines the hypercube, identifies a Hamilton cycle with its set of edges, and asserts that there are constants $K$ and $n_0$ with $\bigl|2^{-n}\log H_n-(\log n-1)\bigr|\le K\log n/n$ for all $n\ge n_0$. It is proved, without further hypotheses, as \lean{Statement.mainTheorem}, which rests on \lean{GrayCodes.main_unconditional}. The project also proves the form with the $2^n$-th root (\lean{Statement.rootEstimate} and \lean{Statement.rootLimit}) and, as tests of the definition, $H_2=1$ and $H_3=6$. The proof depends on the three standard axioms of Lean (propositional extensionality, choice, and quotient soundness) and on no others.
+
+The formal proof follows Sections~\ref{sec:joining} and~\ref{sec:counting}. The count $|\cA|^L$ of Lemma~\ref{lem:join} corresponds to \lean{ProductBound.product_bound}; the additional description of the cycles given there is not needed for Theorem~\ref{thm:main} and is not formalized. Lemma~\ref{lem:short} corresponds to \lean{GrayCodes.cycle_count_bound}, stated for $d\ge3$. The two permanent bounds used for Theorem~\ref{thm:main} are proved in the project. Br\'egman's bound follows Schrijver's argument. The van der Waerden bound, in the weak form $(d/\e)^V$ used here, is derived from Gurvits's lower bound for the permanent; the 22 files for this part, in \lean{GrayCodes/VdW/}, are adapted, with modifications, from the project \lean{formalization-beyond-bethe}~\cite{Ana26}, distributed under the Apache License~2.0. The accompanying project is released under the same license.
+
+\ifspectrum
+Theorem~\ref{thm:spectrum} is \emph{not} covered by this formalization. In particular, its lower bound and Perezhogin's theorem have not been formally verified in this project.
+\fi
+
+A reader who wants to rely on the formalization has to check that the formal statement expresses Theorem~\ref{thm:main}, and has to trust the kernel of Lean. The formalization does not certify this text.

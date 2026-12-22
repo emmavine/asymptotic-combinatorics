@@ -1,0 +1,311 @@
+\section{A spread reserve}\label{sec:reserve}
+
+We call a weight on $R$ \emph{exact} if its degree at every vertex $v$ is the demand $b_v$. In this section we construct an exact weight that contains a well-spread part. This part is the first version of the reserve.
+
+\begin{theorem}[Reserve]\label{thm:reserve}
+Let $c_0=10^{-4}/6$ and $C_0=2\cdot10^9$. For every $n\ge3$ and every real $\rho$ with $n^{-1/3}\le\rho\le\frac12$ there are weights $0\le\Yres\le\Yfull$ on $R$ such that $\deg_{\Yfull}=b$ and, with $s_v=\deg_{\Yres}(v)$,
+\begin{equation}\label{eq:reserve}
+  s_v\ge c_0\rho^2\quad(v\in V),\qquad \Yres_{uv}\le C_0\,\rho\,s_us_v\quad(uv\in R).
+\end{equation}
+\end{theorem}
+
+\emph{Why this is not immediate.} It is tempting to take a small multiple of the weight $1/n$ on every free edge and to complete it to an exact weight. This may be impossible. Let $I\subseteq V$ be independent in $R$. Every exact weight has total weight $\frac12b(V)$, where we write $b(I)=\sum_{v\in I}b_v$, and the edges at $I$ carry exactly $b(I)$. Consequently the edges that avoid $I$ carry
+\begin{equation}\label{eq:slack}
+   \gamma(I):=\tfrac12b(V)-b(I)
+\end{equation}
+together. We call $\gamma(I)$ the \emph{slack} of $I$. It is nonnegative, since an exact weight exists, as we will see. If it is zero, no edge outside $I$ may receive any weight, however small. There may be many such sets, and we do not know them.
+
+\emph{The idea.} There is one explicit exact weight, obtained by translating the matching in all directions. We split it into a small background and a main part. Where the main part is spread out, we use it as reserve. It may also be concentrated on few edges. We show that this happens only where there is slack: for every independent set $I$, the total concentration on edges between $I$ and its complement is at most a constant times $\gamma(I)$. The proof compares the ranks of three signed submatrices of the cube. Where the main part is concentrated there is therefore some slack, and a flow argument places a different reserve there.
+
+\subsection{Translating the matching}\label{subsec:translates}
+We will use the normalization
+\[
+   A_n=\frac{n(n-1)}{n-2}
+\]
+in this and in the next section. For each direction $i$, translate all matching edges \emph{not} of direction $i$ by flipping bit $i$, and keep the translates that are free edges. They are pairwise disjoint, so they form a matching $M_i\subseteq R$. Let $V(M_i)$ be the set of its ends.
+
+On $V(M_i)$ consider the graph of all free edges that are not of direction $i$. We call these edges \emph{allowed for $i$}. The matching $M_i$ is a perfect matching of this graph. We replace it by a fractional perfect matching that is as symmetric as possible. The following form of matrix scaling, close to a theorem of Sinkhorn and Knopp~\cite{SK67}, provides it.
+
+\begin{lemma}[Scaling]\label{lem:scaling}
+Let $H$ be a finite graph with a perfect matching. There are a weight $p$ on $H$ with all degrees equal to one and functions $g^{1},g^{2},\dots$ on the vertices such that
+\begin{equation}\label{eq:scaling}
+   p_{uv}=\lim_{\nu\to\infty}\exp(g^\nu_u+g^\nu_v)\qquad\text{for every edge }uv\text{ of }H .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\eps>0$ minimize, over real functions $g$ on the vertices,
+\[
+  \Phi_\eps(g)=\sum_{uv\in H}\exp(g_u+g_v)-\sum_ug_u+\eps\sum_ug_u^2 .
+\]
+The first two sums together are nonnegative: along the perfect matching, $\sum_ug_u$ is a sum of terms $g_u+g_v$, and $e^x-x\ge1$. Because of the last sum, the minimum exists. It is at most $\Phi_\eps(0)$, the number of edges, and hence the minimizer $g$ satisfies $\sum_ug_u^2=O(1/\eps)$ for fixed $H$. Setting the derivative to zero shows that $\sum_v\exp(g_u+g_v)=1-2\eps g_u$, which tends to $1$ as $\eps\to0$. The numbers $\exp(g_u+g_v)$ are bounded, so they converge along a sequence $\eps_\nu\to0$.
+\end{proof}
+
+Let $\mathsf p^i$ be the weight obtained from Lemma~\ref{lem:scaling} for the graph of edges allowed for $i$. We extend it by zero to all other edges, and put $\mathsf p^i=0$ if $V(M_i)=\emptyset$. We now combine these weights with a small background. For a free edge $e$, let $\mathrm{un}_e$ be the number of its ends in $U$. Let $\mathrm{sq}_e=1$ if both ends of $e$ are covered and their matching edges are the two sides of a square adjacent to $e$, that is, if $e=vv^i$ and $M(v^i)=M(v)^i$. Otherwise let $\mathrm{sq}_e=0$. Define
+\begin{equation}\label{eq:reference}
+  \Ybg_e=\frac1{A_n}\Bigl(\mathrm{un}_e+\mathrm{sq}_e+\frac2{n-2}\Bigr),\qquad \Ytr_e=\frac1{A_n}\#\{i:e\in M_i\},\qquad \Ysc_e=\frac1{A_n}\sum_i\mathsf p^i_e .
+\end{equation}
+
+\begin{lemma}\label{lem:reference}
+For $n\ge3$, the weights $\Ybg+\Ytr$ and $\Ybg+\Ysc$ are exact.
+\end{lemma}
+
+\begin{proof}
+The weights $M_i$ (as indicator) and $\mathsf p^i$ have the same degrees, namely one on $V(M_i)$ and zero elsewhere. It therefore suffices to consider $\Ybg+\Ytr$.
+
+Let $v$ be covered. For each of the $n-1$ directions $i$ other than that of $vM(v)$, exactly one of the following holds.
+\begin{itemize}[leftmargin=2em]
+\item The translate $v^iM(v)^i$ belongs to $M$. Then $\mathrm{sq}_e=1$ for $e=vv^i$.
+\item The vertex $v^i$ is uncovered. Then $\mathrm{un}_e=1$ for $e=vv^i$.
+\item The vertex $v^i$ is matched to a vertex other than $M(v)^i$. Its matching edge is not of direction $i$, since $v$ is matched in another direction. The translate of this matching edge is an edge at $v$ other than $vM(v)$, so it is free, and $M_i$ covers $v$.
+\end{itemize}
+Each of these directions thus contributes $1$ to $A_n\deg_{\Ybg+\Ytr}(v)$. The constant term contributes $2/(n-2)$ for each of the $n-1$ free edges at $v$. The sum is $(n-1)\bigl(1+\frac2{n-2}\bigr)=A_n$.
+
+Let $v$ be uncovered. Then all its neighbors are covered, and for every direction $i$, the edge $vv^i$ contributes $\mathrm{un}_{vv^i}=1$, and the matching edge at $v^i$ is not of direction $i$ and has a free translate at $v$, so $M_i$ covers $v$. The sum is $2n+\frac{2n}{n-2}=2A_n$.
+\end{proof}
+
+\begin{remark}\label{rem:twofactor}
+Every free edge has a covered end, whose demand is one, so that all values of the exact weight $\Ybg+\Ytr$ are at most one. Since $Q_n$ is bipartite, $\Ybg+\Ytr$ can be rounded to a weight with the same degrees and with values $0$ and $1$ (Lemma~\ref{lem:rounding} with step $1$). The edges of value $1$, together with $M$, form a union of disjoint cycles covering all vertices. An arbitrary matching can first be extended to a maximal one. In this way we recover, for $n\ge3$, the theorem of Fink~\cite{Fin19} that every matching of $Q_n$ is contained in a $2$-factor.
+\end{remark}
+
+In this section we use the weight $\Ysc$, which is as spread as possible. Section~\ref{sec:ordering} will use $\Ytr$, whose structure is explicit. The main part $\Ysc$ is our candidate for the reserve. Its degrees are at most $n/A_n\le1$, but a single edge may carry a large part of the weight $\Ysc$ at one of its ends. The next two subsections bound this effect.
+
+\subsection{Counting along one direction}\label{subsec:columns}
+Fix a set $I$ that is independent in $R$. An edge of $Q_n$ inside $I$ is thus a matching edge. Let
+\[
+  \Min=\{\text{edges of }M\text{ inside }I\},\qquad \Mout=\{\text{edges of }M\text{ inside }V\setminus I\},\qquad I^{\circ}=I\setminus V(\Min).
+\]
+The vertices of $I^{\circ}$ have no neighbor in $I$ at all. Counting ends of matching edges and using $\frac12b(V)=N-|M|$, we find
+\begin{equation}\label{eq:slackcount}
+  \gamma:=\gamma(I)=N-2|I|+|\Min|-|\Mout| .
+\end{equation}
+
+Fix a direction $i$, and call the pairs $\{v,v^i\}$ the \emph{$i$-pairs}. We call an $i$-pair \emph{inner} if both its vertices are in $I$, \emph{outer} if both are outside $I$, and \emph{mixed} otherwise. An inner $i$-pair is an edge of $\Min$. Let $o_i$ be the number of outer $i$-pairs, and let $a_i$ and $t_i$ be the numbers of edges of direction $i$ in $\Min$ and in $\Mout$. Then $a_i$ is also the number of inner $i$-pairs.
+
+The regular situation is shown in the upper row of Figure~\ref{fig:columns}. There, translation in direction $i$ exchanges the edges of $\Min$ and $\Mout$ that run between mixed $i$-pairs. Moreover $\Mout$ covers all vertices on outer $i$-pairs, each of them by an edge that leads to a mixed $i$-pair or by the $i$-pair itself. The lower row shows the possible exceptions, which we count as follows.
+\begin{itemize}[leftmargin=2em]
+\item $\dfo$ is the number of edges of $\Mout$, not of direction $i$, with both ends on outer $i$-pairs;
+\item $\dfi$ is the number of edges of $\Min$, not of direction $i$, whose translate in direction $i$ is not in $\Mout$;
+\item $\dfu$ is the number of vertices on outer $i$-pairs that are not covered by $\Mout$.
+\end{itemize}
+Let $\dft=\dfo+\dfi+\dfu$ be the \emph{defect} of direction $i$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92,every node/.style={font=\footnotesize}]
+\begin{scope}
+\node[anchor=west] at (-1.2,2.55) {\emph{Regular situation}};
+\foreach \x in {0,2.6,3.8,6.4,7.6,10.2}{\draw[gray!60,densely dotted] (\x,0)--(\x,1.4);}
+\foreach \x/\y in {0/0,0/1.4,2.6/1.4,3.8/1.4,7.6/1.4}{\fill[blue!18] (\x,\y) circle (6.5pt);}
+\draw[mat] (0,0)--(0,1.4);
+\draw[mat] (2.6,1.4)--(3.8,1.4); \draw[mat] (2.6,0)--(3.8,0);
+\draw[mat] (6.4,0)--(7.6,0); \draw[mat] (6.4,1.4)--(6.1,1.9); \draw[mat] (7.6,1.4)--(7.9,1.9);
+\draw[mat] (10.2,0)--(10.2,1.4);
+\foreach \x in {0,2.6,3.8,6.4,7.6,10.2}{\foreach \y in {0,1.4}{\node[any] at (\x,\y) {};}}
+\node at (0,-.5) {inner}; \node at (3.2,-.5) {mixed\quad mixed}; \node at (7.0,-.5) {outer\quad mixed}; \node at (10.2,-.5) {outer};
+\end{scope}
+\begin{scope}[yshift=-4.1cm]
+\node[anchor=west] at (-1.2,2.55) {\emph{Exceptions}};
+\foreach \x in {0.4,1.6,4.8,6.0,9.6}{\draw[gray!60,densely dotted] (\x,0)--(\x,1.4);}
+\foreach \x/\y in {4.8/1.4,6.0/1.4}{\fill[blue!18] (\x,\y) circle (6.5pt);}
+\draw[mat] (.4,1.4)--(1.6,1.4); \draw[mat] (.4,0)--(.1,-.45); \draw[mat] (1.6,0)--(1.9,-.45);
+\draw[mat] (4.8,1.4)--(6.0,1.4); \draw[mat] (4.8,0)--(4.5,-.45); \draw[mat] (6.0,0)--(6.3,-.45);
+\draw[mat] (9.6,1.4)--(9.9,1.9);
+\foreach \x in {0.4,1.6,4.8,6.0,9.6}{\foreach \y in {0,1.4}{\node[any] at (\x,\y) {};}}
+\node at (1.0,-.85) {counted by $\dfo$}; \node at (5.4,-.85) {counted by $\dfi$}; \node at (9.6,-.85) {counted by $\dfu$};
+\end{scope}
+\end{tikzpicture}
+\caption{The $i$-pairs are drawn vertically (dotted). Vertices of $I$ have a blue background, matching edges are red. The exceptions are, from left to right: an edge of $\Mout$ between two outer $i$-pairs, an edge of $\Min$ whose translate is not in $\Mout$, and a vertex on an outer $i$-pair that is not covered by $\Mout$ (below).}
+\label{fig:columns}
+\end{figure}
+
+\begin{lemma}[Slack and defects]\label{lem:defects}
+For every direction $i$ we have $\gamma=t_i-a_i+\dft$. If $n\ge3$, then $\sum_i\dft\le2n\gamma$.
+\end{lemma}
+
+\begin{proof}
+Consider an edge of $\Mout$ between two mixed $i$-pairs. Its translate in direction $i$ lies inside $I$, so it belongs to $\Min$. Conversely, an edge of $\Min$ not of direction $i$ with a translate in $\Mout$ yields such an edge. There are thus $|\Min|-a_i-\dfi$ edges of $\Mout$ between mixed $i$-pairs. Let $e_i$ be the number of edges of $\Mout$ between an outer and a mixed $i$-pair. Counting the edges of $\Mout$, and the vertices on outer $i$-pairs, we obtain
+\[
+  |\Mout|=t_i+\dfo+(|\Min|-a_i-\dfi)+e_i,\qquad2o_i=2t_i+2\dfo+e_i+\dfu .
+\]
+Since $N-2|I|=2(o_i-a_i)$, equation~\eqref{eq:slackcount} gives $\gamma=2o_i-2a_i+|\Min|-|\Mout|=t_i-a_i+\dft$.
+
+Summing over $i$ yields $\sum_i\dft=n\gamma+|\Min|-|\Mout|$. The number of pairs formed by an edge of $\Min$ and a direction in which its translate is in $\Mout$ is $\sum_i(|\Min|-a_i-\dfi)=(n-1)|\Min|-\sum_i\dfi$. It is at most $(n-1)|\Mout|$. Hence $|\Min|-|\Mout|\le\frac1{n-1}\sum_i\dft$, and therefore $\sum_i\dft\le\frac{n-1}{n-2}\,n\gamma\le2n\gamma$.
+\end{proof}
+
+\subsection{Concentration costs slack}\label{subsec:trace}
+Let $O_i$ be the set of vertices on those outer $i$-pairs that are free edges, so $|O_i|=2(o_i-t_i)$. We study the weight that $\mathsf p^i$ sends from $O_i\cap V(\Mout)$ to $I^{\circ}$. For $w\in I^{\circ}$ let
+\[
+  c_w^i=\sum_{v\in O_i\cap V(\Mout)}\mathsf p^i_{vw},\qquad \mathrm{tot}_i=\sum_{w\in I^{\circ}}c_w^i .
+\]
+
+Why should this weight be spread out if the slack is small? The idea is to compare ranks. Consider matrices with entries $\pm\sqrt{\mathsf p^i_{vw}}$. Their rows and columns have length at most one, and the sum of the squares of all entries is $\mathrm{tot}_i$. If all entries were $0$ or $\pm1$, this sum would be equal to the rank. But the cube has a signing for which it is almost \emph{twice} the rank. Then the nonzero eigenvalues of the Gram matrix must be close to $2$, although its diagonal entries are at most $1$. This is only possible if the entries are spread out.
+
+To make this quantitative, we measure the concentration by
+\[
+  \mathrm{conc}_i=\sum_{\substack{v\in O_i\cap V(\Mout)\\w\in I^{\circ}}}(\mathsf p^i_{vw})^2+\sum_{w\in I^{\circ}}c_w^i(1-c_w^i).
+\]
+The numbers $c_w^i$ are at most one, so all terms are nonnegative. The quantity $\mathrm{conc}_i$ is large if many values of $\mathsf p^i$ are close to one, or if many $c_w^i$ are neither close to zero nor to one. The following lemma says that $\mathrm{tot}_i$ is nearly as large as possible and that $\mathrm{conc}_i$ is small.
+
+\begin{lemma}[Deficit and concentration]\label{lem:trace}
+Let $I$ be independent in $R$, with slack $\gamma$ and defects $\dft$. For every direction $i$ we have $0\le|O_i|-\mathrm{tot}_i\le4\dft$. Moreover $\sum_i\mathrm{conc}_i\le12n\gamma$.
+\end{lemma}
+
+The first part of the proof follows the weight of $\mathsf p^i$ and counts what does not arrive in $I^{\circ}$. The second part compares ranks as described above.
+
+\begin{proof}
+\step{Missing weight}
+Since the degrees of $\mathsf p^i$ are at most one, $\mathrm{tot}_i\le|O_i|$. For the lower bound on $\mathrm{tot}_i$, we first determine which vertices $v\in O_i$ have degree one in $\mathsf p^i$ and are covered by $\Mout$. Discard the outer $i$-pairs that have a vertex not covered by $\Mout$. This removes at most $2\dfu$ vertices. For the other $v\in O_i$, let $u=M(v^i)$. This vertex is outside $I$, and $u\ne v$ because $vv^i$ is free. If $u^i\notin I$, then $u$ and $v^i$ both lie on outer $i$-pairs, so the edge $v^iu$ is counted by $\dfo$; this happens for at most $2\dfo$ vertices $v$. Otherwise $u^i\in I$. Then $vu^i$ is not in $M$, as the partner of $v$ is outside $I$. So $vu^i$ is a free translate of $v^iu$, and $v\in V(M_i)$. In conclusion, all but $2\dfo+2\dfu$ vertices of $O_i$ lie in $V(M_i)\cap V(\Mout)$, and there the degree of $\mathsf p^i$ is one.
+
+Next, we bound the weight that these vertices send to other places than $I^{\circ}$. The weight of $\mathsf p^i$ inside $V\setminus I$ equals $\frac12|V(M_i)|-|V(M_i)\cap I|$, because $I$ is independent and all degrees on $V(M_i)$ are one. The same holds for $M_i$, so we may count the edges $xy$ of $M_i$ inside $V\setminus I$ instead. Such an edge is the translate of the matching edge $x^iy^i$. If $x^i,y^i\notin I$, then $x^iy^i$ is counted by $\dfo$. If $x^i,y^i\in I$, it is counted by $\dfi$, since its translate $xy$ is free. If only one of them, say $x^i$, is outside $I$, then $x^i$ lies on an outer $i$-pair and is not covered by $\Mout$, so it is counted by $\dfu$. Hence at most $\dft$ edges of $M_i$ lie outside $I$. The weight $\mathsf p^i$ inside $V\setminus I$ is therefore at most $\dft$, and it is felt at two ends.
+
+Finally, consider the weight arriving in $V(\Min)$. A vertex $y\in V(\Min)$ lies in $V(M_i)$ only if the matching edge at $y^i$ is not of direction $i$ and has a free translate. If the edge $e\in \Min$ at $y$ has direction $i$, or if $e$ has a translate in $\Mout$, this fails. Hence $y$ belongs to one of the $\dfi$ remaining edges of $\Min$, and the weight arriving in $V(\Min)$ is at most $2\dfi$. Altogether
+\[
+  |O_i|-\mathrm{tot}_i\le(2\dfo+2\dfu)+2\dft+2\dfi=4\dft .
+\]
+
+\step{A signed matrix}
+The $i$-pairs are the vertices of a cube of dimension $n-1$, in which two of them are adjacent if they contain adjacent vertices. Let $\mathsf G$ be the adjacency matrix of this cube with the following signs: the entry for a step in the $j$th coordinate, from a vertex $x$, has sign $(-1)^{\sum_{k<j}x_k}$. This matrix is symmetric. On every square, the product of the four signs is $-1$. Two distinct vertices have zero or two common neighbors, and in the second case the two contributions to the scalar product of the corresponding rows cancel. Hence $\mathsf G^2=(n-1)\,\mathrm{Id}$. (Such a signing also appears in Huang's proof of the sensitivity conjecture~\cite{Hua19}.)
+
+Let $\mathcal I_0$ and $\mathcal I_1$ be the sets of mixed $i$-pairs that contain an even, respectively an odd, vertex of $I^{\circ}$. Write $\mathsf G[\mathrm{out},\cdot\,]$ for the submatrix with rows indexed by outer $i$-pairs. We claim that the three matrices
+\[
+  \mathsf G[\mathrm{out},\mathrm{inn}],\qquad\mathsf G[\mathrm{out},\mathcal I_0],\qquad\mathsf G[\mathrm{out},\mathcal I_1]
+\]
+have pairwise orthogonal column spaces, where $\mathrm{inn}$ is the set of inner $i$-pairs. First, all neighbors of an inner $i$-pair are outer. Otherwise a vertex of the inner $i$-pair would have a second neighbor in $I$, while its only neighbor in $I$ is its partner. Passing to the outer rows therefore does not change scalar products with the column of an inner $i$-pair. In particular, the first matrix has orthogonal nonzero columns and rank $a_i$. Second, consider an $i$-pair in $\mathcal I_0$ and one in $\mathcal I_1$ that have a common neighbor $\{y,y^i\}$. They are at distance two, and their vertices $w,w'$ in $I^{\circ}$ have opposite parities, so $w$ and $w'$ differ in bit $i$. The vertices $y$ and $y^i$ are adjacent to $w$ and to $w'$, in some order, hence outside $I$. Thus $\{y,y^i\}$ is outer, and again no scalar product changes. This proves the claim. It follows that
+\begin{equation}\label{eq:ranks}
+  \rk\mathsf G[\mathrm{out},\mathcal I_0]+\rk\mathsf G[\mathrm{out},\mathcal I_1]\le o_i-a_i .
+\end{equation}
+
+\step{Inserting the weights}
+For $\alpha\in\{0,1\}$ let $\mathsf C_\alpha$ be the matrix obtained from $\mathsf G[\mathrm{out},\mathcal I_\alpha]$ as follows. An outer $i$-pair and a vertex $w\in I^{\circ}$ determine a vertex $v$ on the outer $i$-pair, the one whose parity is opposite to that of $w$. If the outer $i$-pair is adjacent to the $i$-pair of $w$, then $v$ and $w$ are adjacent in $Q_n$. We multiply the entry by $\sqrt{\mathsf p^i_{vw}}$, and we replace the entire row by zero if $v\notin V(\Mout)$. Consider an entry with $v\in V(\Mout)$ and $v,w\in V(M_i)$. The edge $vw$ is free, because the partner of $v$ is outside $I$. It is therefore allowed for $i$, and by~\eqref{eq:scaling} the entry is, up to the sign in $\mathsf G$, a limit of $\exp(g_v^\nu/2)\exp(g_w^\nu/2)$. All other entries are zero. Hence $\mathsf C_\alpha$ is a limit of matrices obtained from $\mathsf G[\mathrm{out},\mathcal I_\alpha]$ by multiplying rows and columns by nonnegative numbers. Such matrices have at most the rank of $\mathsf G[\mathrm{out},\mathcal I_\alpha]$.
+
+For a real matrix $\mathsf C$ with $\mathsf S=\mathsf C\mathsf C^{\mathsf T}$ we have
+\begin{equation}\label{eq:ranktrace}
+  \tr\mathsf S-\tfrac14\tr(\mathsf S^2)\le\rk\mathsf C ,
+\end{equation}
+since $x-\frac14x^2\le1$ for every nonzero eigenvalue $x$ of $\mathsf S$. We apply this to the approximating matrices and pass to the limit on the left-hand side, which is a polynomial in the entries. With~\eqref{eq:ranks}, the sum over $\alpha$ of the left-hand sides for $\mathsf C_\alpha$ is at most $o_i-a_i$.
+
+It remains to evaluate the traces. In $\mathsf C=\mathsf C_\alpha$, the squares of the entries are values $\mathsf p^i_{vw}$, so they add up to at most one in every row and to $c^i_w$ in the column of $w$. The diagonal entries of $\mathsf S$ are at most one, so their squares contribute at most $\tr\mathsf S$ to $\tr(\mathsf S^2)$. For two distinct rows, expand the square of their scalar product. The mixed terms are nonpositive by the sign rule on squares. Hence
+\[
+  \tr(\mathsf S^2)\le\tr\mathsf S+\sum_w(c_w^i)^2-\sum_{v,w}(\mathsf p^i_{vw})^2 .
+\]
+Rows with $v\in O_i$ are the only ones that matter, since the ends of matching edges of direction $i$ are not in $V(M_i)$. Summing over $\alpha$, the traces $\tr\mathsf S$ add up to $\mathrm{tot}_i$, and we obtain
+\[
+  \tfrac34\mathrm{tot}_i-\tfrac14\sum_w(c_w^i)^2+\tfrac14\sum_{v,w}(\mathsf p^i_{vw})^2=\tfrac12\mathrm{tot}_i+\tfrac14\mathrm{conc}_i\le o_i-a_i .
+\]
+Now $2(o_i-a_i)=|O_i|+2(t_i-a_i)=|O_i|+2\gamma-2\dft$ by Lemma~\ref{lem:defects}, and hence
+\[
+  \tfrac12\mathrm{conc}_i\le(|O_i|-\mathrm{tot}_i)+2\gamma-2\dft\le2\gamma+2\dft .
+\]
+Summing over $i$ and using $\sum_i\dft\le2n\gamma$, we get $\sum_i\mathrm{conc}_i\le4n\gamma+8n\gamma=12n\gamma$.
+\end{proof}
+
+\subsection{A cap that respects both ends}\label{subsec:cap}
+The set $I$ was only needed for the analysis. We now define, without reference to $I$, a part $\Ycap$ of $\Ysc$ that satisfies the ratio condition. We look for numbers $\capn_v$ that are comparable with the degrees of $\Ycap$, and cap $\Ysc_{vw}$ at $\rho \capn_v\capn_w$.
+
+Start with $\capn_v=1$ for all $v$, and always let
+\begin{equation}\label{eq:cap}
+   \Ycap_{vw}=\min(\Ysc_{vw},\rho \capn_v\capn_w).
+\end{equation}
+As long as some vertex satisfies
+\begin{equation}\label{eq:halving}
+   \capn_v>2\max\{\rho^2,\deg_{\Ycap}(v)\},
+\end{equation}
+choose such a vertex, divide $\capn_v$ by two, and update $\Ycap$. Since $\deg_{\Ysc}\le1$, the inequalities
+\begin{equation}\label{eq:capinvariant}
+   \rho^2\le \capn_v\le1,\qquad\deg_{\Ycap}(v)\le \capn_v
+\end{equation}
+hold at the beginning, and they are preserved, because degrees can only decrease. The procedure therefore stops. Let $V_{\mathrm{red}}$ be the set of vertices whose value $\capn_v$ was \emph{reduced} at least once. At the other vertices the final degree of $\Ycap$ is at least $\frac12$. We have to understand how much weight is lost at the vertices of $V_{\mathrm{red}}$. The next lemma considers this from the point of view of a fixed neighbor $w$.
+
+\begin{lemma}[Weight above the cap]\label{lem:cap}
+Fix $w\in V$ and numbers $0\le m_v\le \Ysc_{vw}$, and let $\Sigma_1=\sum_vm_v>0$ and $\Sigma_2=\sum_vm_v^2$. Let $E$ be the set of all $v\in V_{\mathrm{red}}$ such that $m_v>\rho \capn_w$ immediately before the first reduction of $\capn_v$. Then
+\[
+   \sum_{v\in E}m_v\le\frac{3\Sigma_2}{\rho^2\Sigma_1} .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{First case: $\Sigma_2\le\frac14\rho^3\Sigma_1^2$.} We claim that $\capn_w\ge\frac12\Sigma_1$ at all times. This is true initially, as $\Sigma_1\le\deg_{\Ysc}(w)\le1$. As long as it is true, we have $\rho \capn_v\capn_w\ge\frac12\rho^3\Sigma_1$ for all $v$. Using $\min(m,\eps)\ge m-m^2/\eps$ we get
+\[
+  \deg_{\Ycap}(w)\ge\sum_v\min\bigl(m_v,\tfrac12\rho^3\Sigma_1\bigr)\ge\Sigma_1-\frac{2\Sigma_2}{\rho^3\Sigma_1}\ge\tfrac12\Sigma_1 .
+\]
+By~\eqref{eq:halving}, $\capn_w$ is reduced only if it is larger than $\Sigma_1$, and it then stays above $\frac12\Sigma_1$. This proves the claim. Every $m_v$ with $v\in E$ is thus larger than $\frac12\rho\Sigma_1$, and the sum of these $m_v$ is at most $2\Sigma_2/(\rho\Sigma_1)$.
+
+\emph{Second case: $\Sigma_2>\frac14\rho^3\Sigma_1^2$.} For $x>0$ let $E_x=\{v\in E:m_v\le x\}$. Suppose that $E_x\ne\emptyset$, and consider the moment just before the first reduction of some $\capn_v$ with $v\in E_x$. Then $\rho \capn_w<m_v\le x$, and all vertices of $E_x$ still have the value $1$. By~\eqref{eq:capinvariant},
+\[
+  \capn_w\ge\deg_{\Ycap}(w)\ge\sum_{v\in E_x}\min(m_v,\rho \capn_w)\ge\frac{\rho \capn_w}x\sum_{v\in E_x}m_v ,
+\]
+so $\sum_{v\in E_x}m_v\le x/\rho$. Expanding the square and ordering each product by its larger factor,
+\[
+  \Bigl(\sum_{v\in E}m_v\Bigr)^2\le2\sum_{v\in E}m_v\sum_{u\in E:\,m_u\le m_v}m_u\le\frac2\rho\sum_{v\in E}m_v^2\le\frac{2\Sigma_2}\rho .
+\]
+Hence $\sum_{v\in E}m_v\le\sqrt{2\Sigma_2/\rho}=\Sigma_2\sqrt{2/(\rho\Sigma_2)}<\sqrt8\,\Sigma_2/(\rho^2\Sigma_1)$.
+\end{proof}
+
+\begin{proposition}[Reduced vertices and slack]\label{prop:margin}
+Let $I$ be independent in $R$, and let $E$ be a set of vertices of $V_{\mathrm{red}}\setminus I$, each of which has at most $n/32$ free neighbors in $I$. Then $\gamma(I)\ge10^{-4}\rho^2|E|$.
+\end{proposition}
+
+\begin{proof}
+We follow the weight $\Ybg+\Ysc$ from $E$ to $I$ and split it into parts. We use the notation of Sections~\ref{subsec:columns} and~\ref{subsec:trace}, with $\gamma=\gamma(I)$.
+
+\step{Lower bound}
+The weight $\Ybg+\Ysc$ is exact, so it has degree at least one at each vertex of $E$ and total weight $\gamma$ outside $I$. Hence it sends at least $|E|-2\gamma$ from $E$ to $I$. We now remove some contributions.
+\begin{itemize}[leftmargin=2em]
+\item The background $\Ybg$. Since $U$ is independent, $\mathrm{un}_e+\mathrm{sq}_e\le1$, so $\Ybg_e\le\frac1{n-1}\le\frac4n$. As every vertex of $E$ has at most $n/32$ free neighbors in $I$, we lose at most $\frac18|E|$.
+\item The weight $\Ysc$ arriving in $V(\Min)$. By the proof of Lemma~\ref{lem:trace} it is at most $\frac2{A_n}\sum_i\dfi\le\frac{4n\gamma}{A_n}\le4\gamma$.
+\item In the weight $\Ysc_{vw}=\frac1{A_n}\sum_i\mathsf p^i_{vw}$ we keep only the directions $i$ with $v\in O_i\cap V(\Mout)$. Let $v\in E$ and $\mathsf p^i_{vw}>0$. If $v\notin O_i$, then $vv^i$ is free and $v^i\in I$, because $\mathsf p^i$ vanishes at $v$ if $vv^i\in M$. This holds for at most $n/32$ directions, and we lose at most $\frac{n}{32A_n}|E|\le\frac1{32}|E|$. If $v\in O_i\setminus V(\Mout)$, then $v$ is counted by $\dfu$, and we lose at most $\frac1{A_n}\sum_i\dfu\le2\gamma$.
+\end{itemize}
+Let $\mathsf p^{i,*}_{vw}=\mathsf p^i_{vw}$ if $v\in O_i\cap V(\Mout)$, and $\mathsf p^{i,*}_{vw}=0$ otherwise, and let $m_{vw}=\frac1{A_n}\sum_i\mathsf p^{i,*}_{vw}$ for $w\in I^{\circ}$. We have shown that
+\begin{equation}\label{eq:lowerB}
+  \sum_{v\in E,\,w\in I^{\circ}}m_{vw}\ge\bigl(1-\tfrac18-\tfrac1{32}\bigr)|E|-8\gamma .
+\end{equation}
+
+\step{Upper bound}
+Let $v\in E$, and look at the moment just before the first reduction of $\capn_v$. At this moment $\capn_v=1$ and $\deg_{\Ycap}(v)<\frac12$. The terms with $m_{vw}\le\rho \capn_w$ satisfy $m_{vw}\le \Ycap_{vw}$, so they add up to less than $\frac12$. We sum the other terms by their end $w$. For $w\in I^{\circ}$ let $\Sigma_1(w)=\sum_vm_{vw}$ and $\Sigma_2(w)=\sum_vm_{vw}^2$, where $v$ runs over all vertices. By Lemma~\ref{lem:cap} the remaining terms add up to at most
+\[
+  \sum_{w\in I^{\circ}}\frac{3\Sigma_2(w)}{\rho^2\Sigma_1(w)} .
+\]
+This is where Lemma~\ref{lem:trace} enters. By the Cauchy--Schwarz inequality with weights $c_w^i=\sum_v\mathsf p^{i,*}_{vw}$, whose sum over $i$ is $A_n\Sigma_1(w)$,
+\[
+  \frac{\Sigma_2(w)}{\Sigma_1(w)}\le\frac1{A_n}\sum_i\frac{\sum_v(\mathsf p^{i,*}_{vw})^2}{c_w^i}\le\frac1{A_n}\sum_i\Bigl(\sum_v(\mathsf p^{i,*}_{vw})^2+c_w^i(1-c_w^i)\Bigr),
+\]
+where terms with $c_w^i=0$ are omitted, and where the second inequality holds since $\sum_v(\mathsf p^{i,*}_{vw})^2\le(c_w^i)^2$. Summing over $w\in I^{\circ}$ we get at most $\frac1{A_n}\sum_i\mathrm{conc}_i\le12\gamma$. Altogether
+\[
+   \sum_{v\in E,\,w\in I^{\circ}}m_{vw}\le\tfrac12|E|+\frac{36\gamma}{\rho^2}.
+\]
+
+\step{Conclusion}
+Comparing with~\eqref{eq:lowerB}, and using $8\le2/\rho^2$, we get $\frac{11}{32}|E|\le8\gamma+36\gamma/\rho^2\le38\gamma/\rho^2$, which implies the assertion.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:reserve}}\label{subsec:reserveproof}
+At vertices that were never reduced, $\Ycap$ has degree at least $\frac12$. At the reduced vertices we add another small and well-spread weight. Proposition~\ref{prop:margin} guarantees that this does not violate exactness.
+
+Let $t=10^{-4}\rho^2$. We first treat the reduced vertices of one parity.
+
+\begin{lemma}[An additional emission]\label{lem:emission}
+For each parity there is an exact weight $y$ that contains a weight $z\le y$ with the following properties: $z_e\le32t/n$ for every edge $e$, and $z$ has degree $t$ at every vertex of $V_{\mathrm{red}}$ of this parity.
+\end{lemma}
+
+\begin{proof}
+Call the vertices of the given parity \emph{sources} and the others \emph{targets}. Split every source $v\in V_{\mathrm{red}}$ into two copies with the same neighbors as $v$ in $R$. The first copy has demand $b_v-t$ and no capacity bounds. The second copy has demand $t$, and every edge at it has capacity $32t/n$. We look for a weight that respects these capacities and meets the demands of all copies and all targets. Merging the copies then gives $y$, and the edges at the second copies give $z$.
+
+By the cut criterion (Lemma~\ref{lem:cut}) we have to check the following for every set $E$ of targets: the demand $b(E)$ is at most the amount that the sources can send to $E$. For $v$ a source let $k_v$ be the number of its free neighbors in $E$. A source with $k_v=0$ sends nothing. A source with $k_v>0$ can send everything, except that a second copy may be restricted to $\min(t,32tk_v/n)$. The condition is therefore
+\begin{equation}\label{eq:emissioncondition}
+  \sum_{v:\,k_v>0}b_v-\sum_{\substack{v\in V_{\mathrm{red}}\\k_v>0}}t\Bigl(1-\frac{32k_v}n\Bigr)_{\!+}\ge b(E),
+\end{equation}
+where the sums run over sources. Let $I$ consist of $E$ and of all sources with $k_v=0$. This set is independent in $R$, and $\gamma(I)=\sum_{v:\,k_v>0}b_v-b(E)$. The sources that contribute to the second sum in~\eqref{eq:emissioncondition} belong to $V_{\mathrm{red}}\setminus I$ and have fewer than $n/32$ free neighbors in $I$. By Proposition~\ref{prop:margin} there are at most $\gamma(I)/t$ of them, and~\eqref{eq:emissioncondition} follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reserve}]
+Let $y^0,z^0$ and $y^1,z^1$ be the weights of Lemma~\ref{lem:emission} for the two parities, and let $\capn_v$ and $\Ycap$ be the final values of the procedure in Section~\ref{subsec:cap}. Put
+\[
+  \Yfull=\tfrac13\bigl((\Ybg+\Ysc)+y^0+y^1\bigr),\qquad\Yres=\tfrac13\bigl(\Ycap+z^0+z^1\bigr).
+\]
+Then $\Yfull$ is exact, and $\Yres\le\Yfull$ since $\Ycap\le\Ysc$. Let $s_v=\deg_{\Yres}(v)$.
+
+We claim that $s_v\ge c_0\capn_v$. At the end of the procedure, $\capn_v\le2\max\{\rho^2,\deg_{\Ycap}(v)\}$. If $\capn_v>2\rho^2$, then $\deg_{\Ycap}(v)\ge\frac12\capn_v$, and hence $s_v\ge\frac16\capn_v$. If $\capn_v\le2\rho^2$, then $\capn_v\le\frac12$, which means that $v\in V_{\mathrm{red}}$, and $v$ receives degree $t$ from the emission for its parity. In this case $s_v\ge\frac t3=\frac{10^{-4}}3\rho^2\ge\frac{10^{-4}}6\capn_v$. This proves the claim, and with $\capn_v\ge\rho^2$ the first part of~\eqref{eq:reserve}.
+
+For the ratio, $\Ycap_{vw}\le\rho \capn_v\capn_w\le c_0^{-2}\rho\,s_vs_w$. The two emissions carry together at most $64t/n$ on an edge. Since $n\rho^3\ge1$, this is at most $64\cdot10^{-4}\rho^5\le64\cdot10^{-4}c_0^{-2}\rho\,s_vs_w$. Dividing the sum by three, the ratio of $\Yres$ is at most $\frac{1.01}3c_0^{-2}\rho\le2\cdot10^9\rho$.
+\end{proof}

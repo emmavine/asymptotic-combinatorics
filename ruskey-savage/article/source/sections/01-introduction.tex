@@ -1,0 +1,138 @@
+\section{Introduction}\label{sec:intro}
+
+Write down all bitstrings of length $n$ in a circle so that neighboring strings differ in exactly one bit. Such a list is called a cyclic binary Gray code. Now suppose that some transitions are imposed in advance: we are given disjoint pairs of strings, the two strings of a pair differing in one bit, and we ask that the members of each pair be neighbors in the list. Is there always such a list? For $n=3$ we can impose the three transitions drawn in red in Figure~\ref{fig:Q3}(a). They leave the strings $000$ and $111$ alone, and no further disjoint transition can be imposed, as these two strings differ in all three bits. Figure~\ref{fig:Q3}(b) shows a solution.
+
+The \emph{$n$-dimensional hypercube} $Q_n$ has vertex set $\{0,1\}^n$, two vertices being adjacent if they differ in exactly one bit. A cyclic Gray code is a \emph{Hamilton cycle} of $Q_n$, that is, a cycle through all vertices. A \emph{matching} is a set of pairwise disjoint edges. The question above is due to Ruskey and Savage~\cite{RS93}, and it is usually stated as a conjecture.
+
+\begin{conjecture}[Ruskey--Savage]
+Every matching of $Q_n$, $n\ge2$, is contained in a Hamilton cycle of $Q_n$.
+\end{conjecture}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\scriptsize}]
+\foreach \pic/\lab in {0/{(a) a maximal matching $M$},1/{(b) a Hamilton cycle containing $M$}}{
+\begin{scope}[xshift=\pic*5.6cm]
+\foreach \nm/\ang in {000/90,010/45,110/0,111/-45,011/-90,001/-135,101/180,100/135}{
+  \coordinate (v\nm) at (\ang:1.15);
+}
+\foreach \a/\b in {000/001,010/011,100/110,101/111,000/010,110/111,111/011,001/101,100/000}{\draw[cub] (v\a)--(v\b);}
+\foreach \a/\b in {100/101,010/110,001/011}{\draw[mat] (v\a)--(v\b);}
+\ifnum\pic=1
+  \foreach \a/\b in {100/000,000/010,110/111,111/011,001/101}{\draw[add] (v\a)--(v\b);}
+\fi
+\foreach \nm/\ang in {000/90,010/45,110/0,111/-45,011/-90,001/-135,101/180,100/135}{
+  \node at (\ang:1.55) {$\nm$};
+}
+\foreach \nm in {000,011,101,110}{\node[ev] at (v\nm) {};}
+\foreach \nm in {100,010,001,111}{\node[od] at (v\nm) {};}
+\node at (0,-2.05) {\small\lab};
+\end{scope}}
+\end{tikzpicture}
+\caption{The cube $Q_3$. The three red edges form a matching to which no edge can be added. The five blue edges complete it to a Hamilton cycle. White and black vertices have an even and an odd number of ones. White, black and red have this meaning in all figures.}
+\label{fig:Q3}
+\end{figure}
+
+We prove the conjecture in all sufficiently large dimensions.
+
+\begin{maintheorem}\label{thm:main}
+There is an integer $n_0$ such that, for every $n\ge n_0$, every matching of $Q_n$ is contained in a Hamilton cycle of $Q_n$.
+\end{maintheorem}
+
+The proof is given in full. It yields a finite value of $n_0$, but no useful one: the threshold is far beyond any dimension that could be treated by computer.
+The result therefore leaves finitely many dimensions undecided, and in those that are not covered by earlier work the conjecture remains open.
+
+\subsection{Why the problem is difficult, and what the proof adds}\label{subsec:difficulty}
+The conjecture asks for two things at once. Every vertex has to receive the right number of further edges, and the result has to be one cycle rather than several. The first requirement is a flow problem, and it has been solved: every matching of $Q_n$ is contained in a union of disjoint cycles that covers all vertices~\cite{Fin19}. The second one is a global condition, and the matching may leave very little room for it. Since the matching is arbitrary, there may be many free edges that no completion can use, because the vertices nearby need everything that their neighbors can give. Such edges cannot be set aside for later repairs, and we do not know in advance which ones they are. Moreover, the degrees of $Q_n$ are only logarithmic in the number of its vertices. A random choice that fails at a given vertex with probability $\exp(-n^c)$, where $c<1$, may still fail at many of the $2^n$ vertices, so that errors have to be prevented, or repaired, close to where they occur.
+
+Two ingredients of our proof are, to our knowledge, new in this context. The first one is a reserve of fractional weight that is spread thinly over the free edges and absorbs later errors. We show that such a reserve exists for every maximal matching. The obvious candidate may be concentrated on few edges, but a comparison of the ranks of certain signed matrices shows that this can only happen where the demands leave some slack, and there a second weight can be placed (Section~\ref{sec:reserve}). The second ingredient is the use of linear programming duality to locate the places where a cycle can close. The dual solution of a suitable program orders the vertices, and a cycle that closes too early requires a rare event at its highest and another one at its lowest place in this order (Sections~\ref{sec:ordering} and~\ref{sec:grid}). This makes it possible to select edges at random in such a way that almost no cycle closes, although every edge keeps its prescribed probability (Sections~\ref{sec:selection}--\ref{sec:selectionproof}).
+
+Other parts of the proof bring known ideas into new surroundings. The signed adjacency matrix of the cube is the one that also appears in Huang's proof of the sensitivity conjecture~\cite{Hua19}, and the fractional matchings to which we apply it come from matrix scaling in the spirit of Sinkhorn and Knopp~\cite{SK67}. In the last part of the proof, a random process removes the unwanted cycles. Its analysis follows Moser and Tardos~\cite{MT10}, and it relies on the erasure of loops from random walks, which goes back to Lawler~\cite{Law80}. Merging two cycles by exchanging opposite sides of a square is a familiar device. Finally, if almost all edges of one direction belong to the matching, we reduce the problem to Fink's theorem on perfect matchings~\cite{Fin07}.
+
+\subsection{Related work}\label{subsec:related}
+Gray codes with many kinds of additional constraints have been studied; see the surveys~\cite{Sav97,Mue23}. We recall what is known about the conjecture itself.
+
+\emph{Perfect matchings.} This case was singled out by Kreweras~\cite{Kre96} and settled by Fink~\cite{Fin07}, who proved more: the pairs that are imposed need not be edges of the cube, as long as they partition the vertex set. Versions with prescribed ends are studied in~\cite{GNS18,FH26,AAY26path,ABY26}.
+
+\emph{Small dimensions.} Fink~\cite{Fin07} notes that the conjecture holds for $n\le4$. Wang and Zhao~\cite{WZ18} proved it for $n=5$. For $n=6$, Ali, Ali and Yang~\cite{AAY25six} treat matchings with at most $20$ edges. Computer-assisted proofs for $n=6$ and $n=7$, and for matchings with at most six directions in any dimension, are announced in~\cite{MathRSIweb}. According to their authors, these proofs have not been reviewed externally. We have not checked them and do not use them.
+
+\emph{Few edges.} Dvo\v{r}\'ak~\cite{Dvo05} showed that a set of at most $2n-3$ edges of $Q_n$ is contained in a Hamilton cycle if and only if it forms disjoint paths. Wang and Zhang~\cite{WZ14} proved the conjecture for matchings with at most $2n-1$ edges. Larger linear bounds are proved in~\cite{WZ16,AAY26}, and a bound that is quadratic in $n$ in~\cite{DF19}.
+
+\emph{Few directions.} Fink and Hotmar~\cite{FH26} proved the conjecture for matchings whose edges use at most five directions. Earlier and related results under additional conditions are in~\cite{WW24,AYAPM25}.
+
+\emph{Weaker conclusions for all matchings.} Every matching of $Q_n$ is contained in a $2$-factor, that is, in a union of disjoint cycles covering all vertices. This was conjectured by Vandenbussche and West~\cite{VW13} and proved by Fink~\cite{Fin19}. Fink and M\"utze~\cite{FM25} proved that every matching is contained in a single cycle, which moreover visits at least two thirds of the vertices; see also~\cite{Dvo16}. The conjecture asks for both properties together: a single cycle, through all vertices.
+
+\emph{Few uncovered vertices.} A public repository of November 2026~\cite{NPM26}, which describes itself as preliminary, announces the following result. There are $0<\eps<1$ and $n_0$ such that, for $n\ge n_0$, every matching of $Q_n$ that leaves at most $2^{\,n-n^{1-\eps}}$ vertices of each parity uncovered is contained in a Hamilton cycle. The announcement comes with a formalization in Lean, which takes several published theorems as hypotheses. It predates the present paper. We have not reviewed its proof and do not use it. Theorem~\ref{thm:main} differs from it in that it puts no condition on the number of uncovered vertices. This matters even if the matching is first enlarged as much as possible. For instance, write $Q_n=Q_3\times Q_{n-3}$, take the matching of Figure~\ref{fig:Q3}(a) in the copies of $Q_3$ over the even vertices of $Q_{n-3}$, and a perfect matching in the other copies. No edge can be added, and one eighth of the vertices are uncovered.
+
+\emph{Complexity.} For arbitrary sets of disjoint paths in place of matchings, deciding whether a completion exists is NP-complete~\cite{LW26}. See also~\cite{FDGN17} for an overview of related extension problems.
+
+\subsection{The idea of the proof}\label{subsec:idea}
+We may add edges to the given matching as long as possible, so let $M$ be a \emph{maximal} matching. The edges outside $M$ are called \emph{free}. In a Hamilton cycle every vertex has degree two. A vertex covered by $M$ therefore needs one free edge, and an uncovered vertex needs two. By the $2$-factor theorem of Fink mentioned above, of which Remark~\ref{rem:twofactor} contains a short proof, free edges can always be chosen such that every vertex gets the right number. The outcome is a union of disjoint cycles, and the problem is to obtain a single one.
+
+\emph{A forest and a reserve.} We do not choose all edges at once, but split the missing degrees into two parts. One part is a weighted \emph{forest} $f$, from which we will select edges at random. The other part is a \emph{reserve}: a weight $Y$ on the free edges, spread so thinly that no single edge matters. Write $r_v$ for the total reserve at $v$. The invariant that we keep throughout is
+\begin{equation}\label{eq:spreadintro}
+   Y_{uv}\le\eta\,r_ur_v\qquad\text{for all free edges }uv,\text{ with a small }\eta .
+\end{equation}
+Why this product, and not just a bound on $Y_{uv}$? Suppose that after some decision the reserve must supply $d_v$ instead of $r_v$. The natural attempt is to replace $Y_{uv}$ by $Y_{uv}\frac{d_u}{r_u}\frac{d_v}{r_v}$. Dividing by $d_ud_v$ gives exactly the old ratio $Y_{uv}/(r_ur_v)$. Thus~\eqref{eq:spreadintro} survives even if some $d_v$ are tiny, whereas a bound on $Y_{uv}$ alone does not.
+
+\emph{An ordering that sees the cycles.} The splitting is the solution of a linear program. The dual solution attaches a number to every vertex, its \emph{rank}, and optimality turns into inequalities between ranks, which have the following consequence. Consider a cycle formed by $M$ and selected edges of the forest. Suppose for the moment that the rank goes up along every matching edge of this cycle, from the odd to the even end. (Along some matching edges it may stay the same or go down. The forest has almost no weight at the ends of these edges, and they are easy to control.) Among the selected edges of the cycle, look at one of highest rank and at one of lowest rank. Each of them touches an uncovered vertex that has received both of its edges. Hence we know where to look for a cycle that closes too early, namely at its two extremes in the ordering.
+
+\emph{Selecting, repairing, joining.} We select every edge of the forest with probability equal to its weight, and coordinate the choices at different ranks so that the two events that close a cycle almost never occur together. The few cycles that do close contain a vertex where they can be opened again. After the selection the reserve has to supply new degrees $d_v$, which depend on the random choices. By the max-flow min-cut theorem this can only fail because of a set of vertices that demands more than its surroundings can give; we show that every such set is close to a member of a small family that was tested beforehand. We arrive at disjoint paths that contain $M$ and cover all vertices, whose ends can still be joined in many ways. We join them such that every cycle passes through a connected system of squares prepared in advance. If two opposite sides of a square lie in different cycles, exchanging them for the other two sides merges these cycles (Figure~\ref{fig:exchange}), and repeating this leaves a single cycle.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,line cap=round,every node/.style={font=\footnotesize}]
+\foreach \s in {0,7.2}{
+  \begin{scope}[xshift=\s cm]
+  \draw[gray!70!black,line width=.9pt] (0,0) .. controls (-2.1,-.55) and (-2.1,1.9) .. (0,1.35);
+  \draw[gray!70!black,line width=.9pt] (1.55,0) .. controls (3.65,-.55) and (3.65,1.9) .. (1.55,1.35);
+  \draw[cub] (0,0) rectangle (1.55,1.35);
+  \end{scope}}
+\foreach \x in {0,1.55}{\draw[add] (\x,0)--(\x,1.35);}
+\foreach \y in {0,1.35}{\draw[add] (7.2,\y)--(8.75,\y);}
+\foreach \s in {0,7.2}{
+  \node[ev] at (\s,0) {}; \node[od] at (\s,1.35) {}; \node[od] at (\s+1.55,0) {}; \node[ev] at (\s+1.55,1.35) {};}
+\draw[arr] (3.75,.675)--(4.95,.675);
+\node at (.775,-.65) {two cycles};
+\node at (7.975,-.65) {one cycle};
+\end{tikzpicture}
+\caption{Exchanging two opposite sides of a square merges two cycles. The gray arcs are the parts of the cycles that do not change.}
+\label{fig:exchange}
+\end{figure}
+
+Two difficulties account for the length of the proof. First, the selection must avoid cycles \emph{without} changing the probability of any edge, since the reserve was computed for these probabilities. This forces us to correlate choices that are far apart. Second, the set that obstructs the flow is not known in advance. To control it, we need sums over large sets of vertices to be concentrated as sharply as if all choices were independent. The two requirements pull in opposite directions, and Sections~\ref{sec:selection}--\ref{sec:selectionproof} reconcile them.
+
+\subsection{Formal verification}
+Theorem~\ref{thm:main} has also been formalized in Lean~4 with Mathlib. The formal statement uses only Mathlib's notions of graph, matching and Hamilton cycle, and the proof depends on no axioms beyond the three standard ones.
+This is a second check of the written proof, but not an independent one, since the two were developed together. Details are given in Section~\ref{sec:formal}. The written proof is self-contained: it does not refer to the formalization at any point, and it does not use any computation. The only result on hypercubes that we use without proof is Fink's theorem on perfect matchings, in Section~\ref{sec:nearlyfull}. Apart from this, we rely on standard textbook facts.
+
+\subsection{How to read this paper}\label{subsec:reading}
+Section~\ref{sec:overview} explains the entire proof without technical details, beginning with a small example. Section~\ref{sec:cases} reduces Theorem~\ref{thm:main} to three theorems. The first of them, Theorem~\ref{thm:paths}, constructs the disjoint paths and occupies Part~I; Theorem~\ref{thm:joining} joins them and occupies Part~II. Theorem~\ref{thm:nearlyfull} deals with matchings that nearly fill one direction. Its proof, in Section~\ref{sec:nearlyfull}, is short and uses nothing else from the paper except the elementary Lemma~\ref{lem:iso}. Parts~I and~II are independent of each other: the only connection between them is the list of properties (P1)--(P4) in Definition~\ref{def:prepared}. Section~\ref{sec:tools} collects the tools used in both, and Figure~\ref{fig:structure} shows the dependencies.
+
+Within Part~I the random selection is isolated in the same way. Section~\ref{sec:selection} states what it achieves, Sections~\ref{sec:tree}--\ref{sec:selectionproof} prove it, and Sections~\ref{sec:flow}--\ref{sec:crossing} use only the statement. A reader who wants to see the idea only can stop after Section~\ref{sec:cases}, that is, after fourteen pages. The end of the proof can be read on its own: Section~\ref{sec:cases}, the statements of Section~\ref{sec:tools}, and Part~II make about 35 pages. On a first full reading we suggest to postpone Sections~\ref{sec:tree}--\ref{sec:selectionproof} and the appendices, which leaves about 90 pages.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=4mm and 7mm]
+\node[box] (cases) {\S\ref{sec:cases} three cases, Theorems~\ref{thm:paths}, \ref{thm:joining}, \ref{thm:nearlyfull} $\Rightarrow$ Theorem~\ref{thm:main}};
+\node[box,below=of cases] (tools) {\S\ref{sec:tools} tools};
+\node[box,below left=9mm and -3mm of tools,text width=5.6cm] (a) {\S\ref{sec:reserve} reserve $\to$ \S\ref{sec:ordering} ordering $\to$ \S\ref{sec:grid} grid};
+\node[box,below=of a,text width=5.6cm] (b) {\S\ref{sec:selection} selection: statement};
+\node[box,left=of b,text width=2.6cm] (b2) {\S\S\ref{sec:tree}--\ref{sec:selectionproof} selection: proof};
+\node[box,below=of b,text width=5.6cm] (c) {\S\ref{sec:flow} flow $\to$ \S\ref{sec:paths} paths $\to$ \S\ref{sec:crossing} two half-cubes};
+\node[box,right=16mm of a,text width=4.2cm] (d) {\S\ref{sec:levels} levels};
+\node[box,below=of d,text width=4.2cm] (e) {\S\ref{sec:circuits} local changes $\to$ \S\ref{sec:landmarks} landmarks};
+\node[box,below=of e,text width=4.2cm] (f) {\S\ref{sec:merging} merging the cycles};
+\node[box,right=12mm of tools] (nf) {\S\ref{sec:nearlyfull} Theorem~\ref{thm:nearlyfull}};
+\draw[arr] (tools)--(a); \draw[arr] (tools)--(d);
+\draw[arr] (a)--(b); \draw[arr] (b2)--(b); \draw[arr] (b)--(c);
+\draw[arr] (d)--(e); \draw[arr] (e)--(f);
+\node[font=\footnotesize\itshape,below=1.5mm of c] {Part I: Theorem \ref{thm:paths}};
+\node[font=\footnotesize\itshape,below=1.5mm of f] {Part II: Theorem \ref{thm:joining}};
+\end{tikzpicture}
+\caption{Structure of the proof. The two columns and Section~\ref{sec:nearlyfull} can be read independently of each other.}
+\label{fig:structure}
+\end{figure}
+
+\subsection{Notation}\label{subsec:notation}
+The notation that is used across sections is listed in Table~\ref{tab:notation} on page~\pageref{tab:notation}. Every symbol is introduced where it is first needed, and all other notation is local to a section or to a proof. Logarithms are natural unless a base is indicated. The letters $a,B,C$, with or without indices, denote exponents or constants: ratios are at most $n^{-a}$, and weights are at least $n^{-B}$ where they are positive.

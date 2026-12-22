@@ -1,0 +1,210 @@
+\section{An ordering of the vertices}\label{sec:ordering}
+
+We now split the missing degrees between a forest and a reserve. The forest will be rounded to entire edges later. The way in which we split has a second purpose: it produces an ordering of the vertices that is compatible with all free edges, and this ordering will show us where a cycle can close.
+
+\emph{What we want.} Weights $f$ and $Y$ on $R$ with $\deg_f+\deg_Y=b$, such that $f$ is supported on a forest and $Y$ is spread, and a \emph{rank} $k(v)$ for every vertex, such that $k$ is constant along the edges of $f$ and monotone, from odd to even, along \emph{all} free edges. Along matching edges we would like $k$ to increase from the odd to the even end. Then a cycle cannot stay on one rank.
+
+\emph{Where the ordering comes from.} It is not constructed by hand, but is the dual solution of a linear program that puts as much weight as possible into the reserve at the covered vertices. The rank of $v$ is, up to its sign, the multiplier of the degree condition at $v$, and every inequality between ranks is an optimality condition for one variable of the program.
+
+\emph{The difficulty.} To make the ranks increase along matching edges, the program needs a variable $z_e$ for every matching edge $e$, which measures how much degree is moved from the forest to the reserve at both ends of $e$. Moving degree in this way requires additional weight on free edges, which we obtain by \emph{activating} squares. The amount to be activated must coincide with the solution of the program, which in turn depends on this amount. A fixed point argument resolves this circularity.
+
+We fix
+\begin{equation}\label{eq:tau}
+  \tau=n^{-1/1000},\qquad\mu=1-\tau,\qquad\rho=\tau^2,
+\end{equation}
+and let $0\le\Yres\le\Yfull$ be the weights of Theorem~\ref{thm:reserve} for this $\rho$, with $s_v=\deg_{\Yres}(v)$. Throughout this section $n$ is large.
+
+\subsection{Activating squares}\label{subsec:activating}
+Let $e=aa'$ be a matching edge. Let $m_e$ be the number of directions $j$, other than that of $e$, such that the translate $e^j=a^ja'^j$ is free. For such a direction, $e$ and $e^j$ are opposite sides of a square whose other two sides are free as well (Figure~\ref{fig:activation}). If we subtract $t$ from the weight of $e^j$ and add $t$ to each of these two sides, then the degrees at $a$ and $a'$ increase by $t$, and all other degrees stay the same. We say that the square is activated by $t$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\draw[mat] (0,1.4)--node[above]{$e\in M$}(2.6,1.4);
+\draw[add,dashed] (0,0)--node[below]{$-t$}(2.6,0);
+\draw[add] (0,1.4)--node[left]{$+t$}(0,0);
+\draw[add] (2.6,1.4)--node[right]{$+t$}(2.6,0);
+\node[ev] at (0,1.4) {}; \node[od] at (2.6,1.4) {}; \node[od] at (0,0) {}; \node[ev] at (2.6,0) {};
+\node[above left] at (0,1.4) {$a$}; \node[above right] at (2.6,1.4) {$a'$};
+\node[below left] at (0,0) {$a^j$}; \node[below right] at (2.6,0) {$a'^j$};
+\end{tikzpicture}
+\caption{Activating a square. The degree increases by $t$ at $a$ and $a'$ only.}
+\label{fig:activation}
+\end{figure}
+
+Recall from~\eqref{eq:reference} the weights $\Ybg$ and $\Ytr$, whose sum is exact. The weight $\Ytr$ consists of units $1/A_n$ on the free translates of matching edges, so it contains one unit for each of the $m_e$ squares at $e$. Put $\bar\alpha_e=m_e/A_n$. For a vector $\alpha=(\alpha_e)_{e\in M}$ with $0\le\alpha_e\le \bar\alpha_e$, activate each of the $m_e$ squares at $e$ by $\alpha_e/m_e$, for all $e$: subtract from $\Ytr$ and add to $\Ybg$. Nothing happens if $m_e=0$. Let $\Ytr(\alpha)$ and $\Ybg(\alpha)$ be the resulting weights; thus $\Ytr(0)=\Ytr$ and $\Ybg(0)=\Ybg$. We read a vector indexed by $M$ also as a function on vertices: $\alpha_v=\alpha_e$ if $v\in e$, and $\alpha_v=0$ if $v\in U$.
+
+\begin{lemma}\label{lem:activation}
+For all $\alpha$ as above and $n\ge4$,
+\begin{align}
+ &\Ytr(\alpha)\ge0,\qquad \frac2{n^2}\le \Ybg_g(\alpha)\le\frac4n\ \ (g\in R),\qquad\deg_{\Ytr(\alpha)}+\deg_{\Ybg(\alpha)}=b+\alpha,\label{eq:act1}\\
+ &\deg_{\Ybg(\alpha)}\ge\deg_{\Ybg(0)}+\alpha,\qquad\deg_{\Ybg(0)}(v)\ge1-\bar\alpha_v\ (v\in V).\label{eq:act2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The amount subtracted for each square is $\alpha_e/m_e\le1/A_n$, so $\Ytr(\alpha)\ge0$. An edge $g$ is a side of at most one activated square for each of its two ends, so $\Ybg_g(\alpha)\le \Ybg_g(0)+2/A_n$. As $\mathrm{un}_g+\mathrm{sq}_g\le1$, we have $\frac2{n(n-1)}\le \Ybg_g(0)\le\frac1{n-1}$, and the bounds on $\Ybg_g(\alpha)$ follow. The statements on the degrees are clear from the description of an activation, except the last one. For $v\in U$ we have $\bar\alpha_v=0$ and $\deg_{\Ytr}(v)=n/A_n\le1$, so $\deg_{\Ybg}(v)\ge1$. Let $v$ be covered by $e\in M$. By the proof of Lemma~\ref{lem:reference}, $v$ is covered by $M_i$ only if the translate of $e$ in direction $i$ is free. So $\deg_{\Ytr}(v)\le m_e/A_n=\bar\alpha_v$ and $\deg_{\Ybg}(v)\ge1-\bar\alpha_v$.
+\end{proof}
+
+\subsection{The linear program}\label{subsec:program}
+Given $\alpha$, consider the following program. The variables are a number $z_e$ for every $e\in M$ and two weights $f$, $\Yhold$ on $R$.
+\begin{equation}\label{eq:program}
+\begin{aligned}
+ \text{maximize}\quad&\sum_{e\in M}z_e\\
+ \text{subject to}\quad&0\le z\le\mu\bar\alpha,\qquad f\ge0,\qquad0\le \Yhold\le\tau \Yres,\\
+ &\deg_f+\deg_{\Yhold}+z=\deg_{\mu \Ytr(\alpha)+\tau \Yfull},\\
+ &\deg_{\Yhold}+z+\mu\deg_{\Ybg(0)}\ge\tau s .
+\end{aligned}
+\end{equation}
+The conditions on degrees are required at every vertex. Here $f$ is the future forest, and $\Yhold$ is the part of $\tau \Yres$ that is held back for the reserve. \emph{There is no upper bound on the individual values of $f$}; this will be essential. The last condition ensures that the reserve does not become too small. The program is feasible: take $z=0$, $\Yhold=\tau \Yres$ and $f=\mu \Ytr(\alpha)+\tau(\Yfull-\Yres)$. All variables are bounded, so there is an optimal solution.
+
+What do we want to do with a solution? The reserve is going to be $Y=\mu \Ybg(\alpha)+\Yhold$. Using~\eqref{eq:act1} and $\deg_{\Yfull}=b$, we compute
+\begin{equation}\label{eq:sumdegrees}
+  \deg_f+\deg_Y=\deg_{\mu \Ytr(\alpha)+\tau \Yfull}-z+\mu\deg_{\Ybg(\alpha)}=\mu(b+\alpha)+\tau b-z=b+\mu\alpha-z .
+\end{equation}
+This equals $b$ if and only if $z=\mu\alpha$. In words, the degree created by activating squares must be exactly the degree that the program takes away from $f$ and $\Yhold$. We show that such an $\alpha$ exists.
+
+\begin{lemma}[A consistent optimum]\label{lem:optimum}
+There are a vector $\alpha$ with $0\le\alpha\le\bar\alpha$ and an optimal solution $(z,f,\Yhold)$ of the program~\eqref{eq:program} for this $\alpha$ such that $z=\mu\alpha$ and the support of $f$ is a forest.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal K(\alpha)$ be the set of feasible points. It is convex and compact, and it contains the point $u_0(\alpha)=(0,\,\mu \Ytr(\alpha)+\tau(\Yfull-\Yres),\,\tau \Yres)$.
+
+\step{Feasible points can be followed}
+Let $\alpha_\nu\to\alpha$ and $u=(z,f,\Yhold)\in\mathcal K(\alpha)$. We construct $u_\nu\in\mathcal K(\alpha_\nu)$ with $u_\nu\to u$. As $\Ytr(\cdot)$ is continuous and nonnegative, there are $t_\nu\in[0,1]$ with $t_\nu\to1$ and $\Ytr(\alpha_\nu)\ge t_\nu \Ytr(\alpha)$. Let
+\[
+  u_\nu=t_\nu u+(1-t_\nu)u_0(\alpha)+\bigl(0,\ \mu(\Ytr(\alpha_\nu)-\Ytr(\alpha)),\ 0\bigr).
+\]
+All conditions are clearly satisfied, except possibly the sign of the second component. The latter equals
+\[
+ t_\nu f+(1-t_\nu)\tau(\Yfull-\Yres)+\mu\bigl(\Ytr(\alpha_\nu)-t_\nu \Ytr(\alpha)\bigr)\ge0 .
+\]
+
+\step{A strictly concave objective}
+For $0\le\eps\le1$ let $\Phi_\eps=\sum_ez_e-\eps\sum_ez_e^2$. Suppose that $\eps_\nu\to\eps$ and $\alpha_\nu\to\alpha$, and that points $w_\nu$ maximizing $\Phi_{\eps_\nu}$ on $\mathcal K(\alpha_\nu)$ converge to $w$. Then $w$ maximizes $\Phi_\eps$ on $\mathcal K(\alpha)$. Indeed, for every $u\in\mathcal K(\alpha)$ the points $u_\nu$ just constructed satisfy $\Phi_{\eps_\nu}(w_\nu)\ge\Phi_{\eps_\nu}(u_\nu)$, and we can pass to the limit.
+
+Let $\eps>0$. Since $\Phi_\eps$ is strictly concave in $z$, all its maximizers on $\mathcal K(\alpha)$ have the same first component $z_\eps(\alpha)$. By the preceding paragraph and compactness, $z_\eps$ is a continuous function of $\alpha$.
+
+\step{The fixed point}
+The map $\alpha\mapsto z_\eps(\alpha)/\mu$ is a continuous map from the box $\prod_e[0,\bar\alpha_e]$ to itself. By Brouwer's theorem it has a fixed point $\alpha_\eps$, so $z_\eps(\alpha_\eps)=\mu\alpha_\eps$. Let $\eps\to0$ along a sequence for which $\alpha_\eps$ and an associated maximizer converge. By the second step the limit $(z,f,\Yhold)$ is optimal for the program with the limit $\alpha$, and $z=\mu\alpha$.
+
+\step{The forest}
+Keep $z$ and $\Yhold$. If the support of $f$ contains a cycle, then this cycle has even length. Add and subtract alternately along it the smallest of the values from which we subtract. This changes neither the degrees of $f$ nor its sign, and at least one edge leaves the support. The solution therefore stays optimal, and after finitely many repetitions the support is a forest.
+\end{proof}
+
+From now on $\alpha$ and $(z,f,\Yhold)$ are as in Lemma~\ref{lem:optimum}. We put
+\[
+   Y^{(0)}=\mu \Ybg(\alpha)+\Yhold,\qquad r^{(0)}=\deg_{Y^{(0)}} .
+\]
+By~\eqref{eq:sumdegrees}, $\deg_f+r^{(0)}=b$. Moreover $z=\mu\alpha$, the last condition in~\eqref{eq:program} and~\eqref{eq:act2} give
+\begin{equation}\label{eq:rzero}
+  r^{(0)}\ge\deg_{\Yhold}+z+\mu\deg_{\Ybg(0)}\ge\tau s\ge c_0\tau^5,\qquad r^{(0)}\ge\mu(1-\bar\alpha+\alpha).
+\end{equation}
+
+A matching edge $e$ is \emph{saturated} if $\alpha_e=\bar\alpha_e$, that is, if $z_e$ has its maximal value $\mu \bar\alpha_e$. This includes the case $\bar\alpha_e=0$. Saturation has two consequences.
+
+\begin{lemma}\label{lem:saturated}
+The following holds for every vertex $v$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $v$ is an end of a saturated edge, then $\deg_f(v)\le\tau$. If $v\in U$, then $\deg_f(v)\le1+\tau$. In both cases $r^{(0)}_v\ge\mu$.
+\item At these vertices the last condition in~\eqref{eq:program} holds with strict inequality.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In both cases $\alpha_v=\bar\alpha_v$, so $r^{(0)}_v\ge\mu$ by~\eqref{eq:rzero}, and $\deg_f(v)=b_v-r^{(0)}_v\le b_v-1+\tau$. This is (i). For (ii), $z_v=\mu \bar\alpha_v$ and~\eqref{eq:act2} give $z_v+\mu\deg_{\Ybg(0)}(v)\ge\mu$. On the other hand $s_v\le\deg_{\Yfull}(v)=b_v\le2$, so $\tau s_v\le2\tau<\mu$ for $\tau<\frac13$.
+\end{proof}
+
+\subsection{Reading the ranks from the multipliers}\label{subsec:ranks}
+At an optimum, no shift of weight increases the objective. This is certified by multipliers, one for each constraint. We use the following standard fact, which is proved in Appendix~\ref{app:multipliers}.
+
+\begin{lemma}[Multipliers]\label{lem:multipliers}
+Let $x_*$ maximize $\ip cx$ over all $x\in\R^{D}$ with $\ip{a_j}x=\beta_j$ for $j\in I_0$ and $\ip{a_j}x\le\beta_j$ for $j\in I_1$, where $I_0$ and $I_1$ are finite. Then there are real numbers $y_j$ with
+\[
+  c=\sum_{j\in I_0\cup I_1}y_ja_j,\qquad y_j\ge0\ (j\in I_1),\qquad y_j=0\ \text{ if }j\in I_1\text{ and }\ip{a_j}{x_*}<\beta_j .
+\]
+\end{lemma}
+
+For a matching edge $e$ we denote its even end by $e^+$ and its odd end by $e^-$. For a vertex $v$ let $v^*=M(v)$ if $v$ is an end of an unsaturated matching edge, and $v^*=v$ if $v$ is uncovered or an end of a saturated edge.
+
+\begin{proposition}[Ranks]\label{prop:ranks}
+There is a function $k:V\to\R$ with the following properties, for every free edge $uv$ with $u$ even and $v$ odd, and every matching edge $e$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $k(v)\le k(u)$, with equality if $f_{uv}>0$. In particular $k$ is constant on the components of the support of $f$.
+\item If $e$ is not saturated, then $k(e^-)+1\le k(e^+)$.
+\item If $\Yhold_{uv}>0$, then $k(u^*)+\nu\le k(v^*)$, where $\nu\in\{0,1,2\}$ is the number of ends of $uv$ that lie on unsaturated matching edges.
+\end{enumerate}
+\end{proposition}
+
+Property (iii) says that along an edge which is actually used by $\Yhold$, the inequality of (i) is reversed after replacing unsaturated ends by their partners. It will tell us what happens when an edge of the reserve closes a path (Lemma~\ref{lem:extremes}).
+
+\begin{proof}
+Apply Lemma~\ref{lem:multipliers} to the program~\eqref{eq:program}, with $\alpha$ fixed, at the optimum of Lemma~\ref{lem:optimum}. Denote the multiplier of the degree equation at $v$ by $\sigma_vk(v)$. Denote by $\upsilon_v\ge0$ the multiplier of the last condition at $v$, written as $-\deg_{\Yhold}(v)-z_v\le\mu\deg_{\Ybg(0)}(v)-\tau s_v$. By Lemma~\ref{lem:saturated}(ii),
+\begin{equation}\label{eq:upsilon}
+  \upsilon_v=0\quad\text{if $v$ is uncovered or an end of a saturated edge.}
+\end{equation}
+The simple bounds on $z$, $f$, $\Yhold$ also have nonnegative multipliers, which vanish if the bound is not attained. We now compare the coefficients of each variable, as summarized in the following table. Recall that $\sigma_u=1$ and $\sigma_v=-1$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Variable & Bounds in the program & Result\\
+\midrule
+$f_{uv}$ & $f_{uv}\ge0$ only & (i)\\
+$z_e$, $e$ not saturated & $0\le z_e$; upper bound not attained & (ii)\\
+$\Yhold_{uv}>0$ & $\Yhold_{uv}\le\tau\Yres_{uv}$; lower bound not attained & (iii)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The variable $f_{uv}$.} Its only bound is $f_{uv}\ge0$. If $\varphi\ge0$ is the multiplier of this bound, then $0=k(u)-k(v)-\varphi$, which is (i), as $\varphi=0$ if $f_{uv}>0$. If we had imposed an upper bound on $f_{uv}$, we would obtain the opposite inequality wherever this bound is attained.
+
+\emph{The variable $z_e$.} Let $e$ be unsaturated. Then the upper bound of $z_e=\mu\alpha_e$ is not attained, and only the bound $z_e\ge0$ may have a positive multiplier. Hence
+\begin{equation}\label{eq:unsaturated}
+  k(e^+)\ge k(e^-)+1+\upsilon_{e^+}+\upsilon_{e^-},
+\end{equation}
+which contains (ii). The $1$ is the coefficient of $z_e$ in the objective.
+
+\emph{The variable $\Yhold_{uv}$, if $\Yhold_{uv}>0$.} Only the upper bound may have a positive multiplier, so $k(u)-k(v)\le\upsilon_u+\upsilon_v$. If $v$ lies on an unsaturated edge, then~\eqref{eq:unsaturated} gives $k(v^*)\ge k(v)+1+\upsilon_v$. Otherwise $v^*=v$ and $\upsilon_v=0$ by~\eqref{eq:upsilon}. In the same way, $k(u^*)\le k(u)-1-\upsilon_u$, or $u^*=u$ and $\upsilon_u=0$. Adding up,
+\[
+  k(v^*)-k(u^*)\ge k(v)-k(u)+\upsilon_u+\upsilon_v+\nu\ge\nu .\qedhere
+\]
+\end{proof}
+
+Only the order of the ranks will be used, not their values. We also use the word \emph{rank} for the set of vertices on which $k$ takes a given value.
+
+\subsection{Flat and descending matching edges}\label{subsec:level}
+By Proposition~\ref{prop:ranks}(ii) the rank increases from $e^-$ to $e^+$ along unsaturated matching edges. For saturated ones this may fail in two ways. A matching edge $e$ is \emph{flat} if $k(e^-)=k(e^+)$, and \emph{descending} if $k(e^-)>k(e^+)$. We write
+\[
+  \Mlev=\{\text{flat matching edges}\},\qquad S=\{\text{ends of descending matching edges}\}.
+\]
+All these edges are saturated, so $\deg_f\le\tau$ at their ends, by Lemma~\ref{lem:saturated}.
+
+We make one last change. Move from $f$ to the reserve all edges of the support of $f$ that join two vertices of $V(\Mlev)$, or a vertex of $V(\Mlev)$ and a vertex of $U$. Let $\Ymov$ be the weight formed by these edges, with their values in $f$. We keep the ranks, and denote the remaining part of $f$ again by $f$. The \emph{reserve} is now
+\begin{equation}\label{eq:reserveY}
+  Y=\mu \Ybg(\alpha)+\Yhold+\Ymov,\qquad r=\deg_Y,\qquad\cB=\supp(\Yhold)\cup\supp(\Ymov).
+\end{equation}
+The set $\cB$ consists of the edges on which $Y$ may be larger than $4/n$. The next proposition collects what we need from this section.
+
+\begin{proposition}[Forest, reserve and ranks]\label{prop:ordering}
+For $n$ large, the weights $f$ and $Y$ and the function $k$ have the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\deg_f+r=b$, $r\ge c_0\tau^5$, and $Y_e\ge n^{-3}$ for every free edge $e$.
+\item $\eta(Y)=O(\tau)$. For $uv\in R\setminus\cB$ we even have $Y_{uv}\le O\bigl(\frac1{n\tau^{10}}\bigr)r_ur_v$.
+\item The support of $f$ is a forest, and $k$ is constant on its components. No edge of $f$ joins two vertices of $V(\Mlev)$, or a vertex of $V(\Mlev)$ and a vertex of $U$.
+\item $\deg_f\le1+\tau$ on $U$, and $\deg_f\le\tau$ on $S\cup V(\Mlev)$.
+\item For every free edge $uv$ with $u$ even and $v$ odd, $k(v)\le k(u)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Moving $\Ymov$ increases $r$ and decreases $\deg_f$ by the same amount, so that (i) follows from~\eqref{eq:rzero} and~\eqref{eq:act1}, as $\mu\cdot2/n^2\ge n^{-3}$. Parts (iii), (iv) and (v) follow from Lemma~\ref{lem:saturated}, Proposition~\ref{prop:ranks} and the definition of $\Ymov$.
+
+For (ii) we consider the three parts of $Y$ separately. By~\eqref{eq:act1} and (i), $\mu \Ybg_{uv}(\alpha)\le\frac4n\le\frac{4}{c_0^2n\tau^{10}}r_ur_v$. By~\eqref{eq:reserve} and~\eqref{eq:rzero},
+\[
+  \Yhold_{uv}\le\tau \Yres_{uv}\le C_0\tau\rho\,s_us_v\le C_0\frac\rho\tau\,r_ur_v=C_0\tau\,r_ur_v .
+\]
+Finally, let $uv$ be an edge of $\Ymov$. One of its ends lies on a flat edge, so $\Ymov_{uv}\le\tau$. Both ends are uncovered or on saturated edges, so $r_u,r_v\ge\mu$ by Lemma~\ref{lem:saturated}. Hence $\Ymov_{uv}\le\tau\mu^{-2}r_ur_v$. The assertion follows, as $\frac1{n\tau^{10}}=n^{-99/100}=O(\tau)$.
+\end{proof}
+
+At an end $v$ of a descending edge we have $\deg_f(v)\le\tau$. After the next section, $v$ will be isolated in the forest or have a single edge of the smallest possible weight, which makes it easy to control.

@@ -1,0 +1,169 @@
+\section{Levels}\label{sec:levels}
+
+Part~II proves Theorem~\ref{thm:joining}. We start from an $(a,B,C)$-prepared linear forest $\cP$ and use nothing else from Part~I. We have to join the ends of its paths by available links, one link at each end, so that a single cycle results.
+
+A perfect matching of the ends by available links exists, since the weight in (P1) can be rounded. It produces several cycles. In Section~\ref{sec:merging} we will impose certain links in advance and merge all cycles that contain an imposed link. The main task, solved in Section~\ref{sec:landmarks}, is to choose the other links such that no cycle avoids the imposed ones. This is done by many local changes of the matching, and two changes that take place close to each other on the same cycle might interfere. To separate them, we arrange the paths in \emph{levels}, numbered cyclically, and use only links from one level to the next. Then changes in different levels concern different links.
+
+Part~II has four sections. In this section we construct the levels, and show that a walk along links reaches one of any two suitable targets. Section~\ref{sec:circuits} introduces the local changes, for a single level. Section~\ref{sec:landmarks} uses them to force every cycle through an imposed link. Section~\ref{sec:merging} chooses the imposed links and merges the cycles.
+
+The number $k$ of levels is a constant that has to be large in terms of the exponents describing the spread and the connectivity of the links. Throughout this section we therefore make sure that these exponents do not depend on $k$.
+
+\subsection{Orientations, levels, sectors}\label{subsec:sectors}
+We orient every path $x$ of $\cP$. One of its ends becomes its \emph{entry}, the other one its \emph{exit}. We also assign to $x$ a level in $\Z/k\Z$. The \emph{role} of an end consists of the level of its path and of the information whether it is the entry or the exit. Recall that the type of an end is its region together with its parity. There are two or four types. For a type $\ty$ let $\bar \ty$ be the type of the same region and the opposite parity. Every available link joins ends of types $\ty$ and $\bar \ty$ for some $\ty$.
+
+The \emph{sector} $(i,\ty)$ consists of the exits of type $\ty$ in level $i$, of the entries of type $\bar \ty$ in level $i+1$, and of the available links between them. In short: the type of an end is given (region and parity), while its role is chosen (level, and entry or exit). We will use links in sectors only. A cycle then runs through the levels $i,i+1,i+2,\dots$ in cyclic order (Figure~\ref{fig:levels}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \x/\n in {0/{level $i$},3.2/{level $i+1$},6.4/{level $i+2$}}{
+  \fill[gray!10,rounded corners=4pt] (\x-.25,-.45) rectangle (\x+1.65,2.65);
+  \node at (\x+.7,-.75) {\n};
+  \foreach \y in {0,.75,1.5,2.25}{\draw[gray!70!black,line width=.9pt,-{Latex[length=1.6mm]}] (\x,\y) .. controls (\x+.45,\y+.25) and (\x+.95,\y-.25) .. (\x+1.35,\y);}
+}
+\foreach \x in {0,3.2}{
+  \foreach \a/\b in {0/.75,.75/0,1.5/2.25,2.25/1.5}{\draw[blue!70!black,line width=.6pt] (\x+1.4,\a)--(\x+3.2,\b);}
+  \foreach \a/\b in {0/0,.75/.75,1.5/1.5,2.25/2.25}{\draw[blue!70!black,line width=.3pt,opacity=.45] (\x+1.4,\a)--(\x+3.2,\b);}}
+\node[align=center] at (2.45,2.95) {two sectors};
+\draw[decorate,decoration={brace,amplitude=4pt}] (1.5,2.55)--(3.1,2.55);
+\end{tikzpicture}
+\caption{Oriented paths (gray arrows) arranged in levels. Links in sectors (blue) lead from the exits of one level to the entries of the next. Every sector uses one type of exits only. The picture shows two types, so there are two sectors between consecutive levels.}
+\label{fig:levels}
+\end{figure}
+
+A \emph{square of links} consists of four available links between ends of four different paths, whose vertices form a $4$-cycle of $Q_n$.
+
+\begin{theorem}[Levels]\label{thm:levels}
+For all $a_0,B_0',C_0'>0$ there are constants $a>0$ and $B,C\ge1$ such that the following holds for every integer $k\ge3$ and all $n\ge n(a_0,B_0',C_0',k)$. Let $\cP$ be an $(a_0,B_0',C_0')$-prepared linear forest in $Q_n$. After imposing a number of links that is bounded in terms of $k$, the paths of the new linear forest can be oriented and distributed over $k$ levels, and available links can be chosen, such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every level contains $l$ entries and $l$ exits of each parity, where $Nn^{-C}\le l\le N$. For all types $\ty,\ty'$ of opposite parities, every level contains at least $ln^{-C}$ paths with entry of type $\ty$ and exit of type $\ty'$;
+\item in every sector there is a bistochastic weight on its available links, with values at most $n^{-a}$ and spectral gap at least $n^{-B}$;
+\item for every end $e$ and for every choice of three roles there is a square of links that contains $e$, such that the two neighbors of $e$ in the square and the opposite end have these roles, in this order. The links of the square need not belong to sectors.
+\end{enumerate}
+The exponents $a,B,C$ do not depend on $k$.
+\end{theorem}
+
+The construction is random. If we simply gave every path a random orientation and a random level, then the numbers of entries and exits in a sector would agree only approximately. We therefore permute roles inside small groups of paths of the same kind, so that all numbers are exact in every state.
+
+\begin{proof}[Proof of Theorem~\ref{thm:levels}]
+Throughout the proof $n$ is large in terms of $k$ and of the given exponents.
+
+\step{Making the numbers divisible}
+In every region, the numbers of even and of odd ends are equal by (P1). We impose fewer than $2k$ links in every region such that this number becomes a multiple of $2k$. As every end has at least $n^{a_0}$ available links, we can choose these links between paths that have not been used before. We remove the link between the two ends of a new path, if there is one. If a trivial path at $v$ is used, one of its two ends disappears, and the other end at $v$ remains, with all its links.
+
+\step{Groups of paths of the same type}
+The type of a path is the unordered pair of the types of its ends; there are at most ten possibilities. Divide the paths of each type arbitrarily into \emph{groups} of $6k$ paths. Fewer than $6k$ paths of each type are left over. In a group of paths of type $\{\ty,\ty'\}$, call one end of each path, of type $\ty$, its first end, and the other one its second end.
+
+A group has $6k$ \emph{places}. A place consists of an orientation (the first end is the entry, or the first end is the exit), a level, and a number in $\{1,2,3\}$. There are thus three places for each role, which allows us to prescribe the same role three times within one group. The \emph{state} of the group is a uniformly random bijection from its paths to its places. It determines the roles of all ends. In every state, each level receives three paths of the group in each orientation. We note three probabilities:
+\begin{itemize}[leftmargin=2em]
+\item an end has a given role with probability $\frac3{6k}=\frac1{2k}$;
+\item two ends of different paths of the group have two given roles in different levels with probability $\frac9{6k(6k-1)}$;
+\item at most three ends of different paths, in one or several groups, have given roles with probability at least $\frac1{36k^3}$. Indeed, three places are suitable for each role, so for paths of one group there are at least $6$ suitable choices of different places, and $6/(6k)^3=1/(36k^3)$. In all other cases the probability is larger.
+\end{itemize}
+
+\step{The remaining paths}
+Fewer than $60k$ paths are left over. The number of their ends of each type is still a multiple of $2k$, because a group contains $6k$ or $12k$ ends of each of its types. Divide these ends into lots of $2k$ ends of the same type. Consider the multigraph whose vertices are the lots and whose edges are the remaining paths, where a path is an edge between the lots of its two ends. All its degrees are $2k$, so it decomposes into closed trails, and we orient it along these trails. Every lot now has $k$ entries and $k$ exits. Regard the paths as edges between a copy of the lots for exits and a copy for entries. This bipartite multigraph is $k$-regular, so it decomposes into $k$ perfect matchings, by repeated application of Lemma~\ref{lem:rounding}. Put the paths of the $i$th matching into level $i$. Then every lot has one entry and one exit in every level.
+
+These paths form one additional group. Its state is chosen uniformly among $2k$ possibilities: shift all levels by the same number, and reverse all orientations or none. In this way every end takes each of the $2k$ roles exactly once.
+
+We remove all links between two of the remaining paths. We also remove all paths used so far, those of the additional group and those created by imposed links, from the protected paths, and their vertices from the sets $A_x$. Every list of Definition~\ref{def:lists} thus loses a number of rows that is bounded in terms of $k$.
+
+\step{The weight}
+In total we have removed or changed a number of ends and links that is bounded in terms of $k$. Hence~\eqref{eq:removal} holds, and Proposition~\ref{prop:removal} gives, in every region, a bistochastic weight $W$ on the remaining links. Its upper bound, its floor and its gap differ from those in (P1) and Corollary~\ref{cor:preparedgap} by factors $1+o(1)$.
+
+In every state, the number of ends of a given type and a given role is the number of all ends of this type, divided by $2k$. By (P1), a type $\ty$ and the type $\bar \ty$ have the same number of ends, so in every sector there are as many exits as entries. This also shows that every level has equally many entries and exits of each parity, and that their number $l$ is the same for all levels. By (P4) there are at least $Nn^{-C_0'}-O_k(1)$ paths of type $\{\ty,\ty'\}$ if $\ty,\ty'$ have opposite parities, and the groups distribute them evenly over all levels and both orientations. This gives (i), with an exponent $C$ that we fix below.
+
+\step{Rows with prescribed roles}
+Consider one of the lists in (P2) and (P3), where $A_x$ is regarded as a list of rows with one vertex. Let $\nu$ be the number of its rows that are left. Prescribe a role for the preferred end at each position in a row. In the list (L4), prescribe one role for the even and one for the odd vertex of a row. The vertices of a row belong to different paths. Indeed, two of them have the same parity or are joined by a free edge, while two ends of the same protected path at different vertices of a region form a matching edge. A row therefore has the prescribed roles with probability at least $\frac1{36k^3}$. The number $X$ of such rows depends on at most $3\nu$ groups. A group has $6k$ paths with at most $12k$ vertices, so it influences at most $12k$ of the disjoint rows. By~\eqref{eq:mcdiarmid},
+\begin{equation}\label{eq:roles}
+  \Prob\Bigl(X<\frac\nu{72k^3}\Bigr)\le2\exp(-c_k\nu),
+\end{equation}
+where $c_k>0$ depends only on $k$. For the local lists $\nu\ge\frac12n^{3/5}$, and these are local tests, since the groups have bounded size. For the lists (L4) we have $\nu\ge\frac12|\Lambda|n^{-3}$, and these are global tests of scale $|\Lambda|$, polynomially many in total.
+
+\step{Choosing the roles}
+For every sector $(i,\ty)$, consider the weight $\frac1{2k}W$ on the region of $\ty$. The demand of an end is one if it is an exit of type $\ty$ in level $i$ or an entry of type $\bar \ty$ in level $i+1$, and zero otherwise. Its mean is $\frac1{2k}$. We apply Theorem~\ref{thm:choice} simultaneously to all sectors. The variables are the states of the groups, and the tests are those in~\eqref{eq:roles}, for all lists and all prescriptions. Let us check the hypotheses. The ratio of $\frac1{2k}W$ is $2k$ times the maximum of $W$. A variable determines the demands of at most $120k$ ends. The demands of a sector are balanced in every state, and there are no crossing links. For (C3), which asks that $\E(\ell_u\ell_v)\ge1$ on every link, consider a link between an end of type $\ty$ and one of type $\bar \ty$. The two roles for which both demands are positive belong to different levels. If the two ends belong to different paths of the same group, then
+\[
+  c_{uv}=(2k)^2\cdot\frac9{6k(6k-1)}=\frac{6k}{6k-1}\in[1,2].
+\]
+Otherwise the two ends depend on different variables, because links inside the additional group were removed, and $c_{uv}=1$.
+
+\step{The gap in a sector}
+It remains to verify (C5), the spectral gap of the provisional weight, for the sector $(i,\ty)$. An end is active if its demand is positive. For a vertex $x$ in the region of $\ty$, the parity of $x$ determines the role for which the ends at $x$ are active. In every list prescribe this role for the preferred end at each vertex of its rows. Let $A'_x\subseteq A_x$ be the set of those vertices whose preferred ends are active. In a state that passes the tests~\eqref{eq:roles}, Lemma~\ref{lem:relay} applies to the active ends as sites. The tests for $A_x$ show $A'_x\ne\emptyset$. The list (L3) joins any two members of $A'_x$ by active preferred ends. The list (L2), for all good pairs, gives a link between $A'_x$ and $A'_{x^i}$. The list (L4) gives at least $|\Lambda|n^{-4}$ links in every direction. By (P2) every active end at $x$ is linked to all preferred ends at $A'_x$, even if there are two ends at $x$ with different roles.
+
+The provisional weight in Theorem~\ref{thm:choice} is $2kW/c_{uv}\ge2W$ on links between active ends. It is therefore at least $n^{-B_0'}$, and its degrees in a good state are at most two. Lemma~\ref{lem:gap}(ii) bounds the gap below by $\frac12n^{-2\max(B_0',4)-7}$. \emph{This exponent does not depend on $k$}; only the threshold for $n$ does. Theorem~\ref{thm:choice} yields a state and, in every sector, a bistochastic weight that differs from the provisional one by a factor $1+o(1)$. Its values are at most $(1+o(1))2kn^{-a_0}\le n^{-a_0/2}$. This proves (ii) with $a=\frac{a_0}2$ and $B=2\max(B_0',4)+8$, and (i) with $C=C_0'+1$. The constants that depend on $k$ are absorbed for $n$ large.
+
+\step{Squares}
+Let $e$ be an end at $x$, and let three roles be given. By the tests for $A_x$ there is a vertex $y\in A_x$ whose preferred end has the first role. The edge $xy$ belongs to $\Dt$, so $\{x,y\}$ is a good pair. By the tests for (L2) there is a row $\{x^j,y^j\}$ of its list whose preferred ends have the second and the third role. The vertices $x,y,y^j,x^j$ form a $4$-cycle. The neighbors of $x$ are $y$ and $x^j$, and all four sides carry available links by (P2) and (P3). Linked ends belong to different paths. Two opposite vertices of the square are at distance two, and at least one of them is protected. If their ends belonged to the same path, then they would form a matching edge by (P2), which is impossible. Hence the four paths are different, which proves (iii).
+\end{proof}
+
+\subsection{The walk on the paths}\label{subsec:pathwalk}
+From now on, $\cP'\supseteq\cP$ is the linear forest that includes the links imposed in Theorem~\ref{thm:levels}, and a \emph{path} is a path of $\cP'$. Let $P$ be the matrix indexed by the paths of $\cP'$ whose entry $P(x,y)$ is the weight of the link from the exit of $x$ to the entry of $y$, if these two ends belong to a common sector, and zero otherwise. It is bistochastic, and every step increases the level by one. The reversed walk is given by $P^{\mathsf T}$. To speak of distances, we join two paths if some end of one and some end of the other are at distance at most one in $Q_n$. In this \emph{graph of paths} all degrees are $O(n)$, although the two ends of a path may be very far apart. Steps of $P$ and $P^{\mathsf T}$ follow its edges.
+
+The next lemma describes long walks. We do not need complete mixing, and it may fail, since the parity of the exits may be the same along the entire walk. For example, let $M$ be perfect. Then the two ends of every path have opposite parities, and so have the two ends of a link. A walk that starts at a path with even exit only visits paths with even exit. Of two targets with exits of opposite parities it can reach only one. The lemma says that this is the only obstacle: if we may choose between two targets with exits of opposite parities, then at least one of them is reached with the right probability.
+
+\begin{lemma}[A choice between two targets]\label{lem:mix}
+Let $k\ge3$ and let $n$ be large in terms of $k$. In the situation of Theorem~\ref{thm:levels}, put $B_{\mathrm m}=B+C+2$. There is an integer $T_0\le n^{B_{\mathrm m}+24}$ such that all paths except at most $2ln^{-16}$ can be declared \emph{typical}, with the following properties. We have
+\begin{equation}\label{eq:mixmax}
+   \max_{x,y}P^s(x,y)\le\frac2l\qquad\text{for all }s\ge T_0 .
+\end{equation}
+Given two levels, let $b\in[2T_0,2T_0+k)$ be the length of a walk from the first to the second. Call a pair $(x,y)$ of paths in these levels \emph{admissible} if $P^b(x,y)\ge\frac1{4l}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every $x$ and for two typical paths $y,y'$ whose exits have opposite parities, $(x,y)$ or $(x,y')$ is admissible;
+\item for every $y$ and for two typical paths $x,x'$ whose entries have opposite parities, $(x,y)$ or $(x',y)$ is admissible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A level contains $2l$ paths. On the space of functions on a level, let $\mathcal U$ and $\mathcal V$ be the subspaces of functions that depend only on the type of the entry, respectively of the exit, and let $\mathcal U_2$ and $\mathcal V_2$ be the subspaces of functions that depend only on the parity of the entry, respectively of the exit. We measure distances in $\ell^2$.
+
+\step{From types to parities}
+We claim that for every function $v$ on a level
+\begin{equation}\label{eq:twoclasses}
+  \dist(v,\mathcal U_2)^2+\dist(v,\mathcal V_2)^2\le n^{C+1}\bigl(\dist(v,\mathcal U)^2+\dist(v,\mathcal V)^2\bigr).
+\end{equation}
+Let $\Delta$ be the sum in brackets, and let $u_\ty$ and $w_{\ty'}$ be the means of $v$ over the paths with entry of type $\ty$ and with exit of type $\ty'$. If $\ty$ and $\ty'$ have opposite parities, there are at least $ln^{-C}$ paths with entry $\ty$ and exit $\ty'$. Adding $(u_\ty-w_{\ty'})^2\le2(u_\ty-v_x)^2+2(v_x-w_{\ty'})^2$ over these paths $x$, we get $(u_\ty-w_{\ty'})^2\le2n^C\Delta/l$. Two entry types of the same parity can be compared with a common exit type, and vice versa. The means $u_\ty$ for types of the same parity therefore differ by $O(n^C\Delta/l)^{1/2}$, and the same holds for the $w_{\ty'}$. As there are $2l$ paths, this proves~\eqref{eq:twoclasses}.
+
+\step{Loss of norm}
+Let $v$ be a function on a level and $w=P^{\mathsf T}v$ its image on the next level. Since $P$ is bistochastic,
+\[
+  \norm v_2^2-\norm w_2^2=\sum_{x,y}P(x,y)(v_x-w_y)^2 .
+\]
+This is a sum of energies, one for each sector. By the spectral gaps it is at least $n^{-B}(\dist(v,\mathcal V)^2+\dist(w,\mathcal U)^2)$, because the rows of a sector are exits of one type and its columns are entries of one type. Now let $v_-,v,v_+$ be consecutive functions of the walk. Adding the inequalities for the step into $v$ and for the step out of $v$, and using~\eqref{eq:twoclasses}, we get
+\begin{equation}\label{eq:twosteps}
+  \norm{v_-}_2^2-\norm{v_+}_2^2\ge n^{-B_{\mathrm m}}\bigl(\dist(v,\mathcal U_2)^2+\dist(v,\mathcal V_2)^2\bigr).
+\end{equation}
+The same holds for the reversed walk, where $\mathcal U$ and $\mathcal V$ change their roles.
+
+\step{Long walks are bounded}
+Let $v$ be a probability vector on a level. As the two parity classes have $l$ elements each, the projection of $v$ to $\mathcal U_2$ has squared norm at most $\frac1l$. Consequently $\dist(v,\mathcal U_2)^2\ge\norm v_2^2-\frac1l$. By~\eqref{eq:twosteps}, in two steps the positive part of $\norm v_2^2-\frac1l$ decreases by a factor of at least $1+n^{-B_{\mathrm m}}$. Let $s\ge s_0=\lceil n^{B_{\mathrm m}+4}\rceil$, and divide a walk of length $s$ from $x$ to $y$ into two halves. Since $l\le2^n$, the laws of both halves, the second one read from $y$ with $P^{\mathsf T}$, have squared norm at most $\frac2l$. The Cauchy--Schwarz inequality gives $P^s(x,y)\le\frac2l$, which is~\eqref{eq:mixmax} for $s\ge s_0$.
+
+\step{A time without much change}
+Let $f_j=\sum_{x,y}P^j(x,y)^2$. This sequence is decreasing, and $f_{s_0}\le2kl\cdot\frac2l=4k$. The differences $f_{j-1}-f_{j+1}$, summed over $s_0<j\le n^{B_{\mathrm m}+24}$, are at most $2f_{s_0}\le8k$. For $n^4\ge16k$ there is therefore a $T_0$ in this range with
+\[
+   f_{T_0-1}-f_{T_0+1}\le n^{-B_{\mathrm m}-20}.
+\]
+Apply~\eqref{eq:twosteps} to the walks from every single path, at time $T_0$, and add up. Let $c_y$ be the column of $P^{T_0}$ with index $y$, and let $\bar c_y$ be the mean of the columns of all paths in the level of $y$ whose exits have the same parity as that of $y$. The squared distances of the rows of $P^{T_0}$ to $\mathcal V_2$ add up to $\sum_y\norm{c_y-\bar c_y}_2^2$, and this sum is at most $n^{-20}$. We call $y$ typical for (i) if $\norm{c_y-\bar c_y}_2\le n^{-2}/\sqrt l$. There are at most $ln^{-16}$ exceptions.
+
+\step{Two targets}
+Let $x,y,y'$ be as in (i), with $y,y'$ typical for (i). The two parity classes of exits have $l$ elements each, so $\bar c_y+\bar c_{y'}$ equals $\frac1l$ on the level $T_0$ steps before that of $y$. The row $P^{b-T_0}(x,\cdot\,)$ is a probability vector on this level, and its norm is at most $\sqrt{2/l}$, since $b-T_0\ge T_0$. Taking scalar products we obtain
+\[
+  P^b(x,y)+P^b(x,y')=\frac{1+O(n^{-2})}l .
+\]
+Hence one of the two terms is at least $\frac1{4l}$.
+
+For (ii), exchange the entry and the exit of every path and reverse the order of the levels. This replaces $P$ by $P^{\mathsf T}$ and does not change the numbers $f_j$, so the same $T_0$ can be used. We call a path typical if it is typical for (i) in both systems.
+\end{proof}
+
+\begin{lemma}[Walks with prescribed ends]\label{lem:bridge}
+Let $(x,y)$ be admissible, with $b$ as above, and let $b'=\lfloor b/2\rfloor$. Consider the random sequence $(x_0,\dots,x_b)$ of paths with $x_0=x$ and $x_b=y$ whose law is
+\begin{equation}\label{eq:bridge}
+  \Prob(x_0,\dots,x_b)=\frac1{P^b(x,y)}\prod_{s<b}P(x_s,x_{s+1}).
+\end{equation}
+Then the law of its first half $(x_0,\dots,x_{b'})$ is at most $8$ times that of the walk $P$ from $x$, and the law of its second half, read backwards from $x_b$ to $x_{b'}$, is at most $8$ times that of the walk $P^{\mathsf T}$ from $y$. Both halves have at least $T_0$ steps.
+\end{lemma}
+
+\begin{proof}
+The numbers in~\eqref{eq:bridge} add up to one. Summing over the second half, the law of the first half is $\prod_{s<b'}P(x_s,x_{s+1})$ multiplied by $P^{b-b'}(x_{b'},y)/P^b(x,y)$. This quotient is at most $\frac2l\cdot4l=8$ by~\eqref{eq:mixmax}, because $b-b'\ge b'\ge T_0$. For the second half the argument is the same, with $P^{b'}(x,x_{b'})$ in the numerator.
+\end{proof}
+
+We do not claim that the two halves are independent.

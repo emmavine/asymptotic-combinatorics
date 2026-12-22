@@ -1,0 +1,155 @@
+\section{Exact spectra: the lower bound}\label{sec:spectrum}
+
+It remains to construct many cycles with exactly the spectrum $c$. We cut $Q_n$ into many layers, each a smaller cube. In most layers we take a random family of cycles with a common spectrum, whose frequencies are close to $p$ \emph{on average}; with many independent layers, the total is then close to its mean. A few layers are grouped in pairs, forming \emph{correction cubes} with one more dimension. Perezhogin's theorem provides in them cycles with exactly the missing counts. Finally all cycles are joined into one.
+
+Throughout, $\theta\log^2n\to0$, and $n$ is large. Note that $\theta\ge1/n$. All implicit constants are absolute.
+
+\subsection{Random families with a common spectrum}
+
+\begin{lemma}\label{lem:families}
+Let $\theta=\theta_n\ge1/n$ with $\theta\log^2n\to0$. For all large $n$ the following holds. Let $D\le n$, let $w$ be a probability vector on $D$ coordinates with
+\[
+     n^{-4}\le w_i\le2\theta,
+\]
+let $e$ be one of the $D$ coordinates, and put $V=2^D$. There is a random nonempty family $\cB$ of Hamilton cycles of $Q_D$, all cycles in the family having the same spectrum $v$, such that
+\begin{align}
+     \E\log|\cB|/V&\ge\HH(w)-1-O(\theta\log^2n),\label{eq:familyH}\\
+     \E\,v_i/V&\le\bigl(1+O(\theta\log n)\bigr)w_i\qquad\text{for every }i,\label{eq:familyv}
+\end{align}
+and every cycle of $\cB$ has at least $n^2$ edges of direction $e$. The implicit constants do not depend on $n$, $D$, $w$ or $e$.
+\end{lemma}
+
+The idea is to apply Lemma~\ref{lem:join} with randomly chosen gluing directions, to path covers that come from the weighted permutations of Lemma~\ref{lem:entropy}. The detours use edges between layers, only in the $b+2$ gluing coordinates. Choosing these coordinates at random, with probabilities proportional to $w$, makes the expected number of such edges in direction $i$ at most $O(\theta\log n)\,w_iV$: there is one detour for each cycle of the permutation, and the two parts of Lemma~\ref{lem:entropy} together show that the expected number of cycles is $O(m\theta\log n)$, where $m$ is the size of a layer.
+
+\begin{proof}
+Since $\sum_iw_i=1$, we have $D\ge1/(2\theta)$, so $D/\log^2n\to\infty$. Put $b=\lceil10\log_2n\rceil$. Select $b+2$ distinct coordinates one after the other, never $e$, each time with probabilities proportional to $w$ among those still available. They form, in this order, the factor $Q_2\mathbin\square Q_b$ of Lemma~\ref{lem:join}. The excluded weight is always $O(\theta\log n)=o(1)$, so the probability that coordinate $i$ is selected at a given step is at most $2w_i$. Let $X$ be the cube on the remaining coordinates, with $m=V/2^{b+2}$ vertices, and let $w'$ be $w$ restricted to these coordinates and renormalized. For every selection,
+\begin{equation}\label{eq:renorm}
+     w'_i\le\bigl(1+O(\theta\log n)\bigr)w_i,\qquad|\HH(w')-\HH(w)|=O(\theta\log^2n);
+\end{equation}
+the second estimate follows from the bound on the removed weight and from $|\log w_i|\le4\log n$.
+
+Condition on the selected coordinates. Let $\pi$ be a random allowed permutation of $X$ as in the second part of Lemma~\ref{lem:entropy}, with $W_{x,x^i}=w'_i$. Its entropy is at least $m(\HH(w')-1)$, and comparing this with~\eqref{eq:entropy} shows that its expected number of cycles is $O(m\theta\log n)$. Delete one arc per cycle as in Section~\ref{sec:joining}, and \emph{record} the set $F$ of deleted arcs together with the number of remaining arcs in each direction. The entropy of this record is $O(m\theta\log^2n)$. Indeed, the entropy of $F$ is at most the sum of the binary entropies of at most $mn$ indicators whose probabilities sum to at most $\alpha=C'm\theta\log n$ for a constant $C'$; by concavity this is at most $\alpha\log(\e mn/\alpha)=O(m\theta\log^2n)$. The vector of counts costs at most $n\log(m+1)$ more, which is negligible because $m$ exceeds every fixed power of $n$.
+
+Let $\cA$ be the set of path covers of all permutations on the support of $\pi$ with the same record. By Lemma~\ref{lem:class} they have the same pairs of ends, and the expectation of $\log|\cA|$ is at least the conditional entropy of $\pi$ given the record. Apply Lemma~\ref{lem:join} with these covers, taking for $T$ a spanning path of $X$ with $m/2$ edges of direction $e$ (a reflected Gray code in which $e$ changes fastest). All resulting cycles have the same spectrum, since the pairs of ends and the number of edges of each direction in each cover are fixed. This family is $\cB$. Then~\eqref{eq:familyH} follows from $\log|\cB|\ge4(2^b-1)\log|\cA|$ and~\eqref{eq:renorm}. The cycle $C_0$ contains every edge of $T$ twice, hence $m\ge n^2$ edges of direction $e$.
+
+For~\eqref{eq:familyv} we count three kinds of edges. First, in the ordered layers the expected number of edges of direction $i$, divided by $V$, is at most $w'_i$. Second, the edges of $C_0$ are $4m$ in number, so they contribute at most $4m/V=2^{-b}$ to any coordinate. Third, there are the edges between layers used by the detours. Each arc of $F$ gives one detour with $4(2^b-1)+1$ such steps, and their directions depend only on the positions $j=1,\dots,b+2$ of the selected coordinates, because the order of the layers is fixed. Let $\nu_j$ be the number of steps per detour in the coordinate at position $j$, so that $\sum_j\nu_j\le2^{b+2}$. The expected number of detours is $O(m\theta\log n)$, uniformly in the selected coordinates. So the contribution of these edges to $\E v_i/V$ is at most
+\[
+     \frac{O(m\theta\log n)}{V}\sum_j\nu_j\,2w_i=O(\theta\log n)\,w_i.
+\]
+The term $2^{-b}\le n^{-10}$ is absorbed into the same error, since $w_i\ge n^{-4}$.
+\end{proof}
+
+\subsection{The rare directions}
+We use Perezhogin's theorem only in dimensions at least $n_1$, where $n_1\ge2$ is any fixed integer from which it holds. (As quoted in Section~\ref{sec:intro} one may take $n_1=2$, but the argument does not need this.) Let $R$ be the set of the \emph{rare} coordinates, those with $p_i<n^{-4}$. If there is at least one but fewer than $n_1$ of them, add to $R$ other coordinates until $|R|=n_1$. Put $r=|R|$, so that $r=0$ or $r\ge n_1$. The total frequency of $R$ is at most $n^{-3}+n_1\theta$. These directions are treated separately.
+
+If $r>0$, there is a cyclic Gray code on $Q_r$ with even counts $q_i\le c_i$ for $i\in R$. To see this, decrease the $c_i$, $i\in R$, by two as long as all inequalities of~\eqref{eq:feasible} for subsets of $R$ remain true, and let $q=(q_i)_{i\in R}$ be the final vector. By parity, every $i\in R$ then lies in a \emph{tight} set, one with $\sum_{i\in I}q_i=2^{|I|}$. The union of two tight sets is tight, because the function $f(I)=2^{|I|}$ for $I\ne\emptyset$, $f(\emptyset)=0$, is supermodular: for disjoint sets of sizes $k,k'\ge1$ this is $2^k+2^{k'}\le2^{k+k'}$, and for overlapping sets one factors out the intersection. Hence $R$ is tight, $\sum_{i\in R}q_i=2^r$, and Perezhogin's theorem~\cite{Per21} applies.
+
+\subsection{The layers}
+Choose a set $S$ of $s=\lceil24\log_2n\rceil$ coordinates outside $R$; this is possible because there are at least $(1-n^{-3}-n_1\theta)/\theta$ of them. Let $I$ be the set of all other coordinates outside $R$, so $D=|I|=n-r-s$, and put
+\[
+     M=2^{r+s},\qquad V=2^D,\qquad N=MV.
+\]
+Then $M\ge n^{24}$, $D/\log^2n\to\infty$, and $V$ exceeds every fixed power of $n$. We view $Q_n$ as $M$ \emph{layers}, each a copy of $Q_I$, indexed by the vertices of $Q_R\mathbin\square Q_S$. The layers with a common coordinate in $Q_R$ form a \emph{group}; there are $g=2^r$ groups. Fix $e\in I$.
+
+The plan is as follows (Figure~\ref{fig:assembly}). Some disjoint pairs of layers, adjacent in a direction $j\in S\cup R$, become correction cubes $Q_I\mathbin\square Q_1$; the other layers stay single. Within each group, the single layers are connected by a tree whose steps are in $S$, and each correction cube hangs from one of these trees. The $g$ trees are finally joined along the Gray code of $Q_R$. Every junction removes edges of direction $e$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  lay/.style={circle,draw,thick,fill=white,inner sep=0pt,minimum size=9pt},
+  root/.style={circle,draw,thick,fill=black!70,inner sep=0pt,minimum size=9pt},
+  corr/.style={draw,thick,fill=blue!12,rounded corners=4pt,inner sep=0pt},
+  tree/.style={thick},
+  jn/.style={thick,dashed,red!70!black}]
+\foreach \yy/\k in {0/2,2.6/1}{
+  \draw[rounded corners=6pt,gray] (-.6,\yy-.75) rectangle (7.6,\yy+.95);
+  \node[anchor=east,font=\small] at (-.75,\yy+.1) {group \k};
+}
+\draw[corr] (4.55,2.95) rectangle (6.45,3.45);
+\node[lay] (a1) at (4.9,3.2) {}; \node[lay] (a2) at (6.1,3.2) {}; \draw[very thick,blue!60!black] (a1)--(a2);
+\draw[corr] (2.75,.0) rectangle (3.25,2.6);
+\node[lay] (c1) at (3,2.3) {}; \node[lay] (c2) at (3,.3) {}; \draw[very thick,blue!60!black] (c1)--(c2);
+\node[root] (r1) at (0,2.5) {}; \node[lay] (p1) at (1.4,2.5) {}; \node[lay] (q1) at (4.9,2.3) {}; \node[lay] (s1) at (6.7,2.3) {};
+\draw[tree] (r1)--(p1)--(c1) (p1) to[bend left=22] (q1) (q1)--(a1) (q1)--(s1);
+\node[root] (r2) at (0,0) {}; \node[lay] (p2) at (1.4,0) {}; \node[lay] (q2) at (4.9,0) {}; \node[lay] (s2) at (6.7,0) {};
+\draw[tree] (r2)--(p2) to[bend right=18] (q2)--(s2);
+\draw[jn] (r1) to[bend right=25] (r2); \draw[jn] (r1) to[bend left=25] (r2);
+\end{tikzpicture}
+\caption{The assembly, drawn with two groups. Circles are layers, shaded boxes are correction cubes (two layers each), thin solid lines are the junctions of the trees, a thick line inside a box belongs to the cube and is not a junction, and the dashed lines join the roots of the groups. A correction cube in a rare direction lies across two groups but hangs from one tree only.}
+\label{fig:assembly}
+\end{figure}
+
+\subsection{Selecting the pairs}
+Let $K$ be a large absolute constant, fixed in the next subsection. We select disjoint edges of the index cube $Q_R\mathbin\square Q_S$, in the following numbers $k_i$ for each direction $i$:
+\begin{equation}\label{eq:numbers}
+     k_i=\begin{cases}\lceil K\theta M\rceil&\text{if }i\in S,\\ \lceil4(c_i-q_i)/V\rceil&\text{if }i\in R.\end{cases}
+\end{equation}
+The proportion of layers used by these pairs is $\eps=\frac2M\sum_{i\in S\cup R}k_i$, and
+\begin{equation}\label{eq:reserve}
+     2Ks\theta\le\eps\le2Ks\theta+8n_1\theta+8n^{-3}+2n/M=o(1).
+\end{equation}
+The pairs must leave the single layers of each group connected by steps in $S$, and each pair must have a layer adjacent, by such a step, to a single layer of a group. An explicit choice is as follows. Consider the three bits of the index in the first three directions of $S$. For a pair in one of these three directions, take an edge from $000$ to the corresponding word of weight one, using a different string of the other index bits for each such pair; this is possible since $\sum_ik_i=o(M)$. For any other direction $i$, choose the pairs inside the face where the three bits are $100$. This face contains $M/16$ disjoint edges of direction $i$, and only $o(M)$ vertices have been used before, so a greedy choice works.
+
+In each group, the layers whose three bits have weight at least two are untouched, and they are connected by steps in $S$. Every remaining layer of weight one is adjacent to them, and every remaining layer $000$ is adjacent to the layer $010$ with the same other bits, which then also remains (we use $010$ rather than $100$ because the pairs in the other directions lie in the face $100$). Finally, every pair contains a layer of weight one, which is adjacent to a layer of weight two.
+
+So we may take a spanning tree of the single layers in each group, and attach each correction cube as a leaf to one of these trees by one such step (for a pair in a rare direction, on one side only). This gives $g$ trees. In each tree we call \emph{root} the single layer whose bits in $S$ are $111$ on the first three directions and zero elsewhere. A single layer lies on at most $s$ junctions, since they lead to different neighboring indices. Let $t_i$ be the number of junctions in direction $i\in S$, and $J=\sum_{i\in S}t_i\le M$. The junctions of the trees will add $2t_i$ edges of direction $i$ and remove $2J$ edges of direction $e$. Joining the groups will add $q_i$ edges of direction $i\in R$ and remove $J_0$ edges of direction $e$, where $J_0=g$ if $r>0$ and $J_0=0$ if $r=0$.
+
+\subsection{The single layers}
+There are $(1-\eps)M$ single layers. Apply Lemma~\ref{lem:families} independently in each of them, with $w_i=p_i/\sum_{j\in I}p_j$ for $i\in I$. Since $\sum_{j\in I}p_j\ge1-(s+n_1)\theta-n^{-3}$, we have $n^{-4}\le w_i\le2\theta$. Moreover
+\[
+     \HH(w)=\HH(p)+O(\theta\log^2n).
+\]
+The rare directions need a separate estimate. The directions removed from $p$ are those of $S$ and of $R$. Those with $p_i\ge n^{-4}$ number at most $s+n_1$, and each has $p_i\log(1/p_i)\le4\theta\log n$. For a rare direction, since $x\mapsto x\log(1/x)$ increases near zero, $p_i\log(1/p_i)\le4n^{-4}\log n$, so the sum over these is at most $4n^{-3}\log n$. Both bounds are $O(\theta\log^2n)$, and renormalizing the remaining frequencies changes the entropy by the same order.
+
+By~\eqref{eq:familyv}, the expected frequency of direction $i\in I$ in a single layer is at most $(1+C\theta\log n)p_i$, with $C$ independent of $K$. We choose $K\ge10$ so large that $C\theta\log n\le\eps/4$, which is possible by~\eqref{eq:reserve}. Let $U_i$ be the total number of edges of direction $i$ in the cycles of all single layers. We claim that we can fix the families so that
+\begin{align}
+     U_i&\le(1-\eps/2)\,c_i\qquad(i\in I),\label{eq:slack}\\
+     \frac1N\sum_{\text{single layers}}\log|\cB|&\ge\HH(p)-1-O(\theta\log^2n).\label{eq:prod}
+\end{align}
+Indeed, the variables $v_i/V$ and $\log|\cB|/V$ are bounded by $1+\log n$, and $M\ge n^{24}$. By Chebyshev's inequality and a union bound, with probability tending to one all their averages over the single layers are within $n^{-6}$ of their means. This is less than the margin $\eps p_i/4$, which gives~\eqref{eq:slack}. Leaving out the proportion $\eps$ of the layers costs $O(\eps\log n)$ in~\eqref{eq:prod}. The numbers $U_i$ are now fixed, whatever cycles we choose in the families.
+
+\subsection{Filling the correction cubes}
+Each correction cube $h$ consists of two layers along a direction $j\in S\cup R$. The number of edges of direction $j$ still needed, to be shared among its $k_j$ correction cubes, is
+\[
+     z_j=\begin{cases}c_j-2t_j&\text{if }j\in S,\\ c_j-q_j&\text{if }j\in R.\end{cases}
+\]
+Split $z_j$ into positive even numbers, as equally as possible, over these cubes (there is nothing to do if $z_j=0$ and $k_j=0$). Let $\mu_h$ be the resulting number of edges of direction $j$ to be used in the cube $h$. It satisfies
+\begin{equation}\label{eq:extra}
+     2\le\mu_h\le V/2.
+\end{equation}
+For $j\in S$ this follows from $c_j\ge Nn^{-4}$, which is much larger than $M$, and $c_j/k_j\le V/K$. For $j\in R$ with $z_j>0$, we have $k_j=\lceil4z_j/V\rceil\le z_j/2$ since $z_j$ is even and $V$ is large, and $z_j/k_j\le V/4$.
+
+The numbers of edges of the directions $i\in I$ still needed are the even integers
+\[
+     l_i=c_i-U_i+(2J+J_0)\,\ind_{\{i=e\}},
+\]
+where the last term compensates for the edges that the junctions remove. Put $l=\sum_{i\in I}l_i$. Since each junction preserves the total number of edges,
+\[
+     l=\sum_h(2V-\mu_h)\ge3\eps N/4.
+\]
+By~\eqref{eq:slack}, $\eps p_iN/2\le l_i\le\theta N+3M\le2\theta N$. We now distribute the $l_i$ among the correction cubes: choose even integers $l_{ih}$ with $\sum_hl_{ih}=l_i$, with $\sum_il_{ih}=2V-\mu_h$, and with
+\begin{equation}\label{eq:round}
+     \bigl|l_{ih}-l_i(2V-\mu_h)/l\bigr|\le2.
+\end{equation}
+To see that this is possible, divide the proportional allocation by two; its row and column sums are integers. The entries that are not integers form a bipartite graph without vertices of degree one, hence it contains a cycle unless it is empty. Alternately increase and decrease the entries along the cycle until one of them becomes an integer. Repeating this leaves every entry between its original floor and ceiling. Then double.
+
+We check the conditions~\eqref{eq:feasible} for the correction cube $h$, of dimension $D+1\ge n_1$, with counts $l_{ih}$ $(i\in I)$ and $\mu_h$. Their sum is $2V$. By~\eqref{eq:round} and~\eqref{eq:reserve}, for large $n$,
+\[
+     l_{ih}\ge\frac{V}{2n^4},\qquad\frac{l_{ih}}{2V}\le\frac{3\theta}{\eps}+\frac1V\le\frac{2}{Ks}.
+\]
+A single direction has count at least two. A set of $k$ directions with $2\le k\le D-5\log_2n$ contains a direction of $I$, so its sum is at least $V/(2n^4)\ge2^k$. A larger proper set omits at most $5\log_2n+1$ directions, whose share of the total is, by~\eqref{eq:extra} and the choice of $s$ and $K$, at most
+\[
+     \frac14+(5\log_2n+1)\,\frac{2}{Ks}<\frac12.
+\]
+So its sum exceeds $V$. All conditions hold, and Perezhogin's theorem~\cite{Per21} gives a cycle of this spectrum in the cube $h$. We fix one.
+
+\subsection{Joining, and counting}
+Choose one cycle in the fixed family of each single layer. Each junction of a tree is a \emph{switch}: in two adjacent layers we remove two copies of the same edge of direction $e$ and join their ends by two edges between the layers. This merges two cycles. We make the switches from the root outwards. In the parent layer we take an edge of direction $e$ not yet used, and we translate the whole cycle of the child, by adding a fixed word in the coordinates of $I$, so that one of its edges of direction $e$ faces it. In a correction cube we may also flip the additional coordinate so that this edge lies in the required layer; such a cube is always a leaf. Translations and flips do not change spectra. A single layer has at least $n^2$ edges of direction $e$ and needs at most $s+1$ of them.
+
+If $r>0$, keep one unused edge of direction $e$ in the root of each tree. Translate the cycle of each whole tree in the coordinates of $I$ so that these edges are at the same position $xx'$. Delete them. Each tree is now a path from $x$ to $x'$ in its root. Traverse these paths alternately forwards and backwards in the order of the Gray code of $Q_R$, joining consecutive ends in the corresponding rare direction. Since $g$ is even, this closes into one cycle, and it adds exactly $q_i$ edges of direction $i\in R$. If $r=0$ there is only one tree, which is already one cycle. In all cases we obtain a Hamilton cycle of $Q_n$ with spectrum $c$.
+
+It remains to count the distinct cycles obtained. The pairs, the trees, the families and the cycles in the correction cubes are fixed. The final cycle determines the cycle chosen in each single layer as soon as we know the total translation applied to that layer and the positions of its removed edges: all added edges go between layers, and the translations preserve each layer. There are at most $V$ translations for each of at most $M$ layers, and at most $2J+J_0\le3M$ removed edges, each among at most $N$ positions. So a single final cycle arises from at most $\exp(O(M\log N))$ choices. Divided by $N$, this costs $O(M\log N/N)=O(n/V)=o(n^{-2})$. Together with~\eqref{eq:prod}, this gives
+\[
+     \frac1N\log H_n(c)\ge\HH(p)-1-O(\theta\log^2n),
+\]
+which completes the proof of Theorem~\ref{thm:spectrum}.\qed

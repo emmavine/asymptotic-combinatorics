@@ -1,0 +1,80 @@
+\section{Why two edges at an uncovered vertex are needed}\label{app:twoedges}
+
+In Section~\ref{subsec:large} we claimed that the forest cannot always be chosen with degree at most one at every uncovered vertex. This appendix, which is not used in the proof, makes the claim precise.
+
+\begin{proposition}[Four layers]\label{prop:fourlayers}
+For every $n\ge16$ there are a maximal matching $M$ of $Q_n$, a nonempty set $H\subseteq U$ and a nonempty set $D$ of covered vertices with the following property. For all weights $f,Y\ge0$ on $R$ with $\deg_f+\deg_Y=b$ and with $r=\deg_Y$ positive everywhere,
+\begin{equation}\label{eq:fourlayers}
+  \bigl(1-32\,\eta(Y)\bigr)\sum_{v\in D}r_v\le\sum_{h\in H}\bigl(\deg_f(h)-1\bigr).
+\end{equation}
+\end{proposition}
+
+In particular, if $\eta(Y)<\frac1{32}$, then $\deg_f(h)>1$ for at least one uncovered vertex $h$. In the matching that we construct, many uncovered vertices are surrounded by covered vertices which have little weight to spare. The proof is a duality argument: we assign prices to the vertices and compare the total price of all edges with the total demand.
+
+\begin{proof}
+\step{The matching}
+Write $Q_n=Q_{15}\times Q_{n-15}$ and denote the vertices by $(x,y)$. The \emph{layer} of $x$ is its number $k$ of ones. Let $j$ be the number of ones among the first seven bits of $x$. There are $\binom7j\binom8{k-j}$ vertices $x$ with given $k$ and $j$.
+
+We first match layer $6$ of $Q_{15}$ into layer $7$, such that all vertices of layer $7$ with $j\le3$ are covered. The following table describes a fractional solution. Its last two rows say how much weight the vertices of layer $6$ with a given $j$ send to the vertices of layer $7$ with the same $j$ and with $j+1$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$j$ &0&1&2&3&4&5&6&7\\
+\midrule
+vertices in layer $6$ &28&392&1470&1960&980&168&7&0\\
+vertices in layer $7$ &8&196&1176&2450&1960&588&56&1\\
+weight sent to $j$   &8&176&960&1940&980&168&7&0\\
+weight sent to $j+1$ &20&216&510&20&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every column the last two numbers add up to the first one. In layer $7$, the classes $j=0,1,2,3$ receive $8$, $176+20=196$, $960+216=1176$ and $1940+510=2450$, which are exactly their sizes. The other classes receive less than their size. Distribute each number evenly over all edges between the two classes concerned. By symmetry the degree is one at each vertex of layer $6$ and at the vertices of layer $7$ with $j\le3$, and it is at most one elsewhere. Rounding with Lemma~\ref{lem:rounding}, with step $1$, gives the desired matching. The vertices of layer $7$ that are not covered have $j\ge4$.
+
+Replacing all bits by their complements, we get a matching of layer $9$ into layer $8$. The vertices of layer $8$ that are not covered by it have $j\le3$. Hence no uncovered vertex of layer $7$ is adjacent to an uncovered vertex of layer $8$, since $j$ does not decrease when a bit is changed from $0$ to $1$.
+
+Use both matchings in all copies of $Q_{15}$ over the even vertices $y$. Over the odd vertices $y$, use a perfect matching between the layers $7$ and $8$, which exists by regularity and Lemma~\ref{lem:rounding}. Let $H$ be the set of uncovered vertices in the layers $7$ and $8$ over even $y$, and let $D$ be the set of all other vertices in these layers over even $y$. All neighbors of $H$ are covered. Complete the matching to a maximal matching $M$; then $H\subseteq U$.
+
+\step{Prices}
+Give every vertex $v=(x,y)$ the following price $\mathsf z_v$, which depends on the layer $k$ of $x$ and on the parity of $v$ in $Q_n$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $k\le6$ & $k=7$ & $k=8$ & $k\ge9$\\
+\midrule
+$v$ even & $0$ & $0$ & $-1$ & $-2$\\
+$v$ odd & $0$ & $1$ & $2$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The price of an edge $vw$ is $\mathsf z_v+\mathsf z_w$. Along an edge the parity changes and $k$ changes by at most one, so all prices are nonnegative. Figure~\ref{fig:prices} shows them. An edge that touches $H\cup D$ has price zero if it joins the layers $7$ and $8$ over the same even $y$, and price at least one otherwise.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=1.35cm,every node/.style={font=\footnotesize}]
+\foreach \x/\k in {0/6,1/7,2/8,3/9}{\node at (\x,1.45) {$k=\k$};}
+\foreach \x/\p in {0/0,1/1,2/1,3/0}{\draw[gray] (\x,0)--node[right=1pt]{$\p$}(\x,1);}
+\draw (0,1)--node[above]{$1$}(1,1); \draw[line width=2pt] (1,1)--node[above]{$0$}(2,1); \draw (2,1)--node[above]{$1$}(3,1);
+\draw (0,0)--node[below]{$0$}(1,0)--node[below]{$2$}(2,0)--node[below]{$0$}(3,0);
+\foreach \x in {0,2}{\node[ev] at (\x,1) {}; \node[od] at (\x,0) {};}
+\foreach \x in {1,3}{\node[od] at (\x,1) {}; \node[ev] at (\x,0) {};}
+\node[left] at (-.2,1) {$y$ even}; \node[left] at (-.2,0) {$y$ odd};
+\end{tikzpicture}
+\caption{Prices of the edges between and inside the layers $6$ to $9$. Vertical lines stand for edges that change $y$. The bold line stands for the only edges of price zero at $H\cup D$, the set of vertices in the layers $7$ and $8$ over even $y$.}
+\label{fig:prices}
+\end{figure}
+
+The edges that were added to make $M$ maximal have price zero. Indeed, every edge of positive price touches a vertex in layer $7$ or $8$. Such a vertex is covered from the start, or it belongs to $H$ and all its neighbors are covered.
+
+\step{The balance of prices}
+Let $\alpha=\binom{15}7$ and $\gamma=\binom{15}6$. Consider two copies of $Q_{15}$, one over an even and one over an odd $y$. The layers $k\ge9$ contribute opposite sums of prices in the two copies, layer $7$ contributes $\alpha$, and layer $8$ contributes $-\alpha+2\alpha$. The prices of all vertices thus add up to $2\alpha$. The prices of the edges of $M$ add up to $2\gamma$ over the even and to $2\alpha$ over the odd $y$. There are $2^{n-16}$ pairs of copies, and $b_v=2-\deg_M(v)$. Hence
+\[
+  \sum_{vw\in R}(f_{vw}+Y_{vw})(\mathsf z_v+\mathsf z_w)=\sum_vb_v\mathsf z_v=2^{n-16}(4\alpha-2\alpha-2\gamma)=2^{n-16}\cdot2(\alpha-\gamma)=|H| .
+\]
+
+\step{Conclusion}
+Let $\Lambda=\sum_{v\in D}r_v$. A vertex of $D$ has at most eight edges of price zero, and $Y_{vw}\le\eta(Y)r_vr_w\le2\eta(Y)r_v$. Hence the edges of price zero at $D$ carry at most $16\,\eta(Y)\Lambda$ of $Y$. The edges of price zero at $H$ lead to $D$, so the same bound holds for them. An edge of positive price touches at most one vertex of $D\cup H$, and its price is at least one. Therefore
+\[
+  |H|\ge\bigl(\Lambda-16\,\eta(Y)\Lambda\bigr)+\Bigl(\sum_{h\in H}r_h-16\,\eta(Y)\Lambda\Bigr).
+\]
+With $r_h=2-\deg_f(h)$ this is~\eqref{eq:fourlayers}.
+\end{proof}

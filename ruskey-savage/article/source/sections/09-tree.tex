@@ -1,0 +1,247 @@
+\section{Selecting edges in one tree}\label{sec:tree}
+
+The next three sections prove Theorem~\ref{thm:selection}. In this section we consider a single rank, whose forest edges form trees, and describe how edges of a tree are selected at random.
+
+\emph{What we need.} A cycle can be closed by a doubled odd vertex at its highest rank together with a doubled even vertex at its lowest rank. In Section~\ref{sec:ranks} we will correlate different ranks in such a way that two dangerous events of this kind do not occur together. This is only possible if each of them is unlikely \emph{at the moment when it is announced}. We therefore have to reveal the selection step by step, in such a way that doubled vertices come as small surprises.
+
+\emph{Why this is not automatic.} Suppose that an uncovered vertex $h$ has two forest edges, of weights $1$ and $q$. Then $h$ is doubled with probability $q$ only. But as soon as we know that the edge of weight $q$ was selected, $h$ is doubled for sure. The right moment for the announcement is therefore the moment when the edge of weight $q$ is decided, and this may happen far away in the tree. The solution is to reveal at once an entire chain of decisions that depend on each other.
+
+This requires some vocabulary, which is used in this section and the next two. Table~\ref{tab:glossary} collects it for reference; every word is explained where it first occurs.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{3.2cm}L{10.6cm}@{}}
+\toprule
+Word & Meaning\\
+\midrule
+critical vertex & a vertex of $U\cup S$ of degree $1+q$, artificial edges included; only critical vertices can be doubled. All others are \emph{ordinary}\\
+watched vertex & a vertex of the parity whose doubled vertices are being announced\\
+certificate & partial information on an unwatched vertex: if it is $1$, the degree of the vertex is minimal\\
+to decide a vertex & to reveal which edge to a child is selected\\
+designated child & the child that a critical vertex selects whenever the edge to its parent is not selected\\
+signal & the news that the edge to a child is in its unlikely state\\
+step & one decision or designation, and all decisions that it triggers\\
+announcement & the event that a step reveals a doubled watched vertex\\
+early, late & the time at which an announcement is read; vertices with a late announcement are left unresolved\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Vocabulary for the selection in one rank.}
+\label{tab:glossary}
+\end{table}
+
+\subsection{The law}\label{subsec:treelaw}
+Fix a rank. All trees in this section are components of the graph of forest edges of this rank, that is, of the edges $e$ with $x_e>0$. Since $U$ is independent, every edge has a covered end, and hence $x_e\le1$ by (D2).
+
+To treat the ends of descending edges in the same way as uncovered vertices, we add for each $v\in S$ an artificial leaf of opposite parity, joined to $v$ by an edge of weight one. This edge is always selected, and it is not part of $G$. The two ends of a descending edge have different ranks, and we do not connect them.
+
+In this section, $x$ includes the artificial edges. A vertex of $U\cup S$ is called \emph{critical} if $\deg_x(v)=1+q$. These are the vertices that may be doubled. All other vertices, artificial leaves included, are \emph{ordinary}; they satisfy $\deg_x(v)\le1$. Root every tree at a leaf, or at its only vertex. The root is ordinary, since all weights are at most one, and therefore every critical vertex $v$ has a parent. We denote by $y_\uparrow$ the weight of the edge from $v$ to its parent, with $y_\uparrow=0$ at the root, and by $y_\downarrow$ the total weight of the edges from $v$ to its children. At a critical vertex $y_\uparrow+y_\downarrow=1+q$, and $y_\uparrow\ge q$, because it is a positive multiple of $q$.
+
+\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Selection rule.} Go from the root downwards. At every vertex, at most one edge to a child is selected.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Ordinary vertex.} If the edge to the parent is selected, select no child. Otherwise select a child joined by weight $y$ with probability $y/(1-y_\uparrow)$, and no child with the remaining probability.
+\item \emph{Critical vertex.} Designate one child, where a child joined by weight $y$ is designated with probability $y/y_\downarrow$. If the edge to the parent is not selected, select the designated child. If it is selected, select the designated child as well with probability $q/y_\uparrow$.
+\end{itemize}
+Choices at different vertices are independent.}}
+\medskip
+
+At a critical vertex, some child is selected with probability $(1-y_\uparrow)+y_\uparrow\cdot\frac q{y_\uparrow}=y_\downarrow$. By induction from the root, every edge is selected with probability equal to its weight. A critical vertex is \emph{doubled}, that is, has two selected edges, with probability $q$. An ordinary vertex has at most one selected edge. Let $\mathsf g_v$ be the number of selected edges at $v$, artificial ones included.
+
+We first show that sums over a tree are concentrated. If an edge is selected, this makes the degrees at both its ends larger, and it makes the selection of the other edges at these ends less likely. The influence of an edge thus changes its sign at every step along the tree, and this is why the next lemma distinguishes parities. Its second part says that sums are as concentrated as if their terms were independent.
+
+\begin{lemma}[Concentration in one rank]\label{lem:treeconcentration}
+The degrees $\mathsf g_u,\mathsf g_v$ of two distinct vertices have nonnegative covariance if $u,v$ have opposite parities, and nonpositive covariance otherwise. This remains true if the law is multiplied by nonnegative factors, each depending on a single degree or on the state of a single edge, and normalized.
+
+Moreover, let $\Sigma=\sum_ja_jH_j$ with real $a_j$, where each $H_j$ is a degree $\mathsf g_v$ or a product of two decreasing functions, with values in $[0,1]$, of the degrees of two vertices of opposite parities. If the vertices occurring in different terms are distinct, then
+\[
+  \log\E e^{\Sigma-\E\Sigma}\le\sum_ja_j^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\step{Structure of the law}
+We consider the modified law from the start, with the additional factors. The state of an edge separates the tree into two branches, which are independent given this state. This is clear for the selection rule, and factors that depend on one degree or on one edge do not destroy it. Hence the law of the edges at a single vertex $v$ is the one in the selection rule, multiplied by one factor for each edge at $v$, depending on its state, and by one factor depending on $\mathsf g_v$, and normalized. We omit states of probability zero.
+
+\step{Two edges at a vertex}
+We claim that the indicators of two distinct edges at $v$ have covariance at most zero. At an ordinary vertex at most one edge is selected. At a critical vertex the same is true for two edges to children. Let $\1_\uparrow$ be the indicator of the edge to the parent of a critical vertex, and $\1_\downarrow$ the indicator that some child is selected. They are never both zero, so their covariance is at most zero. Given $\1_\downarrow=1$, the identity of the selected child is independent of $\1_\uparrow$: this is so in the selection rule, and on this event the factor of $\mathsf g_v$ depends on $\1_\uparrow$ only, while the factors of the edges to the children depend on the identity only. The covariance of $\1_\uparrow$ with the indicator of a particular child is therefore a nonnegative multiple of that of $\1_\uparrow$ and $\1_\downarrow$.
+
+Next, the indicator of every edge at $v$ has nonnegative covariance with $\mathsf g_v$. At an ordinary vertex $\mathsf g_v\in\{0,1\}$ is the sum of the indicators, at most one of which is nonzero. At a critical vertex $\mathsf g_v=1+\1_\uparrow\1_\downarrow$. The covariance of $\1_\uparrow\1_\downarrow$ with $\1_\uparrow$ and with $\1_\downarrow$ is nonnegative, and for a particular child we use again the independence of its identity.
+
+\step{Along a path}
+If $X$ and $Y$ are independent given a nonconstant random variable $I$ with two values, then their conditional means are affine functions of $I$, and
+\[
+  \Cov(X,Y)=\frac{\Cov(X,I)\,\Cov(I,Y)}{\Var(I)} .
+\]
+Let $u,v$ be two vertices of a tree at distance $s\ge1$, and apply this formula to the states of all $s$ edges on the path between them. If one of these edges has a constant state, then $\mathsf g_u$ and $\mathsf g_v$ are independent. Otherwise $\Cov(\mathsf g_u,\mathsf g_v)$ is a product of two nonnegative numbers, for the two ends, of $s-1$ nonpositive numbers, for the vertices in between, and of a positive number. Its sign is thus $(-1)^{s-1}$, or it is zero. Since degrees in different trees are independent, this proves the first part of the lemma.
+
+\step{Bits with a constant sum}
+Every degree $\mathsf g_v$ takes at most two values, and we encode it by a bit $\mathsf t_v$. For even $v$ let $\mathsf t_v=1$ if $\mathsf g_v$ takes the larger of its two possible values, and for odd $v$ let $\mathsf t_v=1$ if it takes the smaller one; here the possible values are $1,2$ for a critical vertex and $0,1$ for an ordinary one. By the first part, two distinct bits have covariance at most zero, and this remains true after fixing the values of some others. As every edge has one even and one odd end, $\sum_v\sigma_v\mathsf g_v=0$. So \emph{the sum of all bits $\mathsf t_v$ is constant}.
+
+Suppose that some of the bits have been revealed, and that we reveal another nonconstant bit $\mathsf t_u$. Let $\Prob_0$ and $\Prob_1$ be the two conditional laws. For every other vertex $v$, the probability of $\mathsf t_v=1$ is not larger under $\Prob_1$ than under $\Prob_0$. As the sum is constant,
+\begin{equation}\label{eq:unitvariation}
+  \sum_{v\ne u}\bigl(\Prob_0(\mathsf t_v=1)-\Prob_1(\mathsf t_v=1)\bigr)=1 .
+\end{equation}
+
+\step{Variation of a term}
+We bound the change of the conditional mean of a term $H_j$ whose vertices are still unknown, when we pass from $\Prob_0$ to $\Prob_1$. We claim that it is at most the sum of the summands in~\eqref{eq:unitvariation} belonging to its vertices. This is clear if $H_j$ is a degree. A decreasing function of a degree with values in $[0,1]$ is a convex combination of $0$, of $1$ and of the indicator that the degree is minimal. It therefore remains to consider the event that $\mathsf g_v$ and $\mathsf g_{v'}$ are both minimal, where $v$ is odd and $v'$ is even. This event is $\mathcal X\cap\mathcal Y$ with $\mathcal X=\{\mathsf t_v=1\}$ and $\mathcal Y=\{\mathsf t_{v'}=0\}$. After fixing $\mathsf t_v$, the sign of the covariances gives $\Prob_1(\mathcal Y\mid\mathcal X)\ge\Prob_0(\mathcal Y\mid\mathcal X)$. Hence
+\[
+  \Prob_1(\mathcal X\cap\mathcal Y)\ge\Prob_1(\mathcal X)\,\Prob_0(\mathcal Y\mid\mathcal X)\ge\Prob_0(\mathcal X\cap\mathcal Y)-\bigl(\Prob_0(\mathcal X)-\Prob_1(\mathcal X)\bigr).
+\]
+In the same way, $\Prob_1(\mathcal X\mid\mathcal Y)\le\Prob_0(\mathcal X\mid\mathcal Y)$ gives $\Prob_1(\mathcal X\cap\mathcal Y)\le\Prob_0(\mathcal X\cap\mathcal Y)+(\Prob_1(\mathcal Y)-\Prob_0(\mathcal Y))$. If a condition has probability zero, the corresponding bound is trivial. This proves the claim.
+
+\step{Conclusion}
+Reveal the bits term by term, in the order of decreasing $|a_j|$. When we reveal a bit of the $j$th term, the two possible values of the conditional mean of $\Sigma$ differ by at most $2|a_j|$: at most $|a_j|$ from this term, and at most $|a_j|$ from all later terms together, by~\eqref{eq:unitvariation} and since their coefficients are not larger. A centered random variable $X$ with values in an interval of length $s$ satisfies $\E e^X\le e^{s^2/8}$ (Hoeffding~\cite{Hoe63}). As there are at most two bits in each term, $\log\E e^{\Sigma-\E\Sigma}\le\sum_j2\cdot\frac{(2a_j)^2}8=\sum_ja_j^2$.
+\end{proof}
+
+\subsection{Certificates}\label{subsec:certificates}
+From now on we fix one of the two parities. We will announce the doubled vertices of this parity, and we call its vertices \emph{watched}. The other vertices are \emph{unwatched}. In Section~\ref{sec:selectionproof} we use this once for the odd and once for the even vertices.
+
+Before we begin with the announcements, we give away some information about the unwatched vertices. The reason will become clear in Section~\ref{subsec:lists}: there we need lower bounds for the multipliers $\ell_v$ at many unwatched vertices, and we need them \emph{before} any announcement is made. The multiplier $\ell_v$ is large if the degree $\mathsf g_v$ is minimal, so we would like to reveal for which unwatched $v$ this is the case.
+
+This is dangerous. Consider again a watched vertex $h$ with two edges, of weights $1$ and $q$, and let $s$ be the end of the second edge. If $s$ has no other edge, then ``the degree of $s$ is not minimal'' means that $hs$ is selected, and hence that $h$ is doubled. The announcement would come with this information, without any warning. Therefore we blur it. For an unwatched vertex $v$ let $\mathsf i_v$ be the indicator of the event that $\mathsf g_v$ takes its minimal value. Let $\mathsf f_v$ be independent random bits, with $\Prob(\mathsf f_v=1)=1-\zeta$, where $\zeta=q^{1/3}$ as in Section~\ref{subsec:data}. The \emph{certificate} of $v$ is
+\[
+   \mathsf c_v=\mathsf i_v\,\mathsf f_v .
+\]
+If $\mathsf c_v=1$, the degree of $v$ is certainly minimal, whereas for $\mathsf c_v=0$ both values are still possible. We reveal all certificates, and nothing else. In the example, $h$ is doubled with conditional probability $q/(q+(1-q)\zeta)$ if $\mathsf c_s=0$. This is about $q/\zeta=\zeta^2$, which is still small, and the next lemma says that this is the worst case.
+
+\begin{lemma}[Price of the certificates]\label{lem:certificates}
+Conditionally on any possible value of all certificates, every critical watched vertex is doubled with probability at most $q/\zeta=\zeta^2$.
+\end{lemma}
+
+\begin{proof}
+We use the bits $\mathsf t_v$ of the last proof. If necessary we replace all of them by $1-\mathsf t_v$, so that $\mathsf t_h=1$ means that $h$ is doubled, for critical watched $h$. Then $\mathsf t_v=\mathsf i_v$ for the unwatched vertices $v$ whose degree is not constant. Vertices with constant degree give no information, since then $\mathsf c_v=\mathsf f_v$.
+
+If $\mathsf c_v=1$, then $\mathsf t_v=1$, whereas if $\mathsf c_v=0$, then the law is multiplied by the factor $\zeta^{\mathsf t_v}$, up to normalization. Let $\mathcal Z$ be the set of unwatched vertices $v$, with nonconstant degree, for which $\mathsf c_v=0$. Since the sum of all bits is constant,
+\[
+  \prod_{v\in\mathcal Z}\zeta^{\mathsf t_v}\quad\text{is proportional to}\quad\prod_{v\notin\mathcal Z}\zeta^{-\mathsf t_v}.
+\]
+We impose first the conditions $\mathsf t_v=1$ for $\mathsf c_v=1$, and the factors $\zeta^{-\mathsf t_v}$ for $v\ne h$. All of these are increasing functions of a bit different from $\mathsf t_h$. Since distinct bits have nonpositive covariance, also after the previous modifications, none of them increases the mean of $\mathsf t_h$. This mean is now some $p\le q$. The last factor $\zeta^{-\mathsf t_h}$ changes it to $p/(p+\zeta(1-p))\le p/\zeta\le q/\zeta$.
+\end{proof}
+
+After the certificates have been revealed, the selection still follows a rule of the same kind, with new weights. Indeed, let the \emph{new weight} of an edge be its conditional probability of being selected, given the certificates. At an ordinary vertex these numbers determine the law of the edges. At a critical vertex $h$, let $q_h$ be the conditional probability that $h$ is doubled, and let $y_\uparrow,y_\downarrow$ now refer to the new weights. Then
+\begin{equation}\label{eq:newweights}
+   q_h\le y_\uparrow,\qquad y_\downarrow=1+q_h-y_\uparrow\le1 .
+\end{equation}
+If the edge to the parent is not selected, then some child is selected. If it is selected, then a child is selected as well with probability $q_h/y_\uparrow$. By the proof of Lemma~\ref{lem:treeconcentration}, the identity of the selected child is independent of the edge to the parent. Hence the selection rule applies with the new weights and with $q_h$ in place of $q$. (If $y_\uparrow=1$ at an ordinary vertex, the edge to the parent is always selected, and the quotient $y/(1-y_\uparrow)$ is not needed.) If $q_h=0$, we treat $h$ as an ordinary vertex. The new weights need not be multiples of $q$, and some may vanish. By Lemma~\ref{lem:certificates}, $q_h\le\zeta^2$ if $h$ is watched.
+
+\subsection{Steps and signals}\label{subsec:order}
+In the rest of this section the certificates are given, all weights are new weights, and all probabilities are conditional on the certificates. We reveal the selection in a certain order, which has no influence on its law.
+
+To \emph{decide} a vertex means to reveal which of the edges to its children is selected, if any. We assume that the state of the edge to its parent is known at this moment, and we use the selection rule. If a watched critical vertex is decided and turns out to be doubled, then this is an \emph{announcement}. The simplest procedure would be to decide one vertex after the other, from the root to the leaves. We have seen that this does not work: an unlikely event at some vertex may have the consequence that a doubled vertex further down becomes likely. We therefore do not stop at an unlikely event, but decide the next vertex at once, \emph{in the same step}, and go on until nothing unlikely is pending. The following example shows how this works, before we state the rules.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\coordinate (r) at (0,0); \coordinate (w) at (2.5,0); \coordinate (h) at (5.0,0); \coordinate (z1) at (7.4,.75); \coordinate (z2) at (7.4,-.75);
+\draw[line width=1.4pt,gray!75!black] (r)--node[above]{$1-2q$}(w)--node[above]{$2q$}(h)--node[above,sloped]{$1-2q$}(z1) (h)--node[below,sloped]{$q$}(z2);
+\node[ev] at (r) {}; \node[ev,minimum size=8pt] at (h) {};
+\foreach \p in {w,z1,z2}{\node[od] at (\p) {};}
+\node[above=4pt] at (r) {$o$}; \node[above=4pt] at (w) {$w$}; \node[above=5pt] at (h) {$h$}; \node[right=3pt] at (z1) {$z_1$ (heavy child)}; \node[right=3pt] at (z2) {$z_2$};
+\draw[add,densely dashed,-{Latex[length=1.8mm]}] (.15,-.35) to[bend right=18] node[below]{``not selected''} (2.35,-.35);
+\draw[add,densely dashed,-{Latex[length=1.8mm]}] (2.65,-.35) to[bend right=18] node[below]{``selected''} (4.85,-.35);
+\end{tikzpicture}
+\caption{The example. The watched vertices are white, and $h$ is the only critical one. The arrows show the signals in the step of the root $o$, if the edge $ow$ is not selected. The child $z_1$ is called heavy because its edge has a weight larger than $\frac23$.}
+\label{fig:fivetree}
+\end{figure}
+
+\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{An example from beginning to end.} Consider the tree in Figure~\ref{fig:fivetree} with the root $o$ and the weights given there; we ignore certificates. The vertex $h$ has $y_\uparrow=2q$ and $y_\downarrow=1-q$, and it is doubled with probability $q$.
+
+\emph{Preparation of $h$.} The child $z_1$ is designated with probability $\frac{1-2q}{1-q}$, and $z_2$ with probability $\frac q{1-q}$. In the second case the edge $hz_1$ will not be selected, although its weight is close to $1$. Since this is unlikely, a signal is sent to $z_1$.
+
+\emph{Step of $o$.} With probability $1-2q$ the edge $ow$ is selected. This is the likely case, and the step ends. In the later step of $w$ no child is selected, and in the step of $h$ the edge to the parent is absent, so $h$ takes its designated child and is not doubled.
+
+With probability $2q$ the edge $ow$ is \emph{not} selected. This is a signal to $w$, which is decided immediately and selects $h$ with probability $\frac{2q}{1-(1-2q)}=1$. The edge $wh$ has weight $2q<\frac12$, so this is a signal to $h$, which is now decided as well. The edge to its parent is selected, and with probability $\frac q{y_\uparrow}=\frac12$ it also takes its designated child. In this case $h$ is announced; otherwise, if $z_1$ was designated, there is a last signal to $z_1$.
+
+\emph{Conclusion.} The vertex $h$ can only be announced in the step of $o$, and there with probability $2q\cdot\frac12=q$. If we had decided $o$, $w$ and $h$ in three separate steps, then after an unlucky decision at $o$ the announcement of $h$ would have come with conditional probability $\frac12$.}}
+\medskip
+
+\emph{Signals.} When a vertex is decided, it may send a \emph{signal} to one of its children, which reports that the edge to this child is in an unlikely state. There are two cases. A watched vertex sends a signal to a child joined by weight $y>\frac23$ if this edge is \emph{not} selected; the signal has probability $1-y$. An unwatched vertex sends a signal to a child joined by weight $y<\frac12$ if this edge is selected; the signal has probability $y$. The two rules fit together: a watched vertex can only be doubled if the edge to its parent is selected, and an unwatched vertex is most likely to select a child when the edge to its own parent is absent. Signals of probability zero are ignored. A vertex that receives a signal is decided immediately, and it may send a signal in turn.
+
+A vertex sends at most one signal when it is decided. For an unwatched vertex this is clear, since at most one child is selected. By~\eqref{eq:newweights} a watched vertex has at most one child joined by weight larger than $\frac23$, which we call the \emph{heavy} child.
+
+\emph{Steps.} A \emph{step} consists of one decision, or one designation, together with all decisions that it triggers through signals. Its \emph{result} is the list of everything that is revealed in this step. The steps are carried out in two rounds.
+
+The first round is the \emph{preparation}. For every critical watched vertex, we reveal which child is designated; this does not depend on the edge to the parent. If there is a heavy child and another child is designated, then the edge to the heavy child will certainly not be selected, and we send the signal to the heavy child at once. We go from the leaves towards the root, with one step for each watched vertex of $U\cup S$; the step is empty if this vertex is not critical for the new weights.
+
+The second round consists of the \emph{decisions}. We go through all vertices from the root towards the leaves, with one step for each vertex. If the vertex has already been decided, nothing happens. Otherwise we decide it, taking the designation into account, and we send the signal, if there is one and if it was not sent during the preparation.
+
+In the second round the edge to the parent is known, because parents come before their children. In the first round we prepare the lower vertices first, so when a chain of signals reaches a critical watched vertex, this vertex has already been prepared.
+
+\emph{Announcements.} When a watched vertex $h$ is announced, its designated child is selected. If $h$ has a heavy child, then either this child is the designated one, or the signal to it was sent during the preparation. In both cases no signal is sent after the announcement. In particular, \emph{a step contains at most one announcement}. Moreover, the designated child of $h$ is known before every step that may announce $h$. In every possible continuation, $h$ will therefore be joined to its parent only, to its designated child only, or to both, a fact that will be important in Section~\ref{sec:selectionproof}.
+
+\subsection{A bound that does not depend on the depth}\label{subsec:depth}
+A critical vertex $h$ may be announced in many different steps, because a chain of signals may start at each of its ancestors. It is therefore not enough that every single step announces $h$ with a small probability. We need that these probabilities, along every possible course of events, add up to $O(q_h)$, no matter how deep the tree is.
+
+Before we prove this for announcements, we prove it for signals. The idea is as follows. A vertex passes a signal on with a certain probability, and it also sends signals of its own. A vertex that rarely forwards an incoming signal can afford to send more signals spontaneously, and conversely. The sum of both remains bounded by a constant times the probability of the outgoing signal, with the \emph{same} constant at every vertex.
+
+\begin{lemma}[Signals]\label{lem:signals}
+Consider an edge that may carry a signal, and let $\mathrm{out}$ be the probability of this signal. Along every possible course of events, the conditional probabilities that the signal is sent in a given step, each taken just before the step, add up to at most $3\cdot\mathrm{out}$.
+\end{lemma}
+
+\begin{proof}
+We use induction from the root. Let $z$ be the vertex that sends the signal in question. Let $\mathrm{in}$ be the probability of the signal that $z$ may receive from its parent; $\mathrm{in}=0$ if there is none. Let $\mathrm{pass}$ be an upper bound for the conditional probability that $z$ sends its signal when it receives one, whatever is known from the preparations. Let $\mathrm{own}$ be an upper bound for the sum of the probabilities that $z$ sends its signal without receiving one, where the preparation of $z$ is included. By induction the probabilities that $z$ receives a signal add up to at most $3\cdot\mathrm{in}$, and it suffices to show that
+\begin{equation}\label{eq:signalinduction}
+   3\cdot\mathrm{in}\cdot\mathrm{pass}+\mathrm{own}\le3\cdot\mathrm{out}.
+\end{equation}
+Let $y_\uparrow$ and $y_\downarrow$ refer to the vertex $z$.
+
+\emph{Case 1: $z$ is watched.} The signal says that the edge to the heavy child, of weight $1-\mathrm{out}>\frac23$, is not selected. Since the weights at $z$ add up to at most $1+\zeta^2$, we have $y_\uparrow\le\mathrm{out}+\zeta^2<\frac12$. The parent of $z$ therefore sends a signal whenever the edge between them is selected, and $\mathrm{in}=y_\uparrow$.
+\begin{itemize}[leftmargin=2em]
+\item Let $z$ be ordinary, so that $y_\uparrow\le\mathrm{out}$. If $z$ receives a signal, no child is selected, so $\mathrm{pass}=1$. If the edge to the parent is absent, then the heavy child is not selected with probability
+\[
+  1-\frac{1-\mathrm{out}}{1-y_\uparrow}=\frac{\mathrm{out}-\mathrm{in}}{1-\mathrm{in}}\le2(\mathrm{out}-\mathrm{in})=:\mathrm{own}.
+\]
+The left-hand side of~\eqref{eq:signalinduction} is then $\mathrm{in}+2\cdot\mathrm{out}\le3\cdot\mathrm{out}$.
+\item Let $z$ be critical. If another child than the heavy one is designated, the signal is sent during the preparation, which has probability $\frac{y_\downarrow-(1-\mathrm{out})}{y_\downarrow}=\frac{\mathrm{out}-y_\uparrow+q_z}{y_\downarrow}\le2(\mathrm{out}-y_\uparrow+q_z)$, since $y_\downarrow\ge1-\mathrm{out}>\frac23$. If the heavy child is designated and the edge to the parent is absent, then the heavy child is selected. If $z$ receives a signal, the heavy child is not selected with probability $1-\frac{q_z}{y_\uparrow}$, and we can take $\mathrm{pass}=1-\frac{q_z}{y_\uparrow}$. Then $\mathrm{in}\cdot\mathrm{pass}=y_\uparrow-q_z$, and $\mathrm{own}=2(\mathrm{out}-\mathrm{in}\cdot\mathrm{pass})$. Moreover $\mathrm{in}\cdot\mathrm{pass}\le\mathrm{out}$, because $y_\downarrow\ge1-\mathrm{out}$. The left-hand side of~\eqref{eq:signalinduction} is thus $2\cdot\mathrm{out}+\mathrm{in}\cdot\mathrm{pass}\le3\cdot\mathrm{out}$.
+\end{itemize}
+
+\emph{Case 2: $z$ is unwatched.} The signal says that a child joined by weight $\mathrm{out}<\frac12$ is selected. If the edge to the parent is absent, this has probability $\frac{\mathrm{out}}{1-y_\uparrow}$ for ordinary $z$ and $\frac{\mathrm{out}}{y_\downarrow}$ for critical $z$. If it is selected, the probability is $0$ for ordinary $z$ and $\frac{q_z\,\mathrm{out}}{y_\uparrow y_\downarrow}$ for critical $z$. We have $y_\uparrow y_\downarrow\ge q_z$, because $y_\uparrow y_\downarrow-q_z=(1-y_\uparrow)(y_\uparrow-q_z)\ge0$ by~\eqref{eq:newweights}.
+\begin{itemize}[leftmargin=2em]
+\item If $y_\uparrow\le\frac23$, then $z$ receives no signals. There is one step in which $z$ is decided, and all four probabilities are at most $3\cdot\mathrm{out}$. The same is true if $y_\uparrow=1$, when the edge to the parent is always selected.
+\item If $\frac23<y_\uparrow<1$, then $z$ receives a signal exactly if the edge to the parent is absent, and $\mathrm{in}=1-y_\uparrow$. For ordinary $z$ we have $\mathrm{pass}=\frac{\mathrm{out}}{\mathrm{in}}$ and $\mathrm{own}=0$. For critical $z$ we have $y_\downarrow=\mathrm{in}+q_z$, $\mathrm{pass}=\frac{\mathrm{out}}{y_\downarrow}$, and
+\[
+  \mathrm{own}=\frac{q_z\,\mathrm{out}}{y_\uparrow y_\downarrow}=\frac1{y_\uparrow}(\mathrm{out}-\mathrm{in}\cdot\mathrm{pass})\le2(\mathrm{out}-\mathrm{in}\cdot\mathrm{pass}).
+\]
+In both cases~\eqref{eq:signalinduction} holds, since $\mathrm{in}\cdot\mathrm{pass}\le\mathrm{out}$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Announcements]\label{cor:announcements}
+Let $h$ be a watched vertex. Along every possible course of events, the conditional probabilities that $h$ is announced in a given step add up to at most $3\zeta^2$.
+\end{corollary}
+
+\begin{proof}
+Ordinary vertices are never doubled, so let $h$ be critical. If $y_\uparrow<\frac12$, then $h$ can only be announced when it receives a signal, and then with probability $q_h/y_\uparrow$. By Lemma~\ref{lem:signals} the probabilities add up to at most $3y_\uparrow\cdot\frac{q_h}{y_\uparrow}=3q_h$. If $y_\uparrow\ge\frac12$, then $h$ receives no signals, and there is one step in which it can be announced, with probability at most $\frac{q_h}{y_\uparrow}\le2q_h$. In both cases the claim follows from $q_h\le\zeta^2$.
+\end{proof}
+
+\subsection{Readings}\label{subsec:treereading}
+In Section~\ref{sec:ranks} we will correlate the ranks by modifying the conditional laws of single random variables. For this we need a sequence of variables, each of which takes a certain neutral value with probability close to one. The steps do not have this property: the probability that a step announces a given vertex is small, but the step may also reveal other things, which are likely. We therefore spread every step over many positions, such that at most positions nothing happens.
+
+A \emph{reading} of the rank is a finite sequence of random variables with finite ranges that determines the selection. Its first variable consists of all certificates. After this, every step is represented by a block of consecutive positions. Let
+\[
+  L_0=\frac1\zeta,\qquad\epsilon_0=10^{-3},\qquad\Delta=\tfrac12\epsilon_0,\qquad m_0=\lceil L_0/\Delta\rceil .
+\]
+A block consists of $m_0$ \emph{early} positions and one \emph{late} position. At each early position we flip a coin that shows success with probability $\Delta$, until the first success. At the first success, the value of this position is the entire result of the step. All other early positions have the value $0$, which means that nothing is revealed. If there is no success, the result is the value of the late position. A value that is the result of a step is called a \emph{letter}.
+
+An announcement is called \emph{early} or \emph{late} according to the position at which it is revealed. There is one preparation step for every watched vertex of $U\cup S$ and one decision step for every vertex. The number of steps therefore does not depend on the certificates; steps in which nothing happens give zeros only. The next proposition summarizes this section.
+
+\begin{proposition}[Reading one parity]\label{prop:reading}
+In every rank and for each choice of the watched parity, the reading has the following properties. Every doubled watched vertex is announced exactly once, by a letter that announces no other vertex. Its two selected edges are determined by the reading up to this letter. Conditionally on everything read before:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item at an early position, the probability of a letter is at most $\epsilon_0/2$;
+\item if some possible letter announces $h$ at an early position, with the neighbors $s_1,s_2$, then in every continuation, even with a different value at this position, $h$ is joined to $s_1$ only, to $s_2$ only, or to both, and to no other vertex;
+\item for a fixed watched vertex $h$, and along every possible reading, the conditional probabilities of an early announcement of $h$, each taken just before its position, add up to at most $C\zeta$.
+\end{enumerate}
+For $l$ fixed distinct watched vertices, the probability that all of them are doubled and announced late is at most $e^{-L_0l}$. All this holds conditionally on every possible value of the certificates.
+\end{proposition}
+
+\begin{proof}
+The first assertions and (i) are clear from the construction. Property (ii) was shown in Section~\ref{subsec:order}: the two neighbors are the parent and the designated child of $h$, and both are known before the step.
+
+Before the first success, the zeros give no information about the result of the step. The probabilities of an early announcement of $h$ in a given step therefore add up to at most $m_0\Delta$ times the probability that the step announces $h$. By Corollary~\ref{cor:announcements} the sum over all steps is at most $3\zeta^2\cdot m_0\Delta\le3\zeta^2(L_0+1)=O(\zeta)$. This is (iii).
+
+Finally, different vertices are announced in different steps, and given the results of all steps, their coins are independent. Each announcement is late with probability $(1-\Delta)^{m_0}\le e^{-L_0}$, which proves the last assertion.
+\end{proof}

@@ -1,0 +1,179 @@
+\section{Rounding to a grid, and where cycles close}\label{sec:grid}
+
+The values of the forest $f$ are arbitrary real numbers. For the random selection it is convenient that they are multiples of a small number $q$, and that the degrees are as well. Then a covered vertex whose degree is smaller than $1$ misses $1$ by at least $q$; an uncovered vertex whose degree exceeds $1$ does so by exactly $q$; and an end of a descending edge has at most one forest edge, of weight $q$. The first part of this section achieves this. In the second part we study the cycles that can arise when edges of the forest are selected, and find the vertices where they can be detected.
+
+\subsection{Rounding with a reserve}\label{subsec:rounding}
+If we rounded the values of $f$ to multiples of $q$ in one step, many degrees would change by a constant fraction of $q$, all at once, and the reserve would have to follow. We proceed in many small steps instead. We start from a very fine grid and double its width repeatedly. In every step the reserve is updated by Theorem~\ref{thm:choice}, which multiplies its ratio by at most $1+o(1)$. We have to make sure that the product over all steps is still $1+o(1)$.
+
+The precise statement concerns a set $S$ of covered vertices with small degree in $f$. We will apply it to the ends of descending edges.
+
+\begin{theorem}[Rounding to a grid]\label{thm:grid}
+Let $0<a<1$, $A,B>0$ and $B'=6B+4A+11$. There are a threshold and a sequence $\eta_n\to0$, depending only on $a,A,B$, such that the following holds for all $n$ above the threshold, in cases \textup{(a)} and \textup{(b)}.
+
+Let $n^{-A}\le\eps<\frac1{10}$ and $w=1-\eps$, and let $1/q$ be a power of two with $4\le1/q\le n^A$. Let $f$ and $Y$ be weights on $R$ such that the support of $f$ is a forest and
+\[
+  \deg_f+r=b,\qquad r=\deg_Y\ge2\eps,\qquad Y_e\ge n^{-B}\ (e\in R),\qquad\eta(Y)\le n^{-a}.
+\]
+Let $S$ be a set of covered vertices, and suppose that $\deg_f\le w(1+q)$ on $U$ and $\deg_f\le wq$ on $S$. Then there are a weight $x$ on the support of $f$, whose values are multiples of $q$, and a weight $W$ on $R$ with the following properties:
+\begin{equation}\label{eq:gridcaps}
+  \deg_x(v)\le\begin{cases}q&v\in S,\\1+q&v\in U,\\1&\text{otherwise;}\end{cases}
+\end{equation}
+and, with $d=\deg_W$,
+\begin{equation}\label{eq:grid}
+  d=b-w\deg_x\ge\eps,\qquad W_e\ge n^{-B'}\ (e\in R),\qquad\frac{W_{uv}}{d_ud_v}\le(1+\eta_n)\frac{Y_{uv}}{r_ur_v}\ (uv\in R).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We start with $x=f/w$. It satisfies~\eqref{eq:gridcaps}, because $r\ge2\eps$ gives $\deg_f\le1-2\eps\le w$ at covered vertices. As long as~\eqref{eq:gridcaps} holds, the degrees $d=b-w\deg_x$ required from the reserve satisfy $\eps\le d\le2$. Their balance on $V$ is zero.
+
+\step{Step 1: a fine grid}
+Let $h_0$ be the largest power of two that is at most $n^{-(3B+A+6)}$. Then $h_0\le q$. By Lemma~\ref{lem:rounding} we can round $x$ to multiples of $h_0$ in such a way that every value and every degree moves to one of the two neighboring multiples. The bounds in~\eqref{eq:gridcaps} are multiples of $h_0$, so they remain true. Every $d_v$ changes by at most $h_0$. In case (b), the balance of $d$ on $V_0$ changes by at most $mh_0$, because only the $m$ free crossing edges contribute to it.
+
+We correct $Y$ accordingly. If there are two regions, we first apply Lemma~\ref{lem:balance}. The crossing edges have total weight at least $mn^{-B}$, so the weights change by a factor $1+O(h_0n^B)$, and the degrees by at most $2h_0n^B$. Then we apply Lemma~\ref{lem:diffusion} with $j=0$ in every region. The horizontal degrees of $Y$ are at least $n^{-B}$, and by Lemma~\ref{lem:gap}(i) the horizontal gaps are at least $n^{-B-1}$. The relative change of the weights is therefore
+\[
+  O\bigl(n^{B+2}\cdot3h_0n^B\cdot n^B\bigr)=O(n^{-A-4}).
+\]
+Since also $h_0\le n^{-2}\eps$, the values of $Y$ and all $d_v$ change by factors $1+O(n^{-2})$. We are left with
+\begin{equation}\label{eq:gridsteps}
+  i_*=\log_2(q/h_0)\le(3B+A+6)\log_2n+1
+\end{equation}
+doublings.
+
+\step{Step 2: from $h$ to $2h$}
+Consider the edges $e$ for which $x_e/h$ is odd. At every vertex, group them into pairs, leaving out one if their number is odd. Following these pairs we obtain pairwise edge-disjoint trails. Since the support is a forest, all these trails are paths, and every vertex is an end of at most one of them. On each path add alternately $+h,-h,+h,\dots$ to $x$, or the opposite, each with probability $\frac12$, independently for different paths (Figure~\ref{fig:doubling}). All new values are nonnegative multiples of $2h$. Only the ends of the paths change their degree. The degree of such a vertex was an odd multiple of $h$, and it changes by $\pm h$. As the bounds in~\eqref{eq:gridcaps} are multiples of $2h$, they remain true in both cases.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \i/\s in {0/{+h},1/{-h},2/{+h},3/{-h},4/{+h}}{
+  \pgfmathsetmacro{\y}{mod(\i,2)*.7} \pgfmathsetmacro{\z}{mod(\i+1,2)*.7}
+  \draw[gray!75!black,line width=1.4pt] (\i*1.5,\y)--node[above,sloped]{$\s$}(\i*1.5+1.5,\z);}
+\foreach \i in {0,2,4}{\node[ev] at (\i*1.5,0) {};}
+\foreach \i in {1,3,5}{\node[od] at (\i*1.5,.7) {};}
+\node[left=2pt] at (0,0) {$u$}; \node[right=2pt] at (7.5,.7) {$v$};
+\end{tikzpicture}
+\caption{One path of the doubling step. If its ends $u$ and $v$ have opposite parities, then both gain $h$ or both lose $h$, and the new degrees at the two ends of a free edge $uv$ are positively correlated.}
+\label{fig:doubling}
+\end{figure}
+
+Let $W,d$ be the reserve and its degrees before this step, and let $d'$ be the new degrees. The multipliers $\ell_v=d'_v/d_v$ have mean one. Since $d'_v>0$ in both cases, they are less than $2$. If the two ends $u,v$ of a path are joined by a free edge, then they have opposite parities, and their degrees change in the same direction. Therefore $1\le\E(\ell_u\ell_v)\le2$ on all free edges. In case (b), the change of the balance on $V_0$ depends on at most $m$ signs, because a path that contributes to it contains a free crossing edge.
+
+We apply Theorem~\ref{thm:choice}, with $\frac a2$ in place of $a$ and with one variable for each path. It gives a new reserve $W'$ with degrees $d'$ and
+\begin{equation}\label{eq:gridstep}
+  \frac{W'_{uv}}{d'_ud'_v}=\frac{1+O(n^{-a/8})}{c_{uv}}\cdot\frac{W_{uv}}{d_ud_v},\qquad c_{uv}=\E(\ell_u\ell_v)\in[1,2].
+\end{equation}
+
+\step{Step 3: the hypotheses hold in all doublings, with the same constants}
+The factor in~\eqref{eq:gridstep} lies between $\frac13$ and $1+O(n^{-a/8})$. In each of the $i_*=O(\log n)$ doublings, all quotients $W_{uv}/(d_ud_v)$ are therefore at most $(1+o(1))n^{-a}\le n^{-a/2}$, which is (C1). After $i$ steps they are at least $3^{-i}n^{-B}/5$. For the provisional weight $Z$ of the next step the factor is exactly $1/c_{uv}\ge\frac12$; we use $\frac13$ in both cases, which leaves room for the error term. Since $d'\ge\eps\ge n^{-A}$ and $3^{i_*}\le3n^{1.6(3B+A+6)}$ by~\eqref{eq:gridsteps}, we get
+\begin{equation}\label{eq:gridfloor}
+  Z_{uv}\ge n^{-2A}\cdot\frac{3^{-i_*}n^{-B}}5\ge\tfrac1{15}\,n^{-B-2A-1.6(3B+A+6)}\ge n^{-B'} ,
+\end{equation}
+and, in the same way, $W'_{uv}\ge n^{-B'}$. These bounds do not depend on the step. In a good state the degrees of $Z$ are at most $4$, by~\eqref{eq:good}, and Lemma~\ref{lem:gap}(i) gives the horizontal gaps required in (C5), with the bound $n^{-B'-1}$. In case (b) the crossing weight of $Z$ is at least $mn^{-B'}$, as needed in (C6). The conditions (C2)--(C4) are clear: every variable determines two degrees, which are at most $2$. Hence the constants $K$ and $n_1$ of Theorem~\ref{thm:choice} are the same in all steps.
+
+After the last step, the values of $x$ are multiples of $q$. The product of all upper factors is at most $(1+O(n^{-a/8}))^{i_*}=1+o(1)$. This gives the last part of~\eqref{eq:grid}, and~\eqref{eq:gridfloor} gives the floor.
+\end{proof}
+
+\subsection{The parameters}\label{subsec:parameters}
+We now fix the parameters for the rest of Part~I. With $\tau=n^{-1/1000}$ as in~\eqref{eq:tau}, let
+\begin{equation}\label{eq:parameters}
+  \delta=\tau^6,\qquad w=1-10\delta,\qquad\kappa=10^{-5},\qquad\frac1q\text{ the power of two with }n^\kappa\le\frac1q<2n^\kappa .
+\end{equation}
+Thus $\frac12n^{-\kappa}<q\le n^{-\kappa}$. The number $q$ is much larger than $\tau$, which in turn is much larger than $\delta=n^{-6/1000}$. No attempt was made to optimize these exponents. They only have to separate the errors of different steps.
+
+We apply Theorem~\ref{thm:grid} to the weights $f$ and $Y$ of Proposition~\ref{prop:ordering}, with $S$ the set of ends of descending edges, and with
+\[
+  \eps=10\delta,\qquad a=\tfrac1{2000},\qquad A=1,\qquad B=3 .
+\]
+The hypotheses hold for $n$ large: we have $r\ge c_0\tau^5\ge20\delta$, then $1+\tau\le w(1+q)$ and $\tau\le wq$, because $\tau$ and $\delta$ are $o(q)$, and finally $\eta(Y)=O(\tau)\le n^{-1/2000}$. We get a weight $x$ and a new reserve. \emph{From now on the letters $Y$ and $r$ denote this new reserve and its degrees.} By~\eqref{eq:grid},
+\begin{equation}\label{eq:newreserve}
+\begin{gathered}
+  r=b-w\deg_x,\qquad10\delta\le r_v\le2,\qquad Y_e\ge n^{-33}\ (e\in R),\\
+  \eta(Y)\le q^{50},\qquad Y_{uv}\le n^{-1/2}r_ur_v\ (uv\in R\setminus\cB).
+\end{gathered}
+\end{equation}
+Indeed $6\cdot3+4\cdot1+11=33$, and the last two bounds follow from $\tau=o(q^{50})$ and $1/(n\tau^{10})=n^{-99/100}$. The ranks and the set $\cB$ are still those of Section~\ref{sec:ordering}.
+
+\subsection{Where cycles close}\label{subsec:extremes}
+We are going to select edges of the forest. A \emph{selection} is a set $G\subseteq\supp(x)$ with $\deg_G\le b$. All degrees in $M\cup G$ are then at most two, so its components are isolated vertices, paths and cycles. We look for a way to recognize a cycle from few of its vertices.
+
+By~\eqref{eq:gridcaps}, there are three kinds of vertices of degree two in $M\cup G$: uncovered vertices with two edges of $G$; ends of descending edges that have received their only possible edge of $G$; and all other covered vertices with one edge of $G$. The vertices of the first two kinds are called \emph{doubled}. In our selection they will be rare. Note that an end of a descending edge may be doubled although only one selected edge touches it.
+
+There is a second way in which a cycle can be created. A \emph{chord} is a free edge $uv$ whose ends are the two ends of a component of $M\cup G$ that is a path and contains at least one edge of $G$. If the reserve later uses the edge $uv$, it closes this path. In the end a chord will be chosen with probability equal to its weight, and then some selected edge has to be removed (Lemma~\ref{lem:blocklaw}). For this reason the weight of the chords has to be controlled from now on. A chord is never an edge of $G$ itself. Otherwise the component would consist of this edge alone, and would join two uncovered vertices.
+
+Every edge of $G$ has a rank, the common rank of its two ends. Consider the edges of $G$ in one component of $M\cup G$, and among them those of largest and of smallest rank (Figure~\ref{fig:extremes}). The following lemma says that these extremes are attained at doubled uncovered vertices, if the component contains no end of a descending edge.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \y/\l in {0/{$k_-$},1/{},2/{$k_+$}}{\draw[gray!50,densely dotted] (-.4,\y)--(4.6,\y); \node[left] at (-.5,\y) {\l};}
+\coordinate (u0) at (1.2,0); \coordinate (a0) at (.3,0); \coordinate (b0) at (2.1,0);
+\coordinate (a1) at (.3,1); \coordinate (a2) at (1.2,1);
+\coordinate (t0) at (2.4,2); \coordinate (c1) at (3.6,2); \coordinate (a3) at (1.2,2);
+\draw[add] (a0)--(u0)--(b0);
+\draw[mat] (a0)--(a1); \draw[add] (a1)--(a2); \draw[mat] (a2)--(a3);
+\draw[mat] (b0) to[bend right=15] (c1);
+\draw[add] (a3)--(t0)--(c1);
+\node[ev,minimum size=8pt] at (u0) {}; \node[od] at (a0) {}; \node[od] at (b0) {};
+\node[ev] at (a1) {}; \node[od] at (a2) {}; \node[ev] at (a3) {};
+\node[od,minimum size=8pt] at (t0) {}; \node[ev] at (c1) {};
+\node[below=4pt] at (u0) {doubled, even}; \node[above=4pt] at (t0) {doubled, odd};
+\node at (2.1,-1.1) {a cycle};
+\begin{scope}[xshift=6.6cm]
+\foreach \y in {0,1,2}{\draw[gray!50,densely dotted] (-.4,\y)--(4.6,\y);}
+\coordinate (v) at (0,0); \coordinate (mv) at (0,1); \coordinate (p) at (1,1); \coordinate (mp) at (1,2);
+\coordinate (z) at (2.2,2); \coordinate (y) at (3.4,2); \coordinate (my) at (3.4,1); \coordinate (u) at (2.4,1);
+\draw[mat] (v)--(mv); \draw[add] (mv)--(p); \draw[mat] (p)--(mp); \draw[add] (mp)--(z)--(y); \draw[mat] (y)--(my); \draw[add] (my)--(u);
+\draw[blue!70!black,dashed] (v) to[bend right=25] (u);
+\node[od] at (v) {}; \node[ev] at (mv) {}; \node[od] at (p) {}; \node[ev] at (mp) {}; \node[od,minimum size=8pt] at (z) {}; \node[ev] at (y) {}; \node[od] at (my) {}; \node[ev] at (u) {};
+\node[below=3pt] at (v) {$v$}; \node[below right=0pt] at (u) {$u$}; \node[above=4pt] at (z) {doubled, odd};
+\node at (2.1,-1.1) {a path with a chord $uv$ (dashed), $v$ covered};
+\end{scope}
+\end{tikzpicture}
+\caption{Schematic pictures, with every vertex drawn at the height of its rank. Selected edges (blue) stay at one height. Matching edges (red) go up from their odd (black) to their even (white) end. The highest rank can only be reached at a doubled odd uncovered vertex, the lowest rank only at a doubled even one.}
+\label{fig:extremes}
+\end{figure}
+
+\begin{lemma}[Extreme ranks]\label{lem:extremes}
+Let $G$ be a selection, and let $\Gamma$ be a component of $M\cup G$ that contains an edge of $G$ and no vertex of $S$. Let $k_-$ and $k_+$ be the smallest and the largest rank of an edge of $G$ in $\Gamma$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\Gamma$ be a cycle. Then $k_-<k_+$. Every edge of $G$ in $\Gamma$ of rank $k_+$ contains a doubled odd vertex of $U$, and every edge of $G$ in $\Gamma$ of rank $k_-$ contains a doubled even vertex of $U$.
+\item Let $\Gamma$ be a path whose ends, $u$ even and $v$ odd, form a chord $uv\in\cB$. If $v$ is covered, then $k_+>k(v)$, and every edge of $G$ in $\Gamma$ of rank $k_+$ contains a doubled odd vertex of $U$ in the interior of $\Gamma$. If $u$ is covered, then $k_-<k(u)$, and every edge of $G$ in $\Gamma$ of rank $k_-$ contains a doubled even vertex of $U$ in the interior of $\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+Suppose that we arrive at a covered odd vertex along a selected edge. We continue along a matching edge, and this leads to a higher rank. The highest rank can therefore only be reached at an odd vertex without a matching edge. The proof has to deal with two exceptions: flat matching edges, along which the rank stays the same, and the place where a chord closes the path.
+
+\begin{proof}
+As $\Gamma$ avoids $S$, no matching edge in $\Gamma$ is descending. For every matching edge $e$ in $\Gamma$ we thus have $k(e^-)\le k(e^+)$, with equality only if $e$ is flat. Call a vertex of $\Gamma$ a \emph{carrier} if it lies on an edge of $G$. The largest rank of a carrier is $k_+$.
+
+\step{A criterion}
+Suppose that to every covered odd carrier $y$ we can assign an even carrier $y^+$ of $\Gamma$ such that
+\begin{equation}\label{eq:successor}
+  k(y)\le k(y^+),\quad\text{with equality only if both $y$ and $y^+$ lie on flat edges.}
+\end{equation}
+We claim that then \emph{every odd carrier of rank $k_+$ is uncovered}. Suppose that $y$ is a covered odd carrier of rank $k_+$. Then equality holds in~\eqref{eq:successor}, so $y^+$ lies on a flat edge and has rank $k_+$. Let $y^+y'$ be an edge of $G$; its odd end $y'$ also has rank $k_+$. By Proposition~\ref{prop:ordering}(iii), $y'$ is covered and does not lie on a flat edge. But~\eqref{eq:successor} for $y'$ is an equality as well, so $y'$ lies on a flat edge, a contradiction.
+
+Exchanging parities and replacing $k$ by $-k$ gives a symmetric criterion. Suppose that to every covered even carrier $y$ we can assign an odd carrier $y^-$ with $k(y^-)\le k(y)$, with equality only if both lie on flat edges. Then every even carrier of rank $k_-$ is uncovered.
+
+\step{Cycles}
+Let $\Gamma$ be a cycle. All its vertices have degree two, so a covered vertex and its partner are both carriers. Both criteria apply, with $y^\pm=M(y)$. An edge of $G$ of rank $k_+$ has an odd end, which is a carrier of rank $k_+$ and hence uncovered, so that its two edges in $\Gamma$ belong to $G$. The same argument works for $k_-$. If $k_-=k_+$, then both ends of an edge of $G$ would be uncovered, which is impossible as $U$ is independent. This proves (i).
+
+\step{Passing over a chord}
+Let $uv\in\cB$ be as in (ii), and suppose that \emph{both} $u$ and $v$ are covered. We claim that
+\begin{equation}\label{eq:overchord}
+  k(M(u))\le k(M(v)),\quad\text{with equality only if both lie on flat edges.}
+\end{equation}
+Suppose first that $\Yhold_{uv}>0$. Then $k(u^*)+\nu\le k(v^*)$ by Proposition~\ref{prop:ranks}(iii). Since $u^*\in\{u,M(u)\}$ and the matching edge at $u$ is not descending, $k(M(u))\le k(u^*)$. Similarly $k(v^*)\le k(M(v))$, and the inequality follows. In case of equality $\nu=0$, hence $u^*=u$ and $v^*=v$, and the ranks are equal along both matching edges, which are therefore flat. Suppose now that $uv$ belongs to the support of $\Ymov$, the weight that was moved from $f$ to the reserve in Section~\ref{subsec:level}. Then $k(u)=k(v)$. As both ends are covered, both lie on flat edges, and all four ranks are equal.
+
+\step{Paths}
+Let $\Gamma$ be as in (ii) and let $v$ be covered. All vertices of $\Gamma$ except $u$ and $v$ have degree two; if they are covered, they are carriers. A covered end of $\Gamma$ is not a carrier, because its only edge is its matching edge. Moreover $M(v)\ne u$ because $uv$ is free, and hence $M(v)$ is a carrier.
+
+We check the first criterion. Let $y$ be a covered odd carrier. Then $y\ne v$, and $M(y)$ is an even vertex of $\Gamma$. If $M(y)\ne u$, then $M(y)$ is a carrier, and we take $y^+=M(y)$. If $M(y)=u$, then $u$ is covered, and we take $y^+=M(v)$. In this case~\eqref{eq:successor} is precisely~\eqref{eq:overchord}. By the criterion, every odd carrier of rank $k_+$ is uncovered. Such a vertex is neither $u$, which is even, nor $v$, which is covered. It therefore lies in the interior of $\Gamma$ and is doubled.
+
+It remains to show that $k_+>k(v)$. We know that $k(v)\le k(M(v))\le k_+$, and we suppose that $k_+=k(v)$. Then $vM(v)$ is flat, and an edge $M(v)y'$ of $G$ has rank $k_+$. Its odd end $y'$ is uncovered, as we have just seen. But no edge of $f$ joins a vertex on a flat edge to an uncovered vertex, a contradiction.
+
+The case where $u$ is covered follows in the same way from the symmetric criterion, again with~\eqref{eq:overchord}.
+\end{proof}
+
+In summary, a cycle needs two rare events, at two different ranks. Suppose that we go through the ranks in increasing order. Then the last selected edges of the cycle belong to doubled odd vertices, and at that time the rest of the cycle is already known. If we go through the ranks in decreasing order, the same is true for doubled even vertices. The selection will exploit this.

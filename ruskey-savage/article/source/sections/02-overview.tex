@@ -1,0 +1,149 @@
+\section{Overview of the proof}\label{sec:overview}
+
+This section explains the entire proof without technical details. Nothing in it is used later. We begin with the cube $Q_3$, where everything can be drawn. Then we follow the proof in large dimension, first up to a family of disjoint paths (Part~I), and then from these paths to a single cycle (Part~II). At the end we describe the matchings that need a separate argument (Part~III).
+
+\subsection{A small example}\label{subsec:example}
+Take the maximal matching $M$ of Figure~\ref{fig:Q3}(a), which leaves $000$ and $111$ uncovered. These two vertices need two free edges each, and the six covered vertices need one. We write $b_v\in\{1,2\}$ for this \emph{demand}. The total number of free edges is nine.
+
+\emph{The demand as a fractional weight.} Give weight $\frac23$ to each of the six free edges at $000$ and $111$, and weight $\frac13$ to the other three. The total weight at $v$ is then exactly $b_v$. We split this weight into two parts (Figure~\ref{fig:example}(a)):
+\begin{itemize}[leftmargin=2em]
+\item the \emph{forest} $f$, with weight $\frac13$ on the six edges at $000$ and $111$. Its support consists of two stars;
+\item the \emph{reserve} $Y$, with weight $\frac13$ on all nine free edges. Its degrees are $1$ at the uncovered vertices and $\frac23$ at the covered ones.
+\end{itemize}
+
+\emph{Ranks.} Give rank $0$ to the vertices of the star around $000$ and rank $1$ to those of the star around $111$. The ranks obey three rules.
+\begin{itemize}[leftmargin=2em]
+\item Along a forest edge the rank stays the same.
+\item Along any free edge, the rank of the odd end is at most that of the even end.
+\item Along a matching edge, the rank of the odd end is \emph{smaller} than that of the even end.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,every node/.style={font=\scriptsize}]
+\foreach \pic/\lab in {0/{(a) forest (bold gray)},1/{(b) closed too early},2/{(c) a single path}}{
+\begin{scope}[xshift=\pic*4.6cm]
+\foreach \nm/\ang in {000/90,010/45,110/0,111/-45,011/-90,001/-135,101/180,100/135}{\coordinate (v\nm) at (\ang:1.15);}
+\foreach \a/\b in {000/001,010/011,100/110,101/111,000/010,110/111,111/011,001/101,100/000}{\draw[cub] (v\a)--(v\b);}
+\ifnum\pic=0
+  \foreach \a/\b in {000/100,000/010,000/001,111/110,111/101,111/011}{\draw[gray!75!black,line width=1.6pt] (v\a)--(v\b);}
+\fi
+\foreach \a/\b in {100/101,010/110,001/011}{\draw[mat] (v\a)--(v\b);}
+\ifnum\pic=1 \foreach \a/\b in {000/100,000/010,111/101,111/110}{\draw[add] (v\a)--(v\b);}\fi
+\ifnum\pic=2 \foreach \a/\b in {000/100,000/010,111/110,111/011}{\draw[add] (v\a)--(v\b);}\fi
+\ifnum\pic=0
+ \foreach \nm/\ang/\k in {000/90/0,010/45/0,110/0/1,111/-45/1,011/-90/1,001/-135/0,101/180/1,100/135/0}{\node at (\ang:1.5) {$\k$};}
+\else
+ \foreach \nm/\ang in {000/90,010/45,110/0,111/-45,011/-90,001/-135,101/180,100/135}{\node at (\ang:1.55) {$\nm$};}
+\fi
+\foreach \nm in {000,011,101,110}{\node[ev] at (v\nm) {};}
+\foreach \nm in {100,010,001,111}{\node[od] at (v\nm) {};}
+\node at (0,-2.05) {\small\lab};
+\end{scope}}
+\end{tikzpicture}
+\caption{The example of Section~\ref{subsec:example}. In (a) the numbers are the ranks. In (b) and (c) the blue edges are selected from the forest. In (b) they close a cycle that misses $001$ and $011$. In (c) they form, together with $M$, one path from $101$ to $001$.}
+\label{fig:example}
+\end{figure}
+
+\emph{Selecting.} Suppose that we select some edges of the forest. In Figure~\ref{fig:example}(b) we took two edges at each star, and a cycle closes that misses two vertices. In Figure~\ref{fig:example}(c) we again took two edges at each star, and all is well: $M$ and the selected edges form one path, whose ends $101$ and $001$ can be joined by a free edge.
+
+\emph{Where the cycle is visible.} Walk along the cycle of Figure~\ref{fig:example}(b), in the direction in which the matching edge $010$--$110$ is traversed from its odd to its even end. The rank goes up. The next forest edge keeps the rank and leads to the odd vertex $111$. If this vertex were covered, a matching edge would follow, and the rank would go up again. The rank can only stop rising because $111$ is uncovered: there, two forest edges follow each other. In the same way the rank can only stop falling at an even uncovered vertex, here $000$. The same is true in general: apart from one special case, every cycle that is closed by selected edges has at its highest rank an odd uncovered vertex with two selected edges, and at its lowest rank an even one (Lemma~\ref{lem:extremes}).
+
+In this small example the bad choice was avoidable. The forest has degree $1$ at $000$ and at $111$, so one edge at each star would have been enough, and then no cycle can close. In large dimension the degree of the forest at an uncovered vertex may have to exceed $1$ a little, and then two selected edges at one vertex cannot be excluded. This is why closed cycles are a real danger.
+
+\subsection{Splitting the demand in large dimension}\label{subsec:large}
+For large $n$ the same three objects exist, a forest, a reserve, and ranks, but none of them can be written down by hand.
+
+\emph{The reserve} (Section~\ref{sec:reserve}) must be spread in the sense of~\eqref{eq:spreadintro}, with a ratio $\eta$ that is a negative power of $n$. In general we can only guarantee that its degrees are at least a small negative power of $n$, and this is why the ratio, and not the weight itself, is the quantity to control. We obtain a first candidate by translating the matching in all directions and averaging. It may be concentrated at some places. A comparison of the ranks of signed submatrices of the cube shows that this happens only where the demand leaves some slack, and there we can place another weight.
+
+\emph{The forest and the ranks} (Section~\ref{sec:ordering}) come from a linear program, which moves as much degree as possible from the forest to the reserve at the covered vertices. At its optimum no further move is profitable, and this gives the three rules above. The moves have a price. They need additional weight on free edges near the matching, which we create by shifting weight around squares that have a matching edge as one side. The amount to be shifted depends on the solution of the program, and the program depends on this amount; a fixed point argument shows that the two can be made consistent. The third rule may fail for some matching edges, along which the rank stays the same or even goes down. At the ends of such an edge, however, the forest keeps almost no weight. The matching edges along which the rank goes down are the special case mentioned above.
+
+\emph{How many edges at an uncovered vertex?} At an uncovered vertex the forest has degree at most $1+q$, where $q$ is a small negative power of $n$. If this degree were at most $1$, we could select at most one forest edge at every uncovered vertex, and by the remark on the extreme ranks no cycle would ever close. Some excess over $1$ cannot be avoided in general, as Appendix~\ref{app:twoedges} shows. But it can be made small, and then uncovered vertices with two selected edges are rare. We call them \emph{doubled}.
+
+\subsection{Selecting edges and repairing the degrees}\label{subsec:overviewselection}
+\emph{The selection} (Sections~\ref{sec:selection}--\ref{sec:selectionproof}) chooses a set $G$ of forest edges at random, each edge with probability equal to its weight. A cycle needs two doubled vertices, one at its highest and one at its lowest rank. If the ranks were independent, two such rare events would sometimes happen together, and there may be exponentially many potential cycles. We therefore correlate the ranks.
+
+Here is the mechanism in its simplest form. Suppose that $g$ is doubled with probability $\alpha$ and $h$ with probability $\beta$, and that a cycle closes only if both are doubled. We can exclude this without changing either probability: let $g$ alone be doubled with probability $\alpha$, $h$ alone with probability $\beta$, and neither with probability $1-\alpha-\beta$. With many ranks we proceed in the same way, one pair after the other. The joint law is built on longer and longer intervals of ranks, and each time the two ends of the interval are coupled as above, given everything in between. This is possible as long as the vertices that could close a cycle with what is already known have small total probability. The key observation (Lemma~\ref{lem:watch}) concerns the order in which doubled vertices are announced: along any given course of events, all announcements at one end that could close a cycle with a given announcement at the other concern the same vertex.
+
+For this argument, a doubled vertex must come as a small surprise at the moment when we learn about it. Inside a single tree this is not automatic. If the choices are revealed one after the other, an unlikely choice at one vertex may make it nearly certain that another vertex, further down in the tree, is doubled. We therefore reveal such chains of dependent choices together, in one step (Section~\ref{sec:tree}). A small number of doubled vertices still escapes our control. We call them \emph{unresolved}. Every cycle that remains contains one of them, and we open it there.
+
+\emph{Chords.} Some free edges need special care. If $u$ and $v$ are the two ends of the same path of $M\cup G$, then using the free edge $uv$ would close this path. We call $uv$ a \emph{chord}. Chords have to be excluded from the reserve, and their weight is lost for the repair of the degrees. That only a small part of the weight is lost, on every list of edges fixed in advance, is the most delicate property of the selection, because the choices in all ranks together decide whether an edge becomes a chord.
+
+\emph{The flow} (Section~\ref{sec:flow}). A selected edge counts with a weight $w$ slightly less than $1$, and the reserve has to supply the new degrees $d_v=b_v-w\deg_G(v)$. We have to show that no set of vertices demands more than its surroundings can give. For a set fixed before the selection, this follows from the concentration of sums. A set that depends on the selection is replaced by a member of a small family fixed in advance.
+
+\emph{From weights to paths} (Section~\ref{sec:paths}). We cut the paths into short \emph{blocks} by removing a few selected edges at random. Then we decide in each block which selected edges are kept and which chords are used, with the right probabilities. The result is a \emph{linear forest} $\cP$, a set of disjoint paths covering all vertices. It contains $M$, and all remaining weight runs between different paths. Many matching edges and uncovered vertices have lost all their selected edges. They form very short paths, which we protect from now on, because they guarantee that the ends of the paths can be joined in many ways everywhere in the cube. Table~\ref{tab:stages} summarizes how the missing degrees are treated at each stage.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{3.9cm}L{5.4cm}L{4.9cm}@{}}
+\toprule
+Stage & Weight already assigned & Degree left to the reserve\\
+\midrule
+linear program, \S\ref{sec:ordering} & a forest with arbitrary weights & demand minus degree of the forest\\
+rounding to a grid, \S\ref{sec:grid} & a forest whose weights are multiples of a small number & the same, and a little more at every edge of the forest\\
+selection and flow, \S\S\ref{sec:selection}--\ref{sec:flow} & slightly less than one on every selected edge & a positive amount at every vertex\\
+opening and cutting, \S\ref{sec:paths} & the same, on slightly fewer edges & the same, and one more for each edge removed at the vertex\\
+deciding inside the blocks, \S\ref{sec:paths} & exactly one on every free edge of a linear forest that contains $M$ & one for every end of a path, and nothing elsewhere\\
+two half-cubes, \S\ref{sec:crossing} & the same, after some crossing edges were added & one for every end of a path\\
+joining, \S\S\ref{sec:levels}--\ref{sec:merging} & a Hamilton cycle & nothing\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{What is still missing after each stage. All weights are weights on free edges.}
+\label{tab:stages}
+\end{table}
+
+\emph{Two half-cubes} (Section~\ref{sec:crossing}). A complication arises if almost all edges of some direction belong to $M$. Then the two half-cubes separated by this direction are connected by few free edges only, and weight cannot move easily from one half to the other. In this case we treat the two half-cubes as separate \emph{regions}, and control the free edges between them separately. At the end of Part~I we decide which of these edges are used; how many we need is determined by parity.
+
+\subsection{From disjoint paths to one cycle}\label{subsec:overviewjoining}
+Part~II starts from the linear forest $\cP$. An edge between the ends of two different paths, as far as the reserve offers it, is called a \emph{link}. If we choose one link at every end, we get a union of cycles that covers all vertices. The links have to be chosen such that only one cycle results.
+
+\emph{Levels} (Section~\ref{sec:levels}). We orient the paths, so that each of them has an entry and an exit. We distribute them over a large constant number of \emph{levels}, numbered cyclically, and from now on we only use links from the exit of a path to the entry of a path in the next level. This has one purpose. We are going to change the links on a cycle step by step, and changes at different levels do not interfere with each other.
+
+\emph{Landmarks} (Sections~\ref{sec:circuits} and~\ref{sec:landmarks}). We impose some links in advance and call them \emph{landmarks}. The remaining links have to be chosen such that every cycle contains a landmark. We begin with any choice. As long as there is a cycle without landmarks, or a long part of a cycle without landmarks, we change a few links on it at random. A single change exchanges the partners of a few paths of the same level. We choose these exchanges by a rule that is exactly reversible, so that we can count backwards: given the result of a change, there are few possibilities for what was changed. This implies that the process stops, by an argument in the style of Moser and Tardos.
+
+\emph{Merging} (Section~\ref{sec:merging}). The landmarks are chosen as follows. We take many squares of the cube, far apart from each other, and impose two opposite sides of each. We also impose chains of links that connect these squares. If we add the two missing sides of every square, all landmarks belong to one connected graph. Since every cycle contains a landmark, there is, as long as there are two cycles, a square whose two imposed sides lie in different cycles. We exchange them for the other two sides, as in Figure~\ref{fig:exchange}, and the two cycles become one (Figure~\ref{fig:joining}). In the end there is a single cycle through all paths. The paths of $\cP$ and the links on this cycle together form a Hamilton cycle of $Q_n$ that contains $M$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.98,line cap=round,every node/.style={font=\footnotesize}]
+\tikzset{one/.style={blue!70!black},two/.style={gray!75!black},side/.style={line width=1.9pt},arc/.style={line width=.9pt}}
+\foreach \pic/\lab/\cb/\cc in {0/{(a) three cycles}/two/two,1/{(b) after one exchange}/one/two,2/{(c) after two exchanges}/one/one}{
+\begin{scope}[xshift=\pic*5.3cm]
+\ifnum\pic=0
+ \draw[cub,densely dashed] (1,0)--(1.7,0) (1,.7)--(1.7,.7);
+ \draw[one,side] (1,0)--(1,.7); \draw[two,side] (1.7,0)--(1.7,.7);
+\else
+ \draw[cub,densely dashed] (1,0)--(1,.7) (1.7,0)--(1.7,.7);
+ \draw[one,side] (1,0)--(1.7,0) (1,.7)--(1.7,.7);
+\fi
+\ifnum\pic=2
+ \draw[cub,densely dashed] (2.9,0)--(2.9,.7) (3.6,0)--(3.6,.7);
+ \draw[one,side] (2.9,0)--(3.6,0) (2.9,.7)--(3.6,.7);
+\else
+ \draw[cub,densely dashed] (2.9,0)--(3.6,0) (2.9,.7)--(3.6,.7);
+ \draw[\cb,side] (2.9,0)--(2.9,.7); \draw[\cc,side] (3.6,0)--(3.6,.7);
+\fi
+\draw[one,arc] (1,.7) .. controls (.1,1.5) and (.1,-.8) .. (1,0);
+\draw[\cb,arc] (1.7,.7) .. controls (2.0,1.35) and (2.6,1.35) .. (2.9,.7);
+\draw[\cb,side] (1.7,0) to[bend right=38] (2.9,0);
+\draw[\cc,arc] (3.6,.7) .. controls (4.5,1.5) and (4.5,-.8) .. (3.6,0);
+\foreach \x in {1,1.7,2.9,3.6}{\foreach \y in {0,.7}{\node[any] at (\x,\y) {};}}
+\node at (2.3,-1.0) {\lab};
+\end{scope}}
+\end{tikzpicture}
+\caption{Merging, schematically. Vertices stand for paths, and bold lines for landmarks: two opposite sides of each of two squares, and a chain that connects the squares. In (a) every cycle contains a landmark. Exchanging the sides of the left square, and then those of the right one, leaves a single cycle (blue).}
+\label{fig:joining}
+\end{figure}
+
+\subsection{Matchings that nearly fill a direction}\label{subsec:overviewfull}
+If extremely few edges of some direction are free, then the two half-cubes are too weakly connected for the argument above. On the other hand, the matching is then almost perfect and has a very simple structure in most of the cube. This case is treated separately (Section~\ref{sec:nearlyfull}). Outside a small set $T$, all edges of the direction in question belong to $M$. We divide one half-cube into subcubes, and the other half-cube into subcubes with the complementary set of directions. Then every subcube of the first half is joined to every subcube of the second half by an edge of $M$, with few exceptions. Fink's theorem on perfect matchings, applied in one subcube after the other, joins everything outside $T$ into one cycle. Near $T$ we add edges by hand. To prevent cycles inside $T$ we order the pieces of $M$ in $T$, and let the new edges lead only downwards in this order or out of $T$.
+
+\subsection{Why three objects}\label{subsec:three}
+Let us come back to the beginning, and ask why none of the three objects of Part~I is sufficient on its own.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Only a reserve.} A spread weight with degrees $b$ can be rounded to a union of cycles. Nothing prevents these cycles from being very short, or tells us how to merge them.
+\item \emph{Only a forest.} If all missing degrees were given to a forest, every vertex would have to receive its edges exactly, and one wrong choice in a tree would propagate through the whole tree. The reserve absorbs such errors.
+\item \emph{Forest and reserve without an ordering.} A cycle could close at any of its edges, and we would have to watch all of them. The probabilities of these events do not add up to something small. With the ordering, only the two extreme ranks matter.
+\end{itemize}

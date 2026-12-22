@@ -1,0 +1,241 @@
+\section{Reversible local changes of a matching}\label{sec:circuits}
+
+This section can be read on its own. We consider one bistochastic weight $W$ and a perfect matching $h$ of its support, and we look for local changes of $h$. The simplest change exchanges the partners of a few vertices along a closed walk. We need a rule for choosing such changes at random with two properties. A prescribed new edge should appear with about the right probability. And the rule should be \emph{reversible} with respect to a suitable measure on matchings: this will allow us to run the process backwards in time and to count the changes that lead to a given matching.
+
+\subsection{A local lemma for replacements}\label{subsec:replacement}
+Suppose that we want to reach a configuration without defects. As long as there is a defect, we choose one and replace the configuration near it by a random one. When does this process stop? In the setting of independent variables, this is the question answered by Moser and Tardos~\cite{MT10}; for more general replacements see~\cite{AI16,HV15}. We need the following version.
+
+\begin{lemma}[Replacements]\label{lem:replacements}
+Let $V_*$ be a finite set of \emph{sites}. Let $\Omega$ be a nonempty finite set of functions on $V_*$ with values in finite sets, called \emph{configurations}, let $\mu:\Omega\to(0,\infty)$, and let $s\ge1$. A finite set of \emph{actions} is given. An action $\mathsf a$ consists of a site $i(\mathsf a)$, a set $S_{\mathsf a}\subseteq V_*$ with $i(\mathsf a)\in S_{\mathsf a}$ and $|S_{\mathsf a}|\le s$, two functions on $S_{\mathsf a}$ called \emph{before} and \emph{after}, and a number $p_{\mathsf a}\ge0$. It can be applied to $\omega\in\Omega$ if $\omega$ coincides with \emph{before} on $S_{\mathsf a}$; it then replaces these values by \emph{after}, and we suppose that the result $\mathsf a\omega$ belongs to $\Omega$.
+
+Some configurations are called satisfactory. For every other configuration $\omega$, a site $i(\omega)$ is given together with a probability law $\kappa_\omega$ on the actions $\mathsf a$ that can be applied to $\omega$ and have $i(\mathsf a)=i(\omega)$, such that $\kappa_\omega(\mathsf a)\le p_{\mathsf a}$. Let
+\begin{equation}\label{eq:Gamma}
+  \Gamma=\max_{v\in V_*,\,y\in\Omega}\ \sum_{\substack{\mathsf a:\ v\in S_{\mathsf a}\\y\in\mathrm{im}(\mathsf a)}}p_{\mathsf a}\,\frac{\mu(\mathsf a^{-1}y)}{\mu(y)} ,
+\end{equation}
+and $\Gamma=0$ if $V_*=\emptyset$. If $4s\Gamma<1$, then there is a satisfactory configuration.
+\end{lemma}
+
+The sum in~\eqref{eq:Gamma} runs over the actions that \emph{lead to} $y$. In order to apply the lemma we therefore have to answer the following question: given the result $y$ of an action, and a site $v$ involved in it, in how many ways, counted with weights, can the action have happened?
+
+\begin{proof}
+If $V_*=\emptyset$, then every configuration is satisfactory, because $i(\omega)$ cannot exist. Let $V_*\ne\emptyset$.
+
+Choose the initial configuration with probability proportional to $\mu$. As long as the configuration $\omega$ is not satisfactory, apply an action chosen according to $\kappa_\omega$. Stop when a satisfactory configuration is reached, or after a given number of steps. We bound the expected number of steps independently of this limit.
+
+\step{Trees}
+To every step of the process we assign a tree that records the part of the past that was relevant for it. The root is the action applied in this step. Go through the earlier steps in reverse order. If the set $S_{\mathsf a}$ of an earlier action meets the set of an action that is already in the tree, add it to the tree, as a child of an action of largest depth among those that it meets. Ties and the order of children are resolved by fixed conventions.
+
+If the sets of two actions in the tree meet, then the earlier one has the larger depth. In particular all actions in the tree with the same site $i$ have different depths. If the tree contains an action with site $i$, then it contains all earlier ones with site $i$. For each $i$, the tree thus lists the first few actions of the process with site $i$, in their order.
+
+\step{Probability of a tree}
+Fix the initial configuration and a labeled tree. If the tree occurs at some step, then for every site $i$ the first actions with site $i$ are the prescribed ones. Whenever an action has to be chosen at a site whose list is not yet complete, the prescribed action $\mathsf a$ is chosen with probability at most $p_{\mathsf a}$, whatever happened before. By induction on the number of prescribed actions, the tree occurs with probability at most $\prod p_{\mathsf a}$, where the product runs over its nodes.
+
+Moreover, the actions of the tree \emph{alone} can be applied to the initial configuration, in the order of decreasing depth. Indeed, an action that was omitted does not meet any later action of the tree. For every action of the tree, the values on its set before it was applied are therefore determined by the earlier actions of the tree.
+
+\step{Summation}
+The expected number of steps is at most the sum, over all labeled trees, of the probability that the tree occurs, because different steps have different trees: if the roots of two such trees have the same site, then the later one contains more actions with this site. By the previous paragraph, a tree with actions $\mathsf a_1,\dots,\mathsf a_h$, in the order of their application, contributes at most
+\[
+  \frac1{\mu(\Omega)}\sum_{\omega}\mu(\omega)\,p_{\mathsf a_1}\cdots p_{\mathsf a_h},
+\]
+where $\omega$ runs over the configurations to which the sequence can be applied. The map from $\omega$ to the result $y$ is injective. Going back from $y$, and writing $z$ for the current configuration before each inversion, we see that the summand is $\mu(y)$ times the product of the numbers $p_{\mathsf a}\,\mu(\mathsf a^{-1}z)/\mu(z)$.
+
+Now fix $y$ and the shape of the tree. We invert the actions in the order of increasing depth, starting with the root, and sum over their labels in this order. When we come to a node, its parent and the present configuration $z$ are known. By~\eqref{eq:Gamma} the root contributes at most $|V_*|\Gamma$. The set of every other action meets the set of its parent, so it contributes at most $s\Gamma$. There are at most $4^{h-1}$ plane trees with $h$ nodes. The expected number of steps is therefore at most
+\[
+   |V_*|\,\Gamma\sum_{h\ge1}(4s\Gamma)^{h-1}=\frac{|V_*|\Gamma}{1-4s\Gamma} .
+\]
+If the limit on the number of steps is larger than this, then the process reaches a satisfactory configuration with positive probability.
+\end{proof}
+
+\subsection{Circuits}\label{subsec:circuitstatement}
+Let $W$ be a bistochastic weight between a set of rows and a set of columns, both of size $m_*$ with $2\le m_*\le2^{2n}$. Suppose that $W\le n^{-a}$ and that the second largest singular value of $W$ is at most $1-n^{-B}$, where $a>0$ and $B\ge1$. Rows and columns are placed at vertices of $Q_n$, with at most $c_0$ rows and at most $c_0$ columns at each vertex, and nonzero entries follow edges of $Q_n$.
+
+Let $h$ be a perfect matching of the support of $W$, regarded as a bijection from rows to columns. Let
+\[
+  D_{uv}=W_{u,h(v)},\qquad L=\lceil n^{B+4}\rceil .
+\]
+Thus $D_{uv}$ is the weight with which row $u$ could take over the present partner of row $v$. A \emph{circuit} $\mathcal C$ is a cyclic sequence of distinct rows. Applying $\mathcal C$ to $h$ gives the matching $h^{\mathcal C}$ in which every row of $\mathcal C$ receives the column of the next one. The reversed circuit $\overleftarrow{\mathcal C}$ leads back to $h$. We also allow circuits with a single row; they do not change $h$ (Figure~\ref{fig:circuit}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \x/\k in {0/0,6/1}{
+ \begin{scope}[xshift=\x cm]
+ \foreach \i/\y in {1/1.8,2/.9,3/0}{\coordinate (u\i) at (0,\y); \coordinate (c\i) at (2.6,\y);}
+ \ifnum\k=0
+  \foreach \i in {1,2,3}{\draw[line width=1.1pt] (u\i)--(c\i);}
+ \else
+  \foreach \i in {1,2,3}{\draw[gray,dashed] (u\i)--(c\i);}
+  \draw[add] (u1)--(c2); \draw[add] (u2)--(c3); \draw[add] (u3)--(c1);
+ \fi
+ \foreach \i in {1,2,3}{\node[any] at (u\i) {}; \node[any] at (c\i) {}; \node[left=2pt] at (u\i) {$u_\i$}; \node[right=2pt] at (c\i) {$h(u_\i)$};}
+ \end{scope}}
+\node at (1.3,-.6) {the matching $h$}; \node at (7.3,-.6) {the matching $h^{\mathcal C}$};
+\end{tikzpicture}
+\caption{The circuit $\mathcal C=(u_1\to u_2\to u_3\to u_1)$. Every row receives the column of the next one.}
+\label{fig:circuit}
+\end{figure}
+
+\begin{theorem}[Reversible circuits]\label{thm:circuits}
+Let $a>0$, $B\ge1$, $c_0\ge1$ and $e\ge1$. There are an exponent $C_1$ depending only on $a,B$, absolute constants $C_2,c>0$, a threshold and a sequence $\eps_n\to0$, both depending only on $a,B,c_0,e$, such that the following holds for all $n$ above the threshold and all $W$ as above.
+
+There are a positive measure $\mu$ on the perfect matchings of the support of $W$ and, for each such matching $h$, weights $K_h(\mathcal C)\ge0$ for circuits $\mathcal C$ with one row or with $L$ to $2L$ rows, vanishing if $D_{uv}=0$ for some step $u\to v$ of $\mathcal C$, such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Reversibility and locality.} We have
+\begin{equation}\label{eq:reversible}
+  \mu(h)K_h(\mathcal C)=\mu(h^{\mathcal C})K_{h^{\mathcal C}}(\overleftarrow{\mathcal C}).
+\end{equation}
+The weight $K_h(\mathcal C)$ depends only on the values of $h$ on a set $S(\mathcal C)$ of at most $n^{C_1}$ rows. This set contains the rows of $\mathcal C$, and is determined by them and by the support of $W$. For every row $x$ there is a list of at most $n^{C_1}$ rows, not depending on $h$, that contains a row of every $\mathcal C$ with $x\in S(\mathcal C)$.
+\item \emph{Upper bounds.} For every row $u$ and every pair of rows $(u,v)$,
+\begin{equation}\label{eq:circuitupper}
+  \sum_{\mathcal C\ni u}K_h(\mathcal C)\le C_2,\qquad\sum_{\mathcal C\ni(u\to v)}K_h(\mathcal C)\le C_2D_{uv}.
+\end{equation}
+\item \emph{Lower bounds with obstacles.} For every set $S$ of at most $n^e$ rows there is a set $E=E_h(S)$ of rows with $|E|\le\eps_n|S|$ such that the following holds. For $u,r\notin E$, the circuits that contain the step $u\to r$ and avoid $S\setminus\{u,r\}$ have total weight at least $cD_{ur}$. For every $u\notin E$ we have $\sum_{v\in S\cup E}D_{uv}\le\frac12$.
+\end{enumerate}
+\end{theorem}
+
+The numbers $K_h(\mathcal C)$ are weights, not probabilities. By (ii) and (iii), the circuits through a given row have total weight of constant order, apart from few exceptional rows. We normalize the weights when we choose a circuit. The sequence $\eps_n$ is the same for all weights $W$, which is important because the theorem will be applied to many sectors at the same time.
+
+\subsection{How to choose a circuit}\label{subsec:circuitidea}
+Here is a natural way to choose a circuit through a row $u$. Walk at random with the transition matrix $D$, starting at $u$, for about $L$ steps, and condition on returning to $u$. This walk is long enough to forget its starting point, so prescribing its first step $u\to r$ costs the factor $D_{ur}$ only. But the closed walk may visit some rows more than once, and then it is not a circuit. We erase the loops. This keeps most of the steps, since repetitions are rare.
+
+Is the resulting rule reversible? The probability of a circuit $\mathcal C$ is the product of $D_{uv}$ over its steps, multiplied by the total weight of all loops that may have been erased. The product behaves well when $\mathcal C$ is reversed: together with $\prod_uW_{u,h(u)}$ it contains the old and the new links symmetrically. The weight of the loops is given by a quotient of determinants, $\det(I-D_{\bar{\mathcal C}})/\det(I-D)$ up to a damping factor, where $D_{\bar{\mathcal C}}$ is the matrix without the rows and columns of $\mathcal C$. The numerator does not change when $\mathcal C$ is applied. The denominator depends on $h$ only, and we absorb it into the measure $\mu$. In this way we get exact reversibility.
+
+One modification is needed. The determinants depend on all rows, but we want $K_h(\mathcal C)$ to be local. By expanding the logarithm of the determinant into closed walks and keeping only short ones, we make a small multiplicative error in the bounds, and none in the reversibility.
+
+\subsection{Erasing loops}\label{subsec:loops}
+The two lemmas of this subsection are pure algebra. For a square matrix $A$ and a set $X$ of indices let $A_X$ be the principal submatrix with rows and columns in $X$. The determinant of an empty matrix is one.
+
+\begin{lemma}[Determinants and closed walks]\label{lem:det}
+Let $A$ be a square matrix with nonnegative entries and row sums at most one, and let $0\le z<1$. Then $\det(I-zA)>0$ and
+\begin{equation}\label{eq:dettrace}
+  \det(I-zA)=\exp\Bigl(-\sum_{i\ge1}\frac{z^i}i\tr(A^i)\Bigr).
+\end{equation}
+For every index $v$, with $X$ the set of all other indices,
+\begin{equation}\label{eq:cofactor}
+  \sum_{j\ge0}z^j(A^j)_{vv}=\frac{\det(I-zA_X)}{\det(I-zA)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0\le s\le z$ the matrix $I-sA$ is invertible, with inverse $\sum_js^jA^j$, because the row sums of $sA$ are at most $z<1$. So $\varphi(s)=\det(I-sA)$ has no zero in $[0,z]$, and it is positive since $\varphi(0)=1$. Moreover
+\[
+  -\frac{\varphi'(s)}{\varphi(s)}=\tr\bigl((I-sA)^{-1}A\bigr)=\sum_{i\ge1}s^{i-1}\tr(A^i).
+\]
+Integration from $0$ to $z$ gives~\eqref{eq:dettrace}. The left-hand side of~\eqref{eq:cofactor} is the diagonal entry of $(I-zA)^{-1}$ at $v$, and~\eqref{eq:cofactor} is Cramer's rule.
+\end{proof}
+
+\begin{definition}[Circuit of a closed walk]\label{def:erasure}
+Let $(x_0,\dots,x_t)$ with $t\ge1$ and $x_t=x_0$ be a closed walk. Let $s_0$ be the last time $s\le t-1$ with $x_s=x_0$. If $s_{i-1}<t-1$, let $s_i$ be the last time $s\le t-1$ with $x_s=x_{s_{i-1}+1}$. Stop when $s_{l-1}=t-1$. The \emph{circuit of the walk} is $x_{s_0}\to x_{s_1}\to\dots\to x_{s_{l-1}}\to x_0$.
+\end{definition}
+
+The rows $x_{s_0},\dots,x_{s_{l-1}}$ are distinct, because $x_{s_i}$ is not visited after time $s_i$ and before time $t$. Erasing loops in this order is a classical operation, introduced by Lawler~\cite{Law80}.
+
+\begin{lemma}[Weight of the erased loops]\label{lem:loops}
+Let $A$ and $z$ be as in Lemma~\ref{lem:det}, let $\mathcal C=(v_0\to v_1\to\dots\to v_{l-1}\to v_0)$ be a circuit, and let $\bar{\mathcal C}$ be the set of indices not on $\mathcal C$. Then
+\begin{equation}\label{eq:erasure}
+  \sum z^t\prod_{s<t}A_{x_sx_{s+1}}=\Bigl(\prod_{(v\to v')\in\mathcal C}zA_{vv'}\Bigr)\frac{\det(I-zA_{\bar{\mathcal C}})}{\det(I-zA)},
+\end{equation}
+where the sum runs over all closed walks $(x_0,\dots,x_t)$, of any length, with $x_0=v_0$ and with circuit $\mathcal C$.
+\end{lemma}
+
+\begin{proof}
+Let $X_i$ be the set of all indices except $v_0,\dots,v_{i-1}$. A closed walk with circuit $\mathcal C$ consists of a closed walk $\omega_0$ from $v_0$ to $v_0$, the step $v_0\to v_1$, a closed walk $\omega_1$ from $v_1$ to $v_1$, and so on, up to $\omega_{l-1}$ and the step $v_{l-1}\to v_0$. Here $\omega_i$ may have length zero, and it stays in $X_i$, because $v_0,\dots,v_{i-1}$ are not visited any more. Conversely, given closed walks $\omega_i$ in $X_i$ from $v_i$ to $v_i$, the composed walk visits $v_i$ for the last time at the end of $\omega_i$. Its circuit is therefore $\mathcal C$, and the $\omega_i$ can be recovered.
+
+Hence the sum factorizes. By~\eqref{eq:cofactor} the factor belonging to $\omega_i$ is $\det(I-zA_{X_{i+1}})/\det(I-zA_{X_i})$, where $X_l=\bar{\mathcal C}$. The product of these quotients telescopes.
+\end{proof}
+
+\subsection{Walks whose steps vary}\label{subsec:varyingwalks}
+The proof of Theorem~\ref{thm:circuits} needs two estimates for walks on the cube. The rows and columns of $W$ sit at different vertices, and in Section~\ref{sec:merging} forward and backward steps will be mixed. We therefore need a version of Lemma~\ref{lem:dispersion} for products of different matrices.
+
+\begin{lemma}[Dispersion for varying steps]\label{lem:dispersionseq}
+Let $a,p>0$ and $c_0\ge1$. Let $P_1,P_2,\dots$ be matrices with nonnegative entries and with row and column sums at most one. At each step, the states before and after the step are placed at vertices of the cube, with at most $c_0$ states per vertex, and the placement may change between two steps. A nonzero entry follows an edge of the cube and is at most $c_0n^{-a}$. If $n\ge n(a,p,c_0)$, then all entries of a product of at least $j(a,p)$ consecutive matrices are at most $n^{-p}$, where $j(a,p)$ is the number in~\eqref{eq:jap}.
+\end{lemma}
+
+The second estimate measures how a step reduces the $\ell^2$ norm of a vector with small support. It implies the first one, and both are proved in Appendix~\ref{app:onestep}.
+
+\begin{lemma}[Vectors with small support]\label{lem:onestep}
+Let $P_1,\dots,P_i$ be as in Lemma~\ref{lem:dispersionseq}, and let $x$ be a row vector supported on at most $n^e$ states. Then
+\begin{equation}\label{eq:onestep}
+  \norm{xP_1\cdots P_i}_2^2\le\bigl(C\,n^{-a}\log n\bigr)^i\,\norm x_2^2 ,
+\end{equation}
+where $C$ depends only on $i$, $e$ and $c_0$.
+\end{lemma}
+
+\subsection{Proof of Theorem~\ref{thm:circuits}}\label{subsec:circuitproof}
+
+\step{Estimates for walks}
+The matrix $D$ arises from $W$ by permuting the columns. It is therefore bistochastic, and it contracts vectors with sum zero by the factor $1-n^{-B}$. Since $m_*\le2^{2n}$ and $L\ge n^{B+4}$, we have, uniformly in $h$,
+\begin{equation}\label{eq:mixD}
+  (D^i)_{uv}=\frac{1+o(1)}{m_*}\qquad\text{for all }i\ge\tfrac L4 .
+\end{equation}
+Let $\varrho_i=\max_{u,v}(D^i)_{uv}$. Lemma~\ref{lem:dispersionseq} applies to powers of $D$: before a step, place a row at its own vertex, and after the step, place it at the vertex of its partner under $h$. Hence $\varrho_i\le n^{-a}$ for $i\ge1$, and $\varrho_i\le n^{-p}$ for $i\ge j(a,p)$ and $n$ large. This has two consequences. First, $m_*\ge n^p$ for every fixed $p$ and $n$ large, because each row of $D^i$ has $m_*$ entries with sum one. In particular $m_*\ge2L$. Second, with $p=2B+10$,
+\begin{equation}\label{eq:returns}
+  \sum_{i=1}^{3L}(i+1)\varrho_i=o(1).
+\end{equation}
+
+\step{The measure and the weights}
+Let $z=1-\frac1L$. Then $\sum_{t\ge0}z^t=L$, and $z^t$ is bounded below by an absolute constant for $t\le2L$. Fix a constant $J_{\mathrm{loc}}$ such that $\varrho_i\le n^{-10(B+10)}$ for all $i>J_{\mathrm{loc}}$. For a square matrix $A$ let
+\[
+  \mathsf T(A)=\sum_{i=1}^{J_{\mathrm{loc}}}\frac{z^i}i\tr(A^i).
+\]
+Define
+\begin{equation}\label{eq:muK}
+  \mu(h)=e^{-\mathsf T(D)}\prod_uW_{u,h(u)},\qquad
+  K_h(\mathcal C)=\frac{m_*}L\,e^{\mathsf T(D)-\mathsf T(D_{\bar{\mathcal C}})}\prod_{(u\to v)\in\mathcal C}zD_{uv}
+\end{equation}
+for circuits with $L$ to $2L$ rows, and $K_h((u))=D_{uu}$ for circuits with one row.
+
+\step{Property \textup{(i)}}
+In the product $\mu(h)K_h(\mathcal C)$ the factor $e^{\mathsf T(D)}$ cancels. What remains is, up to constants depending on the length of $\mathcal C$ only,
+\[
+  e^{-\mathsf T(D_{\bar{\mathcal C}})}\prod_uW_{u,h(u)}\prod_{(u\to v)\in\mathcal C}W_{u,h(v)} .
+\]
+When we pass to $h^{\mathcal C}$ and $\overleftarrow{\mathcal C}$, the old and the new links of the rows of $\mathcal C$ change their roles, and $D_{\bar{\mathcal C}}$ stays the same. This proves~\eqref{eq:reversible}. For circuits with one row there is nothing to prove.
+
+The difference $\mathsf T(D)-\mathsf T(D_{\bar{\mathcal C}})$ only involves closed walks of length at most $J_{\mathrm{loc}}$ that meet $\mathcal C$. If $D_{uv}>0$, then the rows $u$ and $v$ both have positive weight at the column $h(v)$. Join two rows if they have a common column in the support of $W$. This graph does not depend on $h$, and its degrees are $O(n^2)$. Let $S(\mathcal C)$ be the union of the balls of radius $J_{\mathrm{loc}}$ around the rows of $\mathcal C$. Then $K_h(\mathcal C)$ depends only on $h$ on $S(\mathcal C)$. If $x\in S(\mathcal C)$, then $\mathcal C$ meets the ball of radius $J_{\mathrm{loc}}$ around $x$. All these sets have polynomially bounded size, with an exponent that depends on $a$ and $B$ only, for $n$ large.
+
+\step{What the exponential counts}
+Fix a row $u$. Give every closed walk of $D$ from $u$ of length $t$ its weight multiplied by $z^t$. Let $\mathcal C$ be a circuit through $u$ with $L$ to $2L$ rows. By Lemma~\ref{lem:loops}, the walks from $u$ with circuit $\mathcal C$ have total weight~\eqref{eq:erasure} with $A=D$. By~\eqref{eq:dettrace}, the logarithm of the quotient of determinants is
+\[
+  \sum_{i\ge1}\frac{z^i}i\bigl(\tr(D^i)-\tr(D^i_{\bar{\mathcal C}})\bigr).
+\]
+The terms with $i\le J_{\mathrm{loc}}$ give $\mathsf T(D)-\mathsf T(D_{\bar{\mathcal C}})$. The difference of the traces counts closed walks that meet $\mathcal C$. By rotating such a walk so that it starts on $\mathcal C$, we see that the difference is at most $i\sum_{v\in\mathcal C}(D^i)_{vv}$. The terms with $i>J_{\mathrm{loc}}$ therefore add up to at most $2L\cdot L\cdot n^{-10(B+10)}=o(1)$. Hence
+\begin{equation}\label{eq:massK}
+  \text{the walks from $u$ with circuit $\mathcal C$ have total weight}\quad(1+o(1))\frac L{m_*}K_h(\mathcal C).
+\end{equation}
+This remains true if we only count walks that do not return to $u$ before their end. Indeed, this omits the first closed walk $\omega_0$ in the proof of Lemma~\ref{lem:loops}, whose factor is $1+O(J_{\mathrm{loc}}n^{-a}+Ln^{-10(B+10)})=1+o(1)$.
+
+\step{Property \textup{(ii)}}
+A walk whose circuit has at least $L$ rows has length at least $L$. By~\eqref{eq:massK} and~\eqref{eq:mixD}, the sum of $\frac L{m_*}K_h(\mathcal C)$ over all long circuits through $u$ is at most
+\[
+  (1+o(1))\sum_{t\ge L}z^t(D^t)_{uu}=O(L/m_*).
+\]
+For a prescribed step $u\to v$, count the walks from $u$ that do not return to $u$ before their end. Their first step is $u\to v$, and the corresponding sum is at most $(1+o(1))\sum_{t\ge L}z^tD_{uv}(D^{t-1})_{vu}=O(L/m_*)D_{uv}$. The circuits with one row contribute $D_{uu}$, and~\eqref{eq:circuitupper} follows.
+
+\step{Property \textup{(iii)}: the exceptional rows}
+Let $Q=\sum_{i=1}^{3L}\bigl(D^i+(D^{\mathsf T})^i\bigr)$ and $\xi=\frac1{100}$. Let $|S|\le n^e$. We start with $E=\emptyset$, and as long as there is a row $v\notin E$ with $(Q\1_{S\cup E})_v>\xi$, we add it to $E$. We show that this stops while $E$ is much smaller than $S$.
+
+Consider a moment at which $|E|\le|S|$, and let $X=S\cup E$, so $|X|\le2|S|$. Let $D'$ be $D$ or $D^{\mathsf T}$. Lemma~\ref{lem:onestep} with one step, applied to the transpose of $D'$ and the vector $\1_X$, gives $\norm{D'\1_X}_2^2\le\theta_n|X|$ with $\theta_n=O(n^{-a}\log n)$. Since $D'$ is bistochastic, the same bound holds for $(D')^i\1_X$ and all $i\ge1$. For $i>j_1=j(a,e+B+10)$ we use the bound $n^{-e-B-10}$ for the entries of $(D')^i$ instead. The sum over these $i$ contributes at most $6L\cdot2n^e\cdot n^{-e-B-10}\le\frac\xi2$ to $(Q\1_X)_v$. Every $v\in E$ satisfies $(Q\1_X)_v>\xi$. Summing over $v\in E$ and using the Cauchy--Schwarz inequality,
+\[
+  \xi|E|\le\sum_{v\in E}(Q\1_X)_v\le2j_1\sqrt{|E|\,\theta_n|X|}+\tfrac\xi2|E| .
+\]
+Hence $|E|\le16j_1^2\xi^{-2}\theta_n|X|\le\eps_n|S|$ with $\eps_n=32j_1^2\xi^{-2}\theta_n\to0$. For $n$ large, $E$ never reaches the size of $S$, and the bound holds when the procedure stops. (If $S=\emptyset$, then $E=\emptyset$.) At the end, $\sum_{v\in S\cup E}D_{uv}\le(Q\1_{S\cup E})_u\le\xi\le\frac12$ for $u\notin E$.
+
+\step{Property \textup{(iii)}: prescribing a step}
+Let $u,r\notin E$. If $u=r$, the circuit with the single row $u$ has weight $D_{uu}$, and it avoids $S\setminus\{u\}$. We may thus assume $u\ne r$ and $D_{ur}>0$. Consider closed walks from $u$ of length $t$ with $\frac43L\le t\le\frac53L$ whose first step is $u\to r$. They continue from $r$ to $u$ in $b=t-1$ steps, with total weight $(D^b)_{ru}=(1+o(1))/m_*$. We regard this second part as a random walk from $r$ conditioned to be at $u$ at time $b$, and show that with probability at least $\frac12$ it has three properties.
+
+\emph{It avoids $S$ at times $1,\dots,b-1$.} The probability of being at $v$ at time $j$ is
+\[
+  \frac{(D^j)_{rv}(D^{b-j})_{vu}}{(D^b)_{ru}} .
+\]
+By~\eqref{eq:mixD}, the factor with the larger exponent and the denominator cancel up to $1+o(1)$. The probability of visiting $S$ is therefore at most $(1+o(1))\bigl((Q\1_S)_r+(Q\1_S)_u\bigr)\le4\xi$, because $u,r\notin E$.
+
+\emph{It does not visit $u$ before time $b$.} By the same argument and~\eqref{eq:returns}, such a visit has probability $o(1)$.
+
+\emph{Less than $\frac L4$ steps are erased.} Every erased closed walk with $j\ge1$ steps gives two times at distance $j$ with the same position, so the number of erased steps is at most the sum of $j$ over all pairs of such times. Its expectation is at most
+\[
+  \sum_{j=1}^bj(b-j+1)\cdot\frac{\max_v(D^j)_{vv}\,(D^{b-j})_{ru}}{(D^b)_{ru}} .
+\]
+For $j\le\frac b2$ the last factor in the numerator and the denominator cancel up to $1+o(1)$. For $j>\frac b2$ the first factor and the denominator do, and $(D^{b-j})_{ru}$ is at most $\varrho_{b-j}$, or zero for $j=b$ since $r\ne u$. By~\eqref{eq:returns} both parts of the sum are $o(b)$. Hence more than $\frac L4$ steps are erased with probability $o(1)$.
+
+If the three properties hold, then the circuit of the closed walk has at least $\frac43L-\frac L4\ge L$ and at most $2L$ rows, it contains the step $u\to r$, and it avoids $S\setminus\{u,r\}$. For each $t$ in the given range, walks whose circuit is of the desired kind thus have total weight at least $c'D_{ur}/m_*$, including the factor $z^t$. There are at least $\frac L4$ such $t$. By~\eqref{eq:massK} the corresponding circuits satisfy $\sum K_h(\mathcal C)\ge cD_{ur}$. This completes the proof of Theorem~\ref{thm:circuits}.\qed

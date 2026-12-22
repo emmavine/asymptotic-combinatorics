@@ -1,0 +1,277 @@
+\section{From the selection to disjoint paths}\label{sec:paths}
+
+At this point we have a selection $G$, whose edges count with weight $w=1-10\delta$, and a reserve $W$ that supplies the remaining degrees. The graph $M\cup G$ may still contain cycles, its paths may be very long, and every selected edge lacks the weight $10\delta$. In this section we pass from this mixture of edges and weights to a linear forest $\cP\supseteq M$ and a reserve that runs only between different paths of $\cP$. There are three steps.
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=2em]
+\item \emph{Opening.} We remove a selected edge at every unresolved vertex. This destroys all cycles.
+\item \emph{Cutting and marking.} We remove a small random part of the selected edges. This cuts all paths into short pieces, and it leaves many matching edges and uncovered vertices without any selected edge. We call these \emph{marked}; they will be the protected paths of Definition~\ref{def:prepared}.
+\item \emph{Deciding inside the blocks.} We treat each piece, called a block, as a whole. By a random choice inside the block we replace all fractional weights inside it by entire edges.
+\end{enumerate}
+In every step the reserve has to follow the degrees, and we have to keep the weight of chords small. For the chords we need a bound that is relative to the missing weight $10\delta$ of a selected edge: in the third step a chord is chosen with probability equal to its weight, and then some selected edge has to be removed. This must not happen more often than the selected edge is allowed to be absent.
+
+\emph{Exponents.} Each weight in this section has a bound $n^{-a}$ for its ratio and a floor $n^{-B}$ for its positive values. In every step we lose constant factors only. For $n$ large, these are absorbed if we halve $a$ and increase $B$ by one. We start with the weight $W$ of Theorem~\ref{thm:flow}, for which $a=\frac\kappa2$ and $B=B_1=53$, since $2q\le2n^{-\kappa}$. The weights obtained in the three steps therefore have the exponents
+\begin{equation}\label{eq:exponents}
+   (a,B)=\bigl(\tfrac\kappa4,\,B_1+1\bigr),\qquad\bigl(\tfrac\kappa8,\,B_1+2\bigr),\qquad\bigl(\tfrac\kappa{16},\,B_1+3\bigr).
+\end{equation}
+
+\subsection{Opening the cycles}\label{subsec:opening}
+When we remove a selected edge at every unresolved vertex, the reserve has to supply an additional degree at a few vertices, which we call centers. If the centers are spread out, this is possible with almost no change elsewhere.
+
+\begin{proposition}[Adding degree at dispersed centers]\label{prop:stars}
+Let $a,c>0$, $B,B',C\ge0$ and $K_0\ge1$. Put
+\begin{equation}\label{eq:starparameters}
+\begin{gathered}
+  p=B+B'+2,\qquad j=\Bigl\lfloor\frac{2(B+C+4)}a\Bigr\rfloor+1,\\
+  H_C=\lceil8(C+2)\rceil+2,\qquad H=\max(H_C,j+1).
+\end{gathered}
+\end{equation}
+There are a threshold and a sequence $\eps_n\to0$, depending only on $a,c,B,B',C,K_0$, such that the following holds for all $n$ above the threshold.
+
+Let $Y$ be a weight on $R$ with degrees $d_v\in[n^{-1/20},3]$ and $Y_{uv}\le K_0n^{-a}d_ud_v$. Suppose that its horizontal degrees are at least $d_v/K_0$, and that its horizontal part has spectral gap at least $n^{-B}$ in every region. Let $E$ be a set of vertices, called centers, with at most $n^C$ centers in every ball of radius $H$. Every center has at least $cn$ horizontal free edges that are declared allowed. Let $t:V\to[0,2]$ vanish outside $E$ and have balance zero on $V$. If there are two regions, suppose moreover that $|\bal_{V_0}(t)|\le mn^{-p}$ and that the crossing edges have total weight at least $mn^{-B'}$ in $Y$.
+
+Then there is a weight on $R$ with degrees $d+t$ of the form $Y''+Y^\star$, where $|Y''_e-Y_e|\le\eps_nY_e$ for all $e$, and $Y^\star$ is supported on allowed edges and satisfies $0\le Y^\star_e\le4/(cn)$.
+\end{proposition}
+
+The idea is to distribute $t_v$ evenly over about $cn/2$ allowed neighbors of $v$. By Lemma~\ref{lem:stars} no vertex has to serve many centers. Hence these neighbors receive too much, but each of them only a little, and Lemma~\ref{lem:diffusion} removes the excess. The details are in Appendix~\ref{app:stars}.
+
+We now fix a state $(G,\cT)$ for which the conclusion of Theorem~\ref{thm:flow} and the two bounds in (S5) hold, the latter with $p=2B_1+3$ and with the radius $j+2$, where $j=\lfloor4(B_1+8)/\kappa\rfloor+1$. (These are the values that Proposition~\ref{prop:stars} requires below; see Appendix~\ref{app:constants}.) Such a state exists for $n$ large, since the corresponding probabilities tend to one.
+
+Let $\eps=10\delta$, so $w=1-\eps$. At every unresolved vertex choose an incident edge of $G$ and remove it. By (S1) there is one. If the two ends of an edge both choose it, it is removed once. Let $F\subseteq G$ be the set of remaining edges, and let
+\[
+  d^F=b-w\deg_F .
+\]
+
+\begin{lemma}[Opening]\label{lem:open}
+The graph $M\cup F$ is a linear forest. There is a weight $W^F$ on $R$ with degrees $d^F$, with ratio at most $n^{-\kappa/4}$ and values at least $n^{-B_1-1}$, such that
+\begin{equation}\label{eq:chordopen}
+  W^F_{uv}\le\frac\eps{1000}\,d^F_ud^F_v
+\end{equation}
+for every free edge $uv$ whose ends are the two ends of a path of $M\cup F$ that contains an edge of $F$.
+\end{lemma}
+
+\begin{proof}
+By (S4) every cycle of $M\cup G$ contains an unresolved vertex, and it loses an edge there. Hence $M\cup F$ is a linear forest.
+
+\step{The new reserve}
+We apply Proposition~\ref{prop:stars} to $W$, with the exponents $\frac\kappa2$ for the ratio, $B_1+1$ for the gap, $B'=B_1$, and $C=3$. The function $t=d^F-d=w(\deg_G-\deg_F)$ has values in $[0,2]$. It vanishes except at the ends of removed edges, which are the centers. All horizontal free edges are allowed, so every center has at least $n-2$ allowed edges. The hypotheses are satisfied:
+\begin{itemize}[leftmargin=2em]
+\item We have $d\ge10\delta\ge n^{-1/20}$. The horizontal degrees of $W$ are at least $\frac12d_v$, since a crossing edge at $v$ carries at most $2q\,d_v\cdot2$. By Lemma~\ref{lem:gap}(i) the horizontal gaps are at least $n^{-B_1-1}$.
+\item The balance of $t$ on $V$ is zero, as $t$ consists of degrees. In case (b), the crossing edges carry at least $mn^{-B_1}$. The balance of $t$ on $V_0$ comes from removed crossing edges only. Each of these contains an unresolved vertex, so by (S5) there are at most $mn^{-p}$ of them.
+\item Every center is an unresolved vertex or a neighbor of one. An unresolved vertex accounts for at most two centers. Property (S5) therefore gives at most $2n^2\le n^3$ centers in every ball of radius $j+1$, which is the radius required in Proposition~\ref{prop:stars}.
+\end{itemize}
+Proposition~\ref{prop:stars} yields the weight $W^F=W''+Y^\star$ with $W''=(1+o(1))W$ and $0\le Y^\star_e\le\frac8n$. Since $d\le d^F$ and $d^F\ge\eps$, we get
+\[
+  \frac{W''_{uv}}{d^F_ud^F_v}\le(1+o(1))\frac{W_{uv}}{d_ud_v},\qquad\frac{Y^\star_{uv}}{d^F_ud^F_v}\le\frac8{n\eps^2}=o(\delta).
+\]
+This gives the bounds on ratio and values.
+
+\step{Chords}
+Let $u,v$ be the two ends of a path $\Gamma$ of $M\cup F$ with an edge of $F$, and let $uv$ be free. Suppose first that $\Gamma$ is also a component of $M\cup G$. Then $\Gamma$ contains no unresolved vertex, since such a vertex loses an edge. Hence $uv\in J$, and~\eqref{eq:flow} gives $W_{uv}\le\frac\delta{1000}d_ud_v$. By the last display, $W^F_{uv}\le(1+o(1))\frac\delta{1000}d^F_ud^F_v+o(\delta)d^F_ud^F_v$. As $\eps=10\delta$, this implies~\eqref{eq:chordopen}.
+
+Suppose now that $\Gamma$ is not a component of $M\cup G$. An interior vertex of $\Gamma$ still has degree two, so it has not lost an edge. Therefore one of the ends, say $u$, has lost one. Then $u$ had degree two in $M\cup G$, so $\deg_G(u)=b_u$ and $d_u=b_u(1-w)\le2\eps$. On the other hand $u$ and $v$ have degree at most one in $M\cup F$, so $d_u^F,d_v^F\ge1$. Now $W_{uv}\le n^{-\kappa/2}d_ud_v\le4\eps n^{-\kappa/2}$, and therefore
+\[
+  W^F_{uv}\le(1+o(1))W_{uv}+\frac8n\le5\eps n^{-\kappa/2}+\frac8n=o(\delta)\,d_u^Fd_v^F .
+\]
+This proves~\eqref{eq:chordopen}.
+\end{proof}
+
+\subsection{Cutting and marking}\label{subsec:cutting}
+Remove every edge of $F$ independently with probability
+\begin{equation}\label{eq:cutparameters}
+  \pi=\frac\eps{\log n},\qquad\text{and put}\qquad \Lcut=\lceil\eps^{-1}(\log n)^3\rceil,\qquad\theta=n^{-1/10}.
+\end{equation}
+Let $F'$ be the set of remaining edges. A \emph{unit} is a matching edge or an uncovered vertex. Thus $V$ is the disjoint union of the units, and at most two edges of $F$ are incident with a unit. A unit is \emph{marked} if no edge of $F'$ is incident with it. Let $V_*$ be the set of all vertices in marked units, which we call marked vertices (Figure~\ref{fig:cutting}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\fill[blue!10,rounded corners=4pt] (3.6,-.3) rectangle (5.0,.3);
+\fill[blue!10,rounded corners=4pt] (9.15,-.3) rectangle (9.85,.3);
+\foreach \i in {0,2,4,6,8}{\pgfmathsetmacro{\x}{\i*.95}\draw[mat] (\x,0)--(\x+.95,0);}
+\foreach \i in {1,5}{\pgfmathsetmacro{\x}{\i*.95}\draw[add] (\x,0)--(\x+.95,0);}
+\foreach \i in {3,5,9,10}{}
+\draw[add] (6.65,0)--(7.6,0);
+\foreach \x in {2.85,4.75}{\draw[add,densely dashed] (\x,0)--(\x+.95,0); \draw[thick] (\x+.38,-.13)--(\x+.57,.13) (\x+.38,.13)--(\x+.57,-.13);}
+\draw[add,densely dashed] (8.55,0)--(9.5,0); \draw[thick] (8.93,-.13)--(9.12,.13) (8.93,.13)--(9.12,-.13);
+\draw[add,densely dashed] (9.5,0)--(10.45,0); \draw[thick] (9.88,-.13)--(10.07,.13) (9.88,.13)--(10.07,-.13);
+\draw[mat] (10.45,0)--(11.4,0);
+\foreach \i in {0,2,4,6,8,10,12}{\node[ev] at (\i*.95,0) {};}
+\foreach \i in {1,3,5,7,9,11}{\node[od] at (\i*.95,0) {};}
+\node at (4.3,-.6) {marked edge}; \node at (9.5,-.6) {marked vertex};
+\end{tikzpicture}
+\caption{A path of $M\cup F$ after the random removal. Edges of $F$ are blue, removed ones are dashed and crossed. The path is cut into five blocks. A matching edge and an uncovered vertex have lost all their edges of $F$; they are marked.}
+\label{fig:cutting}
+\end{figure}
+
+\begin{lemma}[Short paths and many marks]\label{lem:marks}
+There is an absolute constant $c>0$ such that, for $n$ large, the following requirements form an admissible family of tests on the random removals.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every path of $M\cup F'$ has fewer than $\Lcut$ edges of $F'$.
+\item Each of the lists \textup{(L1)}, \textup{(L2)}, \textup{(L3)} of Definition~\ref{def:lists} has at least $cn\theta^3$ rows all of whose vertices are marked. Each list \textup{(L4)}, in a region $\Lambda$, has at least $c|\Lambda|\theta^2$ such rows.
+\item In case \textup{(a)} at least $cN\theta$ matching edges are marked. In case \textup{(b)} at least $cm\theta^2$ free crossing edges have two marked ends, and there are at least $cN\theta^2$ disjoint pairs of marked crossing matching edges such that the two edges of a pair are parallel sides of a square.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Consider $\Lcut$ consecutive edges of $F$ on a path of $M\cup F$. The probability that none of them is removed is $(1-\pi)^{\Lcut}\le\exp(-\pi\Lcut)\le\exp(-(\log n)^2)$. An edge of $F$ belongs to at most $\Lcut$ such intervals, so these are local tests.
+
+(ii) Consider a list of $h$ disjoint rows with $l\le3$ vertices each, and let $X$ be the number of rows all of whose vertices are marked. A vertex is marked if at most two particular edges are removed. A row is therefore entirely marked with probability at least $\pi^{2l}\ge\theta^l$; here we use that $\pi^2$ is larger than $n^{-1/10}$. Hence $\E X\ge h\theta^l$. The number $X$ depends on at most $2lh\le6h$ removals. A single removal influences at most four vertices, those of the units at its two ends, and hence at most four rows. By~\eqref{eq:mcdiarmid},
+\begin{equation}\label{eq:marktest}
+  \Prob\bigl(X<\tfrac12h\theta^l\bigr)\le2\exp\bigl(-\tfrac1{192}h\theta^{2l}\bigr).
+\end{equation}
+By Lemma~\ref{lem:lists}, $h\ge\frac n4$ for the first three lists, so $h\theta^{2l}\ge\frac14n^{2/5}$. A vertex occurs in polynomially many of these lists, and we obtain local tests. For (L4), $h\ge|\Lambda|/100$ and $l=2$. These are at most $2n$ global tests of scale $|\Lambda|$.
+
+(iii) In case (a) we have $|M|\ge\frac N4$, and a matching edge is marked with probability at least $\theta$. In case (b) choose a direction other than that of the crossing edges. Its edges in $V_0$ form $\frac N4$ pairs of vertices, and hence $\frac N4$ disjoint squares with two crossing edges each. All but at most $m<\frac N{100}$ of these squares have both crossing edges in $M$. Now the argument of (ii) applies to these pairs of matching edges, to the matching edges in case (a), and to the $m$ free crossing edges. The resulting tests are global, of scale $N$ or $m$.
+\end{proof}
+
+The edges of $F'$ receive a slightly larger weight than before, so that the mean weight of every edge of $F$ does not change: let
+\begin{equation}\label{eq:epsprime}
+  1-\eps'=\frac{1-\eps}{1-\pi},\qquad d'=b-(1-\eps')\deg_{F'} .
+\end{equation}
+Then $\eps'=(1-o(1))\eps$, and $\E d'=d^F$.
+
+\begin{proposition}[Cutting and marking]\label{prop:marks}
+For $n$ large, the random removals can be chosen such that all requirements of Lemma~\ref{lem:marks} hold and such that there is a weight $W'$ on $R$ with degrees $d'$, with ratio at most $n^{-\kappa/8}$ and values at least $n^{-B_1-2}$, and with
+\begin{equation}\label{eq:chordmarks}
+   W'_{uv}\le\frac{\eps'}{500}\,d'_ud'_v
+\end{equation}
+for every free edge $uv$ whose ends are the two ends of a path of $M\cup F'$ that contains an edge of $F'$.
+\end{proposition}
+
+\begin{proof}
+In this proof we write $W=W^F$ and $d=d^F$, and $a=\frac\kappa4$, $B=B_1+1$ for the exponents of $W$. Let $\Delta=d'-d$. (In Section~\ref{subsec:correcting} the letter $\Delta$ denoted a correction of edge weights; here it is a function on the vertices.) For every vertex $u$,
+\begin{equation}\label{eq:Delta}
+  \Delta_u=(1-\eps')\sum_{e\in F,\,u\in e}(\1_{\{e\text{ removed}\}}-\pi).
+\end{equation}
+In particular $\Delta_u\ge-2\pi\ge-\frac2{\log n}d_u$, since $d\ge\eps$.
+
+\step{Where to put the new weight}
+Theorem~\ref{thm:choice} is not suitable here, because it has no control over chords. We construct the new weight by hand: each vertex $u$ distributes its additional degree $\Delta_u$ along the walk of $W$, but avoids the vertices with which it could form a chord. Let $h_v$ be the horizontal degree of $W$ at $v$. Since crossing edges carry little weight, $h_v=(1-o(1))d_v$. Let $P_{uv}=W_{uv}/h_u$ be the horizontal walk. Suppose that $u$ is an interior vertex of a path of $M\cup F$. Replace the entries of row $u$ of $P$ at the two ends of this path by zero, and rescale the row to have sum one. Leave all other rows unchanged, and let $Q$ be the resulting matrix. As every entry of $P$ is $O(n^{-a})$, we have $Q_{uv}\le(1+O(n^{-a}))P_{uv}$. Consider
+\begin{equation}\label{eq:addition}
+   W_{uv}+\Delta_uQ_{uv}+\Delta_vQ_{vu},
+\end{equation}
+where the last two terms are present on horizontal edges only. By the lower bound on $\Delta$, this is at least $(1-o(1))W_{uv}$. Its degree at $v$ is
+\[
+   d_v+\Delta_v+\sum_uQ_{uv}\Delta_u=d'_v+h_ve_v,\qquad\text{where}\quad e_v=\frac1{h_v}\sum_uQ_{uv}\Delta_u ,
+\]
+and it remains to remove the error $h_ve_v$.
+
+\step{The error is small and averages out}
+Let $p$ be a fixed exponent, and let $j=j(a,p')$ for a large $p'$ depending on $p$. We require, for all vertices $v$,
+\begin{equation}\label{eq:errortests}
+  |e_v|\le n^{-a/4},\qquad|(P^j(\sigma e))_v|\le n^{-p}.
+\end{equation}
+Both are local tests. For the first one, insert~\eqref{eq:Delta} into the definition of $e_v$. The result is a centered linear combination of independent indicators, with nonnegative coefficients. Each coefficient is $O(n^{-a})$, because $Q_{uv}/h_v=O(W_{uv}/(h_uh_v))=O(n^{-a})$. The coefficients add up to $O(1/\eps)$, because $\sum_uh_uP_{uv}=h_v$ and $h\ge\frac\eps2$. Before centering, the mean is therefore $O(\pi/\eps)=o(1)$, and Lemma~\ref{lem:smallsums} applies. For the second test, the variables $\sigma_ve_v$ are centered and polynomially bounded. Each depends on at most $2n$ removals, and each removal enters at most $2n$ of them. Lemma~\ref{lem:average} applies to every row of $P^j$, which is small by Lemma~\ref{lem:dispersion}.
+
+In case (b) we also require $|\bal_{V_0}(\Delta)|\le mn^{-p}$. Only the at most $m$ crossing edges in $F$ contribute to this balance, and we obtain a global test of scale $m$. By Lemma~\ref{lem:tests} some state passes all these tests and those of Lemma~\ref{lem:marks}.
+
+\step{The correction}
+The additions in~\eqref{eq:addition} are horizontal, so the balance of $he$ on $V_0$ equals $-\bal_{V_0}(\Delta)$. In case (b) we first apply Lemma~\ref{lem:balance} to $W$, whose crossing edges carry at least $mn^{-B}$. Then we apply Lemma~\ref{lem:diffusion} to the horizontal part of $W$ in every region, with the above $j$. By Lemma~\ref{lem:gap}(i) its gap is at least $n^{-B-1}$. For $p$ sufficiently large in terms of $B$ (explicit values are in Appendix~\ref{app:constants}), the total relative change of $W$ is $o(1)$. We obtain a weight with degrees $d'$ of the form
+\begin{equation}\label{eq:newweight}
+  W'_{uv}=(1+o(1))W_{uv}+\Delta_uQ_{uv}+\Delta_vQ_{vu}.
+\end{equation}
+It is at least $(1-o(1))W_{uv}$, which gives the floor. For the ratio, put $z_v=\Delta_v/d_v\ge-o(1)$, so that $d'_v=(1+z_v)d_v$. Since $\Delta_uQ_{uv}\le(1+o(1))(z_u)_+W_{uv}$,
+\begin{equation}\label{eq:ratiomarks}
+  \frac{W'_{uv}}{d'_ud'_v}\le\frac{1+o(1)+(1+o(1))\bigl((z_u)_++(z_v)_+\bigr)}{(1+z_u)(1+z_v)}\cdot\frac{W_{uv}}{d_ud_v}\le(1+o(1))\frac{W_{uv}}{d_ud_v}.
+\end{equation}
+
+\step{Chords}
+Let $u,v$ be the ends of a path $\Gamma'$ of $M\cup F'$ with an edge of $F'$, and let $uv$ be free. Let $\Gamma$ be the path of $M\cup F$ that contains $\Gamma'$. As $u$ and $v$ have degree at most one in $M\cup F'$, we have $d'_u,d'_v\ge1$.
+
+If $u$ and $v$ are both ends of $\Gamma$, then $\Gamma'=\Gamma$, and~\eqref{eq:chordopen} and~\eqref{eq:ratiomarks} give~\eqref{eq:chordmarks}, because $\eps=(1+o(1))\eps'$.
+
+If neither $u$ nor $v$ is an end of $\Gamma$, both had degree two in $M\cup F$, so $d_u,d_v\le2\eps$. Then $W_{uv}\le4\eps^2n^{-a}$, and the other two terms in~\eqref{eq:newweight} are $O(n^{-a}\max(d_u,d_v))=O(\eps n^{-a})$.
+
+Finally let $v$ be an end of $\Gamma$ and let $u$ be an interior vertex of $\Gamma$. Then $d_u\le2\eps$ and $W_{uv}=O(\eps n^{-a})$. The term $\Delta_vQ_{vu}$ is at most $O(1)\cdot W_{uv}/h_v=O(n^{-a}d_u)=O(\eps n^{-a})$. The remaining term $\Delta_uQ_{uv}$ would be too large, but it is zero by the choice of $Q$. In the last two cases we thus have $W'_{uv}=O(\eps n^{-a})\le\frac{\eps'}{500}d'_ud'_v$ for $n$ large.
+\end{proof}
+
+\subsection{Deciding inside a block}\label{subsec:blocks}
+A \emph{block} is a component of $M\cup F'$, including trivial ones. The reserve $W'$ still has weight on edges inside blocks, and the edges of $F'$ still lack the weight $\eps'$. We settle both for each block separately. In this subsection we write $a=\frac\kappa8$ and $B=B_1+2$ for the exponents of $W'$. For a block $\mathcal K$ let $F'[\mathcal K]$ and $R[\mathcal K]$ be the sets of edges of $F'$ and of $R$ with both ends in $\mathcal K$. Since $\mathcal K$ is a path, and since $\mathcal K$ has fewer than $\Lcut$ edges in $F'$,
+\begin{equation}\label{eq:blockmass}
+  \sum_{v\in\mathcal K}d'_v=\sum_{v\in\mathcal K}\bigl(2-\deg_{M\cup F'}(v)\bigr)+\eps'\sum_{v\in\mathcal K}\deg_{F'}(v)=2+2\eps'|F'[\mathcal K]|=O((\log n)^3).
+\end{equation}
+
+\begin{lemma}[Law of a block]\label{lem:blocklaw}
+For $n$ large and for every block $\mathcal K$ there is a random linear forest on $\mathcal K$, with finitely many values, that contains all matching edges inside $\mathcal K$, and such that every free edge inside $\mathcal K$ belongs to it with probability
+\begin{equation}\label{eq:blocklaw}
+   1-\eps'+W'_e\quad(e\in F'[\mathcal K]),\qquad W'_e\quad(e\in R[\mathcal K]\setminus F').
+\end{equation}
+In every state, the numbers $2-\deg(v)$ add up to $O((\log n)^3)$ over $v\in\mathcal K$.
+\end{lemma}
+
+\begin{proof}
+If $\mathcal K$ is a single unit, there is no free edge inside $\mathcal K$, and nothing has to be chosen. Otherwise, we call the edges in $R[\mathcal K]\setminus F'$ the \emph{chords} of $\mathcal K$. An edge $e\in F'[\mathcal K]$ has at least one end that is an interior vertex of the path $\mathcal K$, because otherwise $e$ would join two uncovered vertices. At an interior vertex $v$ we have $d'_v\le2\eps'$, and hence $W'_e=O(\eps'n^{-a})$. We have to arrange that $e$ is absent with probability
+\[
+  \alpha_e=\eps'-W'_e\in\bigl[\tfrac12\eps',\eps'\bigr].
+\]
+By~\eqref{eq:blockmass}, the total weight $s$ of all chords is $O(n^{-a}(\log n)^6)=o(1)$. We choose at most one chord, each with probability $W'_e$.
+
+\step{If a chord is chosen}
+We have to separate its two ends in the path (Figure~\ref{fig:block}). For every end $u$ of the chord that is an interior vertex of $\mathcal K$, remove the edges of $F'$ that are incident with the unit of $u$. Then the component of $u$ is this unit, and it does not contain the other end of the chord, since a chord is not a matching edge. If both ends of the chord are ends of $\mathcal K$, then remove one fixed edge of $F'[\mathcal K]$. In all cases the two ends of the chord now lie in different components and have degree at most one. Adding the chord gives a linear forest. At most four edges of $F'$ have been removed.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \i in {0,2,4,6}{\draw[mat] (\i*.95,0)--(\i*.95+.95,0);}
+\draw[add] (4.75,0)--(5.7,0);
+\foreach \x in {.95,2.85}{\draw[add,densely dashed] (\x,0)--(\x+.95,0); \draw[thick] (\x+.38,-.13)--(\x+.57,.13) (\x+.38,.13)--(\x+.57,-.13);}
+\draw[add] (1.9,0) to[bend left=38] node[above]{chosen chord} (6.65,0);
+\foreach \i in {0,2,4,6}{\node[ev] at (\i*.95,0) {};}
+\foreach \i in {1,3,5,7}{\node[od] at (\i*.95,0) {};}
+\node[below=3pt] at (1.9,0) {$u$}; \node[below=3pt] at (6.65,0) {$v$};
+\end{tikzpicture}
+\caption{A chord $uv$ is chosen, where $u$ is an interior vertex of the block and $v$ is an end. The two edges at the unit of $u$ are removed.}
+\label{fig:block}
+\end{figure}
+
+Fix $e\in F'[\mathcal K]$. We claim that the probability $s_e$ that $e$ is removed in this way is at most $\frac1{10}\eps'$. If the removal was caused by an interior vertex $v$, then $v$ belongs to one of the units at the two ends of $e$. There are at most four such $v$, and the total weight of the chords at $v$ is at most $n^{-a}d'_v\sum_{u\in\mathcal K}d'_u=O(\eps'n^{-a}(\log n)^3)=o(\eps')$. There remains the chord that joins the two ends of $\mathcal K$. At an end we have $d'_v\le1+\eps'$, and~\eqref{eq:chordmarks} bounds the weight of this chord by $(1+\eps')^2\frac{\eps'}{500}\le\frac{\eps'}{100}$. This proves the claim. It is the reason why chords had to be controlled throughout.
+
+\step{If no chord is chosen}
+This happens with probability $1-s$. Remove every $e\in F'[\mathcal K]$ with conditional probability $(\alpha_e-s_e)/(1-s)$, which lies between $0$ and $2\eps'$. In total, $e$ is then absent with probability exactly $\alpha_e$. To avoid that too many edges are removed at the same time, we correlate these decisions. Place intervals of these lengths one after the other on the real line, and remove the edges whose interval contains a point of $\Z+\vartheta$, where $\vartheta$ is uniform in $[0,1)$. The number of removed edges is then at most one plus the total length of the intervals, which is $O(\eps'\Lcut)=O((\log n)^3)$. This rule has only finitely many outcomes.
+
+A block without removals has two missing degrees, and every removal of an edge adds two. Hence the last assertion holds in both cases.
+\end{proof}
+
+\begin{proposition}[Paths and their ends]\label{prop:ends}
+For $n$ large there are a linear forest $\cP\supseteq M$ and a weight $W^{\cP}$ on $R$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every path of $\cP$ is contained in a block of $M\cup F'$. Every marked unit is a path of $\cP$.
+\item The degree of $W^{\cP}$ at every vertex $v$ is $\beta_v=2-\deg_{\cP}(v)\in\{0,1,2\}$, the number of ends of $\cP$ at $v$.
+\item $W^{\cP}$ vanishes on edges inside blocks. Its ratio is at most $n^{-\kappa/16}$, and $W^{\cP}_e\ge n^{-B_1-3}$ for all free edges $e$ that join two different blocks and have $\beta>0$ at both ends.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose the linear forests of Lemma~\ref{lem:blocklaw} independently for all blocks. Let $W^-$ be the restriction of $W'$ to edges between different blocks, with degrees $r^-$. By~\eqref{eq:blocklaw},
+\[
+  \E\beta_v=b_v-(1-\eps')\deg_{F'}(v)-\sum_{u\in\mathcal K}W'_{vu}=r^-_v\qquad(v\in\mathcal K).
+\]
+Thus the reserve $W^-$ has exactly the degrees that are needed on average. By~\eqref{eq:blockmass}, the weight removed at $v$ is at most $n^{-a}d'_v\sum_{u\in\mathcal K}d'_u=o(d'_v)$, so $r_v^-=(1-o(1))d'_v$. We apply Theorem~\ref{thm:choice} to $W^-$. There is one variable for each block, and $\ell_v=\beta_v/r_v^-$. Let us check the hypotheses.
+
+(C1) and (C2): the degrees of a block add up to $O((\log n)^3)$ in every state, and all other bounds are clear. (C3): the edges of $W^-$ join different blocks, so $c_{uv}=1$. (C4): the sum $\sum_{v\in\mathcal K}\sigma_v\beta_v$ is the same in all states, because adding or removing an edge does not change it. As the total balance is zero on average, it is always zero. (C6): the balance on $V_0$ depends only on blocks that contain a free crossing edge, and there are at most $m$ of them. The remaining conditions concern the provisional weight
+\[
+   Z_{uv}=W^-_{uv}\,\ell_u\ell_v .
+\]
+A positive multiplier is at least $\frac13$, so $Z_{uv}\ge\frac19n^{-B}$ on every edge between different blocks with $\beta>0$ at both ends.
+
+\step{Marked vertices keep all their links}
+A marked unit is an entire block, so $\beta_v=b_v>0$ for marked $v$, in every state. Since a free edge at $v$ leads to another block, \emph{every free edge between a marked vertex and a vertex with $\beta>0$ has positive weight in $Z$.}
+
+\step{The spectral gap \textup{(C5)}}
+We apply Lemma~\ref{lem:relay} to a region $\Lambda$. The sites are the vertices of $\Lambda$ with $\beta>0$, one site per vertex. The graph $H$ consists of the horizontal free edges between such vertices that have at least one marked end. Let $A_x=\Nb_{\Dt}(x)\cap V_*$. By Lemma~\ref{lem:marks}(ii), entirely marked rows of the lists (L1) and (L3) give condition (i), for \emph{every} $x\in\Lambda$, with $s_0=4$ and $\rho_0=2$. Marked rows of (L2) give condition (ii) for every good pair, whether it is free or matched. Marked rows of (L4) give (iii), since $c|\Lambda|\theta^2\ge|\Lambda|n^{-1}$. In a good state the degrees of $Z$ are at most $2\beta_v\le4$, and Lemma~\ref{lem:gap}(ii) bounds the gap by a fixed power of $n$. In case (b), the free crossing edges with two marked ends carry weight at least $cm\theta^2\cdot\frac19n^{-B}$ in $Z$, which completes (C6).
+
+\step{Conclusion}
+Theorem~\ref{thm:choice} yields a good state, which defines $\cP$, and a weight $W^{\cP}$ with degrees $\beta$ that differs from $Z$ by a factor $1+o(1)$ on every edge. Its ratio is at most $1+o(1)$ times that of $W^-$, by~\eqref{eq:choiceratio}. All assertions follow.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:paths} in case (a)}\label{subsec:oneregion}
+If there is only one region, we are done.
+
+\begin{proposition}[One region]\label{prop:oneregion}
+In case \textup{(a)}, and for $n$ large, the linear forest $\cP$ of Proposition~\ref{prop:ends} is $(a,B,1)$-prepared, where $a,B>0$ are absolute constants.
+\end{proposition}
+
+\begin{proof}
+At a vertex $v$ there are $\beta_v$ ends. Distribute the weight of $W^{\cP}$ evenly: if $e$ is an end at $u$ and $e'$ an end at $v$, give the link $\{e,e'\}$ the weight $W^{\cP}_{uv}/(\beta_u\beta_v)$. The available links are those with positive weight, and the total weight at every end is one. The weight of a link is at most the ratio of $W^{\cP}$ and at least a quarter of its floor. No available link joins two ends of the same path, because $W^{\cP}$ vanishes inside blocks. This is (P1).
+
+The protected paths are the marked units. The two ends of a marked unit are at the same uncovered vertex, or they form a matching edge. Choose a preferred end at every marked vertex, and let $A_x=\Nb_{\Dt}(x)\cap V_*$. By Lemma~\ref{lem:marks}(ii) this set has at least $cn\theta^3=cn^{7/10}\ge n^{3/5}$ elements. By Proposition~\ref{prop:ends}(iii) there are available links from every end at $x$ to all ends at $A_x$. This is (P2). Property (P3) follows in the same way from the marked rows of the lists (L2), (L3) and (L4), since $cn\theta^3\ge n^{3/5}$ and $c|\Lambda|\theta^2\ge|\Lambda|n^{-3}$. Finally, the marked matching edges are paths whose ends have opposite parities, and there are at least $cN\theta\ge N/n$ of them. This is (P4).
+\end{proof}

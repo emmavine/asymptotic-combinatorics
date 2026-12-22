@@ -1,0 +1,50 @@
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:counting}
+
+We use two bounds on permanents. For a $d$-regular graph on $V$ vertices, the number of allowed permutations is the permanent of the adjacency matrix. By the van der Waerden bound, proved by Egorychev and Falikman~\cite{Ego81,Fal81}, it is at least $(d/\e)^V$. By Br\'egman's theorem~\cite{Bre73} it is at most $(d!)^{V/d}$.
+
+\subsection{The upper bound}
+For $n\ge2$ each Hamilton cycle of $Q_n$ can be oriented in two ways, and each orientation is an allowed permutation. Hence $2H_n\le(n!)^{2^n/n}$, and so $2^{-n}\log H_n\le\log n-1+O(\log n/n)$.
+
+\subsection{Few cycles}
+The lower bound rests on the fact that a random allowed permutation of a cube has few cycles. Digons are counted directly. For longer cycles, the two permanent bounds show that a given collection of disjoint cycles with $s$ vertices in total appears with probability at most $(d/\e)^{-s}$, up to a factor that does not depend on the collection. The sum of these probabilities over all short cycles is then small, and there is only room for few long cycles.
+
+\begin{lemma}\label{lem:short}
+A uniformly random allowed permutation of $Q_d$, with $d\ge2$ and $V=2^d$, has $O(V/d)$ cycles in expectation.
+\end{lemma}
+
+\begin{proof}
+An allowed permutation consists of two independent perfect matchings, one giving the images of the even vertices and one giving those of the odd vertices; both are uniform. The automorphisms of $Q_d$ that preserve parity, namely the translations by words of even weight and the permutations of the coordinates, act transitively on the edges. So each edge lies in each of the two matchings with probability $1/d$, and the expected number of digons is $(Vd/2)\,d^{-2}=V/(2d)$.
+
+Let $\beta=(d!)^{1/d}$. Take a collection of disjoint directed cycles with $s$ vertices in total. To count the allowed permutations that contain them, we apply Br\'egman's theorem to the remaining rows and columns, where every row sum is at most $d$. Since $r\mapsto(r!)^{1/r}$ increases, there are at most $\beta^{V-s}$ of them. Hence the probability that all these cycles occur is at most
+\[
+     \frac{\beta^{V-s}}{(d/\e)^V}\le\exp\bigl(O(V\log d/d)\bigr)\,\beta^{-s}.
+\]
+The exponential factor is paid once for the whole collection.
+
+There are at most $V(2\sqrt{d\ell})^\ell$ directed cycles of length $\ell\le d$. Indeed, this even bounds the number of closed walks: each direction that is used is used at least twice, so there are at most $\ell/2$ first uses. Choose the positions of the first uses, in at most $2^\ell$ ways; at such a position there are at most $d$ directions, and at any other position at most $\ell$. If there are $k\le\ell/2$ first uses, this gives at most $2^\ell d^k\ell^{\ell-k}\le(2\sqrt{d\ell})^\ell$ walks from a given vertex, since $\ell\le d$. Now $\beta\ge d/\e$. So for a small enough absolute constant $\gamma>0$, the sum of $\beta^{-|C|}$ over all directed cycles $C$ with $4\le|C|\le\gamma d$ is at most
+\[
+     V\sum_{\ell=4}^{\lfloor\gamma d\rfloor}\bigl(2\e\sqrt{\ell/d}\bigr)^\ell=O(V/d^2),
+\]
+because the ratio of consecutive terms is at most $2\e^{3/2}\sqrt{(\ell+1)/d}$, which we keep below $1/2$.
+
+Let $Z$ be the number of cycles of $\pi$ with length in this range. Expand $d^Z$ by writing a factor $1+(d-1)$ for each such cycle. Only collections of disjoint cycles contribute, and the estimates above and the exponential series give
+\[
+     \E\, d^Z\le\exp\bigl(O(V\log d/d)+(d-1)\,O(V/d^2)\bigr).
+\]
+By Jensen's inequality $d^{\E Z}\le\E\,d^Z$, hence $\E Z=O(V/d)$. There are no cycles of length three, and there are at most $V/(\gamma d)$ longer cycles.
+\end{proof}
+
+\subsection{The lower bound}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The upper bound was proved above. By Lemma~\ref{lem:short} and Markov's inequality, at least half of the allowed permutations of $Q_d$ have at most $t=O(V/d)$ cycles. For these, the set $F$ of deleted arcs has at most $t$ elements among the $Vd$ arcs, so the number of possible sets $F$ is at most
+\[
+     \sum_{j\le t}\binom{Vd}{j}=\exp\bigl(O(V\log d/d)\bigr).
+\]
+Hence one set $F$ is shared by at least $(d/\e)^V\exp(-O(V\log d/d))$ allowed permutations. By Lemma~\ref{lem:class} their path covers form a family $\cA$ with the same pairs of ends, no isolated vertex, and
+\[
+     \log|\cA|\ge V\bigl(\log d-1-O(\log d/d)\bigr).
+\]
+Now take $b=\lceil\log_2n\rceil$ and $d=n-2-b$, and apply Lemma~\ref{lem:join} with $X=Q_d$. This gives $H_n\ge|\cA|^{4(2^b-1)}$. Here $4(2^b-1)V=(1-2^{-b})2^n$: the ordered layers contain all but a proportion $2^{-b}\le1/n$ of the vertices. Since $\log d=\log n-O(\log n/n)$, we obtain $2^{-n}\log H_n\ge\log n-1-O(\log n/n)$.
+
+Finally, exponentiating gives $H_n^{1/2^n}=(n/\e)\bigl(1+O(\log n/n)\bigr)$.
+\end{proof}

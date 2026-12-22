@@ -1,0 +1,66 @@
+\section{From cycle covers to a single cycle}\label{sec:joining}
+
+\subsection{Notation}
+We write $X\mathbin\square Y$ for the Cartesian product of two graphs, so that $Q_a\mathbin\square Q_b=Q_{a+b}$. An edge of $Q_n$ has \emph{direction} $i$ if its ends differ in bit $i$. Let $X$ be a finite simple graph. A permutation $\pi$ of the vertices of $X$ is \emph{allowed} if $v\pi(v)$ is an edge for every vertex $v$. Its cycles are directed cycles of $X$ that cover all vertices. A cycle of length two uses one edge in both directions; we call it a \emph{digon}. A \emph{spanning path cover} of $X$ is a set of vertex-disjoint paths that contains every vertex.
+
+\subsection{Opening the cycles}
+Delete one arc in each cycle of an allowed permutation $\pi$, by any fixed rule, and let $F$ be the set of deleted arcs. Forgetting orientations, what remains is a spanning path cover in which every path has at least one edge. A digon leaves a path with one edge.
+
+\begin{lemma}\label{lem:class}
+Among the allowed permutations with a given set $F$ of deleted arcs, all the path covers have the same pairs of ends, and different permutations give different path covers.
+\end{lemma}
+
+\begin{proof}
+The paths are in bijection with the arcs of $F$: deleting the arc from $x$ to $y$ leaves a path from $y$ to $x$. So the pairs of ends are the pairs $\{x,y\}$ with $(x,y)\in F$. Given $F$ and the path cover, the arc $(x,y)$ tells that the path with ends $x,y$ is traversed from $y$ to $x$. This determines $\pi$, also for a digon.
+\end{proof}
+
+\subsection{Joining many layers}
+We now glue copies of $X$. The idea is to choose a path cover independently in each of many layers. Since all covers have the same ends, the paths with a given pair of ends can be strung together through all these layers into one long path. Four further layers carry a fixed cycle, and each long path is inserted into it as a detour.
+
+\begin{lemma}\label{lem:join}
+Let $X$ be a graph with a spanning path $T$, and let $\cA$ be a family of spanning path covers of $X$ that all have the same pairs of ends and no isolated vertex. For $b\ge1$ put $L=4(2^b-1)$. Then $X\mathbin\square Q_2\mathbin\square Q_b$ has at least $|\cA|^L$ Hamilton cycles.
+
+More precisely\ifspectrum\ (this is used in Section~\ref{sec:spectrum})\fi, call the $2^{b+2}=L+4$ copies of $X$ \emph{layers}. All but four of them are the \emph{ordered} layers, and the cycles are obtained as follows. A cycle $C_0$ of length $4|X|$ covers the four other layers, and uses every edge of $T$ twice within these layers. For each choice of $L$ members of $\cA$, one in each ordered layer, the cycle is obtained from $C_0$ by replacing some of its edges between layers by detours; inside each ordered layer it uses exactly the chosen path cover.
+\end{lemma}
+
+\begin{proof}
+Fix an edge $e_0=a_0a_1$ of the square $Q_2$. Let $y_0,y_1,\dots,y_{2^b-1}$ be a spanning path of $Q_b$. The layers are indexed by the vertices of $Q_2\mathbin\square Q_b$, and the ordered layers are those indexed by $Q_2\times\{y_1,\dots,y_{2^b-1}\}$.
+
+\emph{The cycle $C_0$.} We build a Hamilton cycle of $X\mathbin\square Q_2$, placed at $y_0$, which keeps the copy of $e_0$ at every vertex of $X$. Start with one square at each vertex of $X$. Follow the edges of $T$ and assign to them alternately two fixed edges of $Q_2$ different from $e_0$. For an edge $xx'$ of $T$ with assigned edge $f$, remove the two copies of $f$ from the squares at $x$ and $x'$, and add the two copies of $xx'$ that join their ends. This merges two cycles into one. Consecutive edges of $T$ have different assigned edges, so the edge to be removed is always present. At the end we have one cycle of length $4|X|$.
+
+\emph{The order of the layers.} The same construction, applied to the path $y_1,\dots,y_{2^b-1}$ instead of $T$, gives a Hamilton cycle on the $L$ indices in $Q_2\times\{y_1,\dots,y_{2^b-1}\}$ that contains the edge $e_0$ at $y_1$. Deleting this edge orders these indices along a path from $(a_0,y_1)$ to $(a_1,y_1)$.
+
+\emph{The detours.} Choose a member of $\cA$ in each ordered layer. For each pair of ends designate one end $u$ by a fixed rule, and let $v$ be the other. In the first layer follow the path from $u$ to $v$. Step to the next layer at $v$, follow the path of that layer from $v$ back to $u$, step to the third layer at $u$, and so on. Since $L$ is even, we finish at $u$ in the last layer. We now have a path from $(u,a_0,y_1)$ to $(u,a_1,y_1)$. Remove from $C_0$ the copy of $e_0$ at $(u,y_0)$ and connect its two ends to the two ends of this path. Different pairs of ends use different edges of $C_0$, and their paths partition the vertices of the ordered layers. The result is therefore one Hamilton cycle (Figure~\ref{fig:join}).
+
+The edges of this cycle inside an ordered layer are those of the chosen cover, so all choices can be recovered from the cycle.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.47cm,y=.73cm,line cap=round,line join=round,>=Latex]
+\definecolor{bluepath}{RGB}{24,76,135}
+\definecolor{greenstep}{RGB}{0,125,110}
+\foreach \x in {0,1.35,2.7,4.05}{
+  \draw[fill=bluepath!3,draw=bluepath!25,rounded corners=3pt] (\x-.33,-.36) rectangle (\x+.33,3.36);
+  \draw[bluepath,line width=1.1pt] (\x,0) .. controls +(-.4,.85) and +(.4,-.78) .. (\x,1.5)
+            .. controls +(-.42,.8) and +(.38,-.75) .. (\x,3);
+  \foreach \y in {0,3}\fill[bluepath](\x,\y) circle(1.7pt);}
+\foreach \x/\i in {0/1,1.35/2,2.7/3,4.05/4}
+   \node[font=\scriptsize] at (\x,3.83) {layer $\i$};
+\draw[greenstep,very thick,->] (0,3)--(1.35,3);
+\draw[greenstep,very thick,->] (1.35,0)--(2.7,0);
+\draw[greenstep,very thick,->] (2.7,3)--(4.05,3);
+\foreach \x/\u/\v in {0/.9/2.1,1.35/2.1/.9,2.7/.9/2.1,4.05/2.1/.9}
+ \draw[bluepath,->,line width=.75pt] (\x+.235,\u)--(\x+.235,\v);
+\draw[greenstep,very thick] (0,0)--(0,-1.16) (4.05,0)--(4.05,-1.16);
+\draw[very thick] (-.83,-1.16)--(0,-1.16) (4.05,-1.16)--(4.88,-1.16);
+\draw[dashed] (0,-1.16)--(4.05,-1.16);
+\fill (0,-1.16) circle(1.9pt) (4.05,-1.16) circle(1.9pt);
+\node[left] at (-.29,3){\small $v$};
+\node[left] at (-.29,0){\small $u$};
+\node[left] at (-.83,-1.16){\small $C_0$};
+\node[font=\small,below] at (2.025,-1.16){copy of $e_0$ removed at $u$};
+\end{tikzpicture}
+\caption{One pair of ends $u,v$, drawn with four ordered layers. The paths may have different interiors. The horizontal steps join equal ends in successive layers; the two vertical edges attach the resulting path to the cycle $C_0$.}
+\label{fig:join}
+\end{figure}

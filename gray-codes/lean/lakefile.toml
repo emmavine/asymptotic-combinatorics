@@ -1,0 +1,32 @@
+name = "grayCodes"
+version = "1.0.0"
+description = "The number of Hamiltonian cycles of the hypercube"
+keywords = ["math", "combinatorics", "hypercube", "Hamiltonian cycle", "Gray code", "permanent"]
+license = "Apache-2.0"
+defaultTargets = ["GrayCodes", "Audit"]
+# The files are ordinary (non-module) Lean files. This only silences a warning about the module system.
+allowNonModules = true
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The proof.
+[[lean_lib]]
+name = "GrayCodes"
+
+# The statement with Mathlib only, its proof, and small cases.
+[[lean_lib]]
+name = "Audit"

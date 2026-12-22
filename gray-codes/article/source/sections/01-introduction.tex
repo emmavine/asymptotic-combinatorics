@@ -1,0 +1,84 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+The vertices of the hypercube $Q_n$ are the $N=2^n$ words of $n$ bits, and two words are adjacent if they differ in exactly one bit. A Hamilton cycle of $Q_n$ is a cyclic binary Gray code: it visits all words once and changes one bit at each step, including the step back to the start. How many are there? Let $H_n$ be the number of Hamilton cycles of $Q_n$, $n\ge2$, counted as sets of edges, so that neither the starting word nor the direction of traversal matters. The first values are $1$, $6$, $1344$ and $906545760$ for $n=2,\dots,5$. All logarithms are natural unless a base is shown.
+
+\begin{maintheorem}\label{thm:main}
+As $n\to\infty$,
+\[
+     \frac{\log H_n}{2^n}=\log n-1+O\Bigl(\frac{\log n}{n}\Bigr).
+\]
+In particular, $H_n^{1/2^n}=n/\e+O(\log n)$.
+\end{maintheorem}
+
+\subsection{Earlier results}
+The upper bound $H_n^{1/2^n}\le(1+o(1))\,n/\e$ is known. It follows from Br\'egman's bound on permanents~\cite{Bre73}, and Perezhogin and Potapov~\cite[Theorem~3]{PP01} give an explicit form of it. The new part of Theorem~\ref{thm:main} is the lower bound.
+
+Several lower bounds were known.
+\begin{itemize}
+\item A bound $H_n^{1/2^n}\ge n/(4\e)-O(\log^2n)$ is attributed to Knuth \cite[Section~7.2.1.1, Exercise~47]{Knu11}; we quote it as recorded in~\cite{Mut23,FS09}.
+\item Feder and Subi \cite[Corollary~3]{FS09} proved
+\[
+ \Bigl(\frac{n\log2}{\e\log\log n}\,(1-o(1))\Bigr)^{2^n}\le H_n\le \tfrac12\,(n!)^{2^n/(2n)}\bigl((n-1)!\bigr)^{2^n/(2(n-1))}.
+\]
+This determines $\log H_n$ up to a factor $1+o(1)$, but not $H_n^{1/2^n}$ up to a constant factor. It comes from their Theorem~7: if $k$ is even and $G_1,\dots,G_k$ are bipartite, regular, Hamiltonian graphs of degree at least $f$, then $Q_2\mathbin\square G_1\mathbin\square\dots\mathbin\square G_k$, with vertex set $V$, has at least $\bigl((f/\e)(1+o(1))\bigr)^{|V|(1-k/2^k)}$ Hamilton cycles. When $Q_n$ is cut into such factors, $f$ is about $n/k$, whereas the graph $X$ of Lemma~\ref{lem:join} below keeps all but $O(\log n)$ of the $n$ directions.
+\item Perezhogin and Potapov \cite{PP01} proved that the numbers of perfect matchings and of $2$-factors of $Q_n$ have logarithms $2^{n-1}(\log n-1+o(1))$ and $2^n(\log n-1+o(1))$. For Hamilton cycles their lower bound has the exponent $2^{n-1}$ instead of $2^n$.
+\end{itemize}
+In Problem~P12 of his survey, M\"utze~\cite[Section~3.11]{Mut23} asks for the constant $\lambda$ in $H_n^{1/2^n}=(\lambda+o(1))\,n/\e$ and records that $\lambda$ lies in $[1/4,1]$. Theorem~\ref{thm:main} gives $\lambda=1$.
+
+In a draft of the corresponding section of Knuth's book \cite[answer to Exercise~46]{KnuDraft}, the asymptotics $n/\e$ for the $2^n$-th root of the number of Gray cycles is reported as an unpublished conjecture of Leo Moser. To our knowledge, the lower bound of Theorem~\ref{thm:main} is new.
+
+Table~\ref{tab:small} compares the first values with $n/\e$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crccc}
+\toprule
+$n$ & $H_n$ & $H_n^{1/2^n}$ & $n/\e$ & $\e\,H_n^{1/2^n}/n$\\
+\midrule
+$2$ & $1$ & $1.000$ & $0.736$ & $1.359$\\
+$3$ & $6$ & $1.251$ & $1.104$ & $1.134$\\
+$4$ & $1344$ & $1.569$ & $1.472$ & $1.066$\\
+$5$ & $906545760$ & $1.905$ & $1.839$ & $1.036$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Small dimensions.}\label{tab:small}
+\end{table}
+
+\subsection{The idea of the proof}
+A permutation of the vertices of $Q_d$ that moves every vertex to a neighbor is a union of directed cycles that covers the cube. There are about $(d/\e)^{2^d}$ such permutations, and a typical one has only $O(2^d/d)$ cycles. Deleting one arc in each cycle gives a cover of the cube by paths. Since there are few cycles, there are few choices for the set of deleted arcs, and so almost all the entropy survives when this set is fixed. All the path covers obtained in this way then have the same pairs of ends. Paths with the same ends can be chosen independently in many copies of $Q_d$ and strung together, and this produces one Hamilton cycle of a slightly larger cube.
+
+Concretely, we take $d=n-O(\log n)$ and view $Q_n$ as $2^{n-d}$ copies of $Q_d$. All but four copies receive independent covers, and the four others carry a fixed cycle that closes everything up. These four copies hold a proportion at most $1/n$ of the vertices, so the constant is not affected.
+
+\ifspectrum
+\subsection{Prescribed spectrum}
+The \emph{spectrum} $c=(c_1,\dots,c_n)$ of a cyclic Gray code records the number of changes in each coordinate, that is, the number of edges of the cycle in each direction. Let $H_n(c)$ be the number of Hamilton cycles with spectrum $c$. For $n\ge2$, Perezhogin~\cite{Per21} proved that $H_n(c)>0$ exactly when the entries $c_i$ are even nonnegative integers with
+\begin{equation}\label{eq:feasible}
+     \sum_{i=1}^nc_i=2^n,\qquad \sum_{i\in I}c_i\ge2^{|I|}\quad\text{for all nonempty }I\subseteq[n].
+\end{equation}
+We call such $c$ \emph{feasible}. The conditions are necessary: the sum counts the edges of the cycle, the parity comes from returning to the start, and the cycle must visit all $2^{|I|}$ values of the coordinates in $I$, which only the changes in $I$ can modify. (Problem~P5 of~\cite{Mut23} still lists the existence question; it records a conditional reduction due to Potapov~\cite{Pot12} and does not cite~\cite{Per21}.) Put $p_i=c_i/2^n$, $\theta=\max_ip_i$ and $\HH(p)=-\sum_ip_i\log p_i$.
+
+\begin{maintheorem}\label{thm:spectrum}
+For every sequence of feasible spectra with $\theta\log^2n\to0$,
+\[
+     \frac{\log H_n(c)}{2^n}=\HH(p)-1+O\bigl(\theta\log^2n\bigr),
+\]
+with an absolute implicit constant.
+\end{maintheorem}
+
+The lower bound uses the existence theorem of~\cite{Per21}, and only in large dimensions. To our knowledge, no asymptotic count of Gray codes with a prescribed spectrum was known before.
+
+For example, a Gray code is \emph{balanced} if any two entries of its spectrum differ by at most two \cite{BS96}. Take the even integers nearest to $N/n$ from below and above, with multiplicities that make the sum equal to $N$. For large $n$ this spectrum is feasible: a set of at most $n-2\log_2n$ coordinates satisfies~\eqref{eq:feasible} already by one of its entries, and a larger proper set has sum at least $N/2$. Theorem~\ref{thm:spectrum} therefore gives $H_n(c)^{1/N}=n/\e+O(\log^2n)$ for these exact counts, including the case of equal counts when $n$ is a power of two. Another consequence concerns a uniformly random Gray code. Together with Theorem~\ref{thm:main}, the theorem gives, for any spectrum covered by it,
+\[
+     \frac1N\log\PP(\text{spectrum}=c)=-\sum_ip_i\log(np_i)+O(\theta\log^2n).
+\]
+Both statements are on the exponential scale only.
+\fi
+
+\subsection{Organization}
+Section~\ref{sec:joining} explains how to join path covers in many layers into one cycle, and Section~\ref{sec:counting} proves Theorem~\ref{thm:main}. These two sections use nothing else in the paper.
+\ifspectrum
+Section~\ref{sec:entropy} proves an entropy inequality for random permutations, which gives the upper bound of Theorem~\ref{thm:spectrum}. Section~\ref{sec:spectrum} proves the lower bound: it first builds random families of cycles with a common spectrum, using Lemmas~\ref{lem:class}, \ref{lem:join} and~\ref{lem:entropy}, and then corrects the counts exactly with Perezhogin's theorem.
+\fi
+Section~\ref{sec:formal} describes the formal verification of Theorem~\ref{thm:main}.

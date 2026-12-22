@@ -1,0 +1,130 @@
+% ---------------------------------------------------------------------------
+% All names that refer to the Lean project that accompanies the article.
+% In the text, \lean{key} prints the name that \leandef{key}{name} defines.
+% ---------------------------------------------------------------------------
+\makeatletter
+\newcommand{\leandef}[2]{\expandafter\edef\csname lean@#1\endcsname{\noexpand\texttt{\detokenize{#2}}}}
+\newcommand{\lean}[1]{\@ifundefined{lean@#1}%
+  {\PackageError{lean-names}{Unknown Lean name `#1'}{Add it to lean-names.tex.}}%
+  {\csname lean@#1\endcsname}}
+\makeatother
+
+% --- General facts about the code -------------------------------------------
+\newcommand{\leanversion}{4.36.0}                 % version of Lean and of Mathlib
+\leandef{prefix}{Combined}                        % common prefix, omitted in the tables
+\leandef{file-statement}{Audit/Standalone.lean}
+\leandef{file-equivalence}{Audit/Equivalence.lean}
+\leandef{file-article}{ARTICLE.md}                % table: statement of the article, formal name, file
+\newcommand{\leankernelcommand}{\texttt{lake env leanchecker}}  % followed by the name of a module
+\leandef{file-check}{check.sh}                    % builds the code, checks the axioms and the statement
+
+% --- Main theorem ------------------------------------------------------------
+\leandef{AsymptoticRuskeySavage}{RSAudit.AsymptoticRuskeySavage}
+\leandef{AsymptoticRS}{AsymptoticRS}
+\leandef{asymptoticRS}{asymptoticRS}
+\leandef{freeExp}{freeExp}
+
+% --- Sections 3 to 8 ----------------------------------------------------------
+\leandef{three_cases}{Proofs.three_cases}
+\leandef{toolLists}{toolLists}
+\leandef{goodPair}{Detour.goodPair}
+\leandef{FinalData}{FinalData}
+\leandef{Wiring}{Wiring}
+\leandef{ManyTypes}{ManyTypes}
+\leandef{finalData_perfect}{finalData_perfect}
+\leandef{toolPoincare}{toolPoincare}
+\leandef{toolTwoValues}{toolTwoValues}
+\leandef{toolRelay}{toolRelay}
+\leandef{gap_region}{Proofs.gap_region}
+\leandef{gap_relay}{Proofs.gap_relay}
+\leandef{TestFamily}{TestFamily}
+\leandef{toolTests}{toolTests}
+\leandef{testFamily_sum}{Proofs.testFamily_sum}
+\leandef{toolDispersion}{toolDispersion}
+\leandef{toolMean}{toolMean}
+\leandef{toolDiffusion}{toolDiffusion}
+\leandef{toolChoice}{toolChoice}
+\leandef{choice_labelled}{Proofs.choice_labelled}
+\leandef{stepReserve}{Reserve.stepReserve}
+\leandef{exists_scaling}{Reserve.exists_scaling}
+\leandef{deficit}{Reserve.Cut.deficit}
+\leandef{concentration}{Reserve.Cut.concentration}
+\leandef{lem_plaf}{Reserve.lem_plaf}
+\leandef{margin}{Reserve.margin}
+\leandef{exists_forest_optimum}{Ranks.exists_forest_optimum}
+\leandef{stepOptimum}{Ranks.stepOptimum}
+\leandef{exists_mult}{Ranks.exists_mult}
+\leandef{stepGrid}{stepGrid}
+\leandef{stepExtremes}{Extremes.stepExtremes}
+\leandef{DrawData}{DrawData}
+\leandef{stepDrawData_of}{stepDrawData_of}
+
+% --- Sections 8 to 14 ----------------------------------------------------------
+\leandef{interfaceT}{Draw.interfaceT}
+\leandef{deg_cov_nonpos}{Draw.deg_cov_nonpos}
+\leandef{treeW_mgf}{Draw.treeW_mgf}
+\leandef{treeW_prod_mgf}{Draw.treeW_prod_mgf}
+\leandef{qc_le}{Draw.SForest.qc_le}
+\leandef{point_two}{Draw.point_two}
+\leandef{danger}{Draw.danger}
+\leandef{late_exp}{Draw.late_exp}
+\leandef{law_forbidden}{Draw.IData.law_forbidden}
+\leandef{marg_law_block}{Draw.IData.marg_law_block}
+\leandef{law_boundR}{Draw.IData.law_boundR}
+\leandef{law_boundL}{Draw.IData.law_boundL}
+\leandef{law_exactR}{Draw.IData.law_exactR}
+\leandef{product_le}{Draw.IData.product_le}
+\leandef{core}{Draw.Inst.core}
+\leandef{chord_core}{Draw.Inst.chord_core}
+\leandef{chordTest_one_edge}{Draw.Inst.chordTest_one_edge}
+\leandef{mgf_boundary}{Draw.mgf_boundary}
+\leandef{lists_bound}{Draw.Inst.lists_bound}
+\leandef{stepFlow}{Flow.stepFlow}
+\leandef{toolStars}{Flow.toolStars}
+\leandef{stepNets}{Flow.stepNets}
+\leandef{stepCutTests}{Flow.stepCutTests}
+\leandef{stars_correct}{Proofs.stars_correct}
+\leandef{stepOpen}{stepOpen}
+\leandef{stepMarks}{stepMarks}
+\leandef{exists_blockLaw}{Proofs.Pl.exists_blockLaw}
+\leandef{stepPlaces}{stepPlaces}
+\leandef{toolSmall}{toolSmall}
+\leandef{stepCross}{stepCross}
+\leandef{finalData_one_region_exp}{finalData_one_region_exp}
+\leandef{stepTypes}{stepTypes}
+\leandef{finalData_of_steps}{finalData_of_steps}
+
+% --- Sections 15 to 19 and Appendix A --------------------------------------------
+\leandef{stepSkeleton_of}{stepSkeleton_of}
+\leandef{stepOneCycle_of}{stepOneCycle_of}
+\leandef{stepJoin_of}{stepJoin_of}
+\leandef{stepLevels}{stepLevels}
+\leandef{stepMix}{stepMix}
+\leandef{lem_demi}{Paths.lem_demi}
+\leandef{exists_good}{Landmarks.exists_good}
+\leandef{stepCircuitsFixed}{stepCircuitsFixed}
+\leandef{log_det}{Circuits.log_det}
+\leandef{det_pos}{Circuits.det_pos}
+\leandef{cofactor}{Circuits.cofactor}
+\leandef{gen_eq}{Circuits.gen_eq}
+\leandef{toolDispersionSeq}{toolDispersionSeq}
+\leandef{LandmarkData}{LandmarkData}
+\leandef{Access}{Access}
+\leandef{stepLandmarks}{stepLandmarks}
+\leandef{cyc_count}{Landmarks.cyc_count}
+\leandef{seg_count}{Landmarks.seg_count}
+\leandef{stepCandidates}{stepCandidates}
+\leandef{stepPaths}{stepPaths}
+\leandef{remaining}{Skel.remaining}
+\leandef{access_of}{Skel.access_of}
+\leandef{sameCyc_exch}{sameCyc_exch}
+\leandef{exists_oneCyc}{exists_oneCyc}
+\leandef{not_oneCycle_of_perfect}{Old.not_oneCycle_of_perfect}
+\leandef{fewFree}{FewHoles.fewFree}
+\leandef{finkThm}{RuskeySavage.finkThm}
+\leandef{localLemma_pos}{localLemma_pos}
+\leandef{localLemma_cond}{localLemma_cond}
+\leandef{toolFlow}{Flow.toolFlow}
+\leandef{toolRounding}{Flow.toolRounding}
+\leandef{toolRemoval}{toolRemoval}
+\leandef{energy_loss}{Proofs.energy_loss}

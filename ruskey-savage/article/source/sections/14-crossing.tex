@@ -1,0 +1,216 @@
+\section{Crossing between two half-cubes}\label{sec:crossing}
+
+It remains to prove Theorem~\ref{thm:paths} in case (b). Proposition~\ref{prop:ends} gives a linear forest $\cP$ and a reserve $W^{\cP}$ whose degree at $v$ is the number $\beta_v$ of ends at $v$. But this reserve still has weight on crossing edges, while a prepared linear forest has links inside the regions only. We now have to decide which free crossing edges will be used. The chosen edges are added to $\cP$, and afterwards the reserve must live inside the two half-cubes.
+
+\emph{How many crossing edges do we need?} This is determined by parity. If a half-cube contains more even than odd ends, no weight inside this half-cube can serve all of them, and the surplus has to leave through crossing edges.
+
+\emph{Which ones?} We round the crossing weights to $0$ and $1$. The difficulty is the same as in Section~\ref{sec:grid}: the rounding changes degrees, and the reserve must follow without losing its spread. In addition, the chosen edges must not create a cycle together with $\cP$, and no link may join the two ends of a new path. We achieve this in seven rounding steps, each with a different purpose.
+
+\subsection{The statement}\label{subsec:crossingstatement}
+Recall from Section~\ref{subsec:cutting} the set $V_*$ of marked vertices, and recall that every marked unit, a matching edge or an uncovered vertex, is a path of $\cP$. By Lemma~\ref{lem:marks}(iii) there are at least $cN\theta^2=cNn^{-1/5}$ disjoint pairs of marked crossing matching edges that are parallel sides of a square. We call them \emph{marked pairs}. The other two sides of the square are horizontal, one in each half-cube, and they are free.
+
+\begin{proposition}[Crossing]\label{prop:crossing}
+In case \textup{(b)}, and for $n$ large, there is a set of free crossing edges whose addition to $\cP$ gives a linear forest $\cP^+$ with the properties \textup{(P1)}, \textup{(P2)}, \textup{(P3)}, for absolute constants $a,B>0$. Moreover, for an absolute constant $c>0$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item in \textup{(P2)} and in the first two items of \textup{(P3)} there are at least $cn^{7/10}$ vertices or rows, and in the third item at least $c|\Lambda|n^{-1/5}$ rows;
+\item for every marked pair, both edges are protected paths of $\cP^+$, and the two horizontal sides of its square carry available links.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Small changes}\label{subsec:smallchange}
+In the first six steps, the degrees change by $O(1/\log n)$ only. The following lemma describes how the reserve follows such a change. It is a variant of Theorem~\ref{thm:choice} for small changes. It is simpler, because the walk of the old weight can be used throughout, and this walk does not depend on the random choices.
+
+A set of vertices of $Q_n$ is given, called \emph{active}. In the lemma, all sums run over active vertices.
+
+\begin{lemma}[Small change]\label{lem:small}
+Let $a,B,C,C_0>0$. There are a constant $K\ge1$ and a threshold, depending only on $a,B,C,C_0$, such that the following holds for all $n$ above the threshold and all $0<h\le1/(2K)$.
+
+Let $W$ be a weight on horizontal free edges between active vertices. Suppose that its degrees $\omega_v$ lie in $[\frac13,2]$ for all active $v$, that $W_{uv}\le n^{-a}\omega_u$, and that $W$ has spectral gap at least $n^{-B}$ in every region. Let a finite family of independent random variables with finite ranges be given, all values having positive probability. For every active $v$ let $z_v$ be a real function of these variables such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item in every state, $|z_v|\le C_0h$ for all $v$, and $\sum_{v\in\Lambda}\sigma_vz_v=0$ for every region $\Lambda$;
+\item every $z_v$ depends on at most $n^C$ variables, and every variable enters at most $n^C$ of the $z_v$;
+\item $\E z_v=0$ for all but at most $n^C$ vertices $v$.
+\end{enumerate}
+Then there are a state and a weight $W'$ with
+\begin{equation}\label{eq:small}
+  \deg_{W'}=\omega+z,\qquad|W'_e-W_e|\le Kh\,W_e\quad\text{for all edges }e .
+\end{equation}
+Moreover $W'_{uv}\le3n^{-a}\deg_{W'}(u)$, and in every region the gap of $W'$ is at least one third of that of $W$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the walk of $W$. It is fixed before the random choices, and it does not leave a region. Put $\xi_v=\sigma_vz_v/(h\omega_v)$, so $|\xi_v|\le3C_0$, and $\E\xi_v=0$ for all but $n^C$ vertices. By Lemma~\ref{lem:dispersion} there is a number $j$, depending only on $a,B,C$, such that all entries of $P^j$ are as small as Lemma~\ref{lem:average} requires for the exponents $C+1$ and $p=B+1$. So for every active $y$
+\begin{equation}\label{eq:smalltest}
+  \Prob\bigl(|(P^j\xi)_y|>n^{-B-1}\bigr)\le2e^{-n^2}.
+\end{equation}
+This event depends only on variables that enter $\xi_v$ for some $v$ within distance $j$ of $y$. These are therefore local tests, and by Lemma~\ref{lem:tests} there is a state that passes all of them.
+
+In this state put $f=h\xi$. By (i) we can apply Lemma~\ref{lem:diffusion} in every region. The number of vertices is at most $2^n$ and all degrees are in $[\frac13,2]$, so the constant in~\eqref{eq:diffusion} is absolute. We obtain a correction $\Delta$ with degrees $z$ and
+\[
+  |\Delta_e|\le C'W_e\bigl(j\cdot3C_0h+n^{B+1}\cdot hn^{-B-1}\bigr)=C'(3C_0j+1)\,h\,W_e .
+\]
+This proves~\eqref{eq:small} for $W'=W+\Delta$ and a suitable $K$. As $Kh\le\frac12$, all degrees and all energies change by factors between $1-Kh\ge\frac12$ and $1+Kh\le\frac32$. The last assertions follow.
+\end{proof}
+
+\subsection{The seven steps}\label{subsec:sevensteps}
+We index the crossing edges by the vertices $y$ of the cube $Q_{n-1}$ obtained by deleting the coordinate of the crossing direction. The crossing edge with index $y$ joins $(0,y)\in V_0$ and $(1,y)\in V_1$. Let $p_y$ be its weight in $W^{\cP}$, with $p_y=0$ if it belongs to $M$ or has no weight. Let $\pi_y=\pm1$ be the parity sign of $y$ in $Q_{n-1}$; the sign $\sigma$ of $(j,y)$ is then $\pi_y$ for $j=0$ and $-\pi_y$ for $j=1$. The horizontal part of $W^{\cP}$ has degrees $\beta_{j,y}-p_y$, and its balance on each region is zero. Hence
+\begin{equation}\label{eq:crossingbalance}
+  \sum_y\pi_yp_y=\sum_y\pi_y\beta_{0,y}=\sum_y\pi_y\beta_{1,y}\in\Z .
+\end{equation}
+This integer is the surplus that has to cross. \emph{In every step we change the numbers $p_y$ at random such that the sum in~\eqref{eq:crossingbalance} keeps its value in every state.} Then the horizontal degrees $\beta_{j,y}-p_y$ have balance zero in both regions, in every state.
+
+Let $a_1$ be the exponent of the ratio of $W^{\cP}$; we can take $a_1=\frac\kappa{16}$, and initially $p_y\le4n^{-a_1}$. The steps are listed in Table~\ref{tab:rounding}, where $L=\lceil\log n\rceil$. An index $y$ is called a \emph{candidate} as long as $p_y>0$; an index with $p_y=0$ will never become a candidate again.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Step & Values of $p_y$ before & Values after & Purpose\\
+\midrule
+1 & real numbers in $[0,4n^{-a_1}]$ & $0,\frac1{32L},\frac2{32L}$ & put the values on a grid\\
+2 & $0,\frac1{32L},\frac2{32L}$ & $0,\frac1{16L}$ & make all positive values equal\\
+3, 4, 5 & $0,\frac1{16L}$ & $0,\frac1{2L}$ & no two candidates touch the same path of $\cP$\\
+6 & $0,\frac1{2L}$ & $0,\frac1L$ & chords created by candidates lose their weight\\
+7 & $0,\frac1L$ & $0,1$ & final decision\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Rounding the crossing weights. In steps 2 to 6 the positive values are doubled, and about half of the candidates disappear.}
+\label{tab:rounding}
+\end{table}
+
+For Steps 1 to 6 we apply Lemma~\ref{lem:small} to the current horizontal weight. All changes of $p$ will be at most $2h$, where $h\le1/L$ is the current grid width. The active vertices are those with $\beta>0$. At the beginning the hypotheses on $W$ are satisfied, by Proposition~\ref{prop:ends}. Indeed, the degrees $\beta_{j,y}-p_y$ are in $[1-o(1),2]$, and the spectral gap is at least a fixed power of $n$, by the same argument as in the proof of that proposition: every free horizontal edge between a marked and an active vertex has weight at least $n^{-B}$, up to a constant. Initially $W_{uv}\le n^{-a_1}\beta_u\beta_v\le5n^{-a_1}\omega_u$, where $\omega$ are the degrees of $W$. Each of the six applications multiplies this bound by at most $3$ and divides the gap by at most $3$. We can therefore apply Lemma~\ref{lem:small} every time with $a=\frac{a_1}2$ and with an exponent $B$ that is larger by one than the one for the initial gap, and the constant $K$ is the same in all six steps.
+
+\step{Step 1: a grid}
+Let $h=\frac1{32L}$, which is larger than all $p_y$. Take two copies of the half line $[0,\infty)$, one for each sign $\pi_y$. On the line of each sign, place intervals of lengths $p_y/h$ one after the other, starting at $0$. By~\eqref{eq:crossingbalance} the total lengths on the two lines differ by an integer multiple of $1/h=32L$. Divide both lines into unit segments and a rest; the two rests then have the same length $\vartheta\in[0,1)$ (Figure~\ref{fig:segments}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=1cm,every node/.style={font=\footnotesize}]
+\foreach \y/\n/\cuts in {0/3/{.35,.8,1.25,1.9,2.2,2.75,3.1},.9/5/{.5,.7,1.45,2.15,2.6,3.3,3.75,4.5,5.2}}{
+  \draw (0,\y)--(\n+.4,\y);
+  \foreach \c in \cuts{\draw (\c,\y-.09)--(\c,\y+.09);}
+  \draw[blue!70!black,line width=2.2pt,opacity=.35] (\n,\y)--(\n+.4,\y);
+  \draw (\n+.4,\y-.09)--(\n+.4,\y+.09);
+  \foreach \i in {0,...,\n}{\draw[gray,densely dotted] (\i,\y-.22)--(\i,\y+.22);}
+}
+\foreach \x/\y in {.62/0,1.3/0,2.5/0,.2/.9,1.6/.9,2.3/.9,3.6/.9,4.2/.9}{\fill[red!75!black] (\x,\y) circle (1.7pt);}
+\node[left] at (-.1,.9) {$\pi_y=+1$}; \node[left] at (-.1,0) {$\pi_y=-1$};
+\end{tikzpicture}
+\caption{Step 1. Every interval belongs to an index $y$ and has length $p_y/h$. Each unit segment (between dotted lines) receives one random point. The two rests (blue) receive one point each, with probability $\vartheta$, or none. The new value of $p_y$ is $h$ times the number of points in its interval.}
+\label{fig:segments}
+\end{figure}
+
+Choose a uniformly random point in every unit segment, independently. With probability $\vartheta$ choose in addition a uniformly random point in each of the two rests, otherwise none. The decision about both rests counts as one random variable. Replace $p_y$ by $h$ times the number of chosen points in its interval. (Only the interval that contains a point matters, so each of these choices is a random variable with finitely many values, and values of probability zero are omitted.) The mean of $p_y$ does not change, and neither does the sum in~\eqref{eq:crossingbalance}, because both rests receive the same number of points. An interval has length less than one, so it meets at most two segments, and the new values are $0,h,2h$.
+
+We apply Lemma~\ref{lem:small} with $z_{(j,y)}$ equal to minus the change of $p_y$. Condition (ii) holds because each $z_v$ depends on at most two variables, and because a segment meets polynomially many intervals only, as the positive $p_y$ are at least a fixed negative power of $n$.
+
+\step{How to double}
+At the beginning of each of Steps 2 to 6, let $h$ be the smallest positive value on the current grid. Since the number $\frac1{2h}$ is an integer, \eqref{eq:crossingbalance} shows that the number of indices with $p_y=h$ is even. We divide these indices into small groups, and in every group we choose one of two alternatives with probability $\frac12$ each, independently of the other groups. The chosen indices get the value $2h$, the others get $0$. We use three kinds of groups; the signs are those of $\pi_y$:
+\begin{equation}\label{eq:groups}
+\begin{array}{lll}
+\text{two indices of equal sign}&\{y_1,y_2\}:&\text{choose }y_1\text{ or }y_2;\\
+\text{two indices of opposite signs}&\{y_1,y_2\}:&\text{choose both or none};\\
+\text{two pairs of opposite signs}&\{y_1^+,y_1^-\},\{y_2^+,y_2^-\}:&\text{choose }\{y_1^+,y_2^-\}\text{ or }\{y_1^-,y_2^+\}.
+\end{array}
+\end{equation}
+In each kind, the two alternatives are complementary and have the same sum of signs. Hence the mean of $p_y$ and the sum in~\eqref{eq:crossingbalance} are preserved.
+
+\step{Step 2: equal values}
+Pair the indices with value $h=\frac1{32L}$ arbitrarily, and use groups of the first two kinds. Indices with the value $2h$ keep their value, so that all positive values are now equal.
+
+\step{Steps 3, 4, 5: candidates touch different paths}
+We say that two candidates are in \emph{conflict} if the corresponding crossing edges have an end on the same path of $\cP$. If both were chosen, a cycle might arise. A path has ends at one or two vertices, so it is touched by at most two candidates. A candidate touches two paths, which are distinct because $W^{\cP}$ vanishes inside blocks. Hence every candidate has degree at most two in the conflict graph, and the edges of this graph can be partitioned greedily into three matchings. We use one doubling for each matching.
+
+In the doubling for a given matching, consider its edges between indices that are still candidates. A conflict between two indices of equal sign forms a group of the first kind, and exactly one of the two survives. Conflicts between indices of opposite signs are combined two by two into groups of the third kind, and again exactly one index of each conflict survives. If one conflict between opposite signs is left over, we set both values to zero, which preserves the sum in~\eqref{eq:crossingbalance}. All other candidates are paired as in Step~2; their number is even.
+
+We apply Lemma~\ref{lem:small} in each step. Every $z_v$ depends on at most one variable, and has mean zero except possibly at the four vertices of the two indices that were set to zero. After Step~5, any two candidates touch different paths.
+
+\step{Step 6: chords}
+Consider a candidate $y$, and the two paths of $\cP$ touched by its crossing edge. If this edge is added, the two paths become one, whose ends are the two remaining ends. Suppose that they are at adjacent vertices of the same region and that the free edge $e_y$ between these vertices has positive weight in the current horizontal weight $W$. Then $e_y$ would close the new path, and we call it the \emph{chord of the candidate} $y$ (Figure~\ref{fig:candidate}). The idea is to change $p_y$ and the weight of $e_y$ in opposite directions, so that exactly one of the two survives.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\fill[gray!10,rounded corners=3pt] (-.8,-.45) rectangle (7.6,.45);
+\fill[gray!10,rounded corners=3pt] (-.8,1.55) rectangle (7.6,2.45);
+\node[left] at (-.9,0) {$V_0$}; \node[left] at (-.9,2) {$V_1$};
+\draw[gray!70!black,line width=1pt] (3,0) .. controls (2.2,-.35) and (1.6,.35) .. (1.0,0) -- (1.0,2) .. controls (.6,2.3) and (.3,1.7) .. (0,2);
+\draw[gray!70!black,line width=1pt] (3,2) .. controls (4.2,2.4) and (5.2,1.6) .. (6.4,2);
+\draw[add] (3,0)--node[right]{$p_y$}(3,2);
+\draw[blue!70!black,densely dashed,line width=1pt] (0,2) .. controls (1.6,3.25) and (4.8,3.25) .. node[above]{$e_y$} (6.4,2);
+\node[ev] at (3,0) {}; \node[od] at (3,2) {}; \node[ev] at (0,2) {}; \node[od] at (6.4,2) {};
+\node[below=3pt] at (3,0) {$(0,y)$}; \node[below right=1pt] at (3,2) {$(1,y)$};
+\end{tikzpicture}
+\caption{A candidate $y$ and its chord $e_y$. The gray curves are the two paths of $\cP$ touched by the crossing edge. If this edge is added, then $e_y$ joins the two ends of the new path.}
+\label{fig:candidate}
+\end{figure}
+
+Let $E_*$ be the set of all these chords. Since different candidates touch different paths, and an active vertex carries ends of one path only, $E_*$ is a matching.
+
+\emph{A chord never joins two marked vertices.} Suppose that the crossing edge touches a marked unit. This unit is a horizontal matching edge or an uncovered vertex; it cannot be a crossing matching edge, since the crossing edge at its vertices is not free. All ends of this unit are therefore in one region. If both units touched by a candidate were marked, then the two remaining ends would be in different regions, and there would be no chord.
+
+Let $W_*$ be the weight $W$ without the edges of $E_*$. It satisfies the hypotheses of Lemma~\ref{lem:small}. Indeed, its degrees are smaller than those of $W$ by $o(1)$ only, and to bound the spectral gap we argue as before, with $A_x$ the set of marked vertices in $\Nb_{\Dt}(x)$, except the one that may be joined to $x$ by an edge of $E_*$. We lose at most one row of each list (L1) and at most two rows of each list (L2). All edges between marked vertices are still present, so nothing is lost in (L3) and (L4).
+
+Now double as in Step~2, and let $s_y=1$ if the candidate $y$ survives, and $s_y=-1$ otherwise. At the same time as $p_y$ changes by $s_yh$, change the weight of its chord by $-s_yW_{e_y}$. The chord of a surviving candidate thus gets the weight zero, and the chord of a disappearing candidate gets twice its old weight. We apply Lemma~\ref{lem:small} to $W_*$, where $z$ is the resulting change of the degrees that $W_*$ has to supply. The weight $W_{e_y}=O(n^{-a})$ is smaller than $h$, and $E_*$ is a matching, so $|z_v|\le2h$. The chords are horizontal and do not contribute to the balances. Every $z_v$ depends on at most two variables and has mean zero. Adding the new weights of the chords to the weight obtained from the lemma, we get the new horizontal weight. \emph{The chord of every remaining candidate has weight zero.}
+
+\step{Step 7: the final decision}
+All positive values are now equal to $h=\frac1L$. Pair candidates of opposite signs as long as possible. For each pair, choose both with probability $h$, otherwise none. The remaining candidates have the same sign, and by~\eqref{eq:crossingbalance} their number is a multiple of $L$. Divide them into groups of $L$ elements and choose exactly one element of each group, uniformly. All these choices are independent, each candidate is chosen with probability $h=p_y$, and the sum in~\eqref{eq:crossingbalance} is again preserved.
+
+This changes some degrees by a constant factor, so we need Theorem~\ref{thm:choice}. We apply it simultaneously to the horizontal weights $W$ in the two regions, and the graph has no crossing edges. The new demands are $\beta_{j,y}-1$ if $y$ is chosen, and $\beta_{j,y}$ otherwise. There is one random variable for each pair or group, and a vertex whose index is not a candidate gets a constant variable of its own. We check the hypotheses. (C2): the demands belonging to one variable add up to $O(\log n)$. The positive multipliers are at least $\frac12$, and all are at most $2$. (C3): two adjacent vertices in the same region have indices of opposite signs. If they depend on the same variable, they belong to the same pair, and their demands change in the same direction. Hence $1\le c_{uv}\le2$. (C4) and (C6) hold because the sum in~\eqref{eq:crossingbalance} is preserved in every state.
+
+For (C5) we need enough marked vertices that are not touched by chosen crossing edges. We \emph{abandon} all marks of units that are touched by a chosen crossing edge. Consider a list of $l$ disjoint marked rows. A row has at most three vertices, hence it meets at most three marked units, and each unit is touched by at most one candidate. The expected number of rows with an abandoned vertex is therefore at most $3hl$, and this number depends on at most $3l$ variables. A single variable decides on at most two chosen edges, which touch at most four units and eight vertices, so it changes the number by at most $8$. For $h\le\frac1{12}$ the mean is at most $\frac l4$, and by~\eqref{eq:mcdiarmid} more than half of the rows are lost with probability at most
+\[
+  2\exp\Bigl(-\frac{2(l/4)^2}{3l\cdot64}\Bigr)=2e^{-l/1536} .
+\]
+For the lists (L1)--(L3) we have $l\ge\frac c2n^{7/10}$, and we obtain local tests. For the lists (L4) we have $l\ge c|\Lambda|n^{-1/5}$, and we obtain at most $2n$ global tests. We include all of them in the family of (C5). In a good state, let $A_x$ be the set of marked vertices in $\Nb_{\Dt}(x)$ that are not abandoned and not joined to $x$ by an edge of $E_*$. The provisional weight $Z$ is positive, with a polynomial floor, on every edge between $x$ and $A_x$ if $x$ has positive demand, and on every free horizontal edge between marked vertices that are not abandoned. Hence Lemma~\ref{lem:relay} applies as in the proof of Proposition~\ref{prop:ends}, and Lemma~\ref{lem:gap}(ii) gives (C5).
+
+\subsection{Proof of Proposition~\ref{prop:crossing}}\label{subsec:crossingproof}
+Let $\cP^+$ be $\cP$ together with the chosen crossing edges, and let $W^+$ be the horizontal weight obtained in Step~7. Different chosen edges touch different paths, and each of them joins two distinct paths. It follows that $\cP^+$ is a linear forest, and the degree of $W^+$ at $v$ is the number of ends of $\cP^+$ at $v$. Distribute $W^+$ evenly over the ends, as in the proof of Proposition~\ref{prop:oneregion}. The upper bound in (P1) follows from~\eqref{eq:choiceratio}. For the lower bound, recall that every positive weight in $W^{\cP}$ is at least a fixed negative power of $n$. In each of the seven steps, a weight that remains positive is divided by at most a constant. No link joins the two ends of a path: for paths of $\cP$ this follows from Proposition~\ref{prop:ends}(iii), and for the new paths from Step~6.
+
+The protected paths are the marked units that were not abandoned. With the sets $A_x$ of Step~7, properties (P2) and (P3) and the numbers in (i) follow from the tests of this step.
+
+Finally consider a marked pair, consisting of the crossing matching edges with indices $y$ and $y'$. These edges are not free, so $p_y=p_{y'}=0$ from the beginning, and no candidate touches these two units. They therefore remain paths and are not abandoned. The horizontal edges $(j,y)(j,y')$ are free, since their ends are matched in the crossing direction. They join marked vertices in different blocks, so they have positive weight in $W^{\cP}$. They are not in $E_*$, since no chord joins two marked vertices. Lemma~\ref{lem:small} never removes an edge from the support, and in Step~7 the multipliers at their ends are equal to one. Consequently these edges have positive weight in $W^+$. This proves (ii) and completes the proof of Proposition~\ref{prop:crossing}.\qed
+
+\subsection{Creating all types of paths}\label{subsec:types}
+Property (P4) requires many paths of four different types, and we obtain them from the marked pairs. Let $\cP^+$ be as in Proposition~\ref{prop:crossing}.
+
+\begin{lemma}[Imposing links]\label{lem:contraction}
+Suppose that $\cP^+$ satisfies \textup{(P1)}. Let $u,v$ be ends of two different paths that are joined by an available link. Adding this free edge to $\cP^+$ gives a linear forest with one path less. Its new path has as ends the other ends of the two paths.
+\end{lemma}
+
+This follows from the definitions, and we call the operation \emph{imposing a link}. If the two ends of the new path are joined by an available link, this link is no longer allowed, and we remove it.
+
+After imposing links at some places, we have to repair the weight in (P1). Here and in Part~II we use Proposition~\ref{prop:removal} in the appendix for this purpose. It says the following about a bistochastic weight that is spread and has a polynomial spectral gap. If we remove equally many ends of both parities and possibly some links, and if only a bounded number of removed ends and links lie in any ball of a certain radius $H_0$, then the remaining links carry a bistochastic weight that differs from the old one by a factor $1+o(1)$ on every link. The radius $H_0$ depends only on the exponents of the weight.
+
+\begin{proof}[Proof of Theorem~\ref{thm:paths}]
+In case (a), the theorem is Proposition~\ref{prop:oneregion}. In case (b), start from $\cP^+$. Consider a marked pair, with indices $y$ and $y'$ (Figure~\ref{fig:types}). The two crossing edges are paths of $\cP^+$. Their ends have the types $\{V_0^s,V_1^{-s}\}$ and $\{V_0^{-s},V_1^{s}\}$, where $s$ is the parity of $(0,y)$. A marked pair thus supplies one path of each of the two types that connect the regions. If we impose the link between $(0,y)$ and $(0,y')$, then we get a path with ends $(1,y)$ and $(1,y')$, of type $\{V_1^+,V_1^-\}$. If we impose the link between $(1,y)$ and $(1,y')$ instead, we get a path of type $\{V_0^+,V_0^-\}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \x/\k in {0/0,4.2/1,8.4/2}{
+ \begin{scope}[xshift=\x cm]
+ \fill[gray!10,rounded corners=3pt] (-.6,-.3) rectangle (2.1,.3); \fill[gray!10,rounded corners=3pt] (-.6,1.0) rectangle (2.1,1.6);
+ \draw[mat] (0,0)--(0,1.3); \draw[mat] (1.5,0)--(1.5,1.3);
+ \ifnum\k=0 \draw[blue!70!black,dashed] (0,0)--(1.5,0) (0,1.3)--(1.5,1.3);\fi
+ \ifnum\k=1 \draw[add] (0,0)--(1.5,0);\fi
+ \ifnum\k=2 \draw[add] (0,1.3)--(1.5,1.3);\fi
+ \node[ev] at (0,0) {}; \node[od] at (0,1.3) {}; \node[od] at (1.5,0) {}; \node[ev] at (1.5,1.3) {};
+ \end{scope}}
+\node at (.75,-.75) {two paths between}; \node at (.75,-1.15) {$V_0$ and $V_1$};
+\node at (4.95,-.75) {one path with both}; \node at (4.95,-1.15) {ends in $V_1$};
+\node at (9.15,-.75) {one path with both}; \node at (9.15,-1.15) {ends in $V_0$};
+\node[left] at (-.7,0) {$V_0$}; \node[left] at (-.7,1.3) {$V_1$};
+\end{tikzpicture}
+\caption{The four types of paths obtained from marked pairs. Available links are dashed.}
+\label{fig:types}
+\end{figure}
+
+By Corollary~\ref{cor:preparedgap}, the weight in (P1) has spectral gap at least a fixed negative power of $n$ in each of the two regions. No link joins the two regions, and we will apply Proposition~\ref{prop:removal} to each region separately. Let $H_0$ be the radius of this proposition for the exponents of the weight, and put $C_1=2H_0+21$. Choose an even number of marked pairs, between $\frac12Nn^{-C_1}$ and $Nn^{-C_1}$ of them, whose mutual distances are larger than $2H_0+20$. This is possible by a greedy choice. Indeed the pairs are disjoint and have four vertices each, so a chosen pair excludes at most $4(n+1)^{2H_0+20}$ others, and there are at least $cNn^{-1/5}$ marked pairs. In one half of the chosen pairs impose the link in $V_0$ and remove the link in $V_1$. In the other half, do the opposite.
+
+Imposing a link removes one even and one odd end of the same region, so in every region equally many ends of both parities are removed. Every ball of radius $H_0$ in $Q_n$ contains a bounded number of ends that are removed or incident with a removed link. An available link joins ends at adjacent vertices, and therefore~\eqref{eq:removal} holds. In each region the weight in (P1) is bistochastic. Proposition~\ref{prop:removal}, applied to each region, restores (P1) with slightly changed exponents.
+
+The new paths are not protected, and we remove their vertices from the sets $A_x$. Since the chosen pairs are far apart, and the rows of the lists (L1)--(L3) are disjoint, each of these lists loses a bounded number of rows only. The lists (L4) lose $O(Nn^{-C_1})$ rows, out of at least $c|\Lambda|n^{-1/5}$. Hence (P2) and (P3) remain true for $n$ large. Finally, the chosen pairs supply at least $\frac14Nn^{-C_1}$ paths of each of the types $\{V_0^+,V_0^-\}$ and $\{V_1^+,V_1^-\}$. The marked pairs that were not chosen supply at least $\frac c2Nn^{-1/5}$ paths of each of the other two types. This is (P4) with $C=C_1+1$.
+\end{proof}

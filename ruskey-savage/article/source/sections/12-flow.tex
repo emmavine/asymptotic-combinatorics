@@ -1,0 +1,323 @@
+\section{Restoring the degrees}\label{sec:flow}
+
+After the selection, the reserve has to supply the degrees $d=b-w\deg_G$ instead of $r$. We look for a weight $W$ with these degrees that is still spread, and that puts almost no weight on chords. The numbers $B_0=33$, $\zeta=q^{1/3}$ and the set $J$ of chords are those of Section~\ref{sec:selection}. Let $B_1=B_0+20=53$.
+
+\begin{theorem}[Flow after the selection]\label{thm:flow}
+There is a sequence $v_n\to0$ such that the following holds for $n$ large. Let selection data and a random pair $(G,\cT)$ with the properties \textup{(S1)}, \textup{(S2)}, \textup{(S3)} and \textup{(S6)} be given. With probability at least $1-v_n$ there is a weight $W$ on $R$ with
+\begin{equation}\label{eq:flow}
+\begin{gathered}
+  \deg_W=d=b-w\deg_G,\qquad W_e\ge n^{-B_1}\ (e\in R),\\
+  W_{uv}\le2q\,d_ud_v\ (uv\in R),\qquad W_{uv}\le\tfrac\delta{1000}\,d_ud_v\ (uv\in J).
+\end{gathered}
+\end{equation}
+\end{theorem}
+
+Why can we not apply Theorem~\ref{thm:choice}, which was made for this purpose? That theorem needs independent choices, and the error at a vertex must depend on few of them. Here the choices are correlated along entire trees, and a tree may be huge. The only information that we have are the concentration properties (S2), (S3) and (S6). They are statements about sets and lists \emph{fixed in advance}.
+
+\subsection{The idea}\label{subsec:flowidea}
+We treat the problem as a flow problem with capacities. Roughly, an edge $uv$ gets capacity $q\,d_ud_v$, and much less if it is a chord. If there is no solution, the cut criterion (Lemma~\ref{lem:cut}) gives a set $I$ whose excess of demand is larger than the total capacity $c[I]$ of the edges inside $I$:
+\[
+  \mathrm{ex}_d(I)>c[I].
+\]
+
+\emph{Suppose for a moment that $I$ was fixed before the selection.} Then we get a contradiction at once. By (S3), $\mathrm{ex}_d(I)$ is close to $\mathrm{ex}_r(I)$. Since $Y$ has degrees $r$, counting the ends of edges gives
+\[
+  \mathrm{ex}_r(I)=Y[I]-Y[V\setminus I],
+\]
+where $Y[A]$ is the weight of the edges with both ends in $A$. By (S6), applied to the edges inside $I$, $Y[I]$ is at most about $\sum Y_{uv}\ell_u\ell_v$, summed over the edges inside $I$ that are not in $J\cap\cB$. But $Y_{uv}\ell_u\ell_v=\frac{Y_{uv}}{r_ur_v}d_ud_v$ is much smaller than the capacity of $uv$, because the ratio of $Y$ is at most $q^{50}$. Hence $\mathrm{ex}_d(I)$ is at most a small multiple of $c[I]$, plus a small error, and $I$ is no obstruction.
+
+\emph{In reality $I$ depends on the selection.} We cannot apply (S3) and (S6) to all sets at once, since there are far too many of them. We show that $I$ is close to a member $A$ of a small family fixed in advance. ``Small'' means that the family has at most $\exp(n^{-300}\Theta)$ members, where the \emph{scale} $\Theta$ measures the size of the sets in question, whereas each of our tests fails with probability at most $\exp(-n^{-64}\Theta)$. The whole family can therefore be tested simultaneously.
+
+\emph{Where the contradiction comes from.} Replacing $I$ by $A$ causes errors. The dangerous vertices are those in $A\setminus I$, which carry a total demand $a_+=\sum_{v\in A\setminus I}d_v$. They reduce the excess of $I$ by $a_+$ compared to that of $A$. They also contribute edges to $A$, and the weight of these edges has to be paid for. We charge it to the vertices of $A\setminus I$ as in Figure~\ref{fig:half}. An edge between two such vertices is shared by its ends, each paying one half, while an edge from $A\setminus I$ to $A\cap I$ is charged entirely to its end in $A\setminus I$. We will see that the edges of the second kind have negligible weight. A vertex $v\in A\setminus I$ then pays only about $\frac12d_v$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+ \fill[blue!7,rounded corners=3pt] (-.7,-.5) rectangle (5.6,1.35);
+ \fill[gray!12,rounded corners=3pt] (5.8,-.5) rectangle (12.1,1.35);
+ \node at (2.45,1.05) {$A\setminus I$}; \node at (8.95,1.05) {$A\cap I$};
+ \draw[line width=1.1pt] (.8,0)--(4.0,0) (4.0,0)--(7.6,0);
+ \draw[gray,line width=.8pt] (7.6,0)--(10.8,0);
+ \foreach \x in {.8,7.6}{\node[ev] at (\x,0) {};} \foreach \x in {4.0,10.8}{\node[od] at (\x,0) {};}
+ \foreach \x/\t in {1.3/{1/2},3.5/{1/2},4.5/1,7.1/0,8.1/0,10.3/0}{\node at (\x,.32) {$\t$};}
+\end{tikzpicture}
+\caption{The fraction of the weight of an edge that is charged to each end. Only edges between $A\setminus I$ and $A\cap I$ are charged entirely to one end, and we will show that their total weight is small.}
+\label{fig:half}
+\end{figure}
+
+In short: passing from $A$ to $I$ lowers the excess by $a_+$, whereas the edges that are lost weigh only about $\frac12a_+$. It follows that $a_+$, the capacity inside $I$ and the weight outside $A$ are all at most a small fraction of $\Theta$. But the scale $\Theta$ will be defined so that their sum is comparable with $\Theta$. The factor $\frac12$, or any constant less than one, is what makes the argument work.
+
+\subsection{Notation}\label{subsec:flownotation}
+We write $\1_A$ for the indicator function of a set $A\subseteq V$. Recall from~\eqref{eq:hat} the function $\widehat A$, which exchanges $A$ and its complement on the odd vertices, and the number $\bd(A)$ of free edges on which $\widehat A$ changes. These are the free edges with both ends in $A$ or both ends outside $A$. Let $\partial^*A$ be the set of ends of these edges. Put
+\[
+  \En(A)=\En_Y(\widehat A)=Y[A]+Y[V\setminus A].
+\]
+Since $n^{-B_0}\le Y_e\le2$ we have $n^{-B_0}\bd(A)\le\En(A)\le2\bd(A)$. For a function $z$ with balance zero, the excess~\eqref{eq:excess} is $\mathrm{ex}_z(A)=\sum_v\sigma_vz_v\widehat A_v$.
+
+Let $P_{vu}=Y_{vu}/r_v$ be the walk of $Y$, and let $\mathring\ell_v=\ell_v-1$; this function has mean zero. Products of functions on $V$ are taken pointwise. For a set $\psi$, the value of $P\1_\psi$ at $v$ is thus the probability that a step from $v$ leads to $\psi$. We have
+\begin{equation}\label{eq:flowbasic}
+  10\delta\le d_v\le2,\qquad\ell_v\le\frac3q,\qquad P_{vu}\le q^{50}r_u\le2q^{50},\qquad
+  \log\E\exp\Bigl(\sum_va_v\mathring\ell_v\Bigr)\le\frac C{q^2}\sum_va_v^2
+\end{equation}
+for all real $a_v$. The first two bounds are part of~\eqref{eq:immediate}. For the last one, note that $\mathring\ell_v=-\frac w{r_v}(\deg_G(v)-\deg_x(v))$. By~\eqref{eq:rlarge} either $\mathring\ell_v=0$ always or $r_v\ge q$, and the bound follows from (S2).
+
+\subsection{What an obstruction looks like}\label{subsec:obstruction}
+To guarantee a floor for $W$, we set aside a small part $\alpha Y$ of the old reserve, where $\alpha=n^{-20}$. The remaining demands $\tilde d=d-\alpha r$ are to be satisfied with the capacities
+\begin{equation}\label{eq:capacities}
+  c_{uv}=\begin{cases}q\,d_ud_v&uv\in R\setminus J,\\\frac\delta{2000}\,d_ud_v&uv\in J.\end{cases}
+\end{equation}
+Since $\alpha r\le2n^{-20}$ and $d\ge10\delta$, we have $(1-o(1))d\le\tilde d\le d$. Suppose that this is impossible. By Lemma~\ref{lem:cut} there is a set $I$ with $\mathrm{ex}_{\tilde d}(I)>c[I]$, where $c[I]$ is the total capacity inside $I$. \emph{We choose $I$ such that $\mathrm{ex}_{\tilde d}(I)-c[I]$ is maximal.} We call $I$ an \emph{obstruction} and look for a contradiction.
+
+The first consequence is that a vertex of $I$ has very few neighbors in $I$, if they are weighted by their demand.
+
+\begin{lemma}[Local structure]\label{lem:local}
+Let $I$ be an obstruction. For every $v\in I$,
+\begin{equation}\label{eq:local}
+  \sum_{y\in I,\,vy\in R}d_y\le\frac1q+2,\qquad\text{and hence}\qquad P(\ell\1_I)_v\le q^{50}\Bigl(\frac1q+2\Bigr)=o(q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Removing $v$ from $I$ does not increase $\mathrm{ex}_{\tilde d}(I)-c[I]$. Therefore the capacity between $v$ and $I$ is at most $\tilde d_v\le d_v$. Since $J$ is a matching, all but at most one of these edges have capacity $q\,d_vd_y$. This gives the first bound; the exceptional neighbor has demand at most $2$. For the second bound, $P_{vy}\ell_y=\frac{Y_{vy}}{r_vr_y}d_y\le q^{50}d_y$.
+\end{proof}
+
+Let $A$ be any set. A vertex outside $A\cup\partial^*A$ has all its free neighbors in $A$. If it belongs to $I$, then almost all these neighbors are in $A\setminus I$, by Lemma~\ref{lem:local}. If there are not too many such vertices close to each other, then $A\setminus I$ must be much larger than their number. To prove this, we use the following fact about the cube: if centers are dispersed, then no vertex has to serve many of them. It will be used again in Section~\ref{sec:paths}.
+
+\begin{lemma}[Neighbors of dispersed centers]\label{lem:stars}
+Let $c>0$, $C\ge0$ and $H_C=\lceil8(C+2)\rceil+2$. For $n\ge n(c,C)$ the following holds. Let $E$ be a set of vertices with at most $n^C$ elements in every ball of radius $H_C$, and let every element of $E$ have at least $cn$ neighbors that are declared allowed. Then we can assign to every element of $E$ at least $cn/2$ of its allowed neighbors such that every vertex is assigned to fewer than $n^{1/8}$ elements of $E$. In particular, at least $\frac c2n^{7/8}|E|$ vertices are allowed neighbors of elements of $E$.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:stars}. In our situation the lemma gives the following estimate, which will be used twice.
+
+\begin{lemma}[Scattered vertices]\label{lem:scattered}
+Let $C\ge0$ and let $n$ be large. Let $I$ be an obstruction, let $A\subseteq V$, and let $E\subseteq I\setminus(A\cup\partial^*A)$ have at most $n^C$ vertices in every ball of radius $\lceil8(C+2)\rceil+2$. Then
+\[
+  |E|\le4n^{-7/8}|A\setminus I|\le4n^{-7/8}\delta^{-1}\sum_{v\in A\setminus I}d_v .
+\]
+\end{lemma}
+
+\begin{proof}
+Every vertex of $E$ has at least $n-1$ free neighbors, all in $A$. By~\eqref{eq:local} and $d\ge10\delta$, at most $(\frac1q+2)/(10\delta)$ of them are in $I$. Hence at least $n/2$ are in $A\setminus I$. Lemma~\ref{lem:stars} with $c=\frac12$ gives the first inequality, and the second one follows from $d\ge10\delta$.
+\end{proof}
+
+\subsection{The scale of an obstruction}\label{subsec:scale}
+We need a measure for the size of an obstruction. Its energy $\En(I)$ is not suitable: vertices with tiny demand can be added to $I$ or removed from it without much effect on the excess, but this may change $\En(I)$ a lot. So we allow for changing $I$, and pay for it according to the demand:
+\begin{equation}\label{eq:cost}
+  \mathrm{cost}(I)=\min_{X\subseteq V}\Bigl(\En(X)+\sum_{v\in I\triangle X}d_v\Bigr),
+\end{equation}
+where $\triangle$ denotes the symmetric difference. Let $X_*$ be a set that attains the minimum.
+
+\begin{lemma}[Obstructions are large]\label{lem:largecost}
+For $n$ large, every obstruction satisfies $\mathrm{cost}(I)>n^{300}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\mathrm{cost}(I)\le n^{300}$. Then $\bd(X_*)\le n^{B_0}\En(X_*)$ is polynomially bounded. By Proposition~\ref{prop:poincare}(ii), applied to $\widehat X_*$, there is a function with values in $\{0,1\}$ that is constant on every region and differs from $\widehat X_*$ in at most $302\,\bd(X_*)$ vertices. In case (b) its two values are equal, since otherwise $m\le302\,\bd(X_*)$, contrary to $m\ge2^{n/1000}$. Consequently there is a set $A$ with $\widehat A$ constant that differs from $X_*$ in polynomially many vertices. The set $A$ is one of the two parity classes. As $d\ge10\delta$, the number of vertices in $I\triangle X_*$ is polynomially bounded as well, and so is $|I\triangle A|$.
+
+Since $\widehat A$ is constant, $\partial^*A=\emptyset$. Lemma~\ref{lem:scattered} with $E=I\setminus A$ gives $|I\setminus A|\le4n^{-7/8}|A\setminus I|$. As demands lie between $5\delta$ and $2$, the total demand $\tilde d$ of $I\setminus A$ is at most $o(1)$ times that of $A\setminus I$. But $\mathrm{ex}_{\tilde d}(A)=0$ for a parity class, so $\mathrm{ex}_{\tilde d}(I)\le0$, contrary to $\mathrm{ex}_{\tilde d}(I)>c[I]\ge0$.
+\end{proof}
+
+Let $\Theta$ be the smallest power of two with $\Theta\ge\mathrm{cost}(I)$. Then $n^{300}<\Theta\le2N$, since $\mathrm{cost}(I)\le\En(I)\le N$, and there are only $O(n)$ possible \emph{scales} $\Theta$.
+
+The next lemma is pure computation. It says what we have to know about a set $A$ that replaces $I$. We write
+\[
+  a_+=\sum_{v\in A\setminus I}d_v,\qquad a_-=\sum_{v\in I\setminus A}d_v .
+\]
+
+\begin{lemma}[Three estimates are sufficient]\label{lem:three}
+Suppose that $\tilde d\ge0.99\,d$. Let $I$ be an obstruction of scale $\Theta$. Then there is no set $A$ with
+\begin{align}
+  \mathrm{ex}_{\tilde d}(A)&\le Y[A]-Y[V\setminus A]+0.01\,\Theta,\label{eq:three1}\\
+  a_-&\le0.01(\Theta+a_+),\label{eq:three2}\\
+  Y[A]&\le\tfrac12a_++0.01(\Theta+a_++c[I]).\label{eq:three3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Suppose there is such a set. Passing from $A$ to $I$ we lose the demand $\tilde d$ of $A\setminus I$ and gain that of $I\setminus A$. Hence
+\begin{align*}
+  c[I]<\mathrm{ex}_{\tilde d}(I)&\le\mathrm{ex}_{\tilde d}(A)-0.99\,a_++a_-\\
+  &\le-Y[V\setminus A]-0.47\,a_++0.03\,\Theta+0.01\,c[I].
+\end{align*}
+Here $-a_+$ from the change of the excess has met only $+\frac12a_+$ from~\eqref{eq:three3}. We obtain
+\[
+  0.99\,c[I]+Y[V\setminus A]+0.47\,a_+\le0.03\,\Theta .
+\]
+On the other hand, $A$ is a candidate for the minimum in~\eqref{eq:cost}, and with~\eqref{eq:three2} and~\eqref{eq:three3}
+\[
+  \mathrm{cost}(I)\le\En(A)+a_++a_-\le Y[V\setminus A]+1.52\,a_++0.01\,c[I]+0.02\,\Theta .
+\]
+By the previous inequality the first three terms are at most $\frac{1.52}{0.47}\cdot0.03\,\Theta<0.1\,\Theta$. So $\mathrm{cost}(I)\le0.12\,\Theta$, while $\mathrm{cost}(I)>\frac12\Theta$ by the choice of $\Theta$.
+\end{proof}
+
+\subsection{A small family of representatives}\label{subsec:representatives}
+We now construct the family from which $A$ will be taken, without using the selection. By Lemma~\ref{lem:local}, $P(\ell\1_I)_v$ is tiny for $v\in I$. This suggests recovering $I$ from the function $P(\ell\1_I)$: put $v$ into $A$ if this function is small at $v$. We therefore need approximations of $P(\ell\1_I)$ that can be chosen from a short list.
+
+Here the regularizing effect of the walk helps. Let $\Pi$ be the orthogonal projection, for $\ip\cdot\cdot_r$, onto the span of the eigenvectors of $P$ whose eigenvalues have absolute value at least $q^4$. Since $P$ is self-adjoint with norm at most one,
+\begin{equation}\label{eq:projection}
+  \norm{(1-\Pi)f}_r^2\le2\En_Y(f),\qquad\norm{P(1-\Pi)g}_r\le q^4\norm g_r .
+\end{equation}
+Indeed, on the removed part the eigenvalues $\lambda$ satisfy $1-\lambda\ge\frac12$. Thus a function of small energy is well approximated by its image under $\Pi$, and the images under $\Pi$ are easy to describe approximately, because $P$ disperses quickly.
+
+We apply this idea twice: a single approximation is not precise enough. The first approximation is a set $\psi$ close to $X_*$, and hence to $I$. It differs from $I$ by a set of demand $O(\Theta/q)$, which is larger than $\Theta$, so that the errors are too large for Lemma~\ref{lem:three}. But we have the exact identity
+\begin{equation}\label{eq:identity}
+  P(\ell\1_I)=P\1_\psi+P(\mathring\ell\1_\psi)+P\bigl(\ell(\1_I-\1_\psi)\bigr).
+\end{equation}
+The first term is known once $\psi$ is known, and the second one is small by concentration, since $\psi$ comes from a fixed family. The third term still depends on $I$, but the function $g=\ell(\1_I-\1_\psi)$ is bounded in $\ip\cdot\cdot_r$, and we approximate $P\Pi g$ by a function $w_0$ from a second list. Then $P\1_\psi+w_0$ is a good approximation of $P(\ell\1_I)$.
+
+\begin{lemma}[Representatives]\label{lem:representatives}
+For $n$ large and every $\Theta\ge1$ there are families $\cF_\Theta$ of subsets of $V$ and $\cW_\Theta$ of functions on $V$, which do not depend on the selection, with at most $4\exp(n^{-300}\Theta)$ members each, such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every $\psi\in\cF_\Theta$ satisfies $\En(\psi)\le21\Theta$. For every $X\subseteq V$ with $\En(X)\le \Theta$ there is a $\psi\in\cF_\Theta$ with $\sum_{v\in X\triangle\psi}r_v\le20\,\En(X)$;
+\item every $w_0\in\cW_\Theta$ satisfies $\norm{w_0}_r\le2n^2\sqrt \Theta$. For every function $g$ with $\norm g_r\le n^2\sqrt \Theta$ there is a $w_0\in\cW_\Theta$ with $\norm{P\Pi g-w_0}_\infty\le\frac q8$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\step{Point values of $\Pi f$}
+We show that for every fixed $p_1\ge10$ and all $f$, $v$,
+\begin{equation}\label{eq:pointvalues}
+  |(\Pi f)_v|\le n^{-p_1/4}\norm f_r .
+\end{equation}
+On the image of $\Pi$ we can divide by the eigenvalues, so $\Pi f=P^jg$ with $\norm g_r\le q^{-4j}\norm f_r$. By the Cauchy--Schwarz inequality,
+\[
+  |(P^jg)_v|^2\le\norm g_r^2\sum_y\frac{((P^j)_{vy})^2}{r_y}\le q^{-8j}\,\frac{\max_y(P^j)_{vy}}{10\delta}\,\norm f_r^2 .
+\]
+Recall $q>\frac12n^{-\kappa}$, $\kappa=10^{-5}$, and the number $j(a,p)$ of~\eqref{eq:jap}. Since $P_{vu}\le2n^{-50\kappa}$, Lemma~\ref{lem:dispersion} with $j=j(50\kappa,p_1)$ gives $\max_y(P^j)_{vy}\le n^{-p_1}$. From $8\kappa j\le\frac{16(p_1+1)}{50}+8\kappa\le\frac{p_1+1}3+1$ we get $q^{-8j}=O(n^{(p_1+1)/3+1})$. As $\delta^{-1}=n^{6/1000}$, the product is at most $n^{-p_1/2}$ for $n$ large. This proves~\eqref{eq:pointvalues}. The same bound holds for $P\Pi$, since $P$ takes averages.
+
+\step{A greedy approximation}
+Let $\mathsf L$ be a linear operator with $|(\mathsf Lf)_v|\le\lambda_1\norm f_r$ for all $f$ and $v$. We claim that there is a list of at most $\exp((n+2)R_0^2\lambda_1^2/\eps_1^2)$ functions $f_0$, with $\norm{f_0}_r\le2R_0$, such that for every $f$ with $\norm f_r\le R_0$ some $f_0$ from the list satisfies $\norm{\mathsf Lf-\mathsf Lf_0}_\infty\le\eps_1$. Write $(\mathsf Lf)_v=\ip{t_v}f_r$, so that $\norm{t_v}_r\le\lambda_1$. Start with $f_0=0$ and, as long as $|\ip{t_v}{f-f_0}_r|>\eps_1$ for some $v$, add $\pm(\eps_1/\lambda_1^2)t_v$ to $f_0$, with the sign of the error. This reduces $\norm{f-f_0}_r^2$ by at least $\eps_1^2/\lambda_1^2$, so there are at most $R_0^2\lambda_1^2/\eps_1^2$ corrections. Each of them is described by a sign and a vertex, which gives $2^{n+1}$ possibilities, and the claim follows. In both applications below the exponent $(n+2)R_0^2\lambda_1^2/\eps_1^2$ is at most $n^{-300}\Theta$, if the constant $p_1$ in $\lambda_1=n^{-p_1/4}$ is large enough.
+
+\step{The second family}
+Apply the claim to $\mathsf L=P\Pi$ with $R_0=n^2\sqrt \Theta$ and $\eps_1=\frac q8$, and take $w_0=P\Pi f_0$.
+
+\step{The first family}
+Let $\En(X)\le \Theta$. By Proposition~\ref{prop:poincare}(ii), $\widehat X$ differs from a function $g_0$ with values in $\{0,1\}$, constant on every region, in at most $302\,\bd(X)\le n^{B_0+2}\Theta$ vertices. Apply the claim to $\mathsf L=\Pi$ and the function $\widehat X-g_0$, with $R_0=n^{B_0+5}\sqrt \Theta$ and $\eps_1=\frac18$, and add the exact function $\Pi g_0$, for which there are at most four possibilities. This gives an approximation of $\Pi\widehat X$ up to $\frac18$, whose values we round to $0$ or $1$ at the threshold $\frac12$. Let $\psi$ be the set for which $\widehat\psi$ is the result. If $\widehat\psi$ and $\widehat X$ differ at $v$, then $|((1-\Pi)\widehat X)_v|\ge\frac38$, and hence by~\eqref{eq:projection}
+\[
+  \sum_{v\in X\triangle\psi}r_v\le\frac{64}9\cdot2\,\En(X)\le20\,\En(X).
+\]
+Changing an indicator function on a set of vertices changes its energy by at most the sum of $r$ over this set. Therefore $\En(\psi)\le21\Theta$, and we can remove from the list all sets that violate this bound.
+\end{proof}
+
+For $\psi\in\cF_\Theta$ and $w_0\in\cW_\Theta$ define the \emph{representative}
+\begin{equation}\label{eq:representative}
+  A=A(\psi,w_0)=\{v\in V:(P\1_\psi)_v+(w_0)_v\le q\}.
+\end{equation}
+
+\begin{lemma}\label{lem:Aenergy}
+For $n$ large, $\En(A)\le n^8\Theta$ and $\bd(A),\bd(\psi)\le n^{B_0+8}\Theta$.
+\end{lemma}
+
+\begin{proof}
+On $\psi\setminus A$ we have $P\1_\psi>\frac q2$ or $|w_0|>\frac q2$. On $A\setminus\psi$ the sum $P\1_\psi+w_0$ is at most $q\le\frac14$, and hence $1-P\1_\psi\ge\frac12$ or $|w_0|\ge\frac14$. Moreover $\sum_{v\in\psi}r_v(P\1_\psi)_v=2Y[\psi]$ and $\sum_{v\notin\psi}r_v(P(1-\1_\psi))_v=2Y[V\setminus\psi]$. By Markov's inequality,
+\[
+  \sum_{v\in A\triangle\psi}r_v\le C\Bigl(\frac{\En(\psi)}q+\frac{\norm{w_0}_r^2}{q^2}\Bigr)\le n^7\Theta .
+\]
+As before, $\En(A)$ and $\En(\psi)$ differ by at most this amount. The last assertion follows from $\bd(\cdot)\le n^{B_0}\En(\cdot)$.
+\end{proof}
+
+\subsection{Testing the family}\label{subsec:cuttests}
+We can now test all representatives at once. Put $e_\Theta=n^{-10}\Theta$, and let
+\[
+  \Xi=\{v\in V:|(P\mathring\ell)_v|>\tfrac q8\}.
+\]
+These are the vertices for which the average of $\ell$ over the neighbors is not close to one.
+
+\begin{lemma}[Tests]\label{lem:cuttests}
+With probability $1-o(1)$, every ball of radius $50$ contains at most $n^4$ vertices of $\Xi$, and the following holds for all scales $\Theta>n^{300}$, all $\psi\in\cF_\Theta$, $w_0\in\cW_\Theta$, and $A=A(\psi,w_0)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|\mathrm{ex}_{\tilde d}(A)-\mathrm{ex}_r(A)|\le2e_\Theta$;
+\item in all but at most $e_\Theta$ vertices of $\partial^*A\cup\partial^*\psi$ we have $|P(\mathring\ell\1_\psi)|\le\tfrac q8$ and $|P\mathring\ell|\le\tfrac q8$;
+\item if $\widetilde Y$ denotes the weight with $\widetilde Y_{uv}=Y_{uv}\ell_u\ell_v$ for $uv\in R\setminus(J\cap\cB)$ and $\widetilde Y_{uv}=0$ for $uv\in J\cap\cB$, then
+\begin{equation}\label{eq:Tlower}
+  \widetilde Y[A]\ge(1-C\zeta)Y[A]-e_\Theta .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+There are at most $16\exp(2n^{-300}\Theta)$ pairs $(\psi,w_0)$ for a given $\Theta$. We show that for fixed $\Theta,\psi,w_0$ each of the assertions (i)--(iii) fails with probability at most $\exp(-n^{-64}\Theta)$, up to a factor $O(n)$. Since $\Theta>n^{300}$, the sum over all pairs and all scales then tends to zero.
+
+\step{Averages over neighbors}
+Let $\phi$ be a deterministic function with values in $[-1,1]$, and consider $l$ given vertices with pairwise distances at least three. The probability that $|P(\mathring\ell\phi)|>\tfrac q8$ at all these vertices is at most
+\begin{equation}\label{eq:rowtail}
+  \exp(-c\,l\,q^{-46}).
+\end{equation}
+Indeed, the neighborhoods of these vertices are disjoint. For any choice of signs, the signed sum of the $l$ values $P(\mathring\ell\phi)$ is a linear combination of the $\mathring\ell_u$ whose squared coefficients add up to at most $2lq^{50}$. By~\eqref{eq:flowbasic}, it exceeds $\frac18lq$ with probability at most $\exp(-c'lq^{-46})$. The number $2^l$ of signs is absorbed, because $q^{-46}$ is a positive power of $n$.
+
+Suppose now that $|P(\mathring\ell\phi)|>\tfrac q8$ at $M_0\ge n^3$ vertices of a set with at most $M_0n^{C}$ elements. Among these $M_0$ vertices we find $l=\lceil M_0/(n^2+1)\rceil$ with pairwise distances at least three, which can be chosen in at most $\exp(O(l\log n))$ ways. By~\eqref{eq:rowtail} such an event therefore has probability at most $\exp(-M_0/n^2)$ for $n$ large.
+
+With $\phi=1$ and $M_0=n^4$ this gives the claim on balls. With $\phi=\1_\psi$ and $\phi=1$, with $M_0=\frac12e_\Theta$ and the at most $4n^{B_0+8}\Theta$ vertices of $\partial^*A\cup\partial^*\psi$, it gives (ii), with failure probability at most $\exp(-n^{-13}\Theta)$.
+
+\step{The excess}
+By (S3) and Lemma~\ref{lem:Aenergy}, the event $|\mathrm{ex}_d(A)-\mathrm{ex}_r(A)|>e_\Theta$ has probability at most
+\[
+  2\exp\bigl(-c\,e_\Theta^2/\bd(A)\bigr)\le2\exp\bigl(-c\,n^{-20-B_0-8}\Theta\bigr),
+\]
+and $20+B_0+8=61$. Moreover $\mathrm{ex}_{\tilde d}=\mathrm{ex}_d-\alpha\,\mathrm{ex}_r$, and $\alpha|\mathrm{ex}_r(A)|\le n^{-20}\En(A)\le n^{-12}\Theta\le e_\Theta$, which proves (i).
+
+\step{The lists}
+The free edges inside $A$ of a fixed direction form a matching with at most $\bd(A)$ edges, which does not depend on the selection. Apply (S6) to it with $y_e=\frac12Y_e\le1$ and $z=e_\Theta/(2n)$. It fails with probability at most $C\exp(-cq^4e_\Theta^2/(4n^2\bd(A)))$, and the exponent is at least $n^{-64}\Theta$. Summing over the $n$ directions and multiplying by two gives (iii).
+\end{proof}
+
+\subsection{Comparing an obstruction with its representative}\label{subsec:compare}
+From now on we fix a state of the selection for which all assertions of Lemma~\ref{lem:cuttests} hold. We suppose that there is an obstruction $I$, let $\Theta$ be its scale, and choose its representative as follows.
+
+By~\eqref{eq:cost}, $\En(X_*)\le \Theta$. Let $\psi\in\cF_\Theta$ be the set that Lemma~\ref{lem:representatives}(i) provides for $X_*$. Since $d\le\frac3qr$,
+\[
+  \sum_{v\in I\triangle\psi}d_v\le\sum_{v\in I\triangle X_*}d_v+\frac{60}q\En(X_*)\le\frac{60}q\Theta .
+\]
+Let $g=\ell(\1_I-\1_\psi)$. Then $\norm g_r^2=\sum_{v\in I\triangle\psi}\ell_vd_v\le\frac3q\cdot\frac{60}q\Theta=\frac{180}{q^2}\Theta\le n^4\Theta$. Let $w_0\in\cW_\Theta$ be the function that Lemma~\ref{lem:representatives}(ii) provides for $g$, and let $A=A(\psi,w_0)$. It remains to verify the three estimates of Lemma~\ref{lem:three}. The first one,~\eqref{eq:three1}, is Lemma~\ref{lem:cuttests}(i), because $\mathrm{ex}_r(A)=Y[A]-Y[V\setminus A]$.
+
+In the next lemma two kinds of vertices are excluded: a small set $E_1$, which collects all errors that we can bound, and those vertices of $\Xi$ that do not lie in $\partial^*A$. The latter are scattered and will be treated by Lemma~\ref{lem:scattered}.
+
+\begin{lemma}[The approximation works]\label{lem:approximation}
+There is a set $E_1$ of vertices with $\sum_{v\in E_1}r_v=O(q^4\Theta)$ such that, for all $v\notin E_1\cup(\Xi\setminus\partial^*A)$,
+\begin{equation}\label{eq:approximation}
+  \bigl|P(\ell\1_I)_v-(P\1_\psi+w_0)_v\bigr|\le\frac q2 .
+\end{equation}
+For such a vertex, $v\in I$ implies $v\in A$, and $v\in A$ implies $P(\ell\1_I)_v\le2q$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:identity}, the difference in~\eqref{eq:approximation} is the sum of $P(\mathring\ell\1_\psi)$, of $P\Pi g-w_0$ and of $P(1-\Pi)g$. The second term is at most $\frac q8$ in absolute value. By~\eqref{eq:projection} the third one exceeds $\frac q4$ only on a set $E_0$ with
+\[
+  \sum_{v\in E_0}r_v\le\frac{16}{q^2}\cdot q^8\norm g_r^2\le\frac{16}{q^2}\cdot q^8\cdot\frac{180}{q^2}\Theta=O(q^4\Theta).
+\]
+Let $E_1$ be the union of $E_0$ and of the set of all exceptions in Lemma~\ref{lem:cuttests}(ii). There are at most $e_\Theta$ exceptions, so $E_1$ has the required size. It remains to consider the vertices $v$ with $|P(\mathring\ell\1_\psi)_v|>\frac q8$ that are not in $\Xi\setminus\partial^*A$. We claim that each of them is an exception, and hence in $E_1$. If $v\in\partial^*\psi$, this is clear. If $v\notin\partial^*\psi$, then the free neighbors of $v$ are all in $\psi$ or all outside $\psi$, so $P(\mathring\ell\1_\psi)_v$ is either $(P\mathring\ell)_v$ or zero. Hence $|(P\mathring\ell)_v|>\frac q8$, that is, $v\in\Xi$. By assumption $v\in\partial^*A$, and again $v$ is an exception. This proves~\eqref{eq:approximation}.
+
+If $v\in I$, then $P(\ell\1_I)_v=o(q)$ by~\eqref{eq:local}, so $(P\1_\psi+w_0)_v\le q$ and $v\in A$. If $v\in A$, then $P(\ell\1_I)_v\le q+\frac q2$.
+\end{proof}
+
+\begin{lemma}[$I$ is almost contained in $A$]\label{lem:almostincluded}
+We have $a_-=o(\Theta+a_+)$. In particular~\eqref{eq:three2} holds for $n$ large.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:approximation}, $I\setminus A$ is contained in $E_1\cup(\Xi\setminus\partial^*A)$. As $d\le\frac3qr$, the vertices of $E_1$ have total demand $O(q^3\Theta)=o(\Theta)$. The set $E=(I\setminus A)\cap(\Xi\setminus\partial^*A)$ has at most $n^4$ vertices in every ball of radius $50=\lceil8(4+2)\rceil+2$. By Lemma~\ref{lem:scattered}, $|E|\le4n^{-7/8}\delta^{-1}a_+$, and its demand is at most $2|E|=o(1)a_+$.
+\end{proof}
+
+\begin{lemma}[Half of the demand]\label{lem:half}
+We have $Y[A]\le\bigl(\frac12+o(1)\bigr)a_++o(\Theta+c[I])$. In particular~\eqref{eq:three3} holds for $n$ large.
+\end{lemma}
+
+\begin{proof}
+Remove the vertices of $A\setminus I$ from $A$, and compute how much of the weight $\widetilde Y$ is lost. An edge between two vertices of $A\setminus I$ is charged to each end with one half, and an edge between $A\setminus I$ and $A\cap I$ is charged entirely to its end in $A\setminus I$ (Figure~\ref{fig:half}). Since $\widetilde Y_{uv}\le Y_{uv}\ell_u\ell_v$, and $\sum_{u\in F}Y_{vu}\ell_v\ell_u=d_vP(\ell\1_F)_v$ for every set $F$, we get
+\begin{equation}\label{eq:half}
+  \widetilde Y[A]-\widetilde Y[A\cap I]\le\frac12\sum_{v\in A\setminus I}d_v\bigl(P(\ell\1_A)_v+P(\ell\1_{A\cap I})_v\bigr).
+\end{equation}
+Only vertices of $\partial^*A$ contribute to this sum, because a vertex of $A$ with a free neighbor in $A$ lies in $\partial^*A$. For $v\in(A\cap\partial^*A)\setminus E_1$ we have
+\[
+  P(\ell\1_A)_v\le(P\ell)_v\le1+\tfrac q8,\qquad P(\ell\1_{A\cap I})_v\le P(\ell\1_I)_v\le2q .
+\]
+The first bound holds because the vertices of $\partial^*A$ with $|P\mathring\ell|>\tfrac q8$ are exceptions, all of which belong to $E_1$, and the second one is Lemma~\ref{lem:approximation}. These vertices therefore contribute at most $(\frac12+o(1))a_+$. The vertices of $E_1$ contribute at most $\frac12\cdot\frac6q\sum_{v\in E_1}d_v\le\frac3q\cdot\frac3q\cdot O(q^4\Theta)=o(\Theta)$. Hence
+\[
+  \widetilde Y[A]-\widetilde Y[A\cap I]\le\bigl(\tfrac12+o(1)\bigr)a_++o(\Theta).
+\]
+
+It remains to bound $\widetilde Y[A\cap I]$. On an edge outside $J$ we have $\widetilde Y_{uv}\le q^{50}d_ud_v=q^{49}c_{uv}$. On an edge of $J$ either $\widetilde Y_{uv}=0$, or $uv\notin\cB$, and then $\widetilde Y_{uv}\le n^{-1/2}d_ud_v=2000\,n^{-1/2}\delta^{-1}c_{uv}$ by (D3). Thus $\widetilde Y[A\cap I]=o(1)c[I]$. The lemma follows, because $(1-C\zeta)Y[A]-e_\Theta\le \widetilde Y[A]$ by~\eqref{eq:Tlower}, and $\zeta\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flow}]
+Consider a state for which the assertions of Lemma~\ref{lem:cuttests} hold; this has probability $1-o(1)$. If there were an obstruction, then the set $A$ would satisfy the three estimates of Lemma~\ref{lem:three}, which is impossible. Hence there is a weight with degrees $\tilde d$ that respects the capacities~\eqref{eq:capacities}. We add $\alpha Y$ and obtain $W$ with degrees $d$. It satisfies $W_e\ge n^{-20}n^{-B_0}=n^{-B_1}$. Finally $\alpha Y_{uv}\le2n^{-20}\le n^{-20}\delta^{-2}d_ud_v$, which is at most $\frac\delta{2000}d_ud_v$ and at most $q\,d_ud_v$. Together with~\eqref{eq:capacities} this gives the upper bounds in~\eqref{eq:flow}.
+\end{proof}

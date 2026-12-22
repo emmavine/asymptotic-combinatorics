@@ -1,0 +1,79 @@
+% !TEX program = pdflatex
+% Build: pdflatex main ; bibtex main ; pdflatex main ; pdflatex main
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+\input{lean-names}
+
+% Reproducible output: no date and no file identifier in the PDF.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+
+\hypersetup{pdftitle={Every matching of a high-dimensional hypercube extends to a Hamilton cycle},pdfauthor={Emma Vine}}
+
+\begin{document}
+
+\title[Matchings in high-dimensional hypercubes]{Every matching of a high-dimensional hypercube\\ extends to a Hamilton cycle}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+
+\subjclass[2020]{Primary 05C45; Secondary 05C70, 05D40, 05C38}
+\keywords{Hypercube, matching, Hamilton cycle, Gray code, Ruskey--Savage conjecture}
+
+\begin{abstract}
+Ruskey and Savage asked in 1993 whether every matching of the $n$-dimensional hypercube $Q_n$, $n\ge2$, is contained in a Hamilton cycle. We prove this for all sufficiently large $n$. We give no explicit threshold, so finitely many dimensions remain undecided. After making the matching maximal, we supply the missing degrees in two ways: by a forest, whose edges are selected at random, and by a fractional weight that is spread thinly over the edges outside the matching and absorbs the errors. A linear program splits the degrees between the two. Its dual solution orders the vertices so that a cycle of selected edges requires a rare event at its highest and another one at its lowest rank, and we can prevent almost all such pairs of events without changing the probability of any edge. We then join the resulting paths into cycles that all meet one connected system of squares, and merge the cycles by exchanging opposite sides of these squares.
+The proof has also been formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+% No author line: the short title is used in the head of all pages.
+\markboth{\MakeUppercase{Matchings in high-dimensional hypercubes}}{\MakeUppercase{Matchings in high-dimensional hypercubes}}
+
+\setcounter{tocdepth}{1}
+{\footnotesize\tableofcontents}
+
+\input{sections/01-introduction}
+\input{sections/02-overview}
+\input{sections/03-cases}
+\input{sections/04-tools}
+
+\part*{Part I. From the matching to disjoint paths}
+\input{sections/05-reserve}
+\input{sections/06-ordering}
+\input{sections/07-grid}
+\input{sections/08-selection}
+\input{sections/09-tree}
+\input{sections/10-ranks}
+\input{sections/11-selection-proof}
+\input{sections/12-flow}
+\input{sections/13-paths}
+\input{sections/14-crossing}
+
+\part*{Part II. From disjoint paths to one cycle}
+\input{sections/15-levels}
+\input{sections/16-circuits}
+\input{sections/17-landmarks}
+\input{sections/18-merging}
+
+\part*{Part III. Matchings that nearly fill a direction}
+\input{sections/19-nearly-full-direction}
+
+\part*{Complements}
+\input{sections/20-formal}
+\input{sections/21-remarks}
+
+\appendix
+\input{sections/A-tools}
+\input{sections/B-constants}
+\input{sections/C-two-edges}
+\input{sections/D-lean-guide}
+
+\input{sections/list-of-notation}
+
+% Declarations and references are not listed in the table of contents.
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

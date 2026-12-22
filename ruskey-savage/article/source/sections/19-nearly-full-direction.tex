@@ -1,0 +1,205 @@
+\section{A nearly full direction}\label{sec:nearlyfull}
+
+In this section we prove Theorem~\ref{thm:nearlyfull}: a maximal matching $M$ of $Q_n$ is contained in a Hamilton cycle if some direction has fewer than $2^{n/1000}$ free edges and $n$ is large. From the rest of the paper the proof only uses the basic notation of Section~\ref{sec:cases} and the elementary edge bound of Lemma~\ref{lem:iso}. It also uses Hall's theorem and the following theorem of Fink on perfect matchings. Letters have a new meaning in this section.
+
+\begin{theorem}[Fink~\cite{Fin07}]\label{thm:fink}
+Let $d\ge2$, and let $\mathcal M$ be a partition of the vertex set of $Q_d$ into pairs, which need not be edges. Then there is a perfect matching $\mathcal R$ of $Q_d$ such that $\mathcal M\cup\mathcal R$ is a Hamilton cycle of the complete graph on the vertices of $Q_d$.
+\end{theorem}
+
+Let $s$ be a direction with $m<2^{n/1000}$ free edges. We call the edges of direction $s$ \emph{vertical} and all others horizontal. The two \emph{floors} are the half-cubes $\{x:x_s=0\}$ and $\{x:x_s=1\}$.
+
+\emph{The idea.} Outside a small set $T$, all vertical edges belong to $M$. We divide the two floors into subcubes, using complementary sets of directions. Then every subcube of the lower floor is joined to every subcube of the upper floor by a vertical edge, and almost all these edges belong to $M$. Near $T$ we complete $M$ by hand to a set of paths that all leave the region around $T$. In each of the remaining subcubes we apply Fink's theorem, and this joins everything into one cycle. The only difficulty is to avoid cycles that stay inside $T$, where $M$ can be arbitrary. For this purpose we order the pieces of $M$ inside $T$ and only allow connections that go down in this order.
+
+\subsection{The small set and the subcubes}\label{subsec:nfsetup}
+Let $D$ be the set of the $2m$ ends of the free vertical edges. Divide the directions other than $s$ into two sets $J_0,J_1$ with $a_j=|J_j|\ge\frac n2-2$. We divide the floor $\{x_s=j\}$ into \emph{fibers}, the subcubes whose directions are $J_j$. The \emph{label} of a fiber in this floor is the common value of its coordinates in $J_{1-j}$.
+
+For $j=0,1$ let $\Lambda_j\subseteq\{0,1\}^{J_{1-j}}$ be a connected set, in the cube with directions $J_{1-j}$, that contains the restrictions to $J_{1-j}$ of all points of $D$, in both floors. The union of a shortest path from each of these restrictions to $0$ is such a set, and we can thus achieve $|\Lambda_j|\le L:=2m(n+1)$. Let
+\[
+  W_j=\{x:x|_{J_{1-j}}\in\Lambda_j\},\qquad X_j=W_j\cap\{x_s=j\},\qquad X=X_0\cup X_1,\qquad T=W_0\cap W_1 .
+\]
+Then $X_j$ consists of entire fibers of the floor $j$, and $D\subseteq T\subseteq X$ (Figure~\ref{fig:nearlyfull}). The membership in $W_j$ does not depend on the coordinate $x_s$. The size of $T$ is
+\[
+  |T|=2|\Lambda_0||\Lambda_1|\le2L^2 .
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \s/\n in {0/{floor $x_s=0$},6/{floor $x_s=1$}}{
+ \begin{scope}[xshift=\s cm]
+ \ifnum\s=0 \fill[blue!10] (0,.9) rectangle (3.6,1.6);\fi
+ \ifnum\s=6 \fill[blue!10] (1.3,0) rectangle (2.0,2.7);\fi
+ \fill[red!25] (1.3,.9) rectangle (2.0,1.6);
+ \draw (0,0) rectangle (3.6,2.7);
+ \ifnum\s=0 \foreach \y in {.3,.6,.9,1.2,1.6,1.9,2.2,2.45}{\draw[gray!60] (0,\y)--(3.6,\y);}\fi
+ \ifnum\s=6 \foreach \x in {.35,.7,1.0,1.3,1.65,2.0,2.4,2.8,3.2}{\draw[gray!60] (\x,0)--(\x,2.7);}\fi
+ \draw (1.3,.9) rectangle (2.0,1.6);
+ \node at (1.65,1.25) {$T$}; \node at (1.8,-.35) {\n};
+ \end{scope}}
+\node[left] at (0,1.25) {$X_0$}; \node[above] at (7.65,2.7) {$X_1$};
+\draw[arr] (.2,-.8)--(1.4,-.8) node[right]{$J_0$}; \draw[arr] (-.9,.2)--(-.9,1.4) node[above]{$J_1$};
+\end{tikzpicture}
+\caption{The two floors, with the coordinates in $J_0$ drawn horizontally and those in $J_1$ vertically. The fibers are horizontal lines in the lower floor and vertical lines in the upper floor. The sets $X_0$ and $X_1$ consist of few fibers. They overlap, seen from above, in the small set $T$, which contains all free vertical edges.}
+\label{fig:nearlyfull}
+\end{figure}
+
+\begin{lemma}\label{lem:nfgeometry}
+The sets $T$ and $X$ have the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every matching edge that meets $T$ is contained in $T$.
+\item If $x\in X\setminus T$, then $xx^s\in M$ and $x^s\notin X$.
+\item The complement of $X$ is a union of entire fibers, and all its vertices are matched vertically.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A vertex outside $D$ is matched vertically, while a covered vertex $x\in D$ is matched horizontally. Its partner is then matched horizontally as well, and therefore belongs to $D\subseteq T$. This proves (i), since $T$ contains $D$ and is invariant under $x\mapsto x^s$. For (ii), let $x\in X_j\setminus T$. Then $x\notin W_{1-j}$, so $x\notin D$ and $xx^s\in M$. The vertex $x^s$ lies in the other floor and is not in $W_{1-j}$, so it is not in $X$. Part (iii) is clear, since $D\subseteq X$.
+\end{proof}
+
+\subsection{It suffices to deal with $X$}\label{subsec:nfreduction}
+
+\begin{lemma}\label{lem:nfclose}
+Let $Z$ be a set of free edges with both ends in $X$. Suppose that every vertex of $X$ has degree two in $F=M\cup Z$, and that no component of $F$ is contained in $X$. Then $M$ is contained in a Hamilton cycle.
+\end{lemma}
+
+\begin{proof}
+Outside $X$ all vertices have degree one in $F$, and their edges are vertical. Choose a perfect matching $\mathcal R_A$ of every fiber $A$ outside $X$, by edges of $A$. Then $F$ together with all $\mathcal R_A$ is a union of disjoint cycles that covers all vertices.
+
+We modify the matchings $\mathcal R_A$, one fiber after the other. Remove $\mathcal R_A$. The vertices of $A$ now have degree one, and all others have degree two. The components that meet $A$ are therefore paths, their ends are precisely the vertices of $A$, and they define a partition $\mathcal M_A$ of $A$ into pairs. The dimension of $A$ is at least $\frac n2-2\ge2$. By Theorem~\ref{thm:fink} there is a perfect matching $\mathcal R_A'$ of the cube $A$ such that $\mathcal M_A\cup\mathcal R_A'$ is a single cycle through $A$. Replace $\mathcal R_A$ by $\mathcal R_A'$. Now all vertices of $A$ lie on the same cycle. Vertices that were on the same cycle before are still on the same cycle. When all fibers have been treated, each of them is thus contained in a single cycle.
+
+Let $A$ be a fiber of the floor $1$ with label $\lambda\notin\Lambda_1$, and $A'$ a fiber of the floor $0$ with label $\lambda'\notin\Lambda_0$. Consider the vertical edge between the points with coordinates $\lambda$ in $J_0$ and $\lambda'$ in $J_1$. Its ends are outside $X$, so it belongs to $M$, and it joins $A$ to $A'$. For $n$ large $|\Lambda_j|\le L<2^{a_{1-j}}$, so there are such fibers in both floors. Hence all fibers outside $X$ are contained in one cycle. A vertex of $X$ lies on this cycle too, because its component in $F$ contains a vertex outside $X$. There is thus only one cycle.
+\end{proof}
+
+If $m=0$, then $X=\emptyset$, and Lemma~\ref{lem:nfclose} with $Z=\emptyset$ proves Theorem~\ref{thm:nearlyfull}. We may therefore assume $m\ge1$. It remains to find the set $Z$. Every vertex of $X\setminus T$ has its vertical matching edge, which leaves $X$. Consequently a component of $M\cup Z$ inside $X$ is contained in $T$.
+
+\subsection{Balancing the two floors}\label{subsec:nfbalance}
+Except for a few vertical edges that we choose now, all edges of $Z$ will be horizontal. For this we need as many even as odd ends in each floor.
+
+There are as many even as odd uncovered vertices. Hence there are a floor $j_*$ and an integer $e\ge0$ such that the floor $j_*$ contains $e$ more even than odd uncovered vertices, and the other floor contains $e$ more odd than even ones. Consider the even uncovered vertices in the floor $j_*$ and the odd ones in the other floor. There are at least $2e$ of them. Let $I$ consist of $\lfloor a_j/2\rfloor$ directions of $J_j$, for $j=0$ and $j=1$, and let $\chi(x)=\sum_{i\in I}x_i$ modulo two. One of the two values of $\chi$, which we call $p$, is taken at least $e$ times on these vertices. Let $U_*$ be a set of $e$ of them with $\chi=p$. The edges $xx^s$ with $x\in U_*$ are free, and they are disjoint because $U$ is independent. Let
+\[
+  H=M\cup\{xx^s:x\in U_*\},\qquad\beta(x)=2-\deg_H(x),\qquad U_*^s=\{x^s:x\in U_*\}.
+\]
+A vertex $x^s$ with $x\in U_*$ is covered, so $\beta(x^s)=0$ and $\beta(x)=1$. Hence $\beta(x)=1+\1_{\{x\in U\}}-\1_{\{x\in U_*\cup U_*^s\}}$ for all $x$.
+
+\begin{lemma}\label{lem:nfbalance}
+With this choice of $U_*$ the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All elements of $U_*\cup U_*^s$ in the floor $j_*$ are even, all those in the other floor are odd, and $\sum_{x\in X_j}\sigma_x\beta(x)=0$ for $j=0,1$.
+\item For $x\in X_j$, call a direction $i\in J_j$ \emph{available} at $x$ if $xx^i$ is free and $\chi(x^i)\ne p$. At least $\frac n4-4$ directions are available at $x$. For an available direction $i$ we have $\beta(x^i)\ge1$ and $x^i\notin U_*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The first assertion follows from the choice of $U_*$, because $x$ and $x^s$ have opposite parities. As $X_j$ consists of entire fibers, $\sum_{X_j}\sigma_x=0$. All uncovered vertices belong to $D\subseteq X$, so all uncovered vertices of a floor are counted. In the floor $j_*$, they contribute $e$ to the sum, and the $e$ vertices of $U_*\cup U_*^s$ in this floor contribute $-e$. In the other floor all signs are reversed.
+
+(ii) We have $\chi(x^i)=\chi(x)$ if and only if $i\notin I$. At least $\lfloor a_j/2\rfloor$ directions $i\in J_j$ therefore satisfy $\chi(x^i)\ne p$, and at most one of them is that of a matching edge. If $\beta(y)=0$, then $y\in U_*^s$, so $\chi(y)=p$, as $s\notin I$. The elements of $U_*$ also satisfy $\chi=p$.
+\end{proof}
+
+\subsection{Pieces and their order}\label{subsec:nfpieces}
+By Lemma~\ref{lem:nfgeometry}(i), every component of $H$ that meets $T$ is contained in $T$. We call these components \emph{pieces}. By Lemma~\ref{lem:nfbalance}(i), a piece is a matching edge, or an uncovered vertex outside $U_*$, or a path $x,x^s,y$ with $x\in U_*$ and $x^sy\in M$; here $y\notin U_*^s$ since $y$ has the wrong parity. Every piece has two ends, the vertices with $\beta\ge1$; an uncovered vertex outside $U_*$ counts as both ends of its piece. Two different ends of a piece in the same floor have opposite parities.
+
+We orient every piece from one of its ends, the \emph{entry}, to the other one, the \emph{exit}, and we color it red or blue. Let $h=\lfloor n/80\rfloor$.
+
+\begin{lemma}[Colors]\label{lem:nfcolors}
+For $n$ large, orientations and colors can be chosen such that for every $x\in T$ at least $2h$ available directions lead outside $T$ or to a red exit, and at least $2h$ available directions lead outside $T$ or to a blue entry.
+\end{lemma}
+
+\begin{proof}
+Choose orientations and colors at random, independently and uniformly. Let $x\in T$. If at least $2h$ available directions lead outside $T$, there is nothing to prove. Otherwise more than $\frac n4-4-2h$ of them lead to ends of pieces. These ends lie in the same floor and have the same parity, so they belong to different pieces. Each of them is a red exit with probability at least $\frac14$, independently. Let $\xi$ be the number of red exits among them. Then $\E2^{-\xi}\le(\frac78)^{n/4-4-2h}$, and by Markov's inequality
+\[
+  \Prob(\xi<2h)\le2^{2h}\bigl(\tfrac78\bigr)^{n/4-4-2h}\le2^{-n/60}
+\]
+for $n$ large. The same bound holds for blue entries, and there are $2|T|\le4L^2\le2^{n/400}$ events to be avoided.
+\end{proof}
+
+\begin{lemma}[Order]\label{lem:nforder}
+For $n$ large, the blue pieces can be numbered $\mathsf B_1,\mathsf B_2,\dots$ such that from the exit of every $\mathsf B_r$ at least $h$ available directions lead outside $T$ or to the entry of some $\mathsf B_{r'}$ with $r'<r$. The red pieces can be numbered $\mathsf R_1,\mathsf R_2,\dots$ such that from the entry of every $\mathsf R_r$ at least $h$ available directions lead outside $T$ or to the exit of some $\mathsf R_{r'}$ with $r'<r$.
+\end{lemma}
+
+\begin{proof}
+Number the blue pieces one by one. Suppose that at some moment none of the remaining pieces can be chosen, and let $S$ be the set of their ends. From each of their exits, at least $2h$ available directions lead outside $T$ or to blue entries, and fewer than $h$ lead outside $T$ or to pieces that are already numbered. More than $h$ of them therefore lead to $S$. At least half of the elements of $S$ are exits. By Lemma~\ref{lem:iso},
+\[
+  \tfrac12h|S|\le\sum_{x\in S}\#\{\text{neighbors of $x$ in }S\}\le|S|\log_2|S| ,
+\]
+and hence $|S|\ge2^{h/2}$. For $n$ large this is more than $|T|$, a contradiction. For the red pieces, exchange entries and exits.
+\end{proof}
+
+We arrange all pieces in one order, from bottom to top: first $\mathsf B_1,\mathsf B_2,\dots$, and then the red pieces in reverse order, $\dots,\mathsf R_2,\mathsf R_1$ (Figure~\ref{fig:ladder}). The new edges will lead from the exit of a piece to the entry of a lower one, or out of $T$. Then no cycle can close inside $T$.
+
+For this argument it is essential that every piece uses its exit only once. An uncovered vertex is the entry and the exit of its piece at the same time, and we have to keep these two roles apart. We therefore give every vertex $x\in X$ exactly $\beta(x)$ \emph{copies}. Every copy of a vertex of $T$ is either an entry or an exit. An uncovered vertex in $T\setminus U_*$ has one copy of each kind.
+
+\begin{definition}\label{def:compatible}
+Let $x,y\in X_j$ be joined by a free edge. A copy of $x$ and a copy of $y$ are \emph{compatible} if $x\notin T$, or $y\notin T$, or one of the two copies is the exit of a piece and the other one is the entry of a \emph{strictly lower} piece.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\begin{scope}
+\foreach \y/\n/\c in {0/{$\mathsf B_1$}/blue!12,.55/{$\mathsf B_2$}/blue!12,1.1/{$\mathsf B_3$}/blue!12,2.0/{$\mathsf R_3$}/red!14,2.55/{$\mathsf R_2$}/red!14,3.1/{$\mathsf R_1$}/red!14}{
+  \fill[\c,rounded corners=2pt] (0,\y-.17) rectangle (2.0,\y+.17); \node at (-.4,\y) {\n};
+  \draw[gray!70!black,-{Latex[length=1.6mm]}] (.35,\y)--(1.65,\y);}
+\node at (1,1.58) {$\vdots$};
+\draw[add,-{Latex[length=1.8mm]}] (1.75,3.1) .. controls (2.7,2.2) and (2.4,1.2) .. (.35,1.0);
+\draw[add,-{Latex[length=1.8mm]}] (1.75,1.1) .. controls (2.5,.7) and (2.2,.35) .. (.35,.12);
+\draw[add,-{Latex[length=1.8mm]}] (1.75,0)--(3.2,0) node[right,black]{out of $T$};
+\node at (1.0,-.75) {(a) the order of the pieces};
+\end{scope}
+\begin{scope}[xshift=8.3cm,yshift=1.55cm]
+\coordinate (z) at (0,1.5); \coordinate (a) at (-1.3,.75); \coordinate (b) at (-1.3,-.35); \coordinate (c) at (1.3,.75); \coordinate (d) at (1.3,-.35); \coordinate (w) at (0,-1.1);
+\draw[mat] (a)--(b); \draw[mat] (c)--(d);
+\draw[add,-{Latex[length=1.8mm]}] (z)--(a); \draw[add,-{Latex[length=1.8mm]}] (z)--(c); \draw[add,-{Latex[length=1.8mm]}] (b)--(w); \draw[add,-{Latex[length=1.8mm]}] (d)--(w);
+\node[ev] at (z) {}; \node[od] at (a) {}; \node[ev] at (b) {}; \node[od] at (c) {}; \node[ev] at (d) {}; \node[od] at (w) {};
+\node[above=2pt] at (z) {$000$}; \node[left=2pt] at (a) {$100$}; \node[left=2pt] at (b) {$110$}; \node[right=2pt] at (c) {$001$}; \node[right=2pt] at (d) {$101$}; \node[below=2pt] at (w) {$111$};
+\node at (0,-2.3) {(b) why copies are needed};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Blue pieces are below red ones, and new edges lead downwards or out of $T$. (b) A copy of $Q_3$ in one floor, with two matching edges and the uncovered vertices $000$ and $111$. The order from top to bottom is $000$, the two matching edges, $111$. All four new edges go down, but they close a cycle. The vertex $000$ has used its exit twice and $111$ its entry twice. With one entry copy and one exit copy for each of them, this is impossible.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{lemma}\label{lem:nfallowed}
+Compatibility has the following two properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every copy of a vertex $x\in X_j$ there are at least $h$ directions $i\in J_j$ such that it is compatible with a copy of $x^i$.
+\item Suppose that for $j=0,1$ the copies of the vertices of $X_j$ can be divided into pairs of compatible copies. Let $N_j$ be the set of the edges of $Q_n$ given by these pairs. Then $Z=\{xx^s:x\in U_*\}\cup N_0\cup N_1$ satisfies the assumptions of Lemma~\ref{lem:nfclose}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $x\notin T$, then every available direction will do, by Lemma~\ref{lem:nfbalance}(ii). Let $x\in T$. An available direction that leads outside $T$ will do as well. All blue pieces are below all red ones. For the exit of a red piece and for the entry of a blue piece, the claim therefore follows from Lemma~\ref{lem:nfcolors}. For the exit of a blue piece and the entry of a red piece it follows from Lemma~\ref{lem:nforder}; note that $\mathsf R_{r'}$ is above $\mathsf R_r$ if $r'<r$.
+
+(ii) The two copies of an uncovered vertex are not paired with two copies of the same vertex, since this vertex would be uncovered too. Different pairs thus give different edges, and every vertex of $X$ has degree two in $M\cup Z$. Suppose that a component of $M\cup Z$ is contained in $X$. Then it is contained in $T$, by Lemma~\ref{lem:nfgeometry}(ii), and it is a union of pieces. Consider the exit copy of its lowest piece. It is paired with a compatible copy of some vertex $y$. If $y\notin T$, then the component is not contained in $T$. If $y\in T$, then the other copy is the entry of a strictly lower piece, because an exit copy is not an entry. Both cases are impossible.
+\end{proof}
+
+\subsection{The perfect matchings}\label{subsec:nfhall}
+
+\begin{lemma}\label{lem:nfhall}
+For $n$ large and $j=0,1$, the copies of the vertices of $X_j$ can be divided into pairs of compatible copies.
+\end{lemma}
+
+Lemmas~\ref{lem:nfhall}, \ref{lem:nfallowed} and~\ref{lem:nfclose} together prove Theorem~\ref{thm:nearlyfull}. The proof of Lemma~\ref{lem:nfhall} applies Hall's theorem. A violating set cannot be small, because it would have to span too many edges. If it is large, then in each fiber it must contain nearly nothing or nearly everything, and by connectedness this must be the same in all fibers.
+
+\begin{proof}
+Fix $j$ and let $a=a_j$ and $\rho=4n|T|$. By Lemma~\ref{lem:nfbalance}(i) there are as many even as odd copies in $X_j$, where a copy has the parity of its vertex. Compatible copies have opposite parities. Now suppose that the assertion is false. By Hall's theorem there is a set $\mathcal A$ of even copies such that the set $\mathcal N$ of all copies compatible with an element of $\mathcal A$ satisfies $|\mathcal N|<|\mathcal A|$. Let $\mathcal A^*$ be the set of odd copies outside $\mathcal N$. The copies compatible with elements of $\mathcal A^*$ are not in $\mathcal A$, so there are fewer than $|\mathcal A^*|$ of them. This means that $\mathcal A^*$ violates the condition in Hall's theorem as well.
+
+\step{Violating sets are large}
+Let $A$ and $N$ be the sets of vertices that carry copies in $\mathcal A$ and in $\mathcal N$. Then $|N|<|\mathcal A|\le2|A|$, so $S=A\cup N$ has fewer than $3|A|$ elements. By Lemma~\ref{lem:nfallowed}(i) and Lemma~\ref{lem:iso},
+\[
+  h|A|\le\tfrac12|S|\log_2|S|\le\tfrac32|A|\log_2(3|A|).
+\]
+It follows that $3|\mathcal A|\ge2^{2h/3}$, and $|\mathcal A|>2^{n/130}$ for $n$ large. In the same way $|\mathcal A^*|>2^{n/130}$.
+
+\step{Nearly empty or nearly full}
+For a fiber $\Phi\subseteq X_j$ let $A_\Phi$ and $N_\Phi$ be the sets of vertices of $\Phi\setminus T$ whose copies are in $\mathcal A$ and in $\mathcal N$; outside $T$ every vertex has one copy. A vertex $x\in A_\Phi$ is matched vertically. For $i\in J_j$ the edge $xx^i$ is therefore free, and since $x\notin T$ the copy of $x$ is compatible with every copy of $x^i$. Hence $x^i\in N_\Phi\cup T$. For a fixed $i$ this gives $|N_\Phi|\ge|A_\Phi|-|T\cap\Phi|$. We add these inequalities over all fibers of $X_j$ except one fiber $\Phi$. Since $|\mathcal N|<|\mathcal A|$, and since $T$ carries at most $2|T|$ copies,
+\begin{equation}\label{eq:nffiber}
+  |N_\Phi|\le|A_\Phi|+3|T| .
+\end{equation}
+Let $N'$ be the set of all neighbors of $A_\Phi$ in $\Phi$. It is contained in $N_\Phi\cup T$, so $|N'|\le|A_\Phi|+4|T|$. All edges of $\Phi$ that leave $A_\Phi\cup N'$ start in $N'$, and their number is $a|N'|-a|A_\Phi|\le\rho$. By Lemma~\ref{lem:iso}, a set of at most half of the vertices of $\Phi$ is left by at least as many edges as it has elements. Therefore $A_\Phi\cup N'$ or its complement in $\Phi$ has at most $\rho$ elements. In the second case $|N'|\le2^{a-1}$ gives $|A_\Phi|\ge2^{a-1}-\rho$. Hence
+\[
+  |A_\Phi|\le\rho\quad\text{(\emph{nearly empty})}\qquad\text{or}\qquad|A_\Phi|\ge2^{a-1}-\rho\quad\text{(\emph{nearly full})}.
+\]
+
+\step{Conclusion}
+There are at most $L$ fibers in $X_j$, and $L\rho+2|T|\le2^{n/200}$ for $n$ large. If all fibers were nearly empty, then $|\mathcal A|\le L\rho+2|T|$, contrary to the first step. Suppose that all are nearly full. In every fiber $\Phi$ we have $|N'|\ge|A_\Phi|\ge2^{a-1}-\rho$, so at most $\rho$ odd vertices of $\Phi$ are outside $N'$. An odd vertex of $\Phi\setminus T$ whose copy is in $\mathcal A^*$ is not in $N_\Phi$, and hence not in $N'$. This gives $|\mathcal A^*|\le L\rho+2|T|$, again a contradiction. Since $\Lambda_j$ is connected, there are therefore two adjacent fibers $\Phi$ and $\Phi'$ in $X_j$, that differ in one direction $i\in J_{1-j}$, such that $\Phi$ is nearly full and $\Phi'$ is nearly empty. For $x\in A_\Phi$ the edge $xx^i$ is horizontal and free, and as before $x^i\in N_{\Phi'}\cup T$. Hence $|N_{\Phi'}|\ge2^{a-1}-\rho-|T|$. For $n$ large this is impossible, since~\eqref{eq:nffiber} gives $|N_{\Phi'}|\le\rho+3|T|$.
+\end{proof}

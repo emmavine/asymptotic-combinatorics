@@ -1,0 +1,111 @@
+\section{Guide to the formalization}\label{app:leanguide}
+
+Tables~\ref{tab:lean1}, \ref{tab:lean2} and~\ref{tab:lean3} relate the main statements of this paper to their formal counterparts. The common prefix \lean{prefix} of the names is omitted. Names that begin with \texttt{step} and \texttt{tool} are those of the main steps and of the general tools. The folders of the Lean project follow the sections of this paper, and the file \lean{file-article} gives the file in which each name in the tables is found. A formal statement may be organized differently from its written version. The last column mentions the differences known to us that a reader might notice when comparing the two.
+
+\begin{sloppypar}
+The statement to read first is in the file \lean{file-statement}, which imports only Mathlib. Its name is \lean{AsymptoticRuskeySavage}. The file \lean{file-equivalence} proves that this statement is equivalent to the version of Theorem~\ref{thm:main} that is used in the rest of the code, and then proves the statement itself, without further hypotheses. The constant $\frac1{1000}$ in the threshold of Proposition~\ref{prop:cases} is called \lean{freeExp}.
+\end{sloppypar}
+
+Appendix~\ref{app:twoedges}, Proposition~\ref{prop:model}, Lemma~\ref{lem:dictionary} and most remarks have no formal counterpart of their own. Example~\ref{ex:perfect}, without explicit exponents, and the parity obstruction in Remark~\ref{rem:orientation} are formalized as tests (\lean{finalData_perfect}, \lean{not_oneCycle_of_perfect}); the proof does not use them. Statements that are not listed occur inside the formal proofs, sometimes in a different form. Conversely, eight of the listed names are proved, but the proof of the main theorem uses closely related lemmas in their place: \lean{toolLists}, \lean{toolPoincare}, \lean{toolTwoValues}, \lean{toolRelay}, \lean{toolMean}, \lean{toolDiffusion}, \lean{lem_demi} and \lean{finkThm}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}L{4.6cm}L{5.3cm}L{4.9cm}@{}}
+\toprule
+Statement & Formal name & Differences\\
+\midrule
+Theorem~\ref{thm:main} & \lean{AsymptoticRS} (statement), \lean{asymptoticRS} & \\
+Proposition~\ref{prop:cases} & \lean{three_cases} & for $n\ge3$, with $\min(2^{n/1000},N/100)$ in (c)\\
+Lemma~\ref{lem:lists} & \lean{toolLists}, \lean{goodPair} & that the rows are disjoint is not stated\\
+Definition~\ref{def:prepared} & \lean{FinalData} (\lean{Wiring}, \lean{ManyTypes}) & available links are the pairs of positive weight\\
+Proposition~\ref{prop:poincare} & \lean{toolPoincare}, \lean{toolTwoValues} & \\
+Lemmas~\ref{lem:relay}, \ref{lem:gap} & \lean{toolRelay}, \lean{gap_region}, \lean{gap_relay} & \\
+Definition~\ref{def:tests} & \lean{TestFamily} & \\
+Lemma~\ref{lem:tests} & \lean{toolTests}, \lean{testFamily_sum} & \\
+Lemma~\ref{lem:dispersion} & \lean{toolDispersion} & \\
+Lemma~\ref{lem:average} & \lean{toolMean} & for $n$ large only\\
+Lemma~\ref{lem:diffusion} & \lean{toolDiffusion} & \\
+Theorem~\ref{thm:choice} & \lean{toolChoice}, \lean{choice_labelled} & the first name covers one graph and the second alternative in (C6) only; the second name is the general statement\\
+Theorem~\ref{thm:reserve} & \lean{stepReserve} & \\
+Lemma~\ref{lem:scaling} & \lean{exists_scaling} & for graphs on the vertices of $Q_n$\\
+Lemma~\ref{lem:trace} & \lean{deficit}, \lean{concentration} & $6\dft$ and $20n\gamma$ in place of $4\dft$ and $12n\gamma$\\
+Lemma~\ref{lem:cap}, Proposition~\ref{prop:margin} & \lean{lem_plaf}, \lean{margin} & \\
+Lemma~\ref{lem:optimum}, Proposition~\ref{prop:ranks} & \lean{exists_forest_optimum}, \lean{stepOptimum} & \\
+Lemma~\ref{lem:multipliers} & \lean{exists_mult} & for the program~\eqref{eq:program}\\
+Theorem~\ref{thm:grid} & \lean{stepGrid} & \\
+Lemma~\ref{lem:extremes} & \lean{stepExtremes} & \\
+Definition~\ref{def:data} & \lean{DrawData} & $B_0$ is a parameter\\
+Proposition~\ref{prop:data} & \lean{stepDrawData_of} & deduced from the three steps before it\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Sections~\ref{sec:cases}--\ref{sec:selection}.}
+\label{tab:lean1}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}L{4.6cm}L{5.3cm}L{4.9cm}@{}}
+\toprule
+Statement & Formal name & Differences\\
+\midrule
+Theorem~\ref{thm:selection} & \lean{interfaceT} & \\
+Lemma~\ref{lem:treeconcentration} & \lean{deg_cov_nonpos}, \lean{treeW_mgf}, \lean{treeW_prod_mgf} & concentration in the two cases that are used\\
+Lemma~\ref{lem:certificates} & \lean{qc_le} & \\
+Proposition~\ref{prop:reading} & \lean{point_two}, \lean{danger}, \lean{late_exp} & late announcements via an exponential moment\\
+Theorem~\ref{thm:intervals} & \lean{law_forbidden}, \lean{marg_law_block}, \lean{law_boundR}, \lean{law_boundL}, \lean{law_exactR}, \lean{product_le} & conditional laws without quotients\\
+Lemma~\ref{lem:watch} & \lean{core} & \\
+Lemma~\ref{lem:watchchord} & \lean{chord_core}, \lean{chordTest_one_edge} & (ii) for the edges of a list\\
+Lemma~\ref{lem:excess}, Proposition~\ref{prop:lists} & \lean{mgf_boundary}, \lean{lists_bound} & the first name is the estimate for the law on one forest; (S3) for the joint law is part of \lean{interfaceT}\\
+Theorem~\ref{thm:flow} & \lean{stepFlow} & \\
+Lemma~\ref{lem:stars} & \lean{toolStars} & \\
+Lemmas~\ref{lem:representatives}, \ref{lem:cuttests} & \lean{stepNets}, \lean{stepCutTests} & \\
+Proposition~\ref{prop:stars} & \lean{stars_correct} & only in the case used in Lemma~\ref{lem:open}, with $16/n$ in place of $4/(cn)$\\
+Lemma~\ref{lem:open}, Proposition~\ref{prop:marks} & \lean{stepOpen}, \lean{stepMarks} & \\
+Lemma~\ref{lem:blocklaw}, Proposition~\ref{prop:ends} & \lean{exists_blockLaw}, \lean{stepPlaces} & \\
+Lemma~\ref{lem:small} & \lean{toolSmall} & \\
+Proposition~\ref{prop:crossing} & \lean{stepCross} & stated for all data with the properties that are used\\
+Theorem~\ref{thm:paths} & \lean{finalData_one_region_exp}, \lean{stepTypes}, \lean{finalData_of_steps} & one and two regions separately in the first two; the last one combines all steps\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Sections~\ref{sec:selection}--\ref{sec:crossing}.}
+\label{tab:lean2}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}L{4.6cm}L{5.3cm}L{4.9cm}@{}}
+\toprule
+Statement & Formal name & Differences\\
+\midrule
+Theorem~\ref{thm:joining} & \lean{stepSkeleton_of}, \lean{stepOneCycle_of}, \lean{stepJoin_of} & the conclusion is stated for $M$, not for $\cP$; assembled from the statements below\\
+Theorem~\ref{thm:levels} & \lean{stepLevels} & no bound on the number of imposed links\\
+Lemmas~\ref{lem:mix}, \ref{lem:bridge} & \lean{stepMix}, \lean{lem_demi} & \\
+Lemma~\ref{lem:replacements} & \lean{exists_good} & \\
+Theorem~\ref{thm:circuits} & \lean{stepCircuitsFixed} & $S(\mathcal C)$ is only required to be the same for the reversed circuit\\
+Lemmas~\ref{lem:det}, \ref{lem:loops} & \lean{log_det}, \lean{det_pos}, \lean{cofactor}, \lean{gen_eq} & \\
+Lemma~\ref{lem:dispersionseq} & \lean{toolDispersionSeq} & the number of steps is not explicit, and a bound on degrees is assumed\\
+Definition~\ref{def:system} & \lean{LandmarkData}, \lean{Access} & for the paths of a linear forest in the cube\\
+Theorem~\ref{thm:landmarks} & \lean{stepLandmarks} & for the paths of a linear forest in the cube\\
+Lemmas~\ref{lem:shortcycles}, \ref{lem:longsegments} & \lean{cyc_count}, \lean{seg_count} & the bounds, with $R_*+1$ in place of $R_*$ in the first\\
+Lemmas~\ref{lem:squares}, \ref{lem:connections} & \lean{stepCandidates}, \lean{stepPaths} & \\
+Lemma~\ref{lem:system} & \lean{remaining}, \lean{access_of} & with $c=2^{-t}/4$ and $C=4\cdot2^t$\\
+Section~\ref{subsec:onecycle} & \lean{sameCyc_exch}, \lean{exists_oneCyc} & \\
+Theorem~\ref{thm:nearlyfull} & \lean{fewFree} & \\
+Theorem~\ref{thm:fink} & \lean{finkThm} (without prefix) & \\
+Lemma~\ref{lem:lll} & \lean{localLemma_pos}, \lean{localLemma_cond} & the first two assertions; \eqref{eq:lllmoment} is proved only where it is used\\
+Lemma~\ref{lem:cut} & \lean{toolFlow} & (i) and (ii), finite capacities\\
+Lemma~\ref{lem:rounding} & \lean{toolRounding} & \\
+Proposition~\ref{prop:removal} & \lean{toolRemoval} & \\
+Lemma~\ref{lem:energyloss} & \lean{energy_loss} & \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Sections~\ref{sec:levels}--\ref{sec:nearlyfull} and Appendix~\ref{app:tools}.}
+\label{tab:lean3}
+\end{table}
+\clearpage

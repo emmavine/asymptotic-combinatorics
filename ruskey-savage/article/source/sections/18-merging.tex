@@ -1,0 +1,231 @@
+\section{Merging the cycles}\label{sec:merging}
+
+We now prove Theorem~\ref{thm:joining}. Let $\cP$ be a prepared linear forest, and let $\cP'\supseteq\cP$ be the linear forest that Theorem~\ref{thm:levels} arranges in levels. As before, a \emph{path} is a path of $\cP'$. We use the notation $l,a,B,C$ of this theorem, the walk $P$ of Section~\ref{subsec:pathwalk}, and the time $T_0$ of Lemma~\ref{lem:mix}. Distances between paths are taken in the graph of paths. Recall that its degrees are $O(n)$ and that a link joins two paths at distance at most one.
+
+\emph{The plan.} We choose many squares of links that are far apart from each other. On each square we impose two opposite sides. We also impose sequences of links that connect the squares. All imposed links are landmarks. If we add the two missing sides of every square, then all landmarks belong to one connected graph. By Theorem~\ref{thm:landmarks} the remaining links can be chosen such that every cycle contains a landmark. Then the union of all cycles and all squares is connected, and exchanging sides of squares merges all cycles into one.
+
+There are two things to check. The connections between the squares must be disjoint, and they must stay away from the squares except at their ends. And landmarks must be reachable from everywhere by free links, as Theorem~\ref{thm:landmarks} requires, although all paths that are used by landmarks are no longer available. This is why some of the squares serve only as targets of these walks. They are connected with the rest at one place only, on a side where the walks do not pass.
+
+\subsection{Scales}\label{subsec:mergeparameters}
+We fix constants
+\[
+  H_0\ll J_1\ll J_2\ll H\ll d\ll t\ll k ,
+\]
+each of them large in terms of the previous ones and of $a,B,C$. Their roles are listed in Table~\ref{tab:scales}. Two auxiliary exponents $F$ and $E_0$ are fixed before all of them. The exact choices are given in~\eqref{eq:mergeconstants} in Appendix~\ref{app:constants}.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{2.6cm}L{10.8cm}@{}}
+\toprule
+Constant & Role\\
+\midrule
+$F$ & exponent such that all connections have length less than $n^F$\\
+$E_0$ & exponent of the first bound in~\eqref{eq:threescales}, larger than $2F$\\
+$H_0$ & radius within which removed links must be sparse, from Proposition~\ref{prop:removal}\\
+$J_1$ & radius of the neighborhood of a square that other connections avoid\\
+$J_2$ & number of steps after which a connection has left its square\\
+$H=20J_2$ & distance between different squares\\
+$\chi=n^{-d}$ & density of the squares\\
+$t$ & length of the walks to landmarks\\
+$k$ & number of levels\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{The constants of Section~\ref{sec:merging}, in the order in which they are chosen. The connections have length about $T_0$, a power of $n$.}
+\label{tab:scales}
+\end{table}
+
+For $n$ large we have $3T_0+k\le n^F$. The number $t$ is even, and it satisfies $t>2J_2$ and $at/16>d+2$. The number $k$ is larger than $10t+10J_2$ and at least the number $k_0$ of Theorem~\ref{thm:landmarks} for the parameters $a/2$, $B+1$, $d$ and $t$. It can be chosen last, because the exponents $a,B,C$ do not depend on it. By Lemma~\ref{lem:dispersionseq}, products of at least $J_1$, $J_2$ and $\frac t2$ matrices $P$ or $P^{\mathsf T}$ have entries at most
+\begin{equation}\label{eq:threescales}
+  n^{-E_0-5},\qquad n^{-E_0-5J_1-20},\qquad n^{-5d-200},
+\end{equation}
+respectively. In this section, constants may depend on $k$, and $n$ is large in terms of all of them.
+
+\subsection{Choosing the squares}\label{subsec:squares}
+We use squares of links on four paths $s_1,s_2,t_1,t_2$ of the following kind. The two \emph{sources} $s_1,s_2$ are in the same level $i$ and are used at their exits. The two \emph{targets} $t_1,t_2$ are in level $i+1$ and are used at their entries. In cyclic order the square is $s_1,t_1,t_2,s_2$. Its \emph{designated sides} are $s_1t_1$ and $s_2t_2$. They lead from an exit to an entry in the next level, so they belong to sectors. The other two sides, $s_1s_2$ and $t_1t_2$, join two exits and two entries. Since the ends of a side are at adjacent vertices, the exits of $s_1$ and $s_2$ have opposite parities, and so have the entries of $t_1$ and $t_2$.
+
+By Theorem~\ref{thm:levels}(iii) there is such a square with any given path as one of its sources, and also with any given path as one of its targets. We fix three lists of candidates:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item for every path $u$, a square with $s_1=u$;
+\item for every path $v$, a square with $t_1=v$;
+\item for every path $u$ in level $0$ with even exit, a square with $s_1=u$. In this list we only keep the squares all of whose four paths are typical in the sense of Lemma~\ref{lem:mix}. A path belongs to $O(n^2)$ squares of the list, because the four paths of a square are at distance at most two. The at most $2ln^{-16}$ paths that are not typical therefore exclude $O(ln^{-14})$ squares, and at least $\frac l2$ of the $l$ squares are kept.
+\end{enumerate}
+Squares of the third list are called \emph{principal}; they will form a long chain. The squares of the first two lists are the targets of the walks in~\eqref{eq:accessA} and~\eqref{eq:accessZ}. From each list we select a sparse random subset. Let $A$ be the set of paths $u$ whose square in the first list is selected, $Z$ the set of paths $v$ whose square in the second list is selected, and $S$ the set of \emph{all} paths of all selected squares.
+
+\begin{lemma}[Squares far apart]\label{lem:squares}
+We can select squares such that paths of different selected squares have distance larger than $H$, such that at most $8kl\chi$ squares of the first two lists and at least $\frac14ln^2\chi$ principal squares are selected, and such that, at every path and for all $\frac t2\le j\le t$,
+\begin{align}
+  \tfrac12\chi\le P^j\1_A\le2\chi,&\qquad\tfrac12\chi\le(P^{\mathsf T})^j\1_Z\le2\chi,\label{eq:accinitial}\\
+  U_1^j\,U_2^i\,\1_S\le n^8\chi&\qquad\text{for }0\le i\le t\text{ and }U_1,U_2\in\{P,P^{\mathsf T}\}.\label{eq:accmass}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Mark every candidate independently, with probability $\chi$ in the first two lists and $n^2\chi$ in the third one. Select a marked candidate if no other candidate with an index at distance at most $2H$ from its own index is marked, in any of the lists. Here the index of a square is the path $u$ or $v$ that defines it. The four paths of a square are at distance at most two from its index, so paths of different selected squares have distance larger than $2H-4\ge H$.
+
+\step{Means}
+At most $O(n^{2H})$ candidates can prevent the selection of a given one. A marked candidate is therefore selected with probability $1-O(n^{2H+2}\chi)=1-o(1)$. Every path is the index of exactly one square in each of the first two lists. Hence the means of $P^j\1_A$ and $(P^{\mathsf T})^j\1_Z$ are $(1-o(1))\chi$. A path belongs to $O(n^2)$ candidates, so it is in $S$ with probability $O(n^4\chi)$. The mean numbers of selected squares are at most $4kl\chi$ in the first two lists together, and at least $(1-o(1))\frac l2n^2\chi$ in the third one.
+
+\step{Concentration}
+Each of these quantities is a sum of indicators of selections with deterministic nonnegative coefficients; we divide the numbers of squares by $l$. The coefficients add up to $O(n^2)$. By~\eqref{eq:threescales}, and since $l\ge Nn^{-C}$, each of them is at most $4n^{-5d-200}$. Marking one candidate influences only $O(n^{2H})$ selections. It therefore changes the sum by at most $O(n^{2H-5d-200})$, and these oscillations add up to $O(n^{2H+2})$. The sum of their squares is $O(n^{4H+2-5d-200})$. With tolerance $\frac1{10}\chi=\frac1{10}n^{-d}$, inequality~\eqref{eq:mcdiarmid} bounds the probability of a deviation by $2\exp(-n^{3d+190-4H})\le2e^{-n^2}$. There are only $2^{O(n)}$ requirements.
+\end{proof}
+
+\subsection{Demands}\label{subsec:demands}
+We decide which squares are to be connected. A connection starts at the exit of a target of one square and ends at the entry of a source of another square. It thus consists of links from exits to entries, like a walk of $P$.
+
+By Lemma~\ref{lem:squares} there are more principal squares than others. Assign a principal square to every selected square of the first two lists, injectively. We make the following demands (Figure~\ref{fig:chain}).
+\begin{itemize}[leftmargin=2em]
+\item For a square of the first list, with sources $s_1=u\in A$ and $s_2$: start at $t_2$, the target on the \emph{other} designated side, and go to one of the two sources of the assigned principal square.
+\item For a square of the second list, with targets $t_1=v\in Z$ and $t_2$: start at one of the two targets of the assigned principal square, and go to $s_2$, the source on the \emph{other} designated side.
+\item Order the principal squares: first those that were assigned to a square of the first list, then those without assignment, then those assigned to a square of the second list. For any two consecutive ones, start at a target of the first and go to a source of the second.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \x in {0,4.6,9.2}{
+ \begin{scope}[xshift=\x cm]
+ \draw[gray,dashed] (0,0)--(0,1.3) (1.5,0)--(1.5,1.3);
+ \foreach \y in {0,1.3}{\draw[line width=1.6pt,-{Latex[length=1.8mm]}] (0,\y)--(1.5,\y);}
+ \foreach \y in {0,1.3}{\node[any] at (0,\y) {}; \node[any] at (1.5,\y) {};}
+ \end{scope}}
+\node[above left] at (0,1.3) {$s_1$}; \node[below left] at (0,0) {$s_2$}; \node[above right] at (1.5,1.3) {$t_1$}; \node[below right] at (1.5,0) {$t_2$};
+\draw[add,-{Latex[length=2mm]}] (1.6,-.02) to[bend right=22] (4.5,-.02);
+\draw[add,-{Latex[length=2mm]}] (6.2,1.32) to[bend left=22] (9.1,1.32);
+\draw[add,-{Latex[length=2mm]}] (3.4,2.35) node[left,black]{from the first list} to[bend left=15] (4.5,1.4);
+\draw[add,-{Latex[length=2mm]}] (10.8,-.05) to[bend left=15] (12.0,-.95) node[right,black]{to the second list};
+\end{tikzpicture}
+\caption{Three principal squares of the chain. Designated sides are bold, the other two sides of each square are dashed. The connections (blue) start at targets and end at sources. A connection may arrive on one designated side of a square, and the next one may leave from the other. The square itself connects them.}
+\label{fig:chain}
+\end{figure}
+
+In a principal square we may choose between the two sources, or between the two targets, unless one of them has been used by the assignment. We use this freedom to make all demands \emph{admissible} in the sense of Lemma~\ref{lem:mix}. For squares of the first list, the starting point is given. The two sources of the principal square are typical, and their exits have opposite parities, so Lemma~\ref{lem:mix}(i) applies. For squares of the second list we use Lemma~\ref{lem:mix}(ii) in the same way, since the entries of the two targets have opposite parities. Now consider two consecutive principal squares. If a target of the first one has been used, then it was assigned to a square of the second list, and so was the next one in the order. In this case no source of the second square has been used. Hence we have a free choice at one of the two ends. We first fix the other end, avoiding a path that has been used, and then apply Lemma~\ref{lem:mix}.
+
+Every path is an end of at most one demand. Moreover, the following holds for the squares of the first two lists. Only one demand touches such a square. In the first list it starts in level $i+1$, where $i$ is the level of the sources; in the second list it ends in the level of the sources. The paths of $A$ keep their entries free, and the paths of $Z$ keep their exits free.
+
+\subsection{Disjoint connections}\label{subsec:connections}
+Each demand is an admissible pair $(x,y)$. We choose a random connection for it, with the law of Lemma~\ref{lem:bridge}; its length is less than $n^F$. The connections for different demands will usually not meet, and we use the local lemma to avoid all collisions.
+
+\begin{lemma}[Disjoint connections]\label{lem:connections}
+All demands can be satisfied by sequences of links in sectors such that no path is used twice and no path of $S$ is used except at the ends of the demands. Moreover, let $\Occ$ be the union of $S$ and of all paths used by the connections. We call these paths \emph{occupied}. Then
+\begin{align}
+  \text{every ball of radius $H_0$ in the graph of paths}&\text{ contains at most $6J_2+4$ occupied paths,}\label{eq:Dlocal}\\
+  \norm{U^j\1_{\Occ}}_\infty\le\chi\,n^{F+15}\qquad\text{for }&U\in\{P,P^{\mathsf T}\},\ \tfrac t2\le j\le t .\label{eq:Dmass}
+\end{align}
+Finally, consider a selected square. The only occupied paths within distance $J_1$ of its paths are its own paths and paths that occur among the first $J_2$ steps of a connection, counted from an end of this connection on this square.
+\end{lemma}
+
+The bound $6J_2+4$ in~\eqref{eq:Dlocal} depends on $J_2$, which is chosen after $H_0$. This causes no circularity. We will apply Proposition~\ref{prop:removal} with this bound in the role of $c_0$, and the radius in this proposition depends only on $a$ and $B$; only the threshold for $n$ depends on $c_0$.
+
+\begin{proof}
+Choose the connections independently for all demands, with the law~\eqref{eq:bridge}. By Lemma~\ref{lem:bridge} each of them consists of two halves, read from its two ends. Up to a factor $8$, each half is dominated by a walk of $P$ or $P^{\mathsf T}$ from the corresponding end. In the following, \emph{times} are counted from the end of the respective half.
+
+\step{Failures of a single demand}
+We say that a demand \emph{fails} if one of its halves violates one of the following conditions.
+\begin{itemize}[leftmargin=2em]
+\item At times $\ge J_2$ the walk has distance larger than $J_1$ from $S$.
+\item At times between $1$ and $J_2$ the walk is not in $S$.
+\item The walk visits every ball of radius $H_0$ at most $J_2$ times.
+\end{itemize}
+We show that a failure has probability $o(1)$. Recall that $J_1$ measures the neighborhood of a square and $J_2$ the number of steps needed to leave it. For the first condition, fix a position and make $J_2$ further steps. As different squares have distance larger than $20J_2$, only the neighborhood of one square can be reached. This neighborhood has $O(n^{J_1})$ elements, and~\eqref{eq:threescales} gives
+\[
+  \norm{U^{J_2}\1_{\{\text{distance}\le J_1\text{ from }S\}}}_\infty\le n^{-E_0-2J_1-10},
+\]
+and the same bound holds for more than $J_2$ steps, so that the sum over at most $n^F$ times is $o(1)$. For the second condition, only the four paths of the square at the end of the walk can be reached at times below $J_2$, each with probability $O(n^{-a})$ at any time $\ge1$. If the third condition fails, then there are two times whose difference is at least $J_2$, such that the two positions have distance at most $2H_0$. By~\eqref{eq:threescales}, the probability of this is at most $n^{2F}\cdot O(n^{2H_0})\cdot n^{-E_0-5J_1-20}=o(1)$.
+
+\step{Conflicts between two demands}
+Two demands are in \emph{conflict} if they use the same path, or if they use two paths at distance at most $2H_0$ at times that are both at least $J_2$. We show that for a given demand, the probabilities of the conflicts with all other demands add up to $o(1)$.
+
+If both times are smaller than $J_2$, then both halves begin on the same square. There are only boundedly many such halves, and their starting points are distinct. If one of the times is positive, a collision has probability $O(n^{-a})$.
+
+Otherwise, consider the given demand at time $j$, starting at $x$, and all other demands at time $i$, where $i$ or $j$ is at least $J_2$. The other starting points are distinct elements of $S$. Let one of them start at $x'\in S$ and follow the walk $U'\in\{P,P^{\mathsf T}\}$, while the given demand follows $U_1$. As the two demands are independent, Lemma~\ref{lem:bridge} bounds the probability that they meet at the times $j$ and $i$ by $64\sum_zU_1^j(x,z)\,(U')^i(x',z)$. Summing over $x'\in S$ we get at most $64\,(U_1^jU_2^i\1_S)(x)$, where $U_2$ is the transpose of $U'$. The last $J_2$ steps of this product can only end in the four paths of one square, so it is at most $4n^{-E_0-5J_1-20}$. If both times are at least $J_2$, we also have to consider the $O(n^{2H_0})$ paths at distance at most $2H_0$ from the position at time $j$, and apply the same bound to $U_2^i\1_S$. Summing over at most $n^{2F}$ pairs of times, we get $o(1)$, because $E_0>2F$ and $J_1>H_0$.
+
+\step{Avoiding everything}
+We apply Lemma~\ref{lem:lll}, with one variable for each demand. The unwanted events are the failures and the conflicts, and the parameter of each event is twice its probability. The parameters of all events that involve a given demand add up to $o(1)$. Hence the condition of the lemma holds, and the event $\cG$ that nothing unwanted occurs has positive probability.
+
+Assume $\cG$. A ball of radius $H_0$ contains at most four paths of $S$. Visits at times below $J_2$ come from at most four ends on one square, because $2(H_0+J_2)<H$, and there are at most $4J_2$ of them. Visits at times at least $J_2$ come from a single demand, since there are no conflicts, and there are at most $J_2$ of them for each half. This proves~\eqref{eq:Dlocal}. The last assertion of the lemma is the first condition above, together with the distance between the squares.
+
+\step{Masses}
+Let $f$ be a row of $U^j$ with $\frac t2\le j\le t$. For the demand number $i$ let $X_i$ be the sum of $f$ over all visits of its connection, with repetitions. By~\eqref{eq:threescales}, $0\le X_i\le M_0:=n^F\cdot n^{-5d-200}$. As before, the visits at time $s$ contribute to $\sum_i\E X_i$ at most a constant times $(U^jU_2^s\1_S)_x$, where $x$ is the index of the row. For $s\le t$ this is at most $n^8\chi$ by~\eqref{eq:accmass}, and for $s>t$ the same bound holds, because $\norm{U_2^s\1_S}_\infty\le\norm{U_2^t\1_S}_\infty$. Altogether $\sum_i\E X_i=O(\chi n^{F+8})$.
+
+We need a bound that holds conditionally on $\cG$. The quantities $e^{X_i/M_0}-1$ are nonnegative and depend on one variable each, and the factors $\Delta_i$ in~\eqref{eq:lllmoment} are at most $2$. Since $e^x-1\le2x$ on $[0,1]$,
+\[
+  \E\Bigl[\exp\Bigl(\sum_i\frac{X_i}{M_0}\Bigr)\,\Big|\,\cG\Bigr]\le\prod_i\Bigl(1+2\,\E\bigl(e^{X_i/M_0}-1\bigr)\Bigr)\le\exp\Bigl(\frac4{M_0}\sum_i\E X_i\Bigr).
+\]
+By Markov's inequality, the conditional probability of $\sum_iX_i>\frac12\chi n^{F+15}$ is at most
+\[
+  \exp\bigl(-\chi n^{F+15}/(4M_0)\bigr)\le e^{-n^2}.
+\]
+Since there are only $2^{O(n)}$ rows, some state in $\cG$ satisfies the opposite inequality for all rows. Together with~\eqref{eq:accmass} for the set $S$ itself this gives~\eqref{eq:Dmass}.
+
+\step{Simple connections}
+If a connection visits a path twice, delete the part between the two visits, and repeat this until no path occurs twice. The remaining links are still links from exits to entries in sectors, and the levels of the remaining paths do not change. All estimates remain true for the smaller set of paths, and a path that occurred among the first $J_2$ steps from an end still does so.
+\end{proof}
+
+\subsection{The landmarks}\label{subsec:landmarks}
+The \emph{landmarks} are the designated sides of all selected squares and all links of the connections of Lemma~\ref{lem:connections}. No end is used by two landmarks. Indeed, a source of a square uses its exit for the designated side, and its entry at most for the arrival of a connection; for targets it is the other way round. All other paths are used by one connection only.
+
+\begin{lemma}[Landmarks can be reached]\label{lem:system}
+The paths, the sectors and these landmarks form a level system with landmarks in the sense of Definition~\ref{def:system}, for the exponents $\frac a2$ and $B+1$, with suitable weights on the free ends. The conditions~\eqref{eq:accessA}, \eqref{eq:accessZ} and~\eqref{eq:accessupper} hold for the sets $A$ and $Z$ of Section~\ref{subsec:squares}, with $c=\frac13$ and $C=6$.
+\end{lemma}
+
+\begin{proof}
+\step{The weights}
+In every sector we remove the row and the column of each landmark, and thus equally many rows and columns. We apply Proposition~\ref{prop:removal} to the weight in Theorem~\ref{thm:levels}(ii). Links join paths at distance at most one, so~\eqref{eq:Dlocal} implies~\eqref{eq:removal} with $2(6J_2+4)$ in place of $c_0$. We get bistochastic weights on the free rows and columns that differ from the old ones by factors $1+o(1)$ only, with gap at least $\frac12n^{-B}$. For a bistochastic weight between rows and columns, the eigenvalues of the walk are the singular values of the matrix and their negatives, so the gap is one minus the second largest singular value. By Theorem~\ref{thm:levels}(i) no sector is empty. Every row has at least $n^a$ links, and at most $6J_2+4$ of them are removed, which leaves at least two free columns. This proves the first assertion. Let $P_*$ be the matrix of free passages.
+
+\step{Reaching $A$}
+Let $x$ be a path with free exit. Before the removal, the walks of $t$ steps from $x$ to $A$ have weight at least $\frac12\chi$, by~\eqref{eq:accinitial}. A walk that avoids $\Occ$ at the times $1,\dots,t-1$ is still possible, since the entries of the paths of $A$ are free, and its weight has changed by a factor $1+o(1)$. We show that the walks that meet $\Occ$ at time $j$ have weight $o(\chi)$, for each $j$ with $1\le j<t$.
+
+If $j\le\frac t2$, the weight is at most $2\chi\cdot(P^j\1_{\Occ})(x)$ by~\eqref{eq:accinitial}. This is $o(\chi)$, because $\norm{P\1_{\Occ}}_\infty=O(n^{-a})$ by~\eqref{eq:Dlocal}.
+
+If $j>\frac t2$ and $t-j\ge J_1$, we use $\norm{P^{t-j}\1_A}_\infty\le4n^{-E_0-5}$. This follows from~\eqref{eq:threescales}, since the last $J_1$ steps can only lead to a single square. With~\eqref{eq:Dmass} the weight is at most $4n^{-E_0-5}\cdot\chi n^{F+15}=o(\chi)$.
+
+If $1\le t-j<J_1$, there are no such walks at all (Figure~\ref{fig:asymmetry}). The reason is that the walk arrives from lower levels, while the connection on this square leaves towards higher levels. Suppose that a walk ends at $u\in A$, a source in level $i$. At time $j$ it is in level $i-(t-j)$ and at distance less than $J_1$ from $u$. By Lemma~\ref{lem:connections}, the only occupied paths that close to the square of $u$ are those of the square itself and those of the first $J_2$ steps of the unique connection on this square, which starts in level $i+1$. Their levels are $i,i+1,\dots,i+1+J_2$. Since $1\le t-j<J_1$ and $k>10t+10J_2$, the level $i-(t-j)$ is not among them modulo $k$. Hence the walk is not in $\Occ$ at time $j$.
+
+Since $t$ is fixed, the total loss is $o(\chi)$. This proves~\eqref{eq:accessA} with $c=\frac13$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\foreach \x/\n in {-3/{i-3},-2/{i-2},-1/{i-1},0/{i},1/{i+1},2/{i+2},3/{i+3},4/{i+4}}{
+  \draw[gray!40] (1.35*\x,-.35)--(1.35*\x,1.65); \node at (1.35*\x,-.65) {$\n$};}
+\foreach \y in {0,1.3}{\draw[line width=1.6pt,-{Latex[length=1.8mm]}] (0,\y)--(1.3,\y);}
+\draw[gray,dashed] (0,0)--(0,1.3) (1.35,0)--(1.35,1.3);
+\draw[gray!70!black,-{Latex[length=2mm]}] (-4.05,1.1)--(-2.7,1.45)--(-1.35,1.2)--(-.08,1.3);
+\draw[add,-{Latex[length=2mm]}] (1.42,0)--(2.7,.2)--(4.05,-.1)--(5.4,.1);
+\foreach \x/\y in {0/0,0/1.3,1.35/0,1.35/1.3}{\node[any] at (\x,\y) {};}
+\node[above=3pt] at (0,1.6) {$s_1=u\in A$}; \node[below left] at (0,0) {$s_2$};
+\node[above right] at (1.35,1.3) {$t_1$}; \node[below right] at (1.35,0) {$t_2$};
+\node at (-2.7,1.8) {walk to $u$}; \node[blue!70!black] at (4.05,.5) {connection};
+\end{tikzpicture}
+\caption{A square of the first list. The numbers are the levels. Walks to $u$ arrive from lower levels, and the only connection on the square leaves towards higher levels. Close to the square they do not meet.}
+\label{fig:asymmetry}
+\end{figure}
+
+\step{Reaching $Z$}
+For~\eqref{eq:accessZ} we use the same argument for the reversed walk. The connection on a square of the second list arrives in the level $i$ of the sources, and its last $J_2$ steps are in the levels $i,i-1,\dots,i-J_2$. A reversed walk that ends at a target $v\in Z$ of this square, in level $i+1$, comes from higher levels. Finally,~\eqref{eq:accessupper} follows from~\eqref{eq:accinitial}: removing steps does not increase weights, and the corrections cost a factor $1+o(1)$ in each of at most $t$ steps.
+\end{proof}
+
+\subsection{One cycle}\label{subsec:onecycle}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joining}]
+We apply Theorem~\ref{thm:landmarks} to the system of Lemma~\ref{lem:system}. The condition on $t$ holds since $\frac a2\cdot\frac t8>d+2$. We obtain links between the free ends such that, together with the landmarks, they form cycles through all paths, each of which contains a landmark.
+
+\step{A connected graph}
+Consider the graph whose vertices are the paths, and whose edges are the links of all these cycles and in addition all four sides of all selected squares. We claim that it is connected. The four paths of a square are connected with each other by its sides. Every connection links two squares: every square of the first two lists is linked to a principal square, and the principal squares form a chain. Therefore all landmarks belong to one component. As every cycle contains a landmark, there is only one component.
+
+\step{Exchanges}
+We now merge the cycles by exchanging sides of squares (Figure~\ref{fig:exchange}). From now on we regard the cycles as not oriented. During the process, the following remains true for every selected square: either its two designated sides are links of the present cycles, or its four paths lie on one cycle. This is clear at the beginning.
+
+Suppose that there is more than one cycle. The graph above is connected, so some square has paths on two different cycles. Hence its designated sides $s_1t_1$ and $s_2t_2$ are links of two different cycles. Remove these two links. Each of the two cycles becomes a chain of paths. The first chain ends with the exit of $s_1$ and the entry of $t_1$, the second one with the exit of $s_2$ and the entry of $t_2$. The other two sides $s_1s_2$ and $t_1t_2$ of the square join the two chains to one cycle. One of the chains is now traversed backwards.
+
+After this exchange, the four paths of the square lie on one cycle, and this remains true, since cycles are only merged. The other squares are disjoint from this one, so nothing changes for them. The graph above does not change either, because it contains all sides of the squares. Every end still has exactly one link. \emph{Only links are exchanged. The paths, and in particular the edges of $M$, are never touched.} Every exchange reduces the number of cycles by one. After finitely many exchanges there is thus a single cycle through all paths.
+
+\step{Back to the cube}
+Replace every vertex of this cycle by the corresponding path of $\cP'$. The two ends of a trivial path are at the same vertex $v$, and the cycle then simply passes through $v$. We obtain a connected graph on $V$, a priori with multiple edges, in which every vertex has degree two. If an edge of $Q_n$ occurred twice, then its two ends would form a component. As there are more than two vertices, this does not happen, and we have a Hamilton cycle of $Q_n$. It contains all edges of $\cP'$, and thus all edges of $\cP$.
+\end{proof}
+
+\begin{remark}\label{rem:orientation}
+One might want to keep the orientations, so that every link of the final cycle leads from an exit to an entry. This is impossible in general, for instance if $M$ is perfect. Then every path of $\cP'$ begins and ends with a matching edge and has an odd number of edges, so its two ends have opposite parities. A link from an exit to an entry also joins opposite parities. Along a sequence of such links all exits therefore have the same parity. But exits of both parities exist, by Theorem~\ref{thm:levels}(i).
+\end{remark}

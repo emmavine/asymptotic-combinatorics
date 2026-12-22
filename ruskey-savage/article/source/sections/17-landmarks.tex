@@ -1,0 +1,255 @@
+\section{Forcing cycles through landmarks}\label{sec:landmarks}
+
+We return to paths arranged in levels. Some links between consecutive levels have been imposed in advance. We call them \emph{landmarks}. The goal of this section is to choose the remaining links such that every cycle contains a landmark.
+
+\emph{The idea.} Start with any choice of links. If a cycle avoids all landmarks, change a few links on it at random, by the circuits of Section~\ref{sec:circuits}, one circuit in each of several consecutive levels. There are two kinds of defects. A \emph{short} cycle without landmarks is broken by changing a constant number of consecutive links. A \emph{long segment} without landmarks is led to a landmark: we replace a link so that the segment continues, after $t$ free steps, at a landmark, and symmetrically backwards. Lemma~\ref{lem:replacements} shows that the process ends, provided that every action can be reconstructed from its result and little additional information. This is possible because every circuit changes one link in its own level, and all other links of the defect are still there.
+
+\subsection{The statement}\label{subsec:landmarkstatement}
+
+\begin{definition}[Level system with landmarks]\label{def:system}
+Let $a>0$, $B\ge1$ and let $k\ge3$ be an integer. A \emph{level system with landmarks} in dimension $n$ consists of the following data.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A set of at most four types with a bijection $\ty\mapsto\bar\ty$, and a finite set of \emph{paths}. Every path has a level in $\Z/k\Z$, an entry and an exit. Entries and exits have a type and sit at vertices of $Q_n$, at most two entries and at most two exits at each vertex.
+\item The \emph{sectors} $(i,\ty)$, for all levels $i$ and all types $\ty$. The rows of the sector are the exits of type $\ty$ in level $i$. Its columns are the entries of type $\bar\ty$ in level $i+1$.
+\item The \emph{landmarks}, which are pairs of a row and a column of the same sector, pairwise disjoint. An entry or exit is \emph{imposed} if it belongs to a landmark, and \emph{free} otherwise.
+\item In \emph{every} sector, equally many free rows and free columns, whose number $m_*$ satisfies $2\le m_*\le2^{2n}$, and a bistochastic weight $W$ between them, with values at most $n^{-a}$ and second largest singular value at most $1-n^{-B}$, whose nonzero entries follow edges of $Q_n$.
+\end{enumerate}
+\end{definition}
+
+Let $P_*$ be the matrix of the free passages: $P_*(u,x)$ is the value of $W$ at the exit of $u$ and the entry of $x$ if both are free and belong to the same sector, and zero otherwise.
+
+\begin{theorem}[Reaching landmarks]\label{thm:landmarks}
+Let $a>0$, $B\ge1$, $d>0$, and let $t$ be an even integer with $at/8>d+2$. There is an integer $k_0$ such that for every $k\ge k_0$ and all $c,C>0$ there is a threshold $n_1$ with the following property. Let $n\ge n_1$ and let a level system with landmarks be given, for $a,B,k$. Let $A$ be a set of paths with imposed exit, and $Z$ a set of paths with imposed entry. Suppose that, with $\chi=n^{-d}$,
+\begin{align}
+ (P_*^t\1_A)(v)&\ge c\chi&&\text{for every path $v$ with free exit},\label{eq:accessA}\\
+ ((P_*^{\mathsf T})^t\1_Z)(v)&\ge c\chi&&\text{for every path $v$ with free entry},\label{eq:accessZ}\\
+ \norm{P_*^j\1_A}_\infty+\norm{(P_*^{\mathsf T})^j\1_Z}_\infty&\le C\chi&&\text{for }\tfrac t2\le j\le t .\label{eq:accessupper}
+\end{align}
+Then we can choose, in the support of the weight of every sector, a perfect matching between the free rows and the free columns, such that every cycle formed by the paths, these links and the landmarks contains a landmark.
+\end{theorem}
+
+The first two conditions say that landmarks can be reached from everywhere, forwards and backwards, with about the expected probability. The third one says that no path is much closer to them than the others. The order of the quantifiers matters: $k_0$ depends only on $a,B,d,t$, while $c$ and $C$ may depend on $k$.
+
+\subsection{Configurations and defects}\label{subsec:defects}
+We apply Lemma~\ref{lem:replacements}. A \emph{configuration} $h$ consists of a perfect matching between free rows and free columns in the support of the weight, for every sector. Such matchings exist by Lemma~\ref{lem:rounding}. The \emph{sites} are the free rows of all sectors, that is, the paths with free exit. The measure $\mu$ is the product of the measures of Theorem~\ref{thm:circuits} for all sectors. We apply this theorem with $c_0=2$ and with an exponent $e$ that is fixed at the end of the section. Its constants are denoted by $C_1$, $C_2$, $c$ and $\eps_n$. To avoid confusion, the constant $c$ in~\eqref{eq:accessA} and~\eqref{eq:accessZ} is denoted by $c'$ from now on. Recall $L=\lceil n^{B+4}\rceil$.
+
+Together with the landmarks, a configuration $h$ defines a permutation $\pi_h$ of the paths: $\pi_h(x)$ is the path whose entry is joined to the exit of $x$. For two rows $u,v$ of a sector, the matrix $D^h_{uv}=W_{u,h(v)}$ of Section~\ref{sec:circuits} is
+\begin{equation}\label{eq:DP}
+  D^h_{uv}=P_*(u,\pi_h(v)).
+\end{equation}
+
+Let $R_*=\lceil n^b\rceil$, where $b$ is a constant to be chosen. A configuration is satisfactory if it has none of the following \emph{defects}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item a cycle of $\pi_h$ without landmarks that has at most $R_*$ links;
+\item a \emph{segment} without landmarks: $R_*+1$ distinct paths $u_0,\dots,u_{R_*}$ with $\pi_h(u_j)=u_{j+1}$, all of whose $R_*$ links are free.
+\end{enumerate}
+The \emph{rows} of a segment are $u_0,\dots,u_{R_*-1}$. The link that leaves $u_{R_*}$ does not belong to the segment. A longer cycle without landmarks contains such a segment. In a satisfactory configuration every cycle therefore contains a landmark, and Theorem~\ref{thm:landmarks} is proved once we find one.
+
+If a configuration has a defect, choose one by a fixed rule. We remove it by applying circuits in several \emph{different} sectors. Such an action is determined by the defect, by the circuits, and by the values of $h$ on its \emph{scope}: the rows of the defect together with the sets $S(\mathcal C)$ of all its circuits. It can be applied to every configuration that has the same values on the scope. The result is again a configuration, since a circuit of positive weight $K_h$ only uses links in the support of $W$. We do not ask whether the fixed rule would choose the same defect there. The numbers $p_{\mathsf a}$ in~\eqref{eq:cycleprob} and~\eqref{eq:segmentprob} below depend only on the action, because $K_h(\mathcal C)$ depends only on the values of $h$ on $S(\mathcal C)$. Since different circuits act in different sectors, reversibility~\eqref{eq:reversible} gives, for the result $y$ of an action with circuits $\mathcal C_1,\mathcal C_2,\dots$ applied to $h$,
+\begin{equation}\label{eq:productreverse}
+  \frac{\mu(h)}{\mu(y)}\prod_iK_h(\mathcal C_i)=\prod_iK_y(\mathcal C_i'),\qquad\mathcal C_i'=\overleftarrow{\mathcal C_i}.
+\end{equation}
+In the sum~\eqref{eq:Gamma} we can thus work entirely in the configuration $y$, with the reversed circuits.
+
+\subsection{Reading the old configuration in the new one}\label{subsec:dictionary}
+We collect what the reversed circuits tell us. For a circuit $\mathcal C'$ and a row $u$ on it, let $\mathrm s_{\mathcal C'}(u)$ be the next row on $\mathcal C'$.
+
+\begin{lemma}[Dictionary]\label{lem:dictionary}
+Let $y$ be a configuration and $\rho=\pi_y$. Let $\mathcal C'$ be a circuit of a sector in the configuration $y$, and let $h=y^{\mathcal C'}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item We have $\pi_h(u)=\rho(\mathrm s_{\mathcal C'}(u))$ for the rows $u$ of $\mathcal C'$, and $\pi_h=\rho$ for all other paths. In particular, if $\mathcal C'$ and $x'=\pi_h(u)$ are known, then $\rho^{-1}(x')$ is a row of $\mathcal C'$, and $u$ is the row before it.
+\item For a given row $u$, $\ \sum_{\mathcal C'\ni u}K_y(\mathcal C')\le C_2$.
+\item For given paths $u,x'$, the sum of $K_y(\mathcal C')$ over all circuits $\mathcal C'\ni u$ with $\pi_h(u)=x'$ is at most $C_2P_*(u,x')$.
+\item For a given site $x$, $\ \sum_{\mathcal C':\,x\in S(\mathcal C')}K_y(\mathcal C')\le n^{C_1}C_2$.
+\end{enumerate}
+Moreover, for every $p>0$ and $n$ large, all entries of $P_*^r$ are at most $n^{-p}$ if $r\ge r_0(p):=j(a,p)$.
+\end{lemma}
+
+\begin{proof}
+(i) is the definition of $y^{\mathcal C'}$: the row $u$ receives the column of the next row. (ii) is the first part of~\eqref{eq:circuitupper}. In (iii) the circuit has to contain the step $u\to\rho^{-1}(x')$. By~\eqref{eq:circuitupper} and~\eqref{eq:DP} the sum is at most $C_2D^y_{u,\rho^{-1}(x')}=C_2P_*(u,x')$. For (iv), sum (ii) over the rows in the list of Theorem~\ref{thm:circuits}(i). The last assertion is Lemma~\ref{lem:dispersionseq}, where a path is placed at its exit before a step and at its entry after a step.
+\end{proof}
+
+\subsection{Short cycles}\label{subsec:shortcycles}
+Let $x_0\to x_1\to\dots\to x_{\ell-1}\to x_0$ be a cycle of $\pi_h$ without landmarks, with $\ell\le R_*$. Every link goes to the next level, so $\ell\ge k$. For each sector let $S$ be the set of its rows on the cycle, and let $E(S)$ be the set of exceptional rows that Theorem~\ref{thm:circuits}(iii) provides for $S$.
+
+\step{Leaving the cycle}
+For $u\in S\setminus E(S)$, the rows $r\notin S\cup E(S)$ satisfy $\sum_rD^h_{ur}\ge\frac12$. For each of them, circuits that contain $u\to r$ and avoid all other rows of the cycle have total weight at least $cD^h_{ur}$. Hence the circuits that pass through $u$ and avoid all other rows of the cycle have total weight at least $c_4:=\frac c2$.
+
+Let $p$ be an exponent, fixed at the end, and put
+\begin{equation}\label{eq:run}
+  r_1=2r_0(p)+1 .
+\end{equation}
+We require $k\ge r_1$, so that the cycle has at least $r_1$ rows. The number of exceptional rows on the cycle is at most $\eps_n\ell$, which is less than $\ell/r_1$ for $n$ large. It follows that there are $r_1$ consecutive links on the cycle whose rows are not exceptional. Otherwise each of the $\ell$ runs of $r_1$ consecutive rows would contain an exceptional row, and since a row lies in $r_1$ runs only, there would be at least $\ell/r_1$ exceptional rows. Choose the first run without exceptional rows in a fixed ordering, and number the cycle so that these rows are $x_0,\dots,x_{r_1-1}$. They belong to different levels, hence to different sectors. For each $i<r_1$ choose independently a circuit $\mathcal C_i$ that passes through $x_i$ and avoids all other rows of the cycle, with probability $K_h(\mathcal C_i)$ divided by the total weight of all these circuits. Apply all of them. The site of this action is $x_0$, and its probability is at most
+\begin{equation}\label{eq:cycleprob}
+  p_{\mathsf a}=c_4^{-r_1}\prod_{i<r_1}K_h(\mathcal C_i).
+\end{equation}
+An action of this kind is called a \emph{cycle action}: it consists of a cycle of $\pi_h$ without landmarks, with $r_1\le\ell\le R_*$ links, and of circuits $\mathcal C_0,\dots,\mathcal C_{r_1-1}$ with $L$ to $2L$ rows as above.
+
+\begin{lemma}[Cycle actions with a given result]\label{lem:shortcycles}
+Let $y$ be a configuration and $x$ a site. Consider all cycle actions with result $y$ whose scope contains $x$. They are determined by $x_0$ and by the reversed circuits $\mathcal C_i'$, and for $n$ large
+\[
+  \sum\prod_{i<r_1}K_y(\mathcal C_i')\le C_2^{r_1}\bigl(R_*^2+2r_1L\,n^{C_1}R_*\bigr)n^{-p}.
+\]
+\end{lemma}
+
+The factor $n^{-p}$ is the gain. It has to compensate the $R_*^2$ choices for the length of the cycle and the position of $x$, and the size of the scope. It arises because the $r_1$ changed links lie between two paths that can be determined independently: the unchanged part of the cycle connects the two ends of the changed part (Figure~\ref{fig:cycle}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\draw[gray!70!black,line width=1pt,-{Latex[length=2mm]}] (4.6,0) arc[start angle=0,end angle=-180,x radius=2.3,y radius=.95];
+\foreach \i in {0,...,5}{\coordinate (p\i) at (\i*.92,0);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5}{\draw[gray,dashed,-{Latex[length=1.6mm]}] (p\i)--(p\j);
+  \draw[add,-{Latex[length=1.6mm]}] (p\i)--+(.45,.95);}
+\foreach \i in {0,...,5}{\node[any] at (p\i) {};}
+\node[left=2pt] at (p0) {$x_0$}; \node[right=2pt] at (p5) {$x_{r_1}$};
+\node at (2.3,-1.25) {unchanged: $x_0=\rho^{\ell-r_1}(x_{r_1})$};
+\node at (2.6,1.25) {new links after the action};
+\end{tikzpicture}
+\caption{A cycle action with $r_1=5$ changed links (dashed). In the new permutation $\rho$, the unchanged part of the cycle still leads from $x_{r_1}$ to $x_0$. The reversed circuits therefore have to reproduce a walk of $r_1$ steps with two known ends.}
+\label{fig:cycle}
+\end{figure}
+
+\begin{proof}
+The circuits are in different sectors, so $h$ is obtained from $y$ by applying all reversed circuits, and the cycle is the orbit of $x_0$ under $\pi_h$. This proves the first assertion.
+
+Write $\rho=\pi_y$ and $x_\ell=x_0$. In the following sums we drop all conditions that are not needed; all terms are nonnegative. We use two facts. First, $\pi_h(x_i)=x_{i+1}$. By Lemma~\ref{lem:dictionary}(iii) the sum over $\mathcal C_i'$ and $x_{i+1}$ for given $x_i$ is therefore at most $C_2$, and the same is true for the sum over $\mathcal C_i'$ and $x_i$ for given $x_{i+1}$. More generally, the sum over $r$ consecutive circuits $\mathcal C'_i,\dots,\mathcal C'_{i+r-1}$ between given paths $x_i$ and $x_{i+r}$ is at most $C_2^rP_*^r(x_i,x_{i+r})$. Second, the circuits avoid the rows $x_{r_1},\dots,x_{\ell-1}$, so
+\begin{equation}\label{eq:intact}
+  x_0=\rho^{\ell-r_1}(x_{r_1}).
+\end{equation}
+
+\emph{Case 1: $x=x_m$ with $r_1\le m<\ell$.} There are at most $R_*^2$ choices for $\ell$ and $m$. They determine $x_{r_1}=\rho^{-(m-r_1)}(x)$ and $x_0=\rho^{\ell-m}(x)$. The $r_1\ge r_0(p)$ circuits lie between two known paths, so their sum is at most $C_2^{r_1}n^{-p}$.
+
+\emph{Case 2: $x\in S(\mathcal C_i)$ with $0\le i<r_1$.} This includes $x=x_i$. There are at most $r_1R_*$ choices for $\ell$ and $i$. The sum over $\mathcal C'_i$ is at most $n^{C_1}C_2$ by Lemma~\ref{lem:dictionary}(iv), and there are at most $2L$ choices for $x_i$ among the rows of $\mathcal C_i'$. Then $x_{i+1}=\rho(\mathrm s_{\mathcal C'_i}(x_i))$ is known as well. There remain $i$ circuits before and $2r_0(p)-i$ circuits after $\mathcal C_i$. One of these numbers is at least $r_0(p)$.
+
+If $i\ge r_0(p)$, sum first over $\mathcal C'_{i+1},\dots,\mathcal C'_{r_1-1}$, starting from $x_{i+1}$. This determines $x_{r_1}$, and $x_0$ by~\eqref{eq:intact}. The other $i$ circuits lie between the known paths $x_0$ and $x_i$. If $i<r_0(p)$, sum first over $\mathcal C'_{i-1},\dots,\mathcal C'_0$, going back from $x_i$. This determines $x_0$, and $x_{r_1}$ by~\eqref{eq:intact}. The other circuits lie between the known paths $x_{i+1}$ and $x_{r_1}$. In both cases the $r_1-1$ circuits other than $\mathcal C'_i$ contribute at most $C_2^{r_1-1}n^{-p}$.
+\end{proof}
+
+By~\eqref{eq:productreverse} and~\eqref{eq:cycleprob}, the contribution of the cycle actions to $\Gamma$ in~\eqref{eq:Gamma} is at most
+\begin{equation}\label{eq:gammacycle}
+  \Gamma_{\mathrm{cyc}}\le C_k\bigl(R_*^2+R_*n^{C_1}L\bigr)n^{-p}.
+\end{equation}
+
+\subsection{Long segments}\label{subsec:longsegments}
+Let $u_0\to\dots\to u_{R_*}$ be a segment without landmarks. We want to change the configuration such that every part of the segment is followed, or preceded, by a landmark.
+
+\step{A window}
+A \emph{window} consists of $2t$ consecutive links of the segment, from $g^-=u_i$ to $g^+=u_{i+2t}$. We change only its first and its last link, and lead the segment away from $g^-$ and back to $g^+$ along free links:
+\begin{equation}\label{eq:window}
+  g^-=\alpha_0\to\alpha_1\to\dots\to\alpha_t\in A,\qquad Z\ni\beta_0\to\beta_1\to\dots\to\beta_t=g^+
+\end{equation}
+(Figure~\ref{fig:window}). Since $\alpha_t$ has an imposed exit and $\beta_0$ an imposed entry, landmarks follow $\alpha_t$ and precede $\beta_0$. The paths $\alpha_0,\dots,\alpha_{t-1},\beta_0,\dots,\beta_{t-1}$ are in $2t$ consecutive levels. If $k\ge2t$, the $2t$ steps in~\eqref{eq:window} start in different sectors, and we can impose each of them by one circuit.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\footnotesize}]
+\coordinate (u) at (1,1.8); \coordinate (v) at (10.4,1.8); \coordinate (a) at (5.0,1.8); \coordinate (z) at (6.4,1.8); \coordinate (l) at (3.2,0); \coordinate (r) at (8.2,0);
+\draw[gray!70!black,-{Latex[length=2mm]},line width=.9pt] (-.2,1.8)--(u);
+\draw[gray!70!black,-{Latex[length=2mm]},line width=.9pt] (v)--(11.6,1.8);
+\draw[gray,dashed,-{Latex[length=2mm]}] (u)--node[pos=.5,below,sloped]{removed}(l);
+\draw[gray,dashed,-{Latex[length=2mm]}] (r)--node[pos=.5,below,sloped]{removed}(v);
+\draw[gray!70!black,-{Latex[length=2mm]},line width=.9pt] (l)--node[above]{$2t-2$ unchanged links}(r);
+\draw[add,-{Latex[length=2mm]}] (u)--node[above]{$t$ free links}(a);
+\draw[add,-{Latex[length=2mm]}] (z)--node[above]{$t$ free links}(v);
+\draw[line width=1.8pt,-{Latex[length=2mm]}] (a)--(5.0,2.55);
+\draw[line width=1.8pt,-{Latex[length=2mm]}] (6.4,2.55)--(z);
+\node at (5.7,2.75) {landmarks};
+\foreach \x in {u,v,a,z,l,r}{\node[any] at (\x) {};}
+\node[above=3pt] at (u) {$g^-=u_i$}; \node[above=3pt] at (v) {$g^+=u_{i+2t}$};
+\node[below=3pt] at (a) {$\alpha_t\in A$}; \node[below=3pt] at (z) {$\beta_0\in Z$};
+\node[below=3pt] at (l) {$u_{i+1}$}; \node[below=3pt] at (r) {$u_{i+2t-1}$};
+\end{tikzpicture}
+\caption{A window before and after an action. The unchanged links in the middle allow us to find one removed link if the other one is known.}
+\label{fig:window}
+\end{figure}
+
+\step{Most windows are suitable}
+For each sector let $S$ be the set of rows of the segment, and $E(S)$ the set of exceptional rows. We discard the $o(R_*)$ windows whose first or last row, $u_i$ or $u_{i+2t-1}$, is exceptional. Let $X$ be the set of all paths of the segment, of all paths with exit in some $E(S)$, and of all paths $\pi_h(r)$ with $r$ in some $E(S)$. Then $|X|=O(R_*)$. We only use walks~\eqref{eq:window} that avoid $X$, except at $\alpha_0=g^-$ and $\beta_t=g^+$.
+
+How much weight do we lose? Let $\mathcal Q$ be any set of $O(R_*)$ paths. The total weight of all walks of $t$ steps from $\mathcal Q$ to $A$ that are in $X$ after $j$ steps, for a given $j$ with $1\le j\le t$, is at most
+\[
+  \norm{\1_{\mathcal Q}P_*^j}_2\cdot\bigl\|(P_*^{t-j}\1_A)|_X\bigr\|_2 .
+\]
+By Lemma~\ref{lem:onestep} the first factor is $O((n^{-a}\log n)^{j/2}\sqrt{R_*})$. By~\eqref{eq:accessupper} the second one is $O(\chi\sqrt{R_*})$ for $j\le\frac t2$, and it is always $O(\sqrt{R_*})$. Since $at/8>d+2$ and $\chi=n^{-d}$, the sum over $j$ is $o(\chi R_*)$. On the other hand, by~\eqref{eq:accessA} the walks from each single path $g^-$ to $A$ have weight at least $c'\chi$. We apply the bound $o(\chi R_*)$ to the set $\mathcal Q$ of all starting points $g^-$ of windows for which the walks that avoid $X$ have weight less than $\frac12c'\chi$. Each of them loses at least $\frac12c'\chi$, and hence $|\mathcal Q|=o(R_*)$. In other words, for all but $o(R_*)$ windows, the walks from $g^-$ to $A$ that avoid $X$ have weight at least $\frac12c'\chi$. The same argument for $P_*^{\mathsf T}$, with~\eqref{eq:accessZ}, applies to the walks from $Z$ to $g^+$.
+
+\step{Imposing the steps}
+Let the two walks~\eqref{eq:window} be given. To impose a step $u\to x'$, let $r=\pi_h^{-1}(x')$, and apply a circuit that contains $u\to r$; then $x'$ follows $u$ in the new configuration. Neither $u$ nor $r$ is exceptional, because the walk avoids $X$ and we discarded some windows. For the same reason $u$ and $r$ are not rows of the segment, with two exceptions: $u=g^-=u_i$ for the first step of the first walk, and $r=u_{i+2t-1}$ for the last step of the second walk. (The case $r=u_{R_*}$ is possible and harmless, since $u_{R_*}$ is not a row of the segment.) By Theorem~\ref{thm:circuits}(iii), the circuits that contain $u\to r$ and avoid all other rows of the segment have total weight at least $cD^h_{ur}=cP_*(u,x')$. If $r=u$, the link is already there, and we use the circuit with a single row.
+
+The circuits determine the two walks, since the walks can be read in the new configuration, starting at $g^-$ and going back from $g^+$. We can therefore multiply the lower bounds for the $2t$ steps and sum over all pairs of walks. The families of circuits that realize a suitable window have total weight at least $c_1\chi^2$, where the weight of a family is the product of the weights of its circuits.
+
+\step{Why three windows}
+A single window is not enough. If we use $w$ windows, the probability of an action contains the factor $R_*^{-w}$, because the position of each window is chosen at random. When we reconstruct an action from its result, we lose one factor $R_*$, since we have to guess the position of the first window. We lose another one in the condition $4s\Gamma<1$ of Lemma~\ref{lem:replacements}, because $s$ is about $R_*$. So we need $w\ge3$. Choose three intervals of the segment, each of at least $R_*/10$ links, at distance at least $R_*/10$ from each other. In each interval we only use windows that begin in a prescribed level, such that the three sets of $2t$ levels are disjoint. This is possible for $k\ge6t$, and in each interval there are at least $c_kR_*$ suitable windows of this kind. Choose one of them uniformly, and then a family of circuits with probability proportional to its weight. All $6t$ circuits are in different sectors, and they do not disturb each other. The site of this action is $u_0$, and its probability is at most
+\begin{equation}\label{eq:segmentprob}
+  p_{\mathsf a}=C_kR_*^{-3}\chi^{-6}\prod_{\mathcal C}K_h(\mathcal C).
+\end{equation}
+
+We describe the possible actions precisely. A \emph{segment action} on $h$ consists of a segment $u_0,\dots,u_{R_*}$ as above, of three positions $i_1,i_2,i_3$ with $0\le i_1$, $i_1+2t\le i_2$, $i_2+2t\le i_3$ and $i_3+2t\le R_*$, and of circuits $\mathcal C_{\nu,s}$ for $\nu\in\{1,2,3\}$ and $0\le s<2t$, in $6t$ different sectors, each with one row or with $L$ to $2L$ rows. Let $y$ be the result, $\rho=\pi_y$, and let $g_\nu^-=u_{i_\nu}$, $g_\nu^+=u_{i_\nu+2t}$ and
+\[
+   \alpha_{\nu,s}=\rho^s(g_\nu^-),\qquad\beta_{\nu,s}=\rho^{s-t}(g_\nu^+)\qquad(0\le s\le t).
+\]
+We require that:
+\begin{itemize}[leftmargin=2em]
+\item $\alpha_{\nu,t}\in A$ and $\beta_{\nu,0}\in Z$, while the exits of $\alpha_{\nu,s}$ and $\beta_{\nu,s}$ for $s<t$ and the entries of $\beta_{\nu,s}$ for $s>0$ are free;
+\item for $0\le s<t$, the circuit $\mathcal C_{\nu,s}$ contains $\alpha_{\nu,s}$, and $\mathcal C_{\nu,t+s}$ contains $\beta_{\nu,s}$;
+\item the only rows of the segment on the circuits are $u_{i_\nu}\in\mathcal C_{\nu,0}$ and $u_{i_\nu+2t-1}\in\mathcal C_{\nu,2t-1}$.
+\end{itemize}
+The actions chosen above have these properties. We call the six rows in the last item \emph{changed}. For all other rows $u_m$ of the segment, $\rho(u_m)=\pi_h(u_m)=u_{m+1}$.
+
+\emph{The simplest case.} Let us look at a single window with $t=1$, that is, at two links $g^-\to u\to g^+$. The action replaces them by $g^-\to\alpha\in A$ and $Z\ni\beta\to g^+$. It uses two circuits, $\mathcal C_0$ through $g^-$, and $\mathcal C_1$ through $\beta$ and $u$. Suppose that we know the result $y$ and the path $g^-$. Choose $\mathcal C_0'$ among the circuits through $g^-$; this costs a factor $C_2$. The dictionary gives the old successor $u$ of $g^-$. Choose $\mathcal C_1'$ among the circuits through $u$; this costs another factor $C_2$. The dictionary gives $g^+$. So the entire action is known, at the price of a constant. The only thing that we cannot read is the position of the window in the segment. The proof of the following lemma consists of steps of this kind.
+
+\begin{lemma}[Segment actions with a given result]\label{lem:longsegments}
+Let $y$ be a configuration and $x$ a site. Consider all segment actions with result $y$ whose scope contains $x$. They are determined by $u_0,i_1,i_2,i_3$ and the reversed circuits $\mathcal C'_{\nu,s}$, and
+\[
+  \sum\prod_{\nu,s}K_y(\mathcal C'_{\nu,s})\le C_2^{6t}\,(R_*+1)\bigl(4+6t+12t\,L\,n^{C_1}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Inverting the circuits gives $h$, and $u_m=\pi_h^m(u_0)$, which proves the first assertion. For the second one, we show how to recover the action step by step from $y$ and $x$, and count the choices. We say that an object is \emph{known} if it is determined by $y$, $x$ and the choices made so far. Whenever we choose a circuit, some row of it is known, and by Lemma~\ref{lem:dictionary}(ii) the sum over this circuit is at most $C_2$.
+
+\step{From one end of a window to the entire window}
+Let $g_\nu^-$ be known, and write $i=i_\nu$. Then all $\alpha_{\nu,s}$ are known, and we choose $\mathcal C'_{\nu,0},\dots,\mathcal C'_{\nu,t-1}$, which contain them. Now $u_{i+1}=\pi_h(g_\nu^-)$ is known by Lemma~\ref{lem:dictionary}(i). The rows $u_{i+1},\dots,u_{i+2t-2}$ are unchanged, so $u_{i+2t-1}=\rho^{2t-2}(u_{i+1})$ is known. We choose $\mathcal C'_{\nu,2t-1}$, which contains it, and obtain $g_\nu^+=\pi_h(u_{i+2t-1})$ and hence all $\beta_{\nu,s}$. Finally we choose the remaining $t-1$ circuits, which contain $\beta_{\nu,0},\dots,\beta_{\nu,t-2}$.
+
+Conversely, let $g_\nu^+$ be known. Then all $\beta_{\nu,s}$ are known, and we choose $\mathcal C'_{\nu,t},\dots,\mathcal C'_{\nu,2t-1}$, which contain them. We have $\pi_h(u_{i+2t-1})=g_\nu^+$ and $\rho^{-1}(g_\nu^+)=\beta_{\nu,t-1}$. By Lemma~\ref{lem:dictionary}(i), $u_{i+2t-1}$ is therefore the row before $\beta_{\nu,t-1}$ on $\mathcal C'_{\nu,2t-1}$. Then $u_{i+1}=\rho^{-(2t-2)}(u_{i+2t-1})$ is known, and we choose $\mathcal C'_{\nu,0}$, which contains $\rho^{-1}(u_{i+1})$. The row before it is $g_\nu^-$, and this gives all $\alpha_{\nu,s}$. Finally we choose the remaining $t-1$ circuits.
+
+In both cases the $2t$ circuits of the window contribute at most $C_2^{2t}$.
+
+\step{From a window to the next one}
+If $g_\nu^+$ is known and $\nu\le2$, then $g_{\nu+1}^-$ is known without any further choice. Indeed, following $\rho$ from $g_\nu^+$, we pass along unchanged rows of the segment to $g_{\nu+1}^-$, and then along $\alpha_{\nu+1,0},\dots,\alpha_{\nu+1,t}$. All these links are free, and $\alpha_{\nu+1,t}\in A$ is the first path with an imposed exit, so that we can find it and obtain $g_{\nu+1}^-=\rho^{-t}(\alpha_{\nu+1,t})$. In the same way, if $g_{\nu+1}^-$ is known, then $\beta_{\nu,0}\in Z$ is the first path with an imposed entry that we meet when we follow $\rho$ backwards from $g_{\nu+1}^-$, and $g_\nu^+=\rho^t(\beta_{\nu,0})$.
+
+\step{The segment}
+As soon as one end of one window, and the number $\nu$ of this window, are known, we obtain all three windows, and the $6t$ circuits contribute at most $C_2^{6t}$. There are at most $R_*+1$ choices for $i_1$. Then $u_0=\rho^{-i_1}(g_1^-)$, because the rows $u_0,\dots,u_{i_1-1}$ are unchanged. The positions $i_2$ and $i_3$ are obtained by counting the steps of $\rho$ from $g_\nu^+$ to $g_{\nu+1}^-$.
+
+\step{The beginning}
+It remains to find an end of a window from $x$. There are three possibilities for the position of $x$ in the scope.
+\begin{itemize}[leftmargin=2em]
+\item \emph{$x$ is an unchanged row of the segment outside the three windows.} Choose one of the four parts of the segment in which it lies: before the first window, between two windows, or after the third one. In the first three cases, the first path with imposed exit that follows $x$ is $\alpha_{\nu+1,t}$, where $\nu$ is the number of windows before $x$, and we get $g_{\nu+1}^-$. In the last case, the first path with imposed entry that we meet going backwards from $x$ is $\beta_{3,0}$, and we get $g_3^+$. There are $4$ choices.
+\item \emph{$x=u_{i_\nu+m}$ with $1\le m\le2t-2$.} There are at most $6t$ choices for $\nu$ and $m$. Then $u_{i_\nu+1}=\rho^{-(m-1)}(x)$ is known, and we choose $\mathcal C'_{\nu,0}$, which contains $\rho^{-1}(u_{i_\nu+1})$. The row before it is $g_\nu^-$, and we continue as above, without counting $\mathcal C'_{\nu,0}$ again.
+\item \emph{$x\in S(\mathcal C_{\nu,s})$.} This includes the changed rows. There are $6t$ choices for $\nu$ and $s$. The sum over $\mathcal C'_{\nu,s}$ is at most $n^{C_1}C_2$, by Lemma~\ref{lem:dictionary}(iv), and there are at most $2L$ choices for the row $\alpha_{\nu,s}$, or $\beta_{\nu,s-t}$ if $s\ge t$, on this circuit. We get $g_\nu^-=\rho^{-s}(\alpha_{\nu,s})$ or $g_\nu^+=\rho^{2t-s}(\beta_{\nu,s-t})$, and continue as above, without counting $\mathcal C'_{\nu,s}$ again.
+\end{itemize}
+Every circuit has been counted once, and multiplying the numbers of choices gives the assertion.
+\end{proof}
+
+By~\eqref{eq:productreverse} and~\eqref{eq:segmentprob}, the contribution of the segment actions to $\Gamma$ is at most
+\begin{equation}\label{eq:gammasegment}
+  \Gamma_{\mathrm{seg}}\le C_k'\,R_*^{-2}\chi^{-6}\,(1+n^{C_1}L).
+\end{equation}
+One of the three powers of $R_*$ was lost by guessing $i_1$, and one more will be lost because the scope of an action has about $R_*$ elements. The third one is the gain.
+
+\subsection{End of the proof}\label{subsec:landmarkend}
+
+\begin{proof}[Proof of Theorem~\ref{thm:landmarks}]
+The exponent $B+4$ of $L$ and the exponent $C_1$ depend only on $a$ and $B$. Choose
+\[
+  b>6d+2C_1+2B+30,\qquad\text{then}\qquad p>4b+4C_1+2B+30,\qquad\text{then}\qquad k_0=\max(3,6t,r_1)
+\]
+with $r_1=2r_0(p)+1$ as in~\eqref{eq:run}. These numbers depend only on $a,B,d,t$. Let $k\ge k_0$, let $c',C>0$, and let $n$ be large. The sets $S$ in this section have at most $R_*\le n^{b+1}$ elements, so we apply Theorem~\ref{thm:circuits} with $e=b+1$. The scope of an action has at most
+\[
+  s=R_*+(6t+r_1)n^{C_1}=O_k(R_*)
+\]
+elements. By~\eqref{eq:gammacycle} and~\eqref{eq:gammasegment},
+\[
+  s\,(\Gamma_{\mathrm{cyc}}+\Gamma_{\mathrm{seg}})\le O_k\bigl(R_*^3+R_*^2n^{C_1}L\bigr)n^{-p}+O_k\bigl(R_*^{-1}\chi^{-6}n^{C_1}L\bigr)\le\frac1n
+\]
+for $n$ large. Now Lemma~\ref{lem:replacements} gives a configuration without defects.
+\end{proof}

@@ -1,0 +1,373 @@
+\section{Tools: prescribing degrees at random}\label{sec:tools}
+
+Both Part~I and Part~II use one mechanism again and again. A spread weight is given, and random choices prescribe new degrees for it. The candidate that suggests itself has almost the right degrees, but the error at a single vertex is not small enough. After a few steps of a random walk along the weight, however, the errors of many vertices are averaged, and what is left is smaller than any fixed power of $1/n$. This allows us to restore the degrees exactly by changing every edge weight only by a factor close to one. In particular the ratio~\eqref{eq:ratio} is almost unchanged.
+
+We first explain the mechanism in a model case (Section~\ref{subsec:model}). Then we provide its ingredients in the order in which they are used: free edges connect a region well (Section~\ref{subsec:gap}); many random events can be avoided at the same time (Section~\ref{subsec:tests}); short walks disperse (Section~\ref{subsec:walks}); small errors can be corrected (Section~\ref{subsec:correcting}). The general result is Theorem~\ref{thm:choice}. At a first reading, Section~\ref{subsec:model} and the statement of this theorem are sufficient; it is needed from Section~\ref{sec:grid} on, while Sections~\ref{sec:reserve} and~\ref{sec:ordering} use none of these tools. Proofs that would interrupt the text are given in Appendix~\ref{app:tools}, and tools that are used at one place only are introduced there.
+
+\subsection{The model case}\label{subsec:model}
+Let $Y$ be a weight with degrees $r$, and let random choices prescribe the new degrees $D_v=r_v\ell_v$, where the \emph{multipliers} $\ell_v\ge0$ have mean one. We want a weight with degrees exactly $D$ whose ratio is no larger than that of $Y$, up to a factor $1+o(1)$. This is possible only if $D$ has balance zero. In the simplest case the vertices change their degrees in pairs.
+
+\begin{proposition}[Model case]\label{prop:model}
+Let $a,A,B>0$ and $C\ge1$. There are constants $K$ and $n_1$, depending only on $a,A,B,C$, such that the following holds for $n\ge n_1$ in case \textup{(a)}.
+
+Let $Y$ be a weight on $R$ with degrees $r_v$, with $\eta(Y)\le n^{-a}$, and with $Y_e\ge n^{-B}$ for every $e\in R$. Let disjoint pairs of vertices be given, each consisting of an even and an odd vertex that are not joined by a free edge. For every pair let a random variable with mean zero and finite range be given, and let these variables be independent. Let $D_v$ be $r_v$ plus the variable of the pair that contains $v$, and $D_v=r_v$ if $v$ belongs to no pair. Suppose that always $n^{-A}\le D_v\le C$ for all $v$. Then for some values of the variables there is a weight $W$ on $R$ with
+\[
+  \deg_W=D\qquad\text{and}\qquad\frac{W_{uv}}{D_uD_v}\le(1+Kn^{-a/4})\,\frac{Y_{uv}}{r_ur_v}\quad\text{for all }uv\in R .
+\]
+\end{proposition}
+
+This is a special case of Theorem~\ref{thm:choice}; the deduction is given after the statement of the theorem. Here is the idea. The natural candidate is $Z_{uv}=Y_{uv}\ell_u\ell_v$. Relative to the new degrees, its ratio is that of $Y$. Its degree at $v$ is $\ell_v\sum_uY_{vu}\ell_u$, instead of $\ell_vr_v$. The neighbors of $v$ have the same parity, so they belong to different pairs, and the sum consists of many small independent terms with total mean $r_v$. The relative error is therefore polynomially small. This is not zero, and we have to correct it.
+
+It is natural to move the errors along the walk of $Z$ for a few steps, until they have averaged out. But there is a catch. The error at $v$ depends on the $\ell_u$ with $u$ near $v$, and so does the walk of $Z$. We cannot treat the walk as fixed when we average the errors.
+
+The remedy is to color the variables at random with two colors, $0$ and $1$. The error at $v$ is a sum of two parts, one caused by the neighbors of each color. We move the part caused by color $0$ along a walk that only visits vertices of color $1$, and vice versa. Given the variables of color $1$, this walk is fixed, while the errors that it carries are still random with mean zero. Now averaging works. This is the whole idea; the rest is bookkeeping.
+
+\subsection{Free edges connect a region well}\label{subsec:gap}
+Let $Y$ be a weight on a finite graph, with degrees $r_v$. For functions $f,g$ on the vertices let
+\begin{equation}\label{eq:energy}
+  \En_Y(f)=\sum_{uv}Y_{uv}(f_u-f_v)^2,\qquad \ip fg_r=\sum_vr_vf_vg_v,\qquad \norm f_r^2=\ip ff_r .
+\end{equation}
+In the \emph{energy} $\En_Y(f)$ every edge is counted once. For $\lambda_0\ge0$ we write $\lambda(Y)\ge\lambda_0$, and say that $Y$ has \emph{spectral gap} at least $\lambda_0$, if
+\begin{equation}\label{eq:gap}
+  \En_Y(f)\ \ge\ \lambda_0\,\min_{a\in\R}\sum_vr_v(f_v-a)^2\qquad\text{for every function }f .
+\end{equation}
+We use this convention also for a graph with at most one vertex, where it holds for every $\lambda_0$. If all degrees are positive, consider the walk $P_{vu}=Y_{vu}/r_v$. It is self-adjoint for $\ip\cdot\cdot_r$, and $\En_Y(f)=\ip f{(I-P)f}_r$. Hence~\eqref{eq:gap} says that all eigenvalues of $P$ except the largest one are at most $1-\lambda_0$. It says nothing about eigenvalues near $-1$, which are present because our graphs are bipartite.
+
+Removing a matching from the cube costs almost nothing for functions without a component of degree one in the Fourier basis. A function of degree one could be affected, but each such component sees a single direction, and no direction of a region is nearly full.
+
+\begin{proposition}[Poincar\'e inequality in a region]\label{prop:poincare}
+The following holds in cases \textup{(a)} and \textup{(b)}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every region $\Lambda$ and every $g:\Lambda\to\R$ with mean $\bar g$,
+\begin{equation}\label{eq:poincare}
+  \sum_{v\in\Lambda}(g_v-\bar g)^2\le151\sum_{uv\in R_\Lambda}(g_u-g_v)^2 .
+\end{equation}
+\item Suppose that $g:V\to\{0,1\}$ takes different values at the two ends of at most $j_0$ free edges. Then there is a function $g_0$ that is constant on every region and differs from $g$ in at most $302\,j_0$ vertices. If $g_0$ is not constant on $V$, then $m\le302\,j_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) We may assume $\bar g=0$. For a set $S$ of directions of $\Lambda$ let $\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$. These functions are an orthogonal basis. Write $g=\sum_{S\ne\emptyset}c_S\chi_S$, so that $\norm g^2:=\sum_\Lambda g^2=|\Lambda|\sum_Sc_S^2$. An edge of direction $i$ changes the sign of $\chi_S$ if and only if $i\in S$. Summing over \emph{all} edges of $\Lambda$, free or not, gives
+\begin{equation}\label{eq:fourier}
+  \sum_{uv}(g_u-g_v)^2=|\Lambda|\sum_S2|S|c_S^2 .
+\end{equation}
+Matching edges contribute at most $2\norm g^2$ to this sum, because $(x-y)^2\le2x^2+2y^2$. Write $\En(g)$ for the sum over the free edges of $\Lambda$ only. Then
+\[
+  \En(g)\ge|\Lambda|\sum_S(2|S|-2)c_S^2 .
+\]
+Let $g'$ be the part of $g$ with $|S|=1$ and let $g''=g-g'$. For $|S|\ge2$ we have $2|S|-2\ge2$ and $2|S|\le2(2|S|-2)$, and hence $\norm{g''}^2\le\frac12\En(g)$ and, by~\eqref{eq:fourier}, $\En(g'')\le2\En(g)$.
+
+It remains to bound $g'$, which on an edge of direction $i$ changes by exactly $2|c_{\{i\}}|$. By Lemma~\ref{lem:directions} there are at least $|\Lambda|/100$ free edges of each direction, so $\En(g')\ge\frac4{100}\norm{g'}^2$. Since $\En^{1/2}$ is a seminorm,
+\[
+  \norm{g'}^2\le25\,\En(g')\le25(1+\sqrt2)^2\En(g)\le150\,\En(g).
+\]
+Adding $\norm{g''}^2\le\frac12\En(g)$ proves~\eqref{eq:poincare}.
+
+(ii) In a region $\Lambda$, let $j'$ be the number of free edges of $\Lambda$ where $g$ changes, and let $p$ be the proportion of vertices with $g=1$. The left-hand side of~\eqref{eq:poincare} is $|\Lambda|p(1-p)$, and $p(1-p)\ge\frac12\min(p,1-p)$. The less frequent value is therefore taken at most $302j'$ times. Let $g_0$ be the more frequent value in each region.
+
+If the two values of $g_0$ are different, consider the $m$ free crossing edges. On each of them $g$ changes, or one of its ends is a vertex where $g\ne g_0$. A vertex lies on one crossing edge only. Hence $m$ is at most the number of crossing edges where $g$ changes, plus $302$ times the number of horizontal ones.
+\end{proof}
+
+We need the same information for graphs whose vertices are only partly available, or carry two ends. The following lemma reduces it to the existence of short detours. The word \emph{site} stands for what will later be an available vertex or an end of a path.
+
+\begin{lemma}[Poincar\'e inequality with relays]\label{lem:relay}
+Let $\Lambda$ be a region. Above every vertex of $\Lambda$ there are zero, one or two sites. Let $H$ be a graph on the sites, each edge of which lies above an edge of $\Lambda$, and let $\Omega\ge n^{-C}$ be a weight on the edges of $H$, where $C\ge0$. Let $s_0,\rho_0\ge1$ be integers. Suppose that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for \emph{every} $x\in\Lambda$, whether or not there is a site above it, there is a nonempty set $A_x$ of sites above neighbors of $x$. Every site above $x$ is adjacent in $H$ to every member of $A_x$. Any two members of $A_x$ are joined in $H$ by a path with at most $s_0$ edges that stays above vertices at distance at most $\rho_0$ from $x$;
+\item for every \emph{good} pair $\{x,x^i\}$, some edge of $H$ joins a member of $A_x$ to a member of $A_{x^i}$;
+\item for every direction $i$ of $\Lambda$, at least $n^{-C}|\Lambda|$ edges of direction $i$ lie below an edge of $H$.
+\end{enumerate}
+Then, for $n\ge n(s_0,\rho_0)$ and every function $g$ on the sites, with unweighted mean $\bar g$,
+\begin{equation}\label{eq:relay}
+  \sum_s(g_s-\bar g)^2\le n^{C'}\En_\Omega(g),\qquad C'=2C+\rho_0+5 .
+\end{equation}
+\end{lemma}
+
+The proof is in Appendix~\ref{app:relay}. In all applications some vertices are \emph{protected}, each carries a preferred site, and $A_x$ consists of the preferred sites above protected vertices of $\Nb_{\Dt}(x)$. Then (i) follows from the lists (L1) and (L3) of Definition~\ref{def:lists}: the first gives $A_x\ne\emptyset$, and the second joins $a,b\in A_x$ by the path $a,a^j,x^j,b^j,b$, even if $x$ itself is unavailable. We can thus take $s_0=4$, $\rho_0=2$, and
+\begin{equation}\label{eq:Cprime}
+  C'=2C+7 .
+\end{equation}
+Condition (ii) comes from (L2), and (iii) from (L4).
+
+\begin{remark}\label{rem:goodpairs}
+In (ii) it is not sufficient to consider the edges of $\Dt$ only. Suppose that $n\ge6$ is even, and that $M$ consists, on every $4$-cycle with directions $1,2$, of its two edges of direction $1$ or of its two edges of direction $2$, according to the parity of $x_3+\dots+x_{n/2+1}$. Then no edge of direction $1$ or $2$ is in $\Dt$. The graph formed by all edges of the other directions, by the free edges of direction $1$ with $x_2=0$ and by the free edges of direction $2$ with $x_1=0$ satisfies (i) and (iii), and it satisfies (ii) for all edges of $\Dt$. However, it has no edge between $\{x_1=x_2=1\}$ and the rest of the cube. What is missing are the good pairs of directions $1$ and $2$, half of which are matching edges.
+\end{remark}
+
+\begin{lemma}[Lower bounds for the spectral gap]\label{lem:gap}
+Let $\Lambda$ be a region.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $Y$ be a weight on $R_\Lambda$, with degrees $r_v$, such that $Y_e\ge n^{-B}$ for every edge $e$ of $R_\Lambda$. Then $\lambda(Y)\ge n^{-B}/(151\max_vr_v)$.
+\item Let $H,\Omega$ be as in Lemma~\ref{lem:relay}, and let $Y$ be a weight on a graph containing $H$, with the same sites and with $Y\ge\Omega$ on $H$. Let $r_v$ be its degrees. Then $\lambda(Y)\ge n^{-C'}/\max_vr_v$ for $n\ge n(s_0,\rho_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every function $f$ with unweighted mean $\bar f$ we have
+\[
+  \min_{a}\sum_vr_v(f_v-a)^2\le(\max_vr_v)\sum_v(f_v-\bar f)^2 .
+\]
+In (i) use~\eqref{eq:poincare} and $\sum_{uv\in R_\Lambda}(f_u-f_v)^2\le n^B\En_Y(f)$. In (ii) use~\eqref{eq:relay} and $\En_\Omega(f)\le\En_Y(f)$.
+\end{proof}
+
+\begin{corollary}\label{cor:preparedgap}
+Let $n$ be large, and let a linear forest satisfy \textup{(P1)--(P3)} of Definition~\ref{def:prepared} with exponents $a,B$. Then the weight in \textup{(P1)} has spectral gap at least $n^{-2\max(B,3)-7}$ in every region.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:relay} with the ends as sites, the available links as $H$, their weight as $\Omega$, and the preferred ends at the vertices of the sets $A_x$. Condition (i) follows from (P2) and the second item of (P3), with $s_0=4$ and $\rho_0=2$. Conditions (ii) and (iii) are the first and the third item of (P3). Hence Lemma~\ref{lem:relay} applies with $C=\max(B,3)$. All degrees are one, and Lemma~\ref{lem:gap}(ii) with~\eqref{eq:Cprime} gives the claim.
+\end{proof}
+
+A lower bound $n^{-B}$ on the values of a weight, which we call a \emph{floor}, thus gives a polynomial lower bound on the gap as soon as the degrees are polynomially bounded.
+
+\subsection{Avoiding many events at once}\label{subsec:tests}
+We will have to avoid exponentially many unwanted events simultaneously. Most of them are local, and then the Lov\'asz local lemma applies. A few involve the whole cube, but these are extremely unlikely. We fix once and for all a definition that covers both kinds. An event that we want to avoid is called a \emph{test}, and it is \emph{passed} if it does not occur.
+
+\begin{definition}[Admissible family of tests]\label{def:tests}
+Let $(X_i)_{i\in I}$ be a finite family of independent random variables with finite ranges. Let $(A_t)$ be a finite family of tests, where $A_t$ depends only on the variables $X_i$ with $i\in I_t$. The family is \emph{admissible with exponent} $C\ge1$ if each of its tests is local or global in the following sense.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A \emph{local} test satisfies $|I_t|\le n^C$ and $\Prob(A_t)\le\exp(-(\log n)^2)$. Every $i\in I$ belongs to $I_t$ for at most $n^C$ local tests $t$.
+\item There are at most $n^C$ \emph{global} tests. A global test $t$ has a scale $M_t\ge2^{n/1000}n^{-C}$ such that $|I_t|\le M_tn^C$ and $\Prob(A_t)\le\exp(-M_tn^{-C})$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[All tests are passed]\label{lem:tests}
+For every $C\ge1$ there is an $n(C)$ such that, for $n\ge n(C)$ and every admissible family with exponent $C$, some state of the variables passes all tests. Moreover, for $n\ge2$ the union of two admissible families with exponent $C$ on the same variables is admissible with exponent $C+1$.
+\end{lemma}
+
+\begin{proof}
+We use a form of the local lemma that also controls conditional probabilities, Lemma~\ref{lem:lll}. Let $\pi=\exp(-(\log n)^2)$. For $n$ large, $8n^{3C}\pi\le1$. A local test shares a variable with at most $n^{2C}$ local tests. We assign the parameter $2\pi$ to every local test. This is permitted, since
+\[
+  2\pi(1-2\pi)^{n^{2C}}\ge2\pi(1-2\pi n^{2C})\ge\pi .
+\]
+Therefore the event $\cG$ that all local tests are passed has positive probability. A global test $t$ shares a variable with at most $M_tn^{2C}$ local tests, and $(1-2\pi)^{-1}\le e^{4\pi}$. By~\eqref{eq:lllcond},
+\[
+  \Prob(A_t\mid\cG)\le\exp\bigl(-M_tn^{-C}+4\pi M_tn^{2C}\bigr)\le\exp(-M_tn^{-C}/2).
+\]
+The sum over the global tests is at most $n^C\exp(-2^{n/1000}n^{-2C}/2)<1$ for $n$ large. The last assertion follows from $2n^C\le n^{C+1}$.
+\end{proof}
+
+From now on, \emph{local test} and \emph{global test} refer to this definition, with some fixed exponent. We also say that an \emph{inequality} is a local or global test, if the event that it fails is one. The variables of a local test may lie far apart in the cube. Failure probabilities such as $2e^{-n^2}$ or $\exp(-n^c)$ with fixed $c>0$ are small enough for local tests. A typical global test concerns a centered sum of $M_t$ independent, polynomially bounded terms, with tolerance $M_tn^{-p}$ for a fixed $p$. The scales $M_t$ will be $N$, $|\Lambda|$ or the number $m$ of free crossing edges. This is the main reason for the lower bound $m\ge2^{n/1000}$ in case (b).
+
+For the probabilities themselves we use two standard bounds. McDiarmid's inequality~\cite{McD89} says that a function $F$ of independent variables which changes by at most $c_i$ when the $i$th variable changes satisfies
+\begin{equation}\label{eq:mcdiarmid}
+  \Prob(|F-\E F|>u)\le2\exp\Bigl(-\frac{2u^2}{\sum_ic_i^2}\Bigr).
+\end{equation}
+For a sum of many small nonnegative terms the following variant is better. It is proved in Appendix~\ref{app:concentration}.
+
+\begin{lemma}[Small positive terms]\label{lem:smallsums}
+Let $S$ be a sum of independent random variables with values in $[0,h]$, and let $\E S\le1$. Then $\Prob(|S-\E S|>u)\le2e^{-u^2/(4h)}$ for $0<u\le1$.
+\end{lemma}
+
+\subsection{Short walks disperse}\label{subsec:walks}
+A \emph{walk on the cube} is a matrix $P$ with nonnegative entries and row sums at most one, whose rows and columns are indexed by \emph{states}. Every state sits at a vertex of $Q_n$, several states may sit at the same vertex, and $P(u,w)\ne0$ only if $u$ and $w$ sit at adjacent vertices. A row sum smaller than one means that mass may be lost.
+
+Suppose that no neighbor is chosen with probability more than $c_0n^{-a}$. After $j$ steps, how likely is it to be at a given state? The walk may return to the vicinity of its starting point, but each step back uses one of few neighbors. This gives a bound as small as we like, after a number of steps that depends only on $a$ and on the required exponent. For $a,p>0$ let
+\begin{equation}\label{eq:jap}
+  j(a,p)=\Bigl\lfloor\frac{2(p+1)}a\Bigr\rfloor+1 .
+\end{equation}
+
+\begin{lemma}[Dispersion]\label{lem:dispersion}
+Let $a,p>0$, $c_0\ge1$ and $j=j(a,p)$. Let $P$ be a walk on the cube such that, from every state, the probability of moving to the set of all states at a given neighboring vertex is at most $c_0n^{-a}$. If $n\ge(8jc_0)^{j/2}$, then all entries of $P^{j'}$ are at most $n^{-p}$, for all $j'\ge j$.
+\end{lemma}
+
+\begin{proof}
+Fix a target state $w$, let $d(u)$ be the distance from $u$ to $w$ in the cube, and let $s=(jc_0n^{-a})^{1/2}$. The assumption on $n$ implies $s\le1$, because $aj/2>1$. We claim that for $0\le i\le j$
+\[
+  P^i(u,w)\le2^i\,s^{\,i+d(u)} .
+\]
+This holds for $i=0$; suppose that it holds for some $i<j$. The probability $P^{i+1}(u,w)$ is zero if $d(u)>i+1$, and we may assume $d(u)\le i+1\le j$. The first step changes the distance to $w$ by one. Only $d(u)$ neighbors are closer to $w$, so the distance decreases with probability at most $d(u)c_0n^{-a}\le s^2$. Hence
+\[
+  P^{i+1}(u,w)\le s^2\cdot2^is^{\,i+d(u)-1}+2^is^{\,i+d(u)+1}=2^{i+1}s^{\,(i+1)+d(u)} .
+\]
+This proves the claim. For $i=j$ it gives $P^j(u,w)\le2^js^j=(4jc_0)^{j/2}n^{-aj/2}\le n\cdot n^{-(p+1)}=n^{-p}$. Further steps cannot increase the largest entry.
+\end{proof}
+
+The condition of the lemma is satisfied by the walk $P_{vu}=Y_{vu}/r_v$ of a weight $Y$ on free edges with $\eta(Y)\le n^{-a}$ and bounded degrees, since $Y_{vu}/r_v\le n^{-a}r_u$. No spectral gap is needed.
+
+Dispersion turns local errors into tiny averages. In the next lemma, think of $\xi_v$ as the error at $v$ and of $K_v$ as the probability of reaching $v$ from a given state in $j$ steps.
+
+\begin{lemma}[Averages of local errors]\label{lem:average}
+Let $C,p>0$ and $n\ge2$, and put $K_0=n^C$. Let $(\xi_v)$ be a finite family of random variables with $|\xi_v|\le K_0$, each a function of at most $K_0$ variables from a family of independent random variables. Each of these variables enters at most $K_0$ of the $\xi_v$, and $\E\xi_v=0$ for all but at most $K_0$ indices $v$. Let $K_v$ be real numbers with $\sum_v|K_v|\le K_0$ and $\max_v|K_v|\le n^{-5C-2p-5}$. Then
+\[
+  \Prob\Bigl(\Bigl|\sum_vK_v\xi_v\Bigr|>n^{-p}\Bigr)\le2e^{-n^2} .
+\]
+\end{lemma}
+
+\begin{proof}
+The mean of $\sum K_v\xi_v$ has absolute value at most $K_0^2\max|K_v|\le\frac12n^{-p}$. Changing one variable changes the sum by at most $2K_0$ times the sum of the $|K_v|$ concerned. These oscillations add up to at most $2K_0^3$, and each of them is at most $2K_0^2\max|K_v|$, so that the sum of their squares is at most $4K_0^5\max|K_v|\le4n^{-2p-5}$. Now apply~\eqref{eq:mcdiarmid} with $u=\frac12n^{-p}$, where the exponent is at least $n^5/8\ge n^2$.
+\end{proof}
+
+We often apply this lemma after conditioning on other variables. This is allowed as long as the hypotheses hold for the variables that remain independent.
+
+\subsection{Correcting the degrees}\label{subsec:correcting}
+Suppose that a weight $Y$ on a bipartite graph has degrees $r$, and that we want degrees $r+z$, where $z$ is small and has balance zero. We look for a signed correction $\Delta$ with $\deg_\Delta=z$ that changes every edge weight by a small \emph{relative} amount. The walk of $Y$ tells us how: we send the error along the walk for $j$ steps. What remains then is an average over many vertices. A second, much longer walk removes this remainder, at a price that involves the spectral gap.
+
+\begin{lemma}[Correction by diffusion]\label{lem:diffusion}
+Let $n\ge1$, $B\ge0$ and $C_2\ge1$. Let $Y$ be a weight on a finite bipartite graph, with signs $\sigma_v=\pm1$ on its two classes, degrees $r_v>0$ and walk $P$, such that
+\[
+  \lambda(Y)\ge n^{-B}\qquad\text{and}\qquad\sum_vr_v\le e^{C_2n}\min_vr_v .
+\]
+Let $z$ be a function on the vertices with $\sum_v\sigma_vz_v=0$, and put $f_v=\sigma_vz_v/r_v$. For every integer $j\ge0$ there is a signed weight $\Delta$ on the support of $Y$ with $\deg_\Delta=z$ and
+\begin{equation}\label{eq:diffusion}
+  |\Delta_e|\le C\,Y_e\bigl(j\norm f_\infty+n^{B+1}\norm{P^jf}_\infty\bigr)\quad\text{for all edges }e,\qquad C=2(C_2+3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If there is at most one vertex, then $z=0$ and $\Delta=0$. Otherwise note that $\sum_vr_vf_v=0$; we call such functions centered. Let $D=(I+P)/2$. On centered functions, the spectrum of $D$ lies in $[0,1-\frac12n^{-B}]$. Put $s=\lceil(C_2+2)n^{B+1}\rceil$. For centered $h$ we get
+\[
+  \norm{D^sh}_\infty\le\Bigl(\frac{\sum_vr_v}{\min_vr_v}\Bigr)^{1/2}\bigl(1-\tfrac12n^{-B}\bigr)^s\norm h_\infty\le e^{C_2n/2-(C_2+2)n/2}\norm h_\infty\le\tfrac12\norm h_\infty .
+\]
+Therefore the function
+\[
+  g=\sum_{i=0}^{j-1}P^if+\tfrac12\sum_{l\ge0}D^lP^jf
+\]
+is well defined. Since $\frac12(I-P)=I-D$, it satisfies $(I-P)g=f$. Summing the second series in blocks of $s$ terms gives $\norm g_\infty\le j\norm f_\infty+s\norm{P^jf}_\infty$, and $s\le(C_2+3)n^{B+1}$.
+
+Put $\Delta_{uv}=\sigma_uY_{uv}(g_u-g_v)$. This expression does not change if we exchange $u$ and $v$. Its sum over $v$ is $\sigma_ur_u(g-Pg)_u=\sigma_ur_uf_u=z_u$. Finally $|\Delta_{uv}|\le2\norm g_\infty Y_{uv}$.
+\end{proof}
+
+In our applications there are at most $2^nn^{O(1)}$ vertices, and the degrees and their inverses are polynomially bounded. We may then take $C_2=1$ for $n$ large, so $C$ is an absolute constant.
+
+\emph{Two regions.} In case (b) we apply Lemma~\ref{lem:diffusion} in each region separately, because the few crossing edges give no useful gap for the whole cube. This requires that $z$ has balance zero in each region. The following simple step achieves this.
+\begin{lemma}[Moving the balance]\label{lem:balance}
+Let $Y$ be a weight on free edges, in case \textup{(b)}, whose crossing edges have total weight $y_\times>0$. Let $z$ be a function on $V$ with $\bal_V(z)=0$ and put $\beta=\bal_{V_0}(z)$. For a crossing edge $uv$ with $u\in V_0$ let
+\begin{equation}\label{eq:balance}
+  \Delta_{uv}=\sigma_uY_{uv}\,\beta/y_\times ,
+\end{equation}
+and let $\Delta=0$ on horizontal edges. Then $z-\deg_\Delta$ has balance zero in $V_0$ and in $V_1$, and $|\Delta_e|\le(|\beta|/y_\times)Y_e$.
+\end{lemma}
+
+\begin{proof}
+The balance of $\deg_\Delta$ on $V_0$ is $\sum_{uv}\sigma_u^2Y_{uv}\beta/y_\times=\beta$. On $V_1$ it is $-\beta$, because the ends of an edge have opposite signs.
+\end{proof}
+
+Typically $y_\times\ge mn^{-C}$ and $|\beta|\le mn^{-p}$, where $p$ can be chosen as large as we like. Then this step changes all weights by a tiny relative amount. The lemma also holds, with the same proof, if vertices are replaced by several copies.
+
+\subsection{The general theorem}\label{subsec:choice}
+In our applications several multipliers depend on the same random choice, for instance all multipliers in one short path. We also need several copies of a vertex, two regions, and a way to include further tests. If two adjacent vertices depend on the same variable, then $Y_{uv}\ell_u\ell_v$ no longer has mean $Y_{uv}$, and we have to divide by the number $c_{uv}=\E(\ell_u\ell_v)$. For instance, if two multipliers are always equal, with values $0$ and $2$ equally likely, then the mean of their product is $2$.
+
+Fix constants $a,A,B>0$ and $C\ge1$. The setting is a finite bipartite graph with maximum degree at most $n^C$. Each vertex of this graph sits at a vertex of $Q_n$ of the same parity, with at most $n^C$ vertices at the same place, and every edge follows an edge of the cube. We are in case (a) or (b), with its regions. Consider the following hypotheses.
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=3em]
+\item \emph{The initial weight.} The weight $Y$ has degrees $r_v\ge n^{-A}$ and ratio $\eta(Y)\le n^{-a}$.
+\item \emph{The random choices.} There are independent variables $X_i$ with finite ranges, all values having positive probability. Every vertex $v$ has one \emph{own} variable $i(v)$ and a multiplier $\ell_v=\ell_v(X_{i(v)})\ge0$ with mean one. We write $D_v=r_v\ell_v$. In every state, $D_v$ is zero or at least $n^{-A}$; the sum of $D_v$ over the vertices at one place is at most $C$; the sum of $D_v$ over the vertices with the same own variable is at most $C(1+\log n)^C$. At most $n^C$ vertices have the same own variable.
+\item \emph{Correlations.} For every edge $uv$ with $Y_{uv}>0$ the number $c_{uv}=\E(\ell_u\ell_v)$ is at least one. For all other pairs put $c_{uv}=1$. Note that $c_{uv}=1$ unless $u$ and $v$ have the same own variable.
+\item \emph{Balance.} In every state $\sum_v\sigma_vD_v=0$.
+\item \emph{Tests and gap.} An admissible family of tests with exponent $C$ on the variables $X_i$ is given; it may be empty. Let
+\begin{equation}\label{eq:Z}
+  Z_{uv}=\frac{Y_{uv}\ell_u\ell_v}{c_{uv}} .
+\end{equation}
+Call a state \emph{good} if it passes all tests of the family and if
+\begin{equation}\label{eq:good}
+  \deg_Z(v)\le2D_v\qquad\text{for all }v.
+\end{equation}
+In every good state and in every region, the horizontal part of $Z$, restricted to the vertices with $D_v>0$, has spectral gap at least $n^{-B}$.
+\item \emph{Two regions.} In case (b), one of the following holds. Either the graph has no crossing edges, and in every state $D$ has balance zero on every region. Or there are at most $mn^C$ crossing edges, their total weight in $Z$ is at least $mn^{-C}$ in every good state, and the balance $\sum_{v\in V_0}\sigma_v(D_v-r_v)$ depends on at most $mn^C$ of the variables.
+\end{enumerate}
+The bounds on sums in (C2) hold for the initial degrees $r_v$ as well, by taking means. The proof below ensures~\eqref{eq:good} by itself, so~\eqref{eq:good} may be used when (C5) and (C6) are verified. The division by $c_{uv}$ in~\eqref{eq:Z} keeps the mean of $Z_{uv}$ equal to $Y_{uv}$.
+
+\begin{theorem}[Choosing degrees and correcting them]\label{thm:choice}
+There are constants $K$ and $n_1$, depending only on $a,A,B,C$, such that for $n\ge n_1$ and all data satisfying \textup{(C1)--(C6)} there are a good state and a weight $W$ with
+\begin{equation}\label{eq:choice}
+  \deg_W=D\qquad\text{and}\qquad|W_{uv}-Z_{uv}|\le Kn^{-a/4}Z_{uv}\quad\text{for all edges }uv .
+\end{equation}
+In particular, since $c_{uv}\ge1$, on all edges with $W_{uv}>0$ we have
+\begin{equation}\label{eq:choiceratio}
+  \frac{W_{uv}}{D_uD_v}\le(1+Kn^{-a/4})\,\frac{Y_{uv}}{r_ur_v} .
+\end{equation}
+A fixed number of weights, on different graphs, can be treated simultaneously with the same variables; the constants then depend on this number as well.
+\end{theorem}
+
+\begin{proof}[Proof of Proposition~\ref{prop:model}, given Theorem~\ref{thm:choice}]
+Take the graph $R$, one variable for every pair, and a constant variable for every vertex that belongs to no pair. The hypotheses hold with $B+2A+1$ in place of $B$ and with $2C$ in place of $C$. Indeed (C1) and (C2) are contained in the assumptions, since $r_v=\E D_v\in[n^{-A},C]$. The ends of a free edge do not form a pair, so $c_{uv}=1$, as required in (C3). The two vertices of a pair have opposite signs and change by the same amount, which gives (C4). For (C5), no further tests are needed. We have $Z_{uv}\ge C^{-2}n^{-B-2A}$ on all free edges, and in a good state the degrees of $Z$ are at most $2C$. Lemma~\ref{lem:gap}(i) therefore gives the required gap for $n$ large. Condition (C6) is void in case (a), and the assertion is~\eqref{eq:choiceratio}.
+\end{proof}
+
+The theorem will be used four times (Table~\ref{tab:uses}), and these applications explain the form of the hypotheses. Correlated multipliers at adjacent vertices, and hence the numbers $c_{uv}$, occur in Sections~\ref{sec:grid}, \ref{sec:crossing} and~\ref{sec:levels}. Many degrees that depend on one variable occur in Section~\ref{sec:paths}. The two alternatives in (C6) are both needed.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{3.6cm}L{4.5cm}L{5.9cm}@{}}
+\toprule
+Where & One variable for each & Weight, and alternative in (C6)\\
+\midrule
+\S\ref{sec:grid}, doubling the grid width & path along which the forest is rounded & the reserve on $R$; second alternative, at most $m$ variables matter for the balance\\
+\S\ref{sec:paths}, deciding inside blocks & block & the reserve between different blocks; second alternative, at most $m$ blocks matter\\
+\S\ref{sec:crossing}, last step & group of crossing edges & the reserve inside the two regions; first alternative\\
+\S\ref{sec:levels}, choice of the levels & group of paths & the links in a sector, which lies in one region; first alternative\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{The four applications of Theorem~\ref{thm:choice}.}
+\label{tab:uses}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:choice}]
+We fix a precision $n^{-p}$, where $p$ depends only on $a,A,B,C$ and is chosen at the end. The constants are chosen in the order $p$, then an exponent $p'$, then a number of steps $t$, then the threshold $n_1$. The exponents called $C_1$ and $C_4$ below do not depend on $p$, $p'$ or $t$. The proof has four steps.
+
+\step{Step 1: two colors}
+Give every variable a color, $0$ or $1$, with probability $\frac12$ each, independently of everything else. We write $u\in g$ if the own variable of $u$ has color $g$. For $g\in\{0,1\}$ let
+\[
+  \mathrm{av}_v^g=\sum_{\substack{u\notin g,\ i(u)\ne i(v)\\vu\text{ horizontal}}}Y_{vu}\ell_u .
+\]
+This is the weight, up to the factor $\ell_v$, that is available at $v$ for a walk avoiding color $g$. We require that, for all $v$ and $g$,
+\begin{equation}\label{eq:pretests}
+  \mathrm{av}_v^g\ge\tfrac14r_v,\qquad\Bigl|\sum_{u\in g}Y_{vu}\bigl(1-\ell_u/c_{vu}\bigr)\Bigr|\le2n^{-a/4}r_v .
+\end{equation}
+These are local tests. To see this, fix a variable $i$. Since $Y_{vu}\le n^{-a}r_vr_u$,
+\begin{equation}\label{eq:onevariable}
+  \sum_{u:\,i(u)=i}Y_{vu}(1+\ell_u)\le n^{-a}r_v\sum_{u:\,i(u)=i}(r_u+D_u)=O\bigl(n^{-a}(1+\log n)^C\bigr)r_v .
+\end{equation}
+In the same way, crossing edges carry only $O(n^{-a})r_v$ at $v$, as all their other ends sit at one place. Hence $\E \mathrm{av}_v^g=(\frac12-o(1))r_v$. If we group the terms of $\mathrm{av}_v^g/r_v$ by variables, they are independent, nonnegative and, by~\eqref{eq:onevariable}, at most $O(n^{-a}(1+\log n)^C)$. Lemma~\ref{lem:smallsums} then gives the first bound in~\eqref{eq:pretests}. For the second, fix the colors. The terms with $i(u)=i(v)$ are negligible by~\eqref{eq:onevariable}, and in the other terms $c_{vu}=1$, and we have to bound the deviation of $\sum Y_{vu}\ell_u/r_v$ from its mean. Lemma~\ref{lem:smallsums} with $u=n^{-a/4}$ gives a failure probability of at most $2\exp(-n^{a/3})$ for $n$ large.
+
+\step{Step 2: moving the errors}
+Let
+\[
+  e_v^g=\sigma_v\ell_v\sum_{u\in g}Y_{vu}\bigl(1-\ell_u/c_{vu}\bigr)
+\]
+be the signed error at $v$ caused by color $g$. Then $e_v^0+e_v^1=\sigma_v(D_v-\deg_Z(v))$, and $|e_v^g|\le2n^{-a/4}D_v$ by~\eqref{eq:pretests}. In particular $\deg_Z(v)\le(1+4n^{-a/4})D_v\le2D_v$, which is~\eqref{eq:good}. We move $e^g$ with the matrix
+\begin{equation}\label{eq:T}
+  T_{vu}=\frac{Y_{vu}\ell_u}{\max(\mathrm{av}_v^g,\frac14r_v)}\quad\text{if }u\notin g,\ i(u)\ne i(v),\ vu\text{ horizontal},\qquad T_{vu}=0\text{ otherwise}.
+\end{equation}
+Its row sums are at most one, and equal to one if~\eqref{eq:pretests} holds. The maximum in the denominator makes $T$ well defined before we know whether the tests are passed. \emph{Given the colors, $T$ depends only on the variables of the other color.}
+
+Assume~\eqref{eq:pretests}. On the edges used by $T$ we have $c_{uv}=1$, so
+\[
+  D_vT_{vu}\le4Z_{vu},\qquad\sum_vD_vT_{vu}\le4\deg_Z(u)\le8D_u .
+\]
+View $e=e^g$ as a row vector. In step $i$, send $(eT^i)_vT_{vu}$ from $v$ to $u$. By induction, $|(eT^i)_v|\le2\cdot8^in^{-a/4}D_v$. Hence the net flow $\Phi^g$ of the first $t$ steps satisfies $|\Phi^g_{vu}|=O_t(n^{-a/4})Z_{vu}$. It is antisymmetric, it uses horizontal edges only, and its net outflow at $v$ is $(e-eT^t)_v$.
+
+\step{Step 3: what remains is tiny}
+We claim that the inequalities
+\begin{equation}\label{eq:remainder}
+  |(e^gT^t)_z|\le\tfrac12n^{-p}\qquad\text{for all }z\text{ and }g
+\end{equation}
+are local tests, if $t$ is large enough. Fix $z$ and $g$, and condition on the colors and on all variables of the color other than $g$. Then the numbers $K_v=(T^t)_{vz}$ are fixed.
+
+First, they are small: for any fixed $p'$ and for $t$ large in terms of $a$ and $p'$,
+\begin{equation}\label{eq:kernel}
+  \max_vK_v\le n^{-p'},\qquad\sum_vK_v\le n^{C_1},
+\end{equation}
+where $C_1$ does not depend on $t$. Indeed $T_{vu}\le4n^{-a}D_u$, and the sum over all $u$ at one place is $O(n^{-a})$, so Lemma~\ref{lem:dispersion} gives the first bound. For the second, note that after its first step the walk stays in the set of vertices $u\notin g$ with $\ell_u>0$. On this set, $T$ is reversible with respect to the measure $\ell_u\max(\mathrm{av}_u^g,\frac14r_u)$. The ratios of this measure are polynomially bounded, uniformly in the conditioning. Reversing the last $t-1$ steps therefore bounds their column sums polynomially, independently of $t$. The first step contributes at most the maximum degree.
+
+Second, the errors $e_v^g$ still have mean zero under this conditioning. Consider a term $\ell_v(1-\ell_u/c_{vu})$ with $u\in g$. If $v$ has another own variable than $u$, then $c_{vu}=1$, and averaging over the variable of $u$ gives zero. If $u$ and $v$ have the same own variable, the mean is $\E\ell_v-\E(\ell_u\ell_v)/c_{vu}=0$. This is the reason for the denominator $c_{vu}$.
+
+Finally, the $e_v^g$ are polynomially bounded, each depends on polynomially many variables, and each variable enters polynomially many of them, all this independently of $t$. Hence Lemma~\ref{lem:average} applies once $p'$ is large in terms of $p$ and $C_1$. It bounds the failure probability of~\eqref{eq:remainder} by $2e^{-n^2}$, conditionally and hence also without conditioning. A test depends only on variables within distance $t+2$ in the graph, and every variable enters polynomially many tests. This proves the claim.
+
+\step{Step 4: the final correction}
+If there are no crossing edges, then all balances below vanish on every region, and the statements about them are void. Otherwise, in case (b), we also require
+\begin{equation}\label{eq:balancetests}
+  |\bal_{V_0}(D-r)|\le mn^{-p},\qquad|\bal_{V_0}(\deg_Z-r)|\le mn^{-p}.
+\end{equation}
+These are global tests of scale $m$. Indeed, the first balance is centered and depends on at most $mn^C$ variables, by (C6). Only the at most $mn^C$ crossing edges contribute to the second one, and it is centered because $\E Z_{uv}=Y_{uv}$. All oscillations are polynomially bounded, so~\eqref{eq:mcdiarmid} applies.
+
+The tests~\eqref{eq:pretests}, \eqref{eq:remainder}, \eqref{eq:balancetests} and those of (C5) together form an admissible family, on the variables $X_i$ and the colors. By Lemma~\ref{lem:tests} some state passes all of them. As we saw in Step~2, it is a good state.
+
+Let $\Phi=\Phi^0+\Phi^1$ and $\widetilde W_{vu}=Z_{vu}+\sigma_v\Phi_{vu}$. This is symmetric in $u$ and $v$, because both $\Phi$ and the sign change when we exchange them. Moreover $|\widetilde W_{uv}-Z_{uv}|=O(n^{-a/4})Z_{uv}$, and the degree of $\widetilde W$ at $v$ is $D_v-\sigma_v(e^0T^t+e^1T^t)_v$. The defect $D-\deg_{\widetilde W}$ is therefore at most $n^{-p}$ in absolute value. It vanishes where $D_v=0$. Its balance on $V$ is zero, and in case (b) its balance on $V_0$ is at most $2mn^{-p}$ by~\eqref{eq:balancetests}, since $\Phi$ is horizontal.
+
+It remains to remove this defect. If the graph has crossing edges, we first apply Lemma~\ref{lem:balance} to $Z$. This changes the crossing weights by a relative amount of at most $2mn^{-p}/(mn^{-C})=2n^{C-p}$, and the defect increases by at most a polynomial factor. If the graph has no crossing edges, then the balance of $D$ on every region is zero by (C6), and so is that of $\deg_{\widetilde W}$, since all edges are horizontal. In all cases the defect now has balance zero in every region. On the vertices with $D_v>0$, the horizontal degree of $Z$ is at least $\ell_v\mathrm{av}_v^g\ge\frac14D_v$, by~\eqref{eq:pretests}. We apply Lemma~\ref{lem:diffusion} with $j=0$ to the horizontal part of $Z$ in every region; its gap is bounded by (C5). Altogether the two corrections change each weight by at most $n^{C_4-p}Z_{uv}$, where $C_4$ depends only on $a,A,B,C$. We choose $p=C_4+a$. Adding the corrections to $\widetilde W$ gives the weight $W$ in~\eqref{eq:choice}.
+\end{proof}
+
+\begin{remark}\label{rem:precision}
+The proof shows what precision is sufficient: if the last two corrections cost at most $n^{C_4-p}$, any $p\ge C_4+a$ works. Appendix~\ref{app:constants} gives explicit values for each application.
+\end{remark}

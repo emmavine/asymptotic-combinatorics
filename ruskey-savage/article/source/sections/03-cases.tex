@@ -1,0 +1,255 @@
+\section{The cube, three cases, and three theorems}\label{sec:cases}
+
+In this section we fix the basic notation, distinguish three kinds of matchings, and state three theorems, one for each part of the paper. We then deduce Theorem~\ref{thm:main} from them. The longest item is the definition of a \emph{prepared} linear forest (Definition~\ref{def:prepared}). It is the interface between the first two parts of the paper.
+
+\subsection{Conventions}\label{subsec:conventions}
+The matching is arbitrary, and it is fixed before anything else is chosen. All constants, including exponents, are independent of $n$ and of the matching. The phrase \emph{for $n$ large} means: for all $n$ above a threshold that depends only on constants fixed before. The symbols $o(1)$ and $O(\cdot)$ are used in the same uniform sense: an $o(1)$ is bounded in absolute value by a sequence that tends to zero and depends only on such constants. An event has probability $1-o(1)$ if this holds in the same sense. The final threshold $n_0$ is the maximum of finitely many thresholds, and Appendix~\ref{app:constants} lists the constants in the order in which they are chosen. A quantity is \emph{polynomially small} if it is $O(n^{-c})$ for some fixed $c>0$, and \emph{polynomially bounded} if it is $O(n^{C})$ for some fixed $C$.
+
+\subsection{Maximal matchings and demands}\label{subsec:maximal}
+Let $V=\{0,1\}^n$ be the vertex set of $Q_n$ and let $N=2^n$. For $v\in V$ we write $v^i$ for the vertex obtained by flipping bit $i$, and $v^{ij}=(v^i)^j$. The edge $vv^i$ has \emph{direction} $i$. Distances are taken in $Q_n$. A vertex is even or odd according to the number of its ones. We write $\Vp$ and $\Vm$ for the sets of even and odd vertices, and $\sigma_v=+1$ for $v\in\Vp$, $\sigma_v=-1$ for $v\in\Vm$. The neighborhood of $v$ in a graph $H$ is $\Nb_H(v)$.
+
+Every matching is contained in a matching $M$ that is maximal with respect to inclusion, and a Hamilton cycle containing $M$ contains the original matching. \emph{From now on, $M$ is a fixed maximal matching of $Q_n$.} We write
+\[
+  U=\{v:\deg_M(v)=0\},\qquad R=Q_n\setminus M,\qquad b_v=2-\deg_M(v)=\begin{cases}1&v\notin U,\\2&v\in U.\end{cases}
+\]
+The vertices of $U$ are \emph{uncovered}, the others are \emph{covered}. For a covered vertex $v$, $M(v)$ is its partner in $M$. The edges of $R$ are \emph{free}. Our task is to give every vertex $v$ exactly $b_v$ free edges, and to do so with a single cycle.
+
+Three simple facts will be used all the time. First, $U$ is independent in $Q_n$, since otherwise $M$ would not be maximal. Second, $U$ contains equally many even and odd vertices, because every matching edge covers one vertex of each parity. Consequently
+\begin{equation}\label{eq:bbalanced}
+   \sum_{v\in V}\sigma_vb_v=0 .
+\end{equation}
+Third, $|M|\ge N/4$. Indeed, the $N/2$ edges of one direction form a perfect matching, and each of them contains at most one vertex of $U$, so that $|U|\le N/2$.
+
+\subsection{Weights}\label{subsec:weights}
+A \emph{weight} on a graph is a family $Y=(Y_e)$ of nonnegative numbers indexed by its edges. We write $Y_{uv}=Y_{vu}$, and set $Y_{uv}=0$ if $uv$ is not an edge. The degree of $Y$ at $v$ is $\deg_Y(v)=\sum_uY_{uv}$. If all degrees $r_v=\deg_Y(v)$ are positive on the support of $Y$, the \emph{ratio} of $Y$ is
+\begin{equation}\label{eq:ratio}
+   \eta(Y)=\max_{uv:\,Y_{uv}>0}\frac{Y_{uv}}{r_ur_v}.
+\end{equation}
+A small ratio means that $Y$ is widely spread, even around vertices of small degree. A weight is \emph{bistochastic} if all its degrees are equal to one. For a set $D$ of vertices and a function $z$ on $V$, the \emph{balance} of $z$ on $D$ is
+\[
+   \bal_D(z)=\sum_{v\in D}\sigma_vz_v .
+\]
+The degrees of a weight have balance zero on $V$, since every edge has one end of each parity. For the same reason, only the edges leaving a set $D$ contribute to the balance of the degrees on $D$.
+
+\subsection{Three cases}\label{subsec:threecases}
+Every direction has $N/2$ edges. A direction in which almost all edges belong to $M$ is a potential obstacle, because few free edges cross from one side to the other. There is at most one such direction.
+
+\begin{proposition}[Three cases]\label{prop:cases}
+Let $n\ge7$. Exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every direction has at least $N/100$ free edges.
+\item Some direction has $m$ free edges, where $2^{n/1000}\le m<N/100$.
+\item Some direction has fewer than $2^{n/1000}$ free edges.
+\end{enumerate}
+In cases \textup{(b)} and \textup{(c)} there is only one direction with fewer than $N/100$ free edges.
+\end{proposition}
+
+\begin{proof}
+If two directions had fewer than $N/100$ free edges each, then $M$ would contain more than $2(N/2-N/100)>N/2$ edges, which is impossible. If (a) fails, there is therefore exactly one direction with $m<N/100$ free edges, and we are in case (b) or (c) according to the size of $m$. Note that $2^{n/1000}<N/100$ for $n\ge7$.
+\end{proof}
+
+The number $2^{n/1000}$ is a convenient choice. In case (b) we only use that $m$ is larger than any fixed power of $n$, if $n$ is large.
+
+\subsection{Regions}\label{subsec:regions}
+In case (a) there is one \emph{region}, namely $V$. In case (b) let $i_0$ be the direction with $m$ free edges. The edges of direction $i_0$ are called \emph{crossing} edges, and the \emph{regions} are the two half-cubes $V_0,V_1$ that they connect (Figure~\ref{fig:regions}). In case (b) we thus have
+\begin{equation}\label{eq:mlarge}
+   \text{the number $m$ of free crossing edges satisfies}\quad 2^{n/1000}\le m<N/100 .
+\end{equation}
+Edges inside a region are called \emph{horizontal}, so that in case (a) all edges are horizontal. For a region $\Lambda$ we write $n_\Lambda\in\{n-1,n\}$ for its dimension and $|\Lambda|=2^{n_\Lambda}$ for its size. The graph of free edges inside $\Lambda$ is $R_\Lambda$. A \emph{direction of} $\Lambda$ is a direction of horizontal edges. The definition of the regions ensures that inside a region no direction is nearly full.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\footnotesize}]
+\draw[rounded corners=4pt,fill=gray!7] (0,0) rectangle (4.2,2.4);
+\node at (2.1,-.45) {case (a): one region};
+\node at (2.1,1.9) {$V$};
+\foreach \x/\y/\a/\b in {.6/.5/.7/0,1.9/.4/0/.6,2.9/.6/.7/0,.7/1.4/0/-.5,3.4/1.7/0/-.6}{\draw[mat] (\x,\y)--+(\a,\b);}
+\begin{scope}[xshift=6.6cm]
+\draw[rounded corners=4pt,fill=gray!7] (0,0) rectangle (5.6,.8);
+\draw[rounded corners=4pt,fill=gray!7] (0,1.6) rectangle (5.6,2.4);
+\node[left] at (0,.4) {$V_0$}; \node[left] at (0,2.0) {$V_1$};
+\foreach \x in {.3,.7,1.1,1.5,2.3,2.7,3.1,3.5,4.3,4.7,5.1}{\draw[mat] (\x,.55)--(\x,1.85);}
+\foreach \x in {1.9,3.9}{\draw[add,dashed] (\x,.55)--(\x,1.85);}
+\node at (2.8,-.45) {case (b): two regions, $m$ free crossing edges (dashed)};
+\end{scope}
+\end{tikzpicture}
+\caption{Regions. In case (b) all but $m<N/100$ of the crossing edges belong to $M$. The free crossing edges are the only free connection between the two half-cubes.}
+\label{fig:regions}
+\end{figure}
+
+\begin{lemma}\label{lem:directions}
+In cases \textup{(a)} and \textup{(b)}, every direction of a region $\Lambda$ has at least $|\Lambda|/100$ free edges in $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+For one region this is the definition of case (a). In case (b), the $N/2-m$ crossing edges in $M$ cover all but $2m$ vertices, so $M$ contains at most $m$ horizontal edges. A direction of $\Lambda$ has $|\Lambda|/2$ edges in $\Lambda$, and at least $|\Lambda|/2-m\ge0.48\,|\Lambda|$ of them are free, since $m<N/100=|\Lambda|/50$.
+\end{proof}
+
+\subsection{Short detours}\label{subsec:detours}
+Later, most vertices of the cube will have become unavailable, and we will have to show that the remaining graph is still well connected, in the form of a lower bound for a spectral gap (Lemma~\ref{lem:relay}). This is the main purpose of the detours that we now describe. In Section~\ref{sec:levels} they also provide the squares that we use to merge cycles.
+
+Two questions arise. How can we pass from $x$ to its neighbor $x^i$ without using the edge $xx^i$? And how can we pass from one neighbor of $x$ to another without using $x$? The natural answer is to move in parallel, one step away in a new direction $j$. This works unless the parallel edge belongs to $M$, and so we have to count parallel matching edges. For every such question we fix a list of possible detours. Later we only have to check that enough entries of each list are available.
+
+Fix a region $\Lambda$. For $x\in\Lambda$ and a direction $i$ of $\Lambda$ let
+\begin{equation}\label{eq:ti}
+   t_i(x)=\#\bigl\{j\ne i\text{ a direction of }\Lambda:\ x^jx^{ij}\in M\bigr\}
+\end{equation}
+be the number of matching edges among the parallels of the pair $\{x,x^i\}$. Clearly $t_i(x)=t_i(x^i)$. The pair $\{x,x^i\}$, whether it is a free edge or a matching edge, is \emph{good} if $t_i(x)\le n_\Lambda/2$. The \emph{detour graph} $\Dt$ has as edges the free edges $xx^i$ of $\Lambda$ with $t_i(x)\le n/4$.
+
+\begin{definition}[Four lists]\label{def:lists}
+In the following lists, $j$ runs over the directions of $\Lambda$ that are transverse to all other directions in the picture. Each list consists of \emph{rows}, and a row is a set of one, two or three vertices (Figure~\ref{fig:lists}).
+\begin{enumerate}[label=\textup{(L\arabic*)},leftmargin=3em]
+\item For $x\in\Lambda$: the rows $\{a\}$ with $a\in\Nb_{\Dt}(x)$.
+\item For a good pair $\{x,x^i\}$: the rows $\{x^j,x^{ij}\}$ such that $xx^j$ and $x^ix^{ij}$ are edges of $\Dt$ and $x^jx^{ij}$ is free.
+\item For $x\in\Lambda$ and distinct $a,b\in\Nb_{\Dt}(x)$: the rows $\{a^j,x^j,b^j\}$ such that the four edges $aa^j$, $a^jx^j$, $x^jb^j$, $b^jb$ are free.
+\item For a direction $i$ of $\Lambda$: the rows $\{x,x^i\}$ where $xx^i$ is a free edge of $\Lambda$.
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,every node/.style={font=\footnotesize}]
+% L1
+\node[any] (x1) at (0,0) {}; \node[below=2pt] at (x1) {$x$};
+\foreach \d in {-.8,0,.8}{\draw[add] (x1)--(\d,1.3); \node[draw=blue!70!black,circle,fill=blue!15,inner sep=0pt,minimum size=5.5pt] at (\d,1.3) {};}
+\node[above=2pt] at (0,1.3) {$a$};
+\node at (0,-1.0) {(L1)};
+% L2
+\begin{scope}[xshift=2.6cm]
+\node[any] (x) at (0,0) {}; \node[any] (xi) at (1.5,0) {};
+\coordinate (xj) at (0,1.3); \coordinate (xij) at (1.5,1.3);
+\draw[gray,dashed] (x)--(xi); \draw[add] (x)--(xj)--(xij)--(xi);
+\foreach \p in {xj,xij}{\node[draw=blue!70!black,circle,fill=blue!15,inner sep=0pt,minimum size=5.5pt] at (\p) {};}
+\node[below=2pt] at (x) {$x$}; \node[below=2pt] at (xi) {$x^i$}; \node[above=2pt] at (xj) {$x^j$}; \node[above=2pt] at (xij) {$x^{ij}$};
+\node at (.75,-1.0) {(L2)};
+\end{scope}
+% L3
+\begin{scope}[xshift=6.3cm]
+\node[any] (a) at (0,0) {}; \node[any] (x) at (1.4,0) {}; \node[any] (b) at (2.8,0) {};
+\coordinate (aj) at (0,1.3); \coordinate (xj) at (1.4,1.3); \coordinate (bj) at (2.8,1.3);
+\draw[gray,dashed] (a)--(x)--(b); \draw[add] (a)--(aj)--(xj)--(bj)--(b);
+\foreach \p in {aj,xj,bj}{\node[draw=blue!70!black,circle,fill=blue!15,inner sep=0pt,minimum size=5.5pt] at (\p) {};}
+\node[below=2pt] at (a) {$a$}; \node[below=2pt] at (x) {$x$}; \node[below=2pt] at (b) {$b$};
+\node[above=2pt] at (aj) {$a^j$}; \node[above=2pt] at (xj) {$x^j$}; \node[above=2pt] at (bj) {$b^j$};
+\node at (1.4,-1.0) {(L3)};
+\end{scope}
+% L4
+\begin{scope}[xshift=11.2cm]
+\coordinate (x) at (0,.65); \coordinate (xi) at (1.5,.65);
+\draw[add] (x)--(xi);
+\foreach \p in {x,xi}{\node[draw=blue!70!black,circle,fill=blue!15,inner sep=0pt,minimum size=5.5pt] at (\p) {};}
+\node[below=2pt] at (x) {$x$}; \node[below=2pt] at (xi) {$x^i$};
+\node at (.75,-1.0) {(L4)};
+\end{scope}
+\end{tikzpicture}
+\caption{One row of each list. The blue vertices form the row, and their availability will be tested later. The gray vertices are fixed. List (L2) leads from $x$ to $x^i$ without the edge $xx^i$. List (L3) leads from $a$ to $b$ without the vertex $x$.}
+\label{fig:lists}
+\end{figure}
+
+
+\begin{lemma}[The lists are long]\label{lem:lists}
+The following holds in every region $\Lambda$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The pairs that are not good form a matching. At every vertex $x$ of $\Lambda$, at most four directions $i$ of $\Lambda$ are such that $xx^i$ is not an edge of $\Dt$. Every edge of $\Dt$ is a good pair.
+\item If $n\ge40$, every list \textup{(L1)}, \textup{(L2)}, \textup{(L3)} has at least $n/4$ rows, and its rows are pairwise disjoint.
+\item There are at most $n$ lists \textup{(L4)} in $\Lambda$. Each has at least $|\Lambda|/100$ rows, and its rows are pairwise disjoint.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Fix $x$. A neighbor $x^j$ lies in at most one matching edge, so $j$ is counted in $t_i(x)$ for at most one $i$. Hence
+\[
+  \sum_it_i(x)\le n_\Lambda .
+\]
+Two different directions cannot both satisfy $t_i(x)>n_\Lambda/2$, which means that every vertex lies in at most one pair that is not good. Similarly, at most three directions satisfy $t_i(x)>n/4$, and at most one direction is that of a matching edge at $x$. This gives the bound four. Edges of $\Dt$ are good, since $n/4\le(n-1)/2\le n_\Lambda/2$.
+
+(ii) List (L1) has at least $n_\Lambda-4$ rows by (i). For (L2), consider the $n_\Lambda-1$ directions $j\ne i$. At most $n_\Lambda/2$ of them are lost because $x^jx^{ij}\in M$, at most four because $xx^j\notin\Dt$, and at most four because $x^ix^{ij}\notin\Dt$. At least $n_\Lambda/2-9\ge n/4$ remain. For (L3), there are $n_\Lambda-2$ directions $j$ transverse to $xa$ and $xb$. Each of the edges $ax$ and $bx$ of $\Dt$ has at most $n/4$ parallels in $M$, and each of the edges $aa^j$ and $bb^j$ belongs to $M$ for at most one $j$. At least $n_\Lambda-4-n/2\ge n/4$ directions remain. In each list, different directions $j$ give disjoint rows.
+
+(iii) This is Lemma~\ref{lem:directions}.
+\end{proof}
+
+\subsection{Prepared linear forests}\label{subsec:prepared}
+A \emph{linear forest} is a graph whose components are paths. Paths with a single vertex are allowed; we call them \emph{trivial}. All our linear forests are spanning subgraphs of $Q_n$ that contain $M$.
+
+Let $\cP$ be such a linear forest. We give every path of $\cP$ two \emph{ends}. For a nontrivial path these are its two vertices of degree one. A trivial path consists of one uncovered vertex $v$, and it has two ends, both \emph{at} $v$. In all cases $2-\deg_{\cP}(v)$ is the number of ends at $v$. An end inherits its parity and its region from its vertex. A \emph{link} is a pair of ends at adjacent vertices of the same region that are joined by a free edge. Joining all ends by links, one link per end, turns $\cP$ into a union of cycles.
+
+What Part~II needs is a graph on the ends of the paths that is regular, spread, and still well connected after most of its vertices have been deleted at random. The simplest example is the following.
+
+\begin{example}\label{ex:perfect}
+Let $M$ be a perfect matching in case (a), and take $\cP=M$. Every path is a matching edge, and every vertex carries exactly one end. Give the weight $\frac1{n-1}$ to every link. Then the total weight at each end is one, no single link is important, and by Lemma~\ref{lem:lists} there are many detours of every kind around every vertex.
+\end{example}
+
+In general, Part~I has to produce a situation that looks like this example in a small random part of the cube. We \emph{protect} some of the paths; the reader may think of a protected path as a single matching edge or a trivial path that has been left untouched. In the following definition, (P1) requires regularity and spread. Properties (P2) and (P3) say that protected paths are available near every vertex, and that many detours of each kind lead through them; they yield the spectral gap, and later the squares for the merging. Property (P4) provides paths with every combination of end types, which we need when we connect the squares. Figure~\ref{fig:prepared} illustrates the terms.
+
+\begin{definition}[Prepared linear forest]\label{def:prepared}
+Let $a,B,C>0$, and let $M$ be a maximal matching in case \textup{(a)} or \textup{(b)}, with its regions. A linear forest $\cP\supseteq M$ is \emph{$(a,B,C)$-prepared} if there are a set of links, called \emph{available}, a set of paths of $\cP$, called \emph{protected}, and sets $A_x$ of vertices, for all $x\in V$, with the following properties.
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=3em]
+\item \emph{Weight.} There is a weight on the available links that has total $1$ at every end and takes values in $[n^{-B},n^{-a}]$. In particular, every region has as many even as odd ends. No available link joins the two ends of the same path.
+\item \emph{Access to protected paths.} If the two ends of a protected path are at different vertices of the same region, then these two vertices form an edge of $M$. A vertex that carries an end of a protected path is called protected, and at each protected vertex one such end is chosen and called \emph{preferred}. For every region $\Lambda$ and \emph{every} $x\in\Lambda$, whether or not there is an end at $x$, the set $A_x$ consists of at least $n^{3/5}$ protected vertices in $\Nb_{\Dt}(x)$, and every end at $x$ has available links to the preferred ends at all vertices of $A_x$.
+\item \emph{Detours.} The lists of Definition~\ref{def:lists} are well represented:
+ \begin{itemize}[leftmargin=1.2em]
+ \item for every good pair $\{x,x^i\}$, at least $n^{3/5}$ rows $\{x^j,x^{ij}\}$ of its list \textup{(L2)} satisfy $x^j\in A_x$ and $x^{ij}\in A_{x^i}$, and the preferred ends at $x^j$ and $x^{ij}$ are joined by an available link;
+ \item for every $x$ and distinct $a,b\in A_x$, at least $n^{3/5}$ rows $\{a^j,x^j,b^j\}$ of the list \textup{(L3)} consist of protected vertices, and the four edges $aa^j,a^jx^j,x^jb^j,b^jb$ carry available links between preferred ends;
+ \item for every region $\Lambda$ and every direction $i$ of $\Lambda$, at least $|\Lambda|\,n^{-3}$ rows $\{x,x^i\}$ of the list \textup{(L4)} consist of protected vertices whose preferred ends are joined by an available link.
+ \end{itemize}
+\item \emph{All types of paths.} The \emph{type} of an end is its region together with its parity. If there is one region, at least $Nn^{-C}$ paths of $\cP$ have ends of opposite parities. If there are two regions, then for each of the four pairs
+\[
+  \{V_0^+,V_0^-\},\qquad\{V_1^+,V_1^-\},\qquad\{V_0^+,V_1^-\},\qquad\{V_1^+,V_0^-\}
+\]
+of types there are at least $Nn^{-C}$ paths of $\cP$ whose two ends have these types. Here $V_j^\pm$ is the set of even or odd vertices of $V_j$.
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,every node/.style={font=\footnotesize}]
+\tikzset{pref/.style={line width=2pt},oth/.style={line width=.7pt},prot/.style={fill=blue!10,rounded corners=4pt}}
+\coordinate (p) at (.3,2.3); \coordinate (x) at (2.6,2.3); \coordinate (y) at (6.9,2.3);
+\coordinate (a1) at (1.4,.95); \coordinate (b1) at (1.1,-.05);
+\coordinate (a2) at (2.6,.75);
+\coordinate (a3) at (3.8,.95); \coordinate (b3) at (4.1,-.05);
+\coordinate (c1) at (6.2,.95); \coordinate (d1) at (5.9,-.05);
+\coordinate (c2) at (7.7,.95); \coordinate (d2) at (8.0,-.05);
+\foreach \u/\v in {a1/b1,a3/b3,c1/d1,c2/d2}{\draw[blue!10,line width=17pt] (\u)--(\v);}
+\draw[blue!10,line width=17pt] (a2)--+(0,.001);
+\draw[gray!70!black,line width=1pt] (p) .. controls (1.0,2.8) and (1.8,1.8) .. (x) .. controls (3.9,3.0) and (5.6,1.6) .. (y);
+\foreach \v in {a1,a2,a3}{\draw[gray,densely dotted,line width=.8pt] (x)--(\v);}
+\foreach \v/\s in {c1/-.17,c2/.17}{\draw[blue!70!black,densely dashed,line width=.8pt] ($(y)+(.32,.18)$)--($(\v)+(\s,.30)$);}
+\foreach \u/\v in {a1/b1,a3/b3,c1/d1,c2/d2}{\draw[mat] (\u)--(\v);}
+\draw[oth] (p)--+(-.3,.18); \draw[oth] (y)--+(.32,.18);
+\draw[pref] (a1)--+(-.3,.18); \draw[pref] (a3)--+(.3,.18); \draw[pref] (c1)--+(-.17,.30); \draw[pref] (c2)--+(.17,.30);
+\draw[pref] (b1)--+(-.3,-.12); \draw[pref] (b3)--+(.3,-.12); \draw[pref] (d1)--+(-.3,-.12); \draw[pref] (d2)--+(.3,-.12);
+\draw[pref] (a2)--+(-.26,-.2); \draw[oth] (a2)--+(.26,-.2);
+\foreach \v in {p,x,b1,b3,c1,c2}{\node[ev] at (\v) {};}
+\foreach \v in {y,a1,a2,a3,d1,d2}{\node[od] at (\v) {};}
+\node[above=3pt] at (x) {$x$}; \node[above=3pt] at (y) {$y$};
+\node at (2.6,-.55) {vertices of $A_x$};
+\node at (7.0,-.55) {vertices of $A_y$};
+\end{tikzpicture}
+\caption{A part of a prepared linear forest. Short strokes are ends, and bold strokes are the preferred ends of protected vertices. The protected paths have a blue background: four matching edges, and an uncovered vertex with two ends. The vertex $x$ lies in the interior of a long path (gray) and carries no end, but the set $A_x$ is defined for it as well. The vertex $y$ carries an end, which has available links (blue, dashed) to the preferred ends at all vertices of $A_y$.}
+\label{fig:prepared}
+\end{figure}
+
+In Example~\ref{ex:perfect}, the linear forest $\cP=M$ is $(\frac12,2,1)$-prepared for $n$ large. All paths are protected, all links are available, and $A_x=\Nb_{\Dt}(x)$. Properties (P2) and (P3) are contained in Lemma~\ref{lem:lists}, and (P1) and (P4) are clear.
+
+In Section~\ref{sec:levels} we will restrict the graph of available links to a random part of the protected paths. Properties (P2) and (P3) are made for this purpose: a list with $n^{3/5}$ rows still has available rows after such a restriction. In (P3) the first condition is required for all good pairs, including those that are matching edges. Remark~\ref{rem:goodpairs} explains why.
+
+\subsection{Three theorems, and the proof of Theorem~\ref{thm:main}}\label{subsec:threetheorems}
+
+\begin{maintheorem}[Paths]\label{thm:paths}
+There are constants $a,B,C>0$ and $n_1$ such that, for every $n\ge n_1$, every maximal matching of $Q_n$ in case \textup{(a)} or \textup{(b)} of Proposition~\ref{prop:cases} is contained in an $(a,B,C)$-prepared linear forest.
+\end{maintheorem}
+
+\begin{maintheorem}[Joining]\label{thm:joining}
+For all $a,B,C>0$ there is an integer $n_2=n_2(a,B,C)$ such that, for every $n\ge n_2$, every $(a,B,C)$-prepared linear forest in $Q_n$ is contained in a Hamilton cycle of $Q_n$.
+\end{maintheorem}
+
+\begin{maintheorem}[A nearly full direction]\label{thm:nearlyfull}
+There is an integer $n_3$ such that, for every $n\ge n_3$, every maximal matching of $Q_n$ in case \textup{(c)} of Proposition~\ref{prop:cases} is contained in a Hamilton cycle of $Q_n$.
+\end{maintheorem}
+
+Theorem~\ref{thm:paths} is proved in Sections~\ref{sec:reserve}--\ref{sec:crossing} and Theorem~\ref{thm:joining} in Sections~\ref{sec:levels}--\ref{sec:merging}. The proof of Theorem~\ref{thm:nearlyfull} is different and much shorter. It is given in Section~\ref{sec:nearlyfull}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, given Theorems~\ref{thm:paths}, \ref{thm:joining} and~\ref{thm:nearlyfull}]
+Let $a,B,C$ be the constants of Theorem~\ref{thm:paths}, and let $n_0=\max(7,n_1,n_2(a,B,C),n_3)$. Let $n\ge n_0$, and let a matching of $Q_n$ be given. It is contained in a maximal matching $M$, and it suffices to find a Hamilton cycle containing $M$. By Proposition~\ref{prop:cases} we are in one of the cases (a), (b), (c). In case (c) we apply Theorem~\ref{thm:nearlyfull}. In cases (a) and (b), Theorem~\ref{thm:paths} gives an $(a,B,C)$-prepared linear forest $\cP\supseteq M$, and Theorem~\ref{thm:joining} gives a Hamilton cycle containing $\cP$.
+\end{proof}

@@ -1,0 +1,50 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+
+\newif\ifspectrum
+\spectrumtrue
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\ifspectrum
+  \newcommand{\papertitle}{Counting cyclic Gray codes with and without a prescribed spectrum}
+\else
+  \newcommand{\papertitle}{Counting cyclic Gray codes}
+\fi
+\hypersetup{pdftitle={\papertitle},pdfauthor={Emma Vine}}
+
+\begin{document}
+
+\title[Counting cyclic Gray codes]{\papertitle}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05C45; Secondary 05A16, 05C30, 94A17}
+\keywords{Hypercube, Hamilton cycle, Gray code, transition counts, permanent}
+
+\begin{abstract}
+Let $H_n$ be the number of Hamilton cycles of the $n$-dimensional hypercube, that is, of cyclic binary Gray codes of length $n$ up to the starting word and the direction. We prove that $H_n^{1/2^n}=n/\e+O(\log n)$. The upper bound was already known. The constant in front of $n/\e$, asked for in Problem~P12 of M\"utze's survey, was only known to lie in $[1/4,1]$; it is equal to one. The proof takes a large family of path covers of a smaller cube with the same pairs of ends, and threads independent choices from this family through all but a small part of the $n$-cube.
+\ifspectrum
+We also count the Gray codes in which coordinate $i$ changes exactly $c_i$ times, for every realizable sequence $(c_i)$ such that $\theta\log^2n\to0$, where $p_i=c_i/2^n$ and $\theta=\max_ip_i$: the logarithm of this number, divided by $2^n$, is $\HH(p)-1+O(\theta\log^2n)$, where $\HH$ is the entropy in nats. This covers balanced Gray codes.
+\fi
+The theorem on $H_n$ has been formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Counting cyclic Gray codes}}{\MakeUppercase{Counting cyclic Gray codes}}
+
+\input{sections/01-introduction}
+\input{sections/02-joining}
+\input{sections/03-counting}
+\ifspectrum
+  \input{sections/04-entropy}
+  \input{sections/05-spectrum}
+\fi
+\input{sections/06-formal}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}
