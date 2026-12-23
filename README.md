@@ -4,8 +4,8 @@ Research articles by Emma Vine. The main theorem of each has a Lean 4 formalizat
 
 | Result | Article | Lean proof | Status |
 |---|---|---|---|
-| Every matching of the hypercube `Q_n` is contained in a Hamilton cycle, for all sufficiently large `n` (asymptotic form of a question of Ruskey and Savage, 1993) | [ruskey-savage/article](ruskey-savage/article) | [ruskey-savage/lean](ruskey-savage/lean) | Written proof complete, theorem checked by the Lean kernel. |
-| The number `H_n` of cyclic binary Gray codes of length `n` satisfies `H_n^(1/2^n) = n/e + O(log n)`; count of the codes with a prescribed number of changes in each coordinate | [gray-codes/article](gray-codes/article) | [gray-codes/lean](gray-codes/lean) | Written proofs complete. The first theorem is checked by the Lean kernel, the second one is not. |
+| Every matching of the hypercube `Q_n` is contained in a Hamilton cycle, for all sufficiently large `n` (asymptotic form of a question of Ruskey and Savage, 1993) | [ruskey-savage/article](ruskey-savage/article), [doi:10.5281/zenodo.25547202](https://doi.org/10.5281/zenodo.25547202) | [ruskey-savage/lean](ruskey-savage/lean) | Written proof complete, theorem checked by the Lean kernel. |
+| The number `H_n` of cyclic binary Gray codes of length `n` satisfies `H_n^(1/2^n) = n/e + O(log n)`; count of the codes with a prescribed number of changes in each coordinate | [gray-codes/article](gray-codes/article), [doi:10.5281/zenodo.25547340](https://doi.org/10.5281/zenodo.25547340) | [gray-codes/lean](gray-codes/lean) | Written proofs complete. The first theorem is checked by the Lean kernel, the second one is not. |
 
 Neither of these articles has been reviewed by an independent expert yet.
 
@@ -23,6 +23,13 @@ lake exe cache get   # downloads the compiled files of Mathlib
 bash check.sh        # compiles everything, checks the statement and prints the axioms
 ```
 
+## How to cite
+
+- Emma Vine, *Every matching of a high-dimensional hypercube extends to a Hamilton cycle*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25547202](https://doi.org/10.5281/zenodo.25547202).
+- Emma Vine, *Counting cyclic Gray codes with and without a prescribed spectrum*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25547340](https://doi.org/10.5281/zenodo.25547340).
+
 ## Use of AI tools
 
 This work relies heavily on AI systems: Astra (versions 6.2 and 6.3) and Claude (Anthropic; mainly the models Opus 5.6 and
@@ -32,5 +39,6 @@ author directed the work.
 
 ## License
 
-The Lean code is released under the Apache License 2.0 (see the `LICENSE` file in each `lean` folder). Part of `gray-codes/lean` is
+The articles are distributed under the Creative Commons Attribution 4.0 International license
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The Lean code is released under the Apache License 2.0 (see the `LICENSE` file in each `lean` folder). Part of `gray-codes/lean` is
 adapted from a third-party project under the same license; see [gray-codes/lean/NOTICE](gray-codes/lean/NOTICE).
