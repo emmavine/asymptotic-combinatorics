@@ -43,7 +43,8 @@ It appears as an explicit hypothesis of the formal theorem (`Statement.RegularEn
   apart from the tests: with unnumbered matchings, `K_4` has 1 one-factorization and `K_6` has 6.
 - The work has not been reviewed by an independent human expert.
 
-The article is Emma Vine, *An asymptotic formula for the number of one-factorizations of the complete graph*.
+The article is Emma Vine, *An asymptotic formula for the number of one-factorizations of the complete graph*,
+[doi:10.5281/zenodo.25554960](https://doi.org/10.5281/zenodo.25554960).
 
 ## Credit
 

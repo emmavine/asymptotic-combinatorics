@@ -20,6 +20,7 @@ classification:
 sources:
   - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
     authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25554960"
     type: "original-proof"
     relationship: "other"
     location: "one-factorizations/article/one-factorizations.pdf in this repository"

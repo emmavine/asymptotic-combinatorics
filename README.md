@@ -6,7 +6,7 @@ Research articles by Emma Vine. The main theorem of each has a Lean 4 formalizat
 |---|---|---|---|
 | Every matching of the hypercube `Q_n` is contained in a Hamilton cycle, for all sufficiently large `n` (asymptotic form of a question of Ruskey and Savage, 1993) | [ruskey-savage/article](ruskey-savage/article), [doi:10.5281/zenodo.25547202](https://doi.org/10.5281/zenodo.25547202) | [ruskey-savage/lean](ruskey-savage/lean) | Written proof complete, theorem checked by the Lean kernel. |
 | The number `H_n` of cyclic binary Gray codes of length `n` satisfies `H_n^(1/2^n) = n/e + O(log n)`; count of the codes with a prescribed number of changes in each coordinate | [gray-codes/article](gray-codes/article), [doi:10.5281/zenodo.25547340](https://doi.org/10.5281/zenodo.25547340) | [gray-codes/lean](gray-codes/lean) | Written proofs complete. The first theorem is checked by the Lean kernel, the second one is not. |
-| Asymptotic number of one-factorizations of the complete graph `K_{2n}` (schedules of a round-robin tournament for `2n` teams): with numbered rounds and `d = 2n - 1`, it is equivalent to `2^(n-1) e^(n/2 - 2/3) (d!^2/d^d)^n` | [one-factorizations/article](one-factorizations/article) | [one-factorizations/lean](one-factorizations/lean) | Written proofs complete, using published theorems of other authors. The formula is checked by the Lean kernel, assuming one of them (Liebenau and Wormald, enumeration of regular graphs). The other results of the article are not formalized. |
+| Asymptotic number of one-factorizations of the complete graph `K_{2n}` (schedules of a round-robin tournament for `2n` teams): with numbered rounds and `d = 2n - 1`, it is equivalent to `2^(n-1) e^(n/2 - 2/3) (d!^2/d^d)^n` | [one-factorizations/article](one-factorizations/article), [doi:10.5281/zenodo.25554960](https://doi.org/10.5281/zenodo.25554960) | [one-factorizations/lean](one-factorizations/lean) | Written proofs complete, using published theorems of other authors. The formula is checked by the Lean kernel, assuming one of them (Liebenau and Wormald, enumeration of regular graphs). The other results of the article are not formalized. |
 
 None of these articles has been reviewed by an independent expert yet.
 
@@ -30,8 +30,8 @@ bash check.sh        # compiles everything, checks the statement and prints the 
   [doi:10.5281/zenodo.25547202](https://doi.org/10.5281/zenodo.25547202).
 - Emma Vine, *Counting cyclic Gray codes with and without a prescribed spectrum*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25547340](https://doi.org/10.5281/zenodo.25547340).
-- Emma Vine, *An asymptotic formula for the number of one-factorizations of the complete graph*, preprint, 2026,
-  [one-factorizations/article](one-factorizations/article).
+- Emma Vine, *An asymptotic formula for the number of one-factorizations of the complete graph*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25554960](https://doi.org/10.5281/zenodo.25554960).
 
 ## Use of AI tools
 
