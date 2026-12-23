@@ -1,0 +1,80 @@
+version: "v0.4"
+
+project:
+  name: "Positivity of the differences of matching numbers in random regular bipartite graphs"
+  description: >-
+    Matching numbers of random regular bipartite graphs of fixed degree d >= 3. The graph positivity conjecture of Butera,
+    Federbush and Pernici is proved for connected labelled graphs, together with the bipartite case, for fixed degree, of
+    their two conjectures on virial positivity. No hypothesis is assumed. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C80", "05C70", "05A16", "60C05", "82B20"]
+
+sources:
+  - title: "Positivity of the differences of matching numbers in random regular graphs"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25579974"
+    type: "original-proof"
+    relationship: "other"
+    location: "matching-positivity/article/matching-positivity.pdf in this repository"
+    note: >-
+      Partly formalized: Theorem 1, and its consequence for connected bipartite graphs on 2n labelled vertices. The formal
+      proof does not follow every argument of the article.
+  - title: "A positivity property of the dimer entropy of graphs"
+    authors: ["P. Butera", "P. Federbush", "M. Pernici"]
+    id: "arXiv:1409.4549"
+    type: "paper"
+    relationship: "background"
+    note: "Source of the graph positivity conjecture. No result of this paper is assumed."
+  - title: "Positivity of the virial coefficients in lattice dimer models and upper bounds on the number of matchings on graphs"
+    authors: ["P. Butera", "P. Federbush", "M. Pernici"]
+    id: "arXiv:1502.06734"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Source of the two conjectures on virial positivity, for biconnected regular graphs, bipartite or not. Only the bipartite
+      case, for each fixed degree d >= 3, is proved here. No result of this paper is assumed.
+
+status:
+  scope: >-
+    Formalized, for every fixed d >= 3: graph positivity, virial positivity and its strengthened form for almost all connected
+    d-regular bipartite graphs on 2n labelled vertices; the same with strict inequalities for almost all d-regular bipartite
+    graphs with two given parts (Theorem 1 of the article). Not formalized: graphs that are not bipartite (Theorem 2),
+    isomorphism classes (Proposition 1.1), the optimal exponent (Theorem 3), the limit law (Theorem 4), degree two
+    (Theorem 5). The three sorry of Challenge.lean are the statements to be proved; their proofs are reached through
+    Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.2", "Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Astra 6.2 and 6.3: original manuscript. Claude: preparation of the article, Lean formalization, preparation of the
+        Lean repository.
+  notes: >-
+    This work relies heavily on AI systems. The original manuscript was prepared with Astra (versions 6.2 and 6.3). Claude
+    (Anthropic; the models Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to prepare the present version
+    and the formal proof. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The graphs are labelled, whereas the experiments of the sources count graphs up to isomorphism. The degree is fixed and at
+    least three. The second source speaks of biconnected graphs; the formal statements say connected, which is equivalent for
+    regular bipartite graphs of degree at least two (not formalized). Positivity of the matching numbers up to n is part of the
+    properties.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The statements were compared with the article and with the two sources by an AI agent. The work
+    has not been reviewed by a human expert.

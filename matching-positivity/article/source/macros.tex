@@ -1,0 +1,47 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\del}{\Delta}                       % forward difference
+\newcommand{\fall}[2]{(#1)_{#2}}                % falling factorial
+\newcommand{\A}{\mathcal{A}}                    % space of power series
+\newcommand{\Newt}{\mathcal{N}_n}               % Newton generating polynomial
+\newcommand{\Lift}[2]{\Lambda_{#1,#2}}          % lift from k-subsets to i-subsets
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\dto}{\overset{\mathrm{d}}{\longrightarrow}}
+\newcommand{\Bnd}{\mathcal{B}}
+\DeclareMathOperator{\Poi}{Poisson}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\arsinh}{arsinh}
+
+% AI systems used for the original manuscript.
+\newcommand{\originaltools}{Astra (versions~6.2 and~6.3)}
+% Sentences on formal verification: abstract, introduction, declaration.
+\newcommand{\formalabstract}{For labelled bipartite graphs, the positivity statements for degree $d\ge3$ have also been proved formally in Lean~4, by a proof which differs in part from that of the text; the results on graphs that are not bipartite, on isomorphism classes, on the exponent and on the limit law have not.}
+\newcommand{\formalintro}{Theorem~\ref{thm:bip}, and its consequence for connected bipartite graphs on $2n$ labelled vertices, have also been proved formally in Lean~4, by a proof which differs in part from the one given here. This covers (C1) for labelled graphs and $d\ge3$, and only the bipartite part of (C2) and (C3). Theorems~\ref{thm:ord}, \ref{thm:factor}, \ref{thm:process} and~\ref{thm:two} and the statements on isomorphism classes have not been verified in this way. Section~\ref{sec:formal} gives the details.}
+\newcommand{\formalstatus}{The Lean kernel has checked formal proofs of the statements listed in Section~\ref{sec:formal}, that is, of Theorem~\ref{thm:bip} and of its consequence for connected labelled bipartite graphs; these proofs differ in part from the text. Theorems~\ref{thm:ord}, \ref{thm:factor}, \ref{thm:process} and~\ref{thm:two}, and Proposition~\ref{prop:models} for isomorphism classes, have not been checked in this way.}

@@ -1,0 +1,45 @@
+\section{Proofs of the theorems}\label{sec:proofs}
+
+In this section $a\in(0,1)$ is fixed, $P$ is a poset with $n$ elements, $\delta\ge n^a$, and $n$ is large in terms of $a$. By
+Lemma~\ref{lem:degen}, $N\ge2^{n^a}$; in particular $N\ge3$. So a cyclic permutation $\sigma$ of
+$\Omega$ such that $x$ and $\sigma(x)$ are adjacent for all $x$ is the same thing as an oriented Hamilton cycle of $G(P)$.
+
+\subsection{Theorems~\ref{thm:ham} and~\ref{thm:law}}
+The necessity of the conditions on $\gap(P)$ was explained in Section~\ref{sec:intro}: the vertices of a path or of a cycle are alternately even and odd.
+
+Let $\gap(P)=0$. By Proposition~\ref{prop:bal} we can apply Theorem~\ref{thm:real} to $W$. It gives a probability distribution $\nu$ on the cyclic
+permutations carried by $W$, that is, on the oriented Hamilton cycles of $G(P)$. In particular there is one, which proves (i), and removing an
+edge gives a Hamilton path. The probability that the random cycle goes from $x$ to $y$ is $W_{xy}=\omega_{xy}$, and \eqref{eq:omega} is the estimate
+of Theorem~\ref{thm:law}.
+
+Let $\gap(P)=1$. By Proposition~\ref{prop:one} we can apply Theorem~\ref{thm:real} to $W^*$. There is a cyclic permutation of
+$\Omega\cup\{*\}$ carried by $W^*$. Starting after $*$, it visits every element of $\Omega$ exactly once before
+it returns to $*$, and its steps inside $\Omega$ are edges of $G(P)$. This is a Hamilton path of $G(P)$. \qed
+
+\subsection{Theorem~\ref{thm:count}}
+Let $\gap(P)=0$, and let $h$ be the number of Hamilton cycles of $G(P)$. Each has two orientations.
+
+\emph{Lower bound.} The distribution $\nu$ of the previous proof is supported on a set of $2h$ elements, so
+\begin{equation}\label{eq:entlow}
+\log(2h)\ge\Ent(\nu)\ge\Ent(W)-N-\varepsilon_nN .
+\end{equation}
+Let $xy$ be an edge. By Lemma~\ref{lem:local}(b), $\delta(x)\le\delta(y)+2$, so $\delta(x)/\delta(y)\le1+2n^{-a}$ and
+$w^0_{xy}\le(1+n^{-a})/\delta(x)$. By \eqref{eq:omega}, $W_{xy}\le(1+Cn^{-a})(1+n^{-a})/\delta(x)$, hence
+\[
+\log\frac1{W_{xy}}\ge\log\delta(x)-(C+1)n^{-a}.
+\]
+Multiplying by $W_{xy}$ and summing over $y$ and $x$ we get $\Ent(W)\ge\sum_x\log\delta(x)-(C+1)n^{-a}N$. As $\log2=o(N)$, the lower bound in
+Theorem~\ref{thm:count} follows from \eqref{eq:entlow}.
+
+\emph{Upper bound.} The number $2h$ is at most the number of permutations $\sigma$ of $\Omega$ such that $\sigma(x)$ is adjacent to $x$ for all $x$. This
+is the permanent of the adjacency matrix of $G(P)$, and by Br\`egman's inequality~\cite{Bre73} it is at most
+$\prod_x(\delta(x)!)^{1/\delta(x)}$. For every integer $r\ge1$ we have $\log r!\le r\log r-r+\log r+1$. As $n^a\le\delta(x)\le n$,
+\[
+\frac{\log\delta(x)!}{\delta(x)}\le\log\delta(x)-1+\frac{\log n+1}{n^a}.
+\]
+Summing over $x$ we get $\log h\le\sum_x(\log\delta(x)-1)+o(N)$. All the error terms depend only on $a$ and $n$. \qed
+
+\begin{remark}
+The proof uses few properties of linear extensions: the relations \eqref{eq:sys}, the contraction of
+Proposition~\ref{prop:contr} with some polynomial rate, the sign $\chi$, and the embedding in a hypercube.
+\end{remark}

@@ -1,0 +1,105 @@
+\section{One round with a random reply}\label{sec:round}
+
+Suppose that some rounds of the game have been played and that $A$ is the graph of unspent edges. We want to reply in such a way that $A$ remains close to a multiple of the whole board. In this section we show that this is possible as long as the degrees of $A$ are at least $m^{1/100}$. We allow that some points are \emph{set aside}, which means that the request is a perfect matching of the other points. Later this will allow us to use some points of a block for links with other blocks.
+
+\subsection{Typical graphs}
+Let $\K$ be the adjacency matrix of the board, in both settings; its order is $m$ or $2m$, and its row sums are $m-\chi$. We identify a graph on the points of the board with its adjacency matrix, and similarly a matching; points that are not covered give zero rows. Throughout,
+\[
+   n=\bigl\lfloor\exp\sqrt{\log m}\bigr\rfloor,\qquad\theta=n^{1/4}.
+\]
+So $n$ grows more slowly than every positive power of $m$, and faster than every power of $\log m$. We also have $\log^2n\le\log m\le4\log^2n$ if $m$ is large. For a symmetric matrix $X$, let $\Phi(X)=\tr\e^X+\tr\e^{-X}$. For a graph $A$ contained in the board and an integer $d\ge1$, let
+\[
+   \Psi_d(A)=d\cdot\Phi\Bigl(\theta\Bigl(\frac1dA-\frac1m\K\Bigr)\Bigr).
+\]
+We say that $A$ is \emph{typical of nominal degree $d$} if $\Psi_d(A)\le m^3$. Since $\e^{\nrm X}\le\Phi(X)$, a typical graph satisfies
+\begin{equation}\label{eq:typical}
+   \norm{\frac1dA-\frac1m\K}\le\frac{3\log m}\theta\le\frac1{100}
+\end{equation}
+if $m$ is large.
+
+\begin{lemma}\label{lem:start}
+Let $m$ be large, let $m-m^{99/100}\le d\le m$, and let $A$ be a graph that contains all edges of the board except at most $m^{99/100}$ at every point. Then $\Psi_d(A)\le12m^2$. In particular $A$ is typical of nominal degree $d$.
+\end{lemma}
+\begin{proof}
+An entry of $\frac1dA-\frac1m\K$ is $\frac1d-\frac1m$ at an edge of $A$ and $-\frac1m$ at an edge of the board which is not in $A$. So the sum of the absolute values in a row is at most $\frac{m-d}d+m^{-1/100}\le3m^{-1/100}$. This is also a bound for the norm of the symmetric matrix. As $3\theta m^{-1/100}\le1$, all eigenvalues of $\theta(\frac1dA-\frac1m\K)$ lie in $[-1,1]$, and $\Phi\le2\cdot2m\cdot\e\le12m$. Multiply by $d\le m$.
+\end{proof}
+
+\begin{proposition}[One round]\label{prop:round}
+For fixed $b\ge0$ the following holds in both settings if $m$ is large. Let $A$ be typical of nominal degree $d$, and let $\ell\ge0$ be such that
+\begin{equation}\label{eq:roundhyp}
+   m^{1/100}\le d\le m,\qquad \ell\,m^{1/200}\le d,\qquad |\deg_A(x)-d|\le\ell\text{ for all points }x.
+\end{equation}
+Suppose that at most $\ell$ points are set aside (in setting \setB, equally many on both sides). Then for every request $F$ on the other points and every graph of forbidden edges of maximum degree at most $b$ there is a random reply $X\subset A$ without forbidden edges such that
+\begin{enumerate}
+\item $\E\Psi_{d-1}(A-X)\le\Psi_d(A)$,
+\item if no point is set aside, $\HH(X)\ge M(\log d-1-\eps''_m)$, where $\eps''_m\to0$ depends only on $m$ and $b$.
+\end{enumerate}
+In particular, there is a reply $P\subset A$ without forbidden edges such that $A-P$ is typical of nominal degree $d-1$.
+\end{proposition}
+
+The last statement follows from (i), since a random variable takes a value which is not larger than its mean. It provides a \emph{deterministic} strategy: always choose a reply for which the graph remains typical. We shall use it in many blocks at the same time. The number of blocks can be arbitrarily large compared with their size, and it would not be possible to add up failure probabilities over all blocks.
+
+\subsection{The potential}
+The following inequality is a variant of Klein's inequality with a second-order error term.
+
+\begin{lemma}\label{lem:potential}
+Let $Y$ be a symmetric matrix and $X$ a random symmetric matrix of the same order, with finitely many values. Suppose that $\nrm{X-Y}\le\varrho$ always, and that $\nrm{\E X-Y}\le\eps$. Then $(1-\varrho^2)\,\E\Phi(X)\le(1+\varrho^2+\eps)\,\Phi(Y)$.
+\end{lemma}
+\begin{proof}
+First let $X$ be fixed. By Taylor's formula, real numbers $s$ and $t$ satisfy
+\begin{equation}\label{eq:scalar}
+   \e^s\le\e^t+(s-t)\e^t+(s-t)^2(\e^s+\e^t).
+\end{equation}
+Let $(e_i)$ and $(e'_j)$ be orthonormal bases of eigenvectors of $X$ and $Y$, with eigenvalues $(s_i)$ and $(t_j)$. Insert $s_i,t_j$ in \eqref{eq:scalar}, multiply by $\langle e_i,e'_j\rangle^2$, and sum over $i$ and $j$. Since $(s_i-t_j)\langle e_i,e'_j\rangle=\langle e_i,(X-Y)e_j'\rangle$, we have
+\[
+   \sum_{i,j}(s_i-t_j)^2\langle e_i,e'_j\rangle^2\e^{s_i}=\sum_i\e^{s_i}\nrm{(X-Y)e_i}^2\le\varrho^2\tr\e^X,
+\]
+and the same holds with $\e^{t_j}$ and $\tr\e^Y$. The linear term gives $\sum_j\e^{t_j}\langle e'_j,(X-Y)e'_j\rangle=\tr((X-Y)\e^Y)$. So
+\[
+   (1-\varrho^2)\tr\e^X\le(1+\varrho^2)\tr\e^Y+\tr\bigl((X-Y)\e^Y\bigr).
+\]
+Now take expectations. As $\e^Y$ is positive definite, $\tr((\E X-Y)\e^Y)\le\eps\tr\e^Y$. Add the same inequality for $-X$ and $-Y$.
+\end{proof}
+
+\subsection{The random reply}
+Consider the situation of Proposition~\ref{prop:round}, and let $u$ be the number of pairs of $F$. We call an edge of $A$ \emph{usable} if none of its ends is set aside, it is not forbidden, and it does not belong to $F$. A reply without forbidden edges which is contained in $A$ consists of usable edges.
+
+\begin{lemma}\label{lem:reply}
+Under the hypotheses of Proposition~\ref{prop:round} there is a random reply $X$ consisting of usable edges such that $\bigl|\PP(yz\in X)-\frac1d\bigr|\le\frac2{\sqrt n\,d}$ for every usable edge $yz$, and such that \textup{(ii)} of Proposition~\ref{prop:round} holds.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:roundhyp}, every point which is not set aside is incident with at most $d+\ell$ and at least $d-2\ell-b-1$ usable edges. So the number of these edges is $d$, up to an error of at most $d/(4n)$.
+
+\step{The digraph of pairs} We want to pass every pair of $F$ in one direction, from its \emph{entry} to its \emph{exit}, and the reply will lead from exits to entries. In setting \setB, the entry is the point of the pair in $R$ and the exit is the point in $L$, and we put $\Delta=d$. In setting \setO, we choose the direction of every pair at random, with probability $\frac12$ for each of the two directions and independently, and we put $\Delta=d/2$. Let $\cD$ be the digraph whose vertices are the $u$ pairs, with an arc from $x$ to $y$ if the exit of $x$ and the entry of $y$ are joined by a usable edge. There are no loops, since the edges of $F$ are not usable. A Hamilton cycle of $\cD$ is the same thing as a reply consisting of usable edges together with a direction of the cycle that it forms with $F$, such that all pairs are passed in the prescribed direction.
+
+\step{Degrees} In setting \setB{} the in-degrees and out-degrees of $\cD$ are $d$ up to $d/(4n)$. In setting \setO, consider a point $z$ and its usable neighbours. If both points of a pair are among them, they contribute exactly one entry and one exit. The others belong to different pairs, all of them different from the pair of $z$. So the number of entries among the usable neighbours of $z$ is a constant plus a sum of at most $2d$ independent variables with values $0$ and $1$, and its expectation is half the number of usable neighbours. By Hoeffding's inequality it differs from its expectation by more than $d/(4n)$ with probability at most $2\exp(-d/(16n^2))\le m^{-4}$. The same holds for the number of exits. So with probability at least $1-m^{-2}$ all in-degrees and out-degrees of $\cD$ are $\frac d2$ up to an error of at most $\frac d{2n}=\frac\Delta n$. In setting \setO{} we condition the choice of the directions on this event.
+
+\step{Expansion} Let $S$ and $T$ be sets of pairs with $s=|S|+|T|\le u$. Let $S'$ be the set of the exits of the pairs in $S$, and $T'$ the set of the entries of those in $T$. These sets are disjoint. We apply \eqref{eq:typical} to their indicator vectors and see that at most
+\[
+   d\Bigl(\frac{|S||T|}m+\frac{\sqrt{|S||T|}}{100}\Bigr)\le d\Bigl(\frac{su}{4m}+\frac s{200}\Bigr)
+\]
+arcs of $\cD$ lead from $S$ to $T$. In setting \setO{} we have $u\le m/2$ and $d=2\Delta$, and in setting \setB{} $u\le m$ and $d=\Delta$. So in both cases the number of these arcs is at most $\Delta s(\frac14+\frac1{100})$, and
+\[
+   \partial_\cD(S,T)\ge\Bigl(1-\frac1n\Bigr)\Delta s-2\Delta s\Bigl(\frac14+\frac1{100}\Bigr)\ge\frac16\Delta s .
+\]
+
+\step{Conclusion} We apply Lemma~\ref{lem:cycle} to $\cD$. The conditions \eqref{eq:sizes} hold: we have $\log u\le\log m\le4\log^2n$ and $\log\Delta\ge\frac1{100}\log m-\log2\ge\frac1{200}\log^2n$. At most $\ell\le d\,m^{-1/200}\le\frac m2$ points are set aside, so $u\ge m/4$ in setting \setO{} and $u\ge m/2$ in setting \setB, and hence $\Delta\le2u$. The lemma gives a random Hamilton cycle $H$ of $\cD$; let $X$ be the corresponding reply.
+
+In setting \setB, the usable edges are in bijection with the arcs of $\cD$, and both assertions are contained in Lemma~\ref{lem:cycle}. In setting \setO, let $yz$ be a usable edge. Its ends belong to different pairs. If one of them is an exit and the other an entry, there is exactly one corresponding arc of $\cD$, and the probability that $H$ contains it is $(1+\zeta)/\Delta$ with $|\zeta|\le1/\sqrt n$; otherwise $yz\notin X$. The first case has probability $\frac12+O(m^{-2})$. As $\frac12\cdot\frac1\Delta=\frac1d$, the first assertion follows. For the entropy, suppose that no point is set aside, so $u=M=m/2$. The directions are uniformly distributed on an event of probability at least $1-m^{-2}$, so their entropy is at least $M\log2-1$. Given the directions, the entropy of $H$ is at least $M(\log\frac d2-1-\eps'_n)$. Conversely, the reply $X$ determines the cycle $F\cup X$, and hence the directions and $H$ up to a reversal of the whole cycle. So $\HH(X)\ge M\log2-1+M(\log\frac d2-1-\eps_n')-\log2$, which proves the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:round}]
+Let $X$ be the random reply of Lemma~\ref{lem:reply}. It remains to prove (i). We have
+\[
+   \theta\Bigl(\frac{A-X}{d-1}-\frac\K m\Bigr)-\theta\Bigl(\frac Ad-\frac\K m\Bigr)=\frac\theta{d-1}\Bigl(\frac Ad-X\Bigr).
+\]
+The row sums of $\frac1dA$ are at most $2$, and a matching has norm at most $1$. So the right side always has norm at most $\varrho=\frac{3\theta}{d-1}$.
+
+Next we estimate the expectation of $\frac1dA-X$. Consider first the entries at pairs of points that are not set aside. At usable edges they are at most $\frac2{\sqrt n\,d}$ in absolute value by Lemma~\ref{lem:reply}, and there are at most $2d$ such edges at a point. At the other edges of $A$ they are $\frac1d$, and there are at most $b+1$ of them at a point. So this part of the matrix has norm at most $\frac4{\sqrt n}+\frac{b+1}d\le\frac5{\sqrt n}$. The other nonzero entries are equal to $\frac1d$ and belong to edges of $A$ at points which are set aside. There are at most $\ell\cdot2d$ such edges, and the sum of the squares of these entries is at most $4\ell d/d^2\le4m^{-1/200}\le\frac1n$. So $\nrm{\E(\frac1dA-X)}\le\frac6{\sqrt n}$.
+
+We apply Lemma~\ref{lem:potential} with $\varrho$ as above and with $\eps=\frac\theta{d-1}\cdot\frac6{\sqrt n}$. Since $\varrho^2\le\frac13$, the quotient $(1+\varrho^2+\eps)/(1-\varrho^2)$ is at most $1+3\varrho^2+2\eps$. We multiply by $d-1$ and use that $\theta^2=\sqrt n$. The result is
+\[
+   \E\Psi_{d-1}(A-X)\le\Bigl(d-1+\frac{27\sqrt n}{d-1}+\frac{12}{n^{1/4}}\Bigr)\frac{\Psi_d(A)}d\le\Psi_d(A),
+\]
+because $d\ge m^{1/100}$ is much larger than $\sqrt n$.
+\end{proof}

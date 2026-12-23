@@ -1,0 +1,78 @@
+\section{The equation without cutoff}\label{sec:equation}
+
+In this section we prove the first two assertions of Theorem~\ref{thm:rde}. We write $A_X(x)=\E\pos{x+X}^s$.
+
+\begin{lemma}\label{lem:tight}
+There are $C,c>0$, depending only on $r$ and $s$, such that for all $\lambda>0$ and $t\ge0$
+\[
+   \PP(|X_\lambda|\ge t)\le C\e^{-ct^s}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{$X_\lambda$ is not too negative.} We first show that $\PP(X_\lambda\ge0)$ is bounded below by a positive constant. If not, this probability tends to zero along some sequence of values of $\lambda$. The law of $X_\lambda$ has no atom below $L$, so for large indices there is $m<0$ with $\PP(X_\lambda\ge m)=1/2$. For $u\ge0$ we have
+\[
+   A_{X_\lambda}(-m+u)\ge\E\bigl[(-m+u+X_\lambda)^s;\,X_\lambda\ge m\bigr]\ge u^s/2,
+   \quad\text{so}\quad \PP(X_\lambda\ge-m+u)\le h_r(u^s/2).
+\]
+(If $-m+u>L$ the last probability is zero.) Moreover $\PP(X_\lambda\ge-m+u)\le\PP(X_\lambda\ge0)\to0$ for each $u$. By dominated convergence
+\[
+   A_{X_\lambda}(m)=\int_0^\infty\PP(X_\lambda\ge-m+u)\,s u^{s-1}\dif u\longrightarrow0 .
+\]
+Then $\PP(X_\lambda\ge m)=h_r(A_{X_\lambda}(m))\to1$, a contradiction.
+
+\emph{Tails.} So $A_{X_\lambda}(t)\ge c_0t^s$ for $0\le t\le L$, with $c_0>0$ independent of $\lambda$. This gives $\PP(X_\lambda\ge t)\le h_r(c_0t^s)$, which is the upper tail. It follows that $A_{X_\lambda}(-t)=\E\pos{X_\lambda-t}^s\le C\e^{-ct^s}$. Since $1-h_r(a)\le a$, the probability $\PP(X_\lambda<-t)$ is at most $A_{X_\lambda}(-t)$, which is the lower tail.
+\end{proof}
+
+By tightness there is a sequence $\lambda\to\infty$ along which $X_\lambda$ converges in law to some $X$. The tail bound gives $A_{X_\lambda}(x)\to A_X(x)$ for each $x$. So $\PP(X\ge x)=h_r(A_X(x))$ at every continuity point of the law of $X$. The right side is continuous, hence the law has no atoms and the identity holds for all $x$. Thus~\eqref{eq:full} has a solution. The second half of the preceding proof applies to every solution $X$ of~\eqref{eq:full}, with $c_0=\PP(X\ge0)=h_r(A(0))>0$. So all solutions have the tails stated in Theorem~\ref{thm:rde}.
+
+\begin{lemma}\label{lem:unique}
+Equation~\eqref{eq:full} has only one solution $X$ in law. Consequently $X_\lambda\to X$ in law and in all moments as $\lambda\to\infty$.
+\end{lemma}
+\begin{proof}
+The proof follows Salez~\cite{Sal15}, who treated $r=1$ and $s>1$: compare two solutions after a shift, and take the smallest possible shift.
+
+Let $X,Y$ be solutions with means $\mu_X,\mu_Y$. As $t\to\infty$,
+\begin{equation}\label{eq:expand}
+   A_X(t)=t^s+s\,t^{s-1}\mu_X+O(t^{s-2}),
+\end{equation}
+by Taylor's formula on the event $|X|\le t/2$ and the tail bounds on the complement; this is valid for every $s>0$. The same holds for $Y$.
+
+\emph{Large $|t|$.} Let $b>|\mu_X-\mu_Y|$. By~\eqref{eq:expand} we have $A_X(t+b)>A_Y(t)>A_X(t-b)$ for all large $t$. As $h_r$ is strictly decreasing,
+\begin{equation}\label{eq:slide}
+   \PP(X\ge t+b)<\PP(Y\ge t)<\PP(X\ge t-b)
+\end{equation}
+for all large $t$. This also holds for all sufficiently negative arguments. Indeed, for $t$ large,
+\begin{align*}
+   A_X(-t+b)&=\int_t^\infty\PP(X\ge z-b)\,s(z-t)^{s-1}\dif z\\
+   &>\int_t^\infty\PP(Y\ge z)\,s(z-t)^{s-1}\dif z=A_Y(-t),
+\end{align*}
+and $h_r$ reverses the inequality; the other half is similar. On the remaining compact set of arguments the probabilities $\PP(Y\ge t)$ stay away from $0$ and~$1$. So for $b$ large enough the weak inequalities
+\begin{equation}\label{eq:weak}
+   \PP(X\ge t+b)\le\PP(Y\ge t)\le\PP(X\ge t-b)
+\end{equation}
+hold for all $t\in\R$.
+
+\emph{The smallest shift.} Let $b\ge0$ be the smallest number for which~\eqref{eq:weak} holds on $\R$. By integration $b\ge|\mu_X-\mu_Y|$.
+
+Suppose first that $b=|\mu_X-\mu_Y|$. A stochastic inequality between variables with equal means is an equality, so $Y\eqlaw X+b$ or $Y\eqlaw X-b$. But if the input of~\eqref{eq:rde} is shifted by $b$, the output is shifted by $-b$. As $X$ and $Y$ are both solutions, $b=0$ and $X\eqlaw Y$.
+
+Suppose now that $b>|\mu_X-\mu_Y|$. For every real $t$ we have, as above,
+\[
+   A_X(t+b)=\int_{-t}^\infty\PP(X\ge z-b)\,s(z+t)^{s-1}\dif z>\int_{-t}^\infty\PP(Y\ge z)\,s(z+t)^{s-1}\dif z=A_Y(t),
+\]
+because the integrands satisfy the weak inequality everywhere and the strict one for large $z$. The other half is similar, so~\eqref{eq:slide} holds for all real $t$. Choose $b'$ with $|\mu_X-\mu_Y|<b'<b$. By the first part of the proof, \eqref{eq:slide} holds with $b'$ in place of $b$ outside a compact interval, hence also with every number in $[b',b]$. On the compact interval, by continuity, \eqref{eq:slide} remains true if $b$ is slightly decreased. This contradicts the minimality of $b$.
+
+So the solution is unique. Every sequence $\lambda\to\infty$ has a subsequence along which $X_\lambda$ converges to it, and the moments converge by Lemma~\ref{lem:tight}.
+\end{proof}
+
+\begin{remark}[The case $s=1$]\label{rem:one}
+Here $A'(x)=\PP(X\ge-x)=h_r(A(-x))$. So $H_r(A(x))+H_r(A(-x))$ has derivative zero, and its value is $H_r(\infty)=r$. Moreover
+\[
+   \beta_{r,1}=\tfrac14\,\E\pos{X_1+X_2}^2=\tfrac12\int_\R A(x)\,h_r(A(x))\,\dif x .
+\]
+With the variable $y=A(-x)$, $\dif y=-h_r(A(x))\,\dif x$, this becomes
+\[
+   \beta_{r,1}=\tfrac12\,\mathrm{area}\bigl\{(a,b)\in[0,\infty)^2:H_r(a)+H_r(b)\le r\bigr\}.
+\]
+For $r=1$ the boundary is $\e^{-a}+\e^{-b}=1$ and the constant is $\pi^2/12$. For $r=2$ it is $(2+a)\e^{-a}+(2+b)\e^{-b}=2$, as in~\cite{Was10,PW18}.
+\end{remark}

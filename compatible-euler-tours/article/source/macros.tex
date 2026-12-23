@@ -1,0 +1,62 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\usepackage{url}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=*}
+\setlist[itemize]{leftmargin=*}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\HH}{\mathsf{H}}          % Shannon entropy, natural logarithm
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\nrm}[1]{\Vert#1\Vert}
+\newcommand{\setO}{\textup{(O)}}
+\newcommand{\setB}{\textup{(B)}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cS}{{\mathcal{D}_p}}     % random subgraph of \cD
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\K}{\mathsf{K}}          % adjacency matrix of the board
+\newcommand{\nloc}{n_{\mathrm{loc}}}
+\newcommand{\lean}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\enspace}
+\DeclareMathOperator{\tr}{tr}
+
+% Version of the AI system used for the original manuscript.
+\newcommand{\originaltools}{6.2 and~6.3}
+
+\definecolor{cone}{RGB}{24,76,135}
+\definecolor{ctwo}{RGB}{214,120,40}
+\definecolor{cthree}{RGB}{0,140,120}
+\definecolor{cgrey}{RGB}{105,105,115}
+\tikzset{
+  pt/.style={circle,fill=black,inner sep=1.25pt},
+  ext/.style={draw=cgrey,line width=.7pt},
+  rep/.style={draw=ctwo,line width=1.3pt},
+  blk/.style={draw=cone,fill=cone!7,rounded corners=2pt,line width=.6pt},
+}

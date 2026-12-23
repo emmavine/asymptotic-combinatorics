@@ -1,0 +1,72 @@
+\section{Partial factors in regular graphs}\label{sec:partial}
+
+Let $G$ be a simple $d$-regular graph on $N$ vertices, with the rescaled costs $W_e=d^{1/s}Z_e$. For $\lambda>0$ let
+\begin{equation}\label{eq:partial}
+   C_\lambda=\min_M\Bigl\{W(M)+\lambda\Bigl(\frac{rN}2-|M|\Bigr)\Bigr\},
+\end{equation}
+where $M$ runs over the partial $r$-factors of $G$. Equivalently, one maximizes the total gain $\sum_{e\in M}(\lambda-W_e)$. Edges with $W_e>\lambda$ can be ignored; we call the others \emph{open}. If $M$ is a full $r$-factor then $|M|=rN/2$, so
+\begin{equation}\label{eq:lower}
+   W(M)\ge C_\lambda\qquad\text{for every }r\text{-factor }M\text{ and every }\lambda>0 .
+\end{equation}
+
+For $r=1$ this is the diluted matching problem of W\"astlund~\cite[Section~2.3]{Was09}, who pays $\lambda/2$ for each vertex that is not covered; for $r=2$ compare his Section~3.3. For $s\ge1$ he computes the limit of $C_\lambda/N$ on the complete graph. In his conclusion he notes that the results generalize to any fixed degree $r$ and, for fixed $\lambda$, to various nearly regular graphs. Proposition~\ref{prop:local} below is a statement of this kind, for all $s>0$. On the complete graph, the limit of the expectation for all $r$ and $s>0$ is also in \cite[Proposition~2.6]{DGGMT26}. We prove the proposition in full.
+
+Let $X_\lambda',X_\lambda''$ be independent copies of $X_\lambda$, and let $L=\lambda/2$ and $A_\lambda(x)=\E\pos{x+X_\lambda}^s$. Put
+\begin{align}
+   \alpha_\lambda&=\E\min\{r,\Poi(A_\lambda(L))\}=\int_0^\lambda\PP(X_\lambda'+X_\lambda''>w)\,\nus(\dif w),\label{eq:alpha}\\
+   b_\lambda&=\frac12\int_0^\lambda w\,\PP(X_\lambda'+X_\lambda''>w)\,\nus(\dif w)+\frac\lambda2(r-\alpha_\lambda).\label{eq:b}
+\end{align}
+The equality in~\eqref{eq:alpha} will come out of the proof: both sides are the mean degree of the root in the optimal solution on the limiting tree.
+
+\begin{proposition}\label{prop:local}
+Fix $\lambda>0$ and $\eps>0$. There are $d_0$ and $c>0$ such that for all $d\ge d_0$ and all simple $d$-regular graphs on $N$ vertices
+\[
+   \Bigl|\frac{\E C_\lambda}N-b_\lambda\Bigr|\le\eps,\qquad
+   \PP\Bigl(\Bigl|\frac{C_\lambda}N-b_\lambda\Bigr|>2\eps\Bigr)\le2\e^{-cN}.
+\]
+Moreover $\lambda(r-\alpha_\lambda)\to0$ and $b_\lambda\to\bet$ as $\lambda\to\infty$.
+\end{proposition}
+\begin{proof}
+\emph{The local limit.} An edge is open with probability $(\lambda^s+o(1))/d$, and the cost of an open edge has in the limit the distribution function $(w/\lambda)^s$ on $[0,\lambda]$. We claim that the open edges within a fixed distance of a given vertex converge in law, as $d\to\infty$, to the tree in which the costs of the edges from each vertex to its children form independent Poisson processes of intensity $\nus$ on $[0,\lambda]$. The convergence is uniform over all graphs $G$ and all vertices.
+
+To see this, explore the open edges step by step from the vertex. The expected number of vertices within a fixed distance is bounded, by counting paths, so with probability close to one it is at most a large constant $K$. As long as at most $K$ vertices have been found, a new vertex has at most $K$ neighbours in $G$ among them, because $G$ is simple. The probability that some open edge leads back to a vertex already found is therefore $O_\lambda(K^2/d)$. The other edges at the new vertex, at least $d-K$ in number, have fresh independent costs; the number of open ones is binomial and converges to a Poisson variable of mean $\lambda^s$. Let $d\to\infty$ and then $K\to\infty$.
+
+In the same way, conditionally on a given edge being open, its cost has the limiting law above, and two independent trees of this kind grow at its two ends.
+
+\emph{The optimum on a tree.} Consider a finite tree of open edges around a vertex $o$, take an optimal $M$, and keep fixed all the decisions outside this tree. What $M$ does inside is then optimal given these decisions, and can be computed recursively. Consider a vertex $v$ with parent $v'$. Let the \emph{loss} at $v$ be the difference between the best total gain below $v$ when all $r$ places of $v$ are available and when one place is reserved for the edge to $v'$. Define the message
+\[
+   X_v=L-\text{loss at }v .
+\]
+Using the edge of cost $w$ from $v$ to a child $u$ brings the gain $\lambda-w$ and the loss at $u$, in total
+\[
+   \lambda-w-(L-X_u)=L-(w-X_u).
+\]
+Call $w-X_u$ the \emph{score} of $u$. The best choice at $v$ is to take the $r$ children with the smallest scores below $L$, or all of these if there are fewer than $r$. Reserving a place makes us give up the $r$th of them, if it exists. So the loss is $\pos{L-\ord_r(w-X_u)}$, and
+\begin{equation}\label{eq:message}
+   X_v=\min\{L,\ord_r(w_{vu}-X_u)\},
+\end{equation}
+which is the recursion~\eqref{eq:trunc}. At the leaves of the finite tree the message is $L$ if a place is free and $-L$ if none is; the second value makes the edge to the parent useless, as it should.
+
+At the root, $M$ uses the $r$ smallest scores below $L$. Seen from an edge of cost $w$ whose ends send the messages $X',X''$ (computed without this edge), the edge is used if the gain $\lambda-w$ exceeds the two losses $L-X'$ and $L-X''$, that is, if
+\[
+   w<X'+X''.
+\]
+These rules determine $M$ when there are no ties.
+
+\emph{Passing to the limit.} By the remark after Lemma~\ref{lem:collapse}, on the limiting tree the decisions at the root, and at a given edge, are the same for all values in $[-L,L]$ of the messages at depth $k$, up to a probability that tends to zero as $k\to\infty$. We may moreover ask that all the comparisons involved hold with a small positive margin. For fixed $k$, the local limit then shows that the same is true in $G$ for large $d$, up to an additional small error. So, with probability close to one, the decision taken by any optimal $M$ at a given vertex or edge is the one predicted by the tree. This argument also covers distributions $F$ with atoms.
+
+The mean degree of a vertex in $M$ thus converges to $\E\min\{r,\Poi(A_\lambda(L))\}$, uniformly in the vertex. Summing over the edges at the vertex, it also converges to the integral in~\eqref{eq:alpha}. This proves the equality in~\eqref{eq:alpha}. The mean cost of the edges of $M$ at the vertex converges to $\int_0^\lambda w\,\PP(X_\lambda'+X_\lambda''>w)\,\nus(\dif w)$. Now $C_\lambda$ is the sum over the vertices $v$ of one half of $\sum_{e\in M,\,e\ni v}W_e+\lambda(r-\deg_M(v))$, so $\E C_\lambda/N\to b_\lambda$, uniformly in $G$.
+
+\emph{Concentration.} Assign every edge to one of its ends. The costs then form $N$ independent blocks. Changing the block of $v$ changes $C_\lambda$ by at most $r\lambda$: in an optimal solution for the old costs, drop the at most $r$ edges at $v$. The bounded differences inequality~\cite{McD89} gives
+\[
+   \PP(|C_\lambda-\E C_\lambda|>\eps N)\le2\exp\bigl(-2\eps^2N/(r\lambda)^2\bigr).
+\]
+
+\emph{The limit $\lambda\to\infty$.} By Lemma~\ref{lem:tight} and its proof $A_\lambda(L)\ge c_0L^s$. So $r-\alpha_\lambda\le r\,h_r(c_0L^s)$, and $\lambda(r-\alpha_\lambda)\to0$. As $X_\lambda'+X_\lambda''\le\lambda$, the first term of~\eqref{eq:b} is
+\[
+   \frac12\int_0^\infty\PP(X_\lambda'+X_\lambda''>w)\,s w^s\dif w=\frac{s}{2(s+1)}\E\pos{X_\lambda'+X_\lambda''}^{s+1},
+\]
+which converges to $\bet$ by Lemma~\ref{lem:unique}.
+\end{proof}
+
+The same limit in~\eqref{eq:alpha} gives $\int_0^\infty\PP(X_1+X_2>w)\,\nus(\dif w)=r$. The constant $\bet$ is finite by the tail bounds, and positive because $X$ takes positive values with positive probability.

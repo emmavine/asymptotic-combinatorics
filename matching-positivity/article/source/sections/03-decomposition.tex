@@ -1,0 +1,102 @@
+\section{Orthogonal decomposition in the bipartite model}\label{sec:orth}
+
+\subsection{Matchings as an inner product}
+Identify both sets of half-edges with one set $\Omega$ of $N=dn$ points, partitioned into $n$ blocks of size $d$, the vertices. The configuration is a uniform permutation $\pi$ of $\Omega$. For $0\le i\le n$, equip the functions on the $i$-subsets of $\Omega$ with the inner product of the uniform probability measure, and let $\pi$ act on them. Let $f_i$ be the indicator of the $i$-subsets that meet every block in at most one point, divided by its mean. There are $\binom nid^i$ such subsets, so
+\begin{equation}\label{eq:f}
+ \norm{f_i}_2^2=\frac{\binom Ni}{\binom ni d^i}=\frac{\fall Ni}{\fall ni\,d^i},\qquad W_n(i)=\langle f_i,\pi f_i\rangle .
+\end{equation}
+For the second identity, a matching with $i$ edges is an $i$-subset $S$ such that $S$ and its image both meet every block at most once. Thus $m_i$ is a constant times $\langle f_i,\pi f_i\rangle$, and the constant is $\mu_i$ because $\E\langle f_i,\pi f_i\rangle=1$.
+
+\subsection{Harmonic functions on subsets}
+For a function $g$ on $i$-subsets let $A_ig$ be the function on $(i-1)$-subsets which at $S'$ is the average of $g(S'\cup\{x\})$ over $x\notin S'$. By symmetry $A_if_i=f_{i-1}$. For a function $g$ on $k$-subsets, $k\le i$, define its \emph{lift}
+\[
+ \Lift ikg(S)=\sum_{T\subset S,\ |T|=k}g(T).
+\]
+Call $g$ \emph{harmonic} if $k=0$, or if $k\ge1$ and $A_kg=0$.
+
+\begin{lemma}\label{lem:harm}
+Let $g$ be harmonic on $k$-subsets and $i>k$. Then
+\begin{equation}\label{eq:down}
+ A_i\Lift ikg=\frac{N-i+1-k}{N-i+1}\,\Lift{i-1}kg .
+\end{equation}
+Averaging $\Lift ikg$ down to level $k$ gives $\frac{\fall{N-i}k}{\fall{N-k}k}\,g$, and
+\begin{equation}\label{eq:liftnorm}
+ \langle\Lift ikg,\Lift ikg'\rangle=\binom ik\frac{\fall{N-i}k}{\fall{N-k}k}\langle g,g'\rangle
+\end{equation}
+for $g,g'$ harmonic on $k$-subsets. Lifts of harmonic functions of different levels are orthogonal. For $i\le n$ the lifts to level $i$ of the harmonic functions of levels $0,\dots,i$ span all functions on $i$-subsets, and the harmonic functions of level $k$ form a space of dimension
+\[
+ h_k=\binom Nk-\binom N{k-1}\qquad\Bigl(\binom N{-1}=0\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $|S'|=i-1$. The $k$-subsets of $S'\cup\{x\}$ that do not contain $x$ contribute $\Lift{i-1}kg(S')$ to the average. The others contribute $\frac1{N-i+1}\sum_{T'}\sum_{x\notin S'}g(T'\cup\{x\})$ with $T'\subset S'$, $|T'|=k-1$. Since $\sum_{x\notin T'}g(T'\cup\{x\})=0$, the inner sum equals $-\sum_{x\in S'\setminus T'}g(T'\cup\{x\})$. Summing over $T'$ counts each $k$-subset of $S'$ exactly $k$ times, which gives $-k\,\Lift{i-1}kg(S')$ and proves \eqref{eq:down}. Iterating it from $i$ down to $k+1$ gives the factor
+\[
+ \prod_{j=k+1}^i\frac{N-j+1-k}{N-j+1}=\frac{\fall{N-i}k}{\fall{N-k}k} .
+\]
+The adjoint of $\Lift ik$ is $\binom ik$ times the averaging down to level $k$. This proves \eqref{eq:liftnorm}. If $g'$ is harmonic of level $k'<k$ then $\langle\Lift ikg,\Lift i{k'}g'\rangle$ is a multiple of $\langle g,\Lift k{k'}g'\rangle$, hence of $\langle A_kg,\cdot\rangle=0$.
+
+For the last statement, note that $\Lift i{i-1}$ maps lifts to lifts: $\Lift i{i-1}\Lift{i-1}kg=(i-k)\Lift ikg$. Suppose that the lifts of levels at most $i-1$ span the functions on $(i-1)$-subsets. As $i\le n<N/2$, the factors in \eqref{eq:liftnorm} are positive, and by orthogonality $\Lift i{i-1}$ is injective. The orthogonal complement of its image is the kernel of its adjoint, that is, the space of harmonic functions of level $i$. This proves the spanning by induction, and the dimension $\binom Ni-\binom N{i-1}$ of the harmonic functions.
+\end{proof}
+
+\subsection{The decomposition}
+Let $g_k$ be the orthogonal projection of $f_k$ on the harmonic functions of level $k$. If $\Lift ikh$ is the component of $f_i$ in the lifted space of level $k$, average down to level $k$: components of higher level vanish, components of lower level become lifts from lower levels, and by Lemma~\ref{lem:harm} the harmonic part is $\frac{\fall{N-i}k}{\fall{N-k}k}h$. As the average of $f_i$ is $f_k$, the component of $f_i$ is
+\begin{equation}\label{eq:component}
+ \frac{\fall{N-k}k}{\fall{N-i}k}\,\Lift ikg_k .
+\end{equation}
+Permutations preserve levels and commute with lifts. So \eqref{eq:f} and \eqref{eq:liftnorm} give
+\[
+ W_n(i)=\sum_{k=0}^i\binom ik\frac{\fall{N-k}k}{\fall{N-i}k}\langle g_k,\pi g_k\rangle .
+\]
+Call $T_{n,k}$ the term of index $k$ in this sum for $i=n$. Then
+\begin{equation}\label{eq:orth}
+ W_n(i)=\sum_{k=0}^nP_{n,k}(i)\,T_{n,k},\qquad P_{n,k}(i)=\frac{\fall ik\,\fall{N-n}k}{\fall nk\,\fall{N-i}k} .
+\end{equation}
+Note that $0\le P_{n,k}(i)\le1=P_{n,k}(n)$. Let
+\[
+ a_{n,k}=\binom nk\frac{\fall{N-k}k}{\fall{N-n}k}\norm{g_k}_2^2
+\]
+be the squared norm of the component of $f_n$ of level $k$.
+
+\begin{lemma}\label{lem:var}
+We have $T_{n,0}=1$, and for $0\le j,k\le n$
+\begin{equation}\label{eq:variance}
+ \E\,T_{n,k}T_{n,j}=\ind_{\{j=k\}}\frac{a_{n,k}^2}{h_k} .
+\end{equation}
+In particular $\E\,T_{n,k}=0$ for $k\ge1$.
+\end{lemma}
+\begin{proof}
+Consider the matrices indexed by $n$-subsets that commute with all permutations of $\Omega$. The entry of such a matrix depends only on the size of the intersection of the two $n$-subsets, so they form a space of dimension at most $n+1$. The projections on the $n+1$ lifted spaces are linearly independent elements, hence a basis. Let $f_n^{(k)}$ be the component of $f_n$ of level $k$. The operator $\phi\mapsto\E\,\langle\phi,\pi f_n\rangle\,\pi f_n$ commutes with permutations, so it acts on the lifted space of level $k$ as a scalar. Its trace on this space is $\norm{f_n^{(k)}}^2=a_{n,k}$ and the dimension is $h_k$, so the scalar is $a_{n,k}/h_k$. Since $T_{n,k}=\langle f_n^{(k)},\pi f_n\rangle$, we get $\E\,T_{n,k}T_{n,j}=\frac{a_{n,k}}{h_k}\langle f_n^{(k)},f_n^{(j)}\rangle$, which is \eqref{eq:variance}. The case $j=0$, with $T_{n,0}=1$, gives the means.
+\end{proof}
+
+\subsection{An exact formula for \texorpdfstring{$a_{n,k}$}{a(n,k)}}
+\begin{lemma}\label{lem:alpha}
+With $q=(d-1)/d$ and $0\le k\le n$,
+\begin{equation}\label{eq:alpha}
+ a_{n,k}=\frac{N-2k+1}{N-k+1}\,\frac{\fall Nk}{\fall{N-n}k}\,[w^k]\,(1+qw)^{-(n-k+1)}\Bigl(1-\frac wd\Bigr)^{-(N-n-k+1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first show that
+\begin{equation}\label{eq:gk}
+ g_k=\sum_{j=0}^kc_j\,\Lift kjf_j,\qquad c_j=(-1)^{k-j}\frac{\fall{N-j}{k-j}}{\fall{N-k+1-j}{k-j}} .
+\end{equation}
+The right side is $f_k$ plus lifts from lower levels, which are orthogonal to harmonic functions of level $k$. So it is enough to see that it is harmonic. The computation in the proof of Lemma~\ref{lem:harm}, now with $\sum_{x\notin T'}f_j(T'\cup\{x\})=(N-j+1)f_{j-1}(T')$, gives for $1\le j<k$
+\[
+ A_k\Lift kjf_j=\frac{N-k+1-j}{N-k+1}\,\Lift{k-1}jf_j+\frac{N-j+1}{N-k+1}\,\Lift{k-1}{j-1}f_{j-1} .
+\]
+For $j=0$ only the first term is present, and for $j=k$ only the second. The coefficient of $\Lift{k-1}jf_j$ in $A_kg_k$ is therefore proportional to $c_j(N-k+1-j)+c_{j+1}(N-j)$, which is zero by the definition of $c_j$.
+
+Since $g_k$ is a projection of $f_k$, $\norm{g_k}^2=\langle g_k,f_k\rangle$. The adjoint of $\Lift kj$ maps $f_k$ to $\binom kjf_j$, so $\langle\Lift kjf_j,f_k\rangle=\binom kj\norm{f_j}_2^2$. Insert \eqref{eq:f} and \eqref{eq:gk} in the definition of $a_{n,k}$. With
+\begin{gather*}
+ \fall{N-j}{k-j}\fall Nj=\fall Nk,\qquad
+ \binom nk\binom kj\frac{j!}{\fall nj}=\binom{n-j}{k-j},\\
+ \frac{\fall{N-k}k}{j!\,\fall{N-k+1-j}{k-j}}=\frac{N-2k+1}{N-k+1}\binom{N-k+1}j,
+\end{gather*}
+we find that $a_{n,k}$ equals $\frac{N-2k+1}{N-k+1}\frac{\fall Nk}{\fall{N-n}k}$ times
+\begin{align*}
+ \sum_{j=0}^k(-1)^{k-j}\binom{N-k+1}jd^{-j}\binom{n-j}{k-j}
+ &=[t^k]\,(1-t)^n\Bigl(1+\frac t{d(1-t)}\Bigr)^{N-k+1}\\
+ &=[t^k]\,\frac{(1-qt)^{N-k+1}}{(1-t)^{N-n-k+1}} .
+\end{align*}
+Finally substitute $t=w/(1+qw)$. Writing the coefficient as a contour integral around $0$, we have $[t^k]F(t)=[w^k]F(t(w))\,(1+qw)^{k-1}$, because $w/t=1+qw$ and $\dif t/\dif w=(1+qw)^{-2}$. As $1-qt=(1+qw)^{-1}$ and $1-t=(1-w/d)(1+qw)^{-1}$, the result is \eqref{eq:alpha}.
+\end{proof}

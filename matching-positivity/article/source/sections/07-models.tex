@@ -1,0 +1,78 @@
+\section{Other probability laws}\label{sec:models}
+
+We prove Proposition~\ref{prop:models}. The two facts that we need, on connectivity and on automorphisms, are well known: see the survey \cite{Wormald}, and \cite{MW} for the automorphisms of regular graphs. Since we use them also for bipartite graphs, we give short proofs. A graph with at least three vertices is \emph{biconnected} if it is connected and remains so when any one vertex is removed.
+
+\subsection{Connectivity}
+\begin{lemma}\label{lem:conn}
+Fix $d\ge3$. A uniform labelled $d$-regular graph, bipartite with given parts or general, is biconnected with probability tending to one.
+\end{lemma}
+\begin{proof}
+Since the configuration is simple with probability bounded below, it is enough to bound, in the configuration model, the probability that the graph is simple and not biconnected.
+
+\emph{Bipartite case.} A connected regular bipartite graph of degree $d\ge2$ is biconnected. Otherwise let $x$ be a cut vertex, say on the left, and let $K$ be a component of $G-x$, with $a_1$ vertices on the left and $a_2$ on the right. Counting edges, $da_2=da_1+h$, where $h$ is the number of edges between $x$ and $K$. So $d$ divides $h$; but $1\le h\le d-1$, as $x$ has a neighbour in another component. So we only need connectedness. If the graph is not connected, some component has $a$ vertices on each side with $1\le a\le n/2$. The $da$ half-edges of the left part of the component are then matched to those of the right part. By the union bound the probability is at most
+\[
+ \sum_{1\le a\le n/2}\binom na^2\Big/\binom{dn}{da}\le\sum_{1\le a\le n/2}\binom na^{2-d}=O(1/n),
+\]
+because $\binom{dn}{da}\ge\binom na^d$.
+
+\emph{General case.} If a simple graph is not biconnected, there are a vertex $x$ and a nonempty set $K$ of $a\le v/2$ vertices, $x\notin K$, such that no edge joins $K$ to the complement of $K\cup\{x\}$: take the smallest component of $G-x$, or of $G$ if $G$ is not connected. A vertex of $K$ has at least $d-1$ neighbours in $K$, so $a\ge d\ge3$. Let $h\in\{0,\dots,d\}$ be the number of edges between $x$ and $K$. The $da$ half-edges of $K$ and $h$ half-edges of $x$ are paired among themselves. For $2m=da+h$ given half-edges among $2M$, this has probability $\binom Mm\big/\binom{2M}{2m}\le\binom Mm^{-1}$. As $M-v=(d/2-1)v\ge v/2$ and $\binom Mm\ge\binom va\binom{M-v}{m-a}$, the probability in question is at most
+\[
+ \sum_{a,h}v\binom va\binom dh\binom Mm^{-1}\le2^dv\sum_{3\le a\le v/2}\ \max_h\binom{M-v}{m-a}^{-1} .
+\]
+Here $m-a=(\frac d2-1)a+\frac h2\ge\frac a2$. It is an integer, so it is at least $2$, and it is at most $\frac12(M-v)+\frac d2$. So the binomial coefficient is at least $cv^2$, and at least $cv^4$ if $a\ge7$. The sum is $O(v\cdot v^{-2}+v\cdot v\cdot v^{-4})=O(1/v)$.
+\end{proof}
+
+\subsection{Automorphisms}
+\begin{lemma}\label{lem:aut}
+Fix $d\ge3$. For a uniform labelled $d$-regular graph $G$ on $v$ vertices, bipartite with given parts or general, $\E|\Aut G|\to1$ as $v\to\infty$. In the bipartite case $\Aut G$ denotes the group of automorphisms that preserve each part.
+\end{lemma}
+\begin{proof}
+We must show that the sum over $g\ne1$ of $\PP(g\in\Aut G)$ tends to zero. Let $g\neq1$ be a permutation of the vertices (preserving the parts in the bipartite case). Let $S$ be the set of vertices moved by $g$, $s=|S|\ge2$, and let $\ell_1,\dots,\ell_c\ge2$ be the lengths of the cycles of $g$ on $S$. Then $\sum\ell_j=s$ and $c\le s/2$. Constants $C$ below depend only on $d$.
+
+\emph{The edges meeting $S$.} Suppose that $g\in\Aut G$, and let $F$ be the set of edges of $G$ that meet $S$. Choose a representative $x_j$ in the $j$th cycle. Among its $d$ neighbours let $o_j$ be outside $S$, $m_j$ in its own cycle, and $i_j$ in other cycles of $g$, so that $o_j+m_j+i_j=d$. All vertices of a cycle have the same numbers, hence
+\begin{equation}\label{eq:sizeF}
+ |F|=\sum_j\ell_j\Bigl(o_j+\frac{i_j+m_j}2\Bigr).
+\end{equation}
+For given $g$ and given numbers $o_j,m_j,i_j$ we count the possible sets $F$. By invariance, $F$ is determined by the neighbours of the $x_j$. There are at most $v^{\sum o_j}$ choices for the neighbours outside $S$ and $\prod\ell_j^{m_j}\le C^s$ for those in the same cycle. The edges between two different cycles of $g$ form orbits under $g$, each of which contains an edge at the representative of either cycle; so their number $T$ satisfies $T\le\frac12\sum_ji_j$. Assign each orbit to the one of its two cycles with the smaller index. Then it is determined by a neighbour in $S$ of this representative. This leaves at most $C^ss^T$ choices, including the numbers of orbits assigned to each cycle. Altogether there are at most $C^sv^{\sum o_j}s^{\frac12\sum i_j}$ sets $F$.
+
+\emph{The probability of $F$.} In the configuration model a given set of $|F|\le ds$ edges is realized with probability at most $d^{2|F|}/\fall N{|F|}$ in the bipartite case, where $\fall N{|F|}\ge(N/\e)^{|F|}$. In the general case the denominator is $\prod_{j<|F|}(2M-2j-1)\ge\fall M{|F|}\ge(M/\e)^{|F|}$. As the graph is simple with probability bounded below, $\PP(F\subset G)\le C^sv^{-|F|}$.
+
+\emph{The number of $g$.} There are at most $v^s/s!$ sets $S$. For fixed $c$, there are at most $s!\,2^s/c!$ permutations of $S$ with $c$ cycles, all of length at least two: write the cycles one after the other, in any of the $c!$ orders, and record the word and the places where the cycles end.
+
+For fixed $s$ and $c$, we multiply this number of permutations by the largest value, over the cycle lengths $\ell_j$, of the bound for $\PP(g\in\Aut G)$. Thus $\sum_{g\ne1}\PP(g\in\Aut G)$ is at most the sum over $s\ge2$ of $C^s$ times the maximum, over $c$ and all admissible numbers $\ell_j,o_j,m_j,i_j$, of
+\begin{equation}\label{eq:autbound}
+ \frac1{c!}\;v^{\,s-|F|+\sum o_j}\;s^{\frac12\sum i_j} .
+\end{equation}
+Indeed there are at most $C^s$ possible values of $c$ and, for given $g$, of the numbers $o_j,m_j,i_j$.
+
+\emph{Case $s\le v^{3/5}$.} Bound $1/c!$ by $1$. By \eqref{eq:sizeF} and $i_j+m_j=d-o_j$, \eqref{eq:autbound} is at most $v^{\sum e_j}$ with
+\[
+ e_j=\ell_j\Bigl(1-\frac d2-\frac{o_j}2\Bigr)+o_j+\frac3{10}i_j .
+\]
+The coefficient of $\ell_j$ is at most $-\frac12$. Comparing with $\ell_j=2$ and using $i_j\le d$,
+\[
+ e_j\le2-d+\frac{3d}{10}-\frac{\ell_j-2}2\le-\frac1{10}-\frac{\ell_j-2}2\le-\frac{\ell_j}{20} .
+\]
+So \eqref{eq:autbound} is at most $v^{-s/20}$.
+
+\emph{Case $s>v^{3/5}$.} Bound $s$ by $v$ in the last factor of \eqref{eq:autbound}, and $1/c!$ by $(\e/c)^c=v^{-c}(\e v/c)^c$. The function $c\mapsto(\e v/c)^c$ increases for $c\le v$, and $c\le s/2$, so $(\e v/c)^c\le(2\e v/s)^{s/2}\le C^sv^{s/5}$. The remaining exponent of $v$ is $\sum_je_j'$ with
+\begin{align*}
+ e_j'&=\ell_j-1-\ell_j\Bigl(o_j+\frac{i_j+m_j}2\Bigr)+o_j+\frac{i_j}2
+ \le(\ell_j-1)\Bigl(1-o_j-\frac{i_j+m_j}2\Bigr)\\
+ &\le(\ell_j-1)\Bigl(1-\frac d2\Bigr)\le-\frac{\ell_j-1}2\le-\frac{\ell_j}4 .
+\end{align*}
+So \eqref{eq:autbound} is at most $C^sv^{s/5-s/4}=C^sv^{-s/20}$.
+
+In both cases we obtain $\sum_{s\ge2}(Cv^{-1/20})^s\to0$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:models}}
+Call a labelled graph \emph{bad} if it violates one of the inequalities in question (or, in the general case, has no matching with $n$ edges). This property does not depend on the labels. By Theorems~\ref{thm:bip} and~\ref{thm:ord} the proportion of bad graphs tends to zero in the uniform labelled models. By Lemma~\ref{lem:conn} this remains true if we restrict to connected or to biconnected graphs.
+
+\emph{Isomorphism classes.} Let $\Gamma$ be the group of relabellings (of order $v!$ in the general case and $n!^2$ in the bipartite case with ordered parts). A class contains $|\Gamma|/|\Aut G|$ labelled graphs, so a uniform class is obtained from a uniform labelled graph by weighting it with $|\Aut G|$. The proportion of classes that are bad is therefore
+\[
+ \frac{\E\bigl[|\Aut G|\,\ind_{\{G\text{ bad}\}}\bigr]}{\E|\Aut G|}\le\PP(G\text{ bad})+\E\bigl[|\Aut G|-1\bigr]\longrightarrow0
+\]
+by Lemma~\ref{lem:aut}. The same argument shows that almost all classes are biconnected, so one may restrict to connected or biconnected classes.
+
+\emph{Forgetting the bipartition.} A $d$-regular bipartite graph on $2n$ labelled vertices has parts of size $n$. It has at least two ordered bipartitions, and exactly two if it is connected. Let $\mathcal G$ be the set of labelled $d$-regular bipartite graphs on $2n$ vertices with an ordered bipartition. Choosing the parts first, we see that the proportions of bad graphs and of connected graphs in $\mathcal G$ are those in the model with given parts. Without bipartition there are at most $\frac12\#\{\text{bad}\}$ bad graphs and at least $\frac12\#\{\text{connected}\}$ graphs in all, where both cardinalities are taken in $\mathcal G$. So the proportion of bad graphs tends to zero. For isomorphism classes without bipartition the number of bad classes is at most the number of bad classes with ordered bipartition, and the number of all classes is at least half the number of connected classes with ordered bipartition. Again the proportion tends to zero. The restriction to connected graphs changes nothing in these arguments. \qed

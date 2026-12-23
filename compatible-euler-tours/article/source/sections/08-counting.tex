@@ -1,0 +1,26 @@
+\section{Counting}\label{sec:count}
+
+It remains to prove part (ii) of Proposition~\ref{prop:game}. We play stage $0$ at random and use the entropy bound in Proposition~\ref{prop:round}. We use the notation of Section~\ref{ss:stage} for $i=0$. There is only one block, no points are set aside, and stage $0$ starts with a graph $A$ and with the nominal degree
+\[
+   d_0=m-\chi-\sigma t_1=m-O(\sqrt m).
+\]
+It has $j_0=d_0-D(t_1)$ rounds.
+
+Let an adversary rule be given. As long as fewer than $j_0$ rounds have been played and the current graph is typical of the current nominal degree, choose the reply at random by Proposition~\ref{prop:round}; its hypothesis \eqref{eq:roundhyp} was verified in Section~\ref{ss:stage}. If the graph is not typical, stop the process, and continue the sequence of replies by a fixed symbol. Let $A_\tau$ be the graph after $\tau$ rounds. By Proposition~\ref{prop:round}(i), the numbers $\Psi_{d_0-\tau}(A_\tau)$ form a supermartingale until the process stops. They are nonnegative, and by Lemma~\ref{lem:start} the first of them is at most $12m^2$. So by the maximal inequality for nonnegative supermartingales the probability $\xi$ that one of them exceeds $m^3$, that is, that the process stops before $j_0$ rounds have been played, is at most $12/m$.
+
+Let $1\le j\le j_0$. By the chain rule and Proposition~\ref{prop:round}(ii), the entropy of the first $j$ entries of the random sequence is at least
+\[
+   (1-\xi)\,M\sum_{i=0}^{j-1}\bigl(\log(d_0-i)-1-\eps_m''\bigr).
+\]
+Here we use that all terms are positive for large $m$, since $d_0-i>D(t_1)$ for $i<j_0$ and $D(t_1)$ tends to infinity with $m$.
+
+Let $\mathcal C$ be the event that the process does not stop before the end. Conditional on the complement of $\mathcal C$, the entropy of the first $j$ entries is $O(jm\log m)$, since there are at most $m^m+1$ possibilities for each entry. Hence the entropy conditional on $\mathcal C$ is at least the displayed quantity minus $\bigl(\log2+\xi\,O(jm\log m)\bigr)=o(jm)$. It is at most the logarithm of the number of values which the first $j$ entries can take on $\mathcal C$. All these values are sequences of legal replies. They can be continued to $j_0$ legal replies such that the invariant of Section~\ref{ss:stage} holds at the beginning of stage $1$, and then to $m-C_b$ legal replies by the strategy of Section~\ref{sec:blocks}. So for $1\le j\le m-C_b$
+\begin{equation}\label{eq:descentcount}
+   \log N_j\ge M\sum_{i=0}^{\min(j,j_0)-1}\bigl(\log(d_0-i)-1\bigr)-o(jm).
+\end{equation}
+
+It remains to replace $d_0$ by $m-\chi$ and to extend the sum. Let $s=(m-\chi)-d_0=O(\sqrt m)$. If $j\le m/2$, each of the terms $\log(d_0-i)$ differs from $\log(m-\chi-i)$ by $o(1)$, so the difference of the sums is $o(j)$. If $m/2<j\le j_0$, most terms cancel:
+\[
+   \sum_{i<j}\log(m-\chi-i)-\sum_{i<j}\log(d_0-i)\le s\log m=o(j).
+\]
+If $j>j_0$, the terms with $i\ge j_0$ add at most $(m-j_0)\log m=O(\sqrt m\log m)=o(j)$. After multiplication by $M\le m$, all errors are $o(jm)$. This proves \eqref{eq:game}, and with it Proposition~\ref{prop:game} and Theorem~\ref{thm:count}.\qed

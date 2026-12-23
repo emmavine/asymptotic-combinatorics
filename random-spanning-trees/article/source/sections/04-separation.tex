@@ -1,0 +1,79 @@
+\section{Proof of the separation theorem and of the two conjectures}\label{sec:separation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:separation}]
+Let $K=\lceil\sqrt d\,\rceil$ and $H=G/\Blocks_K$. The bound on $b_K$ is Lemma~\ref{lem:size}. Let $u=4(p+1)\log d/d$ as in Lemma~\ref{lem:capped}. All estimates below are uniform in $G$, and $C$ denotes a constant that depends only on $p$. For a block $B\in\Blocks_K$ let $G[B]$ be the graph induced on $B$, and put
+\[
+   D(t)=\sum_{B\in\Blocks_K}\bigl(\cc(G_t[B])-1\bigr),
+\]
+where $G_t[B]$ consists of the edges of $G[B]$ of cost at most $t$.
+
+\emph{Step 1: comparison of $G$ and $H$.} For every $t$,
+\begin{equation}\label{eq:compare}
+   0\le\cc(G_t)-\cc(H_t)\le D(t).
+\end{equation}
+Indeed, adding to $G_t$, in each block $B$, a set of $\cc(G_t[B])-1$ new edges that connect the components of $G_t[B]$ gives a graph with the same number of components as $H_t$. Each new edge lowers the number of components by at most one.
+
+By \eqref{eq:kruskal} and \eqref{eq:compare},
+\begin{equation}\label{eq:decomp}
+   L(G)-L(H)=L_{\le u}(G)-L_{\le u}(H)+R,\qquad 0\le R\le\int_u^1D(t)\,\dif t .
+\end{equation}
+By Lemma~\ref{lem:capped}, $L_{\le u}(G)$ is $\frac ndA(G,d)$ up to an error $o(n/d)$ in $L^p$. Also $0\le L_{\le u}(H)\le ub_K=o(n/d)$. It remains to bound $R$.
+
+\emph{Step 2: the pieces left at cost $u$.} Let $J$ be the number of edges of $G_u$ that join different $K$-blocks. Deleting them from $G_u$ creates at most $J$ new components, so $D(u)\le\cc(G_u)+J$. By Lemma~\ref{lem:blocks}(2), $J$ is a binomial variable of mean
+\[
+   \mu\le Kb_Ku=O\Bigl(\frac nd\cdot\frac{\log d}{\sqrt d}\Bigr)=o\Bigl(\frac nd\Bigr).
+\]
+For a binomial variable, $\norm J_p\le C(1+\mu)$: for an integer $k\ge p$, $\E J^k$ is a combination of the factorial moments of $J$ of orders at most $k$, and the $i$-th one is at most $\mu^i$. As $n/d\ge1$, this and Lemma~\ref{lem:capped} give $\norm{D(u)}_p\le Cn/d$.
+
+\emph{Step 3: joining the pieces inside the blocks.} Every cut of $G[B]$ has at least $K$ edges. So \eqref{eq:tail} applies to each $G[B]$ with at least two vertices. The blocks have disjoint sets of edges; summing over them, we get for $u\le t<1$
+\[
+   \E\bigl[D(t)\,\big|\,G_u\bigr]\le D(u)\,\e^{-K(t-u)/2}.
+\]
+Since $0\le D(t)\le D(u)$, it follows that
+\[
+   \E D(t)^p\le\E\bigl[D(u)^{p-1}D(t)\bigr]\le\e^{-K(t-u)/2}\,\E D(u)^p .
+\]
+Take $p$-th roots and integrate:
+\[
+   \norm R_p\le\int_u^1\norm{D(t)}_p\,\dif t\le\frac{2p}K\,\norm{D(u)}_p\le\frac{C}{K}\cdot\frac nd=o\Bigl(\frac nd\Bigr).
+\]
+With \eqref{eq:decomp} this proves \eqref{eq:separation}.
+\end{proof}
+
+The choice $K=\lceil\sqrt d\,\rceil$ is not essential. The proof uses only that $K\to\infty$ and $K\log d=O(d)$.
+
+\subsection{The deterministic term}
+Let $S_x$ be the total number of individuals in the branching process in which every individual has a Poisson number of children of mean $x$, without types. Its law is the Borel law
+\begin{equation}\label{eq:borel}
+   \PP(S_x=j)=\e^{-jx}\frac{(jx)^{j-1}}{j!}\qquad(j\ge1).
+\end{equation}
+Therefore
+\begin{equation}\label{eq:zeta}
+   \int_0^\infty\E\frac1{S_x}\,\dif x=\sum_{j\ge1}\frac1{j\,j!}\int_0^\infty\e^{-jx}(jx)^{j-1}\dif x=\sum_{j\ge1}\frac{(j-1)!}{j^2\,j!}=\sum_{j\ge1}\frac1{j^3}=\zeta(3).
+\end{equation}
+
+\begin{lemma}\label{lem:A}
+Let $G$ have minimum degree $\delta$ and maximum degree at most $(1+\eta)\delta$. Then
+\[
+   \frac{\zeta(3)}{1+\eta}\le A(G,\delta)\le\zeta(3).
+\]
+The upper bound does not use the condition on the maximum degree.
+\end{lemma}
+\begin{proof}
+In $\Tree_x(G,\delta)$ an individual of type $v$ has a Poisson number of children of mean $x\deg(v)/\delta\ge x$. Keep each child of an individual of type $v$ with probability $\delta/\deg(v)$, independently, and remove the descendants of the others. In the subtree that remains, every individual has a Poisson number of children of mean exactly $x$, independently of the past. So $|\Tree_x(G,\delta)|$ is stochastically at least $S_x$, and \eqref{eq:zeta} gives the upper bound. If the degrees are at most $(1+\eta)\delta$, the same comparison shows that $|\Tree_x(G,\delta)|$ is stochastically at most $S_{(1+\eta)x}$. Substitute $y=(1+\eta)x$ in the integral to get the lower bound.
+\end{proof}
+
+\subsection{Proof of the corollaries}
+\begin{proof}[Proof of Corollary~\ref{cor:one}]
+Take a sequence of such graphs with $\lambda\to\infty$ and $\eta\to0$. Since $\delta\ge\lambda$, also $\delta\to\infty$. Apply Theorem~\ref{thm:separation} with $d=\delta$ and $p=1$, and let $H=G/\Blocks_K$. By Lemma~\ref{lem:blocks}(3), every cut of $H$ is a cut of $G$ and has at least $\lambda$ edges. By \eqref{eq:tailp} with $u=0$ and $p=1$,
+\[
+   \E L(H)\le\frac{2(b_K-1)}\lambda=O\Bigl(\frac n{\delta\lambda}\Bigr)=o\Bigl(\frac n\delta\Bigr).
+\]
+By Lemma~\ref{lem:A}, $A(G,\delta)\to\zeta(3)$. Hence $\frac\delta n\mst(G)\to\zeta(3)$ along every such sequence. Therefore the supremum of $\bigl|\frac\delta n\mst(G)-\zeta(3)\bigr|$ over all graphs with edge connectivity at least $\lambda$ and maximum degree at most $(1+\eta)\delta$ tends to $0$ when $\lambda\to\infty$ and $\eta\to0$. This supremum is the function $\eps(\lambda,\eta)$. It is finite by Corollary~\ref{cor:two}, whose proof below is independent of this one.
+
+Now assume \eqref{eq:almost}, where the constant in $\alpha=O(r^{-1/3})$ is fixed. From $\lambda\le\delta\le(1+\alpha)r$ we see that $\lambda\to\infty$ forces $r\to\infty$, so $\alpha\to0$. The maximum degree is at most $(1+\alpha)r\le(1+\alpha)\delta$, and $1\le\delta/r\le1+\alpha$. So $n/\delta$ may be replaced by $n/r$, and Conjecture~\ref{conj:one} follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:two}]
+Take a sequence of connected graphs with $\delta\to\infty$ and apply Theorem~\ref{thm:separation} with $d=\delta$ and $p=1$. By Lemma~\ref{lem:A}, $A(G,\delta)\le\zeta(3)$. By \eqref{eq:fixedtree}, $\E L(G/\Blocks_K)\le(b_K-1)/2\le(\frac12+o(1))\frac n\delta$. The sum of the two bounds is the claim along the sequence. As the sequence is arbitrary, the error depends on $\delta$ only. For bounded $\delta$ use $\mst(G)\le(n-1)/2$.
+\end{proof}

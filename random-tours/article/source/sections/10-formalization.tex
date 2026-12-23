@@ -1,0 +1,26 @@
+\section{Formal verification}\label{sec:formal}
+
+The following statements have been proved in Lean~4 with the library Mathlib (version 4.36.0 of both), without any hypothesis:
+\begin{itemize}
+\item Theorem~\ref{thm:tsp}, for all real $0<s<\infty$ and $1\le p<\infty$: the convergence in $L^p$ of the rescaled least cost of a tour and of a $2$-factor, and $\beta_{2,s}>0$;
+\item in Theorem~\ref{thm:rde}, the existence and the uniqueness of the solution of~\eqref{eq:full} and the tail bound, for all $s>0$ and $r\ge1$.
+\end{itemize}
+
+The development is in the folder \texttt{random-tours/lean} of the repository
+\begin{center}
+\url{https://github.com/emmavine/asymptotic-combinatorics}.
+\end{center}
+{\sloppy The file to read is \texttt{Challenge.lean}. It imports only Mathlib, defines the costs, the tours, the $2$-factors, the equation and the constant, and states the two results above as \texttt{tourLimit} and \texttt{equationSolved}. Their proofs are left open in this file, and are given under the same names through \texttt{Solution.lean}. The script \texttt{check.sh} builds the project and checks that the statements are the same in both places and that the proofs depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In addition, the $37$ modules of the proof and of the checks of the definitions have been rechecked by the kernel, one at a time, with the program \texttt{leanchecker}, Mathlib being taken as compiled.\par}
+
+The formal proof of these statements does not always follow the text.
+\begin{itemize}
+\item In Sections~\ref{sec:penalty} and~\ref{sec:equation} the variables are functions of one Gamma variable of parameter $r$. The lower bound on $\PP(X\ge0)$ is explicit, and in the proof of uniqueness the smallest shift is replaced by the largest distance between two quantile representations; the idea is the same.
+\item In Section~\ref{sec:partial} there is no study of the optimum on the limiting tree and no Poisson process. On every finite graph, the messages started from $\pm\lambda/2$ at depth $k$ give a partial $r$-factor together with a dual certificate, and its distance to optimality is bounded by the difference of the two families of messages. The local limit is taken on binomial trees. What is proved is that the maximal gain $\max_M\sum_{e\in M}(\lambda-W_e)$ is concentrated, with exponentially small exceptional probabilities, and that the resulting limit of $C_\lambda/N$ tends to $\beta_{r,s}$ as $\lambda\to\infty$. The formulas~\eqref{eq:alpha} and~\eqref{eq:b} are not stated.
+\item In Lemma~\ref{lem:augment}, instead of the $k$ smallest entries of the rows and columns of one array, there are $k$ independent arrays, and one takes the smallest entry of each row and of each column in each of them. The number of new arcs is bounded through integer potentials instead of alternating paths. The permutation which is kept is one with the fewest cycles among the optimal ones; the uniform choice among these only serves to bound an average, by counting invariant two-colourings.
+\item In Section~\ref{sec:cost} the parameter $\lambda$ is fixed, large in terms of the error, instead of a sequence $\lambda_n\to\infty$. For bounded costs, convergence in $L^p$ is deduced from convergence in probability and a bounded moment of order $p+1$. For unbounded costs the caps are $t=2$ and $t/2=1$.
+\end{itemize}
+So the lemmas and propositions of this paper have not been checked as they are written.
+
+The following have \emph{not} been formally verified: the probabilistic interpretation~\eqref{eq:rde} and the existence of the recursive tree process, since only equation~\eqref{eq:full} is formalized; the endogeny in Theorem~\ref{thm:rde}; Theorem~\ref{thm:stab}; Corollary~\ref{cor:tours}; hence Sections~\ref{sec:endogeny}, \ref{sec:tree} and~\ref{sec:stability}; the whole of Remark~\ref{rem:one}; the formulas~\eqref{eq:alpha} and~\eqref{eq:b}, and the identity $\int_0^\infty\PP(X_1+X_2>w)\,\nus(\dif w)=r$ at the end of Section~\ref{sec:partial}; the values $\beta_{1,1}$, $\beta_{2,1}$ and Table~\ref{tab:beta}; and the remarks on the literature. For these results this paper offers only its written proofs.
+
+A reader who wants to rely on the formalization has to check that \texttt{Challenge.lean} expresses the statements above, and has to trust the kernel of Lean. The formalization does not certify this text.

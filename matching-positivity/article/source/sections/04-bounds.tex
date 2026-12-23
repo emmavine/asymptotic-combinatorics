@@ -1,0 +1,102 @@
+\section{Uniform bounds and tightness in the bipartite model}\label{sec:bounds}
+
+\subsection{Exponential decay of the components}
+This is the estimate on which the whole proof rests.
+
+\begin{lemma}\label{lem:decay}
+There are $C,c>0$ depending only on $d\ge3$ such that
+\[
+ \frac{a_{n,k}}{\sqrt{h_k}}\le C\e^{-ck}\qquad(0\le k\le n).
+\]
+For fixed $a\ge0$, as $n\to\infty$, this ratio tends to $\dfrac{\sqrt{(2a)!}}{2^a\,a!\,(d-1)^a}$ for $k=2a$, and to $0$ for $k=2a+1$.
+\end{lemma}
+\begin{proof}
+\emph{Fixed $k$.} Put $w=y/\sqrt n$ in \eqref{eq:alpha}. In the logarithm of the product, the terms of order $\sqrt n$ cancel, since $-q+(d-1)/d=0$. The terms of order one add up to $\frac12\bigl(q^2+(d-1)/d^2\bigr)y^2=\frac q2y^2$. So the product tends to $\exp(qy^2/2)$ coefficient by coefficient. Moreover $\fall Nk/\fall{N-n}k\to q^{-k}$ and $h_k\sim N^k/k!$. For $k=2a$ the ratio is asymptotic to
+\[
+ q^{-2a}\,n^a\,\frac{q^a}{2^aa!}\,\frac{\sqrt{(2a)!}}{(dn)^a}=\frac{\sqrt{(2a)!}}{2^aa!\,(qd)^a},
+\]
+and $qd=d-1$. For odd $k$ the leading coefficient vanishes.
+
+\emph{Uniform bound.} Let $1\le k\le n$, $x=k/n\in(0,1]$, and
+\begin{equation}\label{eq:radius}
+ r=\sqrt{\frac x{q(1-x/d)}},\qquad u=qr=\sqrt{\frac{(d-1)x}{d-x}}\le1 .
+\end{equation}
+We bound the coefficient in \eqref{eq:alpha} by Cauchy's estimate on the circle of radius $r_0=\frac k{k+1}r$. In each of the two factors we separate one power. The separated factors are at most $(1-qr_0)^{-1}\le k+1$ and $(1-r_0/d)^{-1}\le C$, since $qr_0\le k/(k+1)$ and $r_0/d\le1/(d-1)$. The logarithm of the modulus of the rest,
+\[
+ -\frac{n-k}2\log|1+qw|^2-\frac{N-n-k}2\log\Bigl|1-\frac wd\Bigr|^2,
+\]
+is a convex function of $\cos\arg w$ on the circle, because $|1+qw|^2$ and $|1-w/d|^2$ are affine in $\cos\arg w$ and the factors $n-k$ and $N-n-k$ are nonnegative. So its maximum is attained at one of the points $w=\pm r_0$. With
+\[
+ F_\pm(s)=(1\pm qs)^{-(n-k)}\Bigl(1\mp\frac sd\Bigr)^{-(N-n-k)}
+\]
+(a factor with exponent $0$ is $1$), the coefficient is at most $C(k+1)\,r_0^{-k}\max_\pm F_\pm(r_0)$.
+
+We replace $r_0$ by $r$. First, $(r/r_0)^k=(1+1/k)^k\le\e$. Secondly, $(\log F_\pm)'$ is increasing, with value $\pm k(d-2)/d$ at $0$; hence $\log F_\pm(r_0)-\log F_\pm(r)\le(r-r_0)k$, and $r-r_0=r/(k+1)\le1/(q(k+1))$. So $F_\pm(r_0)\le CF_\pm(r)$.
+
+Write $H(y)=y\log y$, $H(0)=0$. By Stirling's formula, and since $N-n-k\ge(d-2)n$, the quotient $\fall Nk/\fall{N-n}k$ is at most $C$ times the exponential of $n\{H(d)-H(d-x)-H(d-1)+H(d-1-x)\}$. Also $h_k=\binom Nk\bigl(1-\frac k{N-k+1}\bigr)\ge\frac12\binom Nk$, and $\binom Nk^{-1/2}$ is at most $C(k+1)^{1/4}$ times the exponential of $-\frac n2\{H(d)-H(x)-H(d-x)\}$. Altogether
+\begin{equation}\label{eq:Ebound}
+ \frac{a_{n,k}}{\sqrt{h_k}}\le C(k+1)^2\max_\pm\exp\bigl(nE_\pm(x)\bigr),
+\end{equation}
+where
+\begin{align*}
+ E_\pm(x)={}&H(d)-H(d-x)-H(d-1)+H(d-1-x)-\tfrac12\{H(d)-H(x)-H(d-x)\}\\
+ &-x\log r-(1-x)\log(1\pm qr)-(d-1-x)\log\Bigl(1\mp\frac rd\Bigr).
+\end{align*}
+
+The functions $E_\pm$ are continuous on $[0,1]$ and vanish at $0$. We compute their derivatives on $(0,1)$. The partial derivative of the second line with respect to $r$ is zero: after multiplication by $(1\pm qr)(1\mp r/d)$ this amounts to $\frac xr=\frac{qr(d-x)}d$, which is \eqref{eq:radius}. Therefore
+\[
+ E_\pm'(x)=\tfrac12\log(d-x)+\tfrac12\log x-\log(d-1-x)-\log r+\log(1\pm u)+\log\Bigl(1\mp\frac u{d-1}\Bigr).
+\]
+By \eqref{eq:radius}, $\frac12\log x-\log r=\frac12\log\frac{(d-1)(d-x)}{d^2}$. Solving \eqref{eq:radius} for $x$ gives $d-x=\frac{d(d-1)}{d-1+u^2}$ and $d-1-x=\frac{(d-1)^2-u^2}{d-1+u^2}$. Hence $\frac{d-x}{d(d-1-x)}=\frac{d-1}{(d-1)^2-u^2}$, and
+\begin{equation}\label{eq:Eprime}
+ E_\pm'(x)=\log\frac{\sqrt{d-1}\,(1\pm u)(d-1\mp u)}{(d-1)^2-u^2}=\log\frac{\sqrt{d-1}\,(1\pm u)}{d-1\pm u}\le\log\frac{2\sqrt{d-1}}d<0 .
+\end{equation}
+Indeed for $0\le u\le1$ we have $\frac{1+u}{d-1+u}\le\frac2d$ and $\frac{1-u}{d-1-u}\le\frac1{d-1}\le\frac2d$, and $d^2-4(d-1)=(d-2)^2>0$. Hence $nE_\pm(x)\le-c'nx=-c'k$ with $c'=\log\frac d{2\sqrt{d-1}}$, and the polynomial factor in \eqref{eq:Ebound} is absorbed by reducing $c'$.
+\end{proof}
+
+\subsection{The Newton coefficients of \texorpdfstring{$P_{n,k}$}{P(n,k)}}
+\begin{lemma}\label{lem:newton}
+For $1\le k\le j\le n$,
+\begin{equation}\label{eq:nb}
+ M_{j,k}:=[z^j]\,\Newt P_{n,k}=\binom{j-1}{k-1}\frac{\fall{n-k}{j-k}\,\fall{N-n}k}{\fall{N-k}j},
+\end{equation}
+and $M_{j,k}=0$ for $j<k$. These numbers are nonnegative and $\sum_jM_{j,k}=1$. With $\beta=1/(d-1)$ and $1<R<1/\beta$,
+\begin{equation}\label{eq:norm}
+ \norm{\Newt P_{n,k}}_R\le\left(\frac{(1-\beta)R}{1-\beta R}\right)^k\qquad(0\le k\le n).
+\end{equation}
+For fixed $k$, in $\A_R$,
+\begin{equation}\label{eq:Plimit}
+ \Newt P_{n,k}\longrightarrow\left(\frac{(d-1)z}{d-z}\right)^k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\binom ji\fall ik=\fall jk\binom{j-k}{i-k}$,
+\[
+ \del^j\frac{\fall ik}{\fall{N-i}k}\Big|_{i=0}=\fall jk\;\del^{j-k}\frac1{\fall{N-k-m}k}\Big|_{m=0} ,
+\]
+and by induction on $s$, $\del^s\frac1{\fall{a-m}k}=\frac{k(k+1)\cdots(k+s-1)}{\fall{a-m}{k+s}}$. This gives \eqref{eq:nb} after multiplication by $\binom nj\fall{N-n}k/\fall nk$. The sum of the coefficients is the value of $P_{n,k}$ at $i=n$, by Newton's formula, so it is $1$.
+
+The quotient of consecutive coefficients is
+\begin{equation}\label{eq:quot}
+ \frac{M_{j+1,k}}{M_{j,k}}=\frac j{j-k+1}\cdot\frac{n-j}{N-k-j}\le\frac j{j-k+1}\,\beta ,
+\end{equation}
+because $(d-1)(n-j)\le dn-k-j$ is equivalent to $k\le n+(d-2)j$. For the negative binomial law $\binom{j-1}{k-1}(1-\beta)^k\beta^{j-k}$, $j\ge k$ (the number of trials needed for $k$ successes, when each trial fails with probability $\beta$), this quotient is exactly $\frac j{j-k+1}\beta$. So the ratio of the first law to the second is nonincreasing in $j$, and the first law is stochastically dominated by the second. Comparing the means of $R^j$ gives \eqref{eq:norm}; for $k=0$ both sides are $1$.
+
+For fixed $j$ and $k$, $M_{j,k}\to\binom{j-1}{k-1}(1-\frac1d)^k d^{-(j-k)}$, which is the coefficient of $z^j$ in the right side of \eqref{eq:Plimit}. The tails are uniformly small by \eqref{eq:norm} at a slightly larger value of $R$.
+\end{proof}
+
+\subsection{Choice of \texorpdfstring{$R$}{R}, tightness and second moments}\label{ss:tight}
+Choose $R_1>1$ so close to $1$ that the base in \eqref{eq:norm} for $R=R_1$ is smaller than $\e^{c/2}$, with $c$ from Lemma~\ref{lem:decay}, and let $1<R<R_1$. We have $\norm{\Newt W_n}_{R_1}\le\sum_k|T_{n,k}|\,\norm{\Newt P_{n,k}}_{R_1}$, and by Lemmas~\ref{lem:var} and~\ref{lem:decay} the standard deviation of $T_{n,k}$ is at most $C\e^{-ck}$. Hence
+\begin{equation}\label{eq:tight}
+ \E\norm{\Newt W_n}_{R_1}\le C\sum_{k\ge0}\e^{-ck/2}\le C'.
+\end{equation}
+Balls of $\A_{R_1}$ are relatively compact in $\A_R$. So the laws of $\Newt W_n$ are tight in $\A_R$.
+
+Let $i=i_n$ with $i/n\to p\in[0,1]$, and put
+\[
+ u_p=\frac p{d-p} .
+\]
+Then $P_{n,k}(i)\to((d-1)u_p)^k$ for fixed $k$. Since $0\le P_{n,k}(i)\le1$, Lemma~\ref{lem:decay} allows us to pass to the limit in $\E W_n(i)^2=\sum_kP_{n,k}(i)^2a_{n,k}^2/h_k$:
+\begin{equation}\label{eq:m2bip}
+ \lim_{n\to\infty}\E W_n(i)^2=\sum_{a\ge0}\binom{2a}a4^{-a}(d-1)^{2a}u_p^{4a}=\bigl(1-(d-1)^2u_p^4\bigr)^{-1/2} .
+\end{equation}

@@ -1,0 +1,66 @@
+\section{Formal verification}\label{sec:formal}
+
+The proofs written above do not depend on any computer verification. Independently, most of the results have been formalized in Lean~4~\cite{Lean4} with the library Mathlib~\cite{mathlib20}, using version 4.36.0 of both. The project is in the folder \lean{compatible-euler-tours/lean} of the repository \url{https://github.com/emmavine/asymptotic-combinatorics}.
+
+\subsection{What is verified}
+The file \lean{Jackson/Statement.lean} imports only Mathlib. It defines graphs and digraphs with loops and parallel edges, Euler tours, transitions and lists, and it contains the following statements, which are proved without any hypothesis.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+result & statement & proof\\
+\midrule
+Theorem~\ref{thm:main} & \lean{UndirectedTheorem} & \lean{Jackson.undirectedTheorem}\\
+Theorem~\ref{thm:directed} & \lean{DirectedTheorem} & \lean{Jackson.directedTheorem}\\
+Theorem~\ref{thm:count}(i), graphs & \lean{UndirectedOnline} & \lean{Jackson.undirectedOnline}\\
+Theorem~\ref{thm:count}(i), digraphs & \lean{DirectedOnline} & \lean{Jackson.directedOnline}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In the last two statements the $i$-th list is revealed after the first $i-1$ tours, as in the theorem. The proofs use neither \texttt{sorry} nor \texttt{native\_decide}, and no axiom is declared. (The file \lean{Challenge.lean} contains four intentional \texttt{sorry}: it only states the four theorems, so that they can be compared with what is proved.) The four theorems depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} of Lean. The realization theorem (Theorem~\ref{thm:real}) is not assumed: the project contains an unmodified copy of the Lean proof that accompanies~\cite{Vin26arc}, where the theorem is called \lean{Realization.realization}. This copy includes the third-party code described there. The file \lean{Jackson/Tests.lean} contains some tests of the definitions, and a proof of the trivial upper bound $\delta-1$ for graphs (\lean{upper_bound}).
+
+\subsection{What is not verified}
+The following results are proved in this paper only: part (ii) of Theorem~\ref{thm:count}, that is, the two counting formulas, with everything that serves only this purpose (part (ii) of Lemma~\ref{lem:cycle} and of Propositions~\ref{prop:game} and~\ref{prop:round}, the statement on the entropy in Lemma~\ref{lem:reply}, Section~\ref{sec:count}, and the lower and upper bounds in Section~\ref{ss:tours}, including the quoted bounds from~\cite{AF08}); Corollaries~\ref{cor:line} and~\ref{cor:debruijn}; and the other remarks and examples on optimality. The entropy bound in Theorem~\ref{thm:real}(ii), on which the counting relies, is part of the formal proof of~\cite{Vin26arc}.
+
+\subsection{Comparison of the two proofs}
+Sections~\ref{sec:local}--\ref{sec:bip} follow the formal proof, in the same order and with the same main exponents. Table~\ref{tab:lean} lists the corresponding statements. The main differences are the following.
+\begin{itemize}
+\item In Lean, matchings are involutions, and ``$F\cup P$ is a single cycle'' is the statement that $F$ and $P$ together act transitively. Adding an edge to a partial reply is expressed by reducing the request.
+\item Lemma~\ref{lem:cycle} and Proposition~\ref{prop:round} have slightly more general hypotheses in Lean, with a parameter in place of the exponents $\frac1{200}$ and $\frac1{100}$. The bound in the definition of typical graphs is of order $m^2$ instead of $m^3$; we need some room for the counting.
+\item The matchings in Lemma~\ref{lem:reserves} are found in Lean among cyclic shifts, and not with Hall's theorem. They are not perfect, but almost all edges are present. In setting \setO, the links of the formal proof are not invariant under the exchange of $(y,-)$ and $(y,+)$; this is not needed there.
+\item Lemma~\ref{lem:clear} is proved in Lean with a potential function that decreases in every round.
+\item Several numerical constants are different.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+this paper & Lean (namespace \lean{Jackson}) & file\\
+\midrule
+Proposition~\ref{prop:game}(i) & \lean{ordinaryGame}, \lean{bipartiteGame} & \lean{OrdMain}, \lean{BipMain}\\
+Lemma~\ref{lem:splice} & \lean{splice}, \lean{round} & \lean{Splice}, \lean{Game}\\
+Theorem~\ref{thm:count}(i) from Proposition~\ref{prop:game} & \lean{online_step}, \lean{dionline_step} & \lean{Tours}\\
+Lemmas~\ref{lem:gap} and~\ref{lem:sparse} & \lean{cheeger}, \lean{sparse_norm} & \lean{Expander}\\
+Lemma~\ref{lem:cycle}(i) & \lean{prob_good}, \lean{correct}, \lean{digraphLaw} & \lean{Sampling}, \lean{Law}\\
+Lemma~\ref{lem:potential} & \lean{klein}, \lean{pot2_step} & \lean{Potential}\\
+Lemma~\ref{lem:reply} & \lean{pairLaw}, \lean{ordLaw}, \lean{kindLaw} & \lean{PairLaw}, \lean{OrdLaw}, \lean{OneStep}\\
+Lemma~\ref{lem:start}, Proposition~\ref{prop:round} & \lean{oneStep} & \lean{Step}\\
+Lemma~\ref{lem:reserves} & \lean{reserves}, \lean{reservesBip} & \lean{Reserves}, \lean{BipRes}\\
+Lemma~\ref{lem:complete} & \lean{complete} & \lean{Round}\\
+Lemmas~\ref{lem:cut}, \ref{lem:avail}, \ref{lem:link} & \lean{bad_unique}, \lean{Bundle.robust}, \lean{linkAll} & \lean{Link}, \lean{Finish}, \lean{LinkAll}\\
+Section~\ref{ss:stage} & \lean{stage_core} & \lean{Stage}\\
+Lemma~\ref{lem:clear} & \lean{maxJ}, \lean{clear_step} & \lean{Round}\\
+Lemma~\ref{lem:clearing}, setting \setO & \lean{parity}, \lean{phaseOrd} & \lean{PhaseOrd}\\
+Lemma~\ref{lem:volume} & \lean{nearBal} & \lean{NearBal}\\
+Lemma~\ref{lem:flow} & \lean{expander}, \lean{integral_flow} & \lean{Flow}\\
+Lemma~\ref{lem:clearing}, setting \setB & \lean{bipRound}, \lean{phaseBip} & \lean{BipRound}, \lean{PhaseBip}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The statements of this paper and their formal counterparts.}
+\label{tab:lean}
+\end{table}
+
+The formalization certifies the statements in the first table; it does not certify the text of this paper. A reader who wants to rely on it has to check that the formal statements express the theorems, and has to trust the kernel of Lean.

@@ -1,0 +1,160 @@
+\section{Introduction}
+
+\subsection{The inequalities}
+A \emph{matching} of a graph is a set of edges no two of which share a vertex. Let $m_i=m_i(G)$ be the number of matchings with $i$ edges in a graph $G$; in physics this is the number of ways of placing $i$ dimers on $G$. Write
+\[
+ \del f(i)=f(i+1)-f(i)
+\]
+for the forward difference, and $\del^k$ for its $k$th iterate. Let $G$ be $d$-regular with $v$ vertices, put $n=\lfloor v/2\rfloor$, and suppose that $m_n>0$. We consider
+\[
+ D(i)=\log\frac{m_i(G)}{d^{\,i}}-\log\frac{m_i(K_v)}{(v-1)^i},\qquad
+ U(i)=-\log\bigl(i!\,m_i(G)\bigr),\qquad
+ J(i)=\log\bigl((n-i)!\bigr),
+\]
+for $0\le i\le n$. In $D$ the graph is compared with the complete graph $K_v$, also when $G$ is bipartite. The following inequalities have been proposed; in each of them $i\ge0$ and $i+k\le n$, so that only defined values occur.
+\begin{align}
+ \del^kD(i)&\ge0 && (k\ge0) &&\text{\emph{graph positivity}},\label{eq:GP}\\
+ \del^kU(i)&\ge0 && (k\ge2) &&\text{\emph{virial positivity}},\label{eq:VP}\\
+ \del^k(U-J)(i)&\ge0 && (k\ge2) &&\text{\emph{strengthened virial positivity}}.\label{eq:SVP}
+\end{align}
+Since $m_1=dv/2$, we have $D(0)=D(1)=0$, so \eqref{eq:GP} is a statement about $k\ge2$ as well. The third inequality implies the second, because $\del^kJ(i)\ge0$ for $k\ge2$ (see \eqref{eq:J}). For $k=2$, \eqref{eq:SVP} holds for every graph: it is an inequality of Heilmann and Lieb, as recalled in \cite{BFP2}. In general, however, each of the three properties fails for some regular graphs.
+
+\subsection{The conjectures}\label{ss:conj}
+The three properties come from the expansion in powers of the density of the entropy and the pressure of a dimer gas on a lattice: positive coefficients for infinite lattices suggest positive differences for finite graphs. The published conjectures say that exceptions are rare.
+\begin{itemize}
+\item[(C1)] \emph{Graph positivity.} Butera, Federbush and Pernici \cite{BFP1} consider simple connected regular bipartite graphs and conjecture that, for each degree, the frequency of the graphs violating \eqref{eq:GP} tends to zero as $v\to\infty$. Federbush restates it as \cite[Conjecture~1.1]{F1}, for $r$-regular bipartite graphs with $2n$ vertices.
+\item[(C2)] \emph{Virial positivity.} The same authors \cite{BFP2} conjecture that, among biconnected regular graphs, \emph{bipartite or not}, the frequency of violations of \eqref{eq:VP} tends to zero. The sentence in \cite[Section~III]{BFP2} concerns ``the fraction of regular biconnected graphs with $v$ vertices'': it does not fix the degree. The bipartite case is \cite[Conjecture~I.1]{F2}, for $r$-regular graphs.
+\item[(C3)] \emph{Strengthened virial positivity.} They conjecture the same for \eqref{eq:SVP}, again for biconnected regular graphs and without fixing the degree \cite[Section~III.B]{BFP2}.
+\end{itemize}
+In (C2) the range of $i+k$ in \cite{BFP2} ends at the largest size of a matching. For a random regular graph of fixed degree at least three this is $n$ with probability tending to one, as follows from Theorem~\ref{thm:process}.
+
+\emph{What is proved.} We prove (C1) as it is stated, and (C2) and (C3) for each fixed degree only. If (C2) and (C3) are read literally, with all degrees together, we do not settle them.
+
+\emph{The probability law.} The conjectures speak of a frequency or a fraction of graphs. The experiments of \cite{BFP1,BFP2} enumerate graphs up to isomorphism, whereas in \cite{F1} expectations are averages over all $r$-regular bipartite graphs with $2n$ vertices. We therefore prove the result for each of the usual laws.
+
+\emph{Connectedness.} The conjectures of \cite{F1,F2} are formulated for all $r$-regular bipartite graphs, without requiring connectedness. For $r\ge3$ this makes no difference in the limit, by Proposition~\ref{prop:models}. For $r=2$ it does: by Theorem~\ref{thm:two}(ii) the formulation without connectedness is then false for labelled graphs, whereas (C1)--(C3) hold for each fixed degree $d\le2$, by Theorem~\ref{thm:two}(i) and since the only connected graph of degree one is an edge.
+
+\subsection{Results}\label{ss:results}
+A \emph{uniform labelled} graph is chosen uniformly among the simple $d$-regular graphs on a fixed set of $v$ vertices ($dv$ even). A \emph{uniform labelled bipartite} graph is chosen uniformly among the simple $d$-regular bipartite graphs with two given parts of size $n$.
+
+\begin{maintheorem}[bipartite graphs]\label{thm:bip}
+Fix $d\ge3$. In a uniform labelled $d$-regular bipartite graph with parts of size $n$, with probability tending to one as $n\to\infty$,
+\[
+ \del^kD(i)>0,\qquad \del^kU(i)>0,\qquad \del^k(U-J)(i)>0
+\]
+for all $k\ge2$ and $i\ge0$ with $i+k\le n$ simultaneously.
+\end{maintheorem}
+
+\begin{maintheorem}[all regular graphs]\label{thm:ord}
+Fix $d\ge3$. In a uniform labelled $d$-regular graph on $v$ vertices, with probability tending to one as $v\to\infty$ along integers with $dv$ even, there is a matching with $n=\lfloor v/2\rfloor$ edges and
+\[
+ \del^kU(i)>0,\qquad \del^k(U-J)(i)>0
+\]
+for all $k\ge2$ and $i\ge0$ with $i+k\le n$ simultaneously.
+\end{maintheorem}
+
+\begin{proposition}[other laws]\label{prop:models}
+The conclusion of Theorem~\ref{thm:bip} also holds for a uniform labelled $d$-regular bipartite graph on $2n$ vertices whose two parts are not prescribed, and for a uniform isomorphism class of $d$-regular bipartite graphs, with or without a distinguished ordered bipartition. The conclusion of Theorem~\ref{thm:ord} also holds for a uniform isomorphism class of $d$-regular graphs. In all these cases one may moreover restrict to connected, or to biconnected, graphs.
+\end{proposition}
+
+Table~\ref{tab:scope} summarizes what this says about the conjectures.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\toprule
+ & Conjectured for & Proved here\\
+\midrule
+(C1) & connected regular bipartite graphs, each fixed degree & yes, as stated: Theorem~\ref{thm:bip}, Proposition~\ref{prop:models}\\
+(C2) & biconnected regular graphs, bipartite or not, degree not fixed & yes, for fixed degree only: Theorems~\ref{thm:bip} and~\ref{thm:ord}, Proposition~\ref{prop:models}\\
+(C3) & biconnected regular graphs, bipartite or not, degree not fixed & yes, for fixed degree only: Theorems~\ref{thm:bip} and~\ref{thm:ord}, Proposition~\ref{prop:models}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The conjectures and the results. The theorems quoted concern degrees $d\ge3$; for connected graphs of degree two see Theorem~\ref{thm:two}.}\label{tab:scope}
+\end{table}
+
+\emph{What is not covered.} The degree is fixed while $v\to\infty$. Taken literally, (C2) and (C3) concern a graph chosen among \emph{all} biconnected regular graphs with $v$ vertices, all degrees together. In that model the degree is not bounded, and our results say nothing about it. To our knowledge, the versions of (C2) and (C3) with all degrees together remain open. Our results say nothing either about \eqref{eq:GP} for graphs that are not bipartite; the authors of \cite{BFP1} observe that it is usually false there. Finally, we give no rate for the probabilities and no explicit $n$ from which the inequalities are likely.
+
+\medskip
+The factor $(n-i)!$ in \eqref{eq:SVP} can be raised to a larger power, and the best power is almost deterministic.
+
+\begin{maintheorem}[optimal factorial correction]\label{thm:factor}
+Fix $d\ge3$. In a uniform labelled $d$-regular graph on $2n$ vertices, bipartite with given parts or not, with probability tending to one the largest real $b$ such that
+\[
+ \del^k(U-bJ)(i)\ge0\qquad(k\ge2,\ i\ge0,\ i+k\le n)
+\]
+is
+\[
+ b_{n,d}=\frac{-\log\bigl(1-(2d-1)/(nd)\bigr)}{\log\bigl(n/(n-1)\bigr)}\;\longrightarrow\;2-\frac1d .
+\]
+For $b=b_{n,d}$ all these inequalities are strict except the one with $(i,k)=(0,2)$, which is an equality.
+\end{maintheorem}
+
+\emph{Fixed orders.} For bipartite graphs and fixed $i$ and $k$, the constant $2-1/d$ can already be read off from a known coefficient. The note \cite{Pri26}, discussed in Section~\ref{ss:earlier}, finds that the leading term of $\del^kU(i)$ is $(k-2)!\,(2-d^{-(k-1)})\,n^{-(k-1)}$, and attributes this coefficient to Pernici. Since $\del^kJ(i)\sim(k-2)!\,n^{-(k-1)}$, the ratio of the two differences tends to $2-d^{-(k-1)}$, which is smallest for $k=2$, where it equals $2-1/d$. The note does not discuss the exponent of $(n-i)!$. Theorem~\ref{thm:factor} concerns all orders up to $n$ at once, gives the exact value $b_{n,d}$, and includes graphs that are not bipartite.
+
+\emph{Small graphs.} Theorem~\ref{thm:factor} is asymptotic, and it is not a good guide for small graphs. We drew random labelled simple cubic bipartite graphs with given parts, computed their matching numbers exactly, and tested whether all inequalities other than $(i,k)=(0,2)$ are strict for $b=b_{n,3}$. This failed for $40$ of $150$ graphs with $14$ vertices, for $37$ of $100$ graphs with $20$ vertices, and for $16$ of $50$ graphs with $28$ vertices. In the same samples \eqref{eq:GP} and \eqref{eq:VP} always held, and \eqref{eq:SVP} failed for $4$ graphs, all with $14$ vertices. These samples are small, and we draw no conclusion from them about larger graphs. For complete enumerations concerning \eqref{eq:GP}--\eqref{eq:SVP} see the tables of \cite{BFP1,BFP2}.
+
+\subsection{The random function behind the inequalities}
+It is convenient to work first with the \emph{configuration model}. Give each vertex $d$ half-edges and pair the half-edges uniformly at random; in the bipartite case, match the $N=dn$ half-edges on the left to those on the right by a uniform bijection. The result is a multigraph. Conditioned on being simple, it is a uniform labelled graph. Put $\mu_i=\E m_i$ in this model and
+\[
+ W_n(i)=\frac{m_i}{\mu_i}\qquad(0\le i\le n).
+\]
+Newton's formula expands a function on $\{0,\dots,n\}$ in its differences at zero. We record these differences, with a convenient normalization, in the polynomial
+\begin{equation}\label{eq:Newton}
+ \Newt f(z)=\sum_{j=0}^n\binom nj(\del^jf)(0)\,z^j .
+\end{equation}
+For $R>1$ let $\A_R$ be the space of real power series $f$ with $\norm f_R=\sum_j|[z^j]f|\,R^j<\infty$. A bound on $\norm{\Newt f}_R$ controls all differences at once:
+\begin{equation}\label{eq:control}
+ \binom nk\bigl|(\del^kf)(0)\bigr|\le R^{-k}\norm{\Newt f}_R\qquad(0\le k\le n).
+\end{equation}
+
+\begin{maintheorem}[limit law]\label{thm:process}
+Fix $d\ge3$. There is $R>1$ such that, in the configuration model, bipartite or not,
+\[
+ \bigl(\Newt W_n,\ \Newt\log W_n\bigr)\dto(\exp L,\ L)\qquad\text{in }\A_R\times\A_R ,
+\]
+where, with $u=z/(d-z)$ and independent variables $X_\ell\sim\Poi(\lambda_\ell)$, in the bipartite case
+\begin{equation}\label{eq:Lbip}
+ L(z)=\sum_{\ell\ge1}\bigl\{X_\ell\log(1+u^{2\ell})-\lambda_\ell u^{2\ell}\bigr\},\qquad
+ \lambda_\ell=\frac{(d-1)^{2\ell}}{2\ell},
+\end{equation}
+and in the general case
+\begin{equation}\label{eq:Lord}
+ L(z)=\sum_{\ell\ge1}\bigl\{X_\ell\log(1+(-u)^\ell)-\lambda_\ell(-u)^\ell\bigr\},\qquad
+ \lambda_\ell=\frac{(d-1)^{\ell}}{2\ell}.
+\end{equation}
+Here $\log W_n$ is taken value by value; on the event $m_n=0$, which can occur only in the general case and has probability tending to zero, $\Newt\log W_n$ is replaced by $0$. For the uniform labelled simple graph, with the same $\mu_i$, the limit is conditioned on $X_1=0$ in the bipartite case and on $X_1=X_2=0$ in the general case.
+\end{maintheorem}
+
+The variable $X_\ell$ is the limit of the number of cycles of length $2\ell$ in \eqref{eq:Lbip} and of length $\ell$ in \eqref{eq:Lord}; a loop is a cycle of length one, and two parallel edges form a cycle of length two. At $z=1$, where $u=1/(d-1)$, the function $\exp L$ gives the limit law of the number of perfect matchings.
+
+\subsection{Idea of the proof}\label{ss:idea}
+\emph{Step 1: a deterministic gain against a random error} (Section~\ref{sec:reduction}). Differences at $i$ are combinations with nonnegative coefficients of differences at $0$, so it is enough to treat $i=0$. Replace first each $m_i$ by its mean $\mu_i$, which is an explicit quotient of factorials. The $k$th difference at zero, multiplied by $\binom nk$, is then at least $c/k^{3}$ for every $k\le n$, and it grows linearly in $n$ when $k$ is fixed. The true quantity differs from this one by $\pm\binom nk\del^k\log W_n(0)$. If $\norm{\Newt\log W_n}_R$ stays bounded in probability for some $R>1$, then by \eqref{eq:control} this error is $O(R^{-k})$ in probability, uniformly in $k$. For large $k$ it is beaten by $k^{-3}$, and for bounded $k$ by the growth in $n$. So everything reduces to Theorem~\ref{thm:process}, and it is essential there that $R$ is \emph{larger than one}.
+
+\emph{Step 2: an orthogonal decomposition} (Sections~\ref{sec:orth}--\ref{sec:ord}). A matching with $i$ edges corresponds to a set of $i$ half-edges on the left and its image on the right, both meeting each vertex at most once. Hence $W_n(i)$ is an inner product $\langle f_i,\pi f_i\rangle$, where $\pi$ is a uniform permutation and $f_i$ a function on $i$-subsets. The space of functions on $i$-subsets splits into orthogonal pieces indexed by $k=0,\dots,i$, and accordingly
+\[
+ W_n(i)=\sum_{k}P_{n,k}(i)\,T_{n,k},
+\]
+with explicit functions $P_{n,k}$ and uncorrelated random variables $T_{n,k}$ that do not depend on $i$. The main estimate is that $T_{n,k}$ has standard deviation at most $C\e^{-ck}$, \emph{uniformly for all $k\le n$}. The Newton coefficients of $P_{n,k}$ are explicit and form a probability distribution whose tail is that of a negative binomial law, so that $\norm{\Newt P_{n,k}}_R\le(1+\eta)^k$ with $\eta$ small when $R$ is close to $1$. The exponential decay wins, and $\Newt W_n$ is bounded in probability in $\A_R$.
+
+\emph{Step 3: short cycles explain everything} (Section~\ref{sec:limit}). The limit is identified by small subgraph conditioning: the short cycle counts are asymptotically Poisson, choosing the graph with a bias proportional to $m_i$ changes only their means, and the resulting product accounts for the whole second moment computed in Step~2. For the logarithm, we transport the pointwise product of functions on $\{0,\dots,n\}$ to polynomials through $\Newt$. The norm is submultiplicative for this product, and each evaluation is a multiplicative functional bounded by the norm; so the logarithm may be expanded in a series.
+
+\subsection{Earlier work}\label{ss:earlier}
+\emph{Weak forms.} Federbush proved weak forms of (C1) and (C2) for bipartite graphs, in which one pair $(i,k)$ is fixed as $n\to\infty$: the probability that $\del^kD(i)\ge0$, respectively $\del^kU(i)\ge0$, tends to one if $d\le10$, $i+k\le100$ and $k\le27$, or if $i+k\le29$, for every $d$ \cite[Theorem~1.1]{F1}, \cite[Theorem~I.1]{F2}. For \eqref{eq:VP}, a note of the project Principia Math \cite{Pri26}, dated September 18, 2026, announces this without these bounds: for all fixed $d\ge1$, $i\ge0$ and $k\ge2$, in a uniform labelled simple $d$-regular bipartite graph with given parts of size $n$, $\del^kU(i)>0$ with probability $1-O(n^{-2})$. The note says that it does not establish simultaneous positivity for indices growing with $n$, and that it was reviewed only by the agent that wrote it; we have not checked its proof. Federbush remarks at the end of \cite{F2} that the same method applies to \eqref{eq:SVP}. The status of the strong forms, in which all pairs are considered together, is left open in \cite{F2}; the survey \cite{F3} still lists them as conjectures. The difficulty lies in the orders $k$ that grow with $n$, up to $k=n$. We have found no proof of the strong forms in the literature.
+
+\emph{A statement about every graph.} At the end of \cite[Section~IV.B]{BFP2} the authors ask whether \eqref{eq:VP} holds for $k\le4$ for \emph{all} biconnected regular graphs. A negative answer was made public in October 2026 in the project \cite{TRT}. The example is a graph of degree $6$ with $28$ vertices: four copies of $K_7$, each with one edge removed, joined in a ring by four edges. The inequality \eqref{eq:VP} fails for it at $(i,k)=(10,4)$. A formal proof in Lean is given there, and a proof of the negated statement which refers to it was accepted in December 2026 in the repository \cite{L4H}; we have not reviewed these formal proofs. This does not contradict (C2) or our theorems, which concern almost all graphs and allow exceptions.
+
+\emph{Disconnected graphs of degree two.} That the formulation of \cite{F3} without connectedness fails for $r=2$ was already recorded on the website ProbXiv \cite{ProbXiv26}, with the date of August 17, 2026: for a uniform labelled two-regular bipartite graph with parts of size $n$, a proportion of the graphs bounded away from zero violates \eqref{eq:VP} at $(i,k)=(n-4,4)$, because of the graphs with two dominant cycles of nearly equal length. The record says that the argument was found by an AI model and that no person has examined it. Theorem~\ref{thm:two}(ii) is stronger: the proportion of violations tends to one, and the same holds for \eqref{eq:GP}. The record does not treat $r\ge3$ or connected graphs.
+
+\emph{Matchings in random regular graphs.} Bollob\'as and McKay \cite{BM} computed the first two moments of the number of perfect matchings, and Janson \cite{Janson} found its limit law by small subgraph conditioning, a method introduced by Robinson and Wormald \cite{RW92,RW94}; see the survey of Wormald \cite{Wormald}. This corresponds to the single value $i=n$ in Theorem~\ref{thm:process}. Adler and Haber \cite{AH} recently obtained the limit law of the number of $k$-factors for every $k$, and showed that these numbers, divided by their means, are asymptotically equal for different $k$. In the case $k=1$ this is again the point $i=n$; for $k\ge2$ their subject is different from ours.
+
+\emph{Convergence of functions.} Small subgraph conditioning for whole random functions, rather than for one number, is not new here. Chen, Wang and Zhang \cite{CWZ} prove a general theorem of this kind for random holomorphic functions with the topology of locally uniform convergence \cite[Theorem~3.2]{CWZ}, and apply it to the zeros of the partition functions of the hard-core and Potts models. Our Step~3 follows the same general principle. What we need in addition, and what is specific to the present problem, is the norm: the bound of Step~2 on all Newton coefficients up to order $n$, and the passage to the logarithm in this norm.
+
+\subsection{Organization and status}
+Section~\ref{sec:reduction} deduces Theorems~\ref{thm:bip}, \ref{thm:ord} and~\ref{thm:factor} from Theorem~\ref{thm:process}, whose proof occupies Sections~\ref{sec:orth}--\ref{sec:limit}. Section~\ref{sec:models} proves Proposition~\ref{prop:models}; it contains short proofs of the facts on connectivity and automorphisms that we use, so that the paper is self-contained in this respect. Section~\ref{sec:two} treats degree two. There the inequalities hold for connected graphs, but in the bipartite model without connectedness each of \eqref{eq:GP} and \eqref{eq:VP} fails with probability tending to one. Section~\ref{sec:formal} describes the formal verification.
+
+\formalintro{} The paper has not been checked by an independent expert.
+
+\emph{Notation.} $\fall ak=a(a-1)\cdots(a-k+1)$ is the falling factorial, for real $a$; $\fall ak^2$ means $(\fall ak)^2$. The letters $C,c$ denote positive constants depending only on $d$, which may change from line to line.

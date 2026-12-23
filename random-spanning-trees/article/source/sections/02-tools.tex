@@ -1,0 +1,68 @@
+\section{Components, blocks and cuts}\label{sec:tools}
+
+In this section $M$ is a connected multigraph without loops whose edges have independent costs, uniform on $[0,1]$. The case of a simple graph is included. A \emph{cut} of $M$ is the set of edges between $S$ and its complement, where $S$ is a nonempty proper subset of the vertices. We write $M_t$ for the graph of the edges of cost at most $t$, on the same vertices, and $\cc$ for the number of components. We use $\norm{Z}_p=(\E|Z|^p)^{1/p}$.
+
+\subsection{Kruskal's formula}
+A minimum spanning tree built by Kruskal's algorithm has exactly $\cc(M_t)-1$ edges of cost larger than $t$, and no spanning tree has fewer. Integrating over $t$, we get
+\begin{equation}\label{eq:kruskal}
+   L(M)=\int_0^1\bigl(\cc(M_t)-1\bigr)\dif t .
+\end{equation}
+For $0\le u\le1$ let $L_{\le u}(M)$ and $L_{>u}(M)$ be the integrals over $[0,u]$ and $[u,1]$. The same argument with the costs $\min(X_e,u)$ shows that $L_{\le u}(M)$ is the minimum cost of a spanning tree for these truncated costs. If $M$ has $m$ vertices, any fixed spanning tree gives
+\begin{equation}\label{eq:fixedtree}
+   \E L(M)\le\frac{m-1}2 .
+\end{equation}
+
+\subsection{Blocks}
+The construction of the $h$-blocks applies to multigraphs without change.
+
+\begin{lemma}\label{lem:blocks}
+Let $h\ge1$.
+\begin{enumerate}
+\item The partition $\Blocks_h$ does not depend on the order of the divisions. If $h\le h'$, then every $h'$-block is contained in an $h$-block.
+\item At most $h(b_h-1)$ edges join different $h$-blocks.
+\item If $h\le h'$, then $M/\Blocks_{h'}$ has the same number $b_h$ of $h$-blocks as $M$, and every cut of $M/\Blocks_{h'}$ is a cut of $M$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Call a set $S$ of vertices \emph{$h$-tight} if it cannot be divided into two nonempty sets with fewer than $h$ edges between them. A division made in the construction never separates two vertices of an $h$-tight set $S$: it would divide $S$ into two nonempty sets with fewer than $h$ edges between them. So every $h$-tight set is contained in one final part. The final parts are $h$-tight. Hence the final parts of two constructions contain each other, and they coincide. An $h'$-tight set is $h$-tight, which gives the second claim of~(1).
+
+There are $b_h-1$ divisions. An edge between two different blocks is counted at the division which separates its ends, and each division counts fewer than $h$ edges. This proves~(2).
+
+For~(3), the statement on cuts is clear. The $h'$-blocks are $h$-tight, so no division at level $h$ separates one of them. Every division in the construction of $\Blocks_h$ is therefore a division in the quotient. When it stops, every part $P$ is $h$-tight in $M$, hence also in the quotient, whose cuts of $P$ are among those of $M$. So the final partition of $M$ is, after contraction, the final partition of the quotient.
+\end{proof}
+
+\begin{lemma}[Blocks are large]\label{lem:size}
+Let $G$ be a connected simple graph with $n$ vertices and minimum degree at least $d$, where $d$ is an integer, and let $1\le h<d/2$. Then
+\[
+   b_h\le\Bigl(1-\frac{2h}d\Bigr)^{-1}\frac nd .
+\]
+If $G$ is bipartite, the bound holds with $n/(2d)$ in place of $n/d$.
+\end{lemma}
+\begin{proof}
+Let $S$ be a set of $j$ vertices, $1\le j\le d$. Each of its vertices has at least $d-j+1$ neighbours outside $S$, so at least $j(d-j+1)\ge d$ edges leave $S$. By Lemma~\ref{lem:blocks}(2), the numbers of edges leaving the different $h$-blocks have sum at most $2hb_h$. So at most $2hb_h/d$ blocks have at most $d$ vertices. The others have more than $d$ vertices, and there are fewer than $n/d$ of them. Thus $b_h\le2hb_h/d+n/d$.
+
+If $G$ is bipartite, a set of $j$ vertices contains at most $j^2/4$ edges, so at least $dj-j^2/2$ edges leave it. On $1\le j\le2d-1$ this concave function is at least its value $d-\frac12$ at both ends, so at least $d$ edges leave the set. The same count shows that at most $2hb_h/d$ blocks have fewer than $2d$ vertices.
+\end{proof}
+
+\subsection{Graphs without sparse cuts}
+The next lemma is the main tool. It is used inside the blocks, for Conjecture~\ref{conj:one}, for the criterion of Theorem~\ref{thm:criterion}, and in the multiscale bound of Section~\ref{sec:dense}.
+
+\begin{lemma}\label{lem:tail}
+Suppose that every cut of $M$ has at least $h$ edges. Then, for $0\le u\le t<1$,
+\begin{equation}\label{eq:tail}
+   \E\bigl[\cc(M_t)-1\,\big|\,M_u\bigr]\le\bigl(\cc(M_u)-1\bigr)\e^{-h(t-u)/2}.
+\end{equation}
+Consequently, if $M$ has $m$ vertices, then for $p\ge1$
+\begin{equation}\label{eq:tailp}
+   \norm{L_{>u}(M)}_p\le\frac{2p}h\,(m-1)\,\e^{-hu/(2p)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $X_e=1-\e^{-Y_e}$. The variables $Y_e$ are independent exponential variables of mean $1$. Follow the graph as the time $\tau=-\log(1-t)$ grows. At a time when there are $k\ge2$ components, each of them has at least $h$ edges on its boundary, so at least $hk/2$ closed edges join different components. By the lack of memory of the exponential law, each of them opens at rate $1$, independently of the past. When one of them opens, the number $N=\cc-1$ decreases by one. So $N$ decreases at rate at least $hk/2\ge hN/2$. When $N=0$ nothing happens. The conditional expectation of $N$ given the past at the time $\tau_0=-\log(1-u)$ therefore satisfies $\frac{\dif}{\dif\tau}\E N\le-\frac h2\E N$, and it is at most $N(\tau_0)\e^{-h(\tau-\tau_0)/2}$. Finally $\tau-\tau_0\ge t-u$.
+
+For the second claim take $u=0$ in \eqref{eq:tail}. Since $0\le\cc(M_t)-1\le m-1$,
+\[
+   \E\bigl(\cc(M_t)-1\bigr)^p\le(m-1)^{p-1}\,\E\bigl(\cc(M_t)-1\bigr)\le(m-1)^p\e^{-ht/2}.
+\]
+Take $p$-th roots and integrate over $t\ge u$, using the triangle inequality.
+\end{proof}

@@ -1,0 +1,76 @@
+version: "v0.4"
+
+project:
+  name: "Two conjectures on random minimum spanning trees"
+  description: >-
+    Expected cost of a minimum spanning tree of a connected simple graph whose edges have independent costs, uniform on
+    [0,1]. Two conjectures of Frieze, Ruszinko and Thoma (2000): the value zeta(3) n/r for nearly regular graphs of large
+    edge connectivity, and the bound (zeta(3) + 1/2 + o(1)) n/delta for all connected graphs of large minimum degree. Both
+    are proved with the theorem on the separation of the cost. No hypothesis is assumed. The formal statements use Mathlib
+    only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60C05", "05C05", "05C40", "05C80"]
+
+sources:
+  - title: "Two conjectures on random minimum spanning trees"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25579907"
+    type: "original-proof"
+    relationship: "other"
+    location: "random-spanning-trees/article/random-spanning-trees.pdf in this repository"
+    note: >-
+      Partly formalized: Theorem 1, Corollary 2, Corollary 3 and Conjecture 1 in its original form. The formal proof does
+      not follow every argument of the article.
+  - title: "A note on random minimum length spanning trees"
+    authors: ["Alan Frieze", "Miklos Ruszinko", "Lubos Thoma"]
+    id: "doi:10.37236/1519"
+    type: "paper"
+    relationship: "background"
+    note: "Source of the two conjectures."
+  - title: "Random minimum length spanning trees in regular graphs"
+    authors: ["Andrew Beveridge", "Alan Frieze", "Colin McDiarmid"]
+    type: "paper"
+    relationship: "background"
+    note: "First appearance of the second conjecture (1998). No result of this paper is assumed."
+
+status:
+  scope: >-
+    Formalized: Conjectures 1 and 2 of Frieze, Ruszinko and Thoma; Corollary 2 of the article (maximum degree at most
+    (1+eta) delta, eta -> 0); Theorem 1 (separation of the cost in L^p, number of blocks); existence and uniqueness of the
+    partition into blocks. Not formalized: Theorem 4 (better constants, and their optimality), Theorem 5 (criterion for
+    regular graphs), Theorem 6 (dense graphs), the sharpness of the constant 1/2. The five sorry of Challenge.lean are the
+    statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.2", "Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Astra 6.2 and 6.3: original manuscript. Claude: preparation of the article, statement and proof of the two
+        corollaries, Lean formalization, preparation of the Lean repository.
+  notes: >-
+    This work relies heavily on AI systems. The original manuscript was prepared with Astra (versions 6.2 and 6.3). Claude
+    (Anthropic; the models Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to prepare the present version
+    and the formal proof. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states a part of the article: see the field status.scope. The error functions are not explicit. The
+    statements use an integer l such that the graph is l-edge-connected, which includes the edge connectivity itself.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The statements were audited by a
+    separate AI agent. The work has not been reviewed by a human expert.

@@ -1,0 +1,134 @@
+\section{A random Hamilton cycle in a dense digraph}\label{sec:dense}
+
+In Section~\ref{sec:round} the replies in the game will be read off from Hamilton cycles of certain digraphs. Here we construct random Hamilton cycles that use all arcs of such a digraph with almost the same probability. Hamilton cycles in digraphs are directed, and we identify them with their sets of arcs. We write $\HH$ for the Shannon entropy of a random object with finitely many values, with natural logarithms.
+
+\subsection{The realization theorem}
+For a real matrix, $\nrm{\cdot}$ is the operator norm for the Euclidean norm, and $W_{S,T}$ is the submatrix with rows in $S$ and columns in $T$. Fix real numbers $0<\alpha<1$ and $\beta,\gamma\ge1$ and a function $\nloc$ from the nonnegative integers to the positive integers. Let $W$ be a nonnegative matrix whose rows and columns are indexed by a finite set $Q$ of $u$ elements. We call $W$ \emph{admissible at scale $n$} if
+\begin{itemize}[leftmargin=3.2em,labelwidth=2.4em,align=left]
+\item[(H1)] $W$ is doubly stochastic, its diagonal is zero, and $\log u\le n^{\gamma}$;
+\item[(H3)] $1-\sigma_2(W)\ge n^{-\beta}$, where $\sigma_2$ is the second largest singular value;
+\item[(H4)] every nonzero entry of $W$ is at least $n^{-\gamma}$;
+\item[(H5)] if $n\ge\nloc(c)$ for an integer $c\ge0$, then $\nrm{W_{S,T}}\le n^{-\alpha}$ for all $S,T\subset Q$ with $|S|,|T|\le n^{c}$.
+\end{itemize}
+The labels are those of \cite[Definition~1.1]{Vin26arc}. Condition (H2) there describes a cyclic partition of $Q$ into $r$ classes; we use the theorem only for $r=1$, and then (H2) is empty.
+
+\begin{theorem}[Realization {\cite[Theorem~1.3]{Vin26arc}}]\label{thm:real}
+For all $\alpha,\beta,\gamma$ and $\nloc$ there are a number $n_0$ and a sequence $\eps_n\to0$ such that the following holds for $n\ge n_0$. If $W$ is admissible at scale $n$, there is a random Hamilton cycle $H$ on the vertex set $Q$, all of whose arcs $xy$ satisfy $W_{xy}>0$, such that
+\begin{enumerate}
+\item $\PP(xy\in H)=W_{xy}$ for all $x,y\in Q$,
+\item $\HH(H)\ge-\sum_{x,y}W_{xy}\log W_{xy}-u-\eps_nu$.
+\end{enumerate}
+\end{theorem}
+
+We omit a third assertion, which we do not need. The proof is in \cite{Vin26arc}; it has been checked in Lean (see Section~\ref{sec:formal}).
+
+\subsection{Two facts about matrices}
+Let $X$ be a nonnegative matrix with rows and columns indexed by $Q$; a digraph on $Q$ is identified with its adjacency matrix. For $S,T\subset Q$ let $\partial_X(S,T)$ be the sum of the entries $X_{xy}$ for which exactly one of the statements $x\in S$ and $y\in T$ is true. So $\partial_X(S,T)=\partial_X(Q\setminus S,Q\setminus T)$. The first lemma is a form of Cheeger's inequality.
+
+\begin{lemma}\label{lem:gap}
+Let $W$ be doubly stochastic of order $u$, and let $h>0$. If $\partial_W(S,T)\ge h(|S|+|T|)$ whenever $|S|+|T|\le u$, then $1-\sigma_2(W)\ge h^2/2$.
+\end{lemma}
+\begin{proof}
+Let $f,g\ge0$ be functions on $Q$ which are positive at no more than $u$ places in all. Integrate the hypothesis for the sets $\{f^2>\tau\}$ and $\{g^2>\tau\}$ over $\tau>0$. This gives
+\[
+   h\Bigl(\sum_xf_x^2+\sum_yg_y^2\Bigr)\le\sum_{x,y}W_{xy}|f_x^2-g_y^2|
+   \le\Bigl(\sum_{x,y}W_{xy}(f_x-g_y)^2\Bigr)^{1/2}\Bigl(\sum_{x,y}W_{xy}(f_x+g_y)^2\Bigr)^{1/2}.
+\]
+The last factor is at most $(2\sum f_x^2+2\sum g_y^2)^{1/2}$. Hence $\sum W_{xy}(f_x-g_y)^2\ge\frac{h^2}2(\sum f_x^2+\sum g_y^2)$.
+
+Now let $f$ and $g$ be arbitrary, and let $c$ be a median of the $2u$ numbers $f_x,g_y$. The positive parts of $f-c$ and $g-c$ satisfy the above condition, and so do the negative parts. As $(s-s')^2\ge(s^+-s'^+)^2+(s^--s'^-)^2$ for real numbers $s,s'$, we get
+\[
+   \sum_{x,y}W_{xy}(f_x-g_y)^2\ge\frac{h^2}2\Bigl(\sum_x(f_x-c)^2+\sum_y(g_y-c)^2\Bigr).
+\]
+The vector of ones is a left and right singular vector of $W$ for the singular value $1$. So there are unit vectors $f$ and $g$, both orthogonal to it, with $f^{\mathsf T}Wg=\sigma_2(W)$. For them the left side is $2-2\sigma_2(W)$, and the sums on the right are at least $1$ each.
+\end{proof}
+
+\begin{lemma}\label{lem:sparse}
+Let $X$ be a matrix with entries $0$ and $1$ whose row sums and column sums are at most $r$. Suppose that for any $k$ rows and $l$ columns the corresponding submatrix contains at most $\kappa(k+l)$ ones. Then $\nrm X\le\sqrt{8\kappa r}$.
+\end{lemma}
+\begin{proof}
+We regard $X$ as a bipartite graph. By hypothesis every subgraph has a vertex of degree at most $2\kappa$. Remove such vertices one after the other, and direct every edge away from the end which is removed first. Then all out-degrees are at most $2\kappa$. Write $X=X_1+X_2$, where $X_1$ contains the edges directed from rows to columns. The row sums of $X_1$ are at most $2\kappa$ and its column sums at most $r$. The square of the norm of a nonnegative matrix is at most the product of the largest row sum and the largest column sum, so $\nrm{X_1}\le\sqrt{2\kappa r}$, and similarly for $X_2$.
+\end{proof}
+
+\subsection{Almost uniform arc probabilities}
+
+\begin{lemma}\label{lem:cycle}
+There are a number $n_1$ and a sequence $\eps'_n\to0$ such that the following holds for all integers $n\ge n_1$. Let $\cD$ be a digraph on a set $Q$ of $u$ vertices, without loops or multiple arcs (opposite arcs are allowed). Let $\Delta$ be a real number with
+\begin{equation}\label{eq:sizes}
+   \log u\le4\log^2n,\qquad\log\Delta\ge\tfrac1{200}\log^2n,\qquad\Delta\le2u .
+\end{equation}
+Suppose that all in-degrees and out-degrees of $\cD$ lie between $(1-\frac1n)\Delta$ and $(1+\frac1n)\Delta$, and that
+\begin{equation}\label{eq:exp}
+   \partial_\cD(S,T)\ge\tfrac16\Delta(|S|+|T|)\qquad\text{if }|S|+|T|\le u .
+\end{equation}
+Then there is a random Hamilton cycle $H$ of $\cD$ such that
+\begin{enumerate}
+\item $\bigl|\PP(xy\in H)-\frac1\Delta\bigr|\le\frac1{\sqrt n\,\Delta}$ for every arc $xy$ of $\cD$,
+\item $\HH(H)\ge u(\log\Delta-1-\eps'_n)$.
+\end{enumerate}
+\end{lemma}
+
+The matrix $\frac1\Delta\cD$ is almost doubly stochastic, but Theorem~\ref{thm:real} does not apply to it if $\Delta$ is as large as a power of $u$. For then (H4) requires a scale $n$ which is at least a power of $u$, and (H5) fails for $S=T=Q$, since a doubly stochastic matrix has norm $1$. We therefore pass to a sparse random subgraph first.
+
+\begin{proof}
+Throughout, $n$ is assumed to be large. By \eqref{eq:sizes}, $\Delta\ge n^2$, so $u\ge n^2/2$ is large too. Put
+\[
+   p=\frac{n^2}\Delta\le1,\qquad\delta=\frac1{200\sqrt n},\qquad\kappa=8000,\qquad N_0=\frac{\sqrt\Delta}{n^2}.
+\]
+Keep every arc of $\cD$ independently with probability $p$, and let $\cS$ be the resulting digraph.
+
+\step{Step 1: a typical sample} Let $\cG$ be the event that $\cS$ has the following three properties.
+\begin{itemize}[leftmargin=2.6em,labelwidth=1.8em,align=left]
+\item[(a)] All in-degrees and out-degrees of $\cS$ lie between $(1-\delta)n^2$ and $(1+\delta)n^2$.
+\item[(b)] $\partial_\cS(S,T)\ge\frac1{12}n^2(|S|+|T|)$ if $|S|+|T|\le u$.
+\item[(c)] If $|S|,|T|\le N_0$, there are at most $\kappa(|S|+|T|)$ arcs of $\cS$ from $S$ to $T$.
+\end{itemize}
+We show that $\PP(\cG)\ge1-u^{-3}$. For (a), the expected degrees lie between $(1-\frac1n)n^2$ and $(1+\frac1n)n^2$. By Chernoff's inequality a given degree violates (a) with probability at most $2\exp(-\Omega(\delta^2n^2))=\exp(-\Omega(n))$, and this is at most $u^{-5}$ since $\log u\le4\log^2n$. For (b) and (c), let $s=|S|+|T|\ge1$; there are at most $(2u)^s$ pairs $(S,T)$ with this value of $s$. By \eqref{eq:exp} the expectation of $\partial_\cS(S,T)$ is at least $n^2s/6$, and Chernoff's inequality bounds the probability that it is less than half its expectation by $\exp(-n^2s/48)\le u^{-6s}$. In (c), there are at most $|S||T|\le N_0s/2$ arcs of $\cD$ from $S$ to $T$, and $pN_0=\Delta^{-1/2}$. So the probability that at least $\kappa s$ of them are kept is at most
+\[
+   \binom{\lfloor N_0s/2\rfloor}{\kappa s}p^{\kappa s}\le\Bigl(\frac{\e N_0s\,p}{2\kappa s}\Bigr)^{\kappa s}\le\Delta^{-\kappa s/2}\le\exp(-20s\log^2n)\le u^{-5s}.
+\]
+The sum of all these probabilities is at most $u^{-3}$.
+
+\step{Step 2: correction of the weights} Suppose that $\cG$ occurs, and put $\eta=12\delta$. We claim that there is a doubly stochastic matrix $W$ with
+\begin{equation}\label{eq:W}
+   \frac{1-\eta}{n^2}\,\cS\le W\le\frac{1+\eta}{n^2}\,\cS\qquad\text{(entry by entry)}.
+\end{equation}
+Let $r_x$ and $c_y$ be the row sums and the column sums of $\cS$. By (a), the numbers $1-\frac{1-\eta}{n^2}r_x$ and $1-\frac{1-\eta}{n^2}c_y$ are nonnegative; they have the same sum over $x$ and over $y$. We look for a matrix $Y$ with these row sums and column sums and with $0\le Y\le\frac{2\eta}{n^2}\cS$; then $W=\frac{1-\eta}{n^2}\cS+Y$ is as desired. By the max-flow min-cut theorem, $Y$ exists if for all $S,T\subset Q$
+\[
+   \sum_{x\in S}\Bigl(1-\frac{1-\eta}{n^2}r_x\Bigr)-\sum_{y\in T}\Bigl(1-\frac{1-\eta}{n^2}c_y\Bigr)\le\frac{2\eta}{n^2}E_1,
+\]
+where $E_1$ is the number of arcs of $\cS$ from $S$ to $Q\setminus T$. Let $E_2$ be the number of arcs from $Q\setminus S$ to $T$. As $\sum_{x\in S}r_x-\sum_{y\in T}c_y=E_1-E_2$, the inequality is equivalent to
+\begin{equation}\label{eq:cut}
+   (|S|-|T|)\,n^2\le(E_1-E_2)+\eta(E_1+E_2).
+\end{equation}
+If $|S|+|T|\le u$, then by (a) the left side is at most $E_1-E_2+\delta n^2(|S|+|T|)$, and $\delta n^2(|S|+|T|)\le12\delta\,\partial_\cS(S,T)=\eta(E_1+E_2)$ by (b). If $|S|+|T|>u$, we argue in the same way with the complements $S'$ and $T'$ of $S$ and $T$: we have $|S|-|T|=|T'|-|S'|$, and $\sum_{y\in T'}c_y-\sum_{x\in S'}r_x=E_1-E_2$.
+
+\step{Step 3: the hypotheses of Theorem~\ref{thm:real}} We check that $W$ is admissible at scale $n$ for
+\[
+   \alpha=\tfrac12,\quad\beta=1,\quad\gamma=3,\quad\nloc(c)=\bigl\lceil\e^{400(c+2)}\bigr\rceil .
+\]
+(H1) holds since $\cS$ has no loops and $\log u\le4\log^2n\le n^3$. By \eqref{eq:W} the nonzero entries of $W$ are at least $\frac1{2n^2}\ge n^{-3}$, which is (H4). By (b), $\partial_W(S,T)\ge\frac1{2n^2}\partial_\cS(S,T)\ge\frac1{24}(|S|+|T|)$ if $|S|+|T|\le u$. So Lemma~\ref{lem:gap} gives $1-\sigma_2(W)\ge\frac1{1152}\ge\frac1n$, which is (H3). For (H5), let $n\ge\nloc(c)$, that is, $\log n\ge400(c+2)$. Then
+\[
+   \log N_0=\tfrac12\log\Delta-2\log n\ge\tfrac1{400}\log^2n-2\log n\ge c\log n .
+\]
+So (c) applies to all sets $S,T$ with at most $n^c$ elements, and by Lemma~\ref{lem:sparse}, with $r=2n^2$,
+\[
+   \nrm{W_{S,T}}\le\frac2{n^2}\nrm{(\cS)_{S,T}}\le\frac2{n^2}\sqrt{16\kappa n^2}=\frac{8\sqrt\kappa}n\le n^{-1/2}.
+\]
+
+\step{Step 4: probabilities} Now let $\cS$ have the distribution above, conditioned on $\cG$, and let $H$ be the random Hamilton cycle which Theorem~\ref{thm:real} yields for the matrix $W=W(\cS)$. It is a Hamilton cycle of $\cD$. Let $xy$ be an arc of $\cD$. By \eqref{eq:W}, $\PP(xy\in H\mid\cS)$ is $0$ if $xy\notin\cS$, and lies between $(1-\eta)/n^2$ and $(1+\eta)/n^2$ otherwise. The probability of $xy\in\cS$ under the condition $\cG$ lies between $p-u^{-3}$ and $p/(1-u^{-3})$. Since $p/n^2=1/\Delta$ and $u^{-3}/p\le2u^{-2}$, we get
+\[
+   \frac{(1-\eta)(1-2u^{-2})}\Delta\le\PP(xy\in H)\le\frac{1+\eta}{(1-u^{-3})\Delta} .
+\]
+As $\eta=\frac{0.06}{\sqrt n}$ and $u\ge n^2/2$, this proves (i).
+
+\step{Step 5: entropy} By the chain rule,
+\begin{equation}\label{eq:chain}
+   \HH(H)=\HH(H\mid\cS)+\HH(\cS)-\HH(\cS\mid H).
+\end{equation}
+By Theorem~\ref{thm:real}(ii) and \eqref{eq:W}, the first term is at least $u(2\log n-\log(1+\eta)-1-\eps_n)$. For the other terms let $P_0$ be the distribution of the random digraph before the conditioning on $\cG$. Then $\HH(\cS)=-\E\log P_0(\cS)+\log P_0(\cG)$. If a Hamilton cycle $h$ of $\cD$ is given, then $P_0(\,\cdot\,)/p^u$ is a probability distribution on the digraphs that contain $h$. So Gibbs' inequality gives $\HH(\cS\mid H)\le-\E\log\bigl(P_0(\cS)/p^u\bigr)$. Hence
+\[
+   \HH(\cS)-\HH(\cS\mid H)\ge u\log\frac1p+\log P_0(\cG)\ge u(\log\Delta-2\log n)-1 ,
+\]
+and (ii) follows with $\eps'_n=\log(1+\eta)+\eps_n+2n^{-2}$.
+\end{proof}

@@ -1,0 +1,53 @@
+\section{The realization theorem}\label{sec:realization}
+
+This section contains everything that we use from \cite{Vin26arc}. That paper is a preprint; its main theorem has been
+proved formally in Lean~4 (see Section~\ref{sec:formal}).
+
+Let $V$ be a finite set and $W$ a nonnegative matrix indexed by $V$. Norms of matrices are Euclidean operator norms, and $W_{S,T}$ is the
+submatrix with rows $S$ and columns $T$. Fix real numbers
+$0<\alpha<1$ and $B,D\ge1$, and a function $\nloc$ from the positive integers to themselves.
+
+\begin{definition}[{\cite[Definition~1.1]{Vin26arc}}]\label{def:adm}
+The matrix $W$ is \emph{admissible at scale $n$}, for the parameters $\alpha,B,D,\nloc$, if the following hold.
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item\label{H1} $W$ is doubly stochastic, its diagonal vanishes, and $\log\abs V\le n^D$.
+\item\label{H2} $V$ is the disjoint union of $r\le n^D$ classes $V_0,\dots,V_{r-1}$ of equal size, and $W_{xy}>0$ with $x\in V_i$
+implies $y\in V_{i+1}$, indices modulo $r$.
+\item\label{H3} For every $i$, the second largest singular value of the block $V_i\times V_{i+1}$ of $W$ is at most $1-n^{-B}$.
+\item\label{H4} Every nonzero entry of $W$ is at least $n^{-D}$.
+\item\label{H5} If $K$ is a positive integer with $n\ge\nloc(K)$, and $S,T\subseteq V$ have at most $n^K$ elements, then
+$\norm{W_{S,T}}\le n^{-\alpha}$.
+\end{enumerate}
+\end{definition}
+
+A cyclic permutation $\sigma$ of $V$ is \emph{carried by} $W$ if $W_{x,\sigma(x)}>0$ for all $x$. Let
+$\Ent(W)=-\sum_{x,y}W_{xy}\log W_{xy}$, and let $\Ent(\nu)$ be the entropy of a probability distribution $\nu$ on a
+finite set.
+
+\begin{theorem}[{\cite[Theorem~1.3(i),(ii)]{Vin26arc}}]\label{thm:real}
+For all $\alpha,B,D$ and $\nloc$ there are $n_0$ and a sequence $\varepsilon_n\to0$ such that the following holds. If
+$n\ge n_0$ and $W$ is admissible at scale $n$, there is a probability distribution $\nu$ on the cyclic permutations
+carried by $W$ such that $\nu(\sigma(x)=y)=W_{xy}$ for all $x,y$, and $\Ent(\nu)\ge\Ent(W)-\abs V-\varepsilon_n\abs V$.
+\end{theorem}
+
+In \cite{Vin26arc} the integer $K$ of \ref{H5} may also be $0$; this makes no difference, since we may put $\nloc(0)=\nloc(1)$. The theorem of \cite{Vin26arc} has a third part, on the energy of the cycles, which we do not need. We only
+use Theorem~\ref{thm:real} for symmetric matrices with two classes. In this case the hypotheses simplify as follows.
+
+\begin{lemma}\label{lem:two}
+Let $W$ be a symmetric nonnegative matrix on $V$ with all row sums equal to $1$. Let $V=V_0\sqcup V_1$ be such that
+$W_{xy}=0$ when $x,y$ are in the same class. Then $\abs{V_0}=\abs{V_1}$. If moreover for every $F\colon V\to\R$ there is
+$c\in\R$ with
+\begin{equation}\label{eq:poinc}
+n^{-B}\sum_{x\in V}(F(x)-c)^2\le\frac12\sum_{x,y\in V}W_{xy}(F(x)-F(y))^2,
+\end{equation}
+then \ref{H3} holds with $r=2$.
+\end{lemma}
+
+\begin{proof}
+Both $\abs{V_0}$ and $\abs{V_1}$ are equal to the sum of $W_{xy}$ over $x\in V_0$ and $y\in V_1$. Let $M$ be the block
+$V_0\times V_1$; the other block is its transpose. The constant functions are a pair of singular vectors of $M$ for its largest singular
+value~$1$, so for the second one, $s$, there are unit vectors $f$ on $V_0$ and $g$ on
+$V_1$, each of sum zero, with $\ip f{Mg}=s$. Let $F$ be $f$ on $V_0$ and $g$ on $V_1$. The
+right side of \eqref{eq:poinc} is $\sum_{x\in V_0,y\in V_1}M_{xy}(f(x)-g(y))^2=2-2s$. As $F$ has sum zero, the left side is at least
+$2n^{-B}$. So $s\le1-n^{-B}$.
+\end{proof}

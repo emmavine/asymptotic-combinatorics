@@ -1,0 +1,45 @@
+\section{Formalization}\label{sec:formal}
+
+The proofs of the main theorems are complete, given Theorem~\ref{thm:real} and Br\`egman's inequality, and they do not refer to a computer verification. The main results have also been proved in
+Lean~4~\cite{Lean4} with the library Mathlib~\cite{mathlib20}, in version 4.36.0 of both. The project is in the
+folder \lean{ruskey-linear-extensions/lean} of the repository
+\begin{center}
+\url{https://github.com/emmavine/asymptotic-combinatorics}.
+\end{center}
+It contains the formal proof of the
+theorem of \cite{Vin26arc} quoted as Theorem~\ref{thm:real}, without change, and a formal proof of Br\`egman's inequality. So
+the formal results below do not depend on any unproved statement.
+
+\subsection{The formal statements}
+The file \lean{Ruskey/Statement.lean} imports only Mathlib. For a finite partially ordered type, it defines the linear extensions
+(\lean{LinExt}), the number of jumps (\lean{jumps}), the graph $G(P)$ (\lean{extGraph}), the parity gap (\lean{parityGap}), and the set of
+Hamilton cycles, as sets of edges (\lean{hamCycles}). It states four propositions, for all real $a>0$; for $a\ge1$ the hypothesis on the jumps cannot hold.
+\begin{itemize}
+\item \lean{HamiltonicityTheorem} is Theorem~\ref{thm:ham}. It is proved as \lean{Ruskey.hamiltonicity}.
+\item \lean{WidthCorollary} is Corollary~\ref{cor:width}. It is proved as \lean{Ruskey.width}.
+\item \lean{CountingTheorem} is Theorem~\ref{thm:count}. It is proved as \lean{Ruskey.counting}.
+\item \lean{LawTheorem} is Theorem~\ref{thm:law}. It is proved as \lean{Ruskey.law}.
+\end{itemize}
+The theorem \lean{Ruskey.parityGap_eq} says that the gap does not depend on the labelling. Some tests of the definitions are in the file
+\lean{Ruskey/Tests.lean}. For an antichain with $k$ elements, every linear extension has $k-1$ jumps and the gap is $0$ if $k\ge2$, so the theorem applies and
+gives a Hamilton cycle for large $k$. A chain has one linear extension, no jump, and gap $1$. The poset of Figure~\ref{fig:small}
+has gap $0$ and no Hamilton cycle.
+
+These proofs contain no \texttt{sorry}. The only axioms that they use are the three standard ones of Lean, namely
+\texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}.
+
+\subsection{Comparison with the text}
+The written proof follows the formal one. The main steps correspond to the following statements.
+\begin{itemize}
+\item Proposition~\ref{prop:scheme}: \lean{LocalSys.exists_bound_F} and \lean{LocalSys.sum_av_G_range}.
+\item Proposition~\ref{prop:contr}: \lean{contracts}.
+\item Lemmas~\ref{lem:poisson} and~\ref{lem:gap}: \lean{LocalSys.Contracts.poisson} and \lean{LocalSys.Contracts.poincare}.
+\item Proposition~\ref{prop:weights}: \lean{exists_weights}.
+\item Propositions~\ref{prop:bal} and~\ref{prop:one}: \lean{balanced_admissible} and \lean{gapOne_admissible}.
+\end{itemize} Some details differ. For instance, the local norm of
+$W^*$ is bounded in Lean by a direct estimate with other constants.
+
+\subsection{What is not formalized}
+Corollaries~\ref{cor:young}, \ref{cor:almost} and~\ref{cor:sign} are not formalized, nor is the balance criterion for rectangular tableaux and the theorem of Kleitman and Rothschild which the first two quote. The same holds for the Hamilton path given in Example~\ref{ex:small}, for the posets of this example with $k\ge2$, for the ordinal sums mentioned after Corollary~\ref{cor:width}, and for the relation with Ruskey's conjecture discussed
+in Section~\ref{sec:ruskey}. A reader who wants to rely on the formalization has to check that the formal
+statements express those of this paper, and has to trust the kernel of Lean. The formalization does not certify this text.

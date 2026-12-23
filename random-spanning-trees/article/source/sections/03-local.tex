@@ -1,0 +1,79 @@
+\section{Small costs}\label{sec:local}
+
+\subsection{Comparison with the branching process}
+Let $G$ be a simple graph with $n$ vertices and let $C_t(o)$ be the component of $G_t$ that contains a uniformly random vertex $o$. The sum of $1/|C_t(v)|$ over the vertices $v$ of one component is $1$. Hence
+\begin{equation}\label{eq:reciprocal}
+   \frac1n\,\E\cc(G_t)=\E\frac1{|C_t(o)|} .
+\end{equation}
+
+\begin{lemma}\label{lem:explore}
+Let $D>0$ and $0<x\le D$. For every integer $j\ge1$,
+\[
+   \biggl|\E\frac1{|C_{x/D}(o)|}-\E\frac1{|\Tree_x(G,D)|}\biggr|\le\frac1j+\frac{(j+j^2)x}{D} .
+\]
+\end{lemma}
+\begin{proof}
+Let $\pi=x/D$. Explore the component of $o$ in the usual way. Vertices are processed one after the other, in the order of their discovery. To process $v$, test the edges from $v$ to its neighbours that have not been discovered yet, in a fixed order. When a tested edge is open, its other end is discovered. Stop as soon as $j$ vertices have been discovered, or when no vertex is left to process.
+
+Build $\Tree_x(G,D)$ at the same time. For each test of an edge $vw$, couple the state of the edge, which is a Bernoulli variable of parameter $\pi$, with the number of children of type $w$, which is a Poisson variable of mean $\pi$. Since $\PP(\Poi(\pi)=0)=\e^{-\pi}\ge1-\pi$, the two variables can be coupled so that they differ with probability $\pi(1-\e^{-\pi})\le\pi^2$. The numbers of children whose type is an already discovered vertex are drawn separately. We say that an error occurs if two coupled variables differ or if one of the separate variables is not zero.
+
+Each test succeeds with probability $\pi$, independently of the past, and at most $j$ tests succeed. So the expected number of tests is at most $j/\pi$, and the coupled variables differ somewhere with probability at most $(j/\pi)\pi^2=j\pi$. Stopping at the first error only reduces the number of tests. Fewer than $j$ vertices are processed, and for each of them there are at most $j$ discovered types. So the separate variables have total mean at most $j^2\pi$. Without an error, $\min(|C_\pi(o)|,j)=\min(|\Tree_x(G,D)|,j)$, and then the two reciprocals differ by at most $1/j$. With an error they differ by at most~$1$.
+\end{proof}
+
+The lemma needs no condition on the degrees. The next one does.
+
+\begin{lemma}\label{lem:smallcomp}
+Let the minimum degree of $G$ be at least $d$. For $12\le x\le d$,
+\[
+   \PP\bigl(|C_{x/d}(o)|\le d/2\bigr)\le2\e^{-x/4}
+   \qquad\text{and}\qquad
+   \PP\bigl(|\Tree_x(G,d)|<\infty\bigr)\le2\e^{-x/4}.
+\]
+The second bound holds for all $x\ge12$.
+\end{lemma}
+\begin{proof}
+Explore the component as above, without stopping at $j$. As long as at most $d/2$ vertices are discovered, a vertex $v$ that is about to be processed has at least $m=\lceil d/2\rceil$ undiscovered neighbours. Test the edges to $m$ of them first, then the others. If the component has $j\le d/2$ vertices, then $j$ vertices are processed, and the $jm$ first tests have at most $j-1$ successes. We may read the results of the first tests from one sequence of independent Bernoulli variables. So $\PP(|C_{x/d}(o)|=j)\le\PP(\Bin(jm,x/d)\le j)$. The mean is at least $jx/2\ge j$. By Chernoff's bound $\PP(\Bin\le j)\le\e^{-\mu}(\e\mu/j)^j$, which decreases in the mean $\mu\ge j$, this is at most
+\[
+   \Bigl(\frac{\e x}2\,\e^{-x/2}\Bigr)^j\le\e^{-jx/4},
+\]
+because $\e x/2\le\e^{x/4}$ for $x\ge12$. Sum over $j\ge1$; since $\e^{-3}<\frac12$, the sum is at most $2\e^{-x/4}$.
+
+In the branching process, an individual of type $v$ has a Poisson number of children of mean $x\deg(v)/d\ge x$. If the total number is $j$, then $j$ independent Poisson variables of mean at least $x$ have sum $j-1$. Chernoff's bound for the Poisson law gives the probability at most $(\e x\,\e^{-x})^j\le\e^{-jx/4}$.
+\end{proof}
+
+In particular $\E|\Tree_x(G,d)|^{-1}\le2\e^{-x/4}$ for $x\ge12$, and $A(G,d)\le13$.
+
+\subsection{The truncated cost}
+\begin{lemma}\label{lem:variance}
+For every connected simple graph $G$ with $n$ vertices, every $u\in[0,1]$ and every $p\ge2$,
+\[
+   \Var L_{\le u}(G)\le nu^2
+   \qquad\text{and}\qquad
+   \norm{L_{\le u}(G)-\E L_{\le u}(G)}_p\le n^{1-1/p}u .
+\]
+\end{lemma}
+\begin{proof}
+Let $f=L_{\le u}(G)$, a function of the independent costs, and let $f^{(e)}$ be its value when the cost of $e$ is replaced by an independent copy. The Efron--Stein inequality states that $\Var f\le\frac12\sum_e\E(f^{(e)}-f)^2$. The two costs of $e$ are exchangeable, so the right side is $\sum_e\E\bigl(\max(f^{(e)}-f,0)\bigr)^2$. Let $T$ be an optimal tree for the original truncated costs, chosen by a fixed rule in case of ties. If $e\notin T$, then $T$ keeps its cost and $f^{(e)}\le f$. If $e\in T$, then $f^{(e)}\le f+u$. As $T$ has $n-1$ edges, $\Var f\le(n-1)u^2$. Moreover $0\le f\le nu$, so $\E|f-\E f|^p\le(nu)^{p-2}\Var f\le n^{p-1}u^p$.
+\end{proof}
+
+\begin{lemma}\label{lem:capped}
+Let $p\ge1$ be fixed, let $G$ be a connected simple graph with $n$ vertices and minimum degree at least $d$, and let $u=4(p+1)\log d/d$. As $d\to\infty$, uniformly in $G$,
+\[
+   \norm{L_{\le u}(G)-\frac nd\,A(G,d)}_p=o\Bigl(\frac nd\Bigr)
+   \qquad\text{and}\qquad
+   \norm{\cc(G_u)}_p\le\frac{4n}d .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:reciprocal} and the substitution $t=x/d$,
+\[
+   \E L_{\le u}(G)=\frac nd\int_0^{ud}\E\frac1{|C_{x/d}(o)|}\,\dif x-u .
+\]
+Fix $X\ge12$. On $[0,X]$, Lemma~\ref{lem:explore} with $D=d$ shows that the integrand is $\E|\Tree_x(G,d)|^{-1}+o(1)$, uniformly in $x$ and $G$: let $d\to\infty$ first and $j\to\infty$ afterwards. On $[X,ud]$, Lemma~\ref{lem:smallcomp} bounds the integrand by $2\e^{-x/4}+2/d$, because the reciprocal is less than $2/d$ for a component of more than $d/2$ vertices. The integral over $[X,ud]$ is at most $8\e^{-X/4}+2u$. The part of $A(G,d)$ with $x\ge X$ is at most $8\e^{-X/4}$. As $X$ is arbitrary, $u\to0$ and $n/d\ge1$, we get $\E L_{\le u}(G)=\frac nd(A(G,d)+o(1))$. Next, by Lemma~\ref{lem:variance} with $p'=\max(p,2)$,
+\[
+   \norm{L_{\le u}(G)-\E L_{\le u}(G)}_p\le n^{1-1/p'}u=\frac nd\cdot O\bigl(n^{-1/p'}\log d\bigr)=o\Bigl(\frac nd\Bigr),
+\]
+because $n>d$. This proves the first claim.
+
+At most $2n/d$ components of $G_u$ have more than $d/2$ vertices. Let $N$ be the number of the other components. Then $N\le n$, and by Lemma~\ref{lem:smallcomp} with $x=ud$, for $d$ large, $\E N\le2n\e^{-ud/4}=2nd^{-(p+1)}$. Hence $\norm N_p\le(n^{p-1}\E N)^{1/p}\le2n/d$.
+\end{proof}

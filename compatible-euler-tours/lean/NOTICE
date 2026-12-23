@@ -1,0 +1,29 @@
+Origin of the code
+==================
+
+1. ArcMarginals/ and ArcMarginals.lean
+
+These files are an unmodified copy of the library of the same name in the folder arc-marginals/lean of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0).
+
+2. Third-party code: ArcMarginals/VdW/ (22 Lean files)
+
+This folder of the library above is derived from
+
+    formalization-beyond-bethe
+    https://github.com/nimaanari/formalization-beyond-bethe
+    commit 325cda6
+    Copyright (c) 2026 Nima Anari
+    Licensed under the Apache License, Version 2.0
+    (copy in ArcMarginals/VdW/LICENSE-Apache-2.0.txt)
+
+The files have been MODIFIED. They were ported from Lean/Mathlib v4.30.0 to v4.36.0, and the module paths were
+renamed from BeyondBethe.* to ArcMarginals.VdW.*. They were then converted to the Lean module system (`module`,
+`public import`, `@[expose] public section`), with one added import in two files. Each file says so in its header, and
+changes to the code are marked with a comment "PORT:". One theorem of the original that is not needed was left out
+(see ArcMarginals/VdW/SourceBetheLower.lean). The namespace BeyondBethe of the original is kept.
+
+Only the files needed for Gurvits's Bethe lower bound on the permanent were taken.

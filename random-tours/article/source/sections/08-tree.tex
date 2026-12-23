@@ -1,0 +1,129 @@
+\section{The optimal factor on the infinite tree}\label{sec:tree}
+
+We now prepare the proof of Theorem~\ref{thm:stab}. Let $\tree$ be the tree of the recursion without any cutoff, with root $o$: the costs of the edges from each vertex to its children form independent Poisson processes of intensity $\nus$ on $(0,\infty)$. In this section we show that among all $r$-regular subgraphs of $\tree$ that treat all vertices alike, there is a unique cheapest one.
+
+This section and the next follow the plan of Aldous~\cite{Ald01}, who treated $r=1$, $s=1$ and the graphs $K_{n,n}$. The following ideas are his: the construction of the optimal matching from the messages on the infinite tree (Lemmas~14--16); the strict inequality for every other invariant matching (Proposition~18); the comparison along a doubly infinite alternating path, and the reduction to an event that depends on the costs only (Section~3.5, where Proposition~20 excludes the infinite alternating paths); and the passage to finite graphs by compactness and contradiction (Theorem~13 and the proof of Theorem~4). What we add is the extension to all $r$ and $s$, to all regular graphs of large degree and to partial factors, and the exponential bounds. The last step of the argument on the tree, which replaces the proof of his Proposition~20, is also different: we use that the gap $G$ defined below is constant along the path, and we combine a conditioning along the ray with Poincar\'e's recurrence theorem. A similar strategy for matchings in sparse random graphs is used in~\cite{ELMP26}.
+
+\subsection{Invariance}
+The root plays no special role in $\tree$. The precise statement is as follows. For every nonnegative measurable function $\Phi(\tree,v,u)$ of the tree and an ordered pair of adjacent vertices,
+\begin{equation}\label{eq:reversal}
+   \E\sum_{u\sim o}\Phi(\tree,o,u)=\E\sum_{u\sim o}\Phi(\tree,u,o).
+\end{equation}
+This is the property of Aldous's Poisson weighted infinite tree called spatial invariance in~\cite{Ald01}, also known as unimodularity. It follows from the formula for Poisson processes
+\begin{equation}\label{eq:mecke}
+   \E\sum_{u\sim o}\Phi(\tree,o,u)=\int_0^\infty\E\,\Phi(\tree_w,o,o')\,\nus(\dif w),
+\end{equation}
+where $\tree_w$ consists of two independent copies of $\tree$, with roots $o$ and $o'$, joined by an edge of cost $w$; the right side is symmetric.
+
+A random set $M$ of edges of $\tree$, possibly depending on additional randomness, is called \emph{invariant} if~\eqref{eq:reversal} holds for functions $\Phi$ of the pair $(\tree,M)$. If a property of vertices holds almost surely at the root of an invariant structure, it holds almost surely at all vertices: by~\eqref{eq:reversal} it holds at all neighbours of the root, and we can iterate. An \emph{$r$-factor} of $\tree$ is a set of edges in which every vertex has degree $r$.
+
+\subsection{The factor \texorpdfstring{$M_0$}{M0}}
+For adjacent vertices $v,u$ remove the edge $vu$, and let $X_{v\to u}$ be the value at $v$ of the recursive tree process on the component of $v$, rooted at $v$. By endogeny it is a function of the costs in this component. By~\eqref{eq:mecke} these values are almost surely defined for all pairs simultaneously and satisfy
+\begin{equation}\label{eq:messages}
+   X_{v\to u}=\ord_r\bigl(w_{vu'}-X_{u'\to v}:\ u'\sim v,\ u'\ne u\bigr).
+\end{equation}
+Call $w_{vu}-X_{u\to v}$ the \emph{score of $u$ at $v$}, and let $a_1(v)<a_2(v)<\cdots$ be the scores at $v$ in increasing order. At the root they form a Poisson process whose mean number of points below $x$ is $A(x)$. So there are no ties, and $\PP(a_j(o)\ge x)=h_j(A(x))$. In particular $a_r(o)$ and $a_{r+1}(o)$ are integrable, by the tail bounds for $X$. Let
+\[
+   M_0=\bigl\{vu:\ w_{vu}<X_{v\to u}+X_{u\to v}\bigr\}.
+\]
+The edge $vu$ is in $M_0$ if and only if the score of $u$ at $v$ is less than $X_{v\to u}$, the $r$th smallest score of the \emph{other} neighbours of $v$. This means that $u$ has one of the $r$ smallest scores at $v$. So $M_0$ is an $r$-factor, it is invariant, and
+\begin{equation}\label{eq:out}
+   X_{v\to u}=\begin{cases}a_{r+1}(v)&\text{if }vu\in M_0,\\ a_r(v)&\text{if }vu\notin M_0.\end{cases}
+\end{equation}
+By~\eqref{eq:mecke} the expected cost of the edges of $M_0$ at the root is $\int_0^\infty w\,\PP(X_1+X_2>w)\,\nus(\dif w)=2\bet$.
+
+\begin{proposition}\label{prop:treeopt}
+Let $M$ be an invariant $r$-factor of $\tree$, possibly depending on additional randomness. The expected cost of the edges of $M$ at the root is at least $2\bet$. If it is equal to $2\bet$, then $M=M_0$ almost surely.
+\end{proposition}
+
+The proof occupies the rest of the section. We may assume that the expected cost for $M$ is finite.
+
+\subsection{Optimality}
+Write the cost of an edge at $v$ as
+\[
+   w_{vu}=(\text{score of }u\text{ at }v)+X_{u\to v}.
+\]
+In a sum over the edges at the root, invariance allows us to replace $X_{u\to o}$ by $X_{o\to u}$ in expectation, whether we sum over $M\setminus M_0$ or over $M_0\setminus M$. The sums are integrable, since by~\eqref{eq:out} the values $X_{o\to u}$ are $a_r(o)$ or $a_{r+1}(o)$ and there are at most $r$ terms. So with $v=o$ the expected cost of $M$ minus that of $M_0$ is
+\begin{equation}\label{eq:difference}
+   \E\Bigl[\sum_{u:\,vu\in M\setminus M_0}\bigl(\text{score of }u+a_r(v)\bigr)-\sum_{u:\,vu\in M_0\setminus M}\bigl(\text{score of }u+a_{r+1}(v)\bigr)\Bigr].
+\end{equation}
+The two sums have the same number of terms, because both sets have degree $r$ at $v$. In the first sum the scores are at least $a_{r+1}(v)$, since the edges are not in $M_0$. In the second they are at most $a_r(v)$. So every term of the first sum is at least $a_r(v)+a_{r+1}(v)$, and every term of the second is at most this. The difference is nonnegative.
+
+Suppose from now on that it is zero. Then all these inequalities are equalities, at the root and hence at every vertex. As there are no ties, at each vertex $v$ either $M$ and $M_0$ agree, or they differ by exactly two edges:
+\begin{itemize}
+\item the \emph{removed} edge, in $M_0\setminus M$, whose score at $v$ is $a_r(v)$;
+\item the \emph{inserted} edge, in $M\setminus M_0$, whose score at $v$ is $a_{r+1}(v)$.
+\end{itemize}
+We must show that this second case has probability zero.
+
+\subsection{The alternating paths}
+Call $v$ a differing vertex in the second case, and put $G_v=a_{r+1}(v)-a_r(v)>0$. If $vu$ is the removed edge at $v$, then by~\eqref{eq:out}
+\[
+   w_{vu}-X_{u\to v}-X_{v\to u}=a_r(v)-a_{r+1}(v)=-G_v ,
+\]
+and for the inserted edge the same expression is $+G_v$. The left side is symmetric in $u$ and $v$. So $G_u=G_v$: the gap $G$ is constant along the changed edges. These edges form disjoint two-sided infinite paths, on which removed and inserted edges alternate.
+
+Let $v_0$ be a differing vertex and let $v_{-1}$ be the other end of its inserted edge. Follow the path from $v_{-1}$ through $v_0$ and beyond:
+\[
+   v_{-1},v_0,v_1,v_2,\dots,
+\]
+where $v_0v_1$ is removed, $v_1v_2$ inserted, $v_2v_3$ removed, and so on (Figure~\ref{fig:ray}). Put $x_i=X_{v_i\to v_{i-1}}$. This is the $r$th smallest score at $v_i$ among the \emph{forward} neighbours, those different from $v_{i-1}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[vtx/.style={circle,fill=black,inner sep=1.4pt},every node/.style={font=\small}]
+\foreach \i/\l in {0/{v_{-1}},1/{v_0},2/{v_1},3/{v_2},4/{v_3}} \node[vtx,label=below:{$\l$}] (v\i) at (\i*2.4,0) {};
+\draw[thick,dashed] (v0)--node[above]{inserted} (v1);
+\draw[thick] (v1)--node[above]{removed} (v2);
+\draw[thick,dashed] (v2)--node[above]{inserted} (v3);
+\draw[thick] (v3)--node[above]{removed} (v4);
+\draw[thick,dashed] (v4)--(10.9,0); \draw[thick] (-1.2,0)--(v0);
+\foreach \i in {1,3}{\draw (v\i)--++(-0.45,0.95); \draw (v\i)--++(0,1.05); \draw (v\i)--++(0.45,0.95);}
+\foreach \i in {2,4}{\draw (v\i)--++(-0.3,0.95); \draw (v\i)--++(0.3,0.95);}
+\end{tikzpicture}
+\caption{A path on which $M$ and $M_0$ differ. Every step goes to the forward neighbour with the $r$th smallest score. At $v_0,v_2,\dots$ no forward score lies in $(x_i,x_i+G)$.}\label{fig:ray}
+\end{figure}
+
+\begin{lemma}\label{lem:ray}
+For every $i\ge0$, the vertex $v_{i+1}$ is the forward neighbour of $v_i$ with the $r$th smallest forward score, and this score is $x_i$. If $i$ is even, no forward score at $v_i$ lies in the interval $(x_i,x_i+G_{v_0})$.
+\end{lemma}
+\begin{proof}
+Let $i$ be odd. Then $v_{i-1}$ has the score $a_r(v_i)$ at $v_i$, and $v_{i+1}$ has the score $a_{r+1}(v_i)$. Among the forward neighbours, $v_{i-1}$ is missing, so $v_{i+1}$ has the $r$th smallest score. Let $i$ be even. Then $v_{i-1}$ has the score $a_{r+1}(v_i)$, and $v_{i+1}$ has the score $a_r(v_i)$, which is again the $r$th smallest forward score. So $x_i=a_r(v_i)$, and the next forward score is $a_{r+2}(v_i)>a_{r+1}(v_i)=x_i+G_{v_i}=x_i+G_{v_0}$.
+\end{proof}
+
+So the path from $v_0$ on is determined by the costs alone, once $v_{-1}$ is given. This allows us to use a property of the costs.
+
+\subsection{A property of the costs}
+For a vertex $v$ and a neighbour $u$, define the ray from $u$ through $v$ by $v_{-1}=u$, $v_0=v$, and $v_{i+1}$ the forward neighbour of $v_i$ with the $r$th smallest forward score. Let $x_i$ be this score. For $R,a>0$ let $\mathcal E_{R,a}(v,u)$ be the event that
+\begin{enumerate}
+\item[(a)] $|x_i|\le R$ for infinitely many even $i$, and
+\item[(b)] for \emph{all} even $i$ with $|x_i|\le R$, no forward score at $v_i$ lies in $(x_i,x_i+a)$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:zero}
+For all $R,a>0$, almost surely none of the events $\mathcal E_{R,a}(o,u)$, $u\sim o$, occurs.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:mecke}, the expected number of $u\sim o$ with $w_{ou}\le t$ for which the event occurs is $t^s$ times the probability of the event when the forward tree of $v_0$ is a fresh copy of $\tree$, with root $v_0$. So it suffices to show that this probability is zero.
+
+\emph{One vertex.} The forward scores at $v_0$ form a Poisson process on $\R$ with intensity measure $\dif A$, and $x_0$ is its $r$th point. So, conditionally on $x_0$, and even on the $r$ smallest points, the points above $x_0$ form a Poisson process with intensity $\dif A$ on $(x_0,\infty)$. Hence on $|x_0|\le R$ the conditional probability that $(x_0,x_0+a)$ contains no forward score is at most
+\[
+   \kappa=\exp\Bigl(-\min_{|z|\le R}\bigl(A(z+a)-A(z)\bigr)\Bigr)<1,
+\]
+because $A$ is continuous and strictly increasing.
+
+\emph{Moving along the ray.} The forward tree at $v_0$ is given by the costs $\xi_j$ of the edges to the children $u_j$ of $v_0$ and by the subtrees $\tree_j$ of the children. The $\tree_j$ are independent copies of $\tree$, independent of the costs. The message $X_j=X_{u_j\to v_0}$ is a function of $\tree_j$, by endogeny. Let $Q_x$ be the conditional law of $\tree$ given that the value at its root is $x$; it is a regular conditional law, defined for almost all $x$ with respect to the law of $X$. This is enough, because $Q_x$ will only be used for messages $x$ of vertices chosen on the ray. Indeed the pairs $(\xi_j,X_j)$ form a Poisson process with intensity $\nus\otimes\mathrm{law}(X)$, so that almost surely no $X_j$ lies in a given null set for the law of $X$. By induction the same is true at every vertex of the ray: the law of the forward tree there is a mixture of the $Q_x$ which is absolutely continuous with respect to the law of $\tree$. Conditionally on all the pairs $(\xi_j,X_j)$, the subtrees $\tree_j$ are independent, and $\tree_j$ has the law $Q_{X_j}$. The scores at $v_0$, and in particular the choice of $v_1$, depend only on these pairs. So, conditionally on all the costs and messages at $v_0$, the forward tree of $v_1$ has the law $Q_{x_1}$, where $x_1$ is its message.
+
+Let $\mathcal F_i$ be the $\sigma$-field generated by the costs of the edges from $v_0,\dots,v_{i-1}$ to their children and the messages of these children. It contains the choice of $v_1,\dots,v_i$, the values $x_0,\dots,x_i$, and all forward scores at $v_0,\dots,v_{i-1}$. (For $i=0$ let $\mathcal F_0$ be generated by $x_0$.) By induction on $i$, conditionally on $\mathcal F_i$ the forward tree of $v_i$ has the law $Q_{x_i}$. The induction step is the preceding paragraph applied to a tree of law $Q_{x_i}$ instead of $\tree$: the law $Q_{x}$ is the law of $\tree$ conditioned on a function of the pairs $(\xi_j,X_j)$, namely their $r$th score, so that given these pairs the subtrees still have the conditional laws $Q_{X_j}$.
+
+Under $Q_{x_i}$ the points above $x_i$ form a Poisson process with intensity $\dif A$. So, conditionally on $\mathcal F_i$ and if $|x_i|\le R$, the probability that no forward score at $v_i$ lies in $(x_i,x_i+a)$ is at most $\kappa$.
+
+\emph{Repeating.} Let $\tau_1<\tau_2<\cdots$ be the even indices $i$ with $|x_i|\le R$. They are stopping times for $(\mathcal F_i)$, and what happens at $v_{\tau_j}$ is known at time $\tau_j+1\le\tau_{j+1}$. So the probability that $\tau_j$ is finite and that the interval is empty at each of the times $\tau_1,\dots,\tau_j$ is at most $\kappa^j$. Let $j\to\infty$.
+\end{proof}
+
+\subsection{End of the proof of Proposition~\ref{prop:treeopt}}
+Suppose that the root is a differing vertex with positive probability, and condition on this event. Moving the root to the other end of its removed edge preserves the conditional law, by~\eqref{eq:reversal} for the pair $(\tree,M)$: this move is an involution on the differing vertices, along the edges of a matching. The same is true for the inserted edges. So the two-step move from $v_0$ to $v_2$ preserves the conditional law. Observe that it takes the pair $(v_{-1},v_0)$ to $(v_1,v_2)$, since $v_1$ is the other end of the inserted edge at $v_2$.
+
+Choose $R$ and $a>0$ such that $|x_0|\le R$ and $G_{v_0}\ge a$ with positive conditional probability. By Poincar\'e's recurrence theorem, almost every configuration with $|x_0|\le R$ and $G_{v_0}\ge a$ has $|x_i|\le R$ for infinitely many even $i$. By Lemma~\ref{lem:ray}, for all even $i$ there is no forward score at $v_i$ in $(x_i,x_i+a)$, since the gap is constant along the path. So the event $\mathcal E_{R,a}(o,v_{-1})$ occurs with positive probability. This contradicts Lemma~\ref{lem:zero}, which concerns the costs only and therefore holds whatever additional randomness is used for $M$.
+
+Hence $M$ and $M_0$ agree at the root almost surely, and so at every vertex.\qed

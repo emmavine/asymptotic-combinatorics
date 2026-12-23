@@ -49,7 +49,7 @@ sequence, and the degree sequence of a random graph*, J. Eur. Math. Soc. 26 (202
 - The work has not been reviewed by an independent human expert.
 
 The article is Emma Vine, *An asymptotic formula for the number of one-factorizations of the complete graph*,
-[doi:10.5281/zenodo.25554960](https://doi.org/10.5281/zenodo.25554960).
+[doi:10.5281/zenodo.25580271](https://doi.org/10.5281/zenodo.25580271).
 
 ## Credit
 

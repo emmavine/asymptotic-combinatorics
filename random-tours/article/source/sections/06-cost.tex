@@ -1,0 +1,62 @@
+\section{The cost of the tour}\label{sec:cost}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tsp}]
+In this proof $r=2$, $d=n-1$, and rescaled costs are costs multiplied by $d^{1/s}$. Since $d/n\to1$, we have to prove that $d^{1/s}T_n/n\to\beta_{2,s}$ in $L^p$. Let $T_n'\le T_n$ be the least cost of a $2$-factor. By~\eqref{eq:lower} and Proposition~\ref{prop:local}, applied with a large fixed $\lambda$,
+\begin{equation}\label{eq:lowerbound}
+   \PP\bigl(d^{1/s}T_n'/n<\beta_{2,s}-\eps\bigr)\longrightarrow0\qquad\text{for every }\eps>0 .
+\end{equation}
+It remains to bound $T_n$ from above. We first assume that $Z$ is bounded.
+
+\emph{Splitting the costs.} Put $g(y)=F^{-1}(1-\e^{-y})$ for $y>0$, with the generalized inverse. If $Y$ is exponential of rate one, then $g(Y)$ has distribution function $F$. The function $g$ is nondecreasing, $g(y)\sim y^{1/s}$ as $y\downarrow0$, and $g(y)\le C_Fy^{1/s}$ for all $y>0$ because $Z$ is bounded.
+
+Fix $0<\theta<1$, and constants $D>p/s+2$, then $k$ and $C$ as in Lemma~\ref{lem:augment}, then $B$ as in Lemma~\ref{lem:rotate}, and put $l=\lceil C\log n\rceil$. We construct the variable $Y_e$ of an edge $e=uv$ as the minimum of independent exponential variables:
+\begin{itemize}
+\item a primary variable $Y_e^0$ of rate $1-\theta$;
+\item for each of the two orientations $u\to v$ and $v\to u$, a variable of rate $\theta/4$;
+\item $l+1$ additional variables, each of rate $\theta/(2(l+1))$.
+\end{itemize}
+The rates add up to one. The cost $g(Y_e)$ is at most $g$ of any one of these variables, so we may pay for an edge with whichever of them we like. The variables of the orientations fill the array of Section~\ref{sec:completion} outside the diagonal; on the diagonal we add further independent variables of rate $\theta/4$.
+
+\emph{The paths.} The variables $\widetilde Z_e=((1-\theta)Y_e^0)^{1/s}$ satisfy~\eqref{eq:zero}. Let $\widetilde W_e=d^{1/s}\widetilde Z_e$, and let $\widetilde C_\lambda$ be the quantity~\eqref{eq:partial} for these costs. For fixed $\lambda$ we have $0\le\widetilde C_\lambda/n\le\lambda$, so by Proposition~\ref{prop:local} $\widetilde C_\lambda/n\to b_\lambda$ in $L^p$. Hence we can choose $\lambda=\lambda_n\to\infty$ so slowly that $\widetilde C_{\lambda_n}/n\to\beta_{2,s}$ in $L^p$, and also $\lambda_n\le\log n$.
+
+Take an optimal partial $2$-factor $M$ for $\widetilde C_{\lambda_n}$, remove one edge from each of its cycles, and orient the resulting paths. Their number $m$ is $n-|M|$ plus the number of cycles of $M$. We claim that $m/n\to0$ in probability. First, $(n-|M|)/n\le\widetilde C_{\lambda_n}/(n\lambda_n)\to0$. Second, fix $j_0$. For $3\le j\le j_0$ the expected number of cycles of length $j$ consisting of edges with $\widetilde W_e\le\lambda_n$ is at most $n^j(\lambda_n^s/d)^j=o(n)$, and there are at most $n/j_0$ longer cycles in $M$. As $j_0$ is arbitrary, the claim follows.
+
+We pay for the edges of the paths with their primary variables. As $\widetilde W_e\le\lambda_n$, these satisfy $Y_e^0=O((\log n)^s/d)$, so $g(Y_e^0)=(1+o(1))(Y^0_e)^{1/s}$ uniformly. The total rescaled cost of the paths is therefore at most
+\begin{equation}\label{eq:paths}
+   (1+o(1))(1-\theta)^{-1/s}\,\widetilde C_{\lambda_n}.
+\end{equation}
+
+\emph{Step 1.} The array is independent of the primary variables. Apply Lemma~\ref{lem:augment} to the $m$ paths. The number of new arcs is at most
+\[
+   q=m+Cm\log(\e n/m),
+\]
+and $q/n$ is bounded and tends to zero in probability. Every new arc is among the $k$ smallest entries of its row or of its column. Let $B_1,\dots,B_{2n}$ be the $k$th smallest entries of the $n$ rows and of the $n$ columns, transformed by $g$ and multiplied by $d^{1/s}$. The $k$th smallest entry of a row is a sum of independent exponential variables of rates $(n-j)\theta/4$, $0\le j<k$, and $g(y)\le C_Fy^{1/s}$. So all moments of the $B_i$ are bounded, uniformly in $i$ and $n$. Charge each new arc to a row or column of which it is one of the $k$ smallest entries. By the Cauchy--Schwarz inequality the rescaled cost of all new arcs, divided by $n$, is at most
+\begin{equation}\label{eq:cs}
+   \Bigl(\frac qn\Bigr)^{1/2}\Bigl(\frac kn\sum_{i=1}^{2n}B_i^2\Bigr)^{1/2}.
+\end{equation}
+The first factor is bounded and tends to zero in probability, and the second is bounded in every $L^{p'}$. So~\eqref{eq:cs} tends to zero in $L^p$. Loops may occur among the new arcs, but they will not be used in the tour. If both arcs $u\to v$ and $v\to u$ occur, we may pay for the edge with either of them.
+
+\emph{Step 2.} For $0\le i\le l$ let $J_i$ be the set of edges whose $i$th additional variable is less than
+\[
+   -\frac{2(l+1)}\theta\log\Bigl(1-\frac{B\log n}n\Bigr)=O_\theta\Bigl(\frac{\log^2n}n\Bigr).
+\]
+These are independent copies of $G(n,B\log n/n)$, independent of everything used before. An edge of $J_i$ has rescaled cost at most $O_\theta((\log n)^{2/s})$. By Lemma~\ref{lem:rotate} we get a tour by adding $O(\log^2n)$ such edges, at a total cost $O_\theta((\log n)^{2+2/s})=o(n)$.
+
+\emph{Failure.} With probability $O(n^{-D})$ one of the two lemmas fails. We then take any fixed tour. As $Z$ is bounded, its rescaled cost divided by $n$ is $O(n^{1/s})$, and the contribution to the $L^p$ norm is $O(n^{1/s-D/p})\to0$.
+
+\emph{Conclusion for bounded costs.} We have found a tour whose rescaled cost, divided by $n$, is at most $(1-\theta)^{-1/s}\widetilde C_{\lambda_n}/n$ plus terms that tend to zero in $L^p$. Hence
+\[
+   \limsup_{n\to\infty}\bigl\lVert\pos{d^{1/s}T_n/n-\beta_{2,s}}\bigr\rVert_p\le\bigl((1-\theta)^{-1/s}-1\bigr)\beta_{2,s},
+\]
+and $\theta$ is arbitrary. The negative part is bounded by $\beta_{2,s}$ and tends to zero in probability by~\eqref{eq:lowerbound}. This proves the theorem for $T_n$. As $T_n'\le T_n$, the bound for the positive part holds for $T_n'$ too, and~\eqref{eq:lowerbound} was stated for $T_n'$.
+
+\emph{Unbounded costs.} Let now $\E Z^p<\infty$. Consider tours or $2$-factors, and for $t>0$ let $D(t)$ be the least (not rescaled) cost when every $Z_e$ is replaced by $Z_e\wedge t$. The variable $Z\wedge t$ is bounded and satisfies~\eqref{eq:zero}. Let $M$ be an optimal set for $D(t)$, chosen as a function of the capped costs, and let $q_t$ be the number of its edges with $Z_e\ge t$. Replacing the cap $t$ by $t/2$ decreases the cost of $M$ by at least $q_tt/2$, so
+\[
+   q_t\le\frac2t\bigl(D(t)-D(t/2)\bigr).
+\]
+Given the capped costs, the excesses $Z_e-t$ of the edges with $Z_e\ge t$ are independent with the law of $Z-t$ given $Z\ge t$. Let $K_t<\infty$ be the $L^p$ norm of this law ($K_t=0$ if $\PP(Z\ge t)=0$). The triangle inequality, applied conditionally on the capped costs, gives
+\[
+   \Lp{D(\infty)-D(t)}\le K_t\Lp{q_t}\le\frac{2K_t}t\Lp{D(t)-D(t/2)}.
+\]
+By the bounded case $n^{1/s-1}D(t)$ and $n^{1/s-1}D(t/2)$ have the same limit in $L^p$. So the right side is $o(n^{1-1/s})$, and the theorem follows.
+\end{proof}

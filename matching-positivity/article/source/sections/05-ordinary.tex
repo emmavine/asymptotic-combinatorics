@@ -1,0 +1,76 @@
+\section{Tightness in the general model}\label{sec:ord}
+
+We now prove the analogues of \eqref{eq:tight} and \eqref{eq:m2bip} without assuming the graph bipartite. Let $v=2n+\epsilon$ with $\epsilon\in\{0,1\}$, let $\Omega$ be the set of the $2M=dv$ half-edges, partitioned into $v$ blocks of size $d$, and pair the points of $\Omega$ uniformly. The results of Section~\ref{sec:orth} on subsets apply with $(n,N)$ replaced by $(v,2M)$; in particular $f_j$, $g_j$ are now defined with these $v$ blocks.
+
+\subsection{Decomposition}
+Fix one pairing of $\Omega$ into $M$ pairs, and obtain the random one by applying a uniform permutation $\pi$. For $0\le i\le n$ let $w_i$ be the indicator of the $2i$-subsets that are unions of $i$ pairs of the fixed pairing, divided by its mean. A matching with $i$ edges is a $2i$-subset which is a union of pairs and meets every block at most once (a loop is never an edge of a matching). As in \eqref{eq:f},
+\begin{equation}\label{eq:Word}
+ W_n(i)=\langle f_{2i},\pi w_i\rangle .
+\end{equation}
+
+\begin{lemma}\label{lem:w}
+Let $g$ be harmonic on $b$-subsets, $b\le2i$. If $b$ is odd, $\langle w_i,\Lift{2i}bg\rangle=0$. If $b=2k$, then
+\[
+ \langle w_i,\Lift{2i}{2k}g\rangle=\frac{\fall ik\,\fall{M-i}k}{\fall M{2k}}\sum_{T}g(T),
+\]
+where $T$ runs over the unions of $k$ pairs.
+\end{lemma}
+\begin{proof}
+A uniform union of $i$ pairs contains a given $b$-subset $T$ if and only if it contains the $b-a(T)$ pairs that meet $T$, where $a(T)$ is the number of pairs contained in $T$. So
+\[
+ \langle w_i,\Lift{2i}bg\rangle=\sum_{|T|=b}g(T)\,\phi(a(T)),\qquad\phi(a)=\frac{\fall i{b-a}}{\fall M{b-a}} .
+\]
+Expand $\phi(a)=\sum_{s\ge0}\binom as\del^s\phi(0)$ for $0\le a\le\lfloor b/2\rfloor$. As $\binom{a(T)}s$ is the number of ways of choosing $s$ pairs inside $T$, the term with index $s$ is $\del^s\phi(0)$ times a sum over sets $Q$ of $s$ pairs of $\sum_{T\supset Q}g(T)$. If $2s<b$ the last sum is zero, because $g$ is harmonic. There remains only $s=b/2$ if $b$ is even, and nothing if $b$ is odd. For $b=2k$ and $s=k$,
+\[
+ \del^k\phi(0)=\sum_{a=0}^k(-1)^{k-a}\binom ka\frac{\fall i{2k-a}}{\fall M{2k-a}} .
+\]
+By inclusion-exclusion this is the probability that a uniform set of $i$ pairs contains $k$ given pairs and avoids $k$ others, that is $\fall ik\fall{M-i}k/\fall M{2k}$.
+\end{proof}
+
+By \eqref{eq:component} the component of $f_{2i}$ of level $2k$ is $\frac{\fall{2M-2k}{2k}}{\fall{2M-2i}{2k}}\Lift{2i}{2k}g_{2k}$. The identity $\fall{2a}{2k}=4^k\fall ak\fall{a-\frac12}k$ with $a=M-i$ shows that the factor $\fall{M-i}k$ cancels in the product with Lemma~\ref{lem:w}, and we obtain
+\begin{equation}\label{eq:orthO}
+ W_n(i)=\sum_{k=0}^nP_{n,k}(i)\,T_{n,k},\qquad
+ P_{n,k}(i)=\frac{\fall ik\,\fall{M-\frac12-n}k}{\fall nk\,\fall{M-\frac12-i}k},
+\end{equation}
+where $T_{n,k}$ is the inner product of the components of level $2k$ of $f_{2n}$ and $\pi w_n$. This is \eqref{eq:orth} with $N$ replaced by $M-\frac12$. The proof of Lemma~\ref{lem:newton} applies to a real number $N$. The only change is in \eqref{eq:quot}, where the constant $\beta=1/(d-1)$ must be replaced by an arbitrary fixed $\beta\in(1/(d-1),1)$, for $n$ large. Since this $\beta$ can be taken as close to $1/(d-1)$ as we like, \eqref{eq:norm} still gives a base close to $1$ for $R$ close to $1$, and \eqref{eq:Plimit} is unchanged because $n/(M-\frac12)\to1/d$.
+
+\subsection{Second moments of the components}
+\begin{lemma}\label{lem:decayO}
+In the general model $\E\,T_{n,k}T_{n,j}=0$ for $j\ne k$, and there are $C,c>0$ depending only on $d$ with $\E\,T_{n,k}^2\le C\e^{-ck}$ for $0\le k\le n$. For fixed $k$,
+\[
+ \lim_{n\to\infty}\E\,T_{n,k}^2=\binom{2k}k\frac1{4^k(d-1)^k} .
+\]
+\end{lemma}
+\begin{proof}
+Let $H_k=\binom{2M}{2k}-\binom{2M}{2k-1}$ be the dimension of the harmonic functions of level $2k$ (with $H_0=1$), and let $b_{n,k}$ be the squared norm of the component of $w_n$ of level $2k$. The argument of Lemma~\ref{lem:var} shows that the $T_{n,k}$ are uncorrelated and that $\E\,T_{n,k}^2$ is the product of the squared norms of the components of level $2k$ of $f_{2n}$ and $w_n$, divided by $H_k$. The first of these norms is, by \eqref{eq:component} and \eqref{eq:liftnorm}, the number $a_{v,2k}$ of Section~\ref{sec:orth} (formed with $v$ blocks, at level $v$) times a factor accounting for the change of level from $v$ to $2n$:
+\begin{equation}\label{eq:TO}
+ \E\,T_{n,k}^2=\frac{a_{v,2k}}{\sqrt{H_k}}\cdot\frac{\fall{2n}{2k}\,\fall{2M-v}{2k}}{\fall v{2k}\,\fall{2M-2n}{2k}}\cdot\frac{b_{n,k}}{\sqrt{H_k}} .
+\end{equation}
+The middle factor is at most $1$ and tends to $1$ for fixed $k$. By Lemma~\ref{lem:decay} the first factor is at most $C\e^{-2ck}$ and tends to $\sqrt{(2k)!}/(2^kk!(d-1)^k)$. So it is enough to show that
+\begin{equation}\label{eq:bclaim}
+ \frac{b_{n,k}}{\sqrt{H_k}}\le C(k+1),\qquad\lim_{n\to\infty}\frac{b_{n,k}}{\sqrt{H_k}}=\frac{\sqrt{(2k)!}}{2^kk!}\quad(k\text{ fixed}).
+\end{equation}
+
+The function $w_n$ is invariant under the permutations that preserve the fixed pairing. So its component of level $2k$ is the lift of an invariant harmonic function. An invariant function on $2k$-subsets depends only on the number $a$ of pairs contained in the subset; call it $\phi(a)$. It is harmonic if and only if, for each $(2k-1)$-subset $Q$, the sum of its values at $Q\cup\{x\}$ vanishes. If $Q$ contains $a$ pairs, there are $2k-1-2a$ points $x$ completing a pair, and $2(M-2k+1+a)$ others. So the condition reads
+\begin{equation}\label{eq:rec}
+ (2k-1-2a)\,\phi(a+1)+2(M-2k+1+a)\,\phi(a)=0\qquad(0\le a\le k-1).
+\end{equation}
+Hence there is a unique solution with $\phi(k)=1$, and the invariant harmonic functions of level $2k$ form a line. Keeping only the subsets that are unions of pairs,
+\begin{equation}\label{eq:phinorm}
+ \norm\phi_2^2\ge\binom Mk\Big/\binom{2M}{2k} .
+\end{equation}
+For fixed $k$ this is an asymptotic equality: by \eqref{eq:rec} $\phi(k-j)=O(M^{-j})$, while there are $O(M^j)$ times as many subsets with $a=k-j$ as with $a=k$, so the subsets with $j\ge1$ contribute a fraction $O(1/M)$.
+
+Projecting $w_n$ on the line spanned by $\Lift{2n}{2k}\phi$, and using Lemma~\ref{lem:w} (where the sum over $T$ is $\binom Mk$) and \eqref{eq:liftnorm},
+\begin{align*}
+ b_{n,k}&=\frac{\Bigl(\binom Mk\fall nk\fall{M-n}k/\fall M{2k}\Bigr)^2}{\binom{2n}{2k}\bigl(\fall{2M-2n}{2k}/\fall{2M-2k}{2k}\bigr)\norm\phi_2^2}\\
+ &\le\binom Mk\cdot\frac{\fall nk^2}{\fall{2n}{2k}}\cdot\frac{\fall{M-n}k^2}{\fall{2M-2n}{2k}}\cdot\frac{\fall{2M}{4k}}{\fall M{2k}^2},
+\end{align*}
+with asymptotic equality for fixed $k$. We have $\fall ak^2/\fall{2a}{2k}=4^{-k}\fall ak/\fall{a-\frac12}k$, and $\fall ak/\fall{a-\frac12}k$ decreases in $a\ge k$, with value $4^k/\binom{2k}k\le C\sqrt{k+1}$ at $a=k$. So each of the second and third factors is at most $C\sqrt{k+1}\,4^{-k}$. The last factor is $4^{2k}\fall{M-\frac12}{2k}/\fall M{2k}\le4^{2k}$. Finally $H_k\ge c\binom{2M}{2k}\ge c\binom Mk^2$, since $2k\le v$ and $v<M$. This gives the bound in \eqref{eq:bclaim}. For fixed $k$ the last three factors have product tending to $1$, and $\binom Mk/\sqrt{H_k}\to\sqrt{(2k)!}/(2^kk!)$.
+\end{proof}
+
+\subsection{Conclusion}
+As in Section~\ref{ss:tight}, \eqref{eq:orthO}, \eqref{eq:norm} and Lemma~\ref{lem:decayO} show that for some $R_1>1$ the expectations $\E\norm{\Newt W_n}_{R_1}$ are bounded, so that the laws of $\Newt W_n$ are tight in $\A_R$ for $1<R<R_1$. If $i/n\to p\in[0,1]$, then
+\begin{equation}\label{eq:m2ord}
+ \lim_{n\to\infty}\E W_n(i)^2=\sum_{k\ge0}\binom{2k}k4^{-k}(d-1)^ku_p^{2k}=\bigl(1-(d-1)u_p^2\bigr)^{-1/2} .
+\end{equation}

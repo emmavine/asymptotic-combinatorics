@@ -1,0 +1,33 @@
+\section{The equation with a cutoff}\label{sec:penalty}
+
+The equation studied here is the one that W\"astlund obtains for his diluted problems~\cite{Was09}, with $\lambda$ in place of his parameter $\theta$. Another proof of the uniqueness below, for all $r$ and $s>0$, is in \cite[Proposition~2.3]{DGGMT26}.
+
+Fix $\lambda>0$ and put $L=\lambda/2$. For a law on $[-L,L]$, represented by a random variable $X$, let
+\begin{equation}\label{eq:trunc}
+   \Rec X\ \eqlaw\ \min\{L,\ord_r(\xi_i-X_i)\},
+\end{equation}
+where the $X_i$ are independent copies of $X$, independent of the Poisson process $(\xi_i)$ of intensity $\nus$. Only the law of $\Rec X$ is defined. It is again carried by $[-L,L]$, because $\xi_i-X_i\ge-L$. Only the finitely many points $\xi_i<\lambda$ matter; if fewer than $r$ values are available, $\ord_r$ is $+\infty$.
+
+The map $\Rec$ reverses the stochastic order: larger inputs give smaller outputs. On the tree described in the introduction, put the whole interval $[-L,L]$ at every vertex of depth $k$, and propagate the two extreme values towards the root. The interval obtained at the root decreases when $k$ increases. Let $U\le V$ be the limits of its two ends. By continuity of the minimum and of the order statistics of finitely many values,
+\[
+   \Rec V\eqlaw U,\qquad \Rec U\eqlaw V .
+\]
+
+\begin{lemma}\label{lem:collapse}
+We have $U=V$ almost surely. Consequently $\Rec$ has a unique fixed point; we denote a variable with this law by $X_\lambda$.
+\end{lemma}
+\begin{proof}
+For $Y=U$ or $V$ put $A_Y(x)=\E\pos{x+Y}^s$ for $-L\le x\le L$. This function is continuous and nondecreasing, and $A_Y(-L)=0$. As in~\eqref{eq:rde}, the number of $i$ with $\xi_i-V_i<x$ is Poisson of mean $A_V(x)$. Hence $\PP(U\ge x)=h_r(A_V(x))$ on the whole interval, including the possible atom at $x=L$.
+
+Let $H_r(a)=\int_0^ah_r(t)\,\dif t$, and let $U',V'$ be independent with the laws of $U$ and $V$. Then
+\[
+   H_r(A_V(L))=\int_{[-L,L]}h_r(A_V(x))\,\dif A_V(x)=\int_{[-L,L]}\PP(U\ge x)\,\dif A_V(x)=\E A_V(U')=\E\pos{U'+V'}^s .
+\]
+The right side is symmetric in $U$ and $V$, so $H_r(A_V(L))=H_r(A_U(L))$. As $H_r$ is strictly increasing, $A_U(L)=A_V(L)$, that is, $\E(L+U)^s=\E(L+V)^s$. But $U\le V$, and $y\mapsto(L+y)^s$ is strictly increasing on $[-L,L]$. So $U=V$ almost surely.
+
+A fixed point of $\Rec$ lies, in the stochastic order, between the laws of the two ends of the interval for every $k$, hence is the common law of $U$ and $V$.
+\end{proof}
+
+The proof never differentiates $w^s$ at the origin, which is why small $s$ causes no trouble.
+
+We shall use the lemma in the following form. Consider the tree, and suppose the messages at depth $k$ are arbitrary numbers in $[-L,L]$. The set of the $r$ smallest scores $\xi_i-X_i$ below $L$ at the root (all of them if there are fewer than $r$) is then the same for all choices of these numbers, with probability tending to one as $k\to\infty$. Indeed only finitely many children are concerned, the intervals of their messages shrink to points, and the limiting scores are almost surely distinct and different from $L$, since they form a Poisson process with a diffuse intensity. The same holds for an additional edge of independent cost $w$ with independent trees at its two ends, and the test $w<X'+X''$, where $X',X''$ are the messages at its ends.

@@ -1,0 +1,102 @@
+\section{Contraction of the uniform walk}\label{sec:contraction}
+
+Consider the Markov chain on $\Omega$ which chooses $i\in\{1,\dots,m\}$ uniformly at random and moves from $x$ to $s_ix$ with probability
+$\frac12$; otherwise it stays at $x$. This is the chain of Karzanov and Khachiyan~\cite{KK91}. Its transition operator is
+\[
+\mathsf Pf(x)=\frac1{2m}\sum_{i=1}^m\bigl(f(x)+f(s_ix)\bigr).
+\]
+Wilson~\cite[Section~6]{Wil04} proved that it mixes in $O(n^3\log n)$ steps. We only need a weak
+form of this fact, but in the form of a contraction for a Lipschitz norm. We include a complete proof, which is a variant of the arguments of Bubley and
+Dyer~\cite{BD99} and Wilson. In the account given in \cite{Wil04}, Bubley and Dyer choose the position $i$ with probability
+proportional to $i(n-i)$; here the choice is uniform, and the factor $i(n-i)$ is put in the distance.
+
+Let $c_k=k(n-k)$ for $0\le k\le n$, so that $c_0=c_n=0$ and $1\le c_k\le n^2$ for $1\le k\le m$. For $1\le a<b\le n$ let
+\[
+d(a,b)=\sum_{k=a}^{b-1}c_k.
+\]
+We call $(x,y)\in\Omega^2$ a \emph{transposition pair at $(a,b)$} if $y$ is obtained from $x$ by exchanging the entries at the positions $a<b$.
+For $f\colon\Omega\to\R$ let $\Lip(f)$ be the least $\Lambda\ge0$ such that $\abs{f(x)-f(y)}\le\Lambda\,d(a,b)$ for all
+$a<b$ and all transposition pairs $(x,y)$ at $(a,b)$.
+
+\begin{lemma}\label{lem:between}
+Let $(x,y)$ be a transposition pair at $(a,b)$. Then $x_a$ is incomparable to $x_c$ for $a<c\le b$, and $x_b$ is
+incomparable to $x_c$ for $a\le c<b$. The same holds for $y$.
+\end{lemma}
+
+\begin{proof}
+Let $a<c\le b$. As $x$ is a linear extension, $x_a>x_c$ is impossible. In $y$ the element $x_a$ is at the position $b$, and $x_c$ is at the position
+$c$ if $c<b$, and $a$ if $c=b$; so $x_c$ comes before $x_a$ in $y$, and $x_a<x_c$ is impossible. The second assertion is
+similar, and $(y,x)$ is also a transposition pair at $(a,b)$.
+\end{proof}
+
+\begin{proposition}\label{prop:contr}
+$\Lip(\mathsf Pf)\le(1-n^{-3})\Lip(f)$ for every $f\colon\Omega\to\R$.
+\end{proposition}
+
+\begin{proof}
+Let $\Lambda=\Lip(f)$, let $(x,y)$ be a transposition pair at $(a,b)$ and $d=d(a,b)$. For $1\le i\le m$ put
+\[
+R_i=\bigl(f(x)+f(s_ix)\bigr)-\bigl(f(y)+f(s_iy)\bigr).
+\]
+We bound $R_i$ in each case.
+\begin{itemize}
+\item \emph{$i\notin\{a-1,a,b-1,b\}$.} The entries at $i,i+1$ are the same in $x$ and in $y$, so $(s_ix,s_iy)$ is a transposition pair
+at $(a,b)$, and $\abs{R_i}\le2\Lambda d$.
+\item \emph{$i=a=b-1$.} By Lemma~\ref{lem:between} the exchange is possible, $s_ix=y$ and $s_iy=x$. So $R_i=0=\Lambda(2d-c_a-c_{b-1})$, since $d=c_a$.
+\item \emph{$i=a<b-1$.} By Lemma~\ref{lem:between} the exchange is possible in $x$ and in $y$, and $(s_ix,s_iy)$ is a transposition pair at
+$(a+1,b)$. So $\abs{R_i}\le\Lambda(2d-c_a)$.
+\item \emph{$i=b-1>a$.} Similarly $(s_ix,s_iy)$ is a transposition pair at $(a,b-1)$, and $\abs{R_i}\le\Lambda(2d-c_{b-1})$.
+\item \emph{$i=a-1\ge1$.} If the exchange is possible in both $x$ and $y$, then $(s_ix,s_iy)$ is a transposition pair at $(a-1,b)$, and
+$\abs{f(s_ix)-f(s_iy)}\le\Lambda(d+c_{a-1})$. If it is possible in $x$ only, then $s_iy=y$, and the same bound holds because $(x,s_ix)$ is a
+transposition pair at $(a-1,a)$ and $(x,y)$ one at $(a,b)$. The other cases are similar. So $\abs{R_i}\le\Lambda(2d+c_{a-1})$.
+\item \emph{$i=b\le m$.} In the same way $\abs{R_i}\le\Lambda(2d+c_b)$.
+\end{itemize}
+As $c_0=c_n=0$, we may add the terms $c_{a-1}$ and $c_b$ even when $a=1$ or $b=n$. Since $c_k-c_{k-1}=n+1-2k$,
+\[
+\sum_{i=1}^m\abs{R_i}\le\Lambda\bigl(2md-(c_a-c_{a-1})+(c_b-c_{b-1})\bigr)=\Lambda\bigl(2md-2(b-a)\bigr).
+\]
+Therefore $\abs{\mathsf Pf(x)-\mathsf Pf(y)}\le\Lambda\bigl(d-(b-a)/m\bigr)$. Finally $d\le(b-a)n^2$, so $(b-a)/m\ge d/(mn^2)\ge n^{-3}d$.
+\end{proof}
+
+\begin{lemma}\label{lem:conn}
+The graph $G(P)$ is connected. If $\Lip(f)=0$ then $f$ is constant.
+\end{lemma}
+
+\begin{proof}
+Let $x\ne y$ be linear extensions. There is $i$ such that $x_i$ comes after $x_{i+1}$ in $y$. These two elements are then
+incomparable, and $s_ix$ has one inversion less than $x$ with respect to the order $y$. Repeating this we reach $y$. The
+second assertion follows, since $(x,s_ix)$ is a transposition pair at $(i,i+1)$ if $s_ix\neq x$.
+\end{proof}
+
+The next two lemmas are the only consequences of Proposition~\ref{prop:contr} that we use. Note that $\mathsf P$ is a symmetric operator,
+since the $s_i$ are involutions; in particular $\sum_x\mathsf Pf(x)=\sum_xf(x)$.
+
+\begin{lemma}[Poisson equation]\label{lem:poisson}
+Let $h\colon\Omega\to\R$ satisfy $\sum_xh(x)=0$ and $\abs h\le H$. There is $g\colon\Omega\to\R$ with $g-\mathsf Pg=h$ and
+\[
+\abs{g(x)-g(s_ix)}\le2Hn^5\qquad(x\in\Omega,\ 1\le i\le m).
+\]
+\end{lemma}
+
+\begin{proof}
+If $\mathsf Pf=f$, then $\Lip(f)\le(1-n^{-3})\Lip(f)$, so $\Lip(f)=0$ and $f$ is constant. So the kernel of $I-\mathsf P$ consists of the constants. Its
+image is contained in the space of functions of sum zero, and it is equal to it by dimension. So $g$ exists. As
+$d(a,b)\ge1$, we have $\Lip(h)\le2H$. Hence $\Lip(g)\le\Lip(\mathsf Pg)+\Lip(h)\le(1-n^{-3})\Lip(g)+2H$, that is, $\Lip(g)\le2Hn^3$. If
+$s_ix\ne x$ then $\abs{g(x)-g(s_ix)}\le\Lip(g)c_i\le2Hn^5$.
+\end{proof}
+
+\begin{lemma}[Spectral gap]\label{lem:gap}
+For every $F\colon\Omega\to\R$ of mean $c$,
+\[
+n^{-3}\sum_x(F(x)-c)^2\le\frac1{4m}\sum_x\sum_{i=1}^m\bigl(F(x)-F(s_ix)\bigr)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $v\ne0$ be an eigenvector of $\mathsf P$ of sum zero, with eigenvalue $\lambda$. It is not constant, so $\Lip(v)>0$, and
+$\abs\lambda\Lip(v)=\Lip(\mathsf Pv)\le(1-n^{-3})\Lip(v)$. So $\lambda\le1-n^{-3}$. Since $\mathsf P$ is symmetric,
+$n^{-3}\norm v^2\le\ip v{(I-\mathsf P)v}$ for all $v$ of sum zero. Take $v=F-c$, and note that, as each $s_i$ is an involution,
+\[
+\ip v{(I-\mathsf P)v}=\frac1{2m}\sum_{i=1}^m\sum_x\bigl(v(x)^2-v(x)v(s_ix)\bigr)=\frac1{4m}\sum_{i=1}^m\sum_x\bigl(v(x)-v(s_ix)\bigr)^2.\qedhere
+\]
+\end{proof}

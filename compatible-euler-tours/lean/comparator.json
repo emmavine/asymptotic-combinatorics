@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Jackson.undirectedTheorem", "Jackson.directedTheorem", "Jackson.undirectedOnline", "Jackson.directedOnline"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

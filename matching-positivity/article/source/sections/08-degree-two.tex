@@ -1,0 +1,89 @@
+\section{Degree two}\label{sec:two}
+
+The assumption $d\ge3$ cannot be dropped, unless one asks for connected graphs. A connected two-regular graph is a cycle; a two-regular bipartite simple graph is a disjoint union of even cycles of length at least four.
+
+\begin{maintheorem}\label{thm:two}
+\textup{(i)} Every cycle satisfies \eqref{eq:VP} and \eqref{eq:SVP}, and every cycle of even length satisfies \eqref{eq:GP}.
+
+\textup{(ii)} In the uniform labelled two-regular bipartite graph with parts of size $n$, connected or not, the probability of \eqref{eq:GP} and the probability of \eqref{eq:VP} both tend to zero as $n\to\infty$. The same holds for the uniform labelled two-regular bipartite graph on $2n$ vertices without given parts.
+\end{maintheorem}
+
+Part (i) is due to Butera, Federbush and Pernici for \eqref{eq:GP} and \eqref{eq:VP}, and for \eqref{eq:SVP} when the length is even \cite[Appendix~A]{BFP1}, \cite[Appendix~B]{BFP2}. So for fixed degree two the conjectures (C1)--(C3), which concern connected or biconnected graphs, are true. Part (ii) shows that connectedness matters there. That disconnected graphs often violate \eqref{eq:GP} was already observed in \cite[Section~III]{BFP1}, with the example of $n$ disjoint hexagons, which violate it for $3\le n\le100$. Here are two smaller examples: for the disjoint union of cycles of lengths $4$ and $12$ the numbers $m_0,\dots,m_8$ are $1,16,104,352,661,680,356,80,4$, and $\exp(\del^8D(0))=0.9706\ldots<1$. For two disjoint cycles of length $4$, $\exp(\del^4U(0))=13824/15625<1$. That \eqref{eq:VP} fails for a proportion of these graphs bounded away from zero was recorded before in \cite{ProbXiv26}; see Section~\ref{ss:earlier}.
+
+\subsection{Cycles}
+For a cycle of length $v$ we have $m_i=\frac v{v-i}\binom{v-i}i$, so
+\[
+ \frac{m_{i+1}}{m_i}=\frac{(v-2i)(v-2i-1)}{(i+1)(v-i-1)} .
+\]
+Up to additive constants, $\del(U-J)(i)$ is $\log(2n-1-i)-\log(2n-1-2i)$ for $v=2n$ and $\log(2n-i)-\log(2n+1-2i)$ for $v=2n+1$. For $\ell\ge1$ the coefficients of $i^\ell$ are positive, because $2/(2n-1)>1/(2n-1)$ and $2/(2n+1)>1/(2n)$. As in Section~\ref{sec:reduction} this gives \eqref{eq:SVP}, hence \eqref{eq:VP}. For $v=2n$ one finds $\del D(i)=-\log\bigl(1-\frac i{2n-1}\bigr)$, whose coefficients are nonnegative; this gives \eqref{eq:GP}. This proves (i).
+
+\subsection{The cycle lengths of a random two-regular bipartite graph}
+Let $2a_1,2a_2,\dots$ be the lengths of the cycles, so that $\sum a_j=n$, and let $c_j$ be the number of cycles of length $2j$. On two given sets of $j\ge2$ vertices there are $j!^2/(2j)$ bipartite cycles of length $2j$; on a given set of $2j$ vertices there are $(2j)!/(4j)$ cycles. Distributing the labels, we see that the law of $(c_j)$ is proportional to
+\begin{equation}\label{eq:ewens}
+ \prod_{j\ge2}\frac{(\theta/j)^{c_j}}{c_j!}\qquad\Bigl(\sum_jjc_j=n\Bigr),
+\end{equation}
+with $\theta=\frac12$ for given parts and $\theta=\frac14$ without given parts. The normalizing constant is $Z_n=[t^n]\,\e^{-\theta t}(1-t)^{-\theta}\sim\e^{-\theta}n^{\theta-1}/\Gamma(\theta)$.
+
+List the $a_j$ in size-biased order: each next one is chosen with probability proportional to its size among those that remain. Then, with zeros appended, in $\ell^1$
+\begin{equation}\label{eq:stick}
+ \Bigl(\frac{a_j}n\Bigr)_{j\ge1}\dto(A_j)_{j\ge1},\qquad A_j=V_j\prod_{b<j}(1-V_b),
+\end{equation}
+where the $V_j$ are independent with density $\theta(1-x)^{\theta-1}$ on $(0,1)$. Indeed $a_1=j$ has probability $\frac{\theta Z_{n-j}}{nZ_n}$, $j\ge2$, and given $a_1=j$ the other parts follow the same model with $n-j$ in place of $n$. The asymptotics of $Z_n$ gives the limiting density of $a_1/n$ on compact subintervals of $(0,1)$; since this density has integral one, $a_1/n$ converges in law. Iterating gives convergence of finitely many coordinates, and since $\prod_{b\le j}(1-V_b)\to0$ almost surely, the convergence holds in $\ell^1$.
+
+\subsection{Limit of the matching numbers near the maximum}
+Given the $A_j$, let $\sigma_j$ be independent uniform signs, $\E_\sigma$ the expectation over them, and
+\[
+ X=\sum_j\sigma_jA_j,\qquad Y=X^2,\qquad F_h=\E_\sigma Y^h\quad(h\ge0).
+\]
+
+\begin{lemma}\label{lem:moment}
+For $h$ in any fixed finite set, jointly,
+\[
+ \frac{m_{n-h}}{m_n\,n^{2h}}\dto\frac{F_h}{(2h)!} .
+\]
+\end{lemma}
+\begin{proof}
+For a cycle of length $2a$, the formula for the matching numbers gives
+\[
+ \frac12\sum_{b=0}^am_{a-b}\,s^{2b}=\cosh\bigl(2a\arsinh(s/2)\bigr),
+\]
+and $m_a=2$. Multiply over the cycles and put $s=t/n$. A product of hyperbolic cosines is the average over signs of the exponential of the signed sum, so
+\[
+ \sum_h\frac{m_{n-h}}{m_n}\Bigl(\frac tn\Bigr)^{2h}=\E_\sigma\exp\Bigl(2n\arsinh\Bigl(\frac t{2n}\Bigr)\sum_j\sigma_j\frac{a_j}n\Bigr).
+\]
+For $t$ in a fixed complex disc the exponent is bounded, and by \eqref{eq:stick} the right side converges in law, as an analytic function of $t$, to $\E_\sigma\e^{tX}=\sum_hF_ht^{2h}/(2h)!$. Extract the coefficients.
+\end{proof}
+
+\begin{lemma}\label{lem:sing}
+Almost surely with respect to the $A_j$: $Y\ge\delta$ for some $\delta>0$ depending on the $A_j$; $Y$ is not constant; and for two copies $Y,Y'$ of $Y$, independent given the $A_j$, the law of $YY'$ is singular with respect to Lebesgue measure.
+\end{lemma}
+\begin{proof}
+Let $r_b=\prod_{j\le b}(1-V_j)$ be the mass of the $A_j$ with $j>b$. As $\E\log(1-V_1)=-1/\theta$, the law of large numbers gives $r_b=\exp(-b/\theta+o(b))$. The set of all values of $X$ over all choices of signs is compact, and it is covered by $2^b$ intervals of length $2r_b$. Since $1/\theta\ge2>\log2$, it has Lebesgue measure zero. The same is true for the set $\mathcal T$ of the signed sums $\sum_{j\ge2}\sigma_jA_j/(1-V_1)$, which depends only on $V_2,V_3,\dots$. A signed sum can vanish only if $V_1/(1-V_1)\in\mathcal T\cup(-\mathcal T)$. As $V_1$ is independent of $\mathcal T$ and has a density, this almost surely does not happen. So the compact set of values of $X$ does not contain $0$, which gives $\delta$. Next, $\Var_\sigma(X^2)=4\sum_{j<k}A_j^2A_k^2>0$. Finally the values of $(XX')^2$ are covered by $4^b$ intervals of length $O(r_b)$, and $1/\theta\ge2>\log4$, so they form a set of measure zero.
+\end{proof}
+
+\subsection{Two impossible moment problems}
+In this subsection $\del$ acts on functions of $h\ge0$. We have $\log\frac{(n-h)!}{n!}=-h\log n+o(1)$ for fixed $h$. Functions that are affine in $h$ do not matter for differences of order at least two. So by Lemma~\ref{lem:moment} the differences of order at least two of $h\mapsto D(n-h)$ converge jointly in law to those of $\log F_h$, and those of $h\mapsto U(n-h)$ to those of $\log(2h)!-\log F_h$. Reversing the variable multiplies a difference of order $k$ by $(-1)^k$ and shifts the point. Put
+\[
+ L_h=\del^2\log F_h,\qquad G_h=\del^2\log(2h)! .
+\]
+If \eqref{eq:GP} held in the limit, then $(-1)^j\del^jL_h\ge0$ for all $j,h\ge0$; if \eqref{eq:VP} held in the limit, the same would be true for $G_h-L_h$. By Hausdorff's theorem, such sequences are exactly the moment sequences of finite positive measures on $[0,1]$. We show that almost surely neither $L_h$ nor $G_h-L_h$ is one.
+
+For finite measures on $[0,1]$ let $\star$ be the multiplicative convolution, that is, the image of the product measure under $(x,y)\mapsto xy$; it multiplies moments. For a finite positive measure $\nu$ let $\exp_\star\nu=\delta_1+\sum_{j\ge1}\nu^{\star j}/j!$. If $\nu$ has moments $s_h$, then $\exp_\star\nu$ has moments $\e^{s_h}$. Let $\mathcal M$ and $\Bnd$ be the measures on $[0,1]$ with moments $F_{h+2}F_h$ and $F_{h+1}^2$. With $Y,Y'$ as in Lemma~\ref{lem:sing}, for Borel sets $E$,
+\begin{equation}\label{eq:sing}
+ (\mathcal M-\Bnd)(E)=\tfrac12\E_\sigma\bigl[(Y-Y')^2\,\ind_{\{YY'\in E\}}\bigr].
+\end{equation}
+By Lemma~\ref{lem:sing}, $\mathcal M-\Bnd$ is a nonzero positive measure, singular with respect to Lebesgue measure, and $\mathcal M$, $\Bnd$ are supported in $[\delta^2,1]$.
+
+\emph{Graph positivity.} Suppose that $L_h$ is the moment sequence of $\nu\ge0$. Since $\e^{L_h}=F_{h+2}F_h/F_{h+1}^2$, we get $\mathcal M=\Bnd\star\exp_\star\nu$. If $\nu$ gave mass to $[0,1)$, the powers $\nu^{\star j}$ would give $\Bnd\star\exp_\star\nu$ mass arbitrarily close to zero, contrary to $\mathcal M([0,\delta^2))=0$. So $\nu$ is concentrated at $1$ and $L_h=L_0$ for all $h$. Now $L_0=\log(F_2F_0/F_1^2)>0$ because $Y$ is not constant, so $\log F_h$ grows quadratically in $h$. This contradicts $h\log\delta\le\log F_h\le0$.
+
+\emph{Virial positivity.} We have $G_h=\log\frac{2h+4}{2h+2}+\log\frac{2h+3}{2h+1}$, and for $a\in\{1,2\}$
+\[
+ \log\frac{2h+a+2}{2h+a}=\int_0^1t^h\,t^{a/2-1}\,\frac{1-t}{-\log t}\,\dif t .
+\]
+So $G_h$ is the moment sequence of a finite positive measure $\gamma$ with a density. Suppose that $G_h-L_h$ is the moment sequence of $\nu\ge0$. Then
+\[
+ \mathcal M\star\exp_\star\nu=\Bnd\star\exp_\star\gamma .
+\]
+The left side is at least $\mathcal M$. The right side is $\Bnd$ plus a measure with a density, because $\Bnd$ has no mass at $0$. So $\mathcal M-\Bnd$ is dominated by a measure with a density, contrary to \eqref{eq:sing} and the singularity just stated.
+
+\emph{Conclusion.} For each finite list of pairs $(j,h)$, the corresponding inequalities define a closed condition on finitely many differences. So the upper limit of the probability that \eqref{eq:GP} holds is at most the probability that the limit satisfies the inequalities in the list. When the list increases to all pairs, this probability tends to that of an event which we have shown to have probability zero. The same argument applies to \eqref{eq:VP}. This proves Theorem~\ref{thm:two}. \qed

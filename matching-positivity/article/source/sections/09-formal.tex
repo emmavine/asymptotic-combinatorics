@@ -1,0 +1,28 @@
+\section{Formal verification}\label{sec:formal}
+
+The following statements have been proved in Lean~4 with the library Mathlib (version \leanversion{} of both), without any hypothesis, for every fixed $d\ge3$ and $n\to\infty$:
+\begin{itemize}
+\item[(a)] among the connected $d$-regular bipartite graphs on $2n$ labelled vertices, the proportion of those which violate \eqref{eq:GP} tends to zero; this is (C1) for labelled graphs and $d\ge3$;
+\item[(b)] in the same class, the proportion of the graphs which violate \eqref{eq:VP} or \eqref{eq:SVP} tends to zero; this is only the bipartite part of (C2) and (C3), for fixed degree and labelled graphs;
+\item[(c)] Theorem~\ref{thm:bip}, with its strict inequalities.
+\end{itemize}
+In all three, that $m_i>0$ for all $i\le n$ is part of the property, so that every logarithm is defined, and all orders and all positions are treated at once. The source \cite{BFP2} speaks of biconnected graphs. For regular bipartite graphs of degree at least two this is the same as connected, as shown in the proof of Lemma~\ref{lem:conn}; this equivalence is not part of the formal proof.
+
+The development is available at
+\begin{center}
+\leanrepository.
+\end{center}
+{\sloppy The file to read is \leanfilestatement. It imports only Mathlib. It defines the matching numbers, the functions $D$, $U$ and $U-J$, the three properties and the classes of graphs, and it states (a), (b) and (c) as the theorems \leangraph, \leanvirial{} and \leanparts. Their proofs are left open in this file, and are given under the same names through \leanfilesolution. The script \leanfilecheck{} builds the project and checks that the statements are the same in both places and that the proofs depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. As a check of the definitions, Lean also computes the matching numbers of $K_4$ and of a cycle of length four, and proves that \eqref{eq:GP} fails for a graph without edges and that the class in (a) and (b) is not empty for large $n$, so that the proportions are not quotients by zero (file \leanfilesanity).\par}
+
+The formal proof has the plan of Section~\ref{ss:idea}: the gain of the means, the orthogonal decomposition with its uniform exponential decay, and short cycles. Its last part is different. Theorem~\ref{thm:process} is replaced by a weaker statement, which suffices here: there is $R>1$ such that, for every $\varepsilon>0$, there is $K$ with $\norm{\Newt\log W_n}_R\le K$ with probability at least $1-\varepsilon$ for all large $n$. It is obtained by comparing $W_n$ in mean square with a truncated product over the short cycles, using exact averages of cycle counts with a planted matching and a transfer matrix. There is no convergence in law and no Poisson variable. So the intermediate statements of Section~\ref{sec:limit} have not been checked as they are written.
+
+The following have \emph{not} been formally verified:
+\begin{itemize}
+\item Theorem~\ref{thm:ord}, and with it (C2) and (C3) for graphs that are not bipartite (Section~\ref{sec:ord});
+\item Theorem~\ref{thm:factor} on the optimal exponent, and Theorem~\ref{thm:process} on the limit law;
+\item Theorem~\ref{thm:two}, that is, everything about degree two, for connected graphs or not;
+\item the part of Proposition~\ref{prop:models} on isomorphism classes, with Lemma~\ref{lem:aut}, and the statements for labelled graphs without given parts when connectedness is not required;
+\item the examples and the numerical observations.
+\end{itemize}
+
+A reader who wants to rely on the formalization has to check that \leanfilestatement{} expresses the statements above, and has to trust the kernel of Lean. The formalization does not certify this text.

@@ -1,0 +1,97 @@
+\section{From paths to a tour}\label{sec:completion}
+
+This section contains the two joining steps. They concern the number of new edges only; costs come in Section~\ref{sec:cost}.
+
+\subsection{Step 1: a permutation with few cycles}
+Let $n$ vertices be covered by $m\ge1$ disjoint paths, some of which may be single vertices. Orient each path. The arcs $u\to v$ of the paths form a \emph{partial permutation} $P$ with $n-m$ arcs. It is convenient to see an arc $u\to v$ as the position in row $u$ and column $v$ of an $n\times n$ array. A row is free if no arc of $P$ leaves the corresponding vertex, and a column is free if no arc enters it; there are $m$ free rows and $m$ free columns.
+
+Independently of $P$, fill an $n\times n$ array with independent identically distributed continuous variables, \emph{including the diagonal}. Let $J$ be the set of positions that are among the $k$ smallest of their row or among the $k$ smallest of their column.
+
+\begin{lemma}\label{lem:augment}
+For every $D>0$ there are $k$ and $C$ such that, for all $P$ as above, the following holds with probability at least $1-Cn^{-D}$. There is a permutation contained in $P\cup J$ that omits at most $Cm\log(\e n/m)$ arcs of $P$. Moreover, if $\sigma$ is chosen uniformly at random among the permutations contained in $P\cup J$ that retain as many arcs of $P$ as possible, then $\sigma$ has at most $C\log n$ cycles.
+\end{lemma}
+\begin{proof}
+\emph{Expansion.} Let $\rho=1/100$. We claim that for $k$ large enough, with probability $1-O(n^{-D})$,
+\begin{enumerate}
+\item[(i)] every set of $j\le\rho n$ rows meets $J$ in at least $4j$ columns, and the same with rows and columns exchanged;
+\item[(ii)] if $R$ is a set of rows and $S$ a set of columns, both of size at least $\rho n$, then $J$ contains a position in $R\times S$.
+\end{enumerate}
+The $k$ smallest entries of the rows are independent uniform $k$-subsets of the columns. So the probability that (i) fails is at most
+\[
+   2\sum_{1\le j\le\rho n}\binom nj\binom n{4j}\Bigl(\frac{4j}n\Bigr)^{kj}.
+\]
+The term of index $j$ is at most $2\bigl(C_k(j/n)^{k-5}\bigr)^j$ with $C_k=\e^5\,4^{k-4}$. For $j\le\sqrt n$ this is at most $2(C_kn^{-(k-5)/2})^j$, and the sum of these terms is $O(n^{-D})$ if $k>2D+5$. For $\sqrt n\le j\le\rho n$ we have $C_k(j/n)^{k-5}\le4\e^5(4\rho)^{k-5}\le1/2$ for $k$ large, and the sum is exponentially small in $\sqrt n$. The probability that (ii) fails is at most $4^n(1-\rho)^{k\rho n}$, which is exponentially small for $k$ large.
+
+\emph{Existence.} Consider a partial permutation in $P\cup J$ with $t\ge1$ free rows, hence $t$ free columns. Direct the positions of $J$ from rows to columns, and the arcs of the partial permutation from columns to rows. Start from the free rows. If a set of $j\le\rho n$ rows has been reached and no free column is adjacent to it, then its at least $4j$ neighbouring columns are all occupied, and lead back to $4j$ different rows. So the number of rows reached is multiplied by at least four every two steps, until it exceeds $\rho n$ or a free column is reached. Do the same backwards from the free columns. By (ii) the two searches meet. A shortest directed path from a free row to a free column has length $O(\log(\e n/t))$. It is an alternating path: if it used in the forward direction a position that is already an arc of the partial permutation, the next step would return to the row just left. Exchanging the arcs along this path reduces the number of free rows by one, and loses at most $O(\log(\e n/t))$ arcs of $P$. Start from $P$ and do this for $t=m,m-1,\dots,1$. The total number of lost arcs is at most
+\[
+   C\sum_{t=1}^m\log\frac{\e n}t\le C'm\log\frac{\e n}m .
+\]
+
+\emph{Symmetry.} Let $\sigma$ be chosen as in the lemma. Condition on its existence and on the set $S$ of the arcs of $P$ that it omits; let $t=|S|$. The arcs of $\sigma$ outside $P$, which we call new, form a bijection from the $m$ free rows and the $t$ rows of $S$ to the $m$ free columns and the $t$ columns of $S$. Regard each arc $u\to v$ of $S$ as one label, which is entered through its column $v$ and left through its row $u$. Following the new arcs from the $m$ free rows, we get $m$ lists: each starts at a free row, visits some labels, and ends at a free column (Figure~\ref{fig:lists}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[lab/.style={draw,rounded corners=2pt,minimum width=9mm,minimum height=5.5mm,font=\small},fr/.style={circle,draw,inner sep=1.6pt,font=\small},>={Stealth}]
+\foreach \y/\i/\n in {0/1/3,-0.95/2/1,-1.9/3/0}{
+  \node[fr] (r\i) at (0,\y) {$r_{\i}$};
+}
+\node[lab] (a) at (2,0) {$\ell_4$};\node[lab] (b) at (4,0) {$\ell_1$};\node[lab] (c) at (6,0) {$\ell_3$};
+\node[lab] (e) at (2,-0.95) {$\ell_2$};
+\node[fr] (c1) at (8,0) {$c_2$};\node[fr] (c2) at (4,-0.95) {$c_3$};\node[fr] (c3) at (2,-1.9) {$c_1$};
+\draw[->] (r1)--(a);\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(c1);
+\draw[->] (r2)--(e);\draw[->] (e)--(c2);\draw[->] (r3)--(c3);
+\end{tikzpicture}
+\caption{The new arcs form lists. Here $m=3$ and $t=4$. The free rows are $r_i$, the free columns $c_i$, and the labels $\ell_i$ are the omitted arcs of $P$. Given the lengths of the lists, the order of the labels and the order of the final columns are uniform and independent.}\label{fig:lists}
+\end{figure}
+
+Every label occurs in one of the lists. Otherwise some labels would form a separate cycle of new arcs, and replacing these new arcs by the corresponding arcs of $S$ would give a permutation in $P\cup J$ retaining more arcs of $P$.
+
+Condition also on the number of labels in the list that starts at $r$, for each free row $r$. We claim that the arrangement of the $t$ labels in the available places and the assignment of the $m$ free columns to the ends of the lists are independent and uniform. Indeed, take any permutation of the labels and apply it to the rows and to the columns of $S$ simultaneously; take also any permutation of the free columns. The free rows stay fixed. These are permutations of the rows and columns of the array. They preserve the law of the array, the set $P$, the set $S$, the number of labels in the list of each free row, and the rule by which $\sigma$ is chosen. They act transitively on the possible arrangements, which are therefore equally likely. This is where we need the array to be filled also on the diagonal: otherwise the forbidden positions would destroy the symmetry.
+
+\emph{Counting cycles.} Identify now row $v$ and column $v$ with the vertex $v$. The arcs of $P\setminus S$ form disjoint paths. Add the new arcs one after the other, in the order of the lists. When we add the arc leaving a row $u$, the vertex $u$ is known and is the end of one of the current paths. The arc goes to the column of a label, or to a free column, chosen uniformly among the $a$ columns of this kind not yet used. A cycle is closed (possibly a loop) only if this column is the beginning of the path that ends in $u$. So a cycle is closed with conditional probability at most $1/a$. Here $a$ runs over $t,t-1,\dots,1$ for the labels and $m,m-1,\dots,1$ for the free columns. Let $\kappa$ be the number of cycles of $\sigma$. Each cycle is closed exactly once, since $P\setminus S$ has none. Hence
+\[
+   \E\bigl[\e^{\kappa}\,\big|\,S,\text{ lengths, existence}\bigr]\le\prod_{a=1}^t\Bigl(1+\frac{\e-1}a\Bigr)\prod_{a=1}^m\Bigl(1+\frac{\e-1}a\Bigr)\le(\e n)^{2(\e-1)} .
+\]
+Markov's inequality gives $\kappa\le C\log n$ with probability $1-O(n^{-D})$.
+\end{proof}
+
+\subsection{Step 2: merging the cycles}
+Write $G(n,p)$ for the random graph on the $n$ vertices whose edges are present independently with probability $p$.
+
+\begin{lemma}\label{lem:rotate}
+Let $C,D>0$. There are $B$ and $C'$ with the following property. Let a permutation of the $n$ vertices with at most $C\log n$ cycles be given, and consider its cycles without orientation, a cycle of length one being a single vertex and a cycle of length two a doubled edge. Let $J_0,J_1,\dots,J_l$, with $l=\lceil C\log n\rceil$, be independent copies of $G(n,B\log n/n)$, independent of the permutation. With probability at least $1-C'n^{-D}$ there is a tour of the $n$ vertices consisting of edges of these cycles and at most $C'\log^2n$ edges of the graphs $J_i$.
+\end{lemma}
+\begin{proof}
+Let $\rho=1/100$ and $p=B\log n/n$. For $B$ large, with probability $1-O(n^{-D})$ the graph $J_0$ is connected and every set of $j\le\rho n$ vertices has at least $10j$ neighbours outside it. The second property fails with probability at most
+\[
+   \sum_{1\le j\le\rho n}\binom nj\binom n{10j}(1-p)^{j(n-11j)},
+\]
+and it excludes components of at most $\rho n$ vertices. A cut between larger parts without edges has probability at most $\sum_{\rho n\le j\le n/2}\binom nj(1-p)^{j(n-j)}$. We assume from now on that $J_0$ has these two properties.
+
+\emph{Extension.} Open one of the cycles into a path by removing an edge (nothing is removed from a single vertex, and one of the two copies from a doubled edge). At every moment we shall have a path $Q$ covering the vertices of some of the cycles, while the other cycles are intact. If an end of $Q$ is adjacent in $J_0$ to a vertex of an intact cycle, open this cycle at this vertex and append it to $Q$. If $Q$ is a single vertex and $n>1$, this is possible because $J_0$ is connected.
+
+\emph{Rotation.} Suppose that no extension is possible. Let $Q$ have the ends $a$ and $x$, and let $xy$ be an edge of $J_0$ with $y\ne a$ an inner vertex of $Q$. Add this edge, and remove the edge $yy^+$, where $y^+$ is the vertex following $y$ on the way from $a$ to $x$. This gives a path with the same vertices and the ends $a$ and $y^+$ (Figure~\ref{fig:rotation}). This operation, and the argument below, go back to P\'osa; see~\cite{Fri19}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[vtx/.style={circle,fill=black,inner sep=1.3pt},every node/.style={font=\small}]
+\foreach \i in {0,...,8} \node[vtx] (p\i) at (\i*1.05,0) {};
+\draw[thick] (p0)--(p1)--(p2)--(p3); \draw[thick,densely dotted] (p3)--(p4); \draw[thick] (p4)--(p5)--(p6)--(p7)--(p8);
+\draw[thick] (p3) to[bend left=32] (p8);
+\node[below=3pt] at (p0) {$a$}; \node[below=3pt] at (p3) {$y$}; \node[below=2pt] at (p4) {$y^+$}; \node[below=3pt] at (p8) {$x$};
+\end{tikzpicture}
+\caption{A rotation. The dotted edge is removed, and $y^+$ becomes the new end.}\label{fig:rotation}
+\end{figure}
+
+Fix $a$ and the path $Q_0$ at the beginning of the search. Let $R_i$ be the set of ends other than $a$ that can be reached by at most $i$ rotations, and suppose that no extension is possible at any of these ends. We claim that
+\begin{equation}\label{eq:posa}
+   N_{J_0}(R_i)\subseteq\{a\}\cup R_i\cup N_{Q_0}(R_{i+1}),
+\end{equation}
+where $N$ denotes the set of neighbours. Let $y\ne a$ be adjacent in $J_0$ to $x\in R_i$, and let $Q$ be a path with ends $a,x$ obtained by at most $i$ rotations. By assumption $y$ lies on $Q$; let $y^+$ be the next vertex. If $yy^+$ is an edge of $Q_0$, then $y^+\in R_{i+1}$, by a rotation or because $y^+=x$. So $y\in N_{Q_0}(R_{i+1})$. If $yy^+$ is not an edge of $Q_0$, then either $y$ was the second end of $Q_0$, and $y\in R_0$, or $y$ has lost one of its two edges of $Q_0$. In the first rotation where this happened, one of the two ends of the removed edge became an end of the path. If it was $y$, then $y\in R_i$. If it was the other one, then $y$ is a neighbour in $Q_0$ of an element of $R_i$. This proves~\eqref{eq:posa}.
+
+A set $R$ has at most $2|R|$ neighbours in the path $Q_0$. So if $|R_i|=j\le\rho n$, then~\eqref{eq:posa} and the expansion of $J_0$ give $10j\le1+2|R_{i+1}|$, hence $|R_{i+1}|\ge4j$. After $O(\log n)$ rotations we have therefore either an extension or at least $\rho n$ possible ends.
+
+\emph{Closing.} In the second case, for each of these ends $x$ take a path with ends $a$ and $x$, keep $x$ fixed and repeat the search from the other end. If there is no extension, we obtain at least $\rho^2n^2/2$ pairs of vertices that are the two ends of a path with the same vertex set as $Q$, each obtained by $O(\log n)$ rotations. Take a graph $J_i$ that has not been used. With probability at least $1-\exp(-p\rho^2n^2/2)$ it contains one of these pairs, and we can close the path into a cycle; it has at least three vertices. If this cycle contains all vertices, it is the tour. Otherwise some edge of $J_0$ joins it to an intact cycle, because $J_0$ is connected. Open both cycles at the ends of this edge and join them into a path.
+
+Each extension and each closing absorbs at least one intact cycle or completes the tour. So there are at most $1+C\log n$ stages, each with $O(\log n)$ new edges, and at most one new graph $J_i$ is used for each closing. There are at most $C\log n$ closings: at the start one cycle is opened, each closing except the last absorbs another. This proves the lemma.
+\end{proof}

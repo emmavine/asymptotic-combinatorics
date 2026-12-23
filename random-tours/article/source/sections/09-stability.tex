@@ -1,0 +1,78 @@
+\section{Essential uniqueness in finite graphs}\label{sec:stability}
+
+We prove Theorem~\ref{thm:stab}. The plan is as follows. With overwhelming probability the costs on $G$ look locally like the tree $\tree$. If the theorem failed, we could choose realizations of the costs that look like $\tree$ and carry two very different almost optimal sets. In the limit these would give two different optimal $r$-factors on $\tree$, against Proposition~\ref{prop:treeopt}.
+
+\subsection{Empirical local convergence}
+Fix a cutoff $t>0$ and call an edge open if $W_e\le t$. Let $\psi$ be a bounded function of the open edges, with their costs, within a fixed distance $R$ of a vertex. Suppose that $\psi$ is almost surely continuous for the tree $\tree$ restricted to costs at most $t$. Let $\psi_v$ be its value at the vertex $v$ of $G$, and $\psi_\infty$ the expected value at the root of $\tree$.
+
+\begin{lemma}\label{lem:empirical}
+For every $\eta>0$ there are $c>0$ and $d_0$ such that for all $d\ge d_0$ and all simple $d$-regular graphs on $N$ vertices
+\[
+   \PP\Bigl(\Bigl|\frac1N\sum_v\psi_v-\psi_\infty\Bigr|>\eta\Bigr)\le\e^{-cN}.
+\]
+The same holds if $\psi_v$ is the number of open edges at $v$.
+\end{lemma}
+\begin{proof}
+The local limit in the proof of Proposition~\ref{prop:local} shows that the \emph{expectation} of the average converges to $\psi_\infty$, uniformly in $G$. For the number of open edges this is clear. We have to prove concentration. The bounded differences inequality cannot be applied directly, since one vertex may have many open edges.
+
+\emph{Truncation.} Orient every edge of $G$, away from the vertex to which its cost is assigned; the assignment is arbitrary but fixed. Let $b$ be a large integer. First, every vertex with more than $b$ outgoing open edges erases all its outgoing open edges. Then every vertex with more than $b$ incoming edges among the remaining ones erases all of these. In the retained graph all degrees are at most $2b$.
+
+Changing the costs assigned to one vertex $v$ changes at most $2b$ of the edges kept after the first stage (we count an edge whose cost has changed as changed). These lead to at most $2b$ vertices, at each of which at most $2b$ retained edges change at the second stage. So $O(b^2)$ retained edges change. As the retained degrees are at most $2b$, the retained neighbourhoods of radius $R$ change for at most $C_{b,R}$ vertices. The average of $\psi$ computed in the retained graph therefore satisfies a bounded differences inequality with constants $C/N$, and deviates from its mean by more than $\eta$ with probability at most $2\e^{-cN}$, where $c$ depends on $b,R,\psi,\eta$.
+
+\emph{Few edges are erased.} Let $D^+_v$ and $D_v^-$ be the numbers of outgoing and incoming open edges at $v$ before truncation. The variables $(D_v^+)_v$ are independent, and so are the variables $(D_v^-)_v$. The number $E$ of erased edges satisfies
+\[
+   E\le\sum_vD_v^+\ind_{\{D_v^+>b\}}+\sum_vD_v^-\ind_{\{D_v^->b\}} .
+\]
+Each $D_v^\pm$ is a sum of independent indicators with bounded total mean, so $\E\e^{2D_v^\pm}\le C_t$. Hence
+\[
+   \E\exp\bigl(D_v^\pm\ind_{\{D_v^\pm>b\}}\bigr)\le1+\E\bigl[\e^{D_v^\pm};D_v^\pm>b\bigr]\le1+C_t\e^{-b}.
+\]
+The inequality $y\le\e^y-1$ also gives $\E E\le2C_t\e^{-b}N$. Let $\xi>0$. By Markov's inequality each of the two sums exceeds $\xi N(2b)^{-R-1}$ with probability at most
+\[
+   \exp\bigl(-\xi N(2b)^{-R-1}+C_t\e^{-b}N\bigr),
+\]
+which is exponentially small in $N$ if $b$ is large, depending on $\xi$, $R$ and $t$.
+
+\emph{Comparison.} Suppose that the neighbourhood of radius $R$ of $v$ changes by truncation. Take a shortest open path from $v$ to an end of an erased edge. It has length at most $R$, and all its edges are retained. So each erased edge affects at most $C(2b)^R$ vertices, and the two averages of $\psi$ differ by at most $C\lVert\psi\rVert_\infty(2b)^RE/N\le C\xi$, except with exponentially small probability. The expectations of the two averages differ by at most $C\lVert\psi\rVert_\infty(2b)^R\,\E E/N\le C_t\lVert\psi\rVert_\infty(2b)^R\e^{-b}$, which is as small as we like for $b$ large. For the number of open edges, the sum over the vertices changes by $2E$, and its expectation by $2\E E\le4C_t\e^{-b}N$. As $\xi$ is arbitrary, the lemma follows.
+\end{proof}
+
+\subsection{The two properties of near-optimal sets}
+We prove~\eqref{eq:aeu} and~\eqref{eq:marks}. Suppose that they fail for some $\eps$ and $\varphi$. Then there are $u_k\to0$, $c_k\to0$, degrees $d_k\to\infty$ and $d_k$-regular graphs $G_k$ on $N_k$ vertices such that, with probability greater than $\e^{-c_kN_k}$, some $M,M'\in\near_{u_k}$ violate~\eqref{eq:aeu} or $M=M'\in\near_{u_k}$ violates~\eqref{eq:marks}.
+
+\emph{Choice of the costs.} Consider all integer cutoffs $t$ and radii $R$, and for each of them a countable family of functions $\psi$ that determines convergence in law of the neighbourhoods, together with the number of open edges. Lemma~\ref{lem:empirical} applies to each finite part of this list and each precision, with an exponentially small probability of failure, whereas $c_k\to0$. So after passing to a subsequence there are, for each $k$, \emph{fixed} costs on $G_k$ which have a violating pair $M_k,M_k'\in\near_{u_k}$, and for which all the averages converge to their values for $\tree$.
+
+\emph{The limit.} Choose a uniformly random vertex of $G_k$ as root, and mark the edges of $M_k$ and $M_k'$. For fixed $t$ and $R$ the neighbourhood of the root in the graph of open edges has tight size, its costs lie in $[0,t]$, and the marks take four values. So along a subsequence these marked neighbourhoods converge in law for all $t$ and $R$, to the tree $\tree$ with two random sets $M,M'$ of marked edges. (Almost surely no edge of $\tree$ has cost exactly $t$.)
+
+\emph{$M$ is an $r$-factor of cost at most $2\bet$.} Every vertex has degree at most $r$ in $M$. At most $(\bet+u_k)N_k/t$ edges of $M_k$ cost more than $t$. So in $G_k$, where the root is uniform, the expected number of edges of $M_k$ of cost at most $t$ at the root is at least
+\[
+   r-2u_k-\frac{2(\bet+u_k)}t .
+\]
+Let $k\to\infty$ and then $t\to\infty$: the root has degree $r$ in $M$ almost surely. The expected cost of the edges of $M$ at the root is at most $2\bet$, by the same passage to the limit with costs truncated at $t$.
+
+\emph{$M$ is invariant.} For a uniformly random root in a finite graph, \eqref{eq:reversal} is trivial, since both sides are averages over all ordered pairs of adjacent vertices. The numbers of open edges at the root converge in law and in mean for each $t$, so they are uniformly integrable. Therefore~\eqref{eq:reversal} passes to the limit for bounded continuous functions $\Phi$ of a neighbourhood that vanish for edges of cost more than $t$, and then extends to all nonnegative measurable $\Phi$ by a monotone class argument and $t\to\infty$. It follows also that every vertex, not only the root, has degree $r$ in $M$. The same holds for $M'$.
+
+\emph{Contradiction.} By Proposition~\ref{prop:treeopt} $M=M'=M_0$ almost surely. Now $|M_k\triangle M'_k|/N_k$ is half the expected degree of the root in $M_k\triangle M_k'$. The part due to edges of cost at most $t$ tends to zero, and the other part is at most $2(\bet+u_k)/t$. So $|M_k\triangle M_k'|/N_k\to0$. In the same way
+\[
+   \frac1{N_k}\sum_{e\in M_k}\varphi(W_e)\longrightarrow\frac12\,\E\sum_{u\sim o,\ ou\in M_0}\varphi(w_{ou})=\frac12\int_0^\infty\varphi(w)\,\PP(X_1+X_2>w)\,\nus(\dif w),
+\]
+where the last step is~\eqref{eq:mecke}. For large $k$ there is no violation, a contradiction.
+
+\subsection{The number of near-optimal sets}
+It remains to bound $|\near_u|$. Let $\tau>0$. As $F(x)\le Cx^s$ for all $x\ge0$, we have $\PP(W_e\le x)\le Cx^s/d$ and
+\[
+   \E\e^{-\tau W_e}=\int_0^\infty\tau\e^{-\tau x}\,\PP(W_e\le x)\,\dif x\le\frac{C_\tau}d .
+\]
+There are $dN/2$ edges, and $\E\e^{Y}\le\exp((\e-1)\E Y)$ for a variable $Y$ with values in $[0,1]$. So Markov's inequality gives, with a larger $C_\tau$,
+\begin{equation}\label{eq:partition}
+   \sum_e\e^{-\tau W_e}\le C_\tau N\qquad\text{except with probability at most }\e^{-N}.
+\end{equation}
+
+Let $0<\delta<1/2$, and let $u\le1$ be such that~\eqref{eq:aeu} holds for $\near_u$ with $\delta$ in place of $\eps$, up to an exponentially small probability. If $\near_u$ is not empty, fix a member $M_1$. Every other member is obtained from $M_1$ by deleting at most $\delta N$ edges and adding a set $S$ of at most $\delta N$ edges with $W(S)\le(\bet+1)N$. For $0<z<1$ the number of possible sets $S$ is at most
+\[
+   \sum_Sz^{|S|-\delta N}\,\e^{\tau(\bet+1)N-\tau W(S)}\le z^{-\delta N}\,\e^{\tau(\bet+1)N}\prod_e\bigl(1+z\e^{-\tau W_e}\bigr).
+\]
+With~\eqref{eq:partition} we obtain
+\[
+   \log|\near_u|\le\log\sum_{j\le\delta N}\binom{\lfloor rN/2\rfloor}j+\delta N\log\frac1z+\tau(\bet+1)N+zC_\tau N .
+\]
+Choose first $\tau$ small, then $z$, then $\delta$, and finally $u$. The right side is then at most $\eps N$. This completes the proof of Theorem~\ref{thm:stab}.\qed

@@ -1,0 +1,107 @@
+\section{Admissibility}\label{sec:admissible}
+
+\subsection{Small sets}
+We embed $G(P)$ in a hypercube. Fix a labelling of $P$ by $1,\dots,n$, and associate to a linear extension the set of the pairs of
+labels $u<v$ such that $v$ comes before $u$. This map from $\Omega$ to the set of subsets of a set with $\binom n2$ elements is
+injective, because the set of inversions determines the order. The exchange of two consecutive elements changes the relative order of exactly one pair. So $G(P)$ is isomorphic to a subgraph
+of the hypercube of dimension $\binom n2$.
+
+\begin{lemma}\label{lem:degen}
+Let $R$ be a nonempty finite set of vertices of a hypercube. Some vertex of $R$ has at most $\log_2\abs R$ neighbours in $R$. The same holds for a nonempty
+set $R$ of vertices of $G(P)$. In particular $N\ge2^{\min\delta}$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $\abs R$. The case $\abs R=1$ is clear. If $\abs R\ge2$, there is a coordinate that is not constant on
+$R$. It cuts $R$ into two nonempty parts, one of which, $R'$, has at most $\abs R/2$ elements. By induction some $v\in R'$ has at most
+$\log_2\abs R-1$ neighbours in $R'$, and it has at most one neighbour in $R\setminus R'$. The second assertion follows from the embedding, and
+the third from the second with $R=\Omega$.
+\end{proof}
+
+\begin{lemma}\label{lem:norm}
+Let $\omega$ be a symmetric nonnegative matrix on $\Omega$ which vanishes outside the edges of $G(P)$, with entries at most $\mu>0$
+and row sums at most $1$. If $S,T\subseteq\Omega$ and $\abs S+\abs T\le Q$ with $Q\ge2$, then
+\[
+\norm{\omega_{S,T}}\le4\sqrt{\mu\log_2Q}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $U=S\cup T$ and $q=\log_2Q\ge1$. By Lemma~\ref{lem:degen} we can remove the vertices of $U$ one at a time, in such a way that each
+has at most $q$ neighbours among those that remain. Orient each edge of $G(P)$ inside $U$ from the vertex removed first to
+the other one. All out-degrees are at most $q$. So for $h\colon U\to[0,\infty)$ and $\lambda=(\mu q)^{-1/2}$,
+\[
+\sum_{x,y\in U}\omega_{xy}h(x)h(y)=\sum_{x\to y}2\omega_{xy}h(x)h(y)\le\sum_{x\to y}\omega_{xy}\bigl(\lambda h(x)^2+\lambda^{-1}h(y)^2\bigr)
+\le(\lambda\mu q+\lambda^{-1})\norm h^2 ,
+\]
+and the last expression is $2\sqrt{\mu q}\,\norm h^2$. Now let $f$ and $g$ be unit vectors supported on $S$ and $T$, and $h=(f^2+g^2)^{1/2}$. Then
+$\norm h^2=2$ and $\abs f,\abs g\le h$, so $\abs{\ip f{\omega g}}\le4\sqrt{\mu q}$.
+\end{proof}
+
+\subsection{Balanced posets}
+
+\begin{proposition}\label{prop:bal}
+Let $0<a<1$. There are $n_2$ and a function $\nloc$, which depend only on $a$, such that the following holds. Let $P$ be a balanced poset with
+$n\ge n_2$ elements and $\delta\ge n^a$. Then the matrix $W=\omega$ of Proposition~\ref{prop:weights} with $b=0$ is admissible at
+scale $n$ for the parameters $\alpha=a/3$, $B=6$, $D=8$ and $\nloc$.
+\end{proposition}
+
+\begin{proof}
+The function $b=0$ is allowed since $\sum_x\chi(x)=0$. Take $n_2\ge2$ such that \eqref{eq:range} holds for $n\ge n_2$. The matrix $W$ is
+symmetric, nonnegative, with row sums $1$ and zero diagonal, and $N\le n!\le e^{n^2}$. This is \ref{H1}. The two classes are
+$\{\chi=1\}$ and $\{\chi=-1\}$; they have the same size and every edge goes from one to the other, so \ref{H2} holds with $r=2$. By \eqref{eq:energy} and $n^{-3}\le\frac12$,
+\[
+n^{-6}\sum_x(F(x)-c)^2\le\frac12\sum_{x,y}W_{xy}(F(x)-F(y))^2,
+\]
+and Lemma~\ref{lem:two} gives \ref{H3} with $B=6$. By \eqref{eq:range} the nonzero entries are at least $1/(2n)\ge n^{-8}$, which is \ref{H4}. Finally, let $\abs S,\abs T\le n^K$. By
+Lemma~\ref{lem:norm} with $\mu=2n^{-a}$ and $Q=2n^K$,
+\begin{equation}\label{eq:locbal}
+\norm{W_{S,T}}\le4\sqrt{2n^{-a}\log_2(2n^K)} ,
+\end{equation}
+and this is at most $n^{-a/3}$ when $n$ is larger than some $\nloc(K)$, which depends only on $a$ and $K$. This is \ref{H5}.
+\end{proof}
+
+\subsection{Posets with gap one}
+Let now $\gap(P)=1$. We choose $\chi$ such that $\sum_x\chi(x)=1$. Suppose that $\delta\ge n^a$ and that $n$ is large. By Lemma~\ref{lem:degen}, $N\ge2^{n^a}$. The class
+$\{\chi=1\}$ has $(N+1)/2$ elements, and this is at least $n^7$. Choose a set $Z$ of $n^7$ elements of this class, and let
+$b=n^{-7}\1_Z$. Then
+\[
+0\le b\le n^{-7},\qquad\sum_xb(x)=1,\qquad\sum_x\chi(x)(1-b(x))=1-1=0 .
+\]
+So Proposition~\ref{prop:weights} applies and gives weights $\omega$ with vertex sums $1-b$. Let $\Omega^*=\Omega\cup\{*\}$, where $*$ is a new element, and
+let $W^*$ be the symmetric matrix on $\Omega^*$ with
+\[
+W^*_{xy}=\omega_{xy}\ \ (x,y\in\Omega),\qquad W^*_{x*}=W^*_{*x}=b(x)\ \ (x\in\Omega),\qquad W^*_{**}=0.
+\]
+
+\begin{proposition}\label{prop:one}
+Let $0<a<1$. There are $n_3$ and a function $\nloc$, which depend only on $a$, such that the matrix $W^*$ is admissible at scale $n$ for the parameters
+$\alpha=a/3$, $B=6$, $D=8$ and $\nloc$, for every poset $P$ with $\gap(P)=1$, $n\ge n_3$ elements and $\delta\ge n^a$.
+\end{proposition}
+
+\begin{proof}
+The row of $x\in\Omega$ has sum $1-b(x)+b(x)=1$ and the row of $*$ has sum $\sum_xb(x)=1$. Also $\log(N+1)\le n^2+1\le n^8$. This gives \ref{H1}. Put $*$ in the class
+$\{\chi=-1\}$. Since $b$ vanishes on $\{\chi=-1\}$, the matrix $W^*$ vanishes on pairs of the same class, and the two classes have the same size by
+Lemma~\ref{lem:two}. This is \ref{H2}. The nonzero entries are at least $\min(1/(2n),n^{-7})\ge n^{-8}$, which is \ref{H4}.
+
+For \ref{H3} let $F\colon\Omega^*\to\R$, let $c$ be the mean of $F$ on $\Omega$, and
+\[
+V=\sum_{x\in\Omega}(F(x)-c)^2,\quad E=\sum_{x,y\in\Omega}\omega_{xy}(F(x)-F(y))^2,\quad U=\sum_{y\in\Omega}b(y)(F(*)-F(y))^2 .
+\]
+By \eqref{eq:energy}, $n^{-3}V\le E$. As $b$ has sum $1$ and values at most $1$,
+\[
+(F(*)-c)^2=\sum_yb(y)(F(*)-c)^2\le2U+2\sum_yb(y)(F(y)-c)^2\le2U+2V .
+\]
+Hence, using $n\ge2$,
+\[
+n^{-6}\bigl((F(*)-c)^2+V\bigr)\le2n^{-6}U+3n^{-6}V\le2n^{-6}U+3n^{-3}E\le U+\tfrac12E .
+\]
+The right side is $\frac12\sum_{x,y\in\Omega^*}W^*_{xy}(F(x)-F(y))^2$, and Lemma~\ref{lem:two} gives \ref{H3}.
+
+For \ref{H5} let $S,T\subseteq\Omega^*$ have at most $n^K$ elements. The matrix $W^*$ is the sum of $\omega$ (extended by $0$) and of two matrices of rank
+one, supported on the column and on the row of $*$, each of norm $\norm b=n^{-7/2}$. So by Lemma~\ref{lem:norm}
+\[
+\norm{W^*_{S,T}}\le4\sqrt{2n^{-a}\log_2(2n^K)}+2n^{-7/2},
+\]
+which is at most $n^{-a/3}$ when $n$ is large in terms of $a$ and $K$.
+\end{proof}

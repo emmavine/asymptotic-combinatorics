@@ -1,0 +1,105 @@
+\section{From the limit law to the inequalities}\label{sec:reduction}
+
+In this section we assume Theorem~\ref{thm:process} and prove Theorems~\ref{thm:bip}, \ref{thm:ord} and~\ref{thm:factor}. From
+\begin{equation}\label{eq:shift}
+ \del^kf(i)=\sum_{j=0}^i\binom ij\,\del^{k+j}f(0)
+\end{equation}
+we see that it suffices to consider differences at $0$, for all orders $k\le n$.
+
+\subsection{The means}
+In the bipartite model choose the $i$ vertices on each side, a bijection between them, and a half-edge at each chosen vertex. The $i$ prescribed pairs of half-edges occur with probability $1/\fall Ni$, where $N=dn$. In the general model let $M=dv/2$ be the number of pairs. A set of $i$ disjoint prescribed pairs occurs with probability $\prod_{j<i}(2M-2j-1)^{-1}$. Hence
+\begin{align}
+ \mu_i&=\frac{\fall ni^2\,d^{2i}}{i!\,\fall Ni}&&\text{(bipartite)},\label{eq:mubip}\\
+ \mu_i&=\frac{\fall v{2i}\,d^{2i}}{2^i\,i!\,\prod_{j=0}^{i-1}(2M-2j-1)}&&\text{(general)}.\label{eq:muord}
+\end{align}
+Let $D_0$ and $U_0$ be obtained from $D$ and $U$ by replacing $m_i$ with $\mu_i$. Thus
+\begin{equation}\label{eq:split}
+ D=D_0+\log W_n,\qquad U=U_0-\log W_n .
+\end{equation}
+
+\subsection{Lower bounds for the differences of the means}
+We use the following remark repeatedly. If $f(i)=\sum_{\ell\ge0}c_\ell i^\ell$ at the integers under consideration, then $\del^kf(0)=\sum_{\ell\ge k}c_\ell\,(\del^ki^\ell)(0)$, and $(\del^ki^\ell)(0)\ge0$. So if the coefficients of $i^\ell$ in $f$ are at least those in $g$ for each $\ell\ge k$, then $\del^kf(0)\ge\del^kg(0)$. For instance the coefficient of $i^\ell$, $\ell\ge1$, in $-\log(a-i)$ is $1/(\ell a^\ell)$. We also use
+\begin{equation}\label{eq:inv}
+ \del^s\frac1{a-i}\Big|_{i=0}=\frac{s!}{\fall a{s+1}} .
+\end{equation}
+
+\emph{What was known.} In the bipartite case the sequence \eqref{eq:mubip} is the average distribution computed by Friedland, Krop and Markstr\"om \cite{FKM}. It was already known to satisfy the three positivities: Butera, Federbush and Pernici state this for \eqref{eq:GP} in \cite[Appendix~A]{BFP1}, without details, and prove it for \eqref{eq:VP} and \eqref{eq:SVP} in \cite[Appendix~B]{BFP2}. For the bipartite model, what the next lemma adds is a lower bound for each difference, which we need in order to absorb the random error.
+
+\begin{lemma}\label{lem:base}
+Let $2\le k\le n$. In both models
+\begin{equation}\label{eq:J}
+ \binom nk\del^kJ(0)\ge\frac{n-k+1}{k(k-1)} .
+\end{equation}
+In the bipartite model
+\begin{equation}\label{eq:baseD}
+ \binom nk\del^kD_0(0)\ge\binom nk\frac{(k-2)!}{N^{k-1}}+\frac1{2k},\qquad
+ \binom nk\del^k(U_0-J)(0)\ge\frac{n-k+1}{2k(k-1)} .
+\end{equation}
+In the general model, for $n$ sufficiently large in terms of $d$,
+\begin{equation}\label{eq:baseO}
+ \binom nk\del^k(U_0-J)(0)\ge\frac{(n-k+1)(n-k+2)}{2(n+1)k(k-1)} .
+\end{equation}
+If $v=2n$ and $k\ge3$, then in both models
+\begin{equation}\label{eq:base3}
+ \del^kU_0(0)\ge\Bigl(2-\frac1{d^2}\Bigr)\del^kJ(0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $\del J(i)=-\log(n-i)$, and
+\[
+ \del\bigl(-\log(n-i)\bigr)=-\log\Bigl(1-\frac1{n-i}\Bigr)=\sum_{\ell\ge1}\frac1{\ell(n-i)^\ell} ,
+\]
+whose power coefficients in $i$ are at least those of $1/(n-i)$. By \eqref{eq:inv}, $\del^kJ(0)\ge(k-2)!/\fall n{k-1}$, and \eqref{eq:J} follows on multiplying by $\binom nk=\fall nk/k!$. The same computation with $n+1$ in place of $n$ gives
+\begin{equation}\label{eq:n1}
+ \del^{k-1}\bigl(-\log(n+1-i)\bigr)\big|_{i=0}\ge\frac{(k-2)!}{\fall{n+1}{k-1}} .
+\end{equation}
+
+\emph{Bipartite model.} From \eqref{eq:mubip} and $m_i(K_{2n})=(2n)!/((2n-2i)!\,2^i\,i!)$,
+\begin{align*}
+ \del D_0(i)&=-\log\Bigl(1-\frac iN\Bigr)-\log\Bigl(1-\frac1{2(n-i)}\Bigr)+\log\Bigl(1-\frac1{2n}\Bigr),\\
+ \del(U_0-J)(i)&=\log(N-i)-\log(n-i)-2\log d .
+\end{align*}
+The last terms are constants and disappear after one more difference. In $\del D_0$ keep from the first logarithm the single term $i^{k-1}/((k-1)N^{k-1})$, whose difference of order $k-1$ is $(k-2)!/N^{k-1}$, and from the second logarithm the term $1/(2(n-i))$, whose difference of order $k-1$ at zero is $(k-1)!/(2\fall nk)$ by \eqref{eq:inv}. This is the first part of \eqref{eq:baseD}. In $\del(U_0-J)$ the coefficient of $i^\ell$, $\ell\ge1$, is $(1-d^{-\ell})/(\ell n^\ell)$, which is at least half that of $\del J$. The second part follows as for \eqref{eq:J}.
+
+\emph{General model.} Put $\epsilon=v-2n\in\{0,1\}$ and $a=n+\epsilon-\frac12$. The two consecutive integers $v-2i$ and $v-2i-1$ are $2(n-i)$ and $2(a-i)$ in some order. So \eqref{eq:muord} gives
+\begin{equation}\label{eq:dU0}
+ \del U_0(i)=\log\bigl(M-\tfrac12-i\bigr)-\log(n-i)-\log(a-i)-2\log d ,
+\end{equation}
+and $\del(U_0-J)$ is obtained by deleting the term $-\log(n-i)$. The coefficient of $i^\ell$ in $\del(U_0-J)$ is $\ell^{-1}\bigl(a^{-\ell}-(M-\frac12)^{-\ell}\bigr)$. Since $a/(M-\frac12)\to1/d$, for large $n$ this is at least $\frac1{2\ell}a^{-\ell}\ge\frac1{2\ell}(n+1)^{-\ell}$. By \eqref{eq:n1},
+\[
+ \binom nk\del^k(U_0-J)(0)\ge\frac{\fall nk}{2k(k-1)\fall{n+1}{k-1}} ,
+\]
+and $\fall n{k-1}/\fall{n+1}{k-1}=(n-k+2)/(n+1)$ gives \eqref{eq:baseO}.
+
+\emph{The bound \eqref{eq:base3}.} Now only the coefficients of $i^\ell$ in $\del U_0$ with $\ell\ge k-1\ge2$ matter. In the bipartite model this coefficient is $(2-d^{-\ell})/(\ell n^\ell)\ge(2-d^{-2})/(\ell n^\ell)$. In the general model with $v=2n$ we have $a=n-\frac12$, $M=dn$, and \eqref{eq:dU0} gives the coefficient
+\[
+ \frac1\ell\Bigl(n^{-\ell}+a^{-\ell}\bigl(1-r^\ell\bigr)\Bigr),\qquad r=\frac{n-1/2}{dn-1/2}\le\frac1d ,
+\]
+which is again at least $(2-d^{-2})/(\ell n^\ell)$.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:bip} and~\ref{thm:ord}}
+Fix $R>1$ as in Theorem~\ref{thm:process}, and let $\beta_{n,k}$ be any of the right sides in \eqref{eq:baseD} and \eqref{eq:baseO}. For fixed $k$, $\beta_{n,k}$ grows linearly in $n$. For all $2\le k\le n$ we have $\beta_{n,k}\ge\frac1{2k^3}$: this is clear in \eqref{eq:baseD}, and the right side of \eqref{eq:baseO} is increasing in $n$ for $n\ge k$, with value $1/((k+1)k(k-1))\ge1/(2k^3)$ at $n=k$. Consequently
+\begin{equation}\label{eq:gain}
+ \min_{2\le k\le n}R^k\beta_{n,k}\longrightarrow\infty\qquad(n\to\infty).
+\end{equation}
+Indeed, given $K$, the terms with $k\ge K$ are at least $\min_{k\ge K}R^k/(2k^3)$, which is large when $K$ is large, and the finitely many terms with $k<K$ tend to infinity with $n$.
+
+By Theorem~\ref{thm:process} the random variables $\norm{\Newt\log W_n}_R$ are bounded in probability. By \eqref{eq:control}, \eqref{eq:split} and Lemma~\ref{lem:base}, on the event $\norm{\Newt\log W_n}_R<\min_kR^k\beta_{n,k}$ (and $m_n>0$),
+\[
+ \binom nk\del^kD(0)>0\ \text{(bipartite model)},\qquad\binom nk\del^k(U-J)(0)>0
+\]
+for all $2\le k\le n$. By \eqref{eq:gain} the probability of this event tends to one. By \eqref{eq:shift} the same inequalities hold at every $i\le n-k$, and those for $U$ follow since $\del^kJ(i)>0$. Finally, the configuration model is simple with probability bounded away from zero: by Theorem~\ref{thm:cycles} below, this probability tends to $\e^{-\lambda_1}$ in the bipartite case and to $\e^{-\lambda_1-\lambda_2}$ in the general case. Hence events of probability tending to one keep this property after conditioning on simplicity, which gives the uniform labelled graph. \qed
+
+\subsection{Proof of Theorem~\ref{thm:factor}}
+Let $v=2n$. In a simple $d$-regular graph with $2n$ vertices there are $nd$ edges and $2n\binom d2$ pairs of edges with a common vertex, so
+\[
+ m_1=nd,\qquad 2m_2=nd\,(nd-2d+1).
+\]
+Therefore $\del^2U(0)=-\log\bigl(1-(2d-1)/(nd)\bigr)$. Also $\del^2J(0)=\log(n/(n-1))$. The inequality with $(i,k)=(0,2)$ thus holds if and only if $b\le b_{n,d}$, with equality for $b=b_{n,d}$.
+
+It remains to prove that for $b=b_{n,d}$ all other inequalities are strict with probability tending to one; for smaller $b$ the inequalities then hold as well, since $\del^kJ(i)>0$. As $b_{n,d}\to2-1/d<2-1/d^2$, there is $\eta>0$ depending only on $d$ with $b_{n,d}\le2-d^{-2}-\eta$ for large $n$. By \eqref{eq:base3} and \eqref{eq:J}, for $3\le k\le n$,
+\[
+ \binom nk\del^k(U_0-b_{n,d}J)(0)\ge\eta\,\frac{n-k+1}{k(k-1)} .
+\]
+As before the error $R^{-k}\norm{\Newt\log W_n}_R$ is smaller than this for all $3\le k\le n$, with probability tending to one. So all differences at $0$ of order at least three are positive, and that of order two vanishes. In \eqref{eq:shift} with $i\ge1$, $k\ge2$, the term $j=1$ has order at least three. Hence the left side is positive. \qed

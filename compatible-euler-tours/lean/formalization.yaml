@@ -1,0 +1,104 @@
+version: "v0.4"
+
+project:
+  name: "Pairwise compatible Euler tours up to an additive constant"
+  description: >-
+    Two Euler tours of a graph are compatible if no pair of edge-ends follow each other, at the same vertex, in both. A graph of
+    minimum degree d has at most d - 1 pairwise compatible Euler tours. There is an absolute constant C such that every finite
+    connected graph with even degrees, all at least d, has at least d - C of them, and that every finite connected digraph whose
+    in-degrees and out-degrees are equal and at least d has at least d - C of them. The tours can be constructed one after the
+    other, where each one also avoids a list of forbidden transitions which is only revealed at that moment and in which every
+    edge-end occurs a bounded number of times. Loops and parallel edges are allowed. The constants are not explicit. Jackson's
+    conjecture, which asks for d - 2 tours, is not proved. No hypothesis is assumed. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C70", "05C20", "05C57"]
+
+sources:
+  - title: "Pairwise compatible Euler tours up to an additive constant"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25580117"
+    type: "original-proof"
+    relationship: "other"
+    location: "compatible-euler-tours/article/compatible-euler-tours.pdf in this repository"
+    note: >-
+      Partly formalized: Theorems 1, 2 and 3 (i). See status.scope.
+  - title: "Prescribing the arc marginals of a random Hamilton cycle"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25555561"
+    type: "original-proof"
+    relationship: "background"
+    note: >-
+      Its realization theorem gives the random replies in the formal proof. It is not assumed: its formal proof is included
+      (ArcMarginals/, an unmodified copy of arc-marginals/lean of this repository).
+  - title: "On the maximum number of pairwise compatible Euler cycles"
+    authors: ["H. Fleischner", "A. J. W. Hilton", "Bill Jackson"]
+    id: "doi:10.1002/jgt.3190140106"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Its abstract states Jackson's conjecture: 2k - 2 pairwise compatible Euler tours for minimum degree at least 2k. Only the
+      abstract has been read. The conjecture is stated in Jackson/Conjecture.lean for comparison, for simple connected graphs. It is
+      not proved, and it is not in Challenge.lean.
+  - title: "Compatible Euler tours for transition systems in Eulerian graphs"
+    authors: ["Bill Jackson"]
+    id: "doi:10.1016/0012-365X(87)90125-7"
+    type: "paper"
+    relationship: "background"
+    note: "The original source of the conjecture according to the previous item. Its text has not been read."
+  - title: "Compatible Euler tours in Eulerian digraphs"
+    authors: ["H. Fleischner", "B. Jackson"]
+    id: "doi:10.1007/978-94-009-0517-7_9"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      States the analogous conjecture for digraphs. Only the abstract has been read.
+
+related_formalizations:
+  - id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    relationship: "builds-on"
+    note: >-
+      ArcMarginals/VdW/ is ported, with modifications, from this project by Nima Anari (commit 325cda6, Apache-2.0). It gives
+      a lower bound on the permanent used in the realization theorem; it does not contain the results stated here. See NOTICE.
+
+status:
+  scope: >-
+    Formalized: Theorem 1 (graphs), Theorem 2 (digraphs) and Theorem 3 (i) (lists of forbidden transitions, revealed one after the
+    other, for graphs and digraphs) of the article. The hypotheses are not vacuous: complete graphs satisfy them, with
+    arbitrarily large minimum degree (Jackson/Tests.lean). Not formalized: Theorem 3 (ii) (number of sequences of compatible tours), Corollaries 1.1
+    and 1.2 (line graphs, de Bruijn sequences), the example without d - 1 tours. No explicit constant. The four sorry of Challenge.lean are the
+    statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6", "Astra 6.2", "Astra 6.3"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Claude: search for the formal proof, writing of the article and Lean formalization, directed by the author. Astra 6.2 and 6.3:
+        original manuscript of the article, and the realization theorem (ArcMarginals/) together with Claude.
+  notes: >-
+    This work relies heavily on AI systems: Astra 6.2 and 6.3, and Claude Opus 5.6 and Claude Sonnet 5.6, used through Claude Code. They
+    contributed to the search for the proofs, including their main ideas, to the writing of the text, to the bibliography, to critical
+    readings of the argument, and to the Lean formalization. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states a part of the article: see the field status.scope. Transitions are pairs of edge-ends, as in the article; in a simple graph this is
+    the same as pairs of consecutive edges (proved in Jackson/Tests.lean). The vertices and edges are types in the
+    lowest universe. None other known.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel. The written proof was read critically by AI systems. Neither the written proof nor the
+    formal statements have been reviewed by an independent human expert.

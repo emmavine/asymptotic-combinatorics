@@ -1,0 +1,69 @@
+version: "v0.4"
+
+project:
+  name: "Random tours in every positive pseudo-dimension"
+  description: >-
+    Least cost of a tour of the complete graph whose edges have independent costs with distribution function F,
+    F(t)/t^s -> 1 at zero. For every s > 0, and costs with a finite pth moment, the rescaled cost converges in L^p to a
+    constant beta_{2,s}, and so does the least cost of a 2-factor. The equation defining the constant, and its analogue for
+    r-regular subgraphs, has a unique solution. No hypothesis is assumed. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60C05", "05C45", "05C70", "60J80", "90C27"]
+
+sources:
+  - title: "Random tours in every positive pseudo-dimension"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25580049"
+    type: "original-proof"
+    relationship: "other"
+    location: "random-tours/article/random-tours.pdf in this repository"
+    note: >-
+      Partly formalized: Theorem 1, and existence, uniqueness and tails in Theorem 2. The formal proof does not follow every
+      argument of the article.
+  - title: "Replica symmetry and combinatorial optimization"
+    authors: ["Johan Wastlund"]
+    id: "arXiv:0908.1920"
+    type: "paper"
+    relationship: "background"
+    note: "The limit for s >= 1, and the question for 0 < s < 1. No result of this paper is assumed."
+
+status:
+  scope: >-
+    Formalized: Theorem 1 (limit in L^p of the least cost of a tour and of a 2-factor) and the first part of Theorem 2
+    (existence and uniqueness of the solution of the equation, tails). Not formalized: endogeny (the rest of Theorem 2),
+    Theorem 3 (essential uniqueness), Corollary 4, hence Sections 7 to 9; the probabilistic interpretation (1.4) and the existence of the recursive tree process; Remark 3.3; the formulas (4.3), (4.4) and the identity at the end of Section 4; the numerical values of the constant. The two
+    sorry of Challenge.lean are the statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.2", "Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Astra 6.2 and 6.3: original manuscript. Claude: preparation of the article, Lean formalization, preparation of the
+        Lean repository.
+  notes: >-
+    This work relies heavily on AI systems. The original manuscript was prepared with Astra (versions 6.2 and 6.3). Claude
+    (Anthropic; the models Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to prepare the present version
+    and the formal proof. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states a part of the article: see the field status.scope. Several proofs differ from those of the
+    article: see README.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The statements were audited by a
+    separate AI agent. The work has not been reviewed by a human expert.

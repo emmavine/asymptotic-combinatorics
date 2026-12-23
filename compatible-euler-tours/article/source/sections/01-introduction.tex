@@ -1,0 +1,156 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Compatible tours}
+A graph is \emph{Eulerian} if all its degrees are even. A connected Eulerian graph has an \emph{Euler tour}, a closed walk that uses every edge exactly once. We consider tours up to rotation and reversal. When a tour passes through a vertex $v$, it arrives by one edge and leaves by another; we say that these two edges form a \emph{transition} at $v$. A tour visits a vertex of degree $d$ exactly $d/2$ times, so it pairs the $d$ edges at $v$ into $d/2$ transitions. Two Euler tours are \emph{compatible} if they have no transition in common.
+
+How many pairwise compatible Euler tours does a graph have? At a vertex of degree $d$, an edge can be paired with at most $d-1$ others. So if $\delta$ is the minimum degree, there are never more than $\delta-1$ such tours. In some graphs even $\delta-1$ is impossible (Figure~\ref{fig:branch}). Jackson conjectured that this is the only loss; we write $\delta=2k$ to compare with the literature.
+
+\begin{quote}
+\textbf{Conjecture} (Jackson~\cite{Jac87}; see \cite[abstract]{FHJ90}). \emph{Every connected Eulerian graph of minimum degree at least $2k$ has $2k-2$ pairwise compatible Euler tours.}
+\end{quote}
+
+Jackson is credited with $k-2$ tours in~\cite{Jac87} (we could not check this bound in the source, see Section~\ref{ss:known}), and Jackson and Wormald~\cite{JW90} obtained $k$. We prove the conjecture up to an additive constant.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9mm,y=9mm,font=\small]
+\node[pt,label=above:{$x$}] (x) at (0,0) {};
+\foreach \a/\n in {150/1,270/2,30/3}{
+  \begin{scope}[shift={(\a:2.6)},rotate=\a-180]
+  \node[blk,circle,minimum size=15mm] (b\n) at (0,0) {};
+  \end{scope}
+  \node at (\a:2.75) {$H_{\n}$};
+  \draw[rep] (x) -- (\a+12:1.85) node[pt]{};
+  \draw[rep] (x) -- (\a-12:1.85) node[pt]{};
+}
+\end{tikzpicture}
+\caption{Why $\delta-2$ would be best possible, here for $\delta=6$. Each $H_i$ is a complete graph $K_{\delta+1}$ with one edge removed, and the two ends of the missing edge are joined to $x$. All degrees are $\delta$. A tour cannot pair the two edges from $x$ to the same $H_i$, since it would then never leave $H_i\cup\{x\}$. So an edge at $x$ has at most $\delta-2$ possible partners.}
+\label{fig:branch}
+\end{figure}
+
+\subsection{Results}
+Our graphs are finite. Loops and parallel edges are allowed, but the case of simple graphs already contains all the difficulties. If there are loops or parallel edges, a transition is a pair of distinct edge-ends at the same vertex, and a loop has two ends at its vertex.
+
+\begin{maintheorem}\label{thm:main}
+There is an absolute constant $C$ such that every connected Eulerian graph of minimum degree $\delta$ has at least $\delta-C$ pairwise compatible Euler tours.
+\end{maintheorem}
+
+Nothing is assumed about the number of vertices or the maximum degree. The second theorem concerns digraphs. A digraph is \emph{Eulerian} if at every vertex $v$ the in-degree and the out-degree are equal; we denote their common value by $d^+(v)$. It is \emph{connected} if the underlying undirected graph is connected; for an Eulerian digraph this is the same as strong connectivity, since as many arcs leave any set of vertices as enter it. A transition at $v$ is now a pair formed by an arc entering $v$ and an arc leaving $v$, and compatibility is defined as before.
+
+\begin{maintheorem}\label{thm:directed}
+There is an absolute constant $C$ such that every connected Eulerian digraph of minimum out-degree $\delta$ has at least $\delta-C$ pairwise compatible Euler tours. Loops and parallel arcs are allowed.
+\end{maintheorem}
+
+Both theorems are special cases of a more precise statement. Fix an integer $b\ge0$. A \emph{list} is a set of forbidden transitions in which every edge-end occurs at most $b$ times.
+
+\begin{maintheorem}\label{thm:count}
+For every $b\ge0$ there is a constant $C_b$ with the following properties. Let $G$ be a connected Eulerian graph of minimum degree $\delta$, with edge set $E$ and degrees $d_v$.
+\begin{enumerate}
+\item One can construct $\delta-C_b$ pairwise compatible Euler tours one after the other, such that the $i$-th tour avoids an $i$-th list, even if this list is only revealed after the first $i-1$ tours have been constructed.
+\item If the lists are given in advance, let $P_j$ be the number of sequences $(T_1,\dots,T_j)$ of pairwise compatible Euler tours such that $T_i$ avoids the $i$-th list for all $i$. Then
+\begin{equation}\label{eq:count}
+   \log P_j=\sum_{v}\frac{d_v}2\sum_{i=0}^{j-1}\bigl(\log(d_v-1-i)-1\bigr)+o(j|E|)
+\end{equation}
+as $\delta\to\infty$, uniformly in $G$, in the lists and in $1\le j\le\delta-C_b$.
+\end{enumerate}
+The same holds for a connected Eulerian digraph of minimum out-degree $\delta$ with arc set $E$, if \eqref{eq:count} is replaced by
+\begin{equation}\label{eq:countdir}
+   \log P_j=\sum_{v}d^+(v)\sum_{i=0}^{j-1}\bigl(\log(d^+(v)-i)-1\bigr)+o(j|E|).
+\end{equation}
+\end{maintheorem}
+
+Here and throughout, $\log$ is the natural logarithm. Theorems~\ref{thm:main} and~\ref{thm:directed} are the case $b=0$ of part (i). The main terms of \eqref{eq:count} and \eqref{eq:countdir} are what one gets by choosing disjoint matchings at each vertex and forgetting that the result must be a single tour. So connectivity costs nothing to first order. Theorems~\ref{thm:main} and~\ref{thm:directed} and part (i) of Theorem~\ref{thm:count} have also been verified in Lean (Section~\ref{sec:formal}).
+
+\subsection{What the theorems do not say}\label{ss:limits}
+\emph{The constant is enormous, and we have not computed it.} For example, the proof of Lemma~\ref{lem:cycle} uses an inequality $\Delta\ge n^2$, which follows from the hypothesis \eqref{eq:sizes} only if $\log n\ge400$. In Section~\ref{sec:round} the lemma is applied with $n=\lfloor\exp\sqrt{\log m}\rfloor$, where $m$ plays the role of a degree. This requires $m\ge\e^{160000}>10^{69000}$. It would be easy to improve this step, but other estimates in Section~\ref{sec:round} need $m>10^{17000}$ in any case, and we have made no attempt to optimize anything. Moreover, we use a theorem from the author's preprint~\cite{Vin26arc} which is stated without an explicit threshold. For graphs of any degree that occurs in practice, the theorem of Jackson and Wormald is better. The interest of our result is that the loss does not grow with the degree. The exact conjecture, with $C=2$, remains open.
+
+\subsection{The idea of the proof}\label{ss:idea}
+
+\emph{From tours to a game at one vertex.} Fix a vertex $v$ of degree $m$, and suppose that the transitions at all other vertices have been chosen. If we cut the graph at $v$, the edges fall apart into closed walks avoiding $v$ and into trails that start and end at $v$. The trails pair up the $m$ edge-ends at $v$; call this perfect matching $F$. We must choose the transitions at $v$, another perfect matching $P$, so that all trails are joined into one closed walk. This means that $F\cup P$ is a single cycle (Figure~\ref{fig:splice}). If this is done at every vertex, one after the other, the result is an Euler tour, because edges that are in the same closed walk will never be separated again.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9mm,y=9mm,font=\small]
+\begin{scope}
+\foreach \i in {0,...,5} \coordinate (p\i) at (60*\i+30:1);
+\foreach \i in {0,...,5} \fill (p\i) circle (1.5pt);
+\draw[ext] (p0) .. controls (30:2.6) and (90:2.6) .. (p1);
+\draw[ext] (p2) .. controls (150:2.6) and (210:2.6) .. (p3);
+\draw[ext] (p4) .. controls (270:2.6) and (330:2.6) .. (p5);
+\draw[rep] (p1)--(p2) (p3)--(p4) (p5)--(p0);
+\node at (0,-2.5) {(a) allowed};
+\end{scope}
+\begin{scope}[xshift=52mm]
+\foreach \i in {0,...,5} \coordinate (p\i) at (60*\i+30:1);
+\foreach \i in {0,...,5} \fill (p\i) circle (1.5pt);
+\draw[ext] (p0) .. controls (30:2.6) and (90:2.6) .. (p1);
+\draw[ext] (p2) .. controls (150:2.6) and (210:2.6) .. (p3);
+\draw[ext] (p4) .. controls (270:2.6) and (330:2.6) .. (p5);
+\draw[rep] (p1)--(p2) (p3)--(p0);
+\draw[rep] (p4) to[bend left=35] (p5);
+\node at (0,-2.5) {(b) not allowed};
+\end{scope}
+\end{tikzpicture}
+\caption{The game at a vertex of degree $m=6$. The points are the six edge-ends at the vertex. The grey curves are the trails through the rest of the graph; they give the request $F$. The orange edges are the reply $P$, the transitions chosen at the vertex. In (a) all trails are joined into one closed walk; in (b) there are two.}
+\label{fig:splice}
+\end{figure}
+
+Compatible tours correspond to disjoint matchings $P$. So Theorem~\ref{thm:main} follows if we can win the following game for $m-C$ rounds: in each round an adversary shows a perfect matching $F$ of the complete graph $K_m$, and we reply with a perfect matching $P$, disjoint from our previous replies, such that $F\cup P$ is a single cycle. We allow the adversary to be malicious; then we need no information about the rest of the graph. For digraphs, the same game is played on the complete bipartite graph $K_{m,m}$.
+
+\emph{One round: a random reply.} Suppose that after some rounds the graph $A$ of unused edges has degree about $d$ and looks random, in the sense that its adjacency matrix is close in norm to $d/m$ times the matrix of ones. We want to reply in such a way that this remains true. If we contract the pairs of $F$ to points, the possible replies become the Hamilton cycles of a digraph $\cD$ on these points. Suppose that there is a random Hamilton cycle of $\cD$ which uses all arcs with almost the same probability. Then the graph of unused edges stays close to random on average, and a potential function, the trace of a matrix exponential, shows that there is also a \emph{deterministic} choice of the reply for which it does so. The random Hamilton cycle is provided by a theorem from~\cite{Vin26arc}: under certain conditions of expansion and local sparsity, a doubly stochastic matrix is the matrix of arc probabilities of a random Hamilton cycle. The digraph $\cD$ is too dense for this theorem. So we first pass to a sparse random subgraph of $\cD$ and correct its weights by a flow.
+
+\emph{All rounds: smaller blocks.} This strategy works until $d$ is a small power of $m$. To continue, we prepare in advance. We divide the $m$ points into blocks of size about $\sqrt m$ and protect all edges inside the blocks. We play the first part of the game with the other edges, until only about $m^{1/40}$ of them remain at each point. Then the unused graph consists of a complete graph on every block and of a sparse graph $U$ of leftovers between the blocks. In the next rounds we use up almost all of $U$. The rest of each reply is chosen inside the blocks, by the same strategy as before, and a few reserved edges link the blocks together so that we get one cycle and not one for each block. Again we protect smaller blocks inside the blocks, and we can repeat the procedure (Figure~\ref{fig:scales}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\draw[blk] (0,0) rectangle (140,8);
+\node at (70,4) {one block, $m$ points: complete graph};
+\foreach \i in {0,...,4} \draw[blk] (28*\i,-17) rectangle ++(27,8);
+\foreach \i in {0,...,4} \node at (28*\i+13.5,-13) {size $s_1$};
+\foreach \i in {0,...,19} \draw[blk] (7*\i,-34) rectangle ++(6,8);
+\foreach \i in {0,...,19} \node[font=\scriptsize] at (7*\i+3,-30) {$s_2$};
+\node at (70,-39) {$\vdots$};
+\end{tikzpicture}
+\caption{The scales. At the beginning of stage $i$ the unused graph consists of a complete graph inside every block of level $i$, whose size $s_i$ is about $\sqrt{s_{i-1}}$, a few reserved edges, and a sparse graph $U$ of leftovers. During the first rounds of the stage the leftovers are used up. In every round, the reply is completed inside the blocks of level $i$, and the complete graphs of the blocks of level $i+1$ are protected.}
+\label{fig:scales}
+\end{figure}
+
+\emph{No loss per scale.} The number of scales tends to infinity with $m$, like $\log\log m$. If we threw away even one edge per point at each scale, the final error would be unbounded. The point of the construction is that nothing is thrown away. Edges that remain unused at one scale, including reserved ones, simply become part of the graph with which we play at the next scale. The game stops when the blocks have bounded size, and only then is a bounded number of rounds lost.
+
+\emph{Digraphs.} In the bipartite game the paths formed by $F$ and a partial reply have a direction. They can only be joined if, in every block, as many paths begin as end. When the sparse graph $U$ is used up, this balance is destroyed, and it must be repaired with other reserved edges. We control the total amount of repair, first with the Lov\'asz local lemma and then with an integral flow. This is the additional work in Section~\ref{sec:bip}.
+
+\subsection{What was known and what is new}\label{ss:known}
+\begin{itemize}
+\item \emph{Graphs.} As stated above, the best general bound we know of is $k$ for minimum degree $2k$ \cite{JW90}; it improved the bound $k-2$ attributed to \cite{Jac87}. Fleischner, Hilton and Jackson~\cite{FHJ90} proved the full conjecture for graphs in which every circuit is a block. For the complete graph $K_{2k+1}$, Heinrich and Verrall~\cite{HV97} constructed $2k-1$ pairwise compatible Euler tours, which is the largest possible number (see also \cite[Theorem~3.1]{BMS17}). Jackson~\cite{Jac91} characterized the graphs that have three pairwise compatible Euler tours, and deduced that the line graph of a $3$-connected $4$-regular simple graph decomposes into three Hamilton cycles.
+\item \emph{Forbidden transitions.} Guo, Li, Xu and Zhang~\cite{GLXZ18} gave Ore-type sufficient conditions for one Euler tour that avoids prescribed transitions, in graphs and in digraphs. Our lists are of this kind, but we need many tours at the same time.
+\item \emph{Digraphs.} For minimum degree $2k$, that is, out-degree $\delta=k$, Fleischner and Jackson~\cite{FJ90} obtained $\lfloor k/2\rfloor$ pairwise compatible tours and conjectured that this can be improved to $k-2$. Theorem~\ref{thm:directed} proves their conjecture up to an additive constant. For the complete symmetric digraph on $n$ vertices with a loop at every vertex, Barth, Bond and Raspaud~\cite{BBR95} constructed $\varphi(n)$ pairwise compatible tours, where $\varphi$ is Euler's function. A paper of Verrall~\cite{Ver98} has the same digraphs in its title, but we could not see its text or an abstract, and we do not know its results.
+\item \emph{Line graphs.} There is a large literature on Hamilton cycles in line graphs. Li, He, Yang and Bai~\cite{LHYB16} proved that $L(G)$ has $k$ edge-disjoint Hamilton cycles if $G$ has minimum degree at least $4k$ and contains $k$ edge-disjoint spanning closed trails. Baoleer, Ozeki and Tsugaki~\cite{BOT27} only assume that $L(G)$ is Hamiltonian, and find $\max(1,\lfloor(\delta-3)/4\rfloor)$ edge-disjoint Hamilton cycles, where $\delta$ is the minimum degree of $G$. According to their abstract, this improves the bound $\max(1,\lfloor(\delta-6)/8\rfloor)$, proved by Li, He, Yang and Bai in 2016. We compare these results with ours after Corollary~\ref{cor:line}. Moreover, the line graph of a regular graph of even degree with a Hamilton cycle has a Hamilton decomposition \cite[Theorem~1.1]{BHMS20}. Our graphs need not have a Hamilton cycle. Bryant, Maenhaut and Smith \cite[Theorem~2.1]{BMS17} showed that for every $k\ge3$ there is a connected $k$-regular graph whose line graph has no Hamilton decomposition, although no single transition disconnects the graph.
+\end{itemize}
+We did not have access to the full texts of some of these papers. We know \cite{BOT27}, \cite{FHJ90}, \cite{FJ90}, \cite{Jac91}, \cite{JW90}, \cite{LHYB16} and \cite{RB93} from their abstracts, \cite{BBR95}, \cite{HV97} and one further result of \cite{FHJ90} (quoted in Section~\ref{sec:local}) from reviews and abstracts in the databases zbMATH and IAOR, and \cite{GLXZ18} and \cite{Jac87} only from excerpts of their abstracts shown by a search engine. In particular, \emph{we have not verified the bound $k-2$ in the text of \cite{Jac87}}; our proofs do not use it. In the literature that we could consult, we have not found Theorems~\ref{thm:main}--\ref{thm:count}.
+
+\subsection{Two consequences}\label{ss:cons}
+
+\emph{Line graphs.} The line graph $L(G)$ has the edges of $G$ as vertices, and two of them are adjacent if they share a vertex. If we list the edges of $G$ in the order of an Euler tour, we get a Hamilton cycle of $L(G)$, and compatible tours give edge-disjoint cycles.
+
+\begin{corollary}\label{cor:line}
+Let $G$ be a simple connected Eulerian graph of minimum degree $\delta$ with at least three edges. Then $L(G)$ has at least $\delta-C$ edge-disjoint Hamilton cycles. If $G$ is $\delta$-regular, $L(G)$ is $(2\delta-2)$-regular, and so these cycles use all but at most $2C-2$ of the edges at every vertex of $L(G)$.
+\end{corollary}
+
+For $\delta\ge4$, the theorem of Jackson and Wormald already gives $\delta/2$ edge-disjoint Hamilton cycles here, which is more than the number $\max(1,\lfloor(\delta-3)/4\rfloor)$ of~\cite{BOT27}. Corollary~\ref{cor:line} improves the bound $\delta/2$ only if $\delta>2C$, that is, only for enormous $\delta$. On the other hand, the bound of~\cite{BOT27} is explicit, and it holds for every graph whose line graph is Hamiltonian. Such a graph need not be Eulerian, whereas Corollary~\ref{cor:line} and the bound $\delta/2$ are about Eulerian graphs only.
+
+\emph{De Bruijn sequences.} A de Bruijn sequence of order $k$ over an alphabet of $q$ letters is a cyclic sequence which contains every word of length $k$ exactly once. A family of such sequences is \emph{orthogonal} if every word of length $k+1$ occurs in at most one of them.
+
+\begin{corollary}\label{cor:debruijn}
+For all $q\ge1$ and $k\ge1$ there are at least $q-C$ pairwise orthogonal de Bruijn sequences of order $k$ over $q$ letters, with the constant $C$ of Theorem~\ref{thm:directed}.
+\end{corollary}
+\begin{proof}
+Take the words of length $k-1$ as vertices and, for every word $x_1\cdots x_k$, an arc from $x_1\cdots x_{k-1}$ to $x_2\cdots x_k$. This digraph is connected, and all its in-degrees and out-degrees are $q$. Its Euler tours are the de Bruijn sequences of order $k$. An arc $x_1\cdots x_k$ and the next arc $x_2\cdots x_{k+1}$ of the tour form a transition, and this transition is the same thing as the word $x_1\cdots x_{k+1}$. So compatible tours are orthogonal sequences, a fact noted in \cite[Section~III]{CSM25}.
+\end{proof}
+
+We mention this corollary as an illustration, \emph{not as a new result}. For $q\ge2$ the number of orthogonal sequences is at most $q-1$, and K\'asa~\cite[Conjecture~1]{Kas10} recalls the conjecture that $q-1$ is attained for $k\ge2$, in the equivalent form of arc-disjoint Hamilton cycles in de Bruijn graphs. Rowley and Bose~\cite{RB93} proved this when $q$ is a power of $2$. For general $q$ they have a bound in terms of the prime factorization, quoted in \cite[Theorem~6]{Bak11}, and $\lfloor q/2\rfloor$ is known for all $q$ (see \cite{CSM25}). In a preprint of October 2026, Lyson \cite[Theorem~1.1 and Corollary~1.2]{Lys26} announces a constructive proof that the maximum is exactly $q-1$ for all $q\ge2$ and $k\ge2$, with a formalization in Lean. We have not checked this proof. The result is stronger than Corollary~\ref{cor:debruijn} for $k\ge2$.
+
+\subsection{Organization}
+Section~\ref{sec:local} introduces the game and deduces the theorems from it. Section~\ref{sec:dense} contains the result on random Hamilton cycles, and Section~\ref{sec:round} the analysis of one round. Section~\ref{sec:blocks} describes the blocks and the stages of the game, for both settings at the same time, up to one lemma on the use of the leftovers. This lemma is proved in Section~\ref{sec:ord} for graphs and in Section~\ref{sec:bip} for digraphs. Section~\ref{sec:count} contains the counting result, and Section~\ref{sec:formal} describes the formal verification. A reader interested only in Theorem~\ref{thm:main} can skip Sections~\ref{sec:bip} and~\ref{sec:count} and everything concerning setting~\setB.
+
+The proof relies on the realization theorem of the author's preprint~\cite{Vin26arc}, whose proof has been verified in Lean. Apart from this it is self-contained, except for the Lov\'asz local lemma (for digraphs only), Br\'egman's inequality (for the upper bounds in Theorem~\ref{thm:count}(ii) only), and standard facts such as Hall's theorem, the max-flow min-cut theorem and the inequalities of Chernoff and Hoeffding.

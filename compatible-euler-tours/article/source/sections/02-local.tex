@@ -1,0 +1,57 @@
+\section{The game at a vertex}\label{sec:local}
+
+\subsection{Two settings}
+We play the game on two kinds of boards.
+\begin{itemize}[leftmargin=2.6em,labelwidth=1.8em,align=left]
+\item[\setO] The \emph{ordinary} setting: $m$ is even, the board is the complete graph $K_m$, and we put $M=m/2$ and $\chi=1$.
+\item[\setB] The \emph{bipartite} setting: the board is the complete bipartite graph $K_{m,m}$ with sides $L$ and $R$ of size $m$, and we put $M=m$ and $\chi=0$.
+\end{itemize}
+In both cases the board is regular of degree $m-\chi$, and $M$ is the number of edges in a perfect matching. All matchings and graphs below are subgraphs of the board.
+
+In every round the adversary chooses a perfect matching $F$, the \emph{request}, and a graph of forbidden edges of maximum degree at most $b$. We answer with a perfect matching $P$, the \emph{reply}, which contains no edge that is forbidden in this round and no edge of a previous reply, and which is such that $F\cup P$ is a single cycle alternating between $F$ and $P$. An edge contained in both $F$ and $P$ counts as a cycle of length two; so for $M\ge2$ the reply is disjoint from the request. Only the edges of the replies are \emph{spent}; the edges of $F$ are not. The adversary knows all previous moves. An \emph{adversary rule} specifies the move of the adversary after every possible history.
+
+\begin{proposition}\label{prop:game}
+For every $b\ge0$ there is a constant $C_b$ such that the following holds in both settings.
+\begin{enumerate}
+\item There is a deterministic strategy that wins $m-C_b$ rounds against every adversary.
+\item For every adversary rule, the number $N_j$ of sequences of $j$ legal replies against this rule satisfies
+\begin{equation}\label{eq:game}
+   \log N_j\ge M\sum_{i=0}^{j-1}\bigl(\log(m-\chi-i)-1\bigr)-o(jm)
+\end{equation}
+as $m\to\infty$, uniformly in the rule and in $1\le j\le m-C_b$.
+\end{enumerate}
+\end{proposition}
+
+If $m\le C_b$ there is nothing to prove. Part (i) is proved in Sections~\ref{sec:dense}--\ref{sec:bip} and part (ii) in Section~\ref{sec:count}.
+
+\begin{remark}
+Against such an adversary, one cannot win $m-2$ rounds in setting \setO{} if $m\ge6$, even with $b=0$. After $m-3$ rounds the unused graph is regular of degree $2$. If it has a component with an odd number of points, there is no reply at all. If it is not connected and all components are even, the adversary requests a matching that pairs points of the same component, and again no reply exists. If it is a cycle, it has two perfect matchings; the adversary chooses disjoint edges, one from each, and any request containing both excludes both replies. This says nothing about Jackson's conjecture, since for a given graph the requests are not arbitrary. For example, if the request is the same matching $F$ in all rounds, one can win $m-2$ rounds, which is the largest possible number: Fleischner, Hilton and Jackson~\cite{FHJ90} showed that the edges of $K_m$ outside $F$ can be partitioned into $m-2$ perfect matchings each of which forms a Hamilton cycle with~$F$.
+\end{remark}
+
+\subsection{From the game to tours}\label{ss:tours}
+In the following lemma a \emph{transition system} is a choice, at every vertex $v$, of a perfect matching between the edge-ends at $v$; for a digraph, of a perfect matching between the arcs that enter $v$ and those that leave $v$. A transition system decomposes the edges into closed trails.
+
+\begin{lemma}\label{lem:splice}
+Let $G$ be a connected Eulerian graph or digraph, with an arbitrary transition system. Visit the vertices one after the other, in any order. At $v$, erase the matching at $v$. The closed trails through $v$ then fall apart into trails which start and end at $v$, and these define a perfect matching $F_v$ of the board at $v$. Replace the erased matching by a matching $P_v$ such that $F_v\cup P_v$ is a single cycle. After all vertices have been visited, the transition system is an Euler tour.
+\end{lemma}
+\begin{proof}
+At the visit of $v$, all trails that start and end at $v$ are joined into one closed trail, and the closed trails that avoid $v$ do not change. So two edges that belong to the same closed trail before the visit still do so afterwards. After the visit of $v$, all edges at $v$ are in the same closed trail, and this remains true. At the end any two edges with a common vertex are in the same closed trail, and since $G$ is connected, there is only one.
+
+In the directed case, a trail that starts and ends at $v$ starts with an arc leaving $v$ and ends with an arc entering $v$. So $F_v$ is indeed a perfect matching between leaving and entering arcs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count} from Proposition~\ref{prop:game}]
+At every vertex $v$ we play the game on the board whose points are the edge-ends at $v$: in setting \setO{} with $m=d_v$ for graphs, and in setting \setB{} with $m=d^+(v)$ for digraphs. The forbidden edges are the forbidden transitions at $v$. For the $i$-th tour we apply Lemma~\ref{lem:splice} to an arbitrary transition system, and choose $P_v$ as the reply of the strategy at $v$ to the request $F_v$ in round $i$. The strategy works against all requests, so it does not matter how $F_v$ depends on the other choices. The replies at $v$ in different rounds are disjoint, so the tours are pairwise compatible. As $m\ge\delta$ at every vertex, this works for $\delta-C_b$ rounds, which is part (i).
+
+\step{Lower bound in (ii)} The lists are now known. Start with $j$ arbitrary transition systems. Visit the vertices one after the other, and at $v$ treat all $j$ systems before going to the next vertex. When we arrive at $v$, all $j$ requests are determined, because the change of the matching at $v$ in one system has no influence on the other systems. By \eqref{eq:game} the number of possible sequences of $j$ replies at $v$ is at least the exponential of $M\sum_{i<j}(\log(m-\chi-i)-1)-o(jm)$, whatever was chosen before. Different choices give different families of tours, since the matching at $v$ is not changed later and a tour determines its transitions. We multiply over all vertices. The error is $o(1)\cdot j\sum_vd_v=o(j|E|)$, because the error in \eqref{eq:game} is uniform and all degrees are at least $\delta$.
+
+\step{Upper bound in (ii)} We count sequences of $j$ disjoint perfect matchings at every vertex, without any other condition. After $i$ of them have been removed, the board is regular of degree $d=m-\chi-i$. By the inequality of Br\'egman for permanents \cite[(2.1)]{AF08}, a $d$-regular bipartite graph with sides of size $m$ has at most $(d!)^{m/d}$ perfect matchings. By \cite[Theorem~1.1]{AF08}, a $d$-regular simple graph with $m$ vertices has at most $(d!)^{m/(2d)}$. In both settings the logarithm of the bound is
+\[
+   \frac Md\log(d!)=M\Bigl(\log d-1+O\Bigl(\frac{\log(2d)}d\Bigr)\Bigr).
+\]
+It remains to sum the error terms over $i<j$. If $j\le m/2$, all $d$ are at least $m/2-1$, and the sum is $O(j\log m/m)=o(j)$. If $j>m/2$, the sum is at most $\sum_{d\le m}O(\log(2d)/d)=O(\log^2m)=o(j)$. Again we multiply over the vertices.
+\end{proof}
+
+\begin{remark}\label{rem:digraphbest}
+In a digraph of minimum out-degree $\delta\ge2$ one cannot always find $\delta$ pairwise compatible tours. Take $\delta$ disjoint complete digraphs on $\delta+1$ vertices, remove an arc $u\to w$ from each, and add a new vertex $x$ with arcs $u\to x\to w$. All in-degrees and out-degrees are $\delta$, and the arc that enters $x$ from one of the complete digraphs cannot be followed by the arc that returns to it.
+\end{remark}

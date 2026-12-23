@@ -1,0 +1,193 @@
+\section{Blocks and stages}\label{sec:blocks}
+
+We now describe the strategy which proves part (i) of Proposition~\ref{prop:game}. It is the same in both settings, except for one phase, which is postponed to Sections~\ref{sec:ord} and~\ref{sec:bip}. We say that a statement holds \emph{for large $t$} if it holds for all $t$ that exceed a constant depending only on $b$. Let $t_*$ be a constant depending only on $b$, so large that all statements below about large $t$ hold for $t>t_*$.
+
+\subsection{Levels}
+Put $\sigma=2$ in setting \setO{} and $\sigma=1$ in setting \setB. We write $m=\sigma N$ and take the points of the board to be the pairs $(y,\pm)$ with $0\le y<N$. In setting \setB, $L$ consists of the points $(y,-)$ and $R$ of the points $(y,+)$; in setting \setO, any two points are adjacent. In both settings $(y,-)$ and $(z,+)$ are adjacent for $y\ne z$.
+
+For $j\ge0$ we divide the numbers $0,\dots,N-1$ into their residue classes modulo $2^j$. A class gives a \emph{block} $B$ of points, with the two \emph{sides} $B^-$ and $B^+$. If $t=\lfloor N/2^j\rfloor$, a side has $t$ or $t+1$ points. The edges of the board inside a block form its \emph{clique}. It is a board of order $\sigma t$ or $\sigma(t+1)$, and so its degree lies between $\sigma t-1$ and $\sigma(t+1)$.
+
+We use only some of these partitions. Let $j_0=0$ and $t_0=N$. As long as $t_i>t_*$, let
+\[
+   j_{i+1}=j_i+\bigl\lfloor\tfrac12\log_2t_i\bigr\rfloor,\qquad t_{i+1}=\bigl\lfloor N/2^{j_{i+1}}\bigr\rfloor .
+\]
+Then $t_{i+1}$ is the integral part of $t_i/2^{j_{i+1}-j_i}$, a number between $\sqrt{t_i}$ and $2\sqrt{t_i}$. So
+\begin{equation}\label{eq:sqrt}
+   \tfrac12\sqrt{t_i}\le t_{i+1}\le2\sqrt{t_i} .
+\end{equation}
+Let $t_p\le t_*$ be the last term. The blocks for $j=j_i$ are the \emph{blocks of level $i$}. There is one block of level $0$, and every block of level $i+1$ is contained in a block of level $i$. We put
+\[
+   D(t)=\bigl\lceil t^{1/20}\bigr\rceil,\qquad\lambda(t)=\bigl\lfloor t^{1/200}\bigr\rfloor,\qquad r(t)=\bigl\lfloor t^{1/5}\bigr\rfloor .
+\]
+Table~\ref{tab:exponents} collects the orders of magnitude that occur in a stage of the game; the quantities will be introduced one after the other.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity in stage $i$, with $t=t_i$ & order & where\\
+\midrule
+$t_{i+1}$, the parameter of the next level & $t^{1/2}$ & \eqref{eq:sqrt}\\
+$D(t)$, bound for the leftovers at a point at the beginning & $t^{1/20}$ & \eqref{eq:u}\\
+$D(t_{i+1})$, nominal degree at the end of the stage & $t^{1/40}$ & Section~\ref{ss:stage}\\
+$\lambda(t)$, edges of a part of a bundle at a point & $t^{1/200}$ & Section~\ref{ss:reserved}\\
+reserved edges at a point, for the levels from $i$ on & at most $t^{1/100}$ & Lemma~\ref{lem:reserves}\\
+$r(t)$, number of rounds in which the leftovers are used & $t^{1/5}$ & Lemma~\ref{lem:clearing}\\
+covered points in a block, in these rounds & at most $t^{24/25}$ & Lemma~\ref{lem:clearing}\\
+$\ell$, error of the degrees, in the later rounds & $t^{1/150}$ & Section~\ref{ss:stage}\\
+conditions of Proposition~\ref{prop:round} on the nominal degree $d$ & $d\ge t^{1/100},\,\ell\,t^{1/200}$ & \eqref{eq:roundhyp}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The exponents, up to constant factors.}
+\label{tab:exponents}
+\end{table}
+
+\subsection{Reserved edges}\label{ss:reserved}
+Before the game begins, we reserve edges between blocks. Let $1\le i<p$, and let $B$ and $C$ be two different blocks of level $i$. A \emph{bundle} between $B$ and $C$ is given by $\lambda(t_i)$ disjoint perfect matchings between a set of $t_i$ numbers from the class of $B$ and a set of $t_i$ numbers from the class of $C$. For every pair $\{y,z\}$ in these matchings, with $y$ in the class of $B$, it contains the edges $(y,-)(z,+)$ and $(y,+)(z,-)$. So it consists of two parts, one from $B^-$ to $C^+$ and one from $B^+$ to $C^-$. Each part has $\lambda(t_i)t_i$ edges, and at most $\lambda(t_i)$ of them at every point.
+
+At every level $i$ with $1\le i<p$ we need the following bundles.
+\begin{itemize}
+\item \emph{Links.} The classes modulo $2^{j_i}$ are numbered $0,\dots,2^{j_i}-1$. We take one bundle for any two consecutive blocks.
+\item \emph{Repair bundles}, in setting \setB{} only. There will be at most $24$ of them at every block; they are described in Section~\ref{ss:repair}.
+\end{itemize}
+
+\begin{lemma}\label{lem:reserves}
+The bundles of all levels $1,\dots,p-1$ can be chosen pairwise disjoint, and such that the bundles of the levels $i,\dots,p-1$ together have at most $t_i^{1/100}$ edges at every point, for all $i$.
+\end{lemma}
+\begin{proof}
+We choose the bundles of the levels $p-1,\dots,1$ in this order. Suppose that the levels above $i$ have been treated, and write $t=t_i$. Every block of level $i$ belongs to at most $2$ links and $24$ repair bundles, so the bundles of level $i$ have at most $26\lambda(t)$ edges at a point. By \eqref{eq:sqrt} the bundles chosen for the levels above $i$ have at most $t_{i+1}^{1/100}\le2t^{1/200}$. The sum is at most $28t^{1/200}\le t^{1/100}$. To find one more matching of a bundle of level $i$, we have to avoid the pairs used so far. There are fewer than $t/2$ of them at every number. So each of the $t$ numbers on one side has more than $t/2$ admissible partners on the other side, and conversely, and by Hall's theorem there is a perfect matching.
+\end{proof}
+
+Note that the reserved edges are invariant under the exchange of $(y,-)$ and $(y,+)$ for all $y$. This will be useful in setting \setB. An edge reserved for some level may well lie inside a block of an earlier level.
+
+\subsection{Partial replies}
+Fix a level $i$ and a round with request $F$. A \emph{partial reply} is a matching $J$ which consists of unspent edges that are not forbidden and join different blocks of level $i$, such that $F\cup J$ contains no cycle. A point is \emph{covered} if it belongs to an edge of $J$, and \emph{free} otherwise. The graph $F\cup J$ is a union of paths, and their ends are the free points. We regard every path as an edge which joins the block of one end to the block of the other end, and obtain a multigraph on the set of blocks, the \emph{path multigraph}. The degree of a block in it is the number of its free points.
+
+In setting \setB{} we orient the edges of $J$ from $L$ to $R$ and those of $F$ from $R$ to $L$. Every path is then a directed path from a free point of $R$ to a free point of $L$. So the path multigraph is a digraph, in which the out-degree of $B$ is the number of free points of $B^+$ and the in-degree is the number of free points of $B^-$.
+
+We call $J$ \emph{balanced} if every block has an even number of free points in setting \setO, and if every block has as many covered points in $B^-$ as in $B^+$ in setting \setB. This means that the path multigraph is an Eulerian graph or an Eulerian digraph. We call $J$ \emph{linked} if the path multigraph is connected.
+
+\begin{lemma}[Completion inside the blocks]\label{lem:complete}
+Let $J$ be a balanced and linked partial reply. Visit the blocks one after the other. When a block $B$ is visited, there is a certain request $F_B$ on the free points of $B$, which depends on $F$, $J$ and the previous choices. If we choose a reply $P_B$ to $F_B$ for every $B$, then $J\cup\bigcup_BP_B$ is a reply to $F$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:splice} to the path multigraph, which is a connected Eulerian graph or digraph. The edge-ends at $B$ are the free points of $B$. After the visit of all blocks we have an Euler tour of the path multigraph. If we follow it along the paths, we see that $F$ together with all chosen edges is a single cycle.
+\end{proof}
+
+To make a partial reply linked, we use the links and the following simple observation.
+
+\begin{lemma}\label{lem:cut}
+Let $H$ be a connected multigraph with even degrees, $B$ a vertex and $e$ an edge at $B$. Then there is at most one other edge $f$ at $B$ such that $H-\{e,f\}$ is not connected. If $e$ is a loop there is none, and $f$ is never a loop.
+\end{lemma}
+\begin{proof}
+Every edge cut of $H$ has an even number of edges, so $H$ has no bridge. Suppose that $H-\{e,f\}$ is not connected. Then $\{e,f\}$ is an edge cut with two connected sides. In particular neither $e$ nor $f$ is a loop. Let $K$ be the side that does not contain $B$. All edges between $K$ and the rest are at $B$, so $K$ is a connected component of $H-B$; it contains the other end of $e$, and $e$ and $f$ are the only edges between $B$ and $K$. So $e$ determines $K$, and $K$ determines $f$.
+\end{proof}
+
+\begin{lemma}[Available edges]\label{lem:avail}
+Let $t=t_i$ be large. Consider one part of a bundle of level $i$ between two blocks $B$ and $C$, and suppose that at most half of its edges are spent. Let $J$ be a partial reply, and let $Y$ be a set of at most $t/10$ points which contains all covered points of $B$ and $C$. Then the part contains an edge $xy$ with $x,y\notin Y$ such that $J\cup\{xy\}$ is a partial reply.
+\end{lemma}
+\begin{proof}
+Let $\lambda=\lambda(t)$. Of the $\lambda t$ edges, at most $\lambda t/2$ are spent and at most $\lambda t/10$ meet $Y$. At a given point of $B$ at most $b$ edges are forbidden, and at most one would close a cycle, namely the one that leads to the other end of the path beginning there. So at most $(b+1)(t+1)$ further edges are excluded. Since $\lambda$ is large, the sum is less than $\lambda t$.
+\end{proof}
+
+\begin{lemma}[Linking]\label{lem:link}
+Let $t=t_i$ be large, and let $J$ be a balanced partial reply which covers at most $t/30$ points in every block. Suppose that at most half of the edges of each part of each link are spent. Then we can add to $J$ at most one edge from each part of each link, such that $J$ becomes linked and remains a balanced partial reply. At most four more points are covered in every block.
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10mm,y=10mm,font=\small]
+\begin{scope}
+\draw[blk] (0,0) rectangle (1.6,2);
+\draw[blk] (3.4,0) rectangle (5,2);
+\node at (.45,1) {$B$};
+\node at (4.55,1) {$C$};
+\node[pt,label=below:{$x$}] (a) at (1.3,1.55) {};
+\node[pt,label=above:{$y$}] (b) at (1.3,.45) {};
+\node[pt,label=below:{$x'$}] (c) at (3.7,1.55) {};
+\node[pt,label=above:{$y'$}] (d) at (3.7,.45) {};
+\draw[ext] (a) .. controls (.9,2.6) and (-.2,2.7) .. (-.8,2.5);
+\draw[ext] (b) .. controls (.9,-.6) and (-.2,-.7) .. (-.8,-.5);
+\draw[ext] (c) .. controls (4.1,2.6) and (5.2,2.7) .. (5.8,2.5);
+\draw[ext] (d) .. controls (4.1,-.6) and (5.2,-.7) .. (5.8,-.5);
+\draw[rep] (a)--(c);
+\draw[rep] (b)--(d);
+\end{scope}
+\end{tikzpicture}
+\caption{Joining two components of the path multigraph. The consecutive blocks $B$ and $C$ lie in different components. Two edges of the link between them (orange) turn four grey paths into two. The grey paths are chosen so that both components remain connected when they are removed.}
+\label{fig:ring}
+\end{figure}
+
+\begin{proof}
+Go through the links in their natural order. Consider the link between $B$ and $C$. If $B$ and $C$ are in the same component of the path multigraph, do nothing. Otherwise we want to add an edge $xx'$ from the part between $B^-$ and $C^+$ and an edge $yy'$ from the part between $B^+$ and $C^-$, such that (Figure~\ref{fig:ring})
+\begin{itemize}
+\item the paths that end at $x$ and at $y$ are different, and the component of $B$ remains connected if both are removed,
+\item the paths that end at $x'$ and at $y'$ have the same property for $C$.
+\end{itemize}
+Suppose that this is done. Four paths are replaced by two. Each of the new paths joins a block of the first component to a block of the second one, and both components were still connected without the four old paths. So they are now one component. In each of the blocks $B$ and $C$, one more point is covered on each side, so $J$ remains balanced. Components are never disconnected, and therefore all blocks are in one component at the end.
+
+It remains to show that the choice is possible. Every block belongs to at most two links, so at any time at most $t/30+4$ points of a block are covered. Choose $xx'$ with Lemma~\ref{lem:avail}, where $Y$ is the set of the covered points in $B$ and $C$. To choose $yy'$, apply the lemma to $J\cup\{xx'\}$, and add to $Y$ the points $x$ and $x'$, the other ends of the paths that ended there, and the ends in $B$ and $C$ of those paths whose removal together with the path at $x$ or at $x'$ disconnects a component. By Lemma~\ref{lem:cut}, which applies since $J$ is balanced, these are at most six points. So $|Y|\le2(t/30+4)+6\le t/10$.
+\end{proof}
+
+\subsection{One stage}\label{ss:stage}
+The game is divided into stages $0,\dots,p-1$. At the beginning of stage $i$, for $0\le i\le p$, the following \emph{invariant} holds.
+\begin{itemize}
+\item The graph of unspent edges is regular of some degree $\Gamma_i$ with $\sigma t_i-1\le\Gamma_i\le\sigma t_i+D(t_i)$.
+\item It contains all cliques of the blocks of level $i$ and all bundles of the levels $i,\dots,p-1$ (for $i=0$: of all levels).
+\end{itemize}
+This is true for $i=0$, where $\Gamma_0=m-\chi$. When stage $p$ is reached, we stop. In stage $i$ we shall play
+\[
+   \Gamma_i-\Gamma_{i+1}\quad\text{rounds, with}\quad\Gamma_{i+1}=\sigma t_{i+1}+D(t_{i+1}),
+\]
+in such a way that the invariant holds at the beginning of stage $i+1$. Nothing is lost between two stages: the unspent edges which are neither in a clique of level $i+1$ nor reserved for later levels simply remain in the graph.
+
+Fix $i<p$ and write $t=t_i$, $t'=t_{i+1}$, $\lambda=\lambda(t)$, $r=r(t)$. An edge is \emph{protected} if it belongs to a clique of level $i+1$ or to a bundle of a level above $i$. By \eqref{eq:sqrt} and Lemma~\ref{lem:reserves}, the number of protected edges at a point lies between
+\begin{equation}\label{eq:prot}
+   \sigma t'-1\qquad\text{and}\qquad\sigma(t'+1)+t'^{1/100}\le\sigma t'+3t^{1/200}.
+\end{equation}
+Let $A$ be the graph of the unspent edges that are not protected. During stage $i$ all replies are taken from $A$. Since the unspent graph is always regular, all replies being perfect matchings, the protected edges remain unspent and the degree decreases by one in each round, the invariant holds for $i+1$ after $\Gamma_i-\Gamma_{i+1}$ rounds. We have to show that so many rounds can be won.
+
+\step{The nominal degree} Let $d=\Gamma_i-\sigma t'$ at the beginning of the stage, and let $d$ decrease by $1$ in every round. By \eqref{eq:prot} the degrees of $A$ always lie between $d-3t^{1/200}$ and $d+1$. For a block $B$ of level $i$ let $A_B$ be the part of $A$ inside $B$, and for a point $x$ let $u_x$ be the number of edges of $A$ that join $x$ to other blocks of level $i$. Then
+\begin{equation}\label{eq:degA}
+   |\deg_{A_B}(x)-d|\le u_x+3t^{1/200}.
+\end{equation}
+At the beginning of the stage all edges of the clique of level $i$ at $x$ are unspent, and there are at least $\sigma t-1$ of them. So
+\begin{equation}\label{eq:u}
+   u_x\le\Gamma_i-(\sigma t-1)\le D(t)+1
+\end{equation}
+at the beginning, and hence at any time.
+
+\step{The invariant inside the blocks} Let $m_B\in\{\sigma t,\sigma(t+1)\}$ be the order of the clique of $B$, considered as a board. At the beginning of the stage, $A_B$ contains all edges of this board except the protected ones, of which there are $O(\sqrt t)$ at every point. Also $d=m_B-O(\sqrt t)$, and $d\le\sigma t\le m_B$ since $D(t)\le\sigma t'$. So by Lemma~\ref{lem:start}, $A_B$ is typical of nominal degree $d$, for every $B$. We shall maintain this property.
+
+\step{A round} In every round we proceed as follows. If $i\ge1$, we choose a balanced partial reply $J$ in $A$ and make it linked with Lemma~\ref{lem:link}. If $i=0$, there is only one block, and $J=\emptyset$. Then we complete $J$ as in Lemma~\ref{lem:complete}: when a block $B$ is visited, we set aside the covered points of $B$ and apply Proposition~\ref{prop:round} to $A_B$ and the request $F_B$. This gives a reply $P_B\subset A_B$ without forbidden edges such that $A_B-P_B$ is typical of nominal degree $d-1$. The round is won, and the graphs $A_B$ are again typical.
+
+We have to verify the hypothesis \eqref{eq:roundhyp} in every round, for the board $B$, with a suitable $\ell$. First suppose that $i\ge1$. Let $U$ be the graph of those edges of $A$ which join different blocks of level $i$ and do not belong to the bundles of level $i$. We call them the \emph{leftovers} from earlier stages. By \eqref{eq:u} the maximum degree of $U$ is at most $D(t)+1$. We divide the stage into two parts.
+
+\begin{lemma}[Clearing]\label{lem:clearing}
+Let $i\ge1$, let $t=t_i$ be large, and let $r=r(t)=\lfloor t^{1/5}\rfloor$. In each of the first $r$ rounds of stage $i$ one can choose a balanced partial reply $J$ which consists of edges of $U$ and of the bundles of level $i$ and covers at most $t^{24/25}$ points in every block, such that
+\begin{enumerate}
+\item these partial replies use at most a quarter of the edges in each part of each bundle,
+\item after the $r$ rounds, $U$ has at most $b+1$ edges at every point.
+\end{enumerate}
+\end{lemma}
+
+The lemma will be proved in Section~\ref{sec:ord} for setting \setO{} and in Section~\ref{sec:bip} for setting \setB. After the first $r$ rounds we always start with $J=\emptyset$, and we do not use $U$ any more.
+
+The stage has at most $\Gamma_i\le3t$ rounds. So Lemma~\ref{lem:link} takes at most $3t$ edges from each part of each link, and this is less than a quarter of the $\lambda t$ edges of the part. Together with (i) this shows that at most half of the edges are ever spent, as Lemma~\ref{lem:link} requires.
+
+\step{Verification for the first $r$ rounds} The stage has more than $r$ rounds, since $\Gamma_i-\Gamma_{i+1}\ge t/2$ by \eqref{eq:sqrt}. At most $\ell=t^{24/25}+4$ points of $B$ are set aside, and by \eqref{eq:degA} and \eqref{eq:u} the degrees of $A_B$ differ from $d$ by less than $\ell$. We have $d\ge\sigma t-1-\sigma t'-r\ge t/2$, and this is larger than $\ell\,m_B^{1/200}$.
+
+\step{Verification for the remaining rounds} At most $\ell=t^{1/150}$ points of $B$ are set aside, since there are at most four of them. At a point $x$, $A$ contains at most $b+1$ edges of $U$ and at most $26\lambda$ edges of bundles of level $i$. So by \eqref{eq:degA} the degrees of $A_B$ differ from $d$ by at most $b+1+26\lambda+3t^{1/200}\le\ell$. Before every round of the stage, \eqref{eq:sqrt} gives
+\[
+   d>D(t')\ge\tfrac12t^{1/40} .
+\]
+Since $\frac1{40}>\frac1{100}$ and $\frac1{40}>\frac1{150}+\frac1{200}$, this is larger than $m_B^{1/100}$ and $\ell\,m_B^{1/200}$ if $t$ is large. For $i=0$ the same verification applies in all rounds, with $u_x=0$ and without points set aside.
+
+So all rounds of the stage can be won, and the invariant holds at the beginning of stage $i+1$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:game}\textup{(i)}, assuming Lemma~\ref{lem:clearing}]
+We follow the strategy up to the beginning of stage $p$. The unspent degree is then at most $\sigma t_p+D(t_p)\le3t_*+1$. So at least $m-1-(3t_*+1)$ rounds have been won, and we can take $C_b=3t_*+2$. If $N\le t_*$, then $p=0$ and there is nothing to prove.
+\end{proof}
+
+The number of stages is of order $\log\log m$, but it does not enter in the proof.

@@ -1,0 +1,66 @@
+\section{Endogeny}\label{sec:endogeny}
+
+We prove the last assertion of Theorem~\ref{thm:rde}. By a well-known argument, recalled at the end of the section, it suffices to prove that two solutions driven by the same Poisson processes coincide. So let $(X,Y)$ be a pair of random variables, each with the law~\eqref{eq:full}, such that
+\begin{equation}\label{eq:pair}
+   (X,Y)\eqlaw\bigl(\ord_r(\xi_i-X_i),\ \ord_r(\xi_i-Y_i)\bigr),
+\end{equation}
+where the pairs $(X_i,Y_i)$ are independent copies of $(X,Y)$, independent of the Poisson process $(\xi_i)$. We shall prove that $X=Y$ almost surely. Put
+\[
+   D(x)=\PP(X\ge x,\,Y<x)=\PP(Y\ge x,\,X<x);
+\]
+the two probabilities are equal because $X$ and $Y$ have the same law.
+
+\emph{The marginal law.} Let $k(z)=s z^{s-1}$ for $z>0$ and $k(z)=0$ for $z\le0$. Since $\pos{x+X}^s=\int_{-\infty}^xk(z+X)\,\dif z$, the function $A$ is locally absolutely continuous and $A'(x)=\E k(x+X)$ for almost every $x$. As $\PP(X\ge x)=h_r(A(x))$, the law of $X$ has the density
+\begin{equation}\label{eq:density}
+   f(x)=p_r(A(x))\,A'(x),\qquad p_r(a)=-h_r'(a)=\e^{-a}\frac{a^{r-1}}{(r-1)!},
+\end{equation}
+and therefore
+\begin{equation}\label{eq:kernel}
+   A'(x)=\int_\R k(x+t)f(t)\,\dif t .
+\end{equation}
+
+\emph{Two correlated Poisson variables.} Fix $x$. Let $N_1$ be the number of $i$ with $\xi_i-X_i<x$, and $N_2$ the number of $i$ with $\xi_i-Y_i<x$. Splitting the marked Poisson process according to which of the two inequalities hold, we see that
+\[
+   N_1=\Pi_0+\Pi_1,\qquad N_2=\Pi_0+\Pi_2
+\]
+with independent Poisson variables $\Pi_0,\Pi_1,\Pi_2$. The mean of $\Pi_1$ is, with the variable $t=\xi-x$,
+\[
+   B(x)=\int_0^\infty\PP(X>\xi-x,\,Y\le\xi-x)\,\nus(\dif\xi)=\int_\R k(x+t)D(t)\,\dif t ,
+\]
+since there are no atoms. The mean of $\Pi_2$ is the same. The mean of $N_1$ and of $N_2$ is $A(x)$. We have $A(x)>0$ for every $x$: by~\eqref{eq:full}, $\PP(X\ge t)=h_r(A(t))>0$ for all $t$, since $A(t)$ is finite, so $X$ is not bounded above.
+
+\begin{lemma}\label{lem:poisson}
+Let $N_1=\Pi_0+\Pi_1$ and $N_2=\Pi_0+\Pi_2$ with independent Poisson variables of means $q,a-q,a-q$, where $0\le q\le a$ and $a>0$. Then
+\[
+   \PP(N_1<r,\ N_2\ge r)\le(a-q)\,p_r(a),
+\]
+with strict inequality if $q<a$.
+\end{lemma}
+\begin{proof}
+Let $\Gamma(q)=\PP(N_1<r,N_2<r)$ for fixed $a$. The generating function of $(N_1,N_2)$ is
+\[
+   \E z^{N_1}w^{N_2}=\exp\bigl(a(z-1)+a(w-1)+q(z-1)(w-1)\bigr).
+\]
+Its derivative in $q$ is the same function multiplied by $(z-1)(w-1)$. If we sum the coefficients of $z^iw^j$ over $0\le i,j<r$, the sums telescope and we get
+\[
+   \Gamma'(q)=\PP(N_1=r-1,\,N_2=r-1)\le\PP(N_1=r-1)=p_r(a),
+\]
+with strict inequality for $q<a$. For $q=a$ we have $N_1=N_2$ and $\Gamma(a)=h_r(a)$. So
+\[
+   \PP(N_1<r,N_2\ge r)=h_r(a)-\Gamma(q)=\int_q^a\Gamma'(q')\,\dif q',
+\]
+and the lemma follows.
+\end{proof}
+
+\emph{Conclusion.} The event $\{X\ge x,Y<x\}$ corresponds in~\eqref{eq:pair} to $\{N_1<r,N_2\ge r\}$. So the lemma gives, for every $x$,
+\begin{equation}\label{eq:pointwise}
+   D(x)\le p_r(A(x))\,B(x),\qquad\text{with strict inequality if }B(x)>0 .
+\end{equation}
+Now integrate both sides against $\dif A$. By~\eqref{eq:density}, Tonelli's theorem, and~\eqref{eq:kernel},
+\begin{align*}
+   \int_\R p_r(A(x))B(x)\,\dif A(x)&=\int_\R f(x)\int_\R k(x+t)D(t)\,\dif t\,\dif x\\
+   &=\int_\R D(t)\int_\R k(x+t)f(x)\,\dif x\,\dif t=\int_\R D(t)\,\dif A(t).
+\end{align*}
+This is finite, because $D(t)\le\PP(X\ge t)$ and $\int_\R h_r(A(t))\,\dif A(t)=\int_0^\infty h_r(a)\,\dif a=r$. Thus the two sides of~\eqref{eq:pointwise} have the same finite integral. They are equal $\dif A$-almost everywhere, which forces $B=0$ and then $D=0$ $\dif A$-almost everywhere. The function $A$ is strictly increasing, and $D$ is continuous because the marginal laws have no atoms. So $D=0$ everywhere. Hence $X=Y$ almost surely.
+
+\emph{From pairs to endogeny.} This is the argument of Aldous and Bandyopadhyay~\cite{AB05}. Given all the Poisson processes of the tree, take two conditionally independent samples of the recursive tree process. The subtrees of the children, with their two samples, are independent of one another and of the Poisson process at the root. So the values $(X,Y)$ of the two samples at the root satisfy~\eqref{eq:pair}, and $X=Y$ almost surely. Two conditionally independent variables with the same conditional law can be almost surely equal only if this conditional law is a point mass. So the value at the root is a function of the Poisson processes. This completes the proof of Theorem~\ref{thm:rde}.\qed

@@ -1,0 +1,40 @@
+name = "matchingPositivity"
+version = "1.0.0"
+description = "Positivity of the differences of matching numbers in random regular bipartite graphs"
+keywords = ["math", "combinatorics", "probability", "matchings", "monomer-dimer model", "random regular graph", "graph positivity"]
+license = "Apache-2.0"
+defaultTargets = ["MatchingPositivity", "Audit"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.unnecessarySimpa = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The statements with Mathlib only (`MatchingPositivity/Statement.lean`) and the proof.
+[[lean_lib]]
+name = "MatchingPositivity"
+
+# Checks of the definitions.
+[[lean_lib]]
+name = "Audit"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

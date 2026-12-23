@@ -1,0 +1,170 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The main result}
+Give the edges of the complete graph $K_n$ independent random costs, and let $T_n$ be the least total cost of a tour, that is, of a cycle through all $n$ vertices. No triangle inequality is assumed. This is the mean field, or random link, travelling salesman problem.
+
+Only the cheapest edges at each vertex should matter, so the answer should depend on the common law of the costs only through its behaviour near zero. Let $Z\ge0$ have this law, let $F$ be its distribution function, and suppose that for some $0<s<\infty$
+\begin{equation}\label{eq:zero}
+   \frac{F(t)}{t^s}\longrightarrow1\qquad(t\downarrow0).
+\end{equation}
+The exponent $s$ is called the pseudo-dimension, because the distances from a point to random points in dimension $s$ behave in this way. That the limit is $1$ is a normalization. The cheapest edge at a vertex costs about $n^{-1/s}$, so $T_n$ should be of order $n^{1-1/s}$.
+
+\begin{maintheorem}\label{thm:tsp}
+Let $0<s<\infty$ and $1\le p<\infty$. If~\eqref{eq:zero} holds and $\E Z^p<\infty$, then
+\[
+   n^{1/s-1}\,T_n\longrightarrow\beta_{2,s}\qquad\text{in }L^p,
+\]
+where $\beta_{2,s}\in(0,\infty)$ is the constant defined in~\eqref{eq:beta} below. The same holds for the least cost of a $2$-factor, that is, of a set of disjoint cycles covering all the vertices.
+\end{maintheorem}
+
+For $s\ge1$ the convergence in probability is a theorem of W\"astlund~\cite{Was10,Was09}. He left the range $0<s<1$ open; see Section~\ref{ss:known} for independent simultaneous work by V\'azquez Velasco~\cite{VV26}, who gives a proposed proof of the convergence in probability in this range.
+
+The main points of this paper are the following. The convergence in Theorem~\ref{thm:tsp} holds in $L^p$, under the natural moment assumption, and the theorem has been verified in Lean (Section~\ref{sec:formal}). Almost optimal tours nearly coincide, and the costs of their edges have a limit law (Corollary~\ref{cor:tours}). This follows from a uniqueness theorem for almost optimal partial $r$-factors in general regular graphs of large degree (Theorem~\ref{thm:stab}). The proofs rest on a study of the equation that defines the constant (Theorem~\ref{thm:rde}).
+
+\subsection{The constant}
+For an integer $r\ge1$ put
+\[
+   h_r(a)=\e^{-a}\sum_{j=0}^{r-1}\frac{a^j}{j!},\qquad
+   \nus(\dif w)=s\,w^{s-1}\dif w\quad(w>0).
+\]
+Thus $h_r(a)$ is the probability that a Poisson variable of mean $a$ is less than $r$. Consider a real random variable $X$ such that
+\begin{equation}\label{eq:full}
+   \PP(X\ge x)=h_r(A(x)),\qquad A(x)=\E\pos{x+X}^s<\infty\qquad(x\in\R).
+\end{equation}
+Theorem~\ref{thm:rde} says that there is exactly one such law. With independent copies $X_1,X_2$ of $X$, the constant is
+\begin{equation}\label{eq:beta}
+   \bet=\frac{s}{2(s+1)}\,\E\pos{X_1+X_2}^{s+1}.
+\end{equation}
+
+Equation~\eqref{eq:full} has a probabilistic meaning, which is due to Aldous~\cite{Ald01}; see Section~\ref{ss:known}. Let $\xi_1,\xi_2,\dots$ be the points of a Poisson process on $(0,\infty)$ with intensity $\nus$, let $X_1,X_2,\dots$ be independent copies of $X$, independent of the process, and let $\ord_r$ denote the $r$th smallest value of a family. Then~\eqref{eq:full} says that
+\begin{equation}\label{eq:rde}
+   X\ \eqlaw\ \ord_r(\xi_i-X_i).
+\end{equation}
+Indeed the number of $i$ with $\xi_i-X_i<x$ is a Poisson variable, and its mean is $\E\pos{x+X}^s=A(x)$. The $\xi_i$ are the limits of the rescaled costs of the edges at a vertex, in increasing order. The variable $X$ measures how much a vertex is ready to pay for an edge: an edge will be used when its cost is less than the sum of the offers of its two ends. We explain this in Section~\ref{ss:idea}.
+
+For $s=1$ the constant can be computed (Section~\ref{sec:equation}): $\beta_{1,1}=\pi^2/12$ and $\beta_{2,1}=2.0415\ldots$ We know of no closed formula for other $s$. Table~\ref{tab:beta} gives approximate values, for illustration.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rccccc}
+\toprule
+$s$ & $1/2$ & $3/4$ & $1$ & $3/2$ & $2$\\
+\midrule
+$\beta_{2,s}$ & $6.853$ & $2.960$ & $2.042$ & $1.476$ & $1.285$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Approximate values of $\beta_{2,s}$, from a discretization of~\eqref{eq:full} on a grid. The digits agree at two resolutions, but the error is not certified. The program \texttt{beta.py} is distributed with the source of the paper. These values are not used in the proofs.}\label{tab:beta}
+\end{table}
+
+\subsection{The equation, and essential uniqueness}
+Imagine an infinite rooted tree in which the children of every vertex are given by independent Poisson processes of intensity $\nus$, and at every vertex $v$ a variable $X_v$ with the law~\eqref{eq:full}, such that $X_v=\ord_r(\xi_i-X_{vi})$, where $vi$ is the $i$th child of $v$ and $\xi_i$ the cost of the edge to it. Such a family exists by Kolmogorov's extension theorem: start with independent copies at depth $k$, work upwards, and use~\eqref{eq:rde} to see that the laws are consistent in $k$. It is the \emph{recursive tree process} of~\eqref{eq:rde}. It is called \emph{endogenous} if the value at the root is a measurable function of the Poisson processes alone, so that no extra randomness enters from infinity~\cite{AB05}.
+
+\begin{maintheorem}\label{thm:rde}
+For all real $s>0$ and all integers $r\ge1$, equation~\eqref{eq:full} has a unique solution in law. There are $C,c>0$, depending on $r$ and $s$, with $\PP(|X|\ge t)\le C\e^{-ct^s}$ for $t\ge0$. The recursive tree process is endogenous.
+\end{maintheorem}
+
+The third result concerns finite graphs again. It says that all almost optimal solutions nearly coincide. Let $G$ be a simple $d$-regular graph on $N$ vertices, let the edges have independent costs $Z_e$ with distribution function $F$, and put $W_e=d^{1/s}Z_e$. For a set $M$ of edges write $W(M)=\sum_{e\in M}W_e$. A \emph{partial $r$-factor} is a set of edges in which every vertex has degree at most $r$. For $u>0$ let
+\begin{equation}\label{eq:near}
+   \near_u=\bigl\{M:\ M\text{ a partial }r\text{-factor},\ |M|\ge(r/2-u)N,\ W(M)\le(\bet+u)N\bigr\}.
+\end{equation}
+
+\begin{maintheorem}\label{thm:stab}
+Let $r\ge1$, let $F$ satisfy~\eqref{eq:zero}, let $\eps>0$, and let $\varphi$ be a bounded continuous function on $[0,\infty)$. There are $u,c>0$ and $d_0$ such that for every $d\ge d_0$ and every simple $d$-regular graph on $N$ vertices, the following holds with probability at least $1-\e^{-cN}$. First, $|\near_u|\le\e^{\eps N}$. Second, for all $M,M'\in\near_u$,
+\begin{gather}
+   |M\triangle M'|\le\eps N,\label{eq:aeu}\\
+   \biggl|\frac1N\sum_{e\in M}\varphi(W_e)-\frac12\int_0^\infty\varphi(w)\,\PP(X_1+X_2>w)\,\nus(\dif w)\biggr|\le\eps .\label{eq:marks}
+\end{gather}
+\end{maintheorem}
+
+No moment is assumed here, and nothing is said about the existence of members of $\near_u$: a regular graph need not have an $r$-factor at all. The statement holds simultaneously for all members, including those chosen with full knowledge of the costs. On the complete graph, Theorem~\ref{thm:tsp} provides members, and we obtain the following.
+
+\begin{maincorollary}\label{cor:tours}
+Let $s>0$, let~\eqref{eq:zero} hold and let $\E Z<\infty$. For each $n$ let $M_n$ and $M'_n$ be sets of edges of $K_n$, each of them a tour or a $2$-factor, possibly random and dependent on the costs, whose costs are at most $T_n+o(n^{1-1/s})$ in probability. Then $|M_n\triangle M_n'|/n\to0$ in probability. Moreover the empirical law of the rescaled costs $n^{1/s}Z_e$, $e\in M_n$, converges weakly, in probability, to the law with density $\frac12\,s\,w^{s-1}\,\PP(X_1+X_2>w)$ on $(0,\infty)$, where $r=2$.
+\end{maincorollary}
+\begin{proof}
+Take $r=2$, $d=n-1$, $N=n$. By Theorem~\ref{thm:tsp} both sets belong to $\near_u$ with probability tending to one, for every fixed $u>0$. Apply Theorem~\ref{thm:stab} for a countable family of functions $\varphi$ that determines weak convergence. The limit has total mass one; see~\eqref{eq:alpha} and the end of Section~\ref{sec:partial}. The factors $n^{1/s}$ and $d^{1/s}$ are asymptotically equal.
+\end{proof}
+
+In particular an optimal tour and an optimal $2$-factor share $n-o(n)$ edges, in probability.
+
+\subsection{What was known}\label{ss:known}
+\emph{Tours and $2$-factors.} The limits for matchings and tours were predicted by physicists with the replica and cavity methods; see the references in~\cite{Was10,Was09}. For $s=1$ W\"astlund~\cite{Was10} proved the limit for the tour and found the constant $2.0415\ldots$ In the preprint~\cite{Was09} he treated all $s\ge1$: Theorem~2.1 there concerns matchings and Theorem~3.1 tours. The costs there are powers of exponential variables; W\"astlund remarks in his conclusion that convergence in probability extends to other laws by standard arguments. (The published version~\cite{Was12} has the title ``Replica symmetry of the minimum matching''; we cite the preprint for tours.) After his Theorem~2.1 W\"astlund writes that the method should in principle apply also when $0<s<1$, but that ``some difficulties'' have prevented him from establishing the limit in that case. He repeats the question in his conclusion. Theorem~\ref{thm:tsp} treats this range for tours and $2$-factors, as does the independent work~\cite{VV26} discussed below. For $s>1$, D'Achille, Goldman, Grotto, Mattesini and Trevisan~\cite[Theorem~1.1]{DGGMT26} obtain the limit of the expected cost for tours and for $r$-factors with any fixed $r$; their main subject is the comparison with random points in high dimension.
+
+The passage from $2$-factors to tours is due to Frieze~\cite{Fri04}, for uniform costs: the cycles of an optimal $2$-factor can be patched into a tour at small cost. W\"astlund~\cite[Section~3.1]{Was09} notes that this extends to $s\ge1$ by concavity, and states, without giving details, that under minor changes Frieze's proof works also for $0<s<1$. So the patching step in this range should not be regarded as a new phenomenon. We need a version of it that starts from a \emph{partial} $2$-factor, and we give a complete proof in Sections~\ref{sec:completion} and~\ref{sec:cost}. We have not had access to the full text of~\cite{Fri04} and make no comparison between the two arguments.
+
+\emph{Matchings.} For $r=1$ the limit is a theorem of Aldous~\cite{Ald01} for $s=1$ on the bipartite graph $K_{n,n}$, of W\"astlund~\cite{Was09,Was12} for $s\ge1$, and of Larsson~\cite{Lar21} for $0<s<1$, both on $K_{n,n}$ and on $K_{2n}$. Larsson also conjectures that the limit persists for sequences of dense graphs with a regular graphon limit; this concerns matchings and other host graphs, and we do not address it.
+
+\emph{The equation.} In the form~\eqref{eq:rde} the equation is due to Aldous~\cite{Ald01}; here and below we refer to the sections and theorems of the preprint arXiv:math/0010063. For $r=s=1$ it is the basis of his proof. In his Sections~5.1 and~5.2 he writes it also for costs with a power-law density near zero (the case $s>1$), then with the second smallest value for the tour, together with the corresponding formula for the limit (up to normalization), and he proposes the $k$th smallest value for assignments of degree $k$. These extensions are heuristic there: he gives no proof for them. For the tour he notes the agreement with the solution found by Krauth and M\'ezard with the cavity method.
+
+Uniqueness of the solution of~\eqref{eq:full} was known for $s\ge1$: see Parisi and W\"astlund~\cite{PW18} for $r=2$, $s=1$, Khandwawala~\cite{Kha14} for all $r$ and $s=1$, Salez~\cite{Sal15} for $r=1$, $s>1$, and the synthesis in \cite[Theorem~4]{KT16} for all $r$ and $s\ge1$. For $0<s<1$ and $r=1$ Larsson~\cite{Lar21} proved uniqueness for the equation with a cutoff, and Salez~\cite[Remark~1]{Sal15} asked about the equation without cutoff. With a cutoff, uniqueness for all $r$ and $s>0$ is also proved in \cite[Proposition~2.3]{DGGMT26}. Without cutoff, for all $r$ and $s>0$, see also~\cite{VV26}.
+
+\emph{Endogeny.} This was proved by Bandyopadhyay~\cite{Ban11} for $r=1$, $s=1$ and by Kleptsyn and Triestino~\cite[Theorem~3]{KT16}, in a preprint, for all $r$ and $s>1$. (Both~\cite{VV26} and~\cite{DGGMT26} refer to a notice on Triestino's web page about a revision of this preprint. We have not been able to consult it. Our proof does not use~\cite{KT16} and also covers $s>1$.) In their Remark~11 Kleptsyn and Triestino write, about the range $0<s<1$, that it would be interesting to see whether their methods apply. Theorem~\ref{thm:rde} covers this range by a different method, which is essentially the one found independently in~\cite{VV26}. It also covers $s=1$, $r\ge2$, which Khandwawala~\cite{Kha14} mentioned as open. Murthy~\cite{Mur25} announces a proof of endogeny for all $r\ge1$, for the equation associated with $r$-factors of the complete graph. The announcement contains no proof and does not specify the exponent, which we understand to be $s=1$; we have found no paper. The result was expected: Remark~13 of~\cite{KT16} says that endogeny ``must hold also'' when $s\le1$, as the case treated by Bandyopadhyay suggests.
+
+\emph{Essential uniqueness.} For $r=1$, $s=1$ and exponential costs on $K_{n,n}$, Aldous~\cite[Theorem~4]{Ald01} proved a statement in expectation: if the expected proportion of places where an assignment differs from the optimal one is at least $\delta>0$, then in the limit its expected cost exceeds the optimal one by a positive proportion, depending on $\delta$. (He explains before why the choice of the exponential law is no real restriction when the density at zero is positive.) He called this property asymptotic essential uniqueness. His proof is the model for ours: Sections~\ref{sec:tree} and~\ref{sec:stability} follow its plan, as explained at the beginning of Section~\ref{sec:tree}. Aldous and Percus~\cite{AP03} studied how the excess cost depends on the proportion $\delta$ of changed edges, for matchings and tours. In the mean field model they found an excess of order $\delta^3$, by an analysis on the infinite tree combined with numerical computations, not by a complete proof. D'Ambrosio~\cite{DAm26}, in a preprint of December 2026, announces a proof of this law for $r=1$, $s=1$ and exponential costs, on $K_{n,n}$ and on the complete graph, with the exact constant. This contains the essential uniqueness of almost optimal perfect matchings in these two cases, in a much more precise form than~\eqref{eq:aeu}. Kenter~\cite{Ken26a} independently obtained the same law, with the same constant, for assignments. In a second preprint~\cite{Ken26b} he treats tours in the \emph{directed} model, where the two orientations of an edge have independent exponential costs and the limits are those of the assignment problem; the excess cost has again order $\delta^3$. This does not cover the undirected tours considered here. We have read the statements of~\cite{DAm26,Ken26a,Ken26b} but not checked the proofs. W\"astlund~\cite[Conclusion]{Was09} points out that essential uniqueness is not established in his work, and that it is what is needed to justify the predictions on edge lengths in optimal matchings and tours. Theorem~\ref{thm:stab} and Corollary~\ref{cor:tours} provide this.
+
+In sparse graphs, Enriquez, Liu, M\'enard and Perchet~\cite{ELMP26} use a closely related strategy. They consider finite graphs which converge locally to a Bienaym\'e--Galton--Watson tree with finite mean degree and independent weights without atoms. They prove that the optimal unimodular matching of the tree is unique in law, and that the matchings of maximal weight of the finite graphs converge locally to it. In their Section~7.3 they indicate an extension to subgraphs with bounded degrees. In our setting the degree tends to infinity and the cost is minimized. Theorem~\ref{thm:stab} also bears on all almost optimal sets at once, with exponentially small exceptional probabilities. D'Achille et al.~\cite[Proposition~8.3]{DGGMT26} prove endogeny, and the uniqueness of the optimal invariant $r$-factor on the infinite tree, for \emph{logarithmic} costs, a case which is not of the form~\eqref{eq:zero}. This is close to Proposition~\ref{prop:treeopt} below.
+
+\emph{A recent neighbouring work.} Shkrob~\cite{Shk26} (November 2026) computes the free energy of the assignment problem on $K_{n,n}$ for every $s>0$ and every positive temperature, on the scale where the optimum is of order $n$, and deduces the exponential growth rate of the number of near-optimal assignments. The positive-temperature equation there plays the role of~\eqref{eq:full}. Tours are mentioned in~\cite{Shk26} among the questions for future work. Neither its results nor ours contain the others.
+
+\emph{Independent simultaneous work.} While checking the literature before making this paper public, we found three texts by A.~V\'azquez Velasco~\cite{VV26} in a repository which contains them since December~22, 2026. They give a proposed proof of the limit in Theorem~\ref{thm:tsp} for every $s>0$, in probability and without any moment assumption, with the same constant; of the corresponding limit for $k$-factors of $K_n$, $k\ge2$; and of the existence, uniqueness and endogeny in Theorem~\ref{thm:rde}. Our work was done without knowledge of these texts. The arguments for endogeny are essentially the same: an inequality for two correlated Poisson variables, integrated against a measure for which both sides have the same integral. The two constructions of a tour also have common features: the completion of a partial factor by augmenting paths among the cheapest arcs, the use of rotations, and the Cauchy--Schwarz inequality for the costs. Where we bound the number of cycles by a symmetry argument (Lemma~\ref{lem:augment}), \cite{VV26} absorbs most of the cycles by a greedy step. We have read these texts but not checked the proofs in detail.
+
+To our knowledge, the following are contained neither there nor in earlier work: the convergence in $L^p$ in Theorem~\ref{thm:tsp} for $0<s<1$; Theorem~\ref{thm:stab} for $(r,s)\ne(1,1)$; Corollary~\ref{cor:tours}; and the formal verification described in Section~\ref{sec:formal}. For $r=s=1$ the qualitative statement~\eqref{eq:aeu} should not be regarded as new for perfect matchings of $K_{n,n}$, by~\cite{Ald01}, nor of the complete graph, by~\cite{DAm26} (see also~\cite{Ken26a} for $K_{n,n}$); what Theorem~\ref{thm:stab} adds in this case is the general regular graph, the partial matchings and the exponential probabilities. We searched the literature, including the papers listed as citing~\cite{Was09,Was10,Was12,Sal15,Lar21,Kha14,KT16} in at least one of two citation databases, and found no other proof. We judged most of these papers by title or abstract only, so the search was not exhaustive.
+
+\subsection{The idea of the proof}\label{ss:idea}
+\emph{A penalty instead of a constraint.} This first step is due to W\"astlund, who calls it the diluted problem \cite[Sections~2.3 and~3.3]{Was09}. Multiply the costs by $d^{1/s}$ with $d=n-1$, so that the relevant edges cost about $1$ and the optimum is of order $n$. Fix a large number $\lambda$, and look for a set of edges with degree at most $2$ at every vertex which minimizes the cost plus $\lambda$ for each of the edges that are missing. Edges of cost more than $\lambda$ are now useless. The others form a sparse random graph, which looks near a given vertex like a random tree with Poisson offspring.
+
+On a tree, the problem is solved by passing messages from the leaves to the root. The message $X_v$ sent by $v$ to its parent says how much $v$ loses if one of its two places is reserved for the parent; more exactly, it is $\lambda/2$ minus this loss. One finds that $X_v$ is the second smallest of the numbers $w-X_{\text{child}}$, cut off at $\lambda/2$. This is~\eqref{eq:rde} with a cutoff. An edge of cost $w$ is used if and only if $w<X'+X''$, where $X'$ and $X''$ are the messages arriving at its two ends. This explains the constant: the mean cost per vertex is
+\[
+   \frac12\int_0^\infty w\,\PP(X_1+X_2>w)\,\nus(\dif w)=\beta_{2,s}.
+\]
+
+\emph{No influence from infinity.} For this to describe a finite graph, the message at the root must not depend on what happens far away. Start with the two extreme messages $\pm\lambda/2$ far away. They produce two values $U\le V$ at the root, and we need $U=V$. The recursion is decreasing, so $U$ is computed from copies of $V$ and conversely. An integration by parts gives a quantity that is symmetric in $U$ and $V$, and this forces $U=V$ (Lemma~\ref{lem:collapse}). This short argument does not distinguish $s<1$ from $s\ge1$. Letting $\lambda\to\infty$ needs only tail estimates and the uniqueness in Theorem~\ref{thm:rde}.
+
+\emph{From paths to a tour.} The optimum with penalty $\lambda$ is a collection of paths and cycles in which few edges are missing. After removing one edge from each cycle we have $m=o(n)$ paths covering all vertices. They have to be joined into a tour, by changing only $o(n)$ edges and at a cost $o(n)$. For this we keep a small part of the randomness in reserve: each cost is written as the minimum of several independent costs, most of which have not been looked at yet. There are two steps (Figure~\ref{fig:steps}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92,vtx/.style={circle,fill=black,inner sep=1.1pt},every node/.style={font=\small}]
+% paths
+\begin{scope}
+\foreach \y/\n in {0/4,0.6/3,1.2/4}{
+  \foreach \x in {1,...,\n} \node[vtx] (a\x) at (\x*0.6,\y) {};
+  \draw[thick] (0.6,\y)--(\n*0.6,\y);}
+\node[vtx] at (2.4,0.6) {};
+\node[align=center] at (1.5,-0.95) {$m$ paths\\(few edges missing)};
+\end{scope}
+\draw[-{Stealth},thick] (3.1,0.6)--(4.3,0.6) node[midway,above]{step 1};
+% permutation
+\begin{scope}[xshift=5.6cm,yshift=0.6cm]
+\draw[thick] (0,0) circle (0.62);
+\draw[thick] (1.7,0.25) circle (0.45);
+\draw[thick] (1.55,-0.72) circle (0.26);
+\foreach \t in {0,60,...,300} \node[vtx] at (\t:0.62) {};
+\foreach \t in {20,110,200,290} \node[vtx] at ([shift={(1.7,0.25)}]\t:0.45) {};
+\foreach \t in {30,210} \node[vtx] at ([shift={(1.55,-0.72)}]\t:0.26) {};
+\node[align=center] at (0.75,-1.55) {a permutation with\\$O(\log n)$ cycles};
+\end{scope}
+\draw[-{Stealth},thick] (8.5,0.6)--(9.7,0.6) node[midway,above]{step 2};
+\begin{scope}[xshift=11.6cm,yshift=0.6cm]
+\draw[thick] (0,0) ellipse (1.35 and 0.75);
+\foreach \t in {0,30,...,330} \node[vtx] at ({1.35*cos(\t)},{0.75*sin(\t)}) {};
+\node[align=center] at (0,-1.55) {a tour\\\vphantom{$O(\log n)$}};
+\end{scope}
+\end{tikzpicture}
+\caption{Joining the paths. Step 1 uses about $m\log(n/m)$ new edges, step 2 uses $O(\log^2n)$.}\label{fig:steps}
+\end{figure}
+
+In step~1 the paths are oriented, and the end of each path must be linked to the beginning of some path. We use a random \emph{directed} graph in which every vertex keeps its $k$ cheapest outgoing and incoming arcs. Alternating paths give a permutation that keeps all but $O(m\log(n/m))$ arcs of the old paths. A permutation can have many cycles. The key point is that, when the permutation is chosen at random among the best ones, the new arcs are distributed so symmetrically that every new arc closes a cycle with small probability, as in the construction of a uniform random permutation. So there are only $O(\log n)$ cycles. In step~2 these cycles are merged one by one by rotations in sparse random graphs, a technique introduced by P\'osa (see the survey~\cite{Fri19}).
+
+The cost of each step is controlled separately from the number of new edges, by the Cauchy--Schwarz inequality. This is why the exponent $s$ plays no role.
+
+\emph{Endogeny and essential uniqueness.} For Theorem~\ref{thm:rde} we take two solutions $X,Y$ on the same tree and let $D(x)=\PP(X\ge x>Y)$. A comparison of two correlated Poisson variables gives a pointwise inequality $D\le p\cdot B$, where $B$ is an integral transform of $D$. Both sides turn out to have the same integral against the measure $\dif A$. So there is equality everywhere, and this is possible only if $D=0$. For Theorem~\ref{thm:stab} we show that an optimal $r$-factor on the infinite tree is unique among those whose law does not favour any vertex. The plan is that of Aldous~\cite{Ald01}. Two different ones would differ along infinite paths, along which a certain gap is constant. We show that a ray following such a path would meet, infinitely often, an event of conditional probability bounded away from one. A compactness argument transfers the result to finite graphs.
+
+\subsection{Formal verification}
+Theorem~\ref{thm:tsp}, and in Theorem~\ref{thm:rde} the existence, the uniqueness and the tail bound, have been proved in Lean~4 with Mathlib, without any hypothesis. The endogeny in Theorem~\ref{thm:rde}, Theorem~\ref{thm:stab} and Corollary~\ref{cor:tours} have not been formally verified. The formal proofs differ from the text in several places; see Section~\ref{sec:formal}.
+
+\subsection{Organization}
+Sections~\ref{sec:penalty} and~\ref{sec:equation} study the equation with and without cutoff. Section~\ref{sec:partial} treats partial $r$-factors in regular graphs. Sections~\ref{sec:completion} and~\ref{sec:cost} contain the two joining steps and the proof of Theorem~\ref{thm:tsp}. Section~\ref{sec:endogeny} proves endogeny, and Sections~\ref{sec:tree} and~\ref{sec:stability} prove Theorem~\ref{thm:stab}. Sections~\ref{sec:endogeny} to~\ref{sec:stability} do not use Sections~\ref{sec:completion} and~\ref{sec:cost}. Section~\ref{sec:formal} says which statements have been formally verified.
+
+Throughout, $r\ge1$ and $s>0$ are fixed, and $C,c$ denote positive constants that may depend on them and may change from line to line.

@@ -1,0 +1,110 @@
+\section{Identification of the limit}\label{sec:limit}
+
+\subsection{Short cycles, with and without a planted matching}
+Let $X_{n,\ell}$ be the number of cycles of length $2\ell$ (bipartite model) or $\ell$ (general model) in the multigraph. A cycle of length two is an unordered pair of parallel edges, a cycle of length one a loop. For $0\le i\le n$ let $\PP^{(i)}$ be the probability with density $W_n(i)$ with respect to the configuration model. Put
+\begin{equation}\label{eq:delta}
+ \delta_\ell(p)=u_p^{2\ell}\ \text{(bipartite)},\qquad\delta_\ell(p)=(-u_p)^\ell\ \text{(general)},\qquad u_p=\frac p{d-p} .
+\end{equation}
+
+\begin{theorem}\label{thm:cycles}
+Let $i/n\to p\in[0,1]$. For each fixed $b$, under $\PP^{(i)}$ the vector $(X_{n,1},\dots,X_{n,b})$ converges in law to independent Poisson variables with means $\lambda_\ell(1+\delta_\ell(p))$, $\ell\le b$. In particular, for $i=0$, the limit in the configuration model has means $\lambda_\ell$.
+\end{theorem}
+\begin{proof}
+Under $\PP^{(i)}$ the configuration is obtained as follows: choose uniformly a set of $i$ disjoint pairs of vertices (left-right pairs in the bipartite model), and a half-edge at each vertex of these pairs; join the two half-edges of each pair; then pair the remaining half-edges uniformly. Indeed, each matching with $i$ edges is planted with the same probability, and the number of configurations containing it does not depend on it. We call the $i$ planted edges \emph{marked}, and compute the expected number of cycles of length $m$ in which the marked edges occupy given positions. Marked edges of a cycle are disjoint. Let there be $t$ of them.
+
+\emph{Vertices and planted pairs.} There are $\sim n^m$ (bipartite model, $m$ even) or $\sim(2n)^m$ (general model) ordered choices of the vertices. Given $t$ disjoint pairs of vertices are all planted with probability
+\[
+ \frac{\fall it}{\fall nt^2}\sim\Bigl(\frac pn\Bigr)^t\quad\text{(bipartite)},\qquad
+ \frac{2^t\fall it}{\fall v{2t}}\sim\Bigl(\frac p{2n}\Bigr)^t\quad\text{(general)}
+\]
+if $p>0$; if $p=0$ these probabilities are $o(n^{-t})$ for $t\geq1$, and the contributions with a mark vanish in the limit.
+
+\emph{Half-edges.} At an endpoint of a marked edge, the other half-edge used by the cycle can be chosen in $d-1$ ways. At one of the $m-2t$ other vertices we need an ordered pair of distinct half-edges that are not planted. The vertex is covered by the planted matching with asymptotic probability $p$, so the mean number of such pairs tends to
+\[
+ (1-p)\,d(d-1)+p\,(d-1)(d-2)=(d-1)(d-2p),
+\]
+and for a fixed number of distinct vertices these means multiply asymptotically, since the covered vertices are sampled without replacement.
+
+\emph{Unmarked edges.} Each of the $m-t$ unmarked edges is present with asymptotic probability $\frac1{(d-p)n}$ in the bipartite model and $\frac1{2(d-p)n}$ in the general model.
+
+The powers of $n$ and of $2$ cancel. Dividing by the number of starting points and directions, which is $m$ in the bipartite model (start on the left) and $2m$ in the general model, we see that a given pattern of marks contributes in the limit
+\[
+ \frac1m\,A^{m-2t}B^t\ \text{ or }\ \frac1{2m}\,A^{m-2t}B^t,\qquad A=\frac{(d-1)(d-2p)}{d-p},\quad B=\frac{p(d-1)^2}{d-p} .
+\]
+This holds also for $m=2$, where either of the two parallel edges may be marked, and for $m=1$, where no mark is possible. The sum of $A^{m-2t}B^t$ over all patterns of disjoint marks around a cycle is the trace of the $m$th power of $\begin{psmallmatrix}A&B\\1&0\end{psmallmatrix}$. The eigenvalues of this matrix are $d-1$ and $-(d-1)u_p$: their sum is $A$ and their product $-B$. So the limiting means are
+\[
+ \frac{(d-1)^m}m\bigl(1+u_p^m\bigr)\ \ (m=2\ell,\text{ bipartite}),\qquad
+ \frac{(d-1)^m}{2m}\bigl(1+(-u_p)^m\bigr)\ \ (m=\ell,\text{ general}),
+\]
+as claimed.
+
+\emph{Joint moments.} The joint factorial moments count ordered families of distinct cycles. For vertex-disjoint cycles the same computation gives the product of the means. If some of the cycles meet, their union has more edges than vertices. A given isomorphism type with $e$ edges and $v'<e$ vertices has expected number $O(n^{v'-e})=O(1/n)$, also after summing over the finitely many positions of the marks. So the factorial moments converge to those of independent Poisson variables, which proves the theorem.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:process}: the first coordinate}
+Choose $R>1$ smaller than the constant $R_1$ of Sections~\ref{sec:bounds} and~\ref{sec:ord}, and smaller than $d/(1+\sqrt{d-1})$.
+
+\emph{The series $L$.} The coefficients of $u=z/(d-z)$ are nonnegative, so $\norm u_R=R/(d-R)$, which is less than $1/\sqrt{d-1}$ by the choice of $R$. Let $s_\ell$ be $u^{2\ell}$ or $(-u)^\ell$. The term of index $\ell$ in $L$ is
+\[
+ (X_\ell-\lambda_\ell)s_\ell+X_\ell\bigl(\log(1+s_\ell)-s_\ell\bigr) .
+\]
+Its expected norm is at most $\sqrt{\lambda_\ell}\norm{s_\ell}_R+C\lambda_\ell\norm{s_\ell}_R^2$. In both cases $\lambda_\ell\norm{s_\ell}_R^2$ decreases geometrically. So $L$ converges absolutely in $\A_R$ almost surely, and so does $\exp L$, since $\A_R$ is a Banach algebra.
+
+\emph{Subsequential limits.} By tightness, every sequence of integers $n$ has a subsequence along which $(\Newt W_n,X_{n,1},X_{n,2},\dots)$ converges jointly in law to some $(Y,X_1,X_2,\dots)$ with $Y$ in $\A_R$ and $X_\ell$ independent Poisson variables with means $\lambda_\ell$. By Newton's formula
+\begin{equation}\label{eq:evaluation}
+ W_n(i)=\sum_j\bigl([z^j]\Newt W_n\bigr)B_{n,j}(i),\qquad B_{n,j}(i)=\binom ij\Big/\binom nj\in[0,1] .
+\end{equation}
+If $i/n\to p$, then $B_{n,j}(i)\to p^j$ for each $j$. On bounded sets of $\A_R$ the coefficients with large index have small total sum, so $W_n(i)$ converges in law to $Y(p)$, jointly with the cycle counts.
+
+By \eqref{eq:m2bip} and \eqref{eq:m2ord}, $W_n(i)$ is bounded in $L^2$, hence uniformly integrable. So for bounded functions $\psi$ of $b$ integer variables
+\[
+ \E\bigl[Y(p)\,\psi(X_1,\dots,X_b)\bigr]=\lim\E\bigl[W_n(i)\,\psi(X_{n,1},\dots,X_{n,b})\bigr],
+\]
+and by Theorem~\ref{thm:cycles} the right side is the expectation of $\psi$ for Poisson variables with means $\lambda_\ell(1+\delta_\ell(p))$. Comparing the two Poisson laws gives
+\[
+ \E\bigl[Y(p)\mid X_1,\dots,X_b\bigr]=\prod_{\ell=1}^b(1+\delta_\ell(p))^{X_\ell}\,\e^{-\lambda_\ell\delta_\ell(p)}=:Z_b .
+\]
+
+\emph{The second moment is exhausted.} We have $\E Z_b^2=\exp\bigl(\sum_{\ell\le b}\lambda_\ell\delta_\ell(p)^2\bigr)$, and as $b\to\infty$ the exponent tends to
+\[
+ \sum_{\ell\ge1}\frac{(d-1)^{2\ell}u_p^{4\ell}}{2\ell}=-\tfrac12\log\bigl(1-(d-1)^2u_p^4\bigr)
+ \quad\text{or}\quad
+ \sum_{\ell\ge1}\frac{(d-1)^\ell u_p^{2\ell}}{2\ell}=-\tfrac12\log\bigl(1-(d-1)u_p^2\bigr).
+\]
+So $\E Z_b^2$ tends to the limit of $\E W_n(i)^2$ in \eqref{eq:m2bip} or \eqref{eq:m2ord}, which is at least $\E Y(p)^2$ by Fatou's lemma. Therefore $\E(Y(p)-Z_b)^2=\E Y(p)^2-\E Z_b^2$ has upper limit at most $0$, and $Z_b\to Y(p)$ in $L^2$. On the other hand $Z_b\to\exp L(p)$ almost surely. So $Y(p)=\exp L(p)$ almost surely for each $p\in[0,1]$, hence simultaneously for all rational $p\in[0,1]$, and by analyticity $Y=\exp L$. As the limit does not depend on the subsequence, $\Newt W_n\dto\exp L$ in $\A_R$, jointly with the cycle counts.
+
+\emph{Simple graphs.} The graph is simple if and only if $X_{n,1}=0$ (bipartite model) or $X_{n,1}=X_{n,2}=0$ (general model). The probability of this event tends to $\e^{-\lambda_1}$ or $\e^{-\lambda_1-\lambda_2}$, which is positive. So the joint convergence remains true after conditioning on it, with the limit conditioned accordingly.
+
+\subsection{Taking the logarithm of all values at once}
+The map $\Newt$ is a linear bijection from the functions on $\{0,\dots,n\}$ to the polynomials of degree at most $n$. Let $*_n$ be the product on these polynomials that corresponds to the pointwise product of functions. By \eqref{eq:evaluation}, $z^a$ corresponds to the function $B_{n,a}$, and $B_{n,a}(i)$ is the probability that a uniform $a$-subset $S$ of $\{1,\dots,n\}$ is contained in $\{1,\dots,i\}$. For an independent uniform $b$-subset $S'$, the union $S\cup S'$ is uniform given its size, and therefore
+\begin{equation}\label{eq:union}
+ z^a*_nz^b=\E\,z^{|S\cup S'|} .
+\end{equation}
+This has the following consequences.
+\begin{itemize}
+\item[(a)] $\norm{f*_ng}_R\le\norm f_R\norm g_R$, because $|S\cup S'|\le a+b$ and $R>1$.
+\item[(b)] For each $i$, the evaluation $f\mapsto\sum_j([z^j]f)B_{n,j}(i)$ is linear, multiplicative for $*_n$, and bounded by $\norm f_R$.
+\item[(c)] If $f_n\to f$ and $g_n\to g$ in $\A_R$, where $f_n$ and $g_n$ have degree at most $n$, then $f_n*_ng_n\to fg$ in $\A_R$. For monomials this follows from \eqref{eq:union}, since $\PP(S\cap S'\ne\emptyset)\le ab/n$; the general case follows from (a) by approximation by polynomials of bounded degree.
+\item[(d)] If $f_n\to f$ as in (c), then $\exp_{*_n}(f_n)\to\exp f$, where $\exp_{*_n}$ is the exponential series for $*_n$. Indeed each term converges by (c), and the term of index $j$ is bounded by $\sup_n\norm{f_n}_R^j/j!$.
+\end{itemize}
+
+\begin{lemma}\label{lem:log}
+Let $L\in\A_R$ and let $f_n$ be polynomials of degree at most $n$ with $f_n\to\exp L$ in $\A_R$. Suppose that the corresponding functions $F_n$ on $\{0,\dots,n\}$ are positive. Then $\Newt\log F_n\to L$ in $\A_R$.
+\end{lemma}
+\begin{proof}
+Let $l_n$ be the truncation of $L$ at degree $n$. By (c) and (d),
+\[
+ f_n*_n\exp_{*_n}(-l_n)=1+v_n,\qquad\norm{v_n}_R\to0 .
+\]
+For $n$ large, $\norm{v_n}_R<1$, and the series
+\[
+ l_n+\sum_{j\ge1}\frac{(-1)^{j+1}}j\,v_n^{*_nj}
+\]
+converges by (a), with a sum that tends to $L$. Evaluate it at $i$. By (b), the values $l_n(i)$ and $v_n(i)$ satisfy $F_n(i)\e^{-l_n(i)}=1+v_n(i)$ and $|v_n(i)|<1$, so the result is $l_n(i)+\log(1+v_n(i))=\log F_n(i)$. Hence the series is $\Newt\log F_n$.
+\end{proof}
+
+We can now finish the proof of Theorem~\ref{thm:process}. In the bipartite model $m_n>0$ by Hall's theorem, so $m_i>0$ for all $i\le n$. In the general model $W_n(n)$ is the sum of the coefficients of $\Newt W_n$, and converges in law to $\exp L(1)>0$; so $\PP(m_n=0)\to0$. The space $\A_R$ is separable. By Skorokhod's theorem we may realize the variables so that $\Newt W_n\to\exp L$ almost surely. Then $W_n(n)\to\exp L(1)>0$ almost surely, so $m_n>0$, and hence all $m_i>0$, for all large $n$. Lemma~\ref{lem:log} gives $\Newt\log W_n\to L$ almost surely. This proves the joint convergence, in the configuration model and conditionally on simplicity. \qed
+
+\begin{remark}
+In the general case the limit at $z=1$ is $\prod_\ell(1+\delta_\ell)^{X_\ell}\e^{-\lambda_\ell\delta_\ell}$ with $\delta_\ell=(-1)^\ell(d-1)^{-\ell}$. This is the form in which the limit law of the number of perfect matchings appears in \cite[Theorem~1.1]{AH}.
+\end{remark}

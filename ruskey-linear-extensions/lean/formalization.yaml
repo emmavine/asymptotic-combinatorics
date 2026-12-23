@@ -1,0 +1,101 @@
+version: "v0.4"
+
+project:
+  name: "Gray codes for the linear extensions of posets of large width"
+  description: >-
+    The linear extensions of a finite poset P are the vertices of a graph, in which two of them are adjacent if they differ
+    by the exchange of two consecutive entries. For every a > 0, if P has n elements, n is large, and every linear extension
+    has at least n^a pairs of consecutive incomparable entries (for instance if P has an antichain with n^a elements), then
+    this graph has a Hamiltonian cycle if and only if there are as many even as odd linear extensions, and a Hamiltonian path
+    if and only if these two numbers differ by at most one. When they are equal, the number of Hamiltonian cycles is
+    estimated, and there is a random one with almost prescribed arc probabilities. All results are asymptotic, with no
+    explicit threshold. No hypothesis is assumed. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["06A07", "05C45", "05A16", "60J10"]
+
+sources:
+  - title: "Gray codes for the linear extensions of posets of large width"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25579813"
+    type: "original-proof"
+    relationship: "other"
+    location: "ruskey-linear-extensions/article/ruskey-linear-extensions.pdf in this repository"
+    note: >-
+      Partly formalized: Theorems 1.1, 1.3 and 1.4 and Corollary 1.2. See status.scope.
+  - title: "Prescribing the arc marginals of a random Hamilton cycle"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25555561"
+    type: "original-proof"
+    relationship: "background"
+    note: >-
+      Its realization theorem is the main tool. It is not assumed: its formal proof is included (ArcMarginals/, an unmodified
+      copy of arc-marginals/lean of this repository).
+  - title: "Generating linear extensions of posets by transpositions"
+    authors: ["Frank Ruskey"]
+    id: "doi:10.1016/0095-8956(92)90067-8"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      States the conjecture that the linear extensions of every balanced poset can be listed by transpositions. The theorems
+      prove it, with adjacent transpositions, only for large posets with many jumps. It remains open in general.
+  - title: "Faster random generation of linear extensions"
+    authors: ["Russ Bubley", "Martin Dyer"]
+    id: "doi:10.1016/S0012-365X(98)00333-1"
+    type: "paper"
+    relationship: "background"
+    note: "Source of the path coupling argument; the contraction which is used is proved in Ruskey/Ext.lean."
+  - title: "Some properties of nonnegative matrices and their permanents"
+    authors: ["L. M. Bregman"]
+    type: "paper"
+    relationship: "background"
+    note: "His upper bound on the permanent is used for the number of cycles; it is proved in Ruskey/Bregman.lean."
+
+related_formalizations:
+  - id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    relationship: "builds-on"
+    note: >-
+      ArcMarginals/VdW/ is ported, with modifications, from this project by Nima Anari (commit 325cda6, Apache-2.0). It gives
+      a lower bound on the permanent used in the realization theorem; it does not contain the results stated here. See NOTICE.
+
+status:
+  scope: >-
+    Formalized: Theorem 1.1 (Hamiltonian cycles and paths), Corollary 1.2 (posets with a large antichain), Theorem 1.3 (number
+    of Hamiltonian cycles) and Theorem 1.4 (random Hamiltonian cycle) of the article. The hypotheses are not vacuous:
+    antichains satisfy them (Ruskey/Tests.lean). Not formalized: Corollary 1.6 (rectangular Young tableaux), Corollary 1.7
+    (almost all labelled posets), Corollary 1.8 (permutations with a given signature), the Hamiltonian path of Example 1.5 and its posets with more than four elements. No explicit
+    threshold. The four sorry of Challenge.lean are the statements to be proved; their proofs are reached through
+    Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6", "Astra 6.2", "Astra 6.3"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Claude: search for the proof, writing of the article and Lean formalization, directed by the author. Astra 6.2 and 6.3:
+        only for the realization theorem (ArcMarginals/), together with Claude.
+  notes: >-
+    This work relies heavily on AI systems: Claude Opus 5.6 and Claude Sonnet 5.6, used through Claude Code. They contributed
+    to the search for the proof, including its main ideas, to the writing of the text, to the bibliography, to critical
+    readings of the argument, and to the Lean formalization. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states a part of the article: see the field status.scope. The exponent a is any positive real number; for
+    a >= 1 the hypothesis on the jumps cannot hold. The posets are types in the lowest universe. None other known.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The written proof was read critically by AI systems. Neither the written proof nor the
+    formal statements have been reviewed by an independent human expert.

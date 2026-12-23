@@ -1,0 +1,40 @@
+name = "ruskeyLinearExtensions"
+version = "1.0.0"
+description = "Hamiltonian cycles in the graph of the linear extensions of a poset"
+keywords = ["math", "combinatorics", "linear extension", "poset", "Gray code", "Hamiltonian cycle", "adjacent transposition"]
+license = "Apache-2.0"
+defaultTargets = ["Ruskey"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.unnecessarySimpa = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The realization theorem: unmodified copy of `arc-marginals/lean/ArcMarginals` of this repository.
+[[lean_lib]]
+name = "ArcMarginals"
+
+# The statements with Mathlib only (`Ruskey/Statement.lean`), the proof, and tests of the definitions (`Ruskey/Tests.lean`).
+[[lean_lib]]
+name = "Ruskey"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,114 @@
+\section{Local balancing}\label{sec:balancing}
+
+In this section and the next, $P$ is a poset with $n\ge2$ elements, $\Omega$ is the set of its linear extensions, and $m=n-1$. For
+$1\le i\le m$ and $x\in\Omega$ let $s_ix$ be the linear extension obtained by exchanging $x_i$ and $x_{i+1}$ if they are incomparable, and
+$s_ix=x$ otherwise. Then
+\begin{equation}\label{eq:sys}
+s_i\text{ is an involution of }\Omega,\qquad s_is_j=s_js_i\ \text{ if }\abs{i-j}\ge2.
+\end{equation}
+The second property holds because $s_i$ only depends on the entries at the positions $i,i+1$, and only changes these. The neighbours of $x$ in $G(P)$ are the
+$s_ix$ with $s_ix\ne x$; they are distinct for distinct $i$, and $\delta(x)$ is their number. This section only uses
+\eqref{eq:sys} and the definition of $\delta$. We assume that $\delta\ge1$ everywhere.
+
+For $f\colon\Omega\to\R$ let $D_if(x)=f(s_ix)-f(x)$.
+
+\begin{lemma}\label{lem:local}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\abs{i-j}\ge2$ then $D_iD_j=D_jD_i$.
+\item $\abs{D_i\delta}\le2$. Consequently $\delta(x)\le3\,\delta(s_ix)$ for all $x$.
+\item If $\abs{i-j}\ge3$ then $D_iD_j\delta=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) follows from \eqref{eq:sys}. Let $\1_k(x)$ be $1$ if $s_kx\ne x$ and $0$ otherwise, so that
+$\delta=\sum_k\1_k$. We claim that $D_j\1_k=0$ unless $\abs{j-k}=1$. For $j=k$ this holds since
+$s_k$ is an involution. If $\abs{j-k}\ge2$, then $s_ks_jx=s_js_kx$, and this is equal to $s_jx$ if and only if $s_kx=x$. So
+$D_j\delta=D_j\1_{j-1}+D_j\1_{j+1}$, where a term is omitted if its index is not in $\{1,\dots,m\}$, and $\abs{D_j\delta}\le2$. Hence
+$\delta(x)\le\delta(s_ix)+2\le3\,\delta(s_ix)$. For (c), if $\abs{k-j}\ne1$ then $D_iD_j\1_k=0$; if
+$\abs{k-j}=1$ then $\abs{k-i}\ge2$ and $D_iD_j\1_k=D_jD_i\1_k=0$.
+\end{proof}
+
+A set $L\subseteq\{1,\dots,m\}$ is \emph{$r$-separated} if any two distinct elements of $L$ differ by at least $r$. If $L$ is $2$-separated, let
+$D_L$ be the product of the commuting operators $D_i$, $i\in L$; $D_\emptyset$ is the identity.
+
+\begin{definition}
+Let $r\ge2$ and $j\ge0$ be integers. A function $f\colon\Omega\to\R$ is in the class $\cC_j(r)$, with constants
+$(K(q))_{q\ge0}$, if for all $r$-separated $L$ and all $x\in\Omega$
+\[
+\abs{D_Lf(x)}\le K(\abs L)\,\delta(x)^{-(j+\abs L)}.
+\]
+\end{definition}
+
+So functions of the class $\cC_j(r)$ are $O(\delta^{-j})$, and each difference gains a further factor $1/\delta$. The constants $K(q)$ will never
+depend on $P$ or $n$. The next two lemmas say that division by $\delta$ gains one order, and that summing the differences over
+all positions loses nothing.
+
+\begin{lemma}\label{lem:div}
+Let $r\ge3$ and $F\in\cC_j(r)$. Then $F/\delta\in\cC_{j+1}(r)$, with constants that depend only on $j$ and those of $F$.
+\end{lemma}
+
+\begin{proof}
+Put $G=F/\delta$. For two functions $u,v$ we have $D_i(uv)(x)=u(x)D_iv(x)+D_iu(x)\,v(s_ix)$. By induction, for a $2$-separated set $L$,
+\[
+D_L(uv)(x)=\sum_{A\subseteq L}D_Au(x)\;D_{L\setminus A}v(s_Ax),
+\]
+where $s_A$ is the product of the $s_i$, $i\in A$. Take $u=\delta$, $v=G$ and $L$ $r$-separated with $q$ elements. By Lemma~\ref{lem:local}(c) the
+terms with $\abs A\ge2$ vanish, and
+\[
+D_LF(x)=\delta(x)D_LG(x)+\sum_{i\in L}D_i\delta(x)\;D_{L\setminus\{i\}}G(s_ix).
+\]
+We bound $D_LG$ by induction on $q$. The case $q=0$ is clear. If the bound holds for $q-1$ with a constant $K'(q-1)$, then by Lemma~\ref{lem:local}(b)
+\[
+\delta(x)\abs{D_LG(x)}\le K(q)\delta(x)^{-(j+q)}+2q\,K'(q-1)\,\Bigl(\frac{3}{\delta(x)}\Bigr)^{j+1+q-1}.
+\]
+This gives the claim with $K'(q)=K(q)+2q\,3^{j+q}K'(q-1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+Let $r\ge2$ and $G\in\cC_j(r)$. Then $\sum_{v=1}^mD_vG\in\cC_j(2r)$, with constants that depend only on $j$, $r$ and those of $G$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be $2r$-separated, $q=\abs L$ and $x\in\Omega$. We bound $\sum_vD_LD_vG(x)$. First consider the $v$ at distance at least $r$ from all
+elements of $L$. Then $D_LD_vG(x)=D_{L\cup\{v\}}G(x)=D_LG(s_vx)-D_LG(x)$. This is $0$ if $s_vx=x$, and otherwise it is at
+most $K(q+1)\delta(x)^{-(j+q+1)}$ in absolute value. There are at most $\delta(x)$ indices $v$ with $s_vx\ne x$, so these terms contribute at
+most $K(q+1)\delta(x)^{-(j+q)}$.
+
+There are at most $2rq$ other indices $v$. For such a $v$ choose $i\in L$ with $\abs{v-i}<r$, and put
+$L'=L\setminus\{i\}$. Every $l\in L'$ satisfies $\abs{l-v}\ge\abs{l-i}-\abs{i-v}>r$, so $L'\cup\{v\}$ is $r$-separated, with $q$
+elements, and $D_{L'}$ commutes with $D_v$ and $D_i$. Hence
+\[
+D_LD_vG(x)=D_iD_{L'\cup\{v\}}G(x)=D_{L'\cup\{v\}}G(s_ix)-D_{L'\cup\{v\}}G(x),
+\]
+which is at most $K(q)(3^{j+q}+1)\delta(x)^{-(j+q)}$ in absolute value, by Lemma~\ref{lem:local}(b).
+\end{proof}
+
+We now define functions $F_k$ and $G_k$ on $\Omega$ by $F_0=1$ and, for $k\ge0$,
+\begin{equation}\label{eq:scheme}
+G_k=\frac{F_k}{\delta},\qquad F_{k+1}=-\frac12\sum_{v=1}^mD_vG_k.
+\end{equation}
+
+\begin{proposition}\label{prop:scheme}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $k$ there is a constant $K_k$, which depends only on $k$, such that $\abs{F_k}\le K_k\,\delta^{-k}$.
+\item For every $k$ and $x$,
+\[
+\sum_{y\sim x}\;\sum_{j=0}^{k-1}\frac{G_j(x)+G_j(y)}2=1-F_k(x),
+\]
+where $y\sim x$ means that $y$ is a neighbour of $x$ in $G(P)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The function $F_0=1$ is in $\cC_0(3)$. By Lemmas~\ref{lem:div} and~\ref{lem:sum} and induction, $F_k\in\cC_k(3\cdot2^k)$,
+with constants that depend only on $k$. With $L=\emptyset$ this is (a). For (b), since $D_iG_j(x)=0$ when
+$s_ix=x$,
+\[
+\sum_{y\sim x}\frac{G_j(x)+G_j(y)}2=\delta(x)G_j(x)+\frac12\sum_{i=1}^mD_iG_j(x)=F_j(x)-F_{j+1}(x),
+\]
+and the sum over $j<k$ telescopes.
+\end{proof}
+
+The term $j=0$ of (b) is the natural weight $\frac12(1/\delta(x)+1/\delta(y))$, whose vertex sums are $1-F_1$ with $F_1=O(1/\delta)$.
+Each further term gains a factor $1/\delta$.

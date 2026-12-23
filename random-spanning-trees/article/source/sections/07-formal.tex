@@ -1,0 +1,22 @@
+\section{Formal verification}\label{sec:formal}
+
+The following statements have been proved in Lean~4 with the library Mathlib (version \leanversion{} of both), without any hypothesis:
+\begin{itemize}
+\item Conjecture~\ref{conj:one}, in the form stated in Section~\ref{sec:intro}: the constant in $\alpha=O(r^{-1/3})$ is fixed, and the error depends only on it and on $\lambda$;
+\item Conjecture~\ref{conj:two}, that is, Corollary~\ref{cor:two};
+\item Corollary~\ref{cor:one};
+\item Theorem~\ref{thm:separation}, for every real $p\ge1$ and with error terms that depend only on $d$ and $p$;
+\item the existence and the uniqueness of the partition into $h$-blocks, which is the first claim of Lemma~\ref{lem:blocks}(1), for simple graphs.
+\end{itemize}
+
+The development is available at
+\begin{center}
+\leanrepository.
+\end{center}
+{\sloppy The file to read is \leanfilestatement. It imports only Mathlib. It defines the cost $L(G)$ as a minimum over the spanning trees, $\mst(G)$ as an integral, the blocks, the quotient and the branching process, and it states the results above as five theorems: \leanconjone, \leanconjtwo, \leanhigh, \leanseparation{} and \leanblocks. Their proofs are left open in this file, and are given under the same names through \leanfilesolution. The script \leanfilecheck{} builds the project and checks that the statements are the same in both places and that the proofs depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In addition, the \leanmodules{} modules of the project have been rechecked by the kernel, one at a time, with the program \texttt{leanchecker}, Mathlib being taken as compiled. As a check of the definitions, Lean also proves that $\mst(K_n)\to\zeta(3)$, that $\mst(G)=(n-1)/2$ for a tree, that $A(G,d)=\zeta(3)$ for a $d$-regular graph, and that the minimum and the integrals in the definitions are not taken by convention (file \leanfilesanity{} and the files it uses).\par}
+
+The formal proofs are not translations of those given here. They have the same plan, with small costs, blocks and quotient, but many steps are different. The decay of the number of components (Lemma~\ref{lem:tail}) is obtained from Russo's formula and a differential inequality, without exponential clocks. The components are explored edge by edge and compared with the branching process through generating functions, without the coupling of Lemma~\ref{lem:explore}. The variance is bounded for the number of components at each cost level, and not for the cost itself as in Lemma~\ref{lem:variance}. The integral~\eqref{eq:zeta} is computed without the Borel law. The binomial variable $J$ of Section~\ref{sec:separation} does not appear. So the intermediate lemmas of this paper have not been checked as they are written.
+
+The following have \emph{not} been formally verified: Theorems~\ref{thm:constants}, \ref{thm:criterion} and~\ref{thm:dense}, with Sections~\ref{sec:constants} and~\ref{sec:dense}; the fact that the constant $\frac12$ in Conjecture~\ref{conj:two} cannot be improved; and the remarks and examples of Section~\ref{sec:intro}.
+
+A reader who wants to rely on the formalization has to check that \leanfilestatement{} expresses the statements above, and has to trust the kernel of Lean. The formalization does not certify this text.

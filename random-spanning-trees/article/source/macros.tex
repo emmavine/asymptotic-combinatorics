@@ -1,0 +1,49 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Tree}{\mathcal{T}}        % branching process
+\newcommand{\Blocks}{\mathcal{B}}      % blocks
+\newcommand{\cutnorm}[1]{\lVert#1\rVert_{\square}}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\DeclareMathOperator{\mst}{mst}
+\DeclareMathOperator{\cc}{cc}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Var}{Var}
+
+% AI systems used for the original manuscript.
+\newcommand{\originaltools}{Astra (versions~6.2 and~6.3)}
+% Sentences on formal verification: abstract, introduction, declaration.
+\newcommand{\formalabstract}{The two conjectures and the statement from which they follow have also been proved formally in Lean~4, by proofs which differ in part from those of the text; the last three results have not.}
+\newcommand{\formalintro}{Theorem~\ref{thm:separation}, its two corollaries and Conjecture~\ref{conj:one} in its original form have also been proved formally in Lean~4, by proofs which differ in part from those given here. Theorems~\ref{thm:constants}, \ref{thm:criterion} and~\ref{thm:dense} have not been verified in this way. Section~\ref{sec:formal} gives the details.}
+\newcommand{\formalstatus}{The Lean kernel has checked formal proofs of the statements listed in Section~\ref{sec:formal}, among them the two conjectures; these proofs differ in part from the text. Theorems~\ref{thm:constants}, \ref{thm:criterion} and~\ref{thm:dense} have not been checked in this way.}
+
+% Colours of the figures.
+\definecolor{figone}{RGB}{24,76,135}
+\definecolor{figtwo}{RGB}{214,120,40}

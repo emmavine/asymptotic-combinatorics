@@ -1,0 +1,39 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+\input{lean-names}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\hypersetup{pdftitle={Positivity of the differences of matching numbers in random regular graphs},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+
+\begin{document}
+
+\title[Differences of matching numbers in random regular graphs]{Positivity of the differences of matching numbers\\ in random regular graphs}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05C80; Secondary 05C70, 05A16, 60C05, 82B20}
+\keywords{Matching numbers, monomer-dimer model, random regular graph, graph positivity, virial positivity, small subgraph conditioning}
+
+\begin{abstract}
+Let $m_i$ be the number of matchings with $i$ edges in a random $d$-regular graph, where the degree $d\ge3$ is fixed and the number of vertices tends to infinity. We prove that, with probability tending to one, all forward differences of order at least two of $-\log(i!\,m_i)$, and even of $-\log(i!\,(n-i)!\,m_i)$ where $n$ is half the number of vertices rounded down, are positive at the same time. For bipartite graphs we also prove that all differences of order at least two of the logarithm of $m_i/d^i$, compared with the same quantity for the complete graph, are positive. This proves the graph positivity conjecture of Butera, Federbush and Pernici as they stated it. It proves their two conjectures on virial positivity, whose statements do not fix the degree, for each fixed degree only. Weak forms, for fixed orders, were known for bipartite graphs. We also find the optimal power of $(n-i)!$: its exponent tends to $2-1/d$. The proof shows that the matching numbers, divided by their means, converge in a norm that controls all differences at once; the limit is an explicit function of the numbers of short cycles. We say nothing about degrees that grow with the number of vertices. \formalabstract
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-reduction}
+\input{sections/03-decomposition}
+\input{sections/04-bounds}
+\input{sections/05-ordinary}
+\input{sections/06-limit}
+\input{sections/07-models}
+\input{sections/08-degree-two}
+\input{sections/09-formal}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

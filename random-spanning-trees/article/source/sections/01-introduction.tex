@@ -1,0 +1,177 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Two conjectures}
+Let $G$ be a connected simple graph with $n$ vertices. Give its edges independent costs, uniform on $[0,1]$. Let $L(G)$ be the minimum total cost of a spanning tree and let $\mst(G)=\E L(G)$. For the complete graph, a theorem of Frieze \cite{Fri85} states that $\mst(K_n)\to\zeta(3)=1.2020\ldots$. Beveridge, Frieze and McDiarmid \cite{BFM98} and Frieze, Ruszink\'o and Thoma \cite{FRT00} studied graphs with large degrees. Write $\delta$, $\Delta$ and $\lambda$ for the minimum degree, the maximum degree and the edge connectivity of $G$. The degrees are assumed to be nearly equal in the sense that
+\begin{equation}\label{eq:almost}
+   r\le\delta\le\Delta\le(1+\alpha)r,\qquad \alpha=\alpha(r)=O(r^{-1/3}).
+\end{equation}
+Under \eqref{eq:almost} and a condition on the expansion of $G$, one has $\mst(G)\sim\zeta(3)\,n/r$ \cite[Theorem~2]{BFM98}. The lower bound needs no such condition: $\mst(G)\ge(1-o(1))\,\zeta(3)\,n/\Delta$ for every connected graph, as $\Delta\to\infty$ \cite[Theorem~1]{BFM98}. The authors of \cite{FRT00} write that this expansion condition is probably not the right one, and conjecture that high edge connectivity is enough.
+
+\begin{conjecture}[{\cite[Conjecture~1]{FRT00}}]\label{conj:one}
+Suppose that \eqref{eq:almost} holds. Then
+\[
+   \Bigl|\mst(G)-\frac nr\,\zeta(3)\Bigr|\le\eps_3\,\frac nr,
+\]
+where $\eps_3=\eps_3(\lambda)\to0$ as $\lambda\to\infty$.
+\end{conjecture}
+
+They prove this when $\lambda\ge\omega r^{2/3}\log n$ with $\omega=\omega(r)\to\infty$ \cite[Theorem~3]{FRT00}. Large degrees alone do not suffice. Take cliques, remove one edge from each, and join them in a ring by single edges (Figure~\ref{fig:ring}). Almost all of these joining edges must be used by any spanning tree, and each costs $\frac12$ on average. The second conjecture says that nothing worse can happen. It was first stated in \cite[p.~11]{BFM98}. With $1$ in place of $\frac12$, the bound is \cite[Theorem~4]{FRT00}.
+
+\begin{conjecture}[{\cite[Conjecture~2]{FRT00}}]\label{conj:two}
+For every connected graph $G$ with $n$ vertices,
+\[
+   \mst(G)\le\frac n\delta\Bigl(\zeta(3)+\frac12+\eps_5\Bigr),
+\]
+where $\eps_5=\eps_5(\delta)\to0$ as $\delta\to\infty$.
+\end{conjecture}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+\foreach \i in {0,...,5}{
+  \foreach \k in {0,...,4}
+    \path ({60*\i}:1.95) ++({60*\i+72*\k}:.62) coordinate (w\i\k);
+  \foreach \a/\b in {0/1,0/2,0/3,0/4,1/2,1/3,2/3,2/4,3/4}
+    \draw[figone!70,line width=.5pt] (w\i\a)--(w\i\b);
+}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0}
+  \draw[figtwo,line width=1.3pt] (w\i1)--(w\j4);
+\foreach \i in {0,...,5}\foreach \k in {0,...,4}
+  \fill[figone] (w\i\k) circle (1.5pt);
+\node at (0,0) {$G$};
+\end{scope}
+\draw[-{Stealth[length=2.4mm]},line width=.7pt] (3.1,0)--node[above]{contract}(4.6,0);
+\begin{scope}[xshift=69mm]
+\draw[figtwo,line width=1.3pt] (0:1.4)--(60:1.4)--(120:1.4)--(180:1.4)--(240:1.4)--(300:1.4)--cycle;
+\foreach \i in {0,...,5} \fill[figone] (60*\i:1.4) circle (3pt);
+\node at (0,0) {$G/\Blocks_3$};
+\end{scope}
+\end{tikzpicture}
+\caption{A $4$-regular graph made of six blocks; each block is a clique on $d+1=5$ vertices without one edge. For large $d$, the minimum spanning tree costs about $\zeta(3)$ inside each block, and this part is almost deterministic. All but one of the six orange edges are also needed. They form the quotient, a cycle of length~$6$, whose cost remains random. The blocks are the $3$-blocks defined below; for large $d$ they are also the $K$-blocks of Theorem~\ref{thm:separation}, where $K=\lceil\sqrt d\,\rceil$.}
+\label{fig:ring}
+\end{figure}
+
+\subsection{Results}
+We prove both conjectures. They are corollaries of one theorem, which needs two definitions.
+
+\emph{Blocks.} Let $h\ge1$ be an integer. Start with the partition of the vertex set into one part. As long as some part $P$ can be divided into two nonempty sets with fewer than $h$ edges of $G$ between them, divide it. The final parts are the \emph{$h$-blocks} of $G$. In Figure~\ref{fig:ring}, the $3$-blocks are the six cliques without an edge. We shall see that they do not depend on the choices made. Let $\Blocks_h$ be the partition into $h$-blocks, let $b_h$ be its number of parts, and let $G/\Blocks_h$ be the multigraph obtained by contracting every block to a vertex and deleting the loops. Parallel edges are kept, and every edge keeps its cost; the notation $L(\cdot)$ is also used for multigraphs.
+
+\emph{Branching process.} Let $d>0$ and $x\ge0$. In the process $\Tree_x(G,d)$ every individual has a type, which is a vertex of $G$. The type of the first individual is uniform. For every neighbour $w$ of $v$, an individual of type $v$ has a number of children of type $w$ with the Poisson law of mean $x/d$, and all these numbers are independent. Let $|\Tree_x(G,d)|$ be the total number of individuals, which may be infinite, and put
+\begin{equation}\label{eq:A}
+   A(G,d)=\int_0^\infty\E\frac1{|\Tree_x(G,d)|}\,\dif x,\qquad \frac1\infty=0 .
+\end{equation}
+
+\begin{maintheorem}[Separation of the cost]\label{thm:separation}
+Let $p\in[1,\infty)$ be fixed. Let $G$ be a connected simple graph with $n$ vertices and minimum degree at least $d$, where $d$ is an integer, and let $K=\lceil\sqrt d\,\rceil$. As $d\to\infty$,
+\begin{equation}\label{eq:separation}
+   \norm{L(G)-\frac nd\,A(G,d)-L(G/\Blocks_K)}_p=o\Bigl(\frac nd\Bigr),
+   \qquad b_K\le(1+o(1))\frac nd .
+\end{equation}
+Both error terms are uniform: they are bounded by $n/d$ times a function of $d$ and $p$ that tends to $0$.
+\end{maintheorem}
+
+There is no assumption on the maximum degree. The first term $\frac nd A(G,d)$ is a number that depends only on the local structure of $G$. The second term $L(G/\Blocks_K)$ is random. It is the price of the sparse cuts.
+
+\begin{maincorollary}[Conjecture~\ref{conj:one}]\label{cor:one}
+There is a function $\eps(\lambda,\eta)$, tending to $0$ when $\lambda\to\infty$ and $\eta\to0$, such that every connected simple graph with $n$ vertices, edge connectivity $\lambda$, minimum degree $\delta$ and maximum degree at most $(1+\eta)\delta$ satisfies
+\[
+   \Bigl|\mst(G)-\frac n\delta\,\zeta(3)\Bigr|\le\eps(\lambda,\eta)\,\frac n\delta .
+\]
+In particular Conjecture~\ref{conj:one} is true.
+\end{maincorollary}
+
+Thus $\alpha=O(r^{-1/3})$ can be weakened to $\alpha\to0$. Only the upper bound is new, since the lower bound follows from \cite[Theorem~1]{BFM98}.
+
+\begin{maincorollary}[Conjecture~\ref{conj:two}]\label{cor:two}
+There is a function $\eps(\delta)$, tending to $0$ when $\delta\to\infty$, such that every connected simple graph with $n$ vertices and minimum degree $\delta$ satisfies
+\[
+   \mst(G)\le\frac n\delta\Bigl(\zeta(3)+\frac12+\eps(\delta)\Bigr).
+\]
+\end{maincorollary}
+
+\formalintro
+
+The same method gives the best constants under two natural restrictions.
+
+\begin{maintheorem}[Better constants]\label{thm:constants}
+Let $q\ge1$ be a fixed integer. For connected simple graphs with $n$ vertices and minimum degree $\delta\to\infty$ in which every cut has at least $2q$ edges,
+\begin{equation}\label{eq:constants}
+   \mst(G)\le\frac n\delta\Bigl(\zeta(3)+\frac1{q+1}+o(1)\Bigr).
+\end{equation}
+If $G$ is moreover bipartite, then $\frac1{q+1}$ can be replaced by $\frac1{2(q+1)}$. For bipartite graphs without any condition on the cuts, the bound holds with $\frac14$. The constants $\frac1{q+1}$, $\frac1{2(q+1)}$ and $\frac14$ are best possible, even for regular graphs.
+\end{maintheorem}
+
+They are reached when $n/\delta$ also tends to infinity. If $n/\delta$ stays bounded, the quotient has boundedly many vertices and smaller constants suffice. When the edge connectivity is an odd number $2q+1$, the theorem applies with this $q$, but we do not claim that the constant is then best possible.
+
+\begin{maintheorem}[Criterion for regular graphs]\label{thm:criterion}
+Let $G$ run through a sequence of connected $d$-regular simple graphs with $n$ vertices, $d\to\infty$. Then $\frac dnL(G)\to\zeta(3)$ in probability if and only if
+\begin{equation}\label{eq:criterion}
+   b_h-1=o(n/d)\qquad\text{for every fixed }h\ge1 .
+\end{equation}
+In this case the convergence also holds in $L^p$ for every $p\in[1,\infty)$.
+\end{maintheorem}
+
+The condition is also equivalent to $\mst(G)\sim\zeta(3)\,n/d$, as we show at the end of the proof. So a few sparse cuts are harmless, as was already observed in \cite[p.~3]{FRT00}, and the criterion says how many are allowed. The last theorem concerns dense graphs without any regularity. The notions of graphon and of convergence in the cut distance, and the branching process $\Tree_x(W)$ of a graphon, are recalled in Section~\ref{sec:dense}. Put
+\begin{equation}\label{eq:kappa}
+   \kappa(W)=\int_0^\infty\E\frac1{|\Tree_x(W)|}\,\dif x\in(0,\infty].
+\end{equation}
+
+\begin{maintheorem}[Dense graphs]\label{thm:dense}
+Let $G_n$ be connected simple graphs with $n$ vertices which converge in the cut distance to a graphon $W$. The following are equivalent.
+\begin{enumerate}
+\item $\kappa(W)<\infty$ and $L(G_n)\to\kappa(W)$ in probability.
+\item The edge connectivity of $G_n$ tends to infinity, and
+\begin{equation}\label{eq:lowdeg}
+   \lim_{\eta\downarrow0}\,\limsup_{n\to\infty}\sum_{v:\,\deg(v)\le\eta n}\frac1{\deg(v)}=0 .
+\end{equation}
+\end{enumerate}
+In this case the convergence also holds in $L^p$ for every $p\in[1,\infty)$. If $\kappa(W)=\infty$, then $L(G_n)\to\infty$ in probability.
+\end{maintheorem}
+
+If the minimum degree is at least $cn$ for a fixed $c>0$, condition \eqref{eq:lowdeg} holds trivially, and the only condition left is that the edge connectivity tends to infinity. In general the two conditions are independent. Two cliques of order $n/2$ joined by one edge violate only the first. For the other one, let $m=\lfloor\sqrt n\rfloor$, take a clique on $n-m$ vertices, and join each of $m$ new vertices to the same $m$ vertices of the clique. The edge connectivity is $m$, but the new vertices contribute $1$ to the sum in \eqref{eq:lowdeg}.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Let $G_t$ be the graph formed by the edges of cost at most $t$, and let $\cc(G_t)$ be its number of components. Kruskal's algorithm gives
+\[
+   L(G)=\int_0^1\bigl(\cc(G_t)-1\bigr)\dif t .
+\]
+We follow $\cc(G_t)$ as $t$ grows (Figure~\ref{fig:curve}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\fill[figone!12] (0,8) -- plot[smooth] coordinates {(0,44)(5,40)(11,29)(18,17.5)(26,12)(36,9.4)(46,8.1)} -- (46,8) -- cycle;
+\fill[figtwo!16] (0,2) -- (0,8) -- (52,8) -- plot[smooth] coordinates {(52,8)(64,7.7)(80,6.3)(96,4.2)(112,2)} -- cycle;
+\draw[-{Stealth[length=2mm]}] (0,0)--(122,0) node[right]{$t$};
+\draw[-{Stealth[length=2mm]}] (0,0)--(0,50) node[right]{number of components};
+\draw[figone,line width=1.1pt] plot[smooth] coordinates {(0,44)(5,40)(11,29)(18,17.5)(26,12)(36,9.4)(46,8.2)(56,8)(64,7.7)(80,6.3)(96,4.2)(112,2)};
+\draw[figtwo,line width=1.1pt,dashed] plot[smooth] coordinates {(0,8)(52,8)(64,7.7)(80,6.3)(96,4.2)(112,2)};
+\draw[densely dotted] (0,2)--(112,2);
+\foreach \x/\l in {11/{$1/d$},46/{$u$},112/{$1$}} \draw (\x,1)--(\x,-1) node[below]{\l};
+\foreach \y/\l in {44/{$n$},8/{$b_K$},2/{$1$}} \draw (1,\y)--(-1,\y) node[left]{\l};
+\node[figone] at (25,21) {$\cc(G_t)$};
+\node[figone] at (8.5,15) {$\frac ndA(G,d)$};
+\node[figtwo!80!black] at (90,12) {$L(G/\Blocks_K)$};
+\end{tikzpicture}
+\caption{The number of components of $G_t$ (solid) and of the contracted graph $(G/\Blocks_K)_t$ (dashed). The areas between the curves and between the dashed curve and the level~$1$ are the two terms of Theorem~\ref{thm:separation}. The picture is schematic and the scales are distorted; $u$ is of order $\log d/d$.}
+\label{fig:curve}
+\end{figure}
+
+\emph{Small costs.} When $t=x/d$, the component of a random vertex looks like the branching process $\Tree_x(G,d)$. A vertex in a component of size $s$ contributes $1/s$ to the number of components. This gives the term $\frac ndA(G,d)$. When $t$ reaches $u=C\log d/d$, almost all vertices are in components with more than $d/2$ vertices, so only $O(n/d)$ components are left.
+
+\emph{Large costs.} The components which are left are joined in two ways. Inside a $K$-block, every cut has at least $K$ edges. If $k\ge2$ pieces of a block remain, then at least $Kk/2$ edges between them are available, so the number of pieces decreases exponentially fast, at rate at least $K/2$. The total cost of these junctions is $O(\frac nd\cdot\frac1K)=o(\frac nd)$. The junctions between different $K$-blocks cannot be made cheaper in this way. They cost $L(G/\Blocks_K)$.
+
+\emph{The blocks are large.} Since $G$ is simple, a set of $j\le d$ vertices has at least $j(d-j+1)\ge d$ edges on its boundary. The $K$-blocks have few edges between them, so few blocks have at most $d$ vertices. Hence $b_K\le(1+o(1))n/d$.
+
+\emph{The two conjectures.} If the edge connectivity is $\lambda$, all cuts of the quotient have at least $\lambda$ edges, and the argument used inside the blocks bounds its expected cost by $2b_K/\lambda=O(\frac nd\cdot\frac1\lambda)$. This gives Conjecture~\ref{conj:one}. Without any assumption, a spanning tree of the quotient chosen without looking at the costs has expected cost $(b_K-1)/2\le(\frac12+o(1))\frac nd$. This gives Conjecture~\ref{conj:two}.
+
+\subsection{Earlier work}\label{ss:earlier}
+\emph{The bound with $\frac12$.} The conjecture appears for the first time in \cite{BFM98}, with the ring of cliques as the conjectured worst case, and it is repeated in \cite{FRT00}. Frieze stated it again for dense regular graphs in \cite[Section~1.1]{Fri21} and for regular graphs of large degree in \cite{Fri23}. An argument for connected $d$-regular graphs with $d/n\to\alpha\in(0,1]$, together with the ring of cliques as an example of sharpness, is recorded on the website ProbXiv \cite{ProbXiv26}, with the date of August 17, 2026. The record says that the argument was found by an AI model and that no person has examined it; we only describe it here. It uses the estimates of \cite{FRT00} for the small components, contracts the components present at cost $C\log d/d$, and joins them by a tree chosen without looking at the remaining costs, which have mean close to $\frac12$. The last step of our proof of Corollary~\ref{cor:two} rests on the same idea, applied to the blocks. The argument does not seem to use the density or the regularity in an essential way. The record states its estimate for the small components for graphs of minimum degree $d\to\infty$, and the other steps use only the minimum degree. With the estimates of Section~\ref{sec:local}, which hold for every graph of large minimum degree, it seems to extend almost unchanged to all the graphs of Corollary~\ref{cor:two}. We therefore do not present the bound with $\frac12$ as a new idea.
+
+\emph{High connectivity.} The lower bound in Conjecture~\ref{conj:one} was known \cite[Theorem~1]{BFM98}. We know of no earlier proof of the upper bound. Our search of the literature was not exhaustive. Before the general results of \cite{BFM98,FRT00}, Penrose had treated the cube \cite{Pen98}; see also \cite[Theorem~3]{BFM98}.
+
+\emph{Dense graphs.} Hladk\'y and Viswanathan \cite[Theorem~8]{HV26} proved the convergence $L(G_n)\to\kappa(W)$ under a robustness hypothesis: for some $\rho>0$, every set $U$ of vertices has at least $\rho|U|(n-|U|)$ edges on its boundary. Their theorem allows different cost distributions on different edges. They note \cite[Section~1.1.5]{HV26} that the hypothesis can be relaxed and that the exact extent of the relaxation is not clear to them. Theorem~\ref{thm:dense} answers this for simple graphs with uniform costs.
+
+\subsection{Organization}
+Section~\ref{sec:tools} contains the facts on blocks and the estimate for graphs without sparse cuts. Section~\ref{sec:local} treats the small costs. Theorem~\ref{thm:separation} and the two corollaries are proved in Section~\ref{sec:separation}, Theorems~\ref{thm:constants} and~\ref{thm:criterion} in Section~\ref{sec:constants}, and Theorem~\ref{thm:dense} in Section~\ref{sec:dense}, which uses only Sections~\ref{sec:tools} and~\ref{sec:local}. Section~\ref{sec:formal} describes the formal verification.

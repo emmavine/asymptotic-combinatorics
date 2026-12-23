@@ -1,0 +1,332 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The graph of linear extensions}
+Let $P$ be a finite partially ordered set with $n$ elements. A \emph{linear extension} of $P$ is a listing
+$x=(x_1,\dots,x_n)$ of its elements in which $x_i$ comes before $x_j$ whenever $x_i<x_j$ in $P$. If $x_i$ and
+$x_{i+1}$ are incomparable, exchanging them gives another linear extension. We let $G(P)$ be the graph
+whose vertices are the linear extensions of $P$ and whose edges are these exchanges. A Hamilton path in $G(P)$ is
+a list of all linear extensions, without repetition, in which each is obtained from the previous one by one exchange of neighbours; in
+other words, it is a Gray code for the linear extensions of $P$, by adjacent transpositions.
+
+There is an obvious obstruction. Fix a labelling of $P$ by $1,\dots,n$. Each linear extension is then a
+permutation, which is even or odd, and each exchange changes the parity. So $G(P)$ is bipartite. Let $e_+$ and
+$e_-$ be the numbers of even and odd linear extensions, and
+\[
+\gap(P)=\abs{e_+-e_-}.
+\]
+Changing the labelling can only exchange $e_+$ and $e_-$, so $\gap(P)$ depends only on $P$. If $G(P)$ has a
+Hamilton path then $\gap(P)\le1$, and if it has a Hamilton cycle then $\gap(P)=0$. A poset with $\gap(P)=0$ is called
+\emph{balanced}, or sign-balanced.
+
+We say that $x$ has a \emph{jump} at $i\in\{1,\dots,n-1\}$ if $x_i$ and $x_{i+1}$ are incomparable. The number
+$\delta(x)$ of jumps of $x$ is its degree in $G(P)$. The minimum of $\delta$ over all linear extensions, that is, the
+minimum degree of $G(P)$, is the \emph{jump number} of $P$. This relation between jumps and degrees was noted by Ruskey~\cite[Section~1]{Rus92}.
+
+\subsection{Results}
+Throughout, $N=e_++e_-$ is the number of linear extensions, and logarithms are natural unless a base is given.
+
+\begin{theorem}\label{thm:ham}
+For every $a\in(0,1)$ there is $n_0(a)$ with the following property. Let $P$ be a poset with $n\ge n_0(a)$ elements, all
+of whose linear extensions have at least $n^a$ jumps. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $G(P)$ has a Hamilton cycle if and only if $\gap(P)=0$;
+\item $G(P)$ has a Hamilton path if and only if $\gap(P)\le1$.
+\end{enumerate}
+\end{theorem}
+
+The hypothesis is a lower bound on the jump number. It is satisfied when $P$ has a large antichain. Indeed, the
+listing $x$ is cut by its jumps into $\delta(x)+1$ intervals of consecutive elements. In each interval, consecutive elements are
+comparable, hence increasing, so the interval is a chain and contains at most one element of a given antichain. If $P$ has
+width $w$, that is, if its largest antichain has $w$ elements, we get
+\begin{equation}\label{eq:width}
+\delta(x)\ge w-1\qquad\text{for every linear extension }x.
+\end{equation}
+
+\begin{corollary}\label{cor:width}
+For every $a\in(0,1)$ there is $n_1(a)$ such that \textup{(i)} and \textup{(ii)} hold for every poset with
+$n\ge n_1(a)$ elements and width at least $n^a$.
+\end{corollary}
+
+\begin{proof}
+For $n$ large, $n^a-1\ge n^{a/2}$. Apply Theorem~\ref{thm:ham} with $a/2$, using \eqref{eq:width}.
+\end{proof}
+
+The jump number may be much larger than the width. If $n$ is even and $P$ is the ordinal sum of $n/2$ antichains of size two, its width is $2$, but every
+linear extension has exactly $n/2$ jumps; here $G(P)$ is the graph of the hypercube of dimension $n/2$.
+
+When $P$ is balanced we also have information on the number of Hamilton cycles, and a random one.
+
+\begin{theorem}\label{thm:count}
+For every $a\in(0,1)$ there is a sequence $\varepsilon_n\to0$ with the following property. Let $P$ be a balanced poset
+with $n$ elements, $n$ large in terms of $a$, all of whose linear extensions have at least $n^a$ jumps. The number
+$h(P)$ of Hamilton cycles of $G(P)$, as sets of edges, satisfies
+\[
+\Bigl|\log h(P)-\sum_{x}\bigl(\log\delta(x)-1\bigr)\Bigr|\le\varepsilon_nN .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:law}
+For every $a\in(0,1)$ there is a constant $C$ with the following property. Let $P$ be as in
+Theorem~\ref{thm:count}. There is a random oriented Hamilton cycle of $G(P)$ such that, for all adjacent $x$ and $y$,
+the probability that it goes from $x$ to $y$ in one step is
+\[
+\bigl(1+\theta_{xy}\,n^{-a}\bigr)\,\frac12\Bigl(\frac1{\delta(x)}+\frac1{\delta(y)}\Bigr),\qquad \abs{\theta_{xy}}\le C.
+\]
+\end{theorem}
+
+In the sum of Theorem~\ref{thm:count} each vertex contributes a factor $\delta(x)/e$. So $G(P)$ has, up to a
+factor $e^{o(N)}$, as many Hamilton cycles as Br\`egman's inequality allows for permutations of the vertices along the edges.
+The thresholds and the sequence $\varepsilon_n$ are not explicit, and we have no reasonable bound for them.
+
+\subsection{Ruskey's conjecture}\label{sec:ruskey}
+Let $G'(P)$ be the larger graph on the linear extensions of $P$, in which $x$ and $y$ are adjacent if they differ
+by a transposition of any two elements. It has the same two parity classes and contains $G(P)$. The reader should be aware that in \cite{Rus92}
+these notations are exchanged: there $G(P)$ is the graph of all transpositions, and $G'(P)$ is the graph of the adjacent ones.
+
+Ruskey states the following conjecture in \cite[Section~5, Conjecture~1]{Rus92}: ``If $P$ is a balanced poset then $G(P)$ has a Hamiltonian
+path.'' In our notation, it asserts that $G'(P)$ has a Hamilton path if $\gap(P)=0$. He adds that
+there is evidence that this may even be true for adjacent transpositions, that is, for our $G(P)$. The conjecture goes back to a note of 1988 \cite{Rus88}, which we have not been able to
+consult. Soukup~\cite[Section~1]{Sou23} attributes to this note the more general form in which $\gap(P)\le1$ is assumed. The
+conjecture is described as open in \cite{Sou23} and in the survey of M\"utze~\cite[Section~5.5]{Mut23}.
+
+Our results compare with it as follows. Let $P$ be as in Theorem~\ref{thm:ham} or as in Corollary~\ref{cor:width}.
+\begin{itemize}
+\item If $\gap(P)=0$, then $G(P)$ has a Hamilton path, and so has $G'(P)\supseteq G(P)$. This is the conjecture for $P$, and also its stronger form with adjacent
+transpositions.
+\item If $\gap(P)=1$, the same holds. This is the more general form.
+\item If $\gap(P)\ge2$, there is no Hamilton path in $G(P)$ or $G'(P)$, and the conjecture predicts nothing.
+\end{itemize}
+The cases that remain are the posets with few jumps in some linear extension, and all posets with
+fewer elements than our thresholds. Since these are not explicit, we do not obtain the conjecture for any specific given poset. So
+\emph{the conjecture remains open in general}, for arbitrary as well as for adjacent transpositions.
+
+The cycle in Theorem~\ref{thm:ham}(i) is not part of Ruskey's conjecture, and it does require a hypothesis such as ours: a
+balanced poset may have no Hamilton cycle.
+
+\begin{example}\label{ex:small}
+Let $P=\{a,b,c,d\}$ with the single relation $a<b$. It is balanced, since exchanging the names $c$ and $d$ reverses the parity. Every linear
+extension has at least two jumps. The graph $G(P)$ is drawn in Figure~\ref{fig:small}. Removing the four white
+vertices leaves five components, so there is no Hamilton cycle. There is a Hamilton path, namely
+\[
+cabd,\ acbd,\ abcd,\ abdc,\ adbc,\ adcb,\ acdb,\ cadb,\ cdab,\ dcab,\ dacb,\ dabc .
+\]
+More generally let $P$ be
+the disjoint union of three chains with $2k$, $1$ and $1$ elements, $k\ge1$. Then $G(P)$ has a Hamilton path but no Hamilton
+cycle. The absence of a cycle is due to Ruskey~\cite[Lemma~9]{Rus92}, whose proof, in the longer version of \cite{Rus92} on his web page, also counts
+components, and to Stachowiak~\cite{Sta92}; both statements are proved in \cite[Proposition~5]{Ver26}. These posets
+have jump number $2$, so in Theorem~\ref{thm:ham}(i) one cannot replace $n^a$ by $2$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=0.95cm,
+  v/.style={circle,fill=black,inner sep=1.7pt},w/.style={circle,draw,fill=white,inner sep=2pt},every label/.style={font=\footnotesize}]
+\node[v,label=left:$abcd$] (A1) at (0,3) {};
+\node[w,label=left:$acbd$] (A2) at (0,2) {};
+\node[v,label=above right:$acdb$] (A3) at (1,1) {};
+\node[v,label=left:$cabd$] (A4) at (-1,1) {};
+\node[w,label=left:$cadb$] (A5) at (0,0) {};
+\node[v,label=left:$cdab$] (A6) at (0,-1) {};
+\node[v,label=right:$abdc$] (B1) at (4,3) {};
+\node[w,label=right:$adbc$] (B2) at (4,2) {};
+\node[v,label=above left:$adcb$] (B3) at (3,1) {};
+\node[v,label=right:$dabc$] (B4) at (5,1) {};
+\node[w,label=right:$dacb$] (B5) at (4,0) {};
+\node[v,label=right:$dcab$] (B6) at (4,-1) {};
+\draw (A1)--(A2)--(A3)--(A5)--(A6) (A2)--(A4)--(A5);
+\draw (B1)--(B2)--(B3)--(B5)--(B6) (B2)--(B4)--(B5);
+\draw (A1)--(B1) (A3)--(B3) (A6)--(B6);
+\end{tikzpicture}
+\caption{The graph $G(P)$ for the poset $\{a<b\}\sqcup\{c\}\sqcup\{d\}$. Without the four white vertices there are five components.}
+\label{fig:small}
+\end{figure}
+
+\subsection{Three classes of posets}
+We give three applications of Corollary~\ref{cor:width}.
+
+\subsubsection*{Rectangular tableaux}
+A standard Young tableau of rectangular shape $p\times q$ is a filling of the $p\times q$ array by $1,\dots,pq$,
+increasing along rows and columns. Reading the cells in the order of their entries gives a linear extension of the product of a chain of
+$p$ elements and a chain of $q$ elements. An exchange at $i$ in the linear extension is the exchange of the
+entries $i$ and $i+1$ in the tableau.
+
+\begin{corollary}\label{cor:young}
+Let $a\in(0,\frac12]$. If $p,q\ge(pq)^a$ and $pq$ is large in terms of $a$, then the standard Young tableaux of shape $p\times q$
+can be listed cyclically, each once, in such a way that each is obtained from the previous one by exchanging $i$ and
+$i+1$ for some $i$, if and only if $p\equiv q\pmod 2$.
+\end{corollary}
+
+\begin{proof}
+The product of the two chains has width $\min(p,q)\ge(pq)^a$, and $p,q\ge2$ when $pq$ is large. For $p,q\ge2$ it is balanced if and only if $p\equiv q\pmod2$.
+This criterion was suggested by Ruskey~\cite[Section~5, Question~6]{Rus92}, and is called a conjecture in \cite{Sta05}; it is different from the conjecture of Section~\ref{sec:ruskey}. He proved it when $p$ and $q$ are even, and the proof was completed by
+White~\cite{Whi01}; see the account of Stanley~\cite[Section~1]{Sta05}. Apply Corollary~\ref{cor:width}.
+\end{proof}
+
+In the same question Ruskey asked whether the linear extensions of the product of two chains can be listed by transpositions whenever this product is
+balanced. Corollary~\ref{cor:young} gives a partial positive answer, when $p,q\ge(pq)^a$ and $pq$ is larger than a threshold which depends on $a$ and is not explicit. It does not cover the case where $p$ is fixed. For $p=2$, Ruskey and Proskurowski~\cite{RP90} showed that there is a Gray code by adjacent transpositions, not
+necessarily cyclic, if and only if $q$ is even or $q<5$; see \cite{Mut23}.
+
+\subsubsection*{Almost all posets}
+\begin{corollary}\label{cor:almost}
+The proportion of the partial orders $P$ on $\{1,\dots,n\}$ for which $P$ is balanced and $G(P)$ has a Hamilton cycle tends to $1$
+as $n\to\infty$.
+\end{corollary}
+
+So the case $\gap(P)\ge2$, in which Theorem~\ref{thm:ham} only says that there is no Hamilton path, is rare among
+labelled posets. The proof uses the theorem of Kleitman and Rothschild~\cite{KR75} on the structure of almost all partial orders. We have not had access to
+\cite{KR75}, and we use the statement given in \cite[Section~2.2]{HRSS17}. For pairwise disjoint sets $X_1,X_2,X_3$ let $\mathcal A(X_1,X_2,X_3)$ be the set of the partial orders on
+$X_1\cup X_2\cup X_3$ such that $u<v$ for all $u\in X_1$ and $v\in X_3$, and in which every other relation $u<v$ has
+$u\in X_1$, $v\in X_2$ or $u\in X_2$, $v\in X_3$. The theorem says in particular that almost every partial order on
+$\{1,\dots,n\}$ belongs to $\mathcal A(X_1,X_2,X_3)$ for some partition $(X_1,X_2,X_3)$ of $\{1,\dots,n\}$ such that $\abs{X_2}$ differs from $n/2$ by at most $\log n$, and $\abs{X_1}$ and $\abs{X_3}$ differ from
+$n/4$ by at most $\sqrt n\log n$. For $n$ large this implies
+\begin{equation}\label{eq:sizes}
+\abs{X_1},\abs{X_3}\ge n/8,\qquad \abs{X_2}\ge n/4 .
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{cor:almost}]
+Let $X=(X_1,X_2,X_3)$ be a partition with \eqref{eq:sizes}. In $\mathcal A(X)$ the relations between $X_1$ and $X_2$, and those between $X_2$ and $X_3$, can be
+chosen freely: every choice is transitive. So in a uniform random element of $\mathcal A(X)$ these relations are independent and have probability
+$\frac12$. Let $\mathcal B(X)$ be the set of the orders of $\mathcal A(X)$ in which every element of $X_2$ is
+above at least two elements of $X_1$ and below at least one element of $X_3$. Then
+\[
+\frac{\abs{\mathcal A(X)\setminus\mathcal B(X)}}{\abs{\mathcal A(X)}}\le n\bigl((1+n)2^{-n/8}+2^{-n/8}\bigr)=:\eta_n\to0 .
+\]
+We take $n$ so large that $\eta_n<1$.
+For an order in $\mathcal B(X)$, the set of minimal elements is $X_1$ and the set of maximal elements is $X_3$. So the sets
+$\mathcal B(X)$ are pairwise disjoint for distinct $X$, and the number of partial orders which are in some $\mathcal A(X)$ but in no $\mathcal B(X)$ is at most
+\[
+\sum_X\abs{\mathcal A(X)\setminus\mathcal B(X)}\le\frac{\eta_n}{1-\eta_n}\sum_X\abs{\mathcal B(X)},
+\]
+that is, at most $\eta_n/(1-\eta_n)$ times the number of all partial orders on $\{1,\dots,n\}$. Hence almost every partial order is in
+some $\mathcal B(X)$.
+
+Let $P$ be such an order, with $n\ge16$. Every non-minimal element of $P$ is above at least two elements. So in every linear extension the first two elements are
+minimal, hence incomparable, and exchanging them is a bijection between the even and the odd linear extensions. So $P$ is balanced; this argument is due to Ruskey, see
+\cite[Section~1]{Sou23}. The width of $P$ is at least $\abs{X_2}\ge n/4$. By Corollary~\ref{cor:width}, $G(P)$ has a Hamilton cycle when $n$ is large.
+\end{proof}
+
+We do not claim the statement of this corollary as new; our proof is different from those that we now describe. By a similar count, almost every partial order is in some $\mathcal B(X)$ and has two more
+properties: every element of $X_3$ is above at least two elements of $X_2$, and for all $u\in X_1$ and $v\in X_3$ there is $t\in X_2$ with $u<t<v$. Indeed, for a random element of $\mathcal A(X)$ they fail with probability at most
+$n(1+n)2^{-n/4}$ and $n^2(3/4)^{n/4}$. Let $P$ be such an order.
+\begin{itemize}
+\item \emph{Arbitrary transpositions.} According to the abstract of~\cite{PR91}, Pruesse and Ruskey proved the following. Let $M$ be a set of minimal elements of $P$ such that no element of $P\setminus M$ is above
+exactly one element of $M$. If $G'(P\setminus M)$ has a Hamilton path, or a Hamilton cycle, then so has $G'(P)$. We
+can remove $X_1$ in this way, and then $X_2$. There remains the antichain $X_3$, whose graph $G'(X_3)$ has a Hamilton cycle. So the existence of a Hamilton cycle in
+$G'(P)$, for almost all $P$, already follows from \cite{PR91}.
+\item \emph{Adjacent transpositions.} All maximal chains of $P$ have three elements, and every non-minimal element covers at least two others. For such posets
+\cite[Section~5.5]{Mut23} states that there is a Gray code by adjacent transpositions, as a consequence of \cite{PR91} and of a theorem of Ruskey and Savage~\cite{RS93}. So the existence of a Hamilton
+\emph{path} in $G(P)$ was known too.
+\end{itemize}
+The Hamilton \emph{cycle} in $G(P)$, by adjacent transpositions, also follows from a criterion posted independently by V\'azquez Velasco~\cite{VV26b} on
+December 22, 2026, of which we became aware after this article was written: it suffices that every linear extension has at least $\lceil\log_2n\rceil+7$ jumps at odd places, that is,
+at places $i=1,3,5,\dots$ Indeed, by a similar count, for almost every $P$ each non-minimal element is above at least $n/32$ minimal ones: the number of elements of $X_1$ below a given
+element of $X_2$ is a binomial variable of mean $\abs{X_1}/2\ge n/16$, and the elements of $X_3$ are above all of $X_1$. So the first $\lfloor n/32\rfloor$ elements of every linear extension are minimal, hence pairwise
+incomparable, and there are at least $\lfloor n/64\rfloor$ jumps at odd places. The corollary is not stated in \cite{VV26b}. We have found no earlier source for this
+cycle, with a reservation: we could only read the abstracts of \cite{PR91} and \cite{RS93}, not the full papers, and it is possible that their methods also give it.
+
+\subsubsection*{Permutations with a given signature}
+A \emph{signature} of length $n-1$ is a sequence $s=(s_1,\dots,s_{n-1})$ of signs. A permutation $\pi$ of $\{1,\dots,n\}$ has signature $s$ if, for all
+$i<n$, $\pi(i)<\pi(i+1)$ when $s_i=+$ and $\pi(i)>\pi(i+1)$ when $s_i=-$. The \emph{alternating} permutations are those of signature $(+,-,+,-,\dots)$. For odd $n$, Ruskey
+\cite{Rus89} showed that the alternating permutations can be listed in such a way that each is obtained from the previous one by a transposition. According to the survey of
+M\"utze~\cite[Section~5.3]{Mut23}, he asked ``whether such a Gray code exists also for even values of $n$''. The survey gives this question, and the analogous one for
+an arbitrary signature, as open. We have not been able to consult \cite{Rus89}. For even $n$ we obtain the following.
+
+\begin{corollary}\label{cor:sign}
+Let $n\ge4$ be even and let $s$ be a signature of length $n-1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $s_2,s_4,\dots,s_{n-2}$ are not all equal, the permutations with signature $s$ cannot be listed by transpositions.
+\item If there are at least two permutations with signature $s$, they cannot be listed cyclically by transpositions.
+\item Let $a\in(0,1)$. Suppose that $s_2,s_4,\dots,s_{n-2}$ are all equal, that at least $n^a$ of the signs $s_1,s_3,\dots,s_{n-1}$ are opposite to them,
+and that $n\ge n_1(a)$, where $n_1(a)$ is the threshold of Corollary~\textup{\ref{cor:width}}. Then the permutations with signature $s$ can be listed by transpositions, and even by exchanges of two consecutive values $j$ and $j+1$.
+\end{enumerate}
+In particular, for all large even $n$, the alternating permutations of $\{1,\dots,n\}$ can be listed by transpositions, and they cannot be listed cyclically.
+\end{corollary}
+
+This answers Ruskey's question positively for all sufficiently large even $n$. The threshold is not explicit, so we do not settle any given value of $n$. This corollary has not been verified in Lean, unlike Corollary~\ref{cor:width} on which it relies.
+
+\begin{proof}
+Let $Z$ be the poset on $\{1,\dots,n\}$ generated by the relations $i<i+1$ if $s_i=+$ and $i+1<i$ if $s_i=-$. A permutation $\pi$ has signature $s$ if and only if
+$x=(\pi^{-1}(1),\dots,\pi^{-1}(n))$ is a linear extension of $Z$. This is a bijection. It preserves the parity, transpositions correspond to transpositions, and
+the exchange of the elements at the positions $j,j+1$ of $x$ is the exchange of the values $j,j+1$ in $\pi$. So the lists by transpositions are the Hamilton paths of $G'(Z)$, and the lists by exchanges of consecutive values are those of $G(Z)$.
+
+\emph{Computation of the gap.} Let $n=2m$, and let $\beta$ be the number of permutations of $\{1,\dots,m\}$ with signature $t=(s_2,s_4,\dots,s_{2m-2})$. We claim that
+$\gap(Z)=\beta$. Consider the linear extensions $x$ for which $x_{2i-1}$ and $x_{2i}$ are incomparable for some $i\le m$. Exchanging these two elements for the least
+such $i$ is an involution which changes the parity, so these $x$ contribute $0$ to $e_+-e_-$. In the other linear extensions, $x_{2i-1}<x_{2i}$ for all $i$. As these two elements are
+consecutive in $x$, the relation is a covering relation of $Z$, and they are two consecutive integers. So the pairs
+$\{x_{2i-1},x_{2i}\}$ form a partition of $\{1,\dots,2m\}$ into pairs of consecutive integers, and the only one is given by the blocks $B_k=\{2k-1,2k\}$, $1\le k\le m$. Hence $x$ lists the
+blocks one after the other, each in its increasing order for $Z$. Such a listing is a linear extension if and only if, for every $k<m$, the block $B_k$ comes before $B_{k+1}$ when
+$s_{2k}=+$ and after it when $s_{2k}=-$; that is, if and only if the ranks of $B_1,\dots,B_m$ form a permutation with signature $t$. So there are $\beta$ such listings. They all have the same parity, since
+exchanging two consecutive blocks of size two is an even permutation. This proves the claim.
+
+\emph{Parts \textup{(a)} and \textup{(b)}.} We have $\beta\ge1$, so $\gap(Z)\ne0$, which gives (b). If $t$ is not constant, there is $i$ with $1<i<m$ and $t_{i-1}\ne t_i$. If $t_{i-1}=+$, put the value $m$ at the place $i$, choose the $i-1$ values which go to
+its left, and arrange both sides according to $t$. If $t_{i-1}=-$, do the same with the value $1$. So $\beta\ge\binom{m-1}{i-1}\ge m-1\ge2$, hence $\gap(Z)\ge2$ and
+$G'(Z)$ has no Hamilton path.
+
+\emph{Part \textup{(c)}.} Now $t$ is constant, so $\gap(Z)=\beta=1$. By Corollary~\ref{cor:width} it is enough to find $n^a$ maximal elements of $Z$, since these form an antichain. If the signs at
+even places are $-$ and $s_i=+$ with $i$ odd, then $i+1$ is maximal. If the signs at even places are $+$ and $s_i=-$ with $i$ odd, then $i$ is maximal. Distinct $i$ give distinct maximal
+elements.
+
+For the alternating permutations, the signs at even places are $-$ and the $n/2$ others are $+$. As $n/2\ge\sqrt n$, we can apply (c) with $a=\frac12$.
+\end{proof}
+
+The computation of the gap is not new: it follows from the results of Stanley on domino tableaux of posets~\cite[(13) and Corollary~4.2, in the numbering of the arXiv version]{Sta05}, whose argument we have
+repeated in this special case. A paper of Chang, Eu and Lo~\cite{CEL14} may be related, to judge from its title; we have only seen this title and the
+bibliographic record, and we cannot say what it proves. We have not found the existence statement (c) in the literature.
+
+For $n\ge4$ even, exactly $2^{n/2+1}$ of the $2^{n-1}$ signatures have equal signs at all even places. So, when $n$ is large and even, most signatures have no Gray code by transpositions. Among these $2^{n/2+1}$
+signatures, the proportion of those to which (c) applies, for a fixed $a$, tends to $1$, since the signs at the $n/2$ odd places are arbitrary. The cases that remain for even $n$ are the signatures with equal signs at
+even places and few opposite signs, and the small values of $n$. The question for a given signature in \cite{Mut23} mentions transpositions only with a question mark; we say nothing about changes other than
+transpositions, nor about odd $n$.
+
+\subsection{Earlier results}
+We mention the results closest to ours; the survey \cite[Section~5.5]{Mut23} gives a complete picture, on which we rely for the works that we cite only
+through it. For adjacent transpositions, Hamilton paths are known for all balanced disjoint unions of chains
+(Stachowiak~\cite{Sta92}), and for the ranked posets in which every non-minimal element covers at
+least two elements or every non-maximal element is covered by at least two. The last result is due to Pruesse and Ruskey~\cite{PR91} for arbitrary
+transpositions, where their method also gives cycles, as recalled above; its version for adjacent transpositions uses a theorem of Ruskey and Savage~\cite{RS93}. It contains the case of the
+forests in which no vertex has exactly one child, for which West~\cite{Wes93} gave another proof. Stachowiak~\cite{Sta92} also proved a
+result in which one part of the poset is arbitrary: if $P$ has an even number of linear extensions and $G(P)$ has a Hamilton path, then
+$G(P\sqcup Q)$ has a Hamilton path for \emph{every} poset $Q$. For instance, $P$ may consist of two incomparable elements.
+
+These results have no restriction on $n$, and many of the posets concerned have large width; in these cases they are stronger than ours as far as
+paths are concerned. For disjoint unions of at least three chains, at least two of them odd, Stachowiak's methods also give Hamilton cycles in $G(P)$, except for the chains
+of Example~\ref{ex:small}; see \cite[Theorem~14]{Ver26}. Our hypothesis is of a different nature: it is only a lower bound on the number of jumps, and it does not require a decomposition of
+the poset or a condition on its covering relations. The price is the threshold on $n$. For arbitrary posets, Pruesse and Ruskey~\cite{PR94}
+showed that the linear extensions can be listed with one or two adjacent transpositions at each step. A
+natural generalization of $G(P)$, the graph of the acyclic orientations of a graph that extend a given partial orientation, can be balanced
+and not Hamiltonian, by an example of Naatz (see \cite[Section~9]{Mut23}).
+
+Apart from the criterion of \cite{VV26b}, which counts the jumps at odd places only and has an explicit logarithmic threshold, we have not found in the literature a criterion based on the
+width or on the number of jumps. Neither criterion contains the other.
+\begin{itemize}
+\item Let $k=\lceil\log_2n\rceil+7$, and let $P$ be the ordinal sum of $k$ antichains of size two, followed by a chain of $n-2k$ elements. Every linear extension has exactly $k$ jumps, all at odd places. So the
+criterion of \cite{VV26b} applies, whereas for a fixed $a$ and $n$ large $P$ does not have the $n^a$ jumps that we require. More generally, that criterion has no unspecified threshold on $n$.
+\item The product of two chains has a linear extension without any jump at odd places. If one of the sizes is even, list the rows, or the columns, of even length one after the other. If both are
+odd, list the rows without their last elements, then the last column. The same holds for every poset with
+$\gap(P)\ne0$: otherwise the exchange at the first odd place with a jump would show that $P$ is balanced. So the criterion of \cite{VV26b} does not
+apply to the tableaux of Corollary~\ref{cor:young}, nor to the signatures of Corollary~\ref{cor:sign}.
+\end{itemize}
+We have not checked the proof of \cite{VV26b}, which joins Hamilton cycles of hypercubes and is unrelated to ours. We use nothing from it. What we have not found elsewhere is therefore the following: the Hamilton cycle for all balanced posets that satisfy the hypothesis of Theorem~\ref{thm:ham} or of Corollary~\ref{cor:width}, without
+a condition on the places of the jumps; the Hamilton path when $\gap(P)=1$, under the same hypothesis; Corollaries~\ref{cor:young} and~\ref{cor:sign}(c); and the estimate for the number of Hamilton cycles of
+$G(P)$ and the random Hamilton cycle of Theorems~\ref{thm:count} and~\ref{thm:law}. Among the works cited in this section, we have read \cite{Rus92}, \cite{Mut23}, \cite{Sou23}, \cite{Ver26} and \cite{VV26b} in the parts that we use,
+but only the abstracts, or the accounts of others, for \cite{Rus89}, \cite{Sta92}, \cite{PR91}, \cite{RS93}, \cite{Wes93}, \cite{PR94} and \cite{RP90}.
+
+\subsection{The proof}
+The main tool is a theorem of \cite{Vin26arc}, quoted in Section~\ref{sec:realization}. It says that a doubly stochastic matrix $W$ on a
+finite set, with a polynomially small spectral gap, small norm on small sets, and no very small nonzero entry, is
+the matrix of arc probabilities of a random Hamilton cycle. We have to construct such a matrix on the edges of
+$G(P)$. This is not immediate, because $G(P)$ is not regular: its degrees may vary between $n^a$ and $n-1$. The natural weights
+$\frac12(1/\delta(x)+1/\delta(y))$ have vertex sums close to $1$, but not equal to $1$. The correction of the
+defect involves the inverse of an operator whose spectral gap we only know to be at least $n^{-3}$, which is much smaller than the defect.
+
+We proceed in two steps. First, the degree $\delta$ varies slowly, and exchanges at distant positions do not
+interact. This allows us to reduce the defect from $O(n^{-a})$ to $O(n^{-ka})$, for any fixed
+$k$, by an explicit scheme in which the row sums telescope (Section~\ref{sec:balancing}). Second, we remove the remaining defect by solving a Poisson equation
+for the random walk that chooses a position uniformly at random (Section~\ref{sec:weights}). The solution is
+controlled by a contraction property of this walk, proved by the path coupling argument of Bubley and Dyer
+\cite{BD99} with weighted distances, as in the work of Wilson~\cite{Wil04}; this also gives the spectral gap
+(Section~\ref{sec:contraction}). The Poisson equation can be solved exactly when $\gap(P)=0$. When
+$\gap(P)=1$, we add one vertex to the graph and join it to many vertices of the larger class. A Hamilton cycle
+of the new graph is a Hamilton path of $G(P)$. The remaining hypotheses of the
+theorem of \cite{Vin26arc} are verified in Section~\ref{sec:admissible}, using the embedding of $G(P)$ in a hypercube given by
+the inversions, and the proofs are completed in Section~\ref{sec:proofs}.

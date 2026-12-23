@@ -1,0 +1,62 @@
+\section{Exact weights}\label{sec:weights}
+
+Let $\chi\colon\Omega\to\{1,-1\}$ be the sign of the linear extensions for some labelling of $P$, or its opposite. It changes sign along every
+edge of $G(P)$, and $\abs{\sum_x\chi(x)}=\gap(P)$. Let
+\[
+w^0_{xy}=\frac12\Bigl(\frac1{\delta(x)}+\frac1{\delta(y)}\Bigr).
+\]
+The next proposition constructs weights close to $w^0$ with prescribed vertex sums $1-b(x)$. In the balanced case we shall take $b=0$.
+
+\begin{proposition}\label{prop:weights}
+Let $0<a<1$. There is a constant $C=C(a)$ such that the following holds. Suppose that $n\ge2$ and $\delta\ge n^a$ on $\Omega$, and let
+$b\colon\Omega\to\R$ satisfy
+\[
+\abs{b(x)}\le n^{-7}\ \ (x\in\Omega),\qquad \sum_x\chi(x)\bigl(1-b(x)\bigr)=0.
+\]
+Then there are real numbers $\omega_{xy}=\omega_{yx}$, for the edges $xy$ of $G(P)$, such that
+\begin{equation}\label{eq:omega}
+\sum_{y\sim x}\omega_{xy}=1-b(x)\quad\text{for all }x,\qquad
+\abs{\omega_{xy}-w^0_{xy}}\le Cn^{-a}w^0_{xy}\quad\text{for all edges }xy.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $k=\lceil7/a\rceil$, and let $F_j$, $G_j$, $K_j$ be as in \eqref{eq:scheme} and Proposition~\ref{prop:scheme}. On edges, let
+\[
+u_{xy}=\sum_{j=0}^{k-1}\frac{G_j(x)+G_j(y)}2 .
+\]
+Its vertex sums are $1-F_k$. Since $u$ is symmetric and $\chi$ changes sign along each edge,
+\[
+\sum_x\chi(x)(1-F_k(x))=\sum_x\sum_{y\sim x}\chi(x)u_{xy}=0 .
+\]
+With the hypothesis on $b$ we get $\sum_xh(x)=0$ for $h=\chi\,(F_k-b)$. Moreover $\abs{F_k}\le K_kn^{-ak}\le K_kn^{-7}$, so $\abs h\le H$ with
+$H=(K_k+1)n^{-7}$. Let $g$ be the solution of $g-\mathsf Pg=h$ given by Lemma~\ref{lem:poisson}, and put
+\[
+\omega_{xy}=u_{xy}+\frac{\chi(x)\bigl(g(x)-g(y)\bigr)}{2m}.
+\]
+This is symmetric, because $\chi(y)=-\chi(x)$. The sum over the neighbours $y$ of $x$ of the last term is
+\[
+\chi(x)\,\frac1{2m}\sum_{i=1}^m\bigl(g(x)-g(s_ix)\bigr)=\chi(x)\,(g-\mathsf Pg)(x)=\chi(x)h(x)=F_k(x)-b(x),
+\]
+so the vertex sums of $\omega$ are $1-b$. It remains to compare $\omega$ and $w^0$. As $G_0=1/\delta$, the term $j=0$ of $u$ is $w^0$. For
+$1\le j<k$ we have $\abs{G_j}\le K_j\delta^{-j-1}\le K_jn^{-a}/\delta$, so
+\[
+\abs{u_{xy}-w^0_{xy}}\le\Bigl(\sum_{j=1}^{k-1}K_j\Bigr)n^{-a}w^0_{xy}.
+\]
+Finally, by Lemma~\ref{lem:poisson},
+\[
+\frac{\abs{g(x)-g(y)}}{2m}\le\frac{Hn^5}{m}\le(K_k+1)n^{-2}\le(K_k+1)n^{-a}w^0_{xy},
+\]
+since $a\le1$ and $w^0_{xy}\ge1/m\ge1/n$.
+\end{proof}
+
+We record some consequences. Suppose that $n$ is so large that $C(a)n^{-a}\le\frac12$. Since
+$1/n\le w^0_{xy}\le n^{-a}$ on edges, the weights of Proposition~\ref{prop:weights} satisfy
+\begin{equation}\label{eq:range}
+\frac1{2n}\le\omega_{xy}\le2n^{-a}\qquad\text{for all edges }xy.
+\end{equation}
+We extend $\omega$ by $0$ to all pairs of linear extensions which are not adjacent. Then, for every $F\colon\Omega\to\R$ of mean $c$,
+\begin{equation}\label{eq:energy}
+n^{-3}\sum_{x\in\Omega}(F(x)-c)^2\le\sum_{x,y\in\Omega}\omega_{xy}\bigl(F(x)-F(y)\bigr)^2 .
+\end{equation}
+Indeed, in Lemma~\ref{lem:gap} we have $\frac1{4m}\le\frac1{2n}\le\omega_{xy}$, because $2m=2n-2\ge n$.

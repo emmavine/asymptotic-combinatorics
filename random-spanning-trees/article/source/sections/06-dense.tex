@@ -1,0 +1,100 @@
+\section{Dense graphs}\label{sec:dense}
+
+\subsection{Definitions}
+A \emph{graphon} is a symmetric measurable function $W\colon[0,1]^2\to[0,1]$. A graph with $n$ vertices has a step graphon $W_G$: divide $[0,1]$ into $n$ intervals of length $1/n$, and let $W_G$ be $1$ on the product of two intervals if the corresponding vertices are adjacent, and $0$ otherwise. The cut norm of an integrable function $U$ on $[0,1]^2$ is $\cutnorm U=\sup_{S,T}\bigl|\int_{S\times T}U\bigr|$. The graphs $G_n$ converge to $W$ in the \emph{cut distance} if there are measure-preserving maps $\varphi_n$ and $\psi_n$ of $[0,1]$ into itself such that
+\begin{equation}\label{eq:cutdist}
+   \cutnorm{W_{G_n}^{\varphi_n}-W^{\psi_n}}\to0,\qquad\text{where } U^{\varphi}(y,z)=U(\varphi(y),\varphi(z)).
+\end{equation}
+In the branching process $\Tree_x(W)$ the types are points of $[0,1]$. The first individual has a uniform type, and the types of the children of an individual of type $y$ form a Poisson process of intensity $xW(y,z)\,\dif z$. This is the process used in \cite[Section~1.3]{HV26}. Its size does not change in law when $W$ is replaced by $W^\varphi$. For $W=W_G$ it has the same law as $|\Tree_x(G,n)|$.
+
+\subsection{Costs of order \texorpdfstring{$1/n$}{1/n}}
+\begin{lemma}\label{lem:densecap}
+Let $G_n\to W$ in the cut distance. For every fixed $T>0$ and $p\ge1$, in $L^p$,
+\begin{equation}\label{eq:densecap}
+   L_{\le T/n}(G_n)\longrightarrow\int_0^T\E\frac1{|\Tree_x(W)|}\,\dif x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:variance} the variance of the left side is at most $T^2/n$, and $0\le L_{\le T/n}(G_n)\le T$. So it is enough to prove the convergence of the expectations. By \eqref{eq:reciprocal} and Lemma~\ref{lem:explore} with $D=n$,
+\[
+   \E L_{\le T/n}(G_n)=\int_0^T\E\frac1{|C_{x/n}(o)|}\,\dif x-\frac Tn=\int_0^T\E\frac1{|\Tree_x(W_{G_n})|}\,\dif x+o(1).
+\]
+It remains to show that, for fixed $x$ and $j$, the probability $\PP(|\Tree_x(U)|=j)$ is continuous in $U$ for the cut norm. This implies $\E|\Tree_x(W_{G_n})|^{-1}\to\E|\Tree_x(W)|^{-1}$, because sizes larger than $j$ contribute at most $1/j$, and then \eqref{eq:densecap} by dominated convergence.
+
+Order the children of each individual uniformly at random. By the Poisson law, $\PP(|\Tree_x(U)|=j)$ is the sum, over the finitely many ordered rooted trees $\theta$ with vertices $1,\dots,j$ and child counts $k_1,\dots,k_j$, of
+\[
+   \int_{[0,1]^j}\ \prod_{i=1}^j\frac{\e^{-xd_U(y_i)}}{k_i!}\prod_{il\in E(\theta)}xU(y_i,y_l)\ \dif y_1\cdots\dif y_j,
+   \qquad d_U(y)=\int_0^1U(y,z)\,\dif z .
+\]
+Let $U'$ be another graphon. First replace the factors $\e^{-xd_U}$ by $\e^{-xd_{U'}}$, one at a time. The error is bounded by a constant times $\norm{d_U-d_{U'}}_1\le2\cutnorm{U-U'}$; for the last inequality use the sets where $d_U-d_{U'}$ is positive and negative. Then replace the factors $U(y_i,y_l)$ one at a time. When all variables except $y_i$ and $y_l$ are fixed, each of the other factors depends on at most one of these two variables, because $\theta$ is a tree. So the error is an average of integrals $\int(U-U')(y,z)f(y)g(z)\,\dif y\,\dif z$ with $f$ and $g$ bounded by a constant $c=c(x,j)$ and nonnegative. Writing $f=\int_0^c\ind_{\{f>s\}}\dif s$ and the same for $g$, we see that such an integral is at most $c^2\cutnorm{U-U'}$ in absolute value.
+\end{proof}
+
+If $\kappa(W)=\infty$, then \eqref{eq:densecap} with $T$ arbitrarily large shows that $L(G_n)\to\infty$ in probability. This is the last claim of Theorem~\ref{thm:dense}.
+
+\subsection{Necessity of the two conditions}
+Assume (1) of Theorem~\ref{thm:dense}. By \eqref{eq:densecap}, for each fixed $T$,
+\begin{equation}\label{eq:excess}
+   L_{>T/n}(G_n)\longrightarrow\rho(T):=\int_T^\infty\E\frac1{|\Tree_x(W)|}\,\dif x\quad\text{in probability},
+\end{equation}
+and $\rho(T)\to0$ as $T\to\infty$.
+
+\emph{Edge connectivity.} Suppose that $G_n$ has a cut with at most $B$ edges for infinitely many $n$, where $B\ge1$ is fixed. Let $a=1/(2B)$. With probability at least $(1-a)^B\ge\frac12$ all edges of this cut cost more than $a$. Then $\cc((G_n)_t)\ge2$ for all $t\le a$, and $L_{>T/n}(G_n)\ge a-T/n$. This contradicts \eqref{eq:excess} if $T$ is chosen with $\rho(T)<a/2$.
+
+\emph{Low degrees.} Suppose that \eqref{eq:lowdeg} fails. Then there is $\theta>0$ such that for every $\eta>0$ the sum $S=\sum_{\deg(v)\le\eta n}1/\deg(v)$ is at least $\theta$ for infinitely many $n$. Fix $T$ and let $\eta=1/(8T)$. For a vertex $v$ put $t_v=1/(4\deg(v))$. With probability at least $(1-t_v)^{\deg(v)}\ge\frac34$, the vertex $v$ is isolated in $(G_n)_{t_v}$; let $I_v$ be the indicator of this event. If $\deg(v)\le\eta n$, then $t_v\ge2T/n$. In a graph with $n\ge2$ vertices, of which $i$ are isolated, the number of components minus one is at least $i/2$. Therefore
+\[
+   L_{>T/n}(G_n)\ge\frac12\sum_{\deg(v)\le\eta n}I_v\Bigl(t_v-\frac Tn\Bigr)\ge\frac14\sum_{\deg(v)\le\eta n}I_vt_v=\frac1{16}\sum_{\deg(v)\le\eta n}\frac{I_v}{\deg(v)} .
+\]
+The sum $\sum(1-I_v)/\deg(v)$ has mean at most $S/4$. So with probability at least $\frac12$ it is at most $S/2$, and then $L_{>T/n}(G_n)\ge S/32\ge\theta/32$. This contradicts \eqref{eq:excess} if $T$ is chosen with $\rho(T)<\theta/64$.
+
+\subsection{Sufficiency}
+Assume (2) of Theorem~\ref{thm:dense}. We bound $L_{>T/n}(G_n)$ with all levels $h=1,2,4,\dots$ at once.
+
+\begin{lemma}[Multiscale bound]\label{lem:multi}
+For every connected simple graph $G$, every $u\in[0,1]$ and every $p\ge1$,
+\[
+   \norm{L_{>u}(G)}_p\le\sum_{h=1,2,4,\dots}(b_{2h}-b_h)\,\frac{2p}h\,\e^{-hu/(2p)} .
+\]
+\end{lemma}
+\begin{proof}
+Let $P$ be an $h$-block. Contract the $2h$-blocks contained in $P$; let $M_P$ be the multigraph obtained from $G[P]$. All its cuts have at least $h$ edges. Take a minimum spanning tree of every $M_P$, for all $h$ in the list. Since $b_1=1$ and $\Blocks_{2^i}$ consists of single vertices for large $i$, the union of these trees is a spanning tree of $G$. By Kruskal's rule, its number of edges of cost larger than $t$ is the sum of the numbers $\cc((M_P)_t)-1$. So $\cc(G_t)-1$ is at most this sum. Integrate over $t\ge u$ and apply \eqref{eq:tailp} to each $M_P$. For given $h$, the numbers of vertices of the $M_P$ minus one have sum $b_{2h}-b_h$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+For every connected simple graph $G$ and every $h\ge1$,
+\[
+   b_{2h}\le2\,\bigl|\{v:\deg(v)\le16h\}\bigr|+4\sum_v\frac1{\deg(v)} .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:blocks}(2) the numbers of edges leaving the $2h$-blocks have sum at most $4hb_{2h}$. So at least half of the blocks have at most $8h$ leaving edges. Let $P$ be such a block. Either it contains a vertex of degree at most $16h$, or all its degrees are larger than $16h$. In the second case $8h<\frac12\sum_{v\in P}\deg(v)$, and
+\[
+   \sum_{v\in P}\deg(v)\le|P|^2+8h\qquad\text{gives}\qquad\sum_{v\in P}\deg(v)\le2|P|^2 .
+\]
+By the Cauchy--Schwarz inequality, $\sum_{v\in P}1/\deg(v)\ge|P|^2/\sum_{v\in P}\deg(v)\ge\frac12$. So at least half of the blocks contribute at least $1$ to $|\{v:\deg(v)\le16h\}|+2\sum_v1/\deg(v)$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:dense}]
+Let $\lambda_n$ be the edge connectivity of $G_n$, and let $\sigma_n=\sum_v1/\deg(v)$. By \eqref{eq:lowdeg} there is $\eta_0>0$ such that the vertices of degree at most $\eta_0n$ contribute at most $1$ to $\sigma_n$ for large $n$. The others contribute at most $1/\eta_0$. So $\sigma_n$ is bounded.
+
+Fix $p\ge1$, $T>0$ and $\eps\in(0,1)$, and apply Lemma~\ref{lem:multi} with $u=T/n$. The levels $h\ge\eps n$ contribute at most
+\[
+   \frac{2p}{\eps n}\,\e^{-\eps T/(2p)}\sum_h(b_{2h}-b_h)\le\frac{2p}\eps\,\e^{-\eps T/(2p)} .
+\]
+Consider the levels $h<\eps n$. If $2h\le\lambda_n$, then $b_{2h}=b_h=1$. So by Lemma~\ref{lem:count} they contribute at most
+\[
+   \sum_{\substack{h=1,2,4,\dots\\ \lambda_n/2<h<\eps n}}\frac{2p}h\Bigl(2\,\bigl|\{v:\deg(v)\le16h\}\bigr|+4\sigma_n\Bigr).
+\]
+A sum of $1/h$ over powers of two $h\ge h_0$ is at most $2/h_0$. Hence the terms with $\sigma_n$ give at most $32p\,\sigma_n/\lambda_n$, which tends to $0$. In the other terms a vertex $v$ is counted only if $\deg(v)\le16\eps n$, and only at levels $h\ge\deg(v)/16$. So these terms give at most $4p\cdot32\sum_{\deg(v)\le16\eps n}1/\deg(v)$. Altogether
+\[
+   \limsup_{n\to\infty}\norm{L_{>T/n}(G_n)}_p\le\frac{2p}\eps\,\e^{-\eps T/(2p)}+128\,p\,\limsup_{n\to\infty}\sum_{\deg(v)\le16\eps n}\frac1{\deg(v)} .
+\]
+Let $T\to\infty$ and then $\eps\to0$. By \eqref{eq:lowdeg},
+\begin{equation}\label{eq:negligible}
+   \lim_{T\to\infty}\limsup_{n\to\infty}\norm{L_{>T/n}(G_n)}_p=0 .
+\end{equation}
+Choose $T_0$ such that the $\limsup$ in \eqref{eq:negligible} is at most $1$ for $T=T_0$. For every $T\ge T_0$, \eqref{eq:densecap} gives
+\[
+   \int_0^T\E\frac1{|\Tree_x(W)|}\,\dif x=\lim_{n\to\infty}\E L_{\le T/n}(G_n)\le T_0+1 ,
+\]
+so $\kappa(W)<\infty$. Finally, \eqref{eq:densecap} and \eqref{eq:negligible} together give $L(G_n)\to\kappa(W)$ in $L^p$, hence in probability.
+\end{proof}

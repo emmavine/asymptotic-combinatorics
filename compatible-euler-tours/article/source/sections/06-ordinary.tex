@@ -1,0 +1,24 @@
+\section{Clearing in the ordinary setting}\label{sec:ord}
+
+In this section we prove Lemma~\ref{lem:clearing} in setting \setO. Lemma~\ref{lem:clear} is also used in setting \setB.
+
+Consider a stage $i\ge1$. Let $q\ge1$ be an integer. In a given round, a partial reply $J$ is called \emph{admissible for $U$ with quota $q$} if $J\subset U$ and $J$ covers at most $q$ points in every block.
+
+\begin{lemma}\label{lem:clear}
+Suppose that at the beginning $U$ has at most $D_1$ edges at every point, and that at most $V$ edges of $U$ have an end in any given block. If in every round a maximal admissible partial reply is chosen and its edges are spent, then after more than $(b+3)(D_1+V/q)$ rounds $U$ has at most $b+1$ edges at every point.
+\end{lemma}
+\begin{proof}
+Suppose that at the end $b+2$ edges of $U$ at a point $x$ are left. Let $Z$ be the set of their $b+3$ end points. Every point of $Z$ was covered in at most $D_1$ rounds, since each time it lost an edge of $U$. Every block that contains a point of $Z$ had $q$ covered points in at most $V/q$ rounds. So there was a round in which no point of $Z$ was covered and every block meeting $Z$ had fewer than $q$ covered points. Of the $b+2$ edges at $x$, at most $b$ were forbidden in this round, and at most one would have closed a cycle, namely the one leading to the other end of the path that begins at $x$. The remaining edge joins two different blocks, so it could have been added to the partial reply. This contradicts the maximality.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:clearing} in setting \setO]
+Put $q=\lfloor t^{9/10}\rfloor$. In each of the first $r$ rounds, let $J_0$ be a maximal admissible partial reply for $U$ with quota $q$. It may happen that some blocks have an odd number of free points. We repair this with one edge at some of the links. The total number of free points is even, so the number of blocks with an odd number of free points is even. Go through the links in their natural order and mark some of them, so that a block belongs to an odd number of marked links exactly if its number of free points is odd: this determines the marks one after the other, and the last block is right by parity. At every marked link, add an edge from one of its two parts; it exists by Lemma~\ref{lem:avail}, because at most $q+2$ points of a block are covered at any time. The result $J$ is a balanced partial reply and covers at most $q+2\le t^{24/25}$ points in every block. At most $r\le\lambda t/4$ edges are taken from each part of a link, which proves (i).
+
+The edges at the links do not belong to $U$. So we can apply Lemma~\ref{lem:clear} with $D_1=D(t)+1$ and $V=(2t+2)D_1$. We have
+\[
+   (b+3)\Bigl(D_1+\frac Vq\Bigr)=O_b\bigl(t^{1/20}+t^{1+1/20-9/10}\bigr)=O_b(t^{3/20})<r
+\]
+for large $t$, which proves (ii).
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main} and of part (i) of Theorem~\ref{thm:count} for graphs.

@@ -1,0 +1,61 @@
+\section{The best constants and the regular case}\label{sec:constants}
+
+\subsection{Comparison with a cycle}
+Let $Z_m^{(q)}$ be the cycle with $m\ge2$ vertices in which every edge is replaced by a \emph{bundle} of $q$ parallel edges. For $m=2$ it consists of $2q$ parallel edges.
+
+\begin{lemma}\label{lem:cycle}
+Let $M$ be a connected multigraph with $m\ge2$ vertices in which every cut has at least $2q$ edges. Then
+\[
+   \E L(M)\le\E L\bigl(Z_m^{(q)}\bigr)
+   \qquad\text{and}\qquad
+   \frac m{q+1}-1\le\E L\bigl(Z_m^{(q)}\bigr)\le\frac m{q+1}.
+\]
+\end{lemma}
+\begin{proof}
+Use the exponential clocks of the proof of Lemma~\ref{lem:tail}. When $M$ has $k\ge2$ components, at least $2qk/2=qk$ closed edges join different components. Given the past, the waiting time until the next junction is exponential, and its rate is the number of these edges. In $Z_m^{(q)}$ this rate is exactly $qk$: the $k$ components are arcs, separated by $k$ bundles in which all edges are closed. Write each waiting time as a standard exponential variable divided by the rate, and use the same standard exponential variables for both graphs. Then every junction of $M$ occurs no later than the corresponding junction of $Z_m^{(q)}$. The cost of a junction at time $\tau$ is $1-\e^{-\tau}$, which increases with $\tau$, and $L$ is the sum of these costs. This proves the first claim.
+
+A minimum spanning tree of $Z_m^{(q)}$ takes the cheapest edge of each bundle except the most expensive of these $m$ edges. The cheapest edge of a bundle has mean cost $1/(q+1)$, and the omitted edge costs at most~$1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:constants}]
+\emph{Upper bounds.} Apply Theorem~\ref{thm:separation} with $d=\delta$ and $p=1$, and Lemma~\ref{lem:A}. If all cuts of $G$ have at least $2q$ edges, the same is true of the quotient, and Lemma~\ref{lem:cycle} bounds its expected cost by $b_K/(q+1)$; if $b_K=1$, this cost is zero. By Lemma~\ref{lem:size}, $b_K\le(1+o(1))n/\delta$ in general and $b_K\le(1+o(1))n/(2\delta)$ for bipartite graphs. For bipartite graphs without a condition on the cuts, use \eqref{eq:fixedtree} instead of Lemma~\ref{lem:cycle}.
+
+\emph{Examples.} Let $d>2q$ and $k\ge3$. Take $k$ copies of $K_{d+1}$, and in each of them remove $q$ disjoint edges $x_1y_1,\dots,x_qy_q$. Join $y_i$ in each copy to $x_i$ in the next copy, in cyclic order, for $1\le i\le q$. The graph is simple and $d$-regular, with $n=k(d+1)$ vertices. Every cut of $K_{d+1}$ has at least $d$ edges, so a cut that divides one of the copies has at least $d-q$ edges. A cut that divides no copy has at least $2q$ edges. So for $d\ge3q$ every cut has at least $2q$ edges.
+
+Let $d$ be so large that $2q<K\le d-q$. The copies are $K$-tight in the sense of Lemma~\ref{lem:blocks}. A union of two or more copies is not: if it consists of all copies, or of several consecutive ones, separate one end copy from the rest, which cuts at most $2q$ edges; otherwise it is even disconnected. So the $K$-blocks are the copies, and the quotient is $Z_k^{(q)}$. By Theorem~\ref{thm:separation}, Lemma~\ref{lem:A} with $\eta=0$ and Lemma~\ref{lem:cycle},
+\[
+   \mst(G)\ge\frac nd\bigl(\zeta(3)-o(1)\bigr)+\frac k{q+1}-1 .
+\]
+Here $k\sim n/d$. When $k$ and $d$ tend to infinity, this shows that $\frac1{q+1}$ is best possible in \eqref{eq:constants}.
+
+For bipartite graphs, use copies of $K_{d,d}$ and remove $q$ disjoint edges $x_iy_i$ with all $x_i$ on the left side and all $y_i$ on the right side. The new edges join a right side to a left side, so the graph is bipartite. Every cut of $K_{d,d}$ has at least $d$ edges, by the proof of Lemma~\ref{lem:size} applied to the smaller side of the cut. The rest of the argument is the same with $k=n/(2d)$. For $q=1$ this gives the constant $\frac14$.
+\end{proof}
+
+For $q=1$ the general example is, up to the size of the cliques, the ring of cliques of \cite{BFM98,FRT00}. Together with Corollary~\ref{cor:two} it shows that $\frac12$ is best possible there.
+
+\subsection{Proof of the criterion for regular graphs}
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Let $H=G/\Blocks_K$. By Lemma~\ref{lem:A}, $A(G,d)=\zeta(3)$. So Theorem~\ref{thm:separation} gives
+\[
+   \frac dnL(G)=\zeta(3)+\frac dnL(H)+o(1)\qquad\text{in }L^p,
+\]
+and $\frac dnL(H)\le\frac dnb_K$ is bounded. Hence $\frac dnL(G)\to\zeta(3)$ in probability if and only if $\frac dnL(H)\to0$ in probability, and then the convergence holds in $L^p$. Fix $h$ and let $d$ be so large that $h\le K$. By Lemma~\ref{lem:blocks}(3), $H$ has $b_h$ blocks at level $h$, where $b_h$ is computed in $G$.
+
+\emph{Sufficiency.} Connect each $h$-block of $H$ by a minimum spanning tree of this block, and join the $h$-blocks by a fixed tree of $H/\Blocks_h$. The $h$-blocks have only cuts of at least $h$ edges, and together their trees have $b_K-b_h$ edges. By \eqref{eq:tailp} with $u=0$, $p=1$, and by \eqref{eq:fixedtree},
+\[
+   \E L(H)\le\frac{b_h-1}2+\frac{2b_K}h .
+\]
+If \eqref{eq:criterion} holds, then $\limsup\frac dn\E L(H)\le2/h$ for every $h$, so $\frac dn\E L(H)\to0$.
+
+\emph{Necessity.} Let $t=1/(4h)$ and let $J$ be the number of edges of $H_t$ that join different $h$-blocks. By Lemma~\ref{lem:blocks}(2), $\E J\le th(b_h-1)=(b_h-1)/4$, so $J\le(b_h-1)/2$ with probability at least $\frac12$. Contracting the $h$-blocks does not increase the number of components, and the contracted graph has $b_h$ vertices and $J$ edges. So on this event, for every $s\le t$, $\cc(H_s)-1\ge\cc(H_t)-1\ge b_h-1-J\ge(b_h-1)/2$, and
+\[
+   L(H)\ge\frac{t(b_h-1)}2=\frac{b_h-1}{8h} .
+\]
+If $\frac dnL(H)\to0$ in probability, then $\frac dn(b_h-1)\to0$.
+
+\emph{Expectations.} If $\frac dn\mst(G)\to\zeta(3)$, then $\frac dn\E L(H)\to0$ by Theorem~\ref{thm:separation}, so $\frac dnL(H)\to0$ in probability and \eqref{eq:criterion} holds. The converse is contained in the convergence in $L^1$.
+\end{proof}
+
+\begin{remark}
+Let $G$ be $d$-regular with $d/n\to\alpha>0$. Then $b_K\le1/\alpha+o(1)$ is bounded, and Theorem~\ref{thm:separation} says that $L(G)-\zeta(3)\,n/d-L(G/\Blocks_K)\to0$ in $L^p$. So the fluctuations of $L(G)$ which do not vanish come from a multigraph with boundedly many vertices.
+\end{remark}

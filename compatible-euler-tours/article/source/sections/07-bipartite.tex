@@ -1,0 +1,84 @@
+\section{Clearing in the bipartite setting}\label{sec:bip}
+
+In setting \setB{} a balanced partial reply covers as many points in $B^-$ as in $B^+$, for every block $B$. In setting \setO{} only a parity had to be repaired. Now the difference between the two numbers can be large, and every unit of it costs an additional edge. If we used up $U$ as in Section~\ref{sec:ord}, with $t^{9/10}$ points per block in each of about $t^{3/20}$ rounds, we would need more of these edges than we can reserve. We therefore proceed in two phases. In the first one we use up most of $U$ by partial replies which are nearly balanced. In the second one few edges of $U$ are left, and we clear them with Lemma~\ref{lem:clear} and a smaller quota.
+
+Fix a stage $i\ge1$, and let $t=t_i$ be large. We write
+\[
+   D_1=D(t)+1,\qquad\pi=\frac1{4D_1^2},\qquad e_0=(b+2)(t+1).
+\]
+So $U$ has at most $D_1$ edges at every point. For a side $Q$ of a block of level $i$ let $\mu_Q$ be the number of edges of $U$ with an end in $Q$. Every edge of $U$ has at most one end in $Q$, and $\mu_Q\le(t+1)D_1$.
+
+\subsection{Nearly balanced partial replies}
+
+\begin{lemma}\label{lem:volume}
+In every round there is a partial reply $J\subset U$ such that for every side $Q$ of every block of level $i$ the number $j_Q$ of covered points of $Q$ satisfies $|j_Q-\pi\mu_Q|\le\pi e_0$.
+\end{lemma}
+\begin{proof}
+Let $U'$ be the graph obtained from $U$ by removing the forbidden edges and the edges of the request $F$. For every side $Q$ at most $(b+1)(t+1)$ edges are lost. At every point number the edges of $U'$ with different labels from $\{1,\dots,D_1\}$. Every pair of $F$ chooses at random one of its two points and a label, uniformly among the $2D_1$ possibilities and independently of the other pairs. We select an edge $xy$ of $U'$ if the pair of $x$ has chosen $x$ and the label of $xy$ at $x$, and the pair of $y$ has chosen $y$ and the label of $xy$ at $y$. Let $J$ be the set of selected edges.
+
+The points $x$ and $y$ belong to different pairs, since $xy\notin F$. So an edge is selected with probability $(2D_1)^{-2}=\pi$. At most one selected edge meets a given pair of $F$. Therefore $J$ is a matching, and a path of $F\cup J$ contains at most one edge of $J$; in particular there is no cycle. So $J$ is a partial reply.
+
+Fix a side $Q$. The expectation of $j_Q$ is $\pi\mu_Q$ up to an error of at most $\pi(b+1)(t+1)$. The number $j_Q$ depends only on the choices of those pairs of $F$ that meet $Q$ or a neighbour of $Q$ in $U'$. There are at most $n'=(t+1)(D_1+1)$ of them. If one pair changes its choice, at most one selected edge disappears and at most one appears, so $j_Q$ changes by at most $1$. By the bounded differences inequality,
+\[
+   \PP\bigl(|j_Q-\E j_Q|\ge\pi(t+1)\bigr)\le2\exp\Bigl(-\frac{2\pi^2(t+1)^2}{n'}\Bigr)\le2\exp\Bigl(-\frac t{16D_1^5}\Bigr)\le\exp(-\sqrt t),
+\]
+since $D_1$ is of order $t^{1/20}$. Let $\mathcal E_Q$ be the event on the left side. If none of these events occurs, all sides satisfy the assertion.
+
+The number of sides is not bounded in terms of $t$, so we use the Lov\'asz local lemma, in the form of \cite[Theorem~1.1]{MT10} and with the same number $1/(t^2+1)$ assigned to every event. The choice of a pair of $F$ influences $\mathcal E_Q$ only if $Q$ contains one of its two points or one of their at most $2D_1$ neighbours in $U'$; so it influences at most $2(D_1+1)$ of the events. Hence every event $\mathcal E_Q$ is independent of all but at most $2(D_1+1)n'\le t^2$ of the others. For large $t$ we have
+\[
+   \PP(\mathcal E_Q)\le\exp(-\sqrt t)\le\frac1{\e(t^2+1)}\le\frac1{t^2+1}\Bigl(1-\frac1{t^2+1}\Bigr)^{t^2}.
+\]
+This is the hypothesis of the lemma, and so with positive probability none of the events occurs.
+\end{proof}
+
+\subsection{The two phases}\label{ss:phases}
+\emph{First phase.} Put $r_1=\lceil4D_1^2\log D_1\rceil$. In each of the first $r_1$ rounds we choose $J_0\subset U$ by Lemma~\ref{lem:volume}. The edges of $J_0$ are the only edges of $U$ that are spent in the round, so $\mu_Q$ changes to $\mu_Q-j_Q$.
+
+At the beginning of the stage we have $\mu_{B^-}=\mu_{B^+}$ for every block $B$. Indeed, the unspent graph is regular; it consists of $U$, the cliques of level $i$ and the bundles of the levels $i,\dots,p-1$. The two sides of a block have the same size, and the bundles are invariant under the exchange of $(y,-)$ and $(y,+)$. So these two points have the same number of edges in $U$.
+
+It follows that $|\mu_{B^-}-\mu_{B^+}|\le2e_0$ after every round, by induction: the new difference is at most $(1-\pi)2e_0+2\pi e_0=2e_0$. So in every round of the first phase
+\begin{equation}\label{eq:z1}
+   |j_{B^-}-j_{B^+}|\le2\pi e_0+2\pi e_0=\frac{e_0}{D_1^2},\qquad j_{B^-}+j_{B^+}\le2\pi\bigl((t+1)D_1+e_0\bigr)=O_b(t/D_1).
+\end{equation}
+Moreover, $\mu_Q-e_0$ is multiplied by a factor of at most $1-\pi$ in every round as long as it is positive. After the first phase we have therefore $\mu_Q\le e_0+(1-\pi)^{r_1}(t+1)D_1\le e_0+(t+1)\le2e_0$, because $(1-\pi)^{r_1}\le\e^{-\pi r_1}\le1/D_1$.
+
+\emph{Second phase.} Let $q=\lceil t/D_1^2\rceil$ and $r_2=10(b+3)^2D_1^2$. In the next $r_2$ rounds, let $J_0$ be a maximal admissible partial reply for $U$ with quota $q$. Now at most $V=4e_0$ edges of $U$ have an end in any given block. Since
+\[
+   (b+3)\Bigl(D_1+\frac{4e_0}q\Bigr)\le(b+3)\bigl(D_1+5(b+2)D_1^2\bigr)<r_2,
+\]
+Lemma~\ref{lem:clear} shows that afterwards $U$ has at most $b+1$ edges at every point. In each of these rounds the difference between the numbers of covered points in $B^-$ and in $B^+$ is at most $q$.
+
+For large $t$ we have $r_1+r_2=O_b(t^{1/10}\log t)\le r$. If this is less than $r$, we take $J_0=\emptyset$ in the remaining rounds. This proves part (ii) of Lemma~\ref{lem:clearing}, and it remains to repair the balance.
+
+For a round $\tau$, let $z_\tau$ be the maximum of $|j_{B^-}-j_{B^+}|$ over all blocks $B$ for the matching $J_0$ of this round. We have seen that $z_\tau=O_b(t/D_1^2)$ and that
+\begin{equation}\label{eq:sumz}
+   \sum_\tau z_\tau\le r_1\frac{e_0}{D_1^2}+r_2\,q=O_b(t\log t).
+\end{equation}
+
+\subsection{Repairing the balance}\label{ss:repair}
+The repair bundles are arranged according to a sparse digraph on the set of blocks.
+
+\begin{lemma}\label{lem:flow}
+Let $\mathcal V$ be a set of $k\ge2$ elements. There are $12$ permutations of $\mathcal V$ such that, if we draw an arrow from every element to its image under each of them, at least $|\mathcal U|$ arrows lead from $\mathcal U$ to its complement, for every $\mathcal U\subset\mathcal V$ with $|\mathcal U|\le k/2$.
+
+Moreover, let $z\ge0$ be an integer, and let $(\omega_B)_{B\in\mathcal V}$ be integers with $\sum_B\omega_B=0$ and $|\omega_B|\le z$ for all $B$. Then there is an integral flow along these arrows whose net outflow at $B$ is $\omega_B$ for every $B$. Its value on every arrow is at most $z$, in the direction of the arrow or against it.
+\end{lemma}
+\begin{proof}
+Take independent uniformly random permutations. Suppose that for a set $\mathcal U$ of $x\le k/2$ elements fewer than $x$ arrows lead from $\mathcal U$ to its complement. Then some $11x$ of the $12x$ arrows that start in $\mathcal U$ also end in $\mathcal U$. For $11x$ given arrows this has probability at most $(x/k)^{11x}$, since the images under one permutation are drawn without replacement. So the probability that such a set $\mathcal U$ exists is at most
+\[
+   \sum_{1\le x\le k/2}\binom kx\binom{12x}x\Bigl(\frac xk\Bigr)^{11x}\le\sum_{1\le x\le k/2}\Bigl(12\,\e^2\Bigl(\frac xk\Bigr)^{10}\Bigr)^x\le\sum_{x\ge1}\Bigl(\frac{12\,\e^2}{2^{10}}\Bigr)^x<1 .
+\]
+For the second statement, give every arrow the capacity $z$ in both directions. For any set $\mathcal U$, the number $|\sum_{B\in \mathcal U}\omega_B|$ is at most $z$ times the number of elements of $\mathcal U$, and also at most $z$ times the number of elements of its complement. By the first statement, it is at most the capacity between $\mathcal U$ and its complement. So the flow exists by the max-flow min-cut theorem.
+\end{proof}
+
+We apply the first part of the lemma to the set of blocks of level $i$, and reserve one repair bundle between $B$ and $C$ for every arrow from $B$ to $C\ne B$. Every block belongs to at most $24$ of these bundles, as announced in Section~\ref{sec:blocks}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:clearing} in setting \setB]
+Consider a round in which $J_0$ was chosen as in Section~\ref{ss:phases}. Let $\omega_B=j_{B^+}-j_{B^-}$. The sum of all $\omega_B$ is $0$, since every edge of $J_0$ covers one point of $L$ and one point of $R$. Take the flow of Lemma~\ref{lem:flow} with $z=z_\tau$. For every unit of flow from $B$ to $C$, add an edge between $B^-$ and $C^+$ from the repair bundle of the corresponding arrow. In total, the number of covered points of $B^-$ minus the number of covered points of $B^+$ increases by the net outflow $\omega_B$. So $J_0$ becomes a balanced matching $J$.
+
+We have to show that these edges can be chosen one after the other so that $J$ is a partial reply. In round $\tau$ at most $z_\tau$ edges are taken from each part of a repair bundle, so by \eqref{eq:sumz} at most $O_b(t\log t)$ in all rounds. This is less than a quarter of the $\lambda t$ edges of the part, since $\lambda=\lfloor t^{1/200}\rfloor$; so (i) holds. The number of covered points in a block never exceeds $O_b(t/D_1)+24z_\tau=O_b(t^{19/20})$. For large $t$ this is at most $t^{24/25}\le t/20$. So Lemma~\ref{lem:avail} provides an edge at each step.
+
+The repair edges do not belong to $U$, so they do not affect the analysis of the two phases, which concerns only $U$ and $J_0$. This completes the proof of Lemma~\ref{lem:clearing}.
+\end{proof}
+
+Theorem~\ref{thm:directed} and part (i) of Theorem~\ref{thm:count} are now proved.
