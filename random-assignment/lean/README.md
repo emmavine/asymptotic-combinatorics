@@ -4,7 +4,8 @@ This folder contains a formal proof, in Lean 4 with Mathlib, that the random ass
 bipartite graph has the limit `π²/6` as `d → ∞`, after normalisation by `n/d`. It is the folder `random-assignment` of
 <https://github.com/emmavine/asymptotic-combinatorics>.
 
-The article is Emma Vine, *Random assignment on regular bipartite graphs*.
+The article is Emma Vine, *Random assignment on regular bipartite graphs*,
+[doi:10.5281/zenodo.25561433](https://doi.org/10.5281/zenodo.25561433).
 
 Let `E` be a simple `d`-regular bipartite graph with `n` vertices on each side, give its edges independent exponential
 costs of mean one, and let `C(E)` be the least cost of a perfect matching.

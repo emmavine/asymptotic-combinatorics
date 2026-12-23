@@ -9,7 +9,7 @@ Research articles by Emma Vine. The main theorem of each has a Lean 4 formalizat
 | Asymptotic number of one-factorizations of the complete graph `K_{2n}` (schedules of a round-robin tournament for `2n` teams): with numbered rounds and `d = 2n - 1`, it is equivalent to `2^(n-1) e^(n/2 - 2/3) (d!^2/d^d)^n` | [one-factorizations/article](one-factorizations/article), [doi:10.5281/zenodo.25554960](https://doi.org/10.5281/zenodo.25554960) | [one-factorizations/lean](one-factorizations/lean) | Written proof of the formula complete, and checked by the Lean kernel without any hypothesis. The other results of the article use a published theorem of Gao for some degrees, and are not formalized. |
 | Under explicit conditions of expansion and dispersion, a doubly stochastic matrix `W` is realized by a random Hamilton cycle which uses each arc `xy` with probability exactly `W_xy` | [arc-marginals/article](arc-marginals/article), [doi:10.5281/zenodo.25555561](https://doi.org/10.5281/zenodo.25555561) | [arc-marginals/lean](arc-marginals/lean) | Written proof complete, main theorem checked by the Lean kernel. Its consequences are only partly formalized. |
 | The maximal entropy per tile of the tilings by ribbons of length `n` is `log2(n) + log2(e/pi) + o(1)`, for arbitrary regions and for rectangles (question of Blackburn, Chen and Kargin, 2025) | [ribbon-tilings/article](ribbon-tilings/article), [doi:10.5281/zenodo.25558896](https://doi.org/10.5281/zenodo.25558896) | [ribbon-tilings/lean](ribbon-tilings/lean) | Written proofs complete. The limits and explicit bounds are checked by the Lean kernel; the sharper error term of the appendix is not. |
-| For every simple `d`-regular bipartite graph on `n + n` vertices with independent exponential edge costs of mean one, the least cost `C` of a perfect matching satisfies `dC/n → π²/6` as `d → ∞`, uniformly over the graphs (Conjecture 1 of Frieze and Johansson) | [random-assignment/article](random-assignment/article) | [random-assignment/lean](random-assignment/lean) | Written proof complete; the theorem for exponential costs is checked by the Lean kernel without any hypothesis. The other results of the article are not formalized. |
+| For every simple `d`-regular bipartite graph on `n + n` vertices with independent exponential edge costs of mean one, the least cost `C` of a perfect matching satisfies `dC/n → π²/6` as `d → ∞`, uniformly over the graphs (Conjecture 1 of Frieze and Johansson) | [random-assignment/article](random-assignment/article), [doi:10.5281/zenodo.25561433](https://doi.org/10.5281/zenodo.25561433) | [random-assignment/lean](random-assignment/lean) | Written proof complete; the theorem for exponential costs is checked by the Lean kernel without any hypothesis. The other results of the article are not formalized. |
 
 None of these articles has been reviewed by an independent expert yet.
 
@@ -39,8 +39,8 @@ bash check.sh        # compiles everything, checks the statement and prints the 
   [doi:10.5281/zenodo.25555561](https://doi.org/10.5281/zenodo.25555561).
 - Emma Vine, *The entropy of long ribbon tilings in rectangles and in arbitrary regions*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25558896](https://doi.org/10.5281/zenodo.25558896).
-- Emma Vine, *Random assignment on regular bipartite graphs*, preprint, 2026,
-  [random-assignment/article](random-assignment/article).
+- Emma Vine, *Random assignment on regular bipartite graphs*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25561433](https://doi.org/10.5281/zenodo.25561433).
 
 ## Use of AI tools
 
