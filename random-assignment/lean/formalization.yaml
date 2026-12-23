@@ -20,8 +20,10 @@ classification:
 sources:
   - title: "Random assignment on regular bipartite graphs"
     authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25561433"
     type: "original-proof"
     relationship: "other"
+    location: "random-assignment/article/random-assignment.pdf in this repository"
     note: >-
       Partly formalized: Theorem 1 for exponential costs, that is, Sections 3 to 5 and Appendix A in the case of regular
       graphs.
