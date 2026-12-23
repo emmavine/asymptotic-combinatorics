@@ -1,0 +1,128 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The main result}
+Let $G$ be a bipartite graph with $n$ vertices on each side. Give its edges independent random costs, and let $C(G)$ be the least total cost of a perfect matching of $G$. For the complete graph $K_{n,n}$ and exponential costs of mean one, this is the random assignment problem, and a celebrated theorem of Aldous~\cite{Ald01} says that $\E\,C(K_{n,n})\to\pi^2/6$.
+
+Now let $G$ be $d$-regular. Such a graph always has a perfect matching. The cheapest edge at a given vertex costs $1/d$ on average, so $C(G)$ is of order at least $n/d$. Frieze and Johansson conjectured that the constant is the same as for the complete graph, whatever the regular graph is \cite[Conjecture~1]{FJ17}. We prove this.
+
+\begin{maintheorem}\label{thm:main}
+Let $1\le p<\infty$ and $\eps>0$. There are $d_0$ and $c>0$, depending only on $p$ and $\eps$, with the following property. Let $n\ge d\ge d_0$, let $G$ be any simple $d$-regular bipartite graph on $n+n$ vertices, and let the edges have independent exponential costs of mean one. Then
+\[
+   \Bigl\lVert \frac dn\,C(G)-\frac{\pi^2}6\Bigr\rVert_{p}\le\eps
+   \qquad\text{and}\qquad
+   \PP\Bigl(\Bigl|\frac dn\,C(G)-\frac{\pi^2}6\Bigr|>\eps\Bigr)\le\e^{-cn}.
+\]
+The same holds if the costs are uniform on $[0,1]$.
+\end{maintheorem}
+
+For exponential costs this theorem has also been proved formally, in Lean~4 (Section~\ref{sec:formal}).
+
+In particular $\E\,C(G)=(1+o(1))\frac nd\frac{\pi^2}6$ as $d\to\infty$, where the error term depends only on $d$. The degree may grow as slowly as one likes with respect to $n$, and nothing is assumed about expansion or connectivity: the theorem covers disjoint unions of copies of $K_{d,d}$, long chains of dense blocks joined by a few edges, and the $d$-dimensional cube.
+
+The other two assumptions are needed. If $d$ stays bounded, the limit may change: for $d=1$ the only perfect matching costs $n$ on average, so $dC/n\to1$. The graph also has to be simple. Take $n$ disjoint bundles of $d$ parallel edges. The best matching takes the cheapest edge of every bundle, which costs $1/d$ on average, and again $dC/n\to1$.
+
+\subsection{What was known}
+\emph{Complete graphs.} The limit $\pi^2/6$ for $K_{n,n}$ was predicted by M\'ezard and Parisi~\cite{MP87} and proved by Aldous~\cite{Ald01}. Parisi~\cite{Par98} conjectured the exact formula
+\begin{equation}\label{eq:parisi}
+   \E\,C(K_{n,n})=H_2(n),\qquad H_2(n)=\sum_{j=1}^n\frac1{j^2},
+\end{equation}
+which was proved independently by Linusson and W\"astlund~\cite{LW04} and by Nair, Prabhakar and Sharma~\cite{NPS05}. A short proof was found later by W\"astlund~\cite{Was09}; we include a version of it in Appendix~\ref{app:complete}. The case of disjoint unions of copies of $K_{d,d}$ follows at once, by adding the means over the blocks.
+
+\emph{Sparser graphs.} We cite the papers \cite{FJ17} and~\cite{Fri21} from their arXiv versions, arXiv:1504.00312v5 and arXiv:2004.12986v6. We have not compared these with the journal versions. Frieze and Johansson~\cite{FJ17} proved that $\E\,C(G)\sim\pi^2/(6p)$ for almost all graphs $G=G_{n,n,p}$ when $np/(\log n)^2\to\infty$. These graphs are not regular. For regular graphs they stated the conjecture above, for the mean and ``under some possibly mild restrictions''. The first version of the preprint (arXiv:1504.00312v1, April 2015) announced the result for all regular bipartite graphs; it was withdrawn in May 2015, and the versions that followed state it as a conjecture.
+
+Frieze~\cite[Theorem~3]{Fri21} considered an $\alpha n$-regular bipartite graph with sides $A$ and $B$ of size $n$ which is pseudo-random, in the sense that any two vertices of $A$ have $\alpha^2n+O(n^{1-\eps})$ common neighbours. He proved that $\E\,C\sim\pi^2/(6\alpha)$ after the addition of $m$ random edges, provided that $m/n^{49/25}\to\infty$ and $m=o(n^2)$. It follows from our results that neither the pseudo-randomness nor the lower bound on $m$ is needed (Corollary~\ref{cor:added}). The same paper proposes a family of regular graphs as a counterexample to the conjecture. In Section~\ref{sec:example} we compute the cost for this family in full detail. The result is compatible with the conjecture.
+
+\emph{Related problems.} The question has a model in the work of Beveridge, Frieze and McDiarmid~\cite{BFM98} on minimum spanning trees of $d$-regular graphs, where the limit is that of the complete graph, scaled by $n/d$, under a mild expansion assumption. When the degree stays bounded, the limits depend on the degree; matchings of maximum weight in this regime are studied in \cite{GNS06,ELMP26,LS25}, and physicists have applied the cavity method to random regular graphs of fixed degree~\cite{PPS20}.
+
+To our knowledge Theorem~\ref{thm:main} is new in this generality. We searched the literature for an earlier proof and found none, but the search was not exhaustive.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Multiply all costs by $d$, so that the least cost of a perfect matching becomes $C_\infty=dC(G)$, a quantity of order $n$. Fix a large number $\lambda$ and consider matchings that may leave vertices uncovered, with a penalty $\lambda$ for every missing edge:
+\[
+   C_\lambda=\min_M\Bigl\{\sum_{e\in M}(\text{cost of }e)+\lambda(n-|M|)\Bigr\}\le C_\infty .
+\]
+Edges of cost more than $\lambda$ are useless here. The remaining edges, which we call open, form a sparse random graph with about $\lambda$ edges per vertex.
+
+An almost optimal matching for $C_\lambda$ can be found by a local rule: the use that is made of an edge depends only on the open edges within a bounded distance. Now explore the open edges around a given edge of $G$. Whenever we enter a new vertex, we find $d-1$ further edges with fresh independent costs. This continues until we come back to a vertex already visited. As $G$ is simple and $d$ is large, such a return is unlikely. So what the local rule sees depends on the degree $d$, but hardly on the graph. In particular $C_\lambda/n$ is on average nearly the same for $G$ as for the complete graph $K_{d,d}$, which has the same degree.
+
+It remains to show, for $G$ and for $K_{d,d}$, that $C_\infty-C_\lambda$ is small compared with $n$ when $\lambda$ is large. The theorem then follows from the known limit for $K_{d,d}$. A nearly optimal matching for $C_\lambda$ leaves at most $O(n/\lambda)$ vertices uncovered on each side. One could try to repair it by hand, but the uncovered vertices of the two sides may be very far apart, or separated by a bottleneck of $G$; this is where expansion would seem to be needed.
+
+We avoid any repair by using duality. There are prices $f$ on the vertices such that $f_i-f_j$ is at most the cost of the edge $ij$ and $\sum_if_i-\sum_jf_j=C_\infty$. Let $m$ be the matching produced by the local rule. (It is a fractional matching, but this makes no difference here.) It contains each edge with probability close to $\alpha/d$, where $\alpha$ is close to one. If the prices were fixed in advance, the law of large numbers would give
+\[
+   \text{cost of }m\ \ge\ \sum_{ij\in m}(f_i-f_j)\ \approx\ \frac\alpha d\sum_{ij\in E(G)}(f_i-f_j)\ =\ \alpha\,C_\infty ,
+\]
+because every vertex has degree $d$. This is the comparison we want. The difficulty is that the optimal prices depend on all the costs. The approximation must therefore hold for all possible price vectors at once. These have $2n$ free coordinates, too many for a union bound against probabilities of size $\e^{-cn}$.
+
+The remedy is to reduce the number of parameters. Choose a random set of $o(n)$ vertices, the centres, so that almost every other vertex has a centre among its neighbours, and replace the price of each vertex by the price of a neighbouring centre. For fixed prices the total change is $O(n)$ on average, because each vertex chooses its centre almost uniformly among its neighbours. The effect of this change on the comparison is small for another reason: changing the price of one vertex $v$ by a bounded amount changes both sides of the comparison by the same amount if $v$ is covered by $m$, and few vertices are uncovered. After this replacement only $o(n)$ parameters are left, and the union bound works. One more ingredient is needed, a bound showing that very large price differences contribute little; this is Section~\ref{sec:prices}.
+
+\subsection{Other costs and weighted graphs}
+The proof uses little about the cost distribution beyond its behaviour near zero. Let $Z$ be a nonnegative random variable with distribution function $F$ such that, for some $0<s<\infty$,
+\begin{equation}\label{eq:near}
+   \frac{F(t)}{t^s}\longrightarrow1\qquad(t\downarrow0).
+\end{equation}
+Such laws are said to have pseudo-dimension $s$; that the limit is $1$ is only a normalization, which can be achieved by multiplying $Z$ by a constant. Exponential costs of mean one and uniform costs have $s=1$. The natural scale is now $n\,d^{-1/s}$, and we write
+\[
+   Y_G=\frac{d^{1/s}}n\,C(G).
+\]
+
+\begin{maintheorem}\label{thm:phase}
+Let $1\le p<\infty$, let $F$ satisfy~\eqref{eq:near}, and suppose $\E Z^p<\infty$. There are constants $\gamma_s\in(0,\infty)$, depending only on $s$, with $\gamma_1=\pi^2/6$, such that the following hold.
+\begin{enumerate}
+\item For $G=K_{n,n}$ and every $s>0$, $Y_G\to\gamma_s$ in $L^p$ as $n\to\infty$.
+\item If $s>1/2$, then $Y_G\to\gamma_s$ in $L^p$ along every sequence of simple $d$-regular bipartite graphs with $d\to\infty$.
+\item There is a constant $K=K(F,p)$ such that $\Lp{Y_G}\le K(1+d^{1/s-2})$ for all $d\ge1$ and all simple $d$-regular bipartite graphs $G$.
+\item There are $c=c(F)>0$ and connected simple $d$-regular bipartite graphs $G_d$, for all large $d$, such that as $d\to\infty$
+\[
+  \PP(Y_{G_d}\ge\gamma_{1/2}+c)\to1\quad\text{if }s=\tfrac12,\qquad
+  \PP(Y_{G_d}\ge c\,d^{1/s-2})\to1\quad\text{if }0<s<\tfrac12 .
+\]
+\end{enumerate}
+\end{maintheorem}
+
+Thus $s=1/2$ is the threshold for universality, and the order in~(3) is the right one. Part~(1) is essentially known: convergence in probability was proved by Aldous for $s=1$, by W\"astlund~\cite{Was12} for $s\ge1$ and by Larsson~\cite{Lar21} for $0<s<1$. We include it because the proof gives it at no extra cost. We know of no earlier version of the other parts, nor of Theorem~\ref{thm:matrix} below, with the same reservation as for Theorem~\ref{thm:main}.
+
+The regularity of the graph enters only through the fact that the weights $1/d$ on the edges add up to one at every vertex. Let $x=(x_{ij})$ be a doubly stochastic $n\times n$ matrix, and let $E$ be the set of its positive entries, seen as the edges of a bipartite graph. Give $e\in E$ the cost
+\begin{equation}\label{eq:W}
+   W_e=x_e^{-1/s}Z_e,\qquad Z_e\text{ independent with distribution function }F,
+\end{equation}
+and let $C_\infty=C_\infty(x)$ be the least cost of a perfect matching contained in $E$. If $s=1$ and the $Z_e$ are exponential, then $W_e$ is exponential with rate $x_e$. If $x_e=1/d$ on the edges of a $d$-regular graph $G$, then $C_\infty/n=Y_G$. Put
+\begin{equation}\label{eq:diffuse}
+   a(x)=\frac1n\sum_{e\in E}x_e^2,\qquad \delta(x)=\max_{e\in E}x_e,\qquad m_*(x)=\min_{e\in E}x_e .
+\end{equation}
+
+\begin{maintheorem}\label{thm:matrix}
+Let $1\le p<\infty$, let $F$ satisfy~\eqref{eq:near}, and suppose $\E Z^p<\infty$. Consider a sequence of doubly stochastic matrices.
+\begin{enumerate}
+\item If $s\ge1$ and $a(x)\to0$, then $C_\infty/n\to\gamma_s$ in $L^p$. If moreover there is $c>0$ with
+\begin{equation}\label{eq:tail}
+   \PP(Z>t)\le\e^{-ct^s}\qquad\text{for all }t\ge0,
+\end{equation}
+then for every $\eps>0$ there is $c_\eps>0$ such that $\PP(|C_\infty/n-\gamma_s|>\eps)\le\e^{-c_\eps n}$ for all large $n$.
+\item If $0<s<1$, put $U=\delta(x)\,m_*(x)^{-(1-s)/s}$. Then $\Lp{C_\infty/n}\le K(1+U)$ with $K=K(F,p)$, and if $U\to0$ then $C_\infty/n\to\gamma_s$ in $L^p$.
+\end{enumerate}
+\end{maintheorem}
+
+For $x_e=1/d$ we have $a(x)=1/d$ and $U=d^{1/s-2}$. The condition $a(x)\to0$ allows a small proportion of large entries, and even of entries equal to one. For the constant matrix $x_{ij}=1/n$ the convergence holds for every $s>0$, by Theorem~\ref{thm:phase}(1), even when $U$ does not tend to zero.
+
+\subsection{A numerical illustration}
+Table~\ref{tab:num} shows simulated values of $dC/n$ for exponential costs. The ring is the family discussed in Section~\ref{sec:example}: copies of $K_{d,d}$, each with one edge removed, joined in a cycle by single edges. The band graph joins $i$ to $i,i+1,\dots,i+d-1$ modulo $n$. For the disjoint union of copies of $K_{d,d}$ the exact mean is $H_2(d)$, by~\eqref{eq:parisi}. The graphs in these three columns are poor expanders. Each matching was computed by the method of successive shortest augmenting paths, and its optimality was checked with a dual solution: the relative duality gap was below $2\cdot10^{-14}$ in all cases. The program \texttt{assignment.cpp} and a script that recomputes the table (random seed $20261223$) are distributed with the paper. Such computations illustrate the theorem; they are not used in the proof.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcccc}
+\toprule
+$d$ & $H_2(d)$ & union of $K_{d,d}$ & ring & band\\
+\midrule
+$8$   & $1.5274$ & $1.5311\ (22)$ & $1.5608\ (24)$ & $1.6687\ (27)$\\
+$16$  & $1.5843$ & $1.5847\ (21)$ & $1.5900\ (21)$ & $1.6499\ (22)$\\
+$32$  & $1.6142$ & $1.6129\ (21)$ & $1.6152\ (21)$ & $1.6443\ (21)$\\
+$64$  & $1.6294$ & $1.6289\ (20)$ & $1.6299\ (20)$ & $1.6436\ (21)$\\
+$128$ & $1.6372$ & $1.6366\ (26)$ & $1.6369\ (27)$ & $1.6465\ (23)$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Average of $dC/n$ over $24$ independent draws of the costs, for $n=12800$. In parentheses, the standard error of the average (sample standard deviation divided by $\sqrt{24}$), in units of the last digit. The limit is $\pi^2/6=1.6449\ldots$ For the $d$-dimensional cube with $d=16$, where $n=32768$, eight draws gave $1.6448\ (29)$, with the standard error computed in the same way.}\label{tab:num}
+\end{table}
+
+\subsection{Organization}
+Sections~\ref{sec:setting} to~\ref{sec:comparison} contain the complete proof of Theorem~\ref{thm:main}. They are written for a doubly stochastic matrix $x$ and, where this costs nothing, for a general exponent $s$. A reader interested only in Theorem~\ref{thm:main} can take $s=1$ and $x_e=1/d$ throughout. Section~\ref{sec:setting} fixes the notation. Section~\ref{sec:prices} studies the dual prices, Section~\ref{sec:local} the problem with penalties, and Section~\ref{sec:comparison} puts the two together. The only external input is the formula~\eqref{eq:parisi} for complete graphs, which is proved in Appendix~\ref{app:complete}. Section~\ref{sec:example} treats Frieze's example and the effect of adding edges. Sections~\ref{sec:other} and~\ref{sec:threshold} concern other cost distributions and general weights: the first proves the positive parts of Theorems~\ref{thm:phase} and~\ref{thm:matrix}, the second constructs the graphs in part~(4) of Theorem~\ref{thm:phase}. Section~\ref{sec:formal} describes the formal verification and lists what it does not cover.

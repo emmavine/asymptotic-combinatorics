@@ -1,0 +1,50 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{url}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{theorem}[lemma]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\grad}{\nabla}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert_x}
+\newcommand{\Lp}[1]{\lVert #1\rVert_p}
+\newcommand{\mass}{\mathcal{P}}
+\newcommand{\Kset}{\mathcal{K}}
+\newcommand{\tests}{\mathcal{H}}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\im}{im}
+
+% AI systems used for the first manuscripts
+\newcommand{\originaltools}{Astra~6.3}
+% Status of the formal verification
+\newcommand{\formalstatus}{Theorem~\ref{thm:main} for exponential costs has been checked by the Lean kernel, as described in Section~\ref{sec:formal}. The results listed at the end of that section have not been checked in this way.}

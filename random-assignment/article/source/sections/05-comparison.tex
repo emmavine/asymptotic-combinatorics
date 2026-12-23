@@ -1,0 +1,147 @@
+\section{Comparison with perfect matchings}\label{sec:comparison}
+
+We now prove that $C_\lambda$ is close to $C_\infty$ when $\lambda$ is large, and deduce Theorem~\ref{thm:main}. The comparison itself applies, for any $s>0$, to every diffuse sequence with the following two properties: it has controlled prices, and~\eqref{eq:limitconst} holds for all $\lambda,\eta>0$. For regular graphs with $d\to\infty$, $x_e=1/d$, $s\ge1$ and the tail bound~\eqref{eq:tail}, both have been proved, in Proposition~\ref{prop:controlled} and Lemma~\ref{lem:marginals}.
+
+\subsection{The comparison}
+
+\begin{proposition}\label{prop:comparison}
+Consider a diffuse sequence with controlled prices for which~\eqref{eq:limitconst} holds for all $\lambda,\eta>0$, and let $0<u<1$. There is $\lambda_0$ such that the following holds for all $\lambda\ge\lambda_0$ and $0<\eta\le u$. Let $m$ be the fractional matching of Proposition~\ref{prop:rule} for $\lambda$ and $\eta$. Then, with probability $1-o(1)$,
+\begin{equation}\label{eq:squeeze}
+   C_\lambda\le C_\infty\le Wm+\lambda(n-|m|)+4un .
+\end{equation}
+If the prices are exponentially controlled, the exceptional probability is at most $\e^{-c'n}$ for all large $n$.
+\end{proposition}
+
+Before the proof, we explain the decomposition on which it is based. Let $f$ be the optimal prices. We want to compare $\sum_em_e(\grad f)_e$, which is at most $Wm$, with $\sum_ex_e(\grad f)_e=C_\infty$. We move the price of each vertex $v$ to the price of its centre $\pi(v)$, and treat the change $f_v-f_{\pi(v)}$ according to its size.
+\begin{itemize}
+\item \emph{Small changes}, of size at most $K$, are kept as a separate term. This term is the same for $m$ and for $x$, except at the vertices that $m$ leaves uncovered. There it costs at most $K$, which is less than the penalty $\lambda$.
+\item \emph{Large changes}, of size more than $K$, occur at few vertices, because the total change is $O(n)$. We do not move the prices of these vertices. We need slightly more, namely that $K$ times their number is a small multiple of $n$. This holds for at least one $K$ in a long geometric progression.
+\item What remains are the \emph{prices at the centres}. Here Lemma~\ref{lem:tests} applies, which is a law of large numbers for all such prices at once. It is stated for bounded differences, so we truncate at $4K$. By~\eqref{eq:C2} the truncation loses little.
+\end{itemize}
+
+\begin{proof}
+The constants are chosen in the order
+\[
+   u\ \to\ B\ \to\ H\ \to\ J_0\ \to\ K_*\ \to\ \lambda\ \to\ (\eta,\Delta)\ \to\ n .
+\]
+Let $B$ and $H=H(u)$ be as in Definition~\ref{def:controlled}; we may assume $B,H\ge1$. Put $A=16B$, take an integer $J_0\ge64A/u$, and let
+\[
+   \Kset=\{2^jH:0\le j<J_0\},\qquad K_*=\max\Kset .
+\]
+
+\emph{Choice of $\lambda$.} We need $\lambda\ge2K_*$ and $4K_*(1-\alpha)\le u$ for all large $n$. The number $\alpha$ in~\eqref{eq:limitconst} depends on $\lambda$, $\eta$ and the index of the sequence, but $1-\alpha$ is at most of order $1/\lambda$. Indeed, by~\eqref{eq:limitconst} and Proposition~\ref{prop:rule}(1), since $Wm\ge0$ and $\eta\le1$,
+\begin{equation}\label{eq:alpha}
+   \lambda(1-\alpha)n\le\E\bigl[Wm+\lambda(n-|m|)\bigr]+o(n)\le\E\,C_\lambda+\eta n+o(n)\le\E\,C_\infty+2n
+\end{equation}
+for all large $n$. The numbers $\E\,C_\infty/n$ are bounded, and do not depend on $\lambda$ or $\eta$. So both conditions hold for all $\lambda\ge\lambda_0$ if $\lambda_0$ is large enough.
+
+\emph{Choice of the map $\pi$.} Let $f$ be optimal in~\eqref{eq:dual}, chosen as a function of the costs. Then $J(f)=C_\infty\ge0$, so~\eqref{eq:C1} and~\eqref{eq:C2} hold for $f$ outside the exceptional event of Definition~\ref{def:controlled}. We claim that, outside another event of probability at most $\e^{-c'n}$, there is a map $\pi$ that satisfies~\eqref{eq:good} for this $f$, that is,
+\[
+   |\im\pi|\le k_n,\qquad\sum_v|f_v-f_{\pi(v)}|\le An,
+\]
+and for which
+\begin{equation}\label{eq:testK}
+   \Bigl|\sum_{e\in E}(m_e-\alpha x_e)q_e\Bigr|\le un\qquad\text{for all }K\in\Kset\text{ and }q\in\tests_\pi(4K).
+\end{equation}
+Take $\pi$ random as in Lemma~\ref{lem:stars}, independent of the costs. Given costs for which $f$ satisfies~\eqref{eq:C1}, the map satisfies~\eqref{eq:good} with probability at least $1/2$. If no suitable map exists for these costs, then with conditional probability at least $1/2$ the random map has at most $k_n$ values and violates~\eqref{eq:testK}. But for each fixed map with at most $k_n$ values, \eqref{eq:testK} is violated with probability at most $J_0\,\e^{-c'n}$, by Lemma~\ref{lem:tests}. So the probability that~\eqref{eq:C1} holds and no suitable map exists is at most $2J_0\,\e^{-c'n}$.
+
+From now on the costs are fixed, outside the exceptional events, and so are $f$ and $\pi$. The rest of the proof is deterministic.
+
+\emph{Small and large changes.} Put $\omega_v=f_v-f_{\pi(v)}$, so that $\sum_v|\omega_v|\le An$. For $K\in\Kset$ let $S_K=\{v:|\omega_v|>K\}$. As $\Kset$ is a geometric progression, $\sum_{K\in\Kset}K\,\ind_{\{|\omega_v|>K\}}\le2|\omega_v|$ for each $v$, hence $\sum_{K\in\Kset}K|S_K|\le2An$. We can therefore choose $K\in\Kset$ such that $S=S_K$ satisfies
+\begin{equation}\label{eq:S}
+   K|S|\le\frac{2An}{J_0}\le\frac{un}{32}.
+\end{equation}
+Put $z_v=\omega_v$ if $v\notin S$ and $z_v=0$ if $v\in S$, and let
+\[
+   \phi=\grad z,\qquad\psi=\grad(f-z),\qquad q=\clip_{4K}(\psi).
+\]
+So $\grad f=\phi+\psi$ and $|\phi_e|\le2K$. The vector $f-z$ equals $f\circ\pi$ outside $S$. The part $\phi$ contains the changes made at individual vertices, and $\psi$ is essentially a function of the prices at the centres.
+
+\emph{First estimate.} We have
+\begin{equation}\label{eq:est1}
+   \sum_em_eq_e\ge\alpha\sum_ex_eq_e-2un .
+\end{equation}
+Indeed, $q$ agrees with $\clip_{4K}(\grad(f\circ\pi))\in\tests_\pi(4K)$ except on edges with an end in $S$. The total weight of these edges is at most $|S|$ for $m$ and for $x$, and the two vectors differ there by at most $8K$. By~\eqref{eq:testK} and~\eqref{eq:S} the difference of the two sums in~\eqref{eq:est1} is at most $un+16K|S|\le2un$ in absolute value.
+
+\emph{Second estimate.} We have
+\begin{equation}\label{eq:est2}
+   \sum_ex_e(\psi_e-q_e)\le un .
+\end{equation}
+Indeed $\psi_e-q_e\le\pos{\psi_e-4K}$. As $\psi=\grad f-\phi$ and $|\phi_e|\le2K$, this is at most $\pos{(\grad f)_e-2K}\le\pos{(\grad f)_e-H}$, and~\eqref{eq:C2} applies.
+
+\emph{Third estimate.} We have
+\begin{equation}\label{eq:est3}
+   \sum_em_e\phi_e\ge\sum_ex_e\phi_e-2K(n-|m|).
+\end{equation}
+Indeed, collecting the terms that contain $z_v$ we find
+\[
+   \sum_em_e\phi_e-\sum_ex_e\phi_e=-\sum_{i\in L}(1-m(i))z_i+\sum_{j\in R}(1-m(j))z_j ,
+\]
+and $|z_v|\le K$, while $\sum_{i\in L}(1-m(i))=\sum_{j\in R}(1-m(j))=n-|m|$. This is the place where only uncovered vertices contribute.
+
+\emph{Conclusion.} The costs are nonnegative and $f$ is feasible, so $W_e\ge\max(0,\phi_e+\psi_e)$. This implies $W_e\ge\phi_e+q_e$: if $\psi_e\ge-4K$ then $q_e\le\psi_e$, and if $\psi_e<-4K$ then $\phi_e+q_e\le2K-4K<0$. Using the three estimates, and $\sum_ex_e\phi_e+\sum_ex_e\psi_e=J(f)=C_\infty$, we get
+\begin{align*}
+   Wm&\ge\sum_em_e\phi_e+\sum_em_eq_e\\
+     &\ge\sum_ex_e\phi_e-2K(n-|m|)+\alpha\sum_ex_eq_e-2un\\
+     &=C_\infty-\sum_ex_e(\psi_e-q_e)-(1-\alpha)\sum_ex_eq_e-2K(n-|m|)-2un\\
+     &\ge C_\infty-2K(n-|m|)-4K(1-\alpha)n-3un .
+\end{align*}
+Since $2K\le\lambda$ and $4K(1-\alpha)\le u$, the second inequality of~\eqref{eq:squeeze} follows. The first is clear.
+\end{proof}
+
+\begin{corollary}\label{cor:close}
+Consider a diffuse sequence with controlled prices for which~\eqref{eq:limitconst} holds for all $\lambda,\eta>0$. For every $0<u<1$ there is $\lambda_0$ such that for each $\lambda\ge\lambda_0$, with probability $1-o(1)$,
+\begin{equation}\label{eq:close}
+   \E\,C_\lambda-un\le C_\lambda\le C_\infty\le\E\,C_\lambda+6un ,
+\end{equation}
+and $\E\,C_\lambda\le\E\,C_\infty\le\E\,C_\lambda+7un$ for all large $n$. If the prices are exponentially controlled, the exceptional probability is at most $\e^{-c'n}$ for all large $n$.
+\end{corollary}
+
+\begin{proof}
+Take $\lambda_0$ from Proposition~\ref{prop:comparison}, and let $m$ be the fractional matching of Proposition~\ref{prop:rule} for $\lambda$ and $\eta=u$. The upper bound in~\eqref{eq:squeeze} involves, by~\eqref{eq:gain},
+\[
+   V=Wm+\lambda(n-|m|)=\lambda n-\sum_{e\in E}\pos{\lambda-W_e}m_e .
+\]
+We have $\E V\le\E\,C_\lambda+un$ for all large $n$. If the costs at one vertex $i\in L$ change, then the vector $m$ changes by at most $\Delta$ in total, and the factors $\pos{\lambda-W_e}\in[0,\lambda]$ change only on the edges at $i$, whose total weight in $m$ is at most one. So $V$ changes by at most $\lambda(\Delta+1)$, and the bounded differences inequality gives $\PP(V\ge\E V+un)\le\e^{-c'n}$. Together with~\eqref{eq:squeeze} this proves the last inequality in~\eqref{eq:close}. The first one holds with probability at least $1-\e^{-c'n}$ by Lemma~\ref{lem:conc}, and the second one is clear.
+
+The probability of the exceptional event tends to zero, and the second moments of $C_\infty/n$ are bounded. By the Cauchy--Schwarz inequality the exceptional event contributes $o(n)$ to $\E\,C_\infty$. This gives the bound for the expectations.
+\end{proof}
+
+So a perfect matching costs hardly more than a matching with a large finite penalty.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+We begin with exponential costs. Uniform costs will be compared with them at the end.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for exponential costs]
+Let $s=1$ and let the costs be exponential of mean one. Consider any sequence of simple $d$-regular bipartite graphs $G$ with $d\to\infty$. Put $x_e=1/d$ on the edges, so that $C_\infty=d\,C(G)$. We compare $G$ with $K_{d,d}$, for which $x_e=1/d$ as well and $C_\infty=d\,C(K_{d,d})$. Both sequences are diffuse. They have exponentially controlled prices by Proposition~\ref{prop:controlled}, and~\eqref{eq:limitconst} holds by Lemma~\ref{lem:marginals}.
+
+Let $0<u<1$, and choose $\lambda$ so large that Corollary~\ref{cor:close} applies to both sequences. For all large $d$ we have the following chain of approximations.
+\begin{itemize}
+\item $\frac dn\,C(G)$ differs from $\frac1n\E\,C_\lambda(G)$ by at most $6u$, except with probability $\e^{-c'n}$, by Corollary~\ref{cor:close}.
+\item $\frac1n\E\,C_\lambda(G)$ differs from $\frac1d\E\,C_\lambda(K_{d,d})$ by at most $u$, by Corollary~\ref{cor:samedegree}.
+\item $\frac1d\E\,C_\lambda(K_{d,d})$ differs from $\E\,C(K_{d,d})$ by at most $7u$, by Corollary~\ref{cor:close}.
+\item $\E\,C(K_{d,d})=H_2(d)$ differs from $\pi^2/6$ by at most $u$, by~\eqref{eq:parisi}.
+\end{itemize}
+Hence $|\frac dnC(G)-\frac{\pi^2}6|\le15u$, except with probability at most $\e^{-c'n}$. As $u$ is arbitrary and all moments of $\frac dnC(G)$ are bounded by Lemma~\ref{lem:exp}, we have shown that
+\begin{equation}\label{eq:sequence}
+   \frac dn\,C(G)\longrightarrow\frac{\pi^2}6\ \text{ in }L^p,\qquad
+   \PP\Bigl(\Bigl|\frac dnC(G)-\frac{\pi^2}6\Bigr|>\eps\Bigr)\le\e^{-c_\eps n}\ \text{ for all large }n ,
+\end{equation}
+where $c_\eps>0$ may still depend on the sequence.
+
+\emph{Uniformity.} Suppose that the theorem fails for some $p$ and $\eps$. Then the choice $d_0=N$ and $c=1/N$ fails for every integer $N\ge1$. This gives a sequence of simple regular bipartite graphs $G_N$, with degrees $d_N\ge N$ and $n_N$ vertices on each side, for which either the $L^p$ distance in the theorem exceeds $\eps$ or the probability of deviation exceeds $\e^{-n_N/N}$. One of the two alternatives occurs for infinitely many $N$. The first contradicts the convergence in~\eqref{eq:sequence}, and the second contradicts the exponential bound as soon as $1/N<c_\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for uniform costs]
+If $Z$ is exponential of mean one, then $Z'=1-\e^{-Z}\le Z$ is uniform on $[0,1]$. Give the edges of $G$ the costs $Z_e$ and $Z'_e=1-\e^{-Z_e}$, and let $C_\lambda$ and $C'_\lambda$ be the values~\eqref{eq:Clambda} for the costs $dZ_e$ and $dZ'_e$. We claim that
+\begin{equation}\label{eq:uniform}
+   0\le C_\lambda-C'_\lambda\le\frac{\lambda^2n}d\qquad\text{if }d\ge2\lambda .
+\end{equation}
+The first inequality is clear. For the second one take an optimal matching for the costs $dZ'_e$. We may assume that $dZ'_e\le\lambda$ on its edges, so that $Z'_e\le\lambda/d\le\frac12$. As $-\log(1-t)\le t+t^2$ for $0\le t\le\frac12$, we have $dZ_e\le dZ'_e+\lambda^2/d$ on these edges, and there are at most $n$ of them.
+
+Uniform costs satisfy~\eqref{eq:near} and~\eqref{eq:tail} with $s=1$. Proposition~\ref{prop:controlled} and Lemma~\ref{lem:marginals} apply to them as well, so we take $\lambda$ so large that Corollary~\ref{cor:close} applies to $G$ with uniform costs and to both exponential sequences. Then the first item in the chain of approximations holds for uniform costs, with $C'_\lambda$ in place of $C_\lambda$. By~\eqref{eq:uniform}, $\frac1n\E\,C'_\lambda(G)$ differs from $\frac1n\E\,C_\lambda(G)$ by at most $\lambda^2/d$. The rest of the chain and the argument for uniformity are unchanged.
+\end{proof}
+
+\begin{remark}\label{rem:where}
+Regularity is used in the following places. In the local comparison, every vertex that is entered by the exploration has exactly $d-1$ further edges, whatever the graph is. In the comparison with perfect matchings, regularity gives the identity $J(f)=\sum_ex_e(\grad f)_e$, and it allows a vertex to choose its centre almost uniformly among its neighbours. The condition that $d\to\infty$ makes returns of the exploration rare and the number of centres small, and simplicity of the graph is needed for the same reasons. Expansion plays no role.
+\end{remark}

@@ -1,0 +1,87 @@
+\section{A ring of blocks, and added edges}\label{sec:example}
+
+\subsection{An example of Frieze}
+Section~1.3 of~\cite{Fri21} recalls the conjecture of~\cite{FJ17}, says that it is false, and replaces it by the following one: $\E\,C\approx n\pi^2/(6r)$ for $r$-regular bipartite graphs whose connectivity tends to infinity, and $\E\,C\lesssim\frac nr\bigl(\frac{\pi^2}6+\frac12\bigr)$ in general, with the remark that the constant $\frac12$ is best possible. The example given for this remark consists of $n/r$ copies of $K_{r,r}$ minus an edge, together with a perfect matching on the vertices of degree $r-1$ such that the copies are connected in a cycle by bridges. (We refer to version~6 of the preprint, arXiv:2004.12986v6. The passage is present in all six arXiv versions, from April~2020 to April~2026. We have not consulted the journal version, and nothing here refers to it.)
+
+These graphs satisfy the assumptions of Theorem~\ref{thm:main}, so it is natural to compute their cost separately. No calculation is given in the preprint, so we write one out in full. It uses only the exact formula~\eqref{eq:parisi} and does not depend on the previous sections.
+
+Let $d\ge2$ and $k\ge2$. For $i\in\Z/k\Z$ let the $i$-th block be a copy of $K_{d,d}$ with sides $L_i$ and $R_i$, from which one edge $a_ib_i$ has been removed, $a_i\in L_i$, $b_i\in R_i$. Add the \emph{links} $a_ib_{i+1}$ for all $i$. This is a simple connected $d$-regular bipartite graph with $n=kd$ vertices on each side (Figure~\ref{fig:ring}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  dot/.style={circle,fill=black,inner sep=1.3pt},
+  link/.style={blue!60!black,line width=.9pt},
+  gone/.style={dashed,gray,line width=.6pt}]
+\foreach \i in {1,2,3,4}{
+  \draw[rounded corners=3pt,fill=black!4] ({3.3*\i-1.1},-.62) rectangle ({3.3*\i+1.1},.62);
+  \node[dot] (b\i) at ({3.3*\i-.85},0) {};
+  \node[dot] (a\i) at ({3.3*\i+.85},0) {};
+  \draw[gone] (b\i)--(a\i);
+  \node[above right=-1pt and -5pt] at (b\i.north) {$b_\i$};
+  \node[above left=-1pt and -5pt] at (a\i.north) {$a_\i$};
+  \node at ({3.3*\i},-.38) {\footnotesize $K_{d,d}-a_\i b_\i$};
+}
+\draw[link] (a1)--(b2);
+\draw[link] (a2)--(b3);
+\draw[link] (a3)--(b4);
+\draw[link,rounded corners=8pt] (a4)--(14.75,0)--(14.75,1.15)--(1.75,1.15)--(1.75,0)--(b1);
+\end{tikzpicture}
+\caption{The ring with $k=4$ blocks. Dashed lines are the removed edges. In a perfect matching, block $i$ uses the link at $a_i$ if and only if it uses the link at $b_i$, so either all links are used or none.}\label{fig:ring}
+\end{figure}
+
+Let the costs be independent and exponential of mean one. For each block let $A_i$ be the least cost of a perfect matching of $K_{d,d}-a_ib_i$, let $B_i$ be the least cost of a perfect matching of the block without the vertices $a_i$ and $b_i$, which is a copy of $K_{d-1,d-1}$, and let $\zeta_i$ be the cost of the link $a_ib_{i+1}$.
+
+\needspace{7\baselineskip}
+\begin{proposition}\label{prop:ring}
+The least cost $C$ of a perfect matching of the ring of $k$ blocks has the following properties.
+\begin{enumerate}
+\item Every perfect matching contains either all the links or none of them, and therefore
+\[
+   C=\min\Bigl\{\sum_iA_i,\ \sum_i(B_i+\zeta_i)\Bigr\}.
+\]
+\item For all $d\ge2$ and $k\ge2$,
+\begin{equation}\label{eq:ringupper}
+   \E\,C\le\frac nd\Bigl(H_2(d-1)+\frac1{d-1}\Bigr)\le\frac nd\Bigl(\frac{\pi^2}6+\frac1{d(d-1)}\Bigr).
+\end{equation}
+\item $\E\,C\ge\frac nd\bigl(\frac{\pi^2}6-O(d^{-1/2})\bigr)$, uniformly in $k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Consider a perfect matching. In block $i$, all the vertices of $L_i$ except possibly $a_i$ are matched inside the block, and so are all the vertices of $R_i$ except possibly $b_i$. The number of matched edges inside the block is therefore $d$ or $d-1$ according to whether $a_i$ uses its link or not, and also according to whether $b_i$ uses its link or not. So $a_i$ uses its link $a_ib_{i+1}$ if and only if $b_i$ uses its link $a_{i-1}b_i$. Going once around the ring, we see that all links are used or none. In the second case the least cost is $\sum_iA_i$; in the first case it is $\sum_i(B_i+\zeta_i)$.
+
+(2) By (1), $C\le\sum_iA_i$. To bound $\E A_i$, match $a_i$ with its cheapest neighbour in the block. This is the minimum of $d-1$ independent exponential variables and costs $1/(d-1)$ on average. The choice depends only on the costs at $a_i$. The remaining $d-1$ vertices of $L_i$ and the remaining $d-1$ vertices of $R_i$ span a complete bipartite graph, because the missing edge is incident to $a_i$, and its costs are independent of the choice made. By~\eqref{eq:parisi} its best perfect matching costs $H_2(d-1)$ on average. Hence $\E A_i\le H_2(d-1)+\frac1{d-1}$, and there are $k=n/d$ blocks. For the second inequality in~\eqref{eq:ringupper} use
+\[
+   H_2(d-1)=\frac{\pi^2}6-\sum_{j\ge d}\frac1{j^2}\le\frac{\pi^2}6-\int_d^\infty\frac{\dif y}{y^2}=\frac{\pi^2}6-\frac1d .
+\]
+
+(3) Add to every block an edge $a_ib_i$ with an independent exponential cost, and let $A'_i\le A_i$ be the least cost of a perfect matching of the completed block. By~\eqref{eq:parisi}, $\E A'_i=H_2(d)\ge\frac{\pi^2}6-\frac1d$. By (1), $C\ge\sum_i\min(A'_i,B_i)$. Start from the best matching of the block without $a_i$ and $b_i$. It has $d-1$ edges. For any edge $yz$ of it, $y\in L_i$, we get a perfect matching of the completed block by replacing $yz$ with $a_iz$ and $yb_i$. Hence $A'_i\le B_i+M_i$, where $M_i$ is the least of the $d-1$ sums obtained by adding the costs of $a_iz$ and $yb_i$. These costs are independent of the matching we started from, so $M_i$ is the minimum of $d-1$ independent variables with $\PP(\,\cdot>t)=(1+t)\e^{-t}$. Since $(1+t)\e^{-t}\le\e^{-t^2/6}$ for $0\le t\le1$ and $(1+t)\e^{-t}\le\e^{-t/6}$ for $t\ge1$,
+\[
+   \E M_i=\int_0^\infty\bigl((1+t)\e^{-t}\bigr)^{d-1}\dif t=O(d^{-1/2}).
+\]
+Finally $\min(A'_i,B_i)\ge A'_i-M_i$, and it remains to take expectations and add.
+\end{proof}
+
+So $\E\,C=\frac nd\bigl(\frac{\pi^2}6+O(d^{-1/2})\bigr)$ for the ring, uniformly in $k$, and with this reading of the construction the example is compatible with the conjecture. By~\eqref{eq:ringupper} the term added to $\frac{\pi^2}6$ is at most $\frac1{d(d-1)}$. Part~(1) was also checked by a computer enumeration of all perfect matchings for $(d,k)=(2,2),(2,3),(2,4),(3,2)$; the program \texttt{ring\_check.py} is distributed with the paper. The formal theorem of Section~\ref{sec:formal} applies to the ring as to every other simple regular graph: it has been checked in Lean that the ring is $d$-regular and that $\frac dn\,\E\,C\to\frac{\pi^2}6$ as $d\to\infty$, uniformly in $k$. The same upper bound holds for uniform costs, because $1-\e^{-Z}$ is uniform on $[0,1]$ when $Z$ is exponential of mean one, and $1-\e^{-Z}\le Z$.
+
+The number of links, $n/d$, is of the same order as the main term, so they would matter if they had to be used: the cheapest perfect matching that contains all of them costs $\frac nd(H_2(d-1)+1)$ on average. This is what happens for minimum spanning trees. Section~1.1 of the same preprint contains the analogous example with $K_r$ in place of $K_{r,r}$ and uniform costs; a spanning tree has to use all the links except one, and they add about $\frac n{2r}$ to the cost. A perfect matching of the bipartite ring, on the other hand, can do without the links. The argument in~(1) uses only that the two vertices of degree $d-1$ in a block lie on opposite sides of the block, so it does not depend on the way in which the links are arranged, as long as they join the blocks in a cycle. Compulsory links do occur in other graphs. They are studied in Section~\ref{sec:threshold}, where we see that for exponential costs their effect disappears as $d\to\infty$.
+
+For $r\to\infty$, Theorem~\ref{thm:main} implies both asymptotic statements proposed in~\cite{Fri21}, the second one without the additional constant.
+
+\subsection{Adding edges}
+The main subject of~\cite{Fri21} is the effect of adding a small number of random edges to a dense regular graph. For matchings, Theorem~3 of the preprint gives the limit $\pi^2/(6\alpha)$ for $\alpha n$-regular bipartite graphs, pseudo-random in the sense recalled in the introduction, to which $m$ random edges are added, where $m/n^{49/25}\to\infty$ and $m=o(n^2)$. It is conjectured there that pseudo-randomness is not needed when $m=o(n^2)$ grows fast enough. The following consequence of our results proves this for every $m=o(n^2)$, including $m=0$.
+
+\begin{corollary}\label{cor:added}
+Consider a sequence of simple $d$-regular bipartite graphs $G$ on $n+n$ vertices with $d\to\infty$. Let $G^+$ be obtained from $G$ by adding at most $m=o(nd)$ edges between the two sides, where the added edges may be random and may depend on the costs of the edges of $G$. Let the costs of all edges be exponential of mean one, those of the added edges being independent of each other, of the costs in $G$ and of the choice of the added edges. Then $\frac dn\,C(G^+)\to\frac{\pi^2}6$ in $L^p$ for every $p<\infty$. In particular, if $d/n\to\alpha>0$ and $m=o(n^2)$, then $\E\,C(G^+)\to\pi^2/(6\alpha)$.
+\end{corollary}
+
+\begin{proof}
+Clearly $C(G^+)\le C(G)$, so by Theorem~\ref{thm:main} it suffices to prove the lower bound in probability. Multiply all costs by $d$, and let $C_\lambda$ and $C_\infty=d\,C(G)$ be defined as before for the graph $G$, with $x_e=1/d$. Let $N_\lambda$ be the number of added edges whose multiplied cost is at most $\lambda$. Take an optimal perfect matching of $G^+$ and remove the added edges from it. Each of them is replaced by a penalty $\lambda$, which is a loss only for the edges counted in $N_\lambda$. Hence
+\[
+   C_\lambda\le d\,C(G^+)+\lambda N_\lambda .
+\]
+An added edge is counted in $N_\lambda$ with probability at most $\lambda/d$, so $\E N_\lambda\le\lambda m/d=o(n)$ for each fixed $\lambda$. Let $0<u<1$ and let $\lambda$ be as in Corollary~\ref{cor:close}. Then $C_\lambda\ge C_\infty-7un$ with probability tending to one. Therefore $\frac dn\,C(G^+)\ge\frac dn\,C(G)-8u$ with probability tending to one, and the claim follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+The exponential bound of Theorem~\ref{thm:main} holds for $G^+$ as well. Indeed, for given edges and costs of $G$ and given added edges, $N_\lambda$ is dominated by a binomial variable with parameters $m$ and $\min(1,\lambda/d)$, whose mean is $o(n)$. So $\PP(N_\lambda>\eps n)\le\e^{-c'n}$ for all large $n$, and the exceptional probabilities in Corollary~\ref{cor:close} are exponentially small too.

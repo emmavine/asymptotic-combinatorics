@@ -1,0 +1,74 @@
+\section{Graphs with compulsory expensive edges}\label{sec:threshold}
+
+It remains to prove part~(4) of Theorem~\ref{thm:phase}. We need regular graphs in which every perfect matching must use many edges from a small set. We adapt a construction with parallel chains of bipartite blocks that was used by Goel, Kapralov and Khanna~\cite{GKK10} and by Glebov, Luria and Simkin~\cite{GLS21} to show that random subgraphs of regular bipartite graphs may fail to have a perfect matching. Here we need its effect on the cost.
+
+\subsection{The construction}
+Let $d\ge2$, and let either $D=d$ or $D\ge2d$. Let $\kappa$ be a constant, to be chosen later, and $\ell=\lceil\kappa\log D\rceil$. The graph has one special vertex $v_L\in L$, one special vertex $v_R\in R$, and $D$ disjoint chains, each consisting of $\ell$ blocks. A block has $d$ vertices in $L$ and $d$ vertices in $R$, and one vertex on each side is called its \emph{exit} (in $L$) and its \emph{entry} (in $R$). Inside a block all weights are $1/d$, except that the edge from the exit to the entry has weight $\frac1d-\frac1D$. The following \emph{links} have weight $1/D$, for every chain:
+\begin{itemize}
+\item from $v_L$ to the entry of the first block;
+\item from the exit of each block except the last to the entry of the next block;
+\item from the exit of the last block to $v_R$.
+\end{itemize}
+All other weights are zero (Figure~\ref{fig:chains}). The matrix $x$ is doubly stochastic and its support is connected. We have
+\begin{equation}\label{eq:chainparam}
+   n=1+D\ell d,\qquad\delta(x)=\frac1d,\qquad m_*(x)=\frac1D .
+\end{equation}
+If $D=d$, the edge between exit and entry disappears, and the support is a simple $d$-regular graph whose edges all have weight $1/d$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.75cm,y=1cm,font=\small,>=Latex,
+  block/.style={draw,rounded corners=2pt,minimum width=1.15cm,minimum height=.56cm,fill=black!4},
+  wire/.style={->,blue!60!black,line width=.9pt},
+  special/.style={circle,draw,inner sep=2pt}]
+\node[special] (u) at (0,0) {$v_L$};
+\node[special] (v) at (5,0) {$v_R$};
+\foreach \n/\y in {1/1.15,2/.2,3/-1.15}{
+  \node[block] (a\n) at (1,\y) {};
+  \node[block] (b\n) at (2,\y) {};
+  \node (c\n) at (3,\y) {$\cdots$};
+  \node[block] (e\n) at (4,\y) {};
+  \draw[wire] (u)--(a\n.west);
+  \draw[wire] (a\n)--(b\n);
+  \draw[wire] (b\n)--(c\n);
+  \draw[wire] (c\n)--(e\n);
+  \draw[wire] (e\n.east)--(v);}
+\foreach \x in {1,2,4} \node at (\x,-.42) {$\vdots$};
+\node at (1,1.65) {\footnotesize block $1$};
+\node at (2,1.65) {\footnotesize block $2$};
+\node at (4,1.65) {\footnotesize block $\ell$};
+\end{tikzpicture}
+\caption{The $D$ parallel chains. Each rectangle has $d$ vertices on each side; links arrive at its entry (in $R$) and leave from its exit (in $L$). A block that uses its incoming link must use its outgoing link, so a perfect matching uses all the links of exactly one chain.}\label{fig:chains}
+\end{figure}
+
+\subsection{The lower bound}
+Consider a perfect matching. As in Proposition~\ref{prop:ring}(1), counting the matched vertices of a block on both sides shows that the link at its entry is used if and only if the link at its exit is used. Since $v_L$ is matched, by a link to some chain, all the $\ell+1$ links of this chain are used.
+
+These links are few, but each of them costs $D^{1/s}Z_e$, and $\ell$ is just large enough for no chain to be cheap. Let $F$ be a law satisfying~\eqref{eq:near}. Then $\E\e^{-Z}<1$. Choose $a>0$ with $q=\e^a\,\E\e^{-Z}<1$, and $\kappa$ with $\kappa\log(1/q)>1$. For each chain, by Markov's inequality,
+\[
+   \PP\Bigl(\sum_{e\text{ link of the chain}}Z_e<a(\ell+1)\Bigr)\le\e^{a(\ell+1)}\bigl(\E\e^{-Z}\bigr)^{\ell+1}=q^{\ell+1},
+\]
+and $Dq^{\ell+1}\to0$ as $D\to\infty$. So with probability tending to one the links of every chain cost at least $aD^{1/s}(\ell+1)$ in total.
+
+When this holds, remove from an optimal perfect matching the $\ell+1$ links that it contains, and pay a penalty $\lambda$ for each of them. This gives
+\begin{equation}\label{eq:gap}
+   \frac{C_\infty}n\ge\frac{C_\lambda}n+\frac{(aD^{1/s}-\lambda)(\ell+1)}{1+D\ell d}
+\end{equation}
+for every fixed $\lambda>0$. As $D\to\infty$ the last term equals
+\begin{equation}\label{eq:gapsize}
+   (a+o(1))\,\frac{D^{1/s-1}}d .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}(4)]
+Let $D=d\to\infty$. The graphs are connected, simple and $d$-regular, $C_\infty/n=Y_G$, and~\eqref{eq:gapsize} equals $(a+o(1))\,d^{1/s-2}$.
+
+If $s<1/2$, then~\eqref{eq:gap} with $\lambda=1$ and $C_\lambda\ge0$ gives $Y_G\ge\frac a2d^{1/s-2}$ with probability tending to one.
+
+Let $s=1/2$. Then~\eqref{eq:gapsize} tends to $a$. Choose $\lambda$ with $b_s(\lambda)>\gamma_s-a/4$; this is possible since $\gamma_s=\lim b_s(\lambda)$ is finite. The sequence is diffuse, so $C_\lambda/n\to b_s(\lambda)$ in probability by Corollary~\ref{cor:pen}. It follows from~\eqref{eq:gap} that $Y_G\ge\gamma_s+a/2$ with probability tending to one.
+\end{proof}
+
+For $s=1$ the additional term~\eqref{eq:gapsize} is of order $1/d$ when $D=d$, in agreement with Theorem~\ref{thm:main}: the compulsory links are still there, but there are too few of them to matter. For $s>1/2$ the term also tends to zero.
+
+\begin{remark}
+For the matrices of this section with $0<s<1$, the expression $D^{1/s-1}/d$ in~\eqref{eq:gapsize} is exactly the quantity $U$ of Theorem~\ref{thm:matrix}. So the bound $K(1+U)$ in that theorem has the right order. Moreover, for any $0<s<1$ we can choose $D\ge2d$ so large compared with $d$ that $U\to\infty$, although $\delta(x)=1/d\to0$. Hence, in contrast with the case $s\ge1$, for $s<1$ the condition that $a(x)$, or even $\delta(x)$, tends to zero is not sufficient for the convergence of $C_\infty/n$ to $\gamma_s$.
+\end{remark}

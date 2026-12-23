@@ -1,0 +1,259 @@
+\section{Matchings with a penalty}\label{sec:local}
+
+In this section $s>0$ is arbitrary and only~\eqref{eq:near} is assumed; the tail bound~\eqref{eq:tail} is not needed. For $\lambda>0$ put
+\begin{equation}\label{eq:Clambda}
+   C_\lambda=\min_M\Bigl\{\sum_{e\in M}W_e+\lambda(n-|M|)\Bigr\},
+\end{equation}
+where $M$ ranges over all matchings contained in $E$, perfect or not. Clearly $C_\lambda\le C_\infty$. Removing from a matching an edge of cost larger than $\lambda$ lowers the value, so only the \emph{open} edges, those with $W_e\le\lambda$, matter.
+
+A \emph{fractional matching} is a vector $m\in[0,\infty)^E$ with $m(v):=\sum_{e\ni v}m_e\le1$ for every vertex $v$. We write $|m|=\sum_em_e$ and $Wm=\sum_eW_em_e$. On a bipartite graph every fractional matching is a convex combination of matchings; in particular $C_\lambda\le Wm+\lambda(n-|m|)$.
+
+It is convenient to speak of the \emph{gain} $g_e=\lambda-W_e\in[0,\lambda]$ of an open edge. For a fractional matching $m$ supported on open edges,
+\begin{equation}\label{eq:gain}
+   Wm+\lambda(n-|m|)=\lambda n-\sum_eg_em_e .
+\end{equation}
+So the matching that is optimal in~\eqref{eq:Clambda} maximizes the total gain, and the maximal total gain is $\lambda n-C_\lambda$.
+
+\subsection{A local rule}
+We need a nearly optimal fractional matching that is computed locally: the value $m_e$ should depend only on what the graph of open edges looks like near $e$. The \emph{distance} of a vertex from $e$ is its distance in this graph from the nearer end of $e$.
+
+\begin{proposition}\label{prop:rule}
+Let $\lambda>0$ and $\eta>0$. There are a rule that associates with the costs a fractional matching $m=m(W)$ supported on open edges, a constant $\Delta<\infty$ and an integer $r$, all depending only on $s$, $\lambda$ and $\eta$, with the following properties.
+\begin{enumerate}
+\item Along every diffuse sequence, $\E\bigl[Wm+\lambda(n-|m|)\bigr]\le\E\,C_\lambda+\eta n$ for all large $n$.
+\item If the costs at one vertex of $L$ are changed in any way, and $m'$ is the new fractional matching, then $\sum_e|m_e-m'_e|\le\Delta$.
+\item The value $m_e$ depends only on the open edges whose ends are at distance less than $r$ from $e$, and on their costs. The rule uses no labels: it gives the same value on isomorphic configurations.
+\end{enumerate}
+\end{proposition}
+
+The idea is to let prices do the work. Each vertex has a price, which has to be paid by an edge that wants to use it. If the edges that find the prices acceptable overload a vertex, its price goes up, otherwise it goes down. After a bounded number of rounds the prices need not have converged, but on average over the rounds they are good enough. Since a round only uses the prices of the neighbours, the result is local. Technically this is a projected gradient descent for the linear programming dual of the matching problem, made smooth by a parameter $\eps$.
+
+\begin{proof}[The rule]
+It depends on integers $b,\kappa\ge1$ and a real number $\eps\in(0,1]$, which are chosen below as functions of $s$, $\lambda$ and $\eta$.
+
+\emph{Bounding the degrees.} A left vertex with at most $b$ open edges proposes all of them, and a left vertex with more than $b$ open edges proposes nothing. A right vertex that receives at most $b$ proposals accepts all of them, and a right vertex that receives more than $b$ proposals rejects them all. The accepted edges form the \emph{retained graph}, whose degrees are at most $b$.
+
+\emph{Prices.} Put
+\[
+   Y=\lambda+\eps b,\qquad \Lambda=\frac{2b\,\e^{\lambda/\eps}}\eps .
+\]
+For prices $y=(y_v)$, $y_v\ge0$, on the vertices, and for a retained edge $e=uv$, let
+\begin{equation}\label{eq:mu}
+   \mu_e(y)=\exp\Bigl(\frac{g_e-y_u-y_v}\eps\Bigr),\qquad \ell_v(y)=\sum_{e\ni v}\mu_e(y),
+\end{equation}
+where the sum is over the retained edges at $v$. We call $\ell_v(y)$ the \emph{load} of $v$. Start with $y^0_v=Y$ for all $v$, and let
+\begin{equation}\label{eq:step}
+   y^{t+1}_v\ \text{ be the point of }[0,Y]\text{ nearest to }\ y^t_v+\frac{\ell_v(y^t)-1}\Lambda .
+\end{equation}
+
+\emph{The matching.} For a retained edge $e=uv$ put
+\begin{equation}\label{eq:mt}
+   m^t_e=\frac{\mu_e(y^t)}{\max\{1,\ell_u(y^t),\ell_v(y^t)\}},\qquad m_e=\frac1\kappa\sum_{t=0}^{\kappa-1}m^t_e ,
+\end{equation}
+and $m_e=0$ for all other edges. At each vertex $v$ the sum of the $m^t_e$ is at most $\ell_v(y^t)/\max\{1,\ell_v(y^t)\}\le1$, so $m$ is a fractional matching.
+\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+Let $H$ be a finite graph with vertex set $V$, with degrees at most $b$ and gains $g_e\in[0,\lambda]$ on its edges. Define $m$ on $H$ by \eqref{eq:mu}--\eqref{eq:mt}. Then for every matching $M$ of $H$
+\[
+   \sum_{e\in M}g_e\le\sum_eg_em_e+\varrho\,|V|,\qquad
+   \varrho=(Y+1+\lambda)\sqrt{\frac{2\Lambda(Y+\eps b)}\kappa}+\frac{\eps b}2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Consider the function
+\[
+   \Psi(y)=\sum_{v\in V}y_v+\eps\sum_e\mu_e(y)\qquad(y\in[0,\infty)^V).
+\]
+
+\emph{(a) $\Psi$ bounds the gain of all matchings.} Since $1+t\le\e^t$, we have $g_e\le y_u+y_v+\eps\mu_e(y)$ for each edge $e=uv$. Summing over $M$ gives $\sum_{e\in M}g_e\le\Psi(y)$ for all $y\ge0$.
+
+\emph{(b) The increments of the prices are small on average.} The partial derivative of $\Psi$ with respect to $y_v$ is $1-\ell_v(y)$. We claim that for $y,y'\in[0,\infty)^V$
+\begin{equation}\label{eq:taylor}
+   \Psi(y')\le\Psi(y)+\sum_v(1-\ell_v(y))(y'_v-y_v)+\frac\Lambda2\sum_v(y'_v-y_v)^2 .
+\end{equation}
+Indeed, the exponents in~\eqref{eq:mu} are at most $\lambda/\eps$ for all prices in question, so the second order term in the Taylor expansion of $\mu_e$ is at most $\frac12\e^{\lambda/\eps}(h_u+h_v)^2/\eps^2$ with $h=y'-y$, and $\sum_{uv}(h_u+h_v)^2\le2b\sum_vh_v^2$. Multiplying by $\eps$ gives the constant $b\,\e^{\lambda/\eps}/\eps=\Lambda/2$.
+
+Apply~\eqref{eq:taylor} with $y=y^t$ and $y'=y^{t+1}$. As $y^{t+1}_v$ is the projection of $y^t_v-(1-\ell_v(y^t))/\Lambda$ on an interval that contains $y^t_v$, we have
+\[
+   (1-\ell_v(y^t))(y^{t+1}_v-y^t_v)\le-\Lambda(y^{t+1}_v-y^t_v)^2 .
+\]
+With $\Gamma^t_v=\Lambda|y^{t+1}_v-y^t_v|$ this gives $\Psi(y^{t+1})\le\Psi(y^t)-\frac1{2\Lambda}\sum_v(\Gamma^t_v)^2$. Now $\Psi\ge0$, and $\Psi(y^0)\le|V|(Y+\eps b)$ because $\mu_e(y^0)\le1$. Therefore
+\begin{equation}\label{eq:sumgrad}
+   \sum_{t=0}^{\kappa-1}\sum_v(\Gamma^t_v)^2\le2\Lambda(Y+\eps b)|V| .
+\end{equation}
+
+\emph{(c) If the increments are small, then $m^t$ is nearly optimal.} Fix $t$ and write $y=y^t$, $\ell_v=\ell_v(y^t)$, $\Gamma_v=\Gamma^t_v$. We claim that for every vertex
+\begin{equation}\label{eq:key}
+   (\ell_v-1)_+\le\Gamma_v\qquad\text{and}\qquad y_v(1-\ell_v)\le(Y+1)\Gamma_v .
+\end{equation}
+Suppose first that $\ell_v>1$. The price wants to go up, and we check that it does not hit the bound $Y$. Since all prices are nonnegative, $1<\ell_v\le b\,\e^{(\lambda-y_v)/\eps}$, hence $y_v<\lambda+\eps\log b\le\lambda+\eps(b-1)$. The proposed increment is at most $b\,\e^{\lambda/\eps}/\Lambda=\eps/2$. So the new price is less than $Y$, and $\Gamma_v=\ell_v-1$. The second inequality is clear, its left side being negative or zero. Now let $\ell_v\le1$. The first inequality is clear. If the new price is $y_v-(1-\ell_v)/\Lambda$, then $\Gamma_v=1-\ell_v$ and the second inequality follows from $y_v\le Y$. Otherwise the new price is $0$, so that $\Gamma_v=\Lambda y_v\ge y_v\ge y_v(1-\ell_v)$, since $\Lambda\ge1$.
+
+By~\eqref{eq:mu}, $g_e=y_u+y_v+\eps\log\mu_e$ with $\mu_e=\mu_e(y)$, hence $\sum_eg_e\mu_e=\sum_vy_v\ell_v+\eps\sum_e\mu_e\log\mu_e$ and
+\[
+   \Psi(y)-\sum_eg_e\mu_e=\sum_vy_v(1-\ell_v)+\eps\sum_e\mu_e(1-\log\mu_e)\le(Y+1)\sum_v\Gamma_v+\frac{\eps b|V|}2 .
+\]
+We used $\tau(1-\log\tau)\le1$ for $\tau>0$ and the fact that there are at most $b|V|/2$ edges. Finally we pass from $\mu_e$ to $m^t_e$. With $\rho_v=1-1/\max\{1,\ell_v\}$ we have $\mu_e-m^t_e\le\mu_e(\rho_u+\rho_v)$, and $\ell_v\rho_v=(\ell_v-1)_+$. As $0\le g_e\le\lambda$,
+\[
+   \sum_eg_e(\mu_e-m^t_e)\le\lambda\sum_v\ell_v\rho_v=\lambda\sum_v(\ell_v-1)_+\le\lambda\sum_v\Gamma_v .
+\]
+Together with (a) we obtain, for every matching $M$ and every $t$,
+\begin{equation}\label{eq:round}
+   \sum_{e\in M}g_e\le\Psi(y^t)\le\sum_eg_em^t_e+(Y+1+\lambda)\sum_v\Gamma^t_v+\frac{\eps b|V|}2 .
+\end{equation}
+
+\emph{(d) Averaging.} By the Cauchy--Schwarz inequality and~\eqref{eq:sumgrad},
+\[
+   \frac1\kappa\sum_{t<\kappa}\sum_v\Gamma^t_v\le\frac1\kappa\bigl(\kappa|V|\cdot2\Lambda(Y+\eps b)|V|\bigr)^{1/2}=|V|\sqrt{\frac{2\Lambda(Y+\eps b)}\kappa}.
+\]
+Average~\eqref{eq:round} over $t=0,\dots,\kappa-1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rule}]
+\emph{(1) Near-optimality.} The expected number of open edges is
+\begin{equation}\label{eq:open}
+   \sum_{e\in E}F(\lambda x_e^{1/s})=\lambda^sn+o(n),\qquad\text{and more precisely}\qquad\sum_{e\in E}\bigl|F(\lambda x_e^{1/s})-\lambda^sx_e\bigr|=o(n).
+\end{equation}
+To see this, let $\rho>0$. By~\eqref{eq:near} the ratio $F(\lambda x^{1/s})/x$ tends to $\lambda^s$ as $x\to0$ and is bounded for $0<x\le1$, and the total weight of the edges with $x_e>\rho$ is at most $\sum_ex_e^2/\rho=n\,a(x)/\rho=o(n)$. Let $n\to\infty$ and then $\rho\to0$.
+
+By Markov's inequality the expected number of vertices with more than $b$ open edges is at most $(\lambda^s+o(1))n/b$ on each side. Take a matching of open edges that maximizes the total gain, and remove from it the edges at these vertices. A left vertex with at most $b$ open edges proposes them, and a right vertex with at most $b$ open edges accepts all proposals, so what remains is contained in the retained graph. At most one edge, of gain at most $\lambda$, has been lost at each of the removed vertices. The expected loss is at most $2\lambda(\lambda^s+o(1))n/b$, which is less than $\eta n/2$ for all large $n$ if $b\ge8\lambda^{s+1}/\eta$.
+
+Next let $\eps=\min\{1,\eta/(4b)\}$, and choose $\kappa$ so large that the first term of $\varrho$ in Lemma~\ref{lem:descent} is at most $\eta/8$. Then $\varrho\le\eta/4$. The lemma, applied to the retained graph with its $2n$ vertices, shows that the total gain of $m$ is at least that of any matching in the retained graph minus $\eta n/2$. So the expected total gain of $m$ is at least $\E[\lambda n-C_\lambda]-\eta n$ for all large $n$, and (1) follows from~\eqref{eq:gain}.
+
+\emph{(2) Stability.} Change the costs at one vertex $i\in L$. Let $J$ be the set of right vertices to which $i$ proposes before or after the change, and let $\mathcal D$ consist of $i$, of $J$, and of all vertices joined to a vertex of $J$ by an edge that is retained before or after the change. Then $|J|\le2b$ and $|\mathcal D|\le1+2b+4b^2$. A vertex outside $\mathcal D$ has the same retained edges, with the same costs, before and after: a right vertex outside $J$ receives the same proposals; a left vertex $v\ne i$ makes the same proposals, and the answer can change only at a vertex $j\in J$, in which case $vj$ is retained once and $v\in\mathcal D$.
+
+Let $\mathcal D_t$ be the set of vertices at distance at most $t$ from $\mathcal D$ in the union of the two retained graphs. By induction on $t$ the price $y^t_v$ is the same before and after the change for $v\notin\mathcal D_t$. So $m_e$ can change only if $e$ has an end in $\mathcal D_{\kappa+1}$. The degrees in the union are at most $2b$, hence $|\mathcal D_{\kappa+1}|\le(1+2b+4b^2)(2b+1)^{\kappa+1}$. The edges at one vertex contribute at most $2$ to $\sum_e|m_e-m'_e|$, and we can take $\Delta=2(1+2b+4b^2)(2b+1)^{\kappa+1}$.
+
+\emph{(3) Locality.} The value $m_e$ depends on the prices in the rounds $t<\kappa$ at vertices at distance at most $1$ from $e$, hence on the retained edges with ends at distance at most $\kappa$. To know whether an edge is retained it is enough to know the open edges with ends at most two steps further. So (3) holds with $r=\kappa+3$.
+\end{proof}
+
+\subsection{Regular graphs of the same degree}\label{ss:samedegree}
+Let now $G$ be a simple $d$-regular bipartite graph on $n+n$ vertices, and $x_e=1/d$ on its edges. The costs $W_e=d^{1/s}Z_e$ are then independent and identically distributed. We show that the marginals $\E m_e$ of the fractional matching are nearly the same for all edges of $G$ and for all graphs of the given degree. In particular they are the same as for the complete graph $K_{d,d}$.
+
+The reason is as follows. An edge is open with probability $p=F(\lambda d^{-1/s})$, which is of order $1/d$, so the part of the open graph that can be reached from $e$ in $r$ steps has a bounded expected size. Suppose we explore it starting from $e$. Whenever we enter a new vertex we find $d-1$ edges that we have not seen before, with fresh independent costs. This is the same in every $d$-regular graph, as long as the exploration does not come back to a vertex already visited. A return requires one more open edge, to a prescribed vertex, and this costs a factor $1/d$.
+
+\begin{lemma}\label{lem:marginals}
+Let $\lambda,\eta>0$, and let $m$ be the fractional matching of Proposition~\ref{prop:rule}. There are numbers $\alpha_d\in[0,1]$ and $\beta_d\ge0$, for $d\ge1$, and a constant $C$, all depending only on $\lambda$, $\eta$ and the law of $Z$, such that for all $n\ge d\ge1$ and every simple $d$-regular bipartite graph on $n+n$ vertices, with $x_e=1/d$,
+\begin{equation}\label{eq:marginals}
+   \sum_{e\in E}\Bigl|\E m_e-\frac{\alpha_d}d\Bigr|\le\frac{Cn}d\qquad\text{and}\qquad\bigl|\E[Wm]-\beta_dn\bigr|\le\frac{Cn}d .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+There is a constant $A\ge1$ with $F(t)\le At^s$ for all $t\ge0$. So $p\le\Lambda_0/d$ with $\Lambda_0=A\lambda^s$. For exponential costs of mean one, $p\le\lambda/d$. In this proof $C$ denotes constants that depend only on $\lambda$, $\eta$ and the law of $Z$.
+
+\emph{The tree.} Let $T$ be the tree obtained from one edge, the \emph{root edge}, by giving $d-1$ children to each of its ends, $d-1$ children to each of these, and so on, down to distance $r$ from the root edge. One end of the root edge is a left vertex, the other one a right vertex, and the sides alternate along $T$. Give the edges of $T$ independent costs with the law of $d^{1/s}Z$, and apply the rule to $T$. Let $m_T$ be the value on the root edge, and let $\tau=\E m_T$ and $\tau'=\E[W_{\mathrm{root}}m_T]$, where $W_{\mathrm{root}}$ is the cost of the root edge. These numbers depend on $d$, but not on $G$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.62cm,font=\small,
+  hit/.style={circle,fill=black,inner sep=1.4pt},
+  miss/.style={circle,draw=black!50,fill=white,inner sep=1.2pt},
+  opn/.style={blue!60!black,line width=1pt},
+  cls/.style={dashed,black!45,line width=.5pt}]
+\node[hit,label=below:{$i$}] (i) at (0,0) {};
+\node[hit,label=below:{$j$}] (j) at (1.6,0) {};
+\draw[opn] (i)--(j);
+\foreach \y/\n/\s in {1.5/a1/hit,.5/a2/miss,-.5/a3/miss,-1.5/a4/hit} \node[\s] (\n) at (-1.7,\y) {};
+\draw[opn] (i)--(a1); \draw[opn] (i)--(a4); \draw[cls] (i)--(a2); \draw[cls] (i)--(a3);
+\foreach \y/\n/\s in {1.5/b1/miss,.5/b2/hit,-.5/b3/miss,-1.5/b4/miss} \node[\s] (\n) at (3.3,\y) {};
+\draw[opn] (j)--(b2); \draw[cls] (j)--(b1); \draw[cls] (j)--(b3); \draw[cls] (j)--(b4);
+\foreach \y/\n/\s in {2.4/c1/miss,1.8/c2/hit,1.2/c3/miss,.6/c4/miss} \node[\s] (\n) at (-3.4,\y) {};
+\draw[opn] (a1)--(c2); \draw[cls] (a1)--(c1); \draw[cls] (a1)--(c3); \draw[cls] (a1)--(c4);
+\foreach \y/\n/\s in {-.6/d1/miss,-1.2/d2/miss,-1.8/d3/miss,-2.4/d4/miss} \node[\s] (\n) at (-3.4,\y) {};
+\foreach \k in {1,2,3,4} \draw[cls] (a4)--(d\k);
+\foreach \y/\n/\s in {1.4/e1/hit,.8/e2/miss,.2/e3/miss,-.4/e4/miss} \node[\s] (\n) at (5,\y) {};
+\draw[opn] (b2)--(e1); \draw[cls] (b2)--(e2); \draw[cls] (b2)--(e3); \draw[cls] (b2)--(e4);
+\end{tikzpicture}
+\caption{The tree $T$ for $d=5$, up to distance $2$ from the root edge $ij$. Solid edges are open, and black vertices are reached. Costs are read from the graph along the edges that leave a reached vertex. If two black vertices lie over the same vertex of $G$, there is a collision.}\label{fig:tree}
+\end{figure}
+
+\emph{The map to $G$.} Fix an edge $e=ij$ of $G$. We map the vertices of $T$ to vertices of $G$ by a map $\varphi$. The ends of the root edge go to $i$ and $j$. If $\varphi$ is defined at a vertex $x$ and at the neighbour $x^-$ of $x$ on the side of the root edge (the other end, if $x$ is an end of the root edge), then the $d-1$ children of $x$ are mapped bijectively to the $d-1$ neighbours of $\varphi(x)$ other than $\varphi(x^-)$. Thus $\varphi$ maps edges to edges, and the neighbours of each vertex of $T$ have different images.
+
+We say that a vertex of $T$ is \emph{reached} if all edges on the path to it are open, starting with the root edge and including it (Figure~\ref{fig:tree}).
+
+\emph{Reading the costs.} We now construct the costs on $T$ from the costs on $G$. Go through the edges of $T$ in the order of their distance from the root edge, beginning with the root edge itself. Let $f=xy$ be the current edge, $y$ being the child of $x$. If $x$ is reached, and if the edge $\varphi(f)$ of $G$ has not been read before, then read it: $f$ gets the cost $W_{\varphi(f)}$. Otherwise $f$ gets a new cost, independent of everything else and with the same law. The root edge gets the cost $W_e$. Which edge of $G$ is read next is determined by the costs already found, and no edge is read twice. Hence the costs on $T$ obtained in this way are independent with the law of $d^{1/s}Z$, as required.
+
+\emph{Collisions.} We say that there is a \emph{collision} if two different reached vertices of $T$ have the same image. We claim that $m_e=m_T$ if there is no collision.
+
+If $e$ is closed, both values are zero. Suppose that $e$ is open and that there is no collision. Let $f=xy$ be an edge of $T$, $y$ a child of $x$, with $x$ reached. We show that the costs of $f$ and of $\varphi(f)$ are equal or that both are larger than $\lambda$. This is clear if $f$ has read $\varphi(f)$. Otherwise $\varphi(f)$ was read by an earlier edge $f'=x'y'$ of $T$, whose upper end $x'$ is reached (if $f'$ is the root edge, both ends are reached). Assume that $f$ or $\varphi(f)$ is open. In the first case $y$ is reached, in the second case $y'$ is reached. The ends of $f$ and $f'$ have the same two images, and at least three of these four ends are reached. So a reached end of $f$ and a reached end of $f'$ have the same image. As there is no collision, they are the same vertex $z$. The other ends of $f$ and $f'$ are then two different neighbours of $z$ with the same image, which is impossible.
+
+Consequently, for each reached vertex $x$ at distance less than $r$ from the root edge, $\varphi$ maps the open edges of $T$ at $x$ bijectively to the open edges of $G$ at $\varphi(x)$, and it preserves their costs. Since $\varphi$ is injective on the reached vertices, the open edges of $T$ connected to the root edge and those of $G$ connected to $e$ form isomorphic configurations, as far as vertices at distance less than $r$ are concerned. By Proposition~\ref{prop:rule}(3), $m_e=m_T$.
+
+\emph{Collisions are rare.} Write $|x|$ for the distance of a vertex $x$ of $T$ from the root edge. Suppose that $x\ne x'$ are reached, $\varphi(x)=\varphi(x')$ and $|x|\ge|x'|$. Then $|x|\ge1$, because the ends of the root edge have different images. Let $z=x^-$ be the parent of $x$. The edge $zx$ is not on the path to $z$, and not on the path to $x'$ either, since $|x'|\le|x|$ and $x'\ne x$. Given $z$ and $x'$ there is at most one child $x$ of $z$ with $\varphi(x)=\varphi(x')$, and the edge $zx$ is open with probability $p$, independently of whether $z$ and $x'$ are reached. Therefore
+\[
+   \PP(\text{collision})\le p\sum_{z,x'}\PP(z\text{ and }x'\text{ are reached})=p\,\E[N^2],
+\]
+where $N$ is the number of reached vertices. If the root edge is closed, then $N=0$. If it is open, then $N$ is the number of vertices, up to generation $r$, of two independent branching processes in which every vertex has a binomial number of children with parameters $d-1$ and $p$. The mean number of children is at most $\Lambda_0$. If $N_k$ is the size of generation $k$ of one of the processes, then $\E N_k\le\Lambda_0^k$ and $\E N_{k+1}^2\le\Lambda_0\,\E N_k+\Lambda_0^2\,\E N_k^2$, so the second moments are bounded in terms of $\Lambda_0$ and $r$ only. As the root edge is open with probability $p$, we get $\E[N^2]\le Cp$ and
+\begin{equation}\label{eq:collision}
+   \PP(\text{collision})\le Cp^2\le\frac C{d^2}.
+\end{equation}
+
+\emph{Conclusion.} The numbers $m_e$ and $m_T$ lie in $[0,1]$, they vanish if $W_e>\lambda$, and they are equal if there is no collision. So $|\E m_e-\tau|\le C/d^2$ and $|\E[W_em_e]-\tau'|\le\lambda C/d^2$. There are $nd$ edges, and adding these bounds gives~\eqref{eq:marginals} with $d\tau$ in place of $\alpha_d$, and with $\beta_d=d\tau'$. Since $\sum_e\E m_e\le n$, we have $d\tau\le1+C/d$. So we may replace $d\tau$ by $\alpha_d=\min\{1,d\tau\}$, at the price of an additional error $Cn/d$.
+\end{proof}
+
+We do not claim that $\alpha_d$ and $\beta_d$ converge as $d\to\infty$. This is true, and it will be shown in Section~\ref{ss:poisson}, but it is not needed for Theorem~\ref{thm:main}: it suffices that these numbers are the same for $G$ and for $K_{d,d}$.
+
+\begin{corollary}\label{cor:samedegree}
+Let $\lambda>0$. Consider a sequence of simple $d$-regular bipartite graphs $G$ on $n+n$ vertices with $d\to\infty$, and let $C_\lambda(G)$ be the value~\eqref{eq:Clambda} for $x_e=1/d$. Then
+\[
+   \frac1n\,\E\,C_\lambda(G)-\frac1d\,\E\,C_\lambda(K_{d,d})\longrightarrow0 .
+\]
+\end{corollary}
+
+\begin{proof}
+Let $\eta>0$, and let $m$ be the fractional matching of Proposition~\ref{prop:rule}. By Lemma~\ref{lem:marginals}, $\frac1n\E[Wm+\lambda(n-|m|)]$ differs from $\beta_d+\lambda(1-\alpha_d)$ by at most $(1+\lambda)C/d$. By Proposition~\ref{prop:rule}(1) and since $C_\lambda\le Wm+\lambda(n-|m|)$, it follows that $\frac1n\E\,C_\lambda(G)$ lies between $\beta_d+\lambda(1-\alpha_d)-\eta-(1+\lambda)C/d$ and $\beta_d+\lambda(1-\alpha_d)+(1+\lambda)C/d$ for all large $d$. The same holds for $K_{d,d}$, which is a simple $d$-regular bipartite graph with $d$ vertices on each side. So the difference is at most $\eta+2(1+\lambda)C/d$, and $\eta$ is arbitrary.
+\end{proof}
+
+\subsection{Concentration}
+\begin{lemma}\label{lem:conc}
+For every doubly stochastic matrix and all $\lambda,\eps>0$, $\PP(|C_\lambda-\E\,C_\lambda|\ge\eps n)\le2\e^{-2\eps^2n/\lambda^2}$.
+\end{lemma}
+
+\begin{proof}
+If the costs at one vertex of $L$ change, then $C_\lambda$ changes by at most $\lambda$: starting from an optimal matching for the old costs, remove the edge at this vertex, if there is one, and pay $\lambda$. The costs at the $n$ vertices of $L$ are independent, so the claim is the bounded differences inequality~\cite{McD89}.
+\end{proof}
+
+\subsection{A law of large numbers for all prices at once}
+For $T>0$ let $\clip_T(t)=\max(-T,\min(T,t))$, applied to each coordinate of a vector. For a map $\pi:L\cup R\to L\cup R$ let
+\[
+   \tests_\pi(T)=\bigl\{\clip_T(\grad(f\circ\pi)):f\in\R^{L\cup R}\bigr\}\subset[-T,T]^E .
+\]
+An element of this set is determined by the values of $f$ on $\im\pi$. The next lemma allows these values to be chosen after all the costs have been seen. It is stated for sequences for which the marginals of $m$ are nearly proportional to the weights, that is,
+\begin{equation}\label{eq:limitconst}
+   \sum_{e\in E}|\E m_e-\alpha x_e|=o(n)\qquad\text{for some }\alpha\in[0,1]\text{ that may depend on the index of the sequence.}
+\end{equation}
+For regular graphs with $x_e=1/d$ and $d\to\infty$ this holds by Lemma~\ref{lem:marginals}, with $\alpha=\alpha_d$. In Section~\ref{ss:poisson} we show that it holds for all diffuse sequences.
+
+\begin{lemma}\label{lem:tests}
+Let $\lambda,\eta,T,u>0$, let $m$ be the fractional matching of Proposition~\ref{prop:rule}, and consider a diffuse sequence for which~\eqref{eq:limitconst} holds. Let $k_n=o(n)$. There is $c'>0$ such that for all large $n$ and all maps $\pi$ with $|\im\pi|\le k_n$,
+\[
+   \PP\Bigl(\sup_{q\in\tests_\pi(T)}\Bigl|\sum_{e\in E}(m_e-\alpha x_e)q_e\Bigr|>un\Bigr)\le\e^{-c'n}.
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:limitconst}, replacing $\alpha x_e$ by $\E m_e$ changes the sum by at most $T\sum_e|\E m_e-\alpha x_e|=o(n)$. So we have to bound $\Sigma=\sup_q|\sum_e(m_e-\E m_e)q_e|$. By Proposition~\ref{prop:rule}(2), $\Sigma$ changes by at most $T\Delta$ if the costs at one vertex of $L$ are changed. By the bounded differences inequality it suffices to show that $\E\Sigma=o(n)$, uniformly in $\pi$.
+
+\emph{Symmetrization.} Let $W'$ be an independent copy of the costs $W$. By Jensen's inequality
+\[
+   \E\Sigma\le\E\sup_q\Bigl|\sum_e\bigl(m_e(W)-m_e(W')\bigr)q_e\Bigr| .
+\]
+For each vertex $i\in L$ independently, exchange with probability $1/2$ the costs at $i$ in $W$ and in $W'$. The joint law does not change. We now condition on the unordered data, that is, on the original pair $(W,W')$, and use only the randomness of the exchanges.
+
+Let $A\subset E$ be the set of edges that are open for $W$ or for $W'$. This set is not affected by the exchanges, and it always contains the supports of both matchings. The number of open edges is a sum of independent indicators with mean $\lambda^sn+o(n)$, so $|A|\le3\lambda^sn$ with probability tending to one.
+
+For a fixed $q$, the sum $\sum_e(m_e(W)-m_e(W'))q_e$ after the exchanges has conditional mean zero: performing in addition all $n$ exchanges changes its sign and does not affect the law of the exchanges. A single exchange changes it by at most $2T\Delta$. By the bounded differences inequality, the probability that its absolute value exceeds $\eps n$ is at most $2\exp(-\eps^2n/(2T^2\Delta^2))$.
+
+\emph{Counting patterns.} Let $\gamma>0$, and choose points $-T=t_0<t_1<\dots<t_N=T$ with consecutive differences at most $\gamma$, $N\le1+2T/\gamma$. The pattern of $f$ records, for every $e=ij\in A$ and every $l$, whether $f_{\pi(i)}-f_{\pi(j)}$ is less than, equal to or greater than $t_l$. If $f$ and $f'$ have the same pattern, the corresponding vectors $q$ and $q'$ differ by at most $\gamma$ on $A$. As $|m(W)|\le n$ and $|m(W')|\le n$, the two sums differ by at most $2\gamma n$.
+
+Patterns correspond to faces, of all dimensions, of an arrangement of at most $(N+1)|A|$ affine hyperplanes in the space $\R^{\im\pi}$. An arrangement of $h$ hyperplanes in dimension $k$ has at most
+\begin{equation}\label{eq:faces}
+   \sum_{j=0}^k2^j\binom hj
+\end{equation}
+faces. This is proved by induction on $h$. When a hyperplane is added, every old face that it cuts is replaced by three faces, one on each side and one inside the new hyperplane. The latter are different faces of the arrangement induced on the new hyperplane, which has dimension $k-1$ and at most $h-1$ members. So the numbers satisfy $\phi(h,k)\le\phi(h-1,k)+2\phi(h-1,k-1)$, and~\eqref{eq:faces} satisfies the same recursion with equality. For $k\le k_n=o(n)$ and $h=O(n)$, the logarithm of~\eqref{eq:faces} is $o(n)$.
+
+When $|A|\le3\lambda^sn$, choose one representative for each pattern. This choice depends only on $(W,W')$ and not on the exchanges. There are $\e^{o(n)}$ representatives, so by the union bound all the corresponding sums are at most $\eps n$ in absolute value, except with conditional probability $\e^{-c'n}$. Then the supremum over all $q$ is at most $(\eps+2\gamma)n$. In the exceptional cases it is at most $2Tn$. Hence $\E\Sigma\le(\eps+2\gamma+o(1))n$, where the error term depends on $\pi$ only through $k_n$. As $\eps$ and $\gamma$ are arbitrary, $\E\Sigma=o(n)$.
+\end{proof}

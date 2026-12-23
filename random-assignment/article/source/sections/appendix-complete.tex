@@ -1,0 +1,85 @@
+\section{The random assignment problem on complete graphs}\label{app:complete}
+
+We prove~\eqref{eq:parisi}, that is,
+\[
+   \E\,C(K_{n,n})=\sum_{j=1}^n\frac1{j^2}
+\]
+for independent exponential costs of mean one. The formula was conjectured by Parisi~\cite{Par98} and first proved in \cite{LW04,NPS05}; Aldous~\cite{Ald01} had proved the limit $\pi^2/6$ by a different method. We follow the short proof of W\"astlund~\cite{Was09}, whose idea is to add one row with very expensive entries and to ask how likely it is to be used. With this appendix, the proof of Theorem~\ref{thm:main} is complete in this paper.
+
+\subsection*{Nested optimal matchings}
+Let $A$ be a finite set of rows and $B$ a set of $n$ columns, with costs $w_{ab}\ge0$. For $S\subset A$ and $B'\subset B$ with $|S|\le|B'|$ let $c(S,B')$ be the least cost of a matching that covers all rows of $S$ and uses columns of $B'$. For $k\le\min(|A|,|B'|)$ let $C_k(A,B')$ be the minimum of $c(S,B')$ over all sets $S$ of $k$ rows of $A$.
+
+\begin{lemma}\label{lem:nested}
+Let $k<\min(|A|,n)$ and let $S$ be a set of $k$ rows with $c(S,B)=C_k(A,B)$. Then there is a row $a\notin S$ with $c(S\cup\{a\},B)=C_{k+1}(A,B)$.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a matching of cost $c(S,B)$ that covers $S$, and let $N$ be a matching with $k+1$ edges of cost $C_{k+1}(A,B)$. The components of the symmetric difference of $M$ and $N$ are alternating paths and cycles. As $N$ has one edge more than $M$, one of these components, $P$, contains one more edge of $N$ than of $M$. Exchange the edges of $M$ and $N$ on $P$. We get matchings $M'$ with $k+1$ edges and $N'$ with $k$ edges, and the total cost of $M'$ and $N'$ is that of $M$ and $N$. Since $N'$ costs at least $C_k(A,B)$, which is the cost of $M$, the cost of $M'$ is at most that of $N$, so it is $C_{k+1}(A,B)$. The path $P$ joins a row and a column that are not covered by $M$, so $M'$ covers $S$ and one more row.
+\end{proof}
+
+So optimal sets of rows can be found greedily. Let $S_0=\emptyset$, and let $S_{k+1}$ be obtained from $S_k$ by adding a row $a\notin S_k$ for which $c(S_k\cup\{a\},B)$ is smallest. By Lemma~\ref{lem:nested} and induction, $c(S_k,B)=C_k(A,B)$ for all $k\le\min(|A|,n)$.
+
+\subsection*{The probability that a row is chosen}
+Let the rows be independent, and let the entries of row $a$ be independent exponential variables of rate $\rho_a>0$.
+
+\begin{lemma}\label{lem:race}
+Let $k<\min(|A|,n)$. Conditionally on the rows chosen in the first $k$ steps and on their order, the next row is $a$ with probability $\rho_a/\sum_{a'}\rho_{a'}$, for each row $a$ not chosen so far, where $a'$ runs over the rows not chosen so far. Almost surely there are no ties.
+\end{lemma}
+
+\begin{proof}
+For a set $S$ of fewer than $n$ rows and a row $a\notin S$ consider the column used by $a$. This gives
+\[
+   c(S\cup\{a\},B)=c(S,B)+\min_{b\in B}\bigl(w_{ab}+\delta_S(b)\bigr),\qquad\delta_S(b)=c(S,B\setminus\{b\})-c(S,B)\ge0,
+\]
+where $\delta_S$ depends only on the rows in $S$. Suppose that the rows $a_1,\dots,a_k$ have been chosen in this order, put $S=\{a_1,\dots,a_k\}$, and fix the entries of these rows. For a row $a\notin S$ the information that it was not chosen in the first $k$ steps means that for all $j<k$ the minimum of $w_{ab}+\delta_{S_j}(b)$ over $b$ is larger than the value $v_j$ attained by $a_{j+1}$. This is the condition $w_{ab}>\theta_b$ for all $b$, where
+\[
+   \theta_b=\max\Bigl(0,\max_{j<k}\bigl(v_j-\delta_{S_j}(b)\bigr)\Bigr)
+\]
+is the same for all rows $a\notin S$. Since exponential variables have no memory, the differences $w_{ab}-\theta_b$ are, under this condition, independent exponential variables of rate $\rho_a$. Hence $D_a=\min_b(w_{ab}+\delta_S(b))$ satisfies
+\[
+   \PP(D_a>t)=\exp\bigl(-\rho_aG(t)\bigr),\qquad G(t)=\sum_{b\in B}\pos{t-\theta_b-\delta_S(b)},
+\]
+independently for the different rows $a\notin S$, with the same function $G$, which is continuous and nondecreasing. So the variables $G(D_a)$ are independent and exponential with rates $\rho_a$. Almost surely they are different, and their order is that of the $D_a$. The smallest one belongs to $a$ with probability $\rho_a/\sum_{a'}\rho_{a'}$.
+\end{proof}
+
+\subsection*{An additional row}
+Let $V(m,n,k)$ be the expected value of $C_k(A,B)$ for $m$ rows, $n$ columns and exponential costs of mean one.
+
+\begin{lemma}\label{lem:recursion}
+For $1\le k\le\min(m,n)$,
+\[
+   n\bigl(V(m,n,k)-V(m,n-1,k-1)\bigr)=\sum_{i=0}^{k-1}\frac1{m-i}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A'$ be a set of $m$ rows with entries of rate one, and add a row $0$ with entries $w_{0b}$ of rate $h>0$. Let $A=A'\cup\{0\}$. By Lemma~\ref{lem:race} the row $0$ is not among the first $k$ chosen rows with probability
+\begin{equation}\label{eq:notchosen}
+   \prod_{i=0}^{k-1}\frac{m-i}{m-i+h}.
+\end{equation}
+We compute this probability in a second way. For $b\in B$ put
+\[
+   X_b=C_k(A',B)-C_{k-1}(A',B\setminus\{b\}).
+\]
+This is nonnegative: from a matching with $k$ edges remove the edge in column $b$, or any edge if there is none. Since
+\[
+   C_k(A,B)=\min\Bigl\{C_k(A',B),\ \min_{b\in B}\bigl(w_{0b}+C_{k-1}(A',B\setminus\{b\})\bigr)\Bigr\},
+\]
+the row $0$ is chosen if $w_{0b}<X_b$ for some $b$, and it is not chosen if $w_{0b}>X_b$ for all $b$. The variables $X_b$ depend only on the rows of $A'$, so they are independent of the row $0$, and equality has probability zero. Hence the probability that row $0$ is not chosen is $\E\exp(-h\sum_bX_b)$. This equals~\eqref{eq:notchosen} for every $h>0$. Taking the derivative at $h=0$, we get
+\[
+   \E\sum_{b\in B}X_b=\sum_{i=0}^{k-1}\frac1{m-i};
+\]
+the derivative and the expectation may be exchanged by dominated convergence, since $0\le(1-\e^{-hX})/h\le X$ for $X=\sum_bX_b$, which is integrable. Finally $\E X_b=V(m,n,k)-V(m,n-1,k-1)$ for each of the $n$ columns.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:parisi}]
+Apply Lemma~\ref{lem:recursion} with $m=n$ rows, $q$ columns and $k=q$, for $q=1,\dots,n$, and add the results. Since $V(n,0,0)=0$ and $\E\,C(K_{n,n})=V(n,n,n)$, this gives, with $l=n-i$,
+\[
+   \E\,C(K_{n,n})=\sum_{q=1}^n\frac1q\sum_{i=0}^{q-1}\frac1{n-i}=\sum_{\substack{1\le q,l\le n\\q+l\ge n+1}}\frac1{ql}.
+\]
+Call this number $\Phi(n)$. When $n$ is replaced by $n+1$, the pairs $(q,l)$ with $q=n+1$ or $l=n+1$ are added to the sum, and the pairs with $q+l=n+1$ are removed. The first contribute $\frac2{n+1}\sum_{q\le n}\frac1q+\frac1{(n+1)^2}$. The second contribute
+\[
+   \sum_{q=1}^n\frac1{q(n+1-q)}=\frac1{n+1}\sum_{q=1}^n\Bigl(\frac1q+\frac1{n+1-q}\Bigr)=\frac2{n+1}\sum_{q=1}^n\frac1q .
+\]
+Hence $\Phi(n+1)-\Phi(n)=1/(n+1)^2$. As $\Phi(1)=1$, the formula follows.
+\end{proof}

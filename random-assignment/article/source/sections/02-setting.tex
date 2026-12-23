@@ -1,0 +1,50 @@
+\section{Setting}\label{sec:setting}
+
+\subsection{Weights and costs}
+Let $L$ and $R$ be the two sides, with $|L|=|R|=n$. Throughout, $x$ is a doubly stochastic matrix with rows indexed by $L$ and columns by $R$, $E$ is the set of its positive entries, and we write $e=ij$ for an edge with $i\in L$ and $j\in R$. The costs are $W_e=x_e^{-1/s}Z_e$ as in~\eqref{eq:W}, where the law of the $Z_e$ satisfies~\eqref{eq:near}. The graph with edge set $E$ has a perfect matching by Hall's theorem, and $C_\infty$ is the least cost of one.
+
+\emph{For Theorem~\ref{thm:main}, take $s=1$ and $x_e=1/d$ on the edges of $G$. Then $W_e=d\,Z_e$ and $C_\infty=d\,C(G)$.}
+
+Since the rows of $x$ sum to one, $\sum_{e\in E}x_e=n$. The number $a(x)=\frac1n\sum_ex_e^2$ lies between $1/n$ and $1$, by the Cauchy--Schwarz inequality in each row and because $x_e\le1$. We call a sequence of matrices \emph{diffuse} if $a(x)\to0$; then $n\to\infty$. For a $d$-regular graph, $a(x)=1/d$.
+
+Until Section~\ref{sec:other} we assume, when $s\ge1$, that the law of $Z$ also satisfies the tail bound~\eqref{eq:tail}. Exponential costs of mean one satisfy it with $s=c=1$, and so do uniform costs, since $1-t\le\e^{-t}$.
+
+\subsection{Conventions}
+Most statements below concern a sequence of matrices, with $s$ and the law of $Z$ fixed. We do not show the index of the sequence. The symbols $o(\cdot)$ and ``for all large $n$'' refer to this sequence. Letters such as $c'$ denote positive constants that do not depend on the index and may change from line to line. Uniformity over graphs is recovered at the end by a compactness argument, in the proof of Theorem~\ref{thm:main}.
+
+All the random objects below, such as optimal prices or a price vector that violates a given inequality, can be chosen as measurable functions of the costs, since they are described by finitely many piecewise linear inequalities. We shall not comment on this again.
+
+\subsection{Duality}
+For a vector $f\in\R^{L\cup R}$, which we call a vector of \emph{prices}, and for $g\in\R^E$, put
+\[
+   (\grad f)_{ij}=f_i-f_j,\qquad \norm g=\sum_{e\in E}x_e|g_e|,\qquad \mass(g)=\sum_{e\in E}x_e(g_e)_+ ,
+\]
+where $(t)_+=\max(t,0)$. The prices $f$ are \emph{feasible} if $(\grad f)_e\le W_e$ for all $e\in E$; we write $\grad f\le W$. Define
+\[
+   J(f)=\sum_{i\in L}f_i-\sum_{j\in R}f_j=\sum_{e\in E}x_e(\grad f)_e .
+\]
+The two expressions agree because the rows and the columns of $x$ sum to one. This identity is the main way in which regularity is used.
+
+By the Birkhoff--von Neumann theorem, every doubly stochastic matrix supported in $E$ is a convex combination of perfect matchings contained in $E$. Hence $C_\infty$ is the value of a linear program, and duality gives
+\begin{equation}\label{eq:dual}
+   C_\infty=\max_{\grad f\le W}J(f).
+\end{equation}
+If $J(f)\ge0$, then the negative part of $\grad f$ has at most the mass of its positive part, so that
+\begin{equation}\label{eq:halfnorm}
+   \norm{\grad f}\le2\,\mass(\grad f).
+\end{equation}
+Also $J(f)\le\mass(\grad f)$ for all $f$.
+
+\subsection{What we need to know about the prices}
+The comparison in Section~\ref{sec:comparison} uses only the following properties.
+
+\begin{definition}\label{def:controlled}
+A diffuse sequence has \emph{controlled prices} if there is $B<\infty$, and for each $u>0$ there is $H=H(u)<\infty$, such that with probability $1-o(1)$ every feasible $f$ with $J(f)\ge0$ satisfies
+\begin{align}
+   \norm{\grad f}&\le Bn,\label{eq:C1}\\
+   \sum_{e\in E}x_e\pos{(\grad f)_e-H}&\le un,\label{eq:C2}
+\end{align}
+and if in addition $\sup\E(C_\infty/n)^p<\infty$ for every $p<\infty$, the supremum being over the sequence. The prices are \emph{exponentially controlled} if, for each $u>0$, the exceptional probability is at most $\e^{-c'n}$ for all large $n$, with $c'>0$ depending on $u$.
+\end{definition}
+
+The first property says that the prices are not too large on average, the second that large price differences do not carry a significant part of the total.

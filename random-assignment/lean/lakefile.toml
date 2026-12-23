@@ -1,0 +1,39 @@
+name = "randomAssignment"
+version = "1.0.0"
+description = "Random assignment on regular bipartite graphs"
+keywords = ["math", "probability", "combinatorics", "random assignment", "perfect matching", "regular bipartite graph"]
+license = "Apache-2.0"
+defaultTargets = ["RandomAssignment", "Audit"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The proof.
+[[lean_lib]]
+name = "RandomAssignment"
+
+# The statements with Mathlib only, their proofs, checks of the definitions and small cases.
+[[lean_lib]]
+name = "Audit"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

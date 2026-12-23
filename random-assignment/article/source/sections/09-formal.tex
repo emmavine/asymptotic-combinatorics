@@ -1,0 +1,32 @@
+\section{Formal verification}\label{sec:formal}
+
+Theorem~\ref{thm:main}, for exponential costs, has been proved in Lean~4 (version \leanversion) with the library Mathlib (same version). The formal theorem has no hypothesis: apart from Mathlib, everything it uses is proved in the development, including the formula~\eqref{eq:parisi} for complete graphs. The development is \leanrepository.
+
+\subsection*{What the formal statements say}
+The file to read is \leanfilestatement. It imports only Mathlib. A simple bipartite graph on $n+n$ vertices is a set $E$ of pairs (left vertex, right vertex), the costs are independent with the exponential law of rate one, and $C(E)$ is the least cost of a perfect matching. There are four statements.
+{\sloppy
+\begin{itemize}
+\item \leanmain: for every $p\in[1,\infty)$ and $\eps>0$ there are $d_0$ and $c>0$ such that for all $n\ge d\ge d_0$ and every $d$-regular graph $E$ on $n+n$ vertices
+\[
+   \Bigl\lVert\frac dn\,C(E)-\frac{\pi^2}6\Bigr\rVert_p\le\eps\qquad\text{and}\qquad\PP\Bigl(\Bigl|\frac dn\,C(E)-\frac{\pi^2}6\Bigr|>\eps\Bigr)\le\e^{-cn}.
+\]
+This is Theorem~\ref{thm:main} for exponential costs.
+\item \leanconjecture: $\frac dn\,\E\,C\to\frac{\pi^2}6$ along every sequence of $d$-regular graphs with $d\to\infty$. This is Conjecture~1 of~\cite{FJ17}.
+\item \leancomplete: the formula~\eqref{eq:parisi} for all $n$.
+\item \leanring: the ring of Section~\ref{sec:example} is $d$-regular, and $\frac dn\,\E\,C\to\frac{\pi^2}6$ as $d\to\infty$, uniformly in the number of blocks.
+\end{itemize}
+\par}
+In \leanfilestatement{} the proofs are left open; they are given under the same names in \leanfilesolution. They depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The script \leanfilecheck{} builds the project and checks this. So a reader who trusts Lean and Mathlib only has to compare the statements in this one file with the text.
+
+\subsection*{Relation with the text}
+The formal proof is that of Sections~\ref{sec:prices} to~\ref{sec:comparison} and Appendix~\ref{app:complete}, in the special case $s=1$, $x_e=1/d$. In particular, the rule of Section~\ref{sec:local} and the comparison with $K_{d,d}$ were found in the course of the formalization. The passage to a Poisson branching tree in Section~\ref{ss:poisson} is not part of the formal proof; it is used for Theorems~\ref{thm:phase} and~\ref{thm:matrix} only. Some steps are done differently in Lean, because this was more convenient:
+\begin{itemize}
+\item in Lemma~\ref{lem:half}, a strictly concave function takes the place of the lexicographic rule for ties;
+\item in Lemmas~\ref{lem:tail} and~\ref{lem:tests}, the number of centres is $\theta n$ for a small constant $\theta$, instead of $o(n)$;
+\item in Lemma~\ref{lem:tests}, the patterns are counted with the Sauer--Shelah lemma instead of faces of arrangements;
+\item the duality~\eqref{eq:dual} is proved with potentials given by shortest paths;
+\item uniformity over all graphs is obtained directly, by choosing all constants before the graph, instead of the argument by contradiction.
+\end{itemize}
+
+\subsection*{What has not been formalized}
+The following results rest on the written proofs alone: Theorem~\ref{thm:main} for uniform costs; Theorems~\ref{thm:phase} and~\ref{thm:matrix}, that is, all of Sections~\ref{sec:other} and~\ref{sec:threshold} and the statements of Sections~\ref{sec:prices} to~\ref{sec:comparison} for general weights or for $s\ne1$; the explicit bounds and the description of the perfect matchings in Proposition~\ref{prop:ring}; and Corollary~\ref{cor:added}.

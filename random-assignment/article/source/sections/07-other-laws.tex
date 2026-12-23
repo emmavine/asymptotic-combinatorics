@@ -1,0 +1,272 @@
+\section{Other cost distributions}\label{sec:other}
+
+We now prove Theorem~\ref{thm:matrix} and parts (1) to~(3) of Theorem~\ref{thm:phase}. Three things remain to be done: to treat general weights, to control the prices when $s<1$, and to remove the tail bound~\eqref{eq:tail}. Theorem~\ref{thm:main} does not depend on this section.
+
+\subsection{General weights}\label{ss:poisson}
+For regular graphs we have compared $G$ with $K_{d,d}$, a graph of the same degree. For a general matrix $x$ there is no such graph, and we also want to compare complete graphs of different sizes with each other. So we have to identify the limit of the numbers $\E\,C_\lambda/n$. The rule is the same as before. Only the argument for the marginals changes: instead of a tree in which every vertex has $d-1$ children, each joined to it by an open edge with probability $p$, we use its limit, a Poisson branching tree.
+
+\begin{lemma}\label{lem:poisson}
+Let $s,\lambda,\eta>0$, and let $m$ be the fractional matching of Proposition~\ref{prop:rule}. There are constants $\alpha\in[0,1]$ and $\beta\ge0$, depending only on $s$, $\lambda$ and $\eta$, such that along every diffuse sequence, and for every law satisfying~\eqref{eq:near},
+\begin{equation}\label{eq:poisson}
+   \sum_{e\in E}|\E m_e-\alpha x_e|=o(n)\qquad\text{and}\qquad\frac1n\,\E[Wm]\longrightarrow\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first describe the limit. Let $\mathcal T$ be the random tree obtained from an edge, called the root edge, whose two ends start independent branching processes in which every vertex has a Poisson number of children with mean $\lambda^s$. One end of the root edge is called left and the other right, and the sides alternate along the tree. The edges of $\mathcal T$, including the root edge, carry independent costs with distribution function $(t/\lambda)^s$ on $[0,\lambda]$. All of them are open. Apply the rule to the part of $\mathcal T$ at distance at most $r$ from the root edge, and let $\sigma\in[0,1]$ be the expectation of the value on the root edge, and $\beta_0$ the expectation of this value times the cost of the root edge. These numbers depend only on the rule, $s$ and $\lambda$.
+
+For $e\in E$ let $\sigma_e$ be the conditional expectation of $m_e$ given that $e$ is open, and let $\beta_e$ be the conditional expectation of $W_em_e$ given that $e$ is open. The conditioning makes sense since $F(t)>0$ for all $t>0$. We show that
+\begin{equation}\label{eq:sigma}
+   \sum_{e\in E}x_e|\sigma_e-\sigma|=o(n),\qquad\sum_{e\in E}x_e|\beta_e-\beta_0|=o(n).
+\end{equation}
+
+\emph{Labels.} Let $e=ij\in E$. Attach vertices of $L\cup R$ as labels to the vertices of $\mathcal T$, as follows. The ends of the root edge get the labels $i$ and $j$. If a vertex has label $v$, then each of its children independently gets the label $w$ with probability $x_{vw}$, where $x_{vw}$ is the weight of the edge joining $v$ and $w$, in either order. Equivalently, a vertex with label $v$ has, independently for each edge $vw\in E$, a Poisson number of children labelled $w$, with mean $\lambda^sx_{vw}$. The shape of the tree and its costs are independent of the labels. So for every $e$ the expected value of the rule on the root edge of the labelled tree is exactly $\sigma$.
+
+\emph{Comparison.} Let $e$ be random, equal to a given edge with probability $x_e/n$, and condition the costs on $e$ being open. We compare the open graph around $e$, explored vertex by vertex up to distance $r$, with the labelled tree. Since $x$ is doubly stochastic, $i$ is uniform on $L$ and $j$ is uniform on $R$, and, conditionally on the shape of the tree, the label of each vertex of the tree is uniform on its side. Fix $K$ and $\rho\in(0,1)$. The two agree, vertex by vertex and with the correct labels, unless one of four things happens: the tree is large, or a large weight is met, or a label is repeated, or the number of open edges to some neighbour is not the corresponding Poisson number. We bound the probabilities one by one.
+\begin{itemize}
+\item The tree has more than $K$ vertices within distance $r$ of the root edge. This has a probability that depends only on $K$, and tends to zero as $K\to\infty$.
+\item One of the first $K$ vertices has a label $v$ with $x_{vw}>\rho$ for some $w$. For a uniform label this has probability at most $\frac1n\#\{e:x_e>\rho\}\le a(x)/\rho^2$, so the total probability is at most $K\,a(x)/\rho^2$.
+\item None of the above happens, but a child receives a label that has already appeared. For given $v$ and $w$ with $x_{vw}\le\rho$, a child labelled $w$ appears with probability at most $\lambda^s\rho$. The total probability is at most $\lambda^sK^2\rho$.
+\item None of the above happens, but the children of some explored vertex $v$ do not correspond to the open edges $vw$ that have not been examined before. The latter are independent events of probability $F(\lambda x_{vw}^{1/s})$, and the former are independent Poisson variables with mean $\lambda^sx_{vw}$. They can be coupled so that they differ with probability at most
+\[
+   \sum_{w}\Bigl(\bigl|F(\lambda x_{vw}^{1/s})-\lambda^sx_{vw}\bigr|+\lambda^{2s}x_{vw}^2\Bigr)\le\sup_{0<y\le\rho}\Bigl|\frac{F(\lambda y^{1/s})}y-\lambda^s\Bigr|+\lambda^{2s}\rho ,
+\]
+because $\sum_wx_{vw}=1$. This tends to zero as $\rho\to0$. The edges examined before join $v$ to vertices already found; for these, the children in the tree have been taken into account in the previous item, and an unexamined edge from $v$ to a vertex already found is open with probability at most $O(\rho)$, which contributes at most $O(K^2\rho)$ in total.
+\end{itemize}
+The costs can be coupled as well. Given that $e'$ is open, its cost has distribution function $F(tx_{e'}^{1/s})/F(\lambda x_{e'}^{1/s})$ for $0\le t\le\lambda$, and this converges to $(t/\lambda)^s$ uniformly in $t$ as $x_{e'}\to0$. Using the same uniform variable for both, we get costs that are uniformly close when $\rho$ is small. This applies to the root edge too.
+
+It remains to see that close costs lead to close values of the rule. For a given shape of the tree, that is, if the open edges are given, the rule consists of finitely many continuous operations, by \eqref{eq:mu}--\eqref{eq:mt}. So its value on the root edge is a continuous function of the costs in $[0,\lambda]$, and this function is uniformly continuous. There are finitely many shapes with at most $K$ vertices. Hence, for fixed $K$, the values on the two sides are close if the costs are close.
+
+Altogether, for every $\xi>0$ the probability that $m_e$ and the value on the root edge of the labelled tree differ by more than $\xi$ tends to zero when $n\to\infty$, then $\rho\to0$, then $K\to\infty$. Both values lie in $[0,1]$, and for every fixed $e$ the expectation of the second one is $\sigma$. So $|\sigma_e-\sigma|$ is at most $\xi$ plus the probability, given $e$, that they differ by more than $\xi$. Averaging over $e$ proves the first part of~\eqref{eq:sigma}. The second part follows in the same way, as the costs are bounded by $\lambda$ and close to each other.
+
+\emph{Conclusion.} We have $\E m_e=F(\lambda x_e^{1/s})\,\sigma_e$ and $\E[W_em_e]=F(\lambda x_e^{1/s})\,\beta_e$. By~\eqref{eq:open}, $\sum_e|F(\lambda x_e^{1/s})-\lambda^sx_e|=o(n)$. Together with~\eqref{eq:sigma} this gives~\eqref{eq:poisson} with $\alpha=\lambda^s\sigma$ and $\beta=\lambda^s\beta_0$. Finally $|m|\le n$ implies $\alpha\le1$.
+\end{proof}
+
+In particular~\eqref{eq:limitconst} holds for all diffuse sequences and all $\lambda,\eta>0$, so the results of Section~\ref{sec:comparison} apply to all diffuse sequences with controlled prices.
+
+\begin{corollary}\label{cor:pen}
+For each $\lambda>0$ there is a constant $b_s(\lambda)$, depending only on $s$ and $\lambda$, such that $C_\lambda/n\to b_s(\lambda)$ in every $L^p$, $p<\infty$, along every diffuse sequence and for every law satisfying~\eqref{eq:near}.
+\end{corollary}
+
+\begin{proof}
+Let $\eta>0$. As $C_\lambda\le Wm+\lambda(n-|m|)$, Proposition~\ref{prop:rule}(1) and Lemma~\ref{lem:poisson} show that all limit points of $\E\,C_\lambda/n$, along all diffuse sequences, lie in the interval of length $\eta$ with right end $\beta+\lambda(1-\alpha)$. This interval depends only on $s$, $\lambda$ and $\eta$. Letting $\eta\to0$ we see that $\E\,C_\lambda/n$ converges and that the limit is the same for all sequences and laws. Convergence in $L^p$ follows from Lemma~\ref{lem:conc}, since $0\le C_\lambda/n\le\lambda$.
+\end{proof}
+
+By~\eqref{eq:Clambda} the constants $b_s(\lambda)$ are nondecreasing in $\lambda$. Put
+\begin{equation}\label{eq:gammas}
+   \gamma_s=\lim_{\lambda\to\infty}b_s(\lambda)\in(0,\infty].
+\end{equation}
+To see that $\gamma_s>0$, take $x_{ij}=1/n$ and let every vertex of $L$ pay the smaller of $\lambda$ and its cheapest edge. This gives $\E\,C_\lambda/n\ge\int_0^\lambda(1-F(tn^{-1/s}))^n\,\dif t$, and hence $b_s(\lambda)\ge\int_0^\lambda\e^{-t^s}\dif t>0$.
+
+\begin{theorem}\label{thm:limit}
+Along every diffuse sequence with controlled prices, $C_\infty/n\to\gamma_s$ in $L^p$ for all $p<\infty$, and $\gamma_s<\infty$. If the prices are exponentially controlled, then for every $\eps>0$ there is $c_\eps>0$ such that $\PP(|C_\infty/n-\gamma_s|>\eps)\le\e^{-c_\eps n}$ for all large $n$. Moreover $\gamma_1=\pi^2/6$.
+\end{theorem}
+
+\begin{proof}
+Since $C_\lambda\le C_\infty$, we have $b_s(\lambda)\le\limsup\E\,C_\infty/n<\infty$ for all $\lambda$, so $\gamma_s<\infty$. Let $0<u<1$, and choose $\lambda$ so large that Corollary~\ref{cor:close} applies and $b_s(\lambda)\ge\gamma_s-u$. By Corollary~\ref{cor:pen}, $|\E\,C_\lambda/n-\gamma_s|\le2u$ for all large $n$. So $|C_\infty/n-\gamma_s|\le8u$ outside the exceptional event of Corollary~\ref{cor:close}. This proves convergence in probability, with exponentially small probabilities of deviation if the prices are exponentially controlled. All moments of $C_\infty/n$ are bounded, so convergence holds in every $L^p$.
+
+For the last statement take $x_{ij}=1/n$ and exponential costs of mean one. Then $C_\infty/n=C(K_{n,n})$, and the prices are controlled by Proposition~\ref{prop:controlled}. By~\eqref{eq:parisi}, $\gamma_1=\lim H_2(n)=\pi^2/6$.
+\end{proof}
+
+\begin{remark}\label{rem:uniform}
+The argument by contradiction in the proof of Theorem~\ref{thm:main} makes Theorem~\ref{thm:limit} uniform. For $s\ge1$ and a law satisfying~\eqref{eq:near} and~\eqref{eq:tail}, for every $\eps>0$ there are $a_0,c>0$ such that $\PP(|C_\infty/n-\gamma_s|>\eps)\le\e^{-cn}$ for every doubly stochastic matrix with $a(x)\le a_0$.
+\end{remark}
+
+\subsection{\texorpdfstring{Prices for $s<1$}{Prices for s<1}}\label{ss:small}
+In this subsection $0<s<1$, the law of $Z$ satisfies~\eqref{eq:near} and~\eqref{eq:tail}, and there is a constant $T_0$ with $Z\le T_0$. We write $\delta=\delta(x)$, $m_*=m_*(x)$ and $U=\delta\,m_*^{-(1-s)/s}$ as in Theorem~\ref{thm:matrix}. The variables $Y_e$ are as in~\eqref{eq:Y}.
+
+For $s<1$ a given average price difference can be produced by a few very large differences, and these are less unlikely than before. We therefore bound separately the weight of the edges with price difference of order $t$, for each dyadic value of $t$. The analogue of Lemma~\ref{lem:net} uses the truncated mass
+\[
+   \mass_T(g)=\sum_{e\in E}x_e\min\bigl(T,(g_e)_+\bigr).
+\]
+
+\begin{lemma}\label{lem:netsmall}
+Let $0<s<1$ and $0<T<\infty$. Let $D\subset\R^E$ be a deterministic compact polytope of affine dimension at most $k$ and of diameter at most $2Bn$ in the norm $\norm\cdot$. Then for all $u>0$
+\[
+   \PP\bigl(\text{there is }g\in D\text{ with }g\le Y\text{ and }\mass_T(g)\ge un\bigr)
+   \le\Bigl[2\Bigl(1+\frac{8B}u\Bigr)\Bigr]^k\exp\Bigl(-\frac{cn}4\,u\,T^{s-1}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We follow the proof of Lemma~\ref{lem:net}, with the same net. For a point $b$ of the net use the concave function $\Phi_b(g)=\sum_{e:\,b_e>0}x_e\min(T,g_e)$. Again $\Phi_b\le\mass_T$. For $b_e>0$ the difference $\min(T,(g_e)_+)-\min(T,g_e)$ equals $(g_e)_-$, and therefore $\mass_T(g)-\Phi_b(g)\le\norm{g-b}$ as before. If the event occurs, then for some $b$ the maximizer $g^*$ of $\Phi_b$ on $D\cap\{g\le Y\}$ satisfies $\mass_T(g^*)\ge un/2$. Since $y^s\ge T^{s-1}\min(T,y)$ for $y\ge0$, we get $\sum_ex_e\pos{g_e^*}^s\ge T^{s-1}un/2$. Apply Lemma~\ref{lem:half} with $z=T^{s-1}un/2$ and add over the net.
+\end{proof}
+
+We also need a new choice of the centres. For a $d$-regular graph Lemma~\ref{lem:stars} gives about $nd^{-1/2}$ centres. This is too many here: the largest possible differences are of order $T=d^{1/s}$, and for these the exponent in Lemma~\ref{lem:netsmall} is only of order $n\,u\,d^{1-1/s}$, which is not much more than $n/d$ if $s$ is close to $1/2$. We therefore need a map with only $O(n\delta)$ values, that is, $O(n/d)$ for a $d$-regular graph.
+
+If we mark the vertices with probability $4\delta$, a small but fixed proportion of the vertices has no marked neighbour. We could mark again for these vertices, and so on. But a mark made in a late round serves only the few vertices that are still waiting, and too many centres would be created. The remedy is to accept a marked vertex $y$ of round $t$ as a centre only if a good part of its neighbours, measured by weight, was still waiting in round $t$. There are few such vertices. If $y$ is not accepted, then most of its neighbours were served earlier, and we pass on to one of them (Figure~\ref{fig:walk}).
+
+This random map is used in this subsection only. It need not fix its image.
+
+\begin{lemma}\label{lem:renew}
+There is an absolute constant $C$ and, for every $x$, a random map $\pi:L\cup R\to L\cup R$ independent of the costs, such that
+\begin{equation}\label{eq:renew}
+   \E|\im\pi|\le Cn\delta\qquad\text{and}\qquad\E\sum_v|f_v-f_{\pi(v)}|\le C\norm{\grad f}\ \text{ for every fixed }f.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\delta\ge1/4$, let $\pi$ be the identity. Let $\delta<1/4$, and write $x_{vw}$ for the weight of the edge joining $v$ and $w$, in either order.
+
+\emph{Construction.} Consider independent rounds $t=1,2,\dots$ In each round every vertex is marked with probability $4\delta$, independently. In addition, for every ordered pair $(v,w)$ of neighbours toss a coin that succeeds with probability $x_{vw}/\delta$, all coins and marks being independent. We say that $v$ \emph{sees} $w$ in this round if $w$ is marked and the coin of $(v,w)$ succeeds; this has probability $4x_{vw}$. Let $\tau_v$ be the first round in which $v$ sees some neighbour, and let $y_v$ be such a neighbour, selected by a fixed rule. In each round $v$ sees nobody with probability $\prod_w(1-4x_{vw})\le\e^{-4}$. Put $a=\e^{-4}$ and $S_t=\{v:\tau_v\ge t\}$. Then $\PP(v\in S_t)\le a^{t-1}$.
+
+Now define a walk started at $v$. Let $t=\tau_v$ and go to $y_v$. If $\sum_{w\in S_t}x_{y_vw}\ge1/2$, stop there. Otherwise the neighbours of $y_v$ outside $S_t$ have total weight more than $1/2$; go to one of them, $w$, chosen with probability proportional to $x_{y_vw}$ and independently of the past, and continue from $w$ by the same rule. Since $\tau_w<t$, the walk stops. Let $\pi(v)$ be the vertex where it stops.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=.62cm,font=\small,>=Latex,
+  dot/.style={circle,fill=black,inner sep=1.3pt},
+  centre/.style={circle,draw=blue!60!black,fill=blue!15,inner sep=2.2pt},
+  see/.style={->,blue!60!black,line width=.9pt},
+  pass/.style={->,dashed,black!70,line width=.7pt}]
+\foreach \y/\t in {3/{t_0},2/{t_1},1/{t_2}}
+  \draw[black!20] (-.6,\y)--(6.1,\y) node[right,black] {round $\t$};
+\node[dot,label=above:{$v_0$}] (v0) at (0,3) {};
+\node[centre,label=above:{$y_0$}] (y0) at (1.3,3) {};
+\node[dot,label=above:{$v_1$}] (v1) at (2.1,2) {};
+\node[centre,label=above:{$y_1$}] (y1) at (3.4,2) {};
+\node[dot,label=above:{$v_2$}] (v2) at (4.2,1) {};
+\node[centre,label=above:{$y_2=\pi(v_0)$}] (y2) at (5.4,1) {};
+\draw[see] (v0)--(y0);
+\draw[see] (v1)--(y1);
+\draw[see] (v2)--(y2);
+\draw[pass] (y0)--(v1);
+\draw[pass] (y1)--(v2);
+\end{tikzpicture}
+\caption{A walk that stops at $y_2$. The vertex $v_l$ first sees a marked neighbour, $y_l$, in round $t_l$ (solid arrows). At $y_0$ and $y_1$ most of the weight leads to vertices that saw a marked neighbour in an earlier round, and the walk goes on to one of them (dashed arrows).}\label{fig:walk}
+\end{figure}
+
+\emph{Number of centres.} If the walk stops at $y$ after a visit to a vertex $w$ with $\tau_w=t$, then $y$ is marked in round $t$ and has weight at least $1/2$ into $S_t$. At most $2|S_t|$ vertices $y$ have the latter property, and the marks of round $t$ are independent of $S_t$. Hence
+\[
+   \E|\im\pi|\le\sum_{t\ge1}4\delta\cdot2\,\E|S_t|\le\sum_{t\ge1}16\,\delta n\,a^{t-1}=\frac{16\,\delta n}{1-a}.
+\]
+
+\emph{Cost.} Let $v_0,y_0,v_1,y_1,\dots,v_j,y_j$ be a possible beginning of a walk, and let $t_0>t_1>\dots>t_j\ge1$. We claim that the probability that the walk from $v_0$ begins in this way, with $\tau_{v_l}=t_l$ for all $l$, is at most
+\begin{equation}\label{eq:prefix}
+   a^{t_0-1}\prod_{l=0}^j(4x_{v_ly_l})\prod_{l=0}^{j-1}(2x_{y_lv_{l+1}}).
+\end{equation}
+We may assume that the $v_l$ are different, since otherwise the event is empty. The event requires that $v_0$ sees nobody before round $t_0$, that $v_l$ sees $y_l$ in round $t_l$ for each $l$, and that the choices of the $v_{l+1}$ are made as prescribed. The rounds are independent. In round $t_0$, $v_0$ sees $y_0$ with probability $4x_{v_0y_0}$. In a round $t_l$ with $l\ge1$, the probability that $v_l$ sees $y_l$ while $v_0$ sees nobody is at most $a\cdot4x_{v_ly_l}$. Indeed, given that $v_0$ sees nobody, the conditional probability that $y_l$ is marked is at most $4\delta$, because the sightings of $v_0$ at its different neighbours are independent, and the coin of $(v_l,y_l)$ is independent of all this as $v_l\ne v_0$. In the other rounds before $t_0$, $v_0$ sees nobody with probability at most $a$. Finally, a choice of $v_{l+1}$ has conditional probability at most $2x_{y_lv_{l+1}}$. This proves~\eqref{eq:prefix}. If the walk goes on from $y_j$ to a given $v_{j+1}$, we may multiply the bound by $2x_{y_jv_{j+1}}$.
+
+Sum over the times. We have $\sum a^{t_0-1}=\sum_{t_0}\binom{t_0-1}ja^{t_0-1}=a^j/(1-a)^{j+1}$. Next sum the products of the weights over all walks of a given length and all starting points, multiplied by $|f_v-f_w|$ for the last step $vw$. As the weights at each vertex add up to one, this gives $\sum_v\sum_wx_{vw}|f_v-f_w|=2\norm{\grad f}$. So the expected contribution of the steps $v_jy_j$ and $y_jv_{j+1}$ to $\sum_v|f_v-f_{\pi(v)}|$ is at most a constant times $(8a/(1-a))^j\norm{\grad f}$. Since $8a/(1-a)<1$, the sum over $j$ converges.
+\end{proof}
+
+The next lemma bounds the weight of the edges with price difference at least $t$. As in Lemma~\ref{lem:tail} we round the changes $f_v-f_{\pi(v)}$, now to multiples of $t/8$, and apply the bound for a subspace. Three quantities have to be compared: the logarithm of the number of rounding vectors, which is of order $n\frac Bt\log(\e+t/B)$; the dimension $O(n\delta)$, up to a logarithm; and the exponent in Lemma~\ref{lem:netsmall}, which is of order $n\,u\,t^{s-1}$ for the mass $un$. The number $u_t$ below is chosen so that the third quantity dominates the other two; its two summands correspond to the first and to the second quantity.
+
+\begin{lemma}\label{lem:levels}
+There are positive constants $A,c_1,C_1$, depending only on $c$ and $s$, with the following property. Let $B>0$, $t\ge B/8$ and $v_t=\delta t^{1-s}$, and suppose $v_t\le B$. Put
+\begin{equation}\label{eq:ut}
+   u_t=A\Bigl(Bt^{-s}\log\bigl(\e+t/B\bigr)+\sqrt{Bv_t}\Bigr).
+\end{equation}
+Then, except with probability at most $C_1\exp\bigl(-c_1n\delta\sqrt{B/v_t}\bigr)$, all $f$ with $\grad f\le W$ and $\norm{\grad f}\le2Bn$ satisfy
+\begin{equation}\label{eq:cross}
+   t\sum_{e:\,(\grad f)_e\ge t}x_e\le u_tn .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $f$ be fixed with $\norm{\grad f}\le2Bn$. By Lemma~\ref{lem:renew} and Markov's inequality there is an absolute constant $C_2$ such that, with probability at least $1/2$, the random map satisfies
+\begin{equation}\label{eq:goodsmall}
+   |\im\pi|\le C_2n\delta\qquad\text{and}\qquad\sum_v|f_v-f_{\pi(v)}|\le C_2Bn .
+\end{equation}
+As in Lemma~\ref{lem:tail}, it is enough to fix a map $\pi$ with $|\im\pi|\le C_2n\delta$, to bound the probability that~\eqref{eq:cross} fails for some $f$ that satisfies the second condition in~\eqref{eq:goodsmall}, and to multiply the bound by two at the end.
+
+Let $h=t/8$ and round $f_v-f_{\pi(v)}$ towards zero to a multiple $h\nu_v$ of $h$. Then $\sum_v|\nu_v|\le8C_2Bn/t$. As $t/B\ge1/8$, the count in the proof of Lemma~\ref{lem:tail} shows that the number of possible vectors $\nu$ is at most
+\[
+   \exp\bigl(C_3n(B/t)\log(\e+t/B)\bigr)
+\]
+with an absolute constant $C_3$. For fixed $\nu$ put $g'=\grad(f\circ\pi+h\nu)-2h\ind$. Then $\grad f-\frac t2\ind\le g'\le\grad f$. Since the rounding is towards zero, the numbers $f_v-f_{\pi(v)}-h\nu_v$ are bounded by $|f_v-f_{\pi(v)}|$, and since the weights at each vertex add up to one,
+\[
+   \norm{g'+2h\ind}\le\norm{\grad f}+\sum_v|f_v-f_{\pi(v)}|\le(2+C_2)Bn .
+\]
+So $g'$ lies in the intersection of an affine subspace of dimension at most $C_2n\delta$, depending only on $\pi$ and $\nu$, with a ball of radius $(2+C_2)Bn$ centred at $-2h\ind$. The diameter of this polytope is at most a constant times $Bn$, even if $t$ is much larger than $B$.
+
+If~\eqref{eq:cross} fails for $f$, then $g'_e\ge t/2$ on the edges with $(\grad f)_e\ge t$, and so $\mass_t(g')>u_tn/2$. If also $\grad f\le W$, then $g'\le Y$. By Lemma~\ref{lem:netsmall} with $T=t$ and $u=u_t/2$, after summation over $\nu$, the probability of this is at most the exponential of
+\[
+   C_3n\frac Bt\log\Bigl(\e+\frac tB\Bigr)+C_4n\delta\log\Bigl(2+\frac{C_4B}{u_t}\Bigr)-\frac c8\,n\,u_t\,t^{s-1},
+\]
+where $C_4$ is absolute. The first summand in~\eqref{eq:ut} contributes $-\frac{cA}8n\frac Bt\log(\e+t/B)$ to the last term, which absorbs the first term if $A$ is large. For the second summand, note that $t^{s-1}=\delta/v_t$, so that it contributes $-\frac{cA}8n\delta\sqrt{B/v_t}$. If $A\ge1$, then $B/u_t\le\sqrt{B/v_t}$, and as $B/v_t\ge1$ we have $\log(2+C_4\sqrt{B/v_t})\le C_5\sqrt{B/v_t}$. So for large $A$ the second term is absorbed as well, and what is left is at most $-c_1n\delta\sqrt{B/v_t}$.
+\end{proof}
+
+We now add these bounds over dyadic values of $t$. Up to a constant factor, the mass of $\grad f$ is at most $n\sum_tu_t$ plus the contribution of the small differences. Both parts of $u_t$ give geometric sums. The first is dominated by the smallest $t$, of order $B$; it is of order $B^{1-s}$, which is small compared with $B$. The second is dominated by the largest possible $t$, and this is where the quantity $U$ comes from.
+
+\begin{proposition}\label{prop:small}
+Let $S=1$ if $x_{ij}=1/n$ for all $i,j$, and $S=1+U$ otherwise. There are constants $C_6,c_3>0$, depending only on $c$, $s$ and $T_0$, such that for all $B\ge C_6S$
+\begin{equation}\label{eq:masssmall}
+   \PP\bigl(\text{there is }f\text{ with }\grad f\le W,\ J(f)\ge0,\ \mass(\grad f)\ge Bn\bigr)\le C_6\exp\bigl(-c_3(B/S)^{s/2}\bigr).
+\end{equation}
+In particular, all moments of $C_\infty/(Sn)$ are bounded by constants depending only on $c$, $s$, $T_0$ and the order of the moment. Every sequence with $U\to0$ is diffuse and has controlled prices, and so does the sequence $x_{ij}=1/n$, $n\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Suppose that there is a vector $f$ as in~\eqref{eq:masssmall}. Scaling it down as in Lemma~\ref{lem:exp} we may assume $\mass(\grad f)=Bn$, hence $\norm{\grad f}\le2Bn$.
+
+\emph{A bound for all differences.} Every difference $(\grad f)_e$ is at most
+\[
+   T=T_0m_*^{-1/s},
+\]
+since $W_e\le T$. For the constant matrix $x_{ij}=1/n$ we use instead $T=6Bn$. This is justified as follows. For $i\in L$ and $j\in R$ average the identity $f_i-f_j=(f_i-f_{j'})+(f_{j'}-f_{i'})+(f_{i'}-f_j)$ over all $i'\in L$, $j'\in R$. The averages of the first and of the last term are at most $\norm{\grad f}$ in absolute value, and that of the middle term is at most $\norm{\grad f}/n$. The sum is at most $3\norm{\grad f}\le6Bn$.
+
+\emph{Summation over levels.} Put $v_*=\delta T^{1-s}$. In general $v_*=T_0^{1-s}U$. For the constant matrix with $T=6Bn$ we have $v_*=(6B)^{1-s}n^{-s}$. In both cases $v_*\le B$ if $B\ge C_6S$ and $C_6$ is large. Let $t$ run through the values $2^lB/8\le T$, $l\ge0$. If there is no such value, then $\mass(\grad f)\le Bn/8$, which is impossible. Otherwise~\eqref{eq:ut} gives
+\begin{equation}\label{eq:sumut}
+   \sum_tu_t\le C_sA\bigl(B^{1-s}+\sqrt{Bv_*}\bigr),
+\end{equation}
+because the first summands are at most a constant times $B^{1-s}(l+1)2^{-ls}$, and the second summands form a geometric progression that increases with $t$, with largest term at most $\sqrt{Bv_*}$. If~\eqref{eq:cross} holds for all these $t$, then, distinguishing the edges with $(\grad f)_e<B/8$ and those with $t\le(\grad f)_e<2t$,
+\[
+   \mass(\grad f)\le n\Bigl(\frac B8+2\sum_tu_t\Bigr).
+\]
+By~\eqref{eq:sumut} the right side is less than $Bn$ if $B\ge C_6S$ and $C_6$ is large. This is a contradiction. So~\eqref{eq:cross} fails for some $t$. By Lemma~\ref{lem:levels} the probability of this is at most
+\begin{equation}\label{eq:failsum}
+   \sum_tC_1\exp\bigl(-c_1n\delta\sqrt{B/v_t}\bigr)\le C_7\exp\bigl(-c_4n\delta\sqrt{B/v_*}\bigr),
+\end{equation}
+because the exponents grow geometrically when $t$ decreases, with ratio $2^{(1-s)/2}$, and $n\delta\ge1$ and $B/v_*\ge1$.
+
+In general $v_*\le T_0^{1-s}S$, so $n\delta\sqrt{B/v_*}$ is at least a constant times $(B/S)^{1/2}\ge(B/S)^{s/2}$. For the constant matrix $\sqrt{B/v_*}=\sqrt{6^{s-1}B^sn^s}$ is at least a constant times $B^{s/2}$. This proves~\eqref{eq:masssmall}. As $C_\infty\le\mass(\grad f)$ for an optimal $f$, the moments of $C_\infty/(Sn)$ are bounded.
+
+\emph{Controlled prices.} We have $m_*\le1$, so $a(x)\le\delta\le U$, and a sequence with $U\to0$ is diffuse. For such a sequence, and for the constant matrices, $S$ is bounded, and $v_*\to0$ for every fixed $B$. Take $B_0$ large and fixed. By~\eqref{eq:failsum}, with $n\delta\ge1$, the probability in~\eqref{eq:masssmall} tends to zero for $B=B_0$. So~\eqref{eq:C1} holds with the constant $2B_0$. To prove~\eqref{eq:C2}, let $B=2B_0$, let $H\ge B$, and use the levels $t=2^lH\le T$, with the same $T$ as before. If~\eqref{eq:cross} holds for all these $t$, then
+\[
+   \sum_ex_e\pos{(\grad f)_e-H}\le2n\sum_tu_t\le C_sA\,n\Bigl(BH^{-s}\log\bigl(\e+H/B\bigr)+\sqrt{Bv_*}\Bigr)
+\]
+with a new constant $C_s$. The first term is at most $un/2$ if $H$ is large, and the second tends to zero after division by $n$. The exceptional probability is again bounded as in~\eqref{eq:failsum} and tends to zero.
+\end{proof}
+
+\subsection{General distributions and proofs of the theorems}
+Until now we have assumed~\eqref{eq:tail}, and bounded support if $s<1$. We remove these assumptions by truncating the variables $Z_e$.
+
+Fix $t>0$. Let $C^{(t)}$ be the least cost of a perfect matching when every $Z_e$ is replaced by $\min(Z_e,t)$. The truncated law still satisfies~\eqref{eq:near}, with the same $s$, and it satisfies~\eqref{eq:tail} for some $c>0$. To see the latter, choose $y_0\in(0,t)$ with $F(y)\ge y^s/2$ for $y\le y_0$; then $1-F(y)\le\e^{-y^s/2}$ for $y\le y_0$, and for $y_0<y<t$ we have $1-F(y)\le1-F(y_0)<1$, which is at most $\e^{-ct^s}\le\e^{-cy^s}$ if $c$ is small. The same applies to the truncation at $t/2$.
+
+\begin{lemma}\label{lem:truncation}
+Let $1\le p<\infty$ and $\E Z^p<\infty$. Put $K_t=\bigl(\E[(Z-t)_+^p\mid Z\ge t]\bigr)^{1/p}$ if $\PP(Z\ge t)>0$, and $K_t=0$ otherwise. Then
+\begin{equation}\label{eq:truncation}
+   0\le C_\infty-C^{(t)}\qquad\text{and}\qquad\Lp{C_\infty-C^{(t)}}\le\frac{2K_t}t\,\Lp{C^{(t)}-C^{(t/2)}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first inequality is clear. Let $M_t$ be an optimal perfect matching for the costs truncated at $t$, chosen as a function of the truncated costs. Use it for the costs truncated at $t/2$. Each edge of $M_t$ with $Z_e\ge t$ then costs $\frac t2x_e^{-1/s}$ less than before, and the other edges do not cost more. Hence
+\[
+   \sum_{e\in M_t,\,Z_e\ge t}x_e^{-1/s}\le\frac2t\bigl(C^{(t)}-C^{(t/2)}\bigr).
+\]
+On the other hand, for the original costs $M_t$ costs $\sum_{e\in M_t,\,Z_e\ge t}x_e^{-1/s}(Z_e-t)$ more than $C^{(t)}$. Conditionally on the truncated costs, the variables $Z_e$ with $\min(Z_e,t)=t$ are independent and have the law of $Z$ given $Z\ge t$. By the triangle inequality for the conditional $L^p$ norm,
+\[
+   \bigl(\E\bigl[(C_\infty-C^{(t)})^p\mid\text{truncated costs}\bigr]\bigr)^{1/p}\le K_t\sum_{e\in M_t,\,Z_e\ge t}x_e^{-1/s}\le\frac{2K_t}t\bigl(C^{(t)}-C^{(t/2)}\bigr).
+\]
+Take the $L^p$ norm of both sides.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matrix} and of Theorem~\ref{thm:phase}(1)--(3)]
+Let the law of $Z$ satisfy~\eqref{eq:near} and $\E Z^p<\infty$. Fix $t>0$, say $t=1$.
+
+\emph{Convergence.} Consider a sequence of one of the following three kinds: $s\ge1$ and $a(x)\to0$; or $s<1$ and $U\to0$; or $x_{ij}=1/n$ and $s$ arbitrary. The sequence is diffuse. For the laws truncated at $t$ and at $t/2$ it has controlled prices, by Proposition~\ref{prop:controlled} if $s\ge1$ and by Proposition~\ref{prop:small} if $s<1$. By Theorem~\ref{thm:limit}, $C^{(t)}/n$ and $C^{(t/2)}/n$ both tend to $\gamma_s$ in $L^p$. This also shows that $\gamma_s$ is finite for every $s>0$. By~\eqref{eq:truncation}, $C_\infty/n\to\gamma_s$ in $L^p$. We have thus proved the convergence statements in Theorem~\ref{thm:matrix}. The exponential bound in Theorem~\ref{thm:matrix}(1) is part of Theorem~\ref{thm:limit}, by Proposition~\ref{prop:controlled}.
+
+With $x_e=1/d$ on the edges of a $d$-regular graph we have $C_\infty/n=Y_G$, $a(x)=1/d$ and, for $s<1$, $U=\frac1d\,d^{(1-s)/s}=d^{1/s-2}$. This tends to zero as $d\to\infty$ if $s>1/2$. So Theorem~\ref{thm:phase}(2) follows, and the case $x_{ij}=1/n$ is Theorem~\ref{thm:phase}(1). The value of $\gamma_1$ is given in Theorem~\ref{thm:limit}.
+
+\emph{Upper bounds.} By~\eqref{eq:truncation} and $0\le C^{(t/2)}\le C^{(t)}$ we have
+\[
+   \Lp{C_\infty}\le\Bigl(1+\frac{2K_t}t\Bigr)\Lp{C^{(t)}} .
+\]
+If $s<1$, then $\Lp{C^{(t)}/n}\le K(1+U)$ by Proposition~\ref{prop:small}, for every doubly stochastic matrix. This proves the bound in Theorem~\ref{thm:matrix}(2) and, with $U=d^{1/s-2}$, the one in Theorem~\ref{thm:phase}(3). If $s\ge1$, then $\Lp{C^{(t)}/n}$ is bounded by Lemma~\ref{lem:exp}, which applies to every doubly stochastic matrix, without any condition on $a(x)$. This proves Theorem~\ref{thm:phase}(3) for $s\ge1$, for all $d\ge1$.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:added} extends to all laws with $s>1/2$ and $\E Z^p<\infty$, with the scale $d^{1/s}/n$ and the limit $\gamma_s$. In the proof an added edge now has multiplied cost at most $\lambda$ with probability $F(\lambda d^{-1/s})=O(1/d)$, so that again $\E N_\lambda=o(n)$. By Corollary~\ref{cor:pen}, $C_\lambda/n\to b_s(\lambda)$ in probability for every law satisfying~\eqref{eq:near}, and $b_s(\lambda)$ is close to $\gamma_s$ if $\lambda$ is large.
+\end{remark}

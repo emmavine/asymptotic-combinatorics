@@ -1,0 +1,140 @@
+\section{Bounds for the dual prices}\label{sec:prices}
+
+In this section $s\ge1$ and~\eqref{eq:tail} holds. We prove the following statement.
+
+\begin{proposition}\label{prop:controlled}
+Let $s\ge1$, and let the law of $Z$ satisfy~\eqref{eq:near} and~\eqref{eq:tail}. Then every diffuse sequence has exponentially controlled prices.
+\end{proposition}
+
+The bound~\eqref{eq:tail} gives $\PP(W_e>t)\le\exp(-cx_et^s)$. By coupling quantiles we can find independent random variables $Y_e$, $e\in E$, with
+\begin{equation}\label{eq:Y}
+   W_e\le Y_e\quad\text{and}\quad\PP(Y_e>t)=\exp(-c\,x_et^s)\qquad(t\ge0).
+\end{equation}
+If $\grad f\le W$ then $\grad f\le Y$. We show that $Y$ does not allow large prices.
+
+\subsection{Few constraints are active}
+A maximum of a concave function under many random constraints is determined by a few of them, at most as many as the dimension. Lemma~\ref{lem:half} exploits this in the following way: split the random constraints into two independent halves; with a probability that is exponentially small only in the dimension, the first half alone determines the maximum, and then the second half is an independent test that the maximum has to pass. The same principle appears in the theory of random convex programs~\cite{CG08}.
+
+\begin{lemma}\label{lem:half}
+Let $s>0$, and let $Y$ be as in~\eqref{eq:Y}. Let $D\subset\R^E$ be a deterministic compact polytope of affine dimension at most $k$. Fix a continuous concave function $\Phi$ on $D$. When $D\cap\{g\le Y\}$ is nonempty, let $g^*$ be the point at which $\Phi$ attains its maximum on this set, ties being broken lexicographically. Then for all $z>0$
+\[
+   \PP\Bigl(g^*\text{ exists and }\sum_{e\in E}x_e\pos{g^*_e}^s\ge z\Bigr)\le2^k\e^{-cz/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $Y_e=\min(Y'_e,Y''_e)$, where all $Y'_e$ and $Y''_e$ are independent with $\PP(Y'_e>t)=\PP(Y''_e>t)=\exp(-cx_et^s/2)$. Almost surely $Y'_e\ne Y''_e$ for all $e$. Conditionally on $Y$, the events $\{Y_e=Y'_e\}$ are independent and have probability $1/2$.
+
+Almost surely, at most $k$ of the equalities $g_e=Y_e$ can hold at the same point $g$ of the affine hull of $D$. Indeed, for any $k+1$ coordinates, the projection of the affine hull onto these coordinates has dimension at most $k$, and the corresponding $k+1$ variables $Y_e$ have a joint density.
+
+Let $I$ be the set of $e$ with $g^*_e=Y_e$. It is a function of $Y$ and has at most $k$ elements, so conditionally on $Y$ the event $\mathcal A=\{Y_e=Y'_e\text{ for all }e\in I\}$ has probability at least $2^{-k}$. We claim that on $\mathcal A$ the point $g^*$ is also the maximizer of $\Phi$ on $D\cap\{g\le Y'\}$, with the same rule for ties. Suppose that this set contains a better point $g'$, either because $\Phi(g')>\Phi(g^*)$ or because $\Phi(g')=\Phi(g^*)$ and $g'$ comes first in the lexicographic rule. For small $\theta>0$ consider $g_\theta=g^*+\theta(g'-g^*)$. If $e\in I$, then $g^*_e$ and $g'_e$ are both at most $Y'_e=Y_e$. If $e\notin I$, then $g^*_e<Y_e$. Hence $g_\theta\le Y$ for small $\theta$. By concavity $\Phi(g_\theta)\ge(1-\theta)\Phi(g^*)+\theta\Phi(g')$, so $g_\theta$ is a better point than $g^*$ in $D\cap\{g\le Y\}$. This is a contradiction.
+
+Let $g^{**}$ be the maximizer for the constraints $g\le Y'$. It depends only on $Y'$. On $\mathcal A$ we have $g^{**}=g^*\le Y''$. Therefore
+\begin{align*}
+ 2^{-k}\,\PP\Bigl(g^*\text{ exists},\ \sum_ex_e\pos{g^*_e}^s\ge z\Bigr)
+ &\le\PP\Bigl(g^{**}\text{ exists},\ \sum_ex_e\pos{g^{**}_e}^s\ge z,\ g^{**}\le Y''\Bigr)\\
+ &\le\e^{-cz/2},
+\end{align*}
+because conditionally on $Y'$ the probability of $g^{**}\le Y''$ is $\exp\bigl(-\frac c2\sum_ex_e\pos{g^{**}_e}^s\bigr)$.
+\end{proof}
+
+\begin{lemma}\label{lem:net}
+Let $s\ge1$. Let $D\subset\R^E$ be a deterministic compact polytope of affine dimension at most $k$ and of diameter at most $2Bn$ in the norm $\norm\cdot$. Then for all $u>0$
+\[
+   \PP\bigl(\text{there is }g\in D\text{ with }g\le Y\text{ and }\mass(g)\ge un\bigr)
+   \le\Bigl[2\Bigl(1+\frac{8B}u\Bigr)\Bigr]^k\exp\Bigl(-\frac{cn}2\Bigl(\frac u2\Bigr)^s\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that $D$ is nonempty. Choose a maximal subset of $D$ whose points have mutual distances at least $un/2$. The open balls of radius $un/4$ around these points, taken in the affine hull of $D$, are disjoint and contained in a ball of radius $2Bn+un/4$. Comparing volumes, we see that there are at most $(1+8B/u)^k$ points, and every $g\in D$ is at distance at most $un/2$ from one of them.
+
+For each point $b$ of the net consider the linear function $\Phi_b(g)=\sum_{e:\,b_e>0}x_eg_e$. Clearly $\Phi_b\le\mass$. Moreover
+\[
+   \mass(g)-\Phi_b(g)=\sum_{e:\,b_e>0}x_e(g_e)_-+\sum_{e:\,b_e\le0}x_e(g_e)_+\le\norm{g-b},
+\]
+because $|g_e|\le|g_e-b_e|$ for every nonzero term on the left. Here $(t)_-=(-t)_+$.
+
+Suppose that $g\in D$ satisfies $g\le Y$ and $\mass(g)\ge un$. Choose $b$ with $\norm{g-b}\le un/2$. Then $\Phi_b(g)\ge un/2$, so the maximizer $g^*$ of $\Phi_b$ on $D\cap\{g\le Y\}$ satisfies $\mass(g^*)\ge\Phi_b(g^*)\ge un/2$. Since $\sum_ex_e=n$ and $s\ge1$, Jensen's inequality gives $\sum_ex_e\pos{g^*_e}^s\ge n(u/2)^s$. Now apply Lemma~\ref{lem:half} with $z=n(u/2)^s$ for each $b$, and add the bounds.
+\end{proof}
+
+\begin{lemma}\label{lem:exp}
+Let $s\ge1$. There are constants $B_0,c'>0$, depending only on $c$ and $s$, such that for all $u\ge B_0$
+\[
+  \PP\bigl(\text{there is }f\text{ with }\grad f\le W,\ J(f)\ge0,\ \mass(\grad f)\ge un\bigr)\le\exp(-c'u^sn).
+\]
+In particular $\PP(C_\infty\ge un)\le\exp(-c'u^sn)$ for $u\ge B_0$, and all moments of $C_\infty/n$ are bounded by constants that depend only on $c$, $s$ and the order of the moment.
+\end{lemma}
+
+\begin{proof}
+Suppose that such an $f$ exists. Multiplying it by a number in $(0,1]$ we may assume that $\mass(\grad f)=un$; the constraint $\grad f\le W$ is preserved because the costs are nonnegative. Then $\norm{\grad f}\le2un$ by~\eqref{eq:halfnorm}. So $\grad f$ belongs to $D=\{\grad f:\norm{\grad f}\le2un\}$, a polytope of dimension at most $2n$ and diameter at most $4un$. Lemma~\ref{lem:net} with $k=2n$ and $B=2u$ gives the bound $34^{2n}\exp(-cn(u/2)^s/2)$, which is at most $\exp(-c'u^sn)$ if $u$ is large enough.
+
+For the last statement, let $f$ be optimal in~\eqref{eq:dual}. Then $J(f)=C_\infty\ge0$ and $C_\infty=J(f)\le\mass(\grad f)$.
+\end{proof}
+
+\subsection{Centres}
+Lemma~\ref{lem:net} is useful when $k$ is small compared with $n$, but the space of all prices has dimension about $2n$. We now replace the price of a vertex by the price of one of its neighbours, chosen in a small random set.
+
+\begin{lemma}\label{lem:stars}
+There is a random map $\pi:L\cup R\to L\cup R$, independent of the costs, such that $\pi(\pi(v))=\pi(v)$ for all $v$,
+\begin{equation}\label{eq:starnumber}
+   \E|\im\pi|\le10\,n\sqrt{a(x)},
+\end{equation}
+and for every fixed $f\in\R^{L\cup R}$
+\begin{equation}\label{eq:starcost}
+   \E\sum_{v\in L\cup R}|f_v-f_{\pi(v)}|\le4\norm{\grad f}.
+\end{equation}
+\end{lemma}
+
+The elements of $\im\pi$ are called \emph{centres}. A centre is its own image, and every other vertex is mapped to a neighbour.
+
+\begin{proof}
+Put $\theta=\sqrt{a(x)}\le1$ and mark every vertex independently with probability $\theta$. For a vertex $v$ let $S_v$ be the sum of $x_e$ over the edges $e$ joining $v$ to a marked neighbour. It has mean $\theta$ and variance at most $\theta\sum_{e\ni v}x_e^2$. The centres are the marked vertices and the unmarked vertices $v$ with $S_v<\theta/2$. By Chebyshev's inequality,
+\[
+   \E|\im\pi|\le2n\theta+\sum_v\frac{\theta\sum_{e\ni v}x_e^2}{(\theta/2)^2}=2n\theta+\frac{8n\,a(x)}\theta=10\,n\sqrt{a(x)} .
+\]
+A vertex $v$ that is not a centre has $S_v\ge\theta/2$. It chooses $\pi(v)$ among its marked neighbours, the neighbour across $e$ having probability $x_e/S_v\le2x_e/\theta$. As this neighbour is marked with probability $\theta$, the probability that $v$ is mapped to it is at most $2x_e$. Hence the left side of~\eqref{eq:starcost} is at most $\sum_v\sum_{e=vw}2x_e|f_v-f_w|=4\norm{\grad f}$, where every edge is counted from both ends.
+\end{proof}
+
+Put $k_n=\lceil10\,n\,a(x)^{1/4}\rceil$. Along a diffuse sequence $k_n=o(n)$, because $a(x)\ge1/n$, and $\PP(|\im\pi|>k_n)\le a(x)^{1/4}\to0$. By Markov's inequality, for each fixed $f$ with $\norm{\grad f}\le Bn$, the two events
+\begin{equation}\label{eq:good}
+   |\im\pi|\le k_n\qquad\text{and}\qquad\sum_v|f_v-f_{\pi(v)}|\le16Bn
+\end{equation}
+hold together with probability at least $1/2$ for all large $n$. We always take $\pi$ independent of the costs $W_e$ and of the variables $Y_e$. So this remains true conditionally on the costs when $f$ is a function of the costs.
+
+\subsection{Large price differences}
+
+\begin{lemma}\label{lem:tail}
+Let $s\ge1$ and consider a diffuse sequence. For all $B,u>0$ there are $H<\infty$ and $c'>0$ such that for all large $n$, with probability at least $1-\e^{-c'n}$, every $f$ with $\grad f\le W$ and $\norm{\grad f}\le Bn$ satisfies
+\[
+   \sum_{e\in E}x_e\pos{(\grad f)_e-H}\le un .
+\]
+\end{lemma}
+
+\begin{proof}
+The constant $H=4h$ will be chosen first, and then $n$ is taken large.
+
+\emph{A fixed map.} Fix an idempotent map $\pi$ with at most $k_n$ values, sending each vertex to itself or to a neighbour. We first consider only the prices $f$ with $\norm{\grad f}\le Bn$ and $\sum_v|f_v-f_{\pi(v)}|\le16Bn$. For such $f$ round $f_v-f_{\pi(v)}$ towards zero to a multiple $h\nu_v$ of $h$, $\nu_v\in\Z$. Then $\sum_v|\nu_v|\le M$ with $M=\lfloor16Bn/h\rfloor$. The number of integer vectors $\nu$ with this property is at most
+\[
+   2^M\binom{2n+M}M ,
+\]
+since there are $\binom{2n+M}{M}$ choices for the absolute values and at most $2^M$ for the signs. With $y=M/n\le16B/h$, the logarithm of this number, divided by $n$, is at most $y\log2+y\log(\e(2+y)/y)$. This tends to zero as $h\to\infty$, uniformly in $n$.
+
+Now fix $\nu$. For each $f$ with this rounding vector put $g=\grad f$ and
+\[
+   g'=\grad(f\circ\pi+h\nu)-2h\,\ind ,
+\]
+where $\ind$ is the vector with all coordinates equal to one. As $f_v$ and $f_{\pi(v)}+h\nu_v$ differ by at most $h$, we have $g-4h\ind\le g'\le g$. The vectors $g'$ lie in an affine subspace of dimension at most $k_n$ which depends only on $\pi$ and $\nu$, and $\norm{g'}\le(B+4h)n$. Let $D$ be the intersection of this subspace with the ball of radius $(B+4h)n$ about the origin. It is a compact polytope of diameter at most $2(B+4h)n$.
+
+If $\sum_ex_e\pos{g_e-4h}>un$ and $g\le W$, then $g'\in D$, $g'\le g\le Y$ and $\mass(g')>un$. By Lemma~\ref{lem:net} the probability that such an $f$ exists, for our fixed $\pi$ and some $\nu$, is at most
+\[
+   2^M\binom{2n+M}M\Bigl[2\Bigl(1+\frac{8(B+4h)}u\Bigr)\Bigr]^{k_n}\exp\Bigl(-\frac{cn}2\Bigl(\frac u2\Bigr)^s\Bigr).
+\]
+Choose $h$ so large that the first two factors together are at most $\exp(cn(u/2)^s/8)$ for all $n$. Then, since $k_n=o(n)$, the third factor is at most $\exp(cn(u/2)^s/8)$ for all large $n$. The bound becomes $\exp(-cn(u/2)^s/4)$.
+
+\emph{All prices.} Let $\mathcal B$ be the event that some $f$ violates the lemma, and on $\mathcal B$ let $f$ be one such vector, chosen as a function of the costs. Take $\pi$ random as in Lemma~\ref{lem:stars}. Conditionally on the costs, \eqref{eq:good} holds for this $f$ with probability at least $1/2$. When it does, the event considered in the first part of the proof occurs for the map $\pi$. As $\pi$ is independent of the costs, $\frac12\PP(\mathcal B)\le\exp(-cn(u/2)^s/4)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:controlled}]
+Let $B_0$ be as in Lemma~\ref{lem:exp} and $B=2B_0$. Outside an event of probability at most $\exp(-c'B_0^sn)$, every feasible $f$ with $J(f)\ge0$ satisfies $\mass(\grad f)\le B_0n$, hence $\norm{\grad f}\le Bn$ by~\eqref{eq:halfnorm}. This is~\eqref{eq:C1}. Lemma~\ref{lem:tail} with this $B$ gives~\eqref{eq:C2}. The moments of $C_\infty/n$ are bounded by Lemma~\ref{lem:exp}.
+\end{proof}
