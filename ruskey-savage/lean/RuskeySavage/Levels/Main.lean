@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.FromOutcome
+module
+
+public import RuskeySavage.Levels.FromOutcome
+
+@[expose] public section
 
 /-!
 # The levels theorem

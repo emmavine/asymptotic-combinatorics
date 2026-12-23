@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Choice.Remainder
+module
+
+public import RuskeySavage.Tools.Choice.Remainder
+
+@[expose] public section
 
 /-!
 # The choice theorem: the first tests 

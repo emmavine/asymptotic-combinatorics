@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.PreparedForest
-import RuskeySavage.Basic.Asymptotics
+module
+
+public import RuskeySavage.Statements.PreparedForest
+public import RuskeySavage.Basic.Asymptotics
+
+@[expose] public section
 
 /-!
 # The prepared linear forest, with one region

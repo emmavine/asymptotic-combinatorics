@@ -1,5 +1,9 @@
-import RuskeySavage.Foundations.Brouwer.Dominance
-import RuskeySavage.Foundations.Brouwer.Sperner
+module
+
+public import RuskeySavage.Foundations.Brouwer.Dominance
+public import RuskeySavage.Foundations.Brouwer.Sperner
+
+@[expose] public section
 
 /-!
 # Scarf's lemma

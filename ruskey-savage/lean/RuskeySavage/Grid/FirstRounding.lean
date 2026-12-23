@@ -1,5 +1,9 @@
-import RuskeySavage.Grid.OneStep
-import RuskeySavage.Tools.Rounding
+module
+
+public import RuskeySavage.Grid.OneStep
+public import RuskeySavage.Tools.Rounding
+
+@[expose] public section
 
 /-!
 # The grid theorem: the first rounding

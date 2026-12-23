@@ -9,7 +9,11 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import GrayCodes.VdW.ClusterCertificate
+module
+
+public import GrayCodes.VdW.ClusterCertificate
+
+@[expose] public section
 -- PORT: `import BeyondBethe.Optimizer` removed; it was only used by the
 -- theorem `bethePermanent_le_permanent_of_positive`, which is not ported.
 

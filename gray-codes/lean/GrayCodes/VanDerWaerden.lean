@@ -1,6 +1,10 @@
-import GrayCodes.Definitions
-import GrayCodes.VdW.SourceBetheLower
-import GrayCodes.VdW.SourceStableReindex
+module
+
+public import GrayCodes.Definitions
+public import GrayCodes.VdW.SourceBetheLower
+public import GrayCodes.VdW.SourceStableReindex
+
+@[expose] public section
 
 /-!
 # Proof of the weak van der Waerden bound (`GrayCodes.VdWBound`)

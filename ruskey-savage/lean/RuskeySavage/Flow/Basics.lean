@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.ChoiceAndCuts
-import RuskeySavage.Tools.RegionPoincare
+module
+
+public import RuskeySavage.Statements.ChoiceAndCuts
+public import RuskeySavage.Tools.RegionPoincare
+
+@[expose] public section
 
 /-!
 # Elementary facts used by the assembly of the flow theorem

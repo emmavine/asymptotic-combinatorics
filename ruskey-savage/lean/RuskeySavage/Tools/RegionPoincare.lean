@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.CubePoincare
+module
+
+public import RuskeySavage.Tools.CubePoincare
+
+@[expose] public section
 
 /-!
 # The Poincaré inequality in a region, and sets with a small boundary

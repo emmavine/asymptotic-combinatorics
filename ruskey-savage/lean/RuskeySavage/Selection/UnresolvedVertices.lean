@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.Selection
-import RuskeySavage.Basic.Asymptotics
+module
+
+public import RuskeySavage.Statements.Selection
+public import RuskeySavage.Basic.Asymptotics
+
+@[expose] public section
 
 /-!
 # The unresolved vertices are sparse

@@ -1,7 +1,11 @@
-import RuskeySavage.Landmarks.BuildFrame
-import RuskeySavage.Landmarks.CycleCount
-import RuskeySavage.Landmarks.SegmentCount
-import RuskeySavage.Landmarks.LostMass
+module
+
+public import RuskeySavage.Landmarks.BuildFrame
+public import RuskeySavage.Landmarks.CycleCount
+public import RuskeySavage.Landmarks.SegmentCount
+public import RuskeySavage.Landmarks.LostMass
+
+@[expose] public section
 
 /-!
 # The landmark theorem

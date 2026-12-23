@@ -1,4 +1,8 @@
-import RuskeySavage.Statement
+module
+
+public import RuskeySavage.Statement
+
+@[expose] public section
 
 /-!
 # Checks on the statement

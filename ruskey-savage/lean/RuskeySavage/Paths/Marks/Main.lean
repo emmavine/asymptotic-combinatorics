@@ -1,6 +1,10 @@
-import RuskeySavage.Paths.Marks.Numbers
-import RuskeySavage.Paths.Marks.Lists
-import RuskeySavage.Tools.RelayFromLists
+module
+
+public import RuskeySavage.Paths.Marks.Numbers
+public import RuskeySavage.Paths.Marks.Lists
+public import RuskeySavage.Tools.RelayFromLists
+
+@[expose] public section
 
 /-!
 # The marking proposition

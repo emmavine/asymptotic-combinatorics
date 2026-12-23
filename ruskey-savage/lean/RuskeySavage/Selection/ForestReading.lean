@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.ReadingChain
+module
+
+public import RuskeySavage.Selection.ReadingChain
+
+@[expose] public section
 
 /-!
 # The word of a reading

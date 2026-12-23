@@ -1,5 +1,9 @@
-import GrayCodes.ProductBound
-import GrayCodes.PermutationInjectivity
+module
+
+public import GrayCodes.ProductBound
+public import GrayCodes.PermutationInjectivity
+
+@[expose] public section
 
 /-!
 # Common definitions

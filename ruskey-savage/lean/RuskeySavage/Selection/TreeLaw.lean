@@ -1,6 +1,10 @@
-import RuskeySavage.Selection.BoundaryConcentration
-import RuskeySavage.Selection.RevealingBits
-import RuskeySavage.Selection.Assembly
+module
+
+public import RuskeySavage.Selection.BoundaryConcentration
+public import RuskeySavage.Selection.RevealingBits
+public import RuskeySavage.Selection.Assembly
+
+@[expose] public section
 
 /-!
 # The tree law of a selection datum, and the fields of `Readings` it provides

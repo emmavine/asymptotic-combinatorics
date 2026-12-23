@@ -1,4 +1,8 @@
-import RuskeySavage.Landmarks.SegmentActions
+module
+
+public import RuskeySavage.Landmarks.SegmentActions
+
+@[expose] public section
 
 /-!
 # The landmark theorem: availability of the windows, the kernel on segment actions

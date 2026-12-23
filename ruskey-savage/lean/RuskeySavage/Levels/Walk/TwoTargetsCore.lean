@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.Walk.LossOfNorm
+module
+
+public import RuskeySavage.Levels.Walk.LossOfNorm
+
+@[expose] public section
 
 /-!
 # The two-target lemma: mixing, in abstract form

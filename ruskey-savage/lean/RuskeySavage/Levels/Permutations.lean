@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Choice.SmallSums
+module
+
+public import RuskeySavage.Tools.Choice.SmallSums
+
+@[expose] public section
 
 /-!
 # Uniform permutations of a block

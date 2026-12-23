@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.FlowAndPaths
-import RuskeySavage.Statements.Tools
+module
+
+public import RuskeySavage.Statements.FlowAndPaths
+public import RuskeySavage.Statements.Tools
+
+@[expose] public section
 
 /-!
 # Statements: rounding, the choice theorem, cuts and representatives

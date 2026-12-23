@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Forbidden
+module
+
+public import RuskeySavage.Selection.Forbidden
+
+@[expose] public section
 
 /-!
 # Only one vertex has to be watched

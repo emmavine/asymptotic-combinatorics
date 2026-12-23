@@ -1,7 +1,11 @@
-import RuskeySavage.Tools.Dispersion
-import RuskeySavage.Tools.Diffusion
-import RuskeySavage.Tools.AdmissibleTests
-import RuskeySavage.Tools.Removal
+module
+
+public import RuskeySavage.Tools.Dispersion
+public import RuskeySavage.Tools.Diffusion
+public import RuskeySavage.Tools.AdmissibleTests
+public import RuskeySavage.Tools.Removal
+
+@[expose] public section
 
 /-!
 # The small-change lemma (used six times in the crossing proposition)

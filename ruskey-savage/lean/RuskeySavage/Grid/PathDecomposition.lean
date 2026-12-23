@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.SpectralGap
+module
+
+public import RuskeySavage.Tools.SpectralGap
+
+@[expose] public section
 
 /-!
 # The grid theorem: a forest is a union of edge-disjoint paths

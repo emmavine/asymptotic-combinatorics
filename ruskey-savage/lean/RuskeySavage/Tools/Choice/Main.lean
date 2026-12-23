@@ -1,6 +1,10 @@
-import RuskeySavage.Tools.Choice.GlobalTests
-import RuskeySavage.Tools.Choice.Correction
-import RuskeySavage.Crossing.SmallChange
+module
+
+public import RuskeySavage.Tools.Choice.GlobalTests
+public import RuskeySavage.Tools.Choice.Correction
+public import RuskeySavage.Crossing.SmallChange
+
+@[expose] public section
 
 /-!
 # The choice theorem

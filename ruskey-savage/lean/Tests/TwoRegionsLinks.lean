@@ -1,4 +1,8 @@
-import Tests.TwoRegions
+module
+
+public import Tests.TwoRegions
+
+@[expose] public section
 
 /-!
 # Non-vacuity with two regions: conclusion of `StepCross`, premise of `StepTypes`

@@ -1,5 +1,9 @@
-import RuskeySavage.Crossing.SpoiledRows
-import RuskeySavage.Cases.Lists
+module
+
+public import RuskeySavage.Crossing.SpoiledRows
+public import RuskeySavage.Cases.Lists
+
+@[expose] public section
 
 /-!
 # The crossing proposition: the lists as sets of rows, and the test family of the last draw

@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.Walk.TwoTargetsCore
+module
+
+public import RuskeySavage.Levels.Walk.TwoTargetsCore
+
+@[expose] public section
 
 /-!
 # The bridge lemma: the walk conditioned by its two ends

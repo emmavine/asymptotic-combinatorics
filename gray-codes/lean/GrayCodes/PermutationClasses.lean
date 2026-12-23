@@ -1,4 +1,8 @@
-import GrayCodes.Definitions
+module
+
+public import GrayCodes.Definitions
+
+@[expose] public section
 
 /-!
 # From classes of permutations to Hamiltonian cycles

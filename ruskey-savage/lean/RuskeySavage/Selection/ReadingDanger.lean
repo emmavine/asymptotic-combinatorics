@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.ForestReading
+module
+
+public import RuskeySavage.Selection.ForestReading
+
+@[expose] public section
 
 /-!
 # The early announcements of one vertex along a word (point (iii) of the reading proposition in positions)

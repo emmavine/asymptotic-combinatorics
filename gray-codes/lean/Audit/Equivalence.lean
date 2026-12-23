@@ -1,5 +1,9 @@
-import Audit.Statement
-import GrayCodes.Root
+module
+
+public import Audit.Statement
+public import GrayCodes.Root
+
+@[expose] public section
 
 /-!
 # The statements of `Audit/Statement.lean` are theorems

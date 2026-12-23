@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.Pieces
+module
+
+public import RuskeySavage.Levels.Pieces
+
+@[expose] public section
 
 /-!
 # The first contractions (divisibility)

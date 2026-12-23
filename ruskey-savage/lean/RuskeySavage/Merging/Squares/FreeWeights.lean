@@ -1,4 +1,8 @@
-import RuskeySavage.Merging.Squares.VisitsNearTarget
+module
+
+public import RuskeySavage.Merging.Squares.VisitsNearTarget
+
+@[expose] public section
 
 /-!
 # What is prepared for the landmark theorem

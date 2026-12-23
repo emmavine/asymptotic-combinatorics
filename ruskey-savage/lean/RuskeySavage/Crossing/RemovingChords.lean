@@ -1,4 +1,8 @@
-import RuskeySavage.Crossing.FirstRounding
+module
+
+public import RuskeySavage.Crossing.FirstRounding
+
+@[expose] public section
 
 /-!
 # The crossing proposition: the last doubling, with the removal of the chords (sixth call)
@@ -437,7 +441,7 @@ theorem chord_call (c : Ctx a B M F P Z s) {e e1 e2 Bg C₀ cm : ℝ} {n₁ : �
         rw [abs_le]
         rcases h3' with h4 | h4
         · simp [h4, h0.le]
-        · split_ifs <;> simp [h4] <;> constructor! <;> linarith
+        · split_ifs <;> simp [h4] <;> (try constructor) <;> linarith
       have h2 : |cx v * tt ω v| ≤ h := by
         rw [abs_mul, httabs, mul_one, abs_of_nonneg (hcxnn v)]
         exact hcxh v

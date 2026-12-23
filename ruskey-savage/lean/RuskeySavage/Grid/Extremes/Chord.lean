@@ -1,4 +1,8 @@
-import RuskeySavage.Grid.Extremes.LocalArgument
+module
+
+public import RuskeySavage.Grid.Extremes.LocalArgument
+
+@[expose] public section
 
 /-!
 # The lemma on extreme ranks: path components closed by a chord of `𝓑`

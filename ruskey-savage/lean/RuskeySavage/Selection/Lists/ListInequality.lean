@@ -1,6 +1,10 @@
-import RuskeySavage.Selection.Lists.OneWord
-import RuskeySavage.Selection.Lists.ExponentialMoments
-import RuskeySavage.Selection.Lists.Payment
+module
+
+public import RuskeySavage.Selection.Lists.OneWord
+public import RuskeySavage.Selection.Lists.ExponentialMoments
+public import RuskeySavage.Selection.Lists.Payment
+
+@[expose] public section
 
 /-!
 # The list proposition: the list inequality for the interval law

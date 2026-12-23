@@ -1,5 +1,9 @@
-import RuskeySavage.Landmarks.Sectors
-import RuskeySavage.Circuits.Main
+module
+
+public import RuskeySavage.Landmarks.Sectors
+public import RuskeySavage.Circuits.Main
+
+@[expose] public section
 
 /-!
 # The landmark theorem: the `Frame` of a system of levels with landmarks, from the circuit theorem sector by sector

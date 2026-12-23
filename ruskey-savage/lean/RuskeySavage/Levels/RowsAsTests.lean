@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.PlaceRoles
+module
+
+public import RuskeySavage.Levels.PlaceRoles
+
+@[expose] public section
 
 /-!
 # The rows of the lists 1 to 4 as tests

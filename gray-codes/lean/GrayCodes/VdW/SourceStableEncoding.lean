@@ -9,9 +9,14 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import GrayCodes.VdW.SourceStableInduction
-import GrayCodes.VdW.CapacityOrder
-import Mathlib.Tactic
+module
+
+public import GrayCodes.VdW.SourceStableInduction
+public import GrayCodes.VdW.CapacityOrder
+public import Mathlib
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open scoped BigOperators
 open scoped ComplexConjugate

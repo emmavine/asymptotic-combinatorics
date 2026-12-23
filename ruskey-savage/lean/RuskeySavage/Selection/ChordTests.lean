@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Watching
+module
+
+public import RuskeySavage.Selection.Watching
+
+@[expose] public section
 
 /-!
 # The tests of chords (third test, and the coverage part of the list proposition)

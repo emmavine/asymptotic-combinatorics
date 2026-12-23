@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.GlobalLaw
-import RuskeySavage.Selection.LogInequality
+module
+
+public import RuskeySavage.Selection.GlobalLaw
+public import RuskeySavage.Selection.LogInequality
+
+@[expose] public section
 
 /-!
 # The product inequality for the interval law

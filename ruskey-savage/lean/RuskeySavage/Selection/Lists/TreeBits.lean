@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Lists.Products
+module
+
+public import RuskeySavage.Selection.Lists.Products
+
+@[expose] public section
 
 /-!
 # The bits of the tree law, and the two statements of the concentration lemma for one rank for `ell = d / r`

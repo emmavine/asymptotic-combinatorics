@@ -1,6 +1,10 @@
-import RuskeySavage.Paths.Marks.TestFamilies
-import RuskeySavage.Cases.Lists
-import RuskeySavage.Cases.ThreeCases
+module
+
+public import RuskeySavage.Paths.Marks.TestFamilies
+public import RuskeySavage.Cases.Lists
+public import RuskeySavage.Cases.ThreeCases
+
+@[expose] public section
 
 /-!
 # The marking proposition, the marks of the lists 1 to 4 and of the prescribed pairs

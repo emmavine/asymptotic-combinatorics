@@ -1,6 +1,10 @@
-import RuskeySavage.Levels.ContractingForests
-import RuskeySavage.Levels.GapFromRows
-import RuskeySavage.Tools.RemovalStatement
+module
+
+public import RuskeySavage.Levels.ContractingForests
+public import RuskeySavage.Levels.GapFromRows
+public import RuskeySavage.Tools.RemovalStatement
+
+@[expose] public section
 
 /-!
 # Contracting links and forbidding links

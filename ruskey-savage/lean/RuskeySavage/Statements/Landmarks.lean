@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.Levels
-import RuskeySavage.Statements.Tools
+module
+
+public import RuskeySavage.Statements.Levels
+public import RuskeySavage.Statements.Tools
+
+@[expose] public section
 
 /-!
 # Statements: landmarks and connected squares

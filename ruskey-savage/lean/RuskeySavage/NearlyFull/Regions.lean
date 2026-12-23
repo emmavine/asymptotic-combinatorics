@@ -1,5 +1,9 @@
-import RuskeySavage.Foundations.Fink.Theorem
-import RuskeySavage.Basic.Regions
+module
+
+public import RuskeySavage.Foundations.Fink.Theorem
+public import RuskeySavage.Basic.Regions
+
+@[expose] public section
 
 /-!
 # Few free edges in one direction, step 2: the two regions

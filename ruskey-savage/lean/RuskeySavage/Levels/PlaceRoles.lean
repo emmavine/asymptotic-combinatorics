@@ -1,5 +1,9 @@
-import RuskeySavage.Levels.Preparation
-import RuskeySavage.Levels.SuccessfulRows
+module
+
+public import RuskeySavage.Levels.Preparation
+public import RuskeySavage.Levels.SuccessfulRows
+
+@[expose] public section
 
 /-!
 # Roles of the places

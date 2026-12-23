@@ -1,5 +1,9 @@
-import RuskeySavage.Landmarks.ChainSums
-import RuskeySavage.Landmarks.ReplacementActions
+module
+
+public import RuskeySavage.Landmarks.ChainSums
+public import RuskeySavage.Landmarks.ReplacementActions
+
+@[expose] public section
 
 /-!
 # The landmark theorem: cycle actions

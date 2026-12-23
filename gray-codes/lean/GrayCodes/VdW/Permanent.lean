@@ -9,9 +9,14 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Rat.BigOperators
+module
+
+public import Mathlib
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Rat.BigOperators
+
+@[expose] public section
 
 namespace Matrix
 

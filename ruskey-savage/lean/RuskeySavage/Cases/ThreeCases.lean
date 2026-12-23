@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.RegionPoincare
+module
+
+public import RuskeySavage.Tools.RegionPoincare
+
+@[expose] public section
 
 /-!
 # The three cases

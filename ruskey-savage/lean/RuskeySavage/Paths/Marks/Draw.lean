@@ -1,5 +1,9 @@
-import RuskeySavage.Tools.Choice.SmallSums
-import RuskeySavage.Statements.FlowAndPaths
+module
+
+public import RuskeySavage.Tools.Choice.SmallSums
+public import RuskeySavage.Statements.FlowAndPaths
+
+@[expose] public section
 
 /-!
 # The marking proposition, the draw

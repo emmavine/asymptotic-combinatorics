@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The asymptotic Ruskey–Savage conjecture, stated with Mathlib only
@@ -115,7 +119,7 @@ theorem twoEdges_nonempty : s(![false, false], ![true, false]) ∈ twoEdges.edge
   change _ ≠ _ ∧ _ = _
   decide
 
-private theorem adj2 {x y : Fin 2 → Bool} (h : hammingDist x y = 1) : (hypercube 2).Adj x y :=
+theorem adj2 {x y : Fin 2 → Bool} (h : hammingDist x y = 1) : (hypercube 2).Adj x y :=
   (hypercube_adj x y).2 h
 
 def squareWalk : (hypercube 2).Walk ![false, false] ![false, false] :=

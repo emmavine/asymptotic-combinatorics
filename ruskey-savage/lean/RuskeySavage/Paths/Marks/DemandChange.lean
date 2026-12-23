@@ -1,5 +1,9 @@
-import RuskeySavage.Paths.Marks.Weight
-import RuskeySavage.Paths.Marks.TestFamilies
+module
+
+public import RuskeySavage.Paths.Marks.Weight
+public import RuskeySavage.Paths.Marks.TestFamilies
+
+@[expose] public section
 
 /-!
 # The marking proposition, the change of the demands as a random variable

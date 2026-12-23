@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.PreparedForest
-import RuskeySavage.Paths.Blocks.Separation
+module
+
+public import RuskeySavage.Statements.PreparedForest
+public import RuskeySavage.Paths.Blocks.Separation
+
+@[expose] public section
 
 /-!
 # The crossing proposition: the data, and the forest `P` plus the verticals of a conflict-free set

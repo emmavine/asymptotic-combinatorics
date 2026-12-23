@@ -1,4 +1,8 @@
-import GrayCodes.LadderCycle
+module
+
+public import GrayCodes.LadderCycle
+
+@[expose] public section
 
 /-!
 # The lower bound for `X □ (Y □ C₄)`

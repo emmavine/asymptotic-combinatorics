@@ -1,5 +1,9 @@
-import RuskeySavage.Paths.Marks.SpreadingWalk
-import RuskeySavage.Paths.Opening
+module
+
+public import RuskeySavage.Paths.Marks.SpreadingWalk
+public import RuskeySavage.Paths.Opening
+
+@[expose] public section
 
 /-!
 # The marking proposition, the new weight in a good state

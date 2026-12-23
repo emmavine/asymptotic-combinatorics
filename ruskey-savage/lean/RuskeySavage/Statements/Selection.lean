@@ -1,6 +1,10 @@
-import RuskeySavage.Basic.Forests
-import RuskeySavage.Basic.Parameters
-import RuskeySavage.Basic.FiniteLaws
+module
+
+public import RuskeySavage.Basic.Forests
+public import RuskeySavage.Basic.Parameters
+public import RuskeySavage.Basic.FiniteLaws
+
+@[expose] public section
 
 /-!
 # Statement of the selection theorem

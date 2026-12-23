@@ -1,5 +1,9 @@
-import RuskeySavage.Statement
-import RuskeySavage.Basic.FreeExponent
+module
+
+public import RuskeySavage.Statement
+public import RuskeySavage.Basic.FreeExponent
+
+@[expose] public section
 
 /-!
 # Maximal matchings and free edges

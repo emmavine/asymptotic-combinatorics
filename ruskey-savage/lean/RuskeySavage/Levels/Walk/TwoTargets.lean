@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.Walk.TwoTargetsCore
+module
+
+public import RuskeySavage.Levels.Walk.TwoTargetsCore
+
+@[expose] public section
 
 /-!
 # The two-target lemma

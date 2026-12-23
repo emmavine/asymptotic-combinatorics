@@ -1,6 +1,10 @@
-import RuskeySavage.Selection.ReadingDanger
-import RuskeySavage.Selection.Flip
-import RuskeySavage.Selection.GlobalLaw
+module
+
+public import RuskeySavage.Selection.ReadingDanger
+public import RuskeySavage.Selection.Flip
+public import RuskeySavage.Selection.GlobalLaw
+
+@[expose] public section
 
 /-!
 # The positions of all levels: one block per level

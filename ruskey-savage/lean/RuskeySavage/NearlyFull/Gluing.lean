@@ -1,5 +1,9 @@
-import RuskeySavage.Foundations.Fink.Theorem
-import RuskeySavage.Statement
+module
+
+public import RuskeySavage.Foundations.Fink.Theorem
+public import RuskeySavage.Statement
+
+@[expose] public section
 
 /-!
 # Few free edges in one direction, step 1: gluing subcubes

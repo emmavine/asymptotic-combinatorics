@@ -1,4 +1,8 @@
-import RuskeySavage.Flow.Representatives
+module
+
+public import RuskeySavage.Flow.Representatives
+
+@[expose] public section
 
 /-!
 # The representatives lemma

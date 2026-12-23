@@ -1,5 +1,9 @@
-import RuskeySavage.Crossing.FirstRounding
-import RuskeySavage.Crossing.LastDraw
+module
+
+public import RuskeySavage.Crossing.FirstRounding
+public import RuskeySavage.Crossing.LastDraw
+
+@[expose] public section
 
 /-!
 # The crossing proposition

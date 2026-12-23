@@ -1,7 +1,11 @@
-import RuskeySavage.Reserve.Scaling
-import RuskeySavage.Reserve.Slack
-import RuskeySavage.Tools.CutCriterion
-import RuskeySavage.Ordering.Main
+module
+
+public import RuskeySavage.Reserve.Scaling
+public import RuskeySavage.Reserve.Slack
+public import RuskeySavage.Tools.CutCriterion
+public import RuskeySavage.Ordering.Main
+
+@[expose] public section
 
 /-!
 # The reserve theorem

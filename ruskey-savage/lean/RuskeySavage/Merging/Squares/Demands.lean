@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.CircuitsAndSquares
+module
+
+public import RuskeySavage.Statements.CircuitsAndSquares
+
+@[expose] public section
 
 /-!
 # The demands between the squares

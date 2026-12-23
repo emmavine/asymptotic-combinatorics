@@ -1,6 +1,10 @@
-import RuskeySavage.Crossing.Tests
-import RuskeySavage.Tools.Choice.Main
-import RuskeySavage.Paths.OneRegion
+module
+
+public import RuskeySavage.Crossing.Tests
+public import RuskeySavage.Tools.Choice.Main
+public import RuskeySavage.Paths.OneRegion
+
+@[expose] public section
 
 /-!
 # The crossing proposition: the last draw (the choice theorem, one graph per region) and the final data

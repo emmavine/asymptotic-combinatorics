@@ -40,5 +40,6 @@ author directed the work.
 ## License
 
 The articles are distributed under the Creative Commons Attribution 4.0 International license
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The Lean code is released under the Apache License 2.0 (see the `LICENSE` file in each `lean` folder). Part of `gray-codes/lean` is
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The Lean code is released under the Apache License 2.0 (see
+[`LICENSE`](LICENSE), with a copy in each `lean` folder). Part of `gray-codes/lean` is
 adapted from a third-party project under the same license; see [gray-codes/lean/NOTICE](gray-codes/lean/NOTICE).

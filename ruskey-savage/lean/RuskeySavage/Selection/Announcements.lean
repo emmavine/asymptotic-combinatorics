@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.HistoryBounds
+module
+
+public import RuskeySavage.Selection.HistoryBounds
+
+@[expose] public section
 
 /-!
 # The reading proposition: the two history bounds

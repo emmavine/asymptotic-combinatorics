@@ -1,6 +1,10 @@
-import RuskeySavage.Foundations.Averaging
-import RuskeySavage.Foundations.FiniteProbability
-import RuskeySavage.Foundations.ProbabilityAndBalls
+module
+
+public import RuskeySavage.Foundations.Averaging
+public import RuskeySavage.Foundations.FiniteProbability
+public import RuskeySavage.Foundations.ProbabilityAndBalls
+
+@[expose] public section
 
 /-!
 # The Lovász local lemma

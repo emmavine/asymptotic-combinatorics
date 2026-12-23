@@ -1,5 +1,9 @@
-import RuskeySavage.Ordering.Farkas
-import RuskeySavage.Ordering.Optimum
+module
+
+public import RuskeySavage.Ordering.Farkas
+public import RuskeySavage.Ordering.Optimum
+
+@[expose] public section
 
 /-!
 # The multipliers of the linear program

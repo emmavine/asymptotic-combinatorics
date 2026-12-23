@@ -1,5 +1,9 @@
-import RuskeySavage.Merging.Connections.NearSquares
-import RuskeySavage.Merging.Connections.LoopErasure
+module
+
+public import RuskeySavage.Merging.Connections.NearSquares
+public import RuskeySavage.Merging.Connections.LoopErasure
+
+@[expose] public section
 
 /-!
 # The lemma on disjoint connections: from the walks to the paths

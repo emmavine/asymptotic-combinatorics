@@ -1,6 +1,10 @@
-import Tests.Realize.UncoveredVertices
-import RuskeySavage.Grid.Extremes.Main
-import RuskeySavage.Basic.Asymptotics
+module
+
+public import Tests.Realize.UncoveredVertices
+public import RuskeySavage.Grid.Extremes.Main
+public import RuskeySavage.Basic.Asymptotics
+
+@[expose] public section
 
 /-!
 # The selection data (D1) to (D4) with many holes

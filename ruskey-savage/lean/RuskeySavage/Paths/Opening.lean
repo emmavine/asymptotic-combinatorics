@@ -1,5 +1,9 @@
-import RuskeySavage.Tools.Stars
-import RuskeySavage.Statements.FlowAndPaths
+module
+
+public import RuskeySavage.Tools.Stars
+public import RuskeySavage.Statements.FlowAndPaths
+
+@[expose] public section
 
 /-!
 # The opening lemma

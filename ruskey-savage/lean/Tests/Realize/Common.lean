@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Landmarks
+module
+
+public import RuskeySavage.Statements.Landmarks
+
+@[expose] public section
 
 /-!
 # Tools for concrete realizations of `LevelData` and `LandmarkData`

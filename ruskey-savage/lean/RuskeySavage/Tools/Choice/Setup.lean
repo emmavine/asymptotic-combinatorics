@@ -1,6 +1,10 @@
-import RuskeySavage.Statements.ChoiceAndCuts
-import RuskeySavage.Tools.Choice.SmallSums
-import RuskeySavage.Tools.Removal
+module
+
+public import RuskeySavage.Statements.ChoiceAndCuts
+public import RuskeySavage.Tools.Choice.SmallSums
+public import RuskeySavage.Tools.Removal
+
+@[expose] public section
 
 /-!
 # The choice theorem: common bounds

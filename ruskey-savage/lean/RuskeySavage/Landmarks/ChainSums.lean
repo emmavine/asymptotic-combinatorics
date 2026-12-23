@@ -1,4 +1,8 @@
-import RuskeySavage.Landmarks.GlobalStates
+module
+
+public import RuskeySavage.Landmarks.GlobalStates
+
+@[expose] public section
 
 /-!
 # The landmark theorem: iterates of the doubly substochastic matrix `P` and fibers of the chain sums

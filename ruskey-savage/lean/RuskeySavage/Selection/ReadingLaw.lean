@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Completion
+module
+
+public import RuskeySavage.Selection.Completion
+
+@[expose] public section
 
 /-!
 # The reading selects with the tree law, and announces every double once

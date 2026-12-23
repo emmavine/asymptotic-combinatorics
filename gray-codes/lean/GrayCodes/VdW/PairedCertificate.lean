@@ -9,9 +9,14 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import GrayCodes.VdW.Permanent
-import GrayCodes.VdW.Stable
-import Mathlib.Tactic
+module
+
+public import GrayCodes.VdW.Permanent
+public import GrayCodes.VdW.Stable
+public import Mathlib
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open scoped BigOperators
 

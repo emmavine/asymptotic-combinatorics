@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.Lists.Certificates
-import RuskeySavage.Basic.Parameters
+module
+
+public import RuskeySavage.Selection.Lists.Certificates
+public import RuskeySavage.Basic.Parameters
+
+@[expose] public section
 
 /-!
 # The certificate families at the parameters of the proof

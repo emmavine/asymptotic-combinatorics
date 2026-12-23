@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Selection
+module
+
+public import RuskeySavage.Statements.Selection
+
+@[expose] public section
 
 /-!
 # Statements of the tools
@@ -195,8 +199,8 @@ def ToolFlow : Prop :=
   ∀ (α : Type) (_ : Fintype α) (_ : DecidableEq α) (E : Finset (Sym2 α)) (left : α → Prop)
     (cap : Sym2 α → ℝ) (d : α → ℝ), (∀ u v, s(u, v) ∈ E → (left u ↔ ¬ left v)) →
     IsWeight E cap → (∀ v, 0 ≤ d v) →
-    (Finset.sum univ (fun v => by classical exact if left v then d v else 0) =
-      Finset.sum univ (fun v => by classical exact if left v then 0 else d v)) →
+    (Finset.sum univ (fun v => open Classical in if left v then d v else 0) =
+      Finset.sum univ (fun v => open Classical in if left v then 0 else d v)) →
     ((∃ W, IsWeight E W ∧ (∀ e, W e ≤ cap e) ∧ ∀ v, wdeg W v = d v) ↔
       ∀ I : Finset α, ∑ v ∈ I, d v - (∑ v, d v) / 2 ≤ massIn cap I)
 

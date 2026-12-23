@@ -1,5 +1,9 @@
-import RuskeySavage.Levels.AfterContraction
-import RuskeySavage.Paths.Marks.Main
+module
+
+public import RuskeySavage.Levels.AfterContraction
+public import RuskeySavage.Paths.Marks.Main
+
+@[expose] public section
 
 /-!
 # Two regions: dispersed couples of prescribed verticals

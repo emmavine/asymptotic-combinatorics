@@ -1,7 +1,11 @@
-import RuskeySavage.Foundations.Components
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.EdgeSets
-import RuskeySavage.Foundations.Pairings
+module
+
+public import RuskeySavage.Foundations.Components
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.EdgeSets
+public import RuskeySavage.Foundations.Pairings
+
+@[expose] public section
 
 /-!
 # Companions of a pairing

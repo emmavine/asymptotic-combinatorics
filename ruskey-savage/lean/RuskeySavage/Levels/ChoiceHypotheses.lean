@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.ChoiceOnSectors
+module
+
+public import RuskeySavage.Levels.ChoiceOnSectors
+
+@[expose] public section
 
 /-!
 # Hypotheses (i) to (iv) of the choice theorem for the sectors

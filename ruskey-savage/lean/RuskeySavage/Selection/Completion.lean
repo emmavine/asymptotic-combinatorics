@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Announcements
+module
+
+public import RuskeySavage.Selection.Announcements
+
+@[expose] public section
 
 /-!
 # Completions of a state, and the tower property

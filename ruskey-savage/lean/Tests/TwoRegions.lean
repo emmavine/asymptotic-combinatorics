@@ -1,4 +1,8 @@
-import Tests.PerfectMatchings
+module
+
+public import Tests.PerfectMatchings
+
+@[expose] public section
 
 /-!
 # Two regions (case (b)): a perfect matching that satisfies the hypotheses of the steps

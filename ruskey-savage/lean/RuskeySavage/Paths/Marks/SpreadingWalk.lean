@@ -1,5 +1,9 @@
-import RuskeySavage.Paths.Marks.Correction
-import RuskeySavage.Statements.FlowAndPaths
+module
+
+public import RuskeySavage.Paths.Marks.Correction
+public import RuskeySavage.Statements.FlowAndPaths
+
+@[expose] public section
 
 /-!
 # The marking proposition, the walk that spreads the change of the demands

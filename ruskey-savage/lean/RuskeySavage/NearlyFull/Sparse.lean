@@ -1,5 +1,9 @@
-import RuskeySavage.Tools.DispersionOfProducts
-import RuskeySavage.NearlyFull.Regions
+module
+
+public import RuskeySavage.Tools.DispersionOfProducts
+public import RuskeySavage.NearlyFull.Regions
+
+@[expose] public section
 
 /-!
 # Few free edges in one direction, step 3: two consequences of the edge isoperimetric inequality

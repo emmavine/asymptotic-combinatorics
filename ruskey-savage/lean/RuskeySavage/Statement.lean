@@ -1,4 +1,8 @@
-import RuskeySavage.Foundations
+module
+
+public import RuskeySavage.Foundations
+
+@[expose] public section
 
 /-!
 # The statement of the main theorem

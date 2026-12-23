@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.TreeReading
+module
+
+public import RuskeySavage.Selection.TreeReading
+
+@[expose] public section
 
 /-!
 # The fictitious leaves of the special ends

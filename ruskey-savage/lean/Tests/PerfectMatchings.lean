@@ -1,5 +1,9 @@
-import RuskeySavage.Paths.OneRegion
-import Tests.UniformWeight
+module
+
+public import RuskeySavage.Paths.OneRegion
+public import Tests.UniformWeight
+
+@[expose] public section
 
 /-!
 # Perfect matchings satisfy the hypotheses of the steps from the opening lemma to the levels theorem

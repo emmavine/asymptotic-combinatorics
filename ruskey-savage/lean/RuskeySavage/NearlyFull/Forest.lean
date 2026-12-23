@@ -1,4 +1,8 @@
-import RuskeySavage.NearlyFull.Pieces
+module
+
+public import RuskeySavage.NearlyFull.Pieces
+
+@[expose] public section
 
 /-!
 # Few free edges in one direction, step 7: the linear forest

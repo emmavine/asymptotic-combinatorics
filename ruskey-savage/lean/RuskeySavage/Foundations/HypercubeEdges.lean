@@ -1,4 +1,8 @@
-import RuskeySavage.Foundations.Hypercube
+module
+
+public import RuskeySavage.Foundations.Hypercube
+
+@[expose] public section
 
 /-!
 # Edges of the hypercube

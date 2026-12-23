@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Choice.Coloring
+module
+
+public import RuskeySavage.Tools.Choice.Coloring
+
+@[expose] public section
 
 /-!
 # The choice theorem: transport of the defect

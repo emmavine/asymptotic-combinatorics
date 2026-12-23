@@ -1,4 +1,8 @@
-import RuskeySavage.Landmarks.CycleActions
+module
+
+public import RuskeySavage.Landmarks.CycleActions
+
+@[expose] public section
 
 /-!
 # The landmark theorem: weighted count of the cycle actions

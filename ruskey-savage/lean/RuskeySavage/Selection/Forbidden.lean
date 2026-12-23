@@ -1,6 +1,10 @@
-import RuskeySavage.Selection.Positions
-import RuskeySavage.Selection.StatesAlongWords
-import RuskeySavage.Selection.WatchingGraph
+module
+
+public import RuskeySavage.Selection.Positions
+public import RuskeySavage.Selection.StatesAlongWords
+public import RuskeySavage.Selection.WatchingGraph
+
+@[expose] public section
 
 /-!
 # The forbidden pairs and (T4)

@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.WeightTransfer
+module
+
+public import RuskeySavage.Levels.WeightTransfer
+
+@[expose] public section
 
 /-!
 # Spectral gaps of the sectors and simultaneous choice

@@ -9,9 +9,14 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import GrayCodes.VdW.SourceStableClosure
-import GrayCodes.VdW.SourceStableTable
-import Mathlib.Tactic
+module
+
+public import GrayCodes.VdW.SourceStableClosure
+public import GrayCodes.VdW.SourceStableTable
+public import Mathlib
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace BeyondBethe
 

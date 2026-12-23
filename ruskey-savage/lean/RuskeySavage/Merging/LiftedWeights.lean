@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Landmarks
+module
+
+public import RuskeySavage.Statements.Landmarks
+
+@[expose] public section
 
 /-!
 # Weights on places lifted from a matrix on pieces, and positivity of walks

@@ -1,5 +1,9 @@
-import RuskeySavage.Crossing.RemovingChords
-import RuskeySavage.Tools.AdmissibleTests
+module
+
+public import RuskeySavage.Crossing.RemovingChords
+public import RuskeySavage.Tools.AdmissibleTests
+
+@[expose] public section
 
 /-!
 # The crossing proposition: the last draw, and the rows that it spoils

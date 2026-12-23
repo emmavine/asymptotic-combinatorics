@@ -1,5 +1,9 @@
-import RuskeySavage.Grid.Extremes.Cycle
-import RuskeySavage.Grid.Extremes.Chord
+module
+
+public import RuskeySavage.Grid.Extremes.Cycle
+public import RuskeySavage.Grid.Extremes.Chord
+
+@[expose] public section
 
 /-!
 # The lemma on extreme ranks

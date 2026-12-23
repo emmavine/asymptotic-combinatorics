@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.Tools
-import RuskeySavage.Tools.ConditionalLocalLemma
+module
+
+public import RuskeySavage.Statements.Tools
+public import RuskeySavage.Tools.ConditionalLocalLemma
+
+@[expose] public section
 
 /-!
 # Concentration, simultaneous tests, averages after dispersion

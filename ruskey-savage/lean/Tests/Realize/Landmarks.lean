@@ -1,5 +1,9 @@
-import RuskeySavage.Merging.LiftedWeights
-import Tests.Realize.Common
+module
+
+public import RuskeySavage.Merging.LiftedWeights
+public import Tests.Realize.Common
+
+@[expose] public section
 
 /-!
 # A concrete realization of `LandmarkData`, `Access` and `SkeletonOK` (premises of the landmark theorem)

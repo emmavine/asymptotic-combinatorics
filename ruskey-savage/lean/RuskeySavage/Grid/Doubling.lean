@@ -1,4 +1,8 @@
-import RuskeySavage.Grid.OneStep
+module
+
+public import RuskeySavage.Grid.OneStep
+
+@[expose] public section
 
 /-!
 # The grid theorem: doubling the mesh

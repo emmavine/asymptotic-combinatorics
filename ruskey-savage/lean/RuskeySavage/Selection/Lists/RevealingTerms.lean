@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.RevealingBits
+module
+
+public import RuskeySavage.Selection.RevealingBits
+
+@[expose] public section
 
 /-!
 # Concentration by revealing bits, for sums of terms on disjoint sets of bits

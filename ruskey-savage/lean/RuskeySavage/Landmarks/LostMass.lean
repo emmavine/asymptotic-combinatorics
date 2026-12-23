@@ -1,4 +1,8 @@
-import RuskeySavage.Landmarks.SegmentDraw
+module
+
+public import RuskeySavage.Landmarks.SegmentDraw
+
+@[expose] public section
 
 /-!
 # The landmark theorem: the mass lost by forbidding a small set of arrivals

@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Choice.Setup
+module
+
+public import RuskeySavage.Tools.Choice.Setup
+
+@[expose] public section
 
 /-!
 # The choice theorem: the two colors

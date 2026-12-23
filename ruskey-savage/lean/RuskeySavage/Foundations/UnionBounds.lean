@@ -1,4 +1,8 @@
-import RuskeySavage.Foundations.FiniteProbability
+module
+
+public import RuskeySavage.Foundations.FiniteProbability
+
+@[expose] public section
 
 /-!
 # Union bounds

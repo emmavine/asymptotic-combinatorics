@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Levels
+module
+
+public import RuskeySavage.Statements.Levels
+
+@[expose] public section
 
 /-!
 # From the single cycle of pieces to the Hamiltonian cycle

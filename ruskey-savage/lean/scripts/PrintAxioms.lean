@@ -1,7 +1,9 @@
-import RuskeySavage
-import Audit
-import Tests
-import Lean
+module
+
+public import RuskeySavage
+public import Audit
+public import Tests
+meta import Lean
 
 /-!
 Final checks, run by `check.sh` after the build (`lake env lean scripts/PrintAxioms.lean`).
@@ -35,7 +37,8 @@ Moreover, the modules whose name is a prefix of the name of another module conta
 modules, and `scripts/kernel_check.sh` leaves them out for this reason. -/
 
 run_cmd do
-  let env ← getEnv
+  -- A separate environment with every private declaration and proof: a `module` file only sees the public part.
+  let env ← importModules (#[`RuskeySavage, `Audit, `Tests].map fun m => { module := m }) {}
   let mods := env.header.moduleNames
   let isProj (m : Name) := [`RuskeySavage, `Audit, `Tests].contains m.getRoot
   let proj := mods.filter isProj

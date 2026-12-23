@@ -1,4 +1,8 @@
-import RuskeySavage.Foundations.Brouwer.Simplex
+module
+
+public import RuskeySavage.Foundations.Brouwer.Simplex
+
+@[expose] public section
 
 /-!
 # Brouwer's theorem on the unit ball of the norm `ℓ¹`

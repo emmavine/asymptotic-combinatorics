@@ -1,5 +1,9 @@
-import RuskeySavage.Paths.Opening
-import Tests.UniformWeight
+module
+
+public import RuskeySavage.Paths.Opening
+public import Tests.UniformWeight
+
+@[expose] public section
 
 /-!
 # The hypotheses of the opening lemma are satisfiable with a late double

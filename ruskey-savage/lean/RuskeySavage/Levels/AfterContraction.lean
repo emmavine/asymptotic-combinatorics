@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.ContractingInRegion
+module
+
+public import RuskeySavage.Levels.ContractingInRegion
+
+@[expose] public section
 
 /-!
 # (F1) to (F3) after contraction

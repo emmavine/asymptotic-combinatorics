@@ -1,4 +1,8 @@
-import RuskeySavage.Merging.Connections.FromWalks
+module
+
+public import RuskeySavage.Merging.Connections.FromWalks
+
+@[expose] public section
 
 /-!
 # The lemma on disjoint connections

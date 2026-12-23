@@ -1,5 +1,9 @@
-import RuskeySavage.NearlyFull.PerfectMatching
-import RuskeySavage.NearlyFull.Colors
+module
+
+public import RuskeySavage.NearlyFull.PerfectMatching
+public import RuskeySavage.NearlyFull.Colors
+
+@[expose] public section
 
 /-!
 # Few free edges in one direction, step 6: pieces, colours, ranks

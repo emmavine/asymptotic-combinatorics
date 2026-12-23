@@ -1,4 +1,8 @@
-import RuskeySavage.Paths.Blocks.BlockLaw
+module
+
+public import RuskeySavage.Paths.Blocks.BlockLaw
+
+@[expose] public section
 
 /-!
 # The proposition on paths and their ends, the forest `P` given by the states of the blocks

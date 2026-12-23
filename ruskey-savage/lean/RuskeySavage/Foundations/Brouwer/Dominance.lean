@@ -1,4 +1,8 @@
-import RuskeySavage.Foundations.Brouwer.Sperner
+module
+
+public import RuskeySavage.Foundations.Brouwer.Sperner
+
+@[expose] public section
 
 /-!
 # Dominance relations for Scarf's lemma

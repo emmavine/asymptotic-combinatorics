@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Rounding
+module
+
+public import RuskeySavage.Tools.Rounding
+
+@[expose] public section
 
 /-!
 # Orientation and levels of the remaining pieces (the group of all the remainders)

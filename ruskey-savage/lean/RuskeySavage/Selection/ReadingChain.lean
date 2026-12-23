@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.TreeReading
-import RuskeySavage.Selection.Announcements
+module
+
+public import RuskeySavage.Selection.TreeReading
+public import RuskeySavage.Selection.Announcements
+
+@[expose] public section
 
 /-!
 # A reading as a word (positions of the interval law)

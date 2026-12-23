@@ -1,6 +1,10 @@
-import RuskeySavage.Levels.Divisibility
-import RuskeySavage.Levels.RandomRoles
-import RuskeySavage.Merging.Squares.Thresholds
+module
+
+public import RuskeySavage.Levels.Divisibility
+public import RuskeySavage.Levels.RandomRoles
+public import RuskeySavage.Merging.Squares.Thresholds
+
+@[expose] public section
 
 /-!
 # Preparation of the pieces

@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.SimultaneousChoice
+module
+
+public import RuskeySavage.Levels.SimultaneousChoice
+
+@[expose] public section
 
 /-!
 # From the chosen outcome to the levels

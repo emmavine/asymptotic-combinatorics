@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The crossing proposition: intervals laid end to end on a line, cut into unit segments

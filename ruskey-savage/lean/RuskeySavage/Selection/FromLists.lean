@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Watching
+module
+
+public import RuskeySavage.Selection.Watching
+
+@[expose] public section
 
 /-!
 # Reduction of the selection theorem to the lists

@@ -1,4 +1,8 @@
-import RuskeySavage.Basic.Regions
+module
+
+public import RuskeySavage.Basic.Regions
+
+@[expose] public section
 
 /-!
 # A quadratic label on the cube (used to realize the levels theorem)

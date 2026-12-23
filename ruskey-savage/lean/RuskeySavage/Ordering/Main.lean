@@ -1,6 +1,10 @@
-import RuskeySavage.Ordering.Multipliers
-import RuskeySavage.Ordering.RemovingCycles
-import RuskeySavage.Selection.Data
+module
+
+public import RuskeySavage.Ordering.Multipliers
+public import RuskeySavage.Ordering.RemovingCycles
+public import RuskeySavage.Selection.Data
+
+@[expose] public section
 
 /-!
 # The proposition on the ranks

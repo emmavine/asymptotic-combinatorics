@@ -1,5 +1,9 @@
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.FiniteProbability
+module
+
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.FiniteProbability
+
+@[expose] public section
 
 /-!
 # Statements of two known theorems

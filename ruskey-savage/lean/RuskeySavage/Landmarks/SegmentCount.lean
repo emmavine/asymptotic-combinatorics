@@ -1,4 +1,8 @@
-import RuskeySavage.Landmarks.SegmentRead
+module
+
+public import RuskeySavage.Landmarks.SegmentRead
+
+@[expose] public section
 
 /-!
 # The landmark theorem: weighted count of the segment actions

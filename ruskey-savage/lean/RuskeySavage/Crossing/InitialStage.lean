@@ -1,5 +1,9 @@
-import RuskeySavage.Crossing.Doubling
-import RuskeySavage.Crossing.SpectralGap
+module
+
+public import RuskeySavage.Crossing.Doubling
+public import RuskeySavage.Crossing.SpectralGap
+
+@[expose] public section
 
 /-!
 # The crossing proposition: the initial stage, with the vertical weights of `Z`

@@ -1,4 +1,8 @@
-import RuskeySavage.NearlyFull.Sparse
+module
+
+public import RuskeySavage.NearlyFull.Sparse
+
+@[expose] public section
 
 /-!
 # Few free edges in one direction, step 4: a perfect matching in a connected union of subcubes

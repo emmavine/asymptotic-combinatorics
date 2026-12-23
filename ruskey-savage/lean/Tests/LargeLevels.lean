@@ -1,6 +1,10 @@
-import RuskeySavage.Levels.Main
-import Tests.PerfectMatchings
-import Tests.UniformWeight
+module
+
+public import RuskeySavage.Levels.Main
+public import Tests.PerfectMatchings
+public import Tests.UniformWeight
+
+@[expose] public section
 
 /-!
 # Systems of levels exist for every number of levels

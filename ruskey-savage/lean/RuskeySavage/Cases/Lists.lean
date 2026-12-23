@@ -1,4 +1,8 @@
-import RuskeySavage.Basic.Regions
+module
+
+public import RuskeySavage.Basic.Regions
+
+@[expose] public section
 
 /-!
 # The lemma on the lists: good pairs, transversality, sizes of the lists

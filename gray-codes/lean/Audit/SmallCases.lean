@@ -1,4 +1,8 @@
-import Audit.Statement
+module
+
+public import Audit.Statement
+
+@[expose] public section
 
 /-!
 # Small cases: `H 2 = 1` and `H 3 = 6`

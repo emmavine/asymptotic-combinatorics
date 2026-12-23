@@ -1,5 +1,9 @@
-import RuskeySavage.Circuits.Kernel
-import RuskeySavage.Statements.Circuits
+module
+
+public import RuskeySavage.Circuits.Kernel
+public import RuskeySavage.Statements.Circuits
+
+@[expose] public section
 
 /-!
 # Circuits: the generating function of the loop erasure

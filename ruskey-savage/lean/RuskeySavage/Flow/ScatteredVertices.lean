@@ -1,5 +1,9 @@
-import RuskeySavage.Tools.StarNeighbors
-import RuskeySavage.Flow.Assembly
+module
+
+public import RuskeySavage.Tools.StarNeighbors
+public import RuskeySavage.Flow.Assembly
+
+@[expose] public section
 
 /-!
 # The lemma on scattered vertices

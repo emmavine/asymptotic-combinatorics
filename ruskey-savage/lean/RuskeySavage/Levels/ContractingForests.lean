@@ -1,4 +1,8 @@
-import RuskeySavage.Basic.Forests
+module
+
+public import RuskeySavage.Basic.Forests
+
+@[expose] public section
 
 /-!
 # Contracting links of a forest of paths

@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Covariances
+module
+
+public import RuskeySavage.Selection.Covariances
+
+@[expose] public section
 
 /-!
 # Concentration of a signed degree sum by its boundary (the boundary concentration lemma)

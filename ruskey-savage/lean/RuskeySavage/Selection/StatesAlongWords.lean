@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.ReadingDanger
+module
+
+public import RuskeySavage.Selection.ReadingDanger
+
+@[expose] public section
 
 /-!
 # The states along a word of positive mass

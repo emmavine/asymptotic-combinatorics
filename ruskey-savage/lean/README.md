@@ -52,6 +52,13 @@ theorem asymptoticRuskeySavage : AsymptoticRuskeySavage
 Inside the proof, a matching is a finite set of edges, and the statement is called `Combined.AsymptoticRS`. The equivalence of the two forms
 is `RSAudit.asymptoticRS_iff_standalone`.
 
+## Palomar registry files
+
+[`Challenge.lean`](Challenge.lean) states the theorem with Mathlib only; [`Solution.lean`](Solution.lean) gives the proof under the same
+names. [`comparator.json`](comparator.json) lists the compared declarations for
+[Comparator](https://github.com/leanprover/comparator), and [`formalization.yaml`](formalization.yaml) records sources, authorship,
+use of AI and review status. The `sorry` in `Challenge.lean` is intentional: it is the statement to be proved.
+
 ## How to check the proof
 
 Requirements: [elan](https://github.com/leanprover/elan) (the Lean version manager), git (Lake uses it to download Mathlib), and about 15 GB of

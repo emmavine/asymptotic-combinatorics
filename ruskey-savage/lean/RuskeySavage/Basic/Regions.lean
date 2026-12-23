@@ -1,5 +1,9 @@
-import RuskeySavage.Basic.MaximalMatchings
-import RuskeySavage.Basic.Weights
+module
+
+public import RuskeySavage.Basic.MaximalMatchings
+public import RuskeySavage.Basic.Weights
+
+@[expose] public section
 
 /-!
 # The cube, its regions, the detour lists

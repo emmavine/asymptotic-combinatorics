@@ -1,32 +1,34 @@
-import RuskeySavage.Foundations.Averaging
-import RuskeySavage.Foundations.Brouwer.Dominance
-import RuskeySavage.Foundations.Brouwer.L1Ball
-import RuskeySavage.Foundations.Brouwer.Scarf
-import RuskeySavage.Foundations.Brouwer.Simplex
-import RuskeySavage.Foundations.Brouwer.Sperner
-import RuskeySavage.Foundations.Components
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.EdgeIsoperimetry
-import RuskeySavage.Foundations.EdgeSets
-import RuskeySavage.Foundations.FiniteProbability
-import RuskeySavage.Foundations.Fink.Companions
-import RuskeySavage.Foundations.Fink.Crossing
-import RuskeySavage.Foundations.Fink.Theorem
-import RuskeySavage.Foundations.Hypercube
-import RuskeySavage.Foundations.HypercubeEdges
-import RuskeySavage.Foundations.IsoperimetryStatement
-import RuskeySavage.Foundations.KnownTheorems
-import RuskeySavage.Foundations.LinearForests
-import RuskeySavage.Foundations.LocalLemma
-import RuskeySavage.Foundations.McDiarmid
-import RuskeySavage.Foundations.Pairings
-import RuskeySavage.Foundations.Parity
-import RuskeySavage.Foundations.ProbabilityAndBalls
-import RuskeySavage.Foundations.ProductExpectations
-import RuskeySavage.Foundations.Resampling
-import RuskeySavage.Foundations.Subcubes
-import RuskeySavage.Foundations.UncoveredVertices
-import RuskeySavage.Foundations.UnionBounds
+module
+
+public import RuskeySavage.Foundations.Averaging
+public import RuskeySavage.Foundations.Brouwer.Dominance
+public import RuskeySavage.Foundations.Brouwer.L1Ball
+public import RuskeySavage.Foundations.Brouwer.Scarf
+public import RuskeySavage.Foundations.Brouwer.Simplex
+public import RuskeySavage.Foundations.Brouwer.Sperner
+public import RuskeySavage.Foundations.Components
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.EdgeIsoperimetry
+public import RuskeySavage.Foundations.EdgeSets
+public import RuskeySavage.Foundations.FiniteProbability
+public import RuskeySavage.Foundations.Fink.Companions
+public import RuskeySavage.Foundations.Fink.Crossing
+public import RuskeySavage.Foundations.Fink.Theorem
+public import RuskeySavage.Foundations.Hypercube
+public import RuskeySavage.Foundations.HypercubeEdges
+public import RuskeySavage.Foundations.IsoperimetryStatement
+public import RuskeySavage.Foundations.KnownTheorems
+public import RuskeySavage.Foundations.LinearForests
+public import RuskeySavage.Foundations.LocalLemma
+public import RuskeySavage.Foundations.McDiarmid
+public import RuskeySavage.Foundations.Pairings
+public import RuskeySavage.Foundations.Parity
+public import RuskeySavage.Foundations.ProbabilityAndBalls
+public import RuskeySavage.Foundations.ProductExpectations
+public import RuskeySavage.Foundations.Resampling
+public import RuskeySavage.Foundations.Subcubes
+public import RuskeySavage.Foundations.UncoveredVertices
+public import RuskeySavage.Foundations.UnionBounds
 
 /-!
 # Foundations

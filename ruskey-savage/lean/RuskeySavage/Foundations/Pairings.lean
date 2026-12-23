@@ -1,5 +1,9 @@
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.EdgeSets
+module
+
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.EdgeSets
+
+@[expose] public section
 
 /-!
 # Pairing the elements of an even set

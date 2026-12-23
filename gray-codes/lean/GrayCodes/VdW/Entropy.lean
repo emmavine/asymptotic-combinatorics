@@ -9,13 +9,18 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import GrayCodes.VdW.Birkhoff
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Tactic
+module
+
+public import GrayCodes.VdW.Birkhoff
+public import Mathlib
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open scoped BigOperators
 

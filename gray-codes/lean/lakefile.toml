@@ -4,9 +4,6 @@ description = "The number of Hamiltonian cycles of the hypercube"
 keywords = ["math", "combinatorics", "hypercube", "Hamiltonian cycle", "Gray code", "permanent"]
 license = "Apache-2.0"
 defaultTargets = ["GrayCodes", "Audit"]
-# The files are ordinary (non-module) Lean files. This only silences a warning about the module system.
-allowNonModules = true
-
 # Style only: these linters say nothing about correctness.
 [leanOptions]
 weak.linter.deprecated = false
@@ -30,3 +27,10 @@ name = "GrayCodes"
 # The statement with Mathlib only, its proof, and small cases.
 [[lean_lib]]
 name = "Audit"
+
+# The statement to read, and its proof under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

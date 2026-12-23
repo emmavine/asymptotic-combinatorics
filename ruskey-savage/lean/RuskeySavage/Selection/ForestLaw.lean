@@ -1,4 +1,8 @@
-import RuskeySavage.Foundations
+module
+
+public import RuskeySavage.Foundations
+
+@[expose] public section
 
 /-!
 # A law on the subsets of a forest with prescribed local laws

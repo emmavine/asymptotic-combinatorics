@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.CircuitsAndSquares
-import RuskeySavage.Merging.LiftedWeights
+module
+
+public import RuskeySavage.Statements.CircuitsAndSquares
+public import RuskeySavage.Merging.LiftedWeights
+
+@[expose] public section
 
 /-!
 # Weights restricted to a sector

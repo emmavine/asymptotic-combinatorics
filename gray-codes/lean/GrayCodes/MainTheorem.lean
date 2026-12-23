@@ -1,6 +1,10 @@
-import GrayCodes.ConditionalTheorem
-import GrayCodes.Bregman
-import GrayCodes.VanDerWaerden
+module
+
+public import GrayCodes.ConditionalTheorem
+public import GrayCodes.Bregman
+public import GrayCodes.VanDerWaerden
+
+@[expose] public section
 
 /-!
 # The main theorem, without hypotheses

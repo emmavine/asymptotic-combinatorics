@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.ChoiceAndCuts
+module
+
+public import RuskeySavage.Statements.ChoiceAndCuts
+
+@[expose] public section
 
 /-!
 # The rounding lemma: simultaneous rounding of the edge weights and of the degrees

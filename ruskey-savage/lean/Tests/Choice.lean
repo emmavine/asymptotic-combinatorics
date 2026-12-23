@@ -1,5 +1,9 @@
-import RuskeySavage.Tools.Choice.Main
-import Tests.CubeWalk
+module
+
+public import RuskeySavage.Tools.Choice.Main
+public import Tests.CubeWalk
+
+@[expose] public section
 
 /-!
 # The hypotheses of the choice theorem are satisfiable

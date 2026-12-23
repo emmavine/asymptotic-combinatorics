@@ -1,3 +1,5 @@
-import Audit.Statement
-import Audit.Equivalence
-import Audit.SmallCases
+module
+
+public import Audit.Statement
+public import Audit.Equivalence
+public import Audit.SmallCases

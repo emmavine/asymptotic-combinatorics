@@ -1,6 +1,10 @@
-import RuskeySavage.Levels.GoodOutcome
-import RuskeySavage.Tools.Choice.Main
-import RuskeySavage.Merging.Squares.VisitsNearTarget
+module
+
+public import RuskeySavage.Levels.GoodOutcome
+public import RuskeySavage.Tools.Choice.Main
+public import RuskeySavage.Merging.Squares.VisitsNearTarget
+
+@[expose] public section
 
 /-!
 # The simultaneous choice on all the sectors

@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.Sectors
+module
+
+public import RuskeySavage.Levels.Sectors
+
+@[expose] public section
 
 /-!
 # The simultaneous choice

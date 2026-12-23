@@ -1,4 +1,8 @@
-import RuskeySavage.Paths.Blocks.SpectralGap
+module
+
+public import RuskeySavage.Paths.Blocks.SpectralGap
+
+@[expose] public section
 
 /-!
 # The crossing proposition: the spectral gap from rows, with at most some neighbours excluded from each relay set

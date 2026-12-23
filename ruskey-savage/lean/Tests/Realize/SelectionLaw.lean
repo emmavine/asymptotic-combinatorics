@@ -1,5 +1,9 @@
-import Tests.Realize.SelectionData
-import Tests.UniformWeight
+module
+
+public import Tests.Realize.SelectionData
+public import Tests.UniformWeight
+
+@[expose] public section
 
 /-!
 # A law that satisfies (T1) to (T6) for the selection data with many holes

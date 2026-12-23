@@ -1,5 +1,9 @@
-import RuskeySavage.Grid.PathDecomposition
-import RuskeySavage.Tools.Choice.Main
+module
+
+public import RuskeySavage.Grid.PathDecomposition
+public import RuskeySavage.Tools.Choice.Main
+
+@[expose] public section
 
 /-!
 # The grid theorem: random signs on the paths

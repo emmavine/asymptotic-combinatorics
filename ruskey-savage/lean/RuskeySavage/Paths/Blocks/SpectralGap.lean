@@ -1,5 +1,9 @@
-import RuskeySavage.Tools.RelayFromLists
-import RuskeySavage.Statements.FlowAndPaths
+module
+
+public import RuskeySavage.Tools.RelayFromLists
+public import RuskeySavage.Statements.FlowAndPaths
+
+@[expose] public section
 
 /-!
 # The proposition on paths and their ends, the spectral gap given by the marks

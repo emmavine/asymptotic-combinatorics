@@ -1,5 +1,9 @@
-import RuskeySavage.Merging.Squares.SectorWeights
-import RuskeySavage.Tools.RemovalStatement
+module
+
+public import RuskeySavage.Merging.Squares.SectorWeights
+public import RuskeySavage.Tools.RemovalStatement
+
+@[expose] public section
 
 /-!
 # The free weights after the removal of the landmarks
@@ -19,13 +23,19 @@ open Finset SimpleGraph RuskeySavage Combined Combined.Realize Filter Topology
 
 variable {n : ℕ}
 
+lemma ptype_link.freeHor_mem {M : Finset (Sym2 (V n))} {o : Option (Fin n)} {e : Sym2 (V n)}
+    (h : e ∈ freeHor M o) : e ∈ freeE M := by
+  classical
+  unfold freeHor at h
+  exact (mem_filter.1 h).1
+
 /-- Along a link the region is kept and the parity changes. -/
 lemma ptype_link {M : Finset (Sym2 (V n))} {o : Option (Fin n)} {P : Finset (Sym2 (V n))}
     {Lk : Finset (Sym2 (Place n))} {ι : Type} {inn out : ι → Place n}
     (hS : PieceSystem M o P Lk inn out) {p q : Place n} (h : s(p, q) ∈ Lk) :
     ptype o q = ((ptype o p).1, !(ptype o p).2) := by
   have h1 := (hS.link _ _ h).2.2.1
-  have hadj : (Q n).Adj p.1 q.1 := (mem_freeE.1 (freeHor_mem h1)).1
+  have hadj : (Q n).Adj p.1 q.1 := (mem_freeE.1 (ptype_link.freeHor_mem h1)).1
   obtain ⟨j, hj⟩ := adj_iff_flip.1 hadj
   have h2 : s(p.1, fl j p.1) ∈ freeHor M o := by
     rw [show fl j p.1 = q.1 from hj.symm]; exact h1
@@ -36,11 +46,6 @@ lemma ptype_link {M : Finset (Sym2 (V n))} {o : Option (Fin n)} {P : Finset (Sym
   · show decide (IsEvenV q.1) = !decide (IsEvenV p.1)
     have h3 := CubeParity.even_of_adj hadj
     rw [decide_eq_decide.2 h3, decide_not]
-where
-  freeHor_mem {e : Sym2 (V n)} (h : e ∈ freeHor M o) : e ∈ freeE M := by
-    classical
-    unfold freeHor at h
-    exact (mem_filter.1 h).1
 
 section Level
 

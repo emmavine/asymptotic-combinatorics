@@ -1,5 +1,9 @@
-import RuskeySavage.Flow.LineEstimate
-import RuskeySavage.Flow.Assembly
+module
+
+public import RuskeySavage.Flow.LineEstimate
+public import RuskeySavage.Flow.Assembly
+
+@[expose] public section
 
 /-!
 # The lemma on the cut tests: one predictable set

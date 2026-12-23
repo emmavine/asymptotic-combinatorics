@@ -1,7 +1,11 @@
-import RuskeySavage.Statements.Selection
-import RuskeySavage.Basic.Asymptotics
-import RuskeySavage.Statements.ForestReserveGrid
-import RuskeySavage.Statements.FlowAndPaths
+module
+
+public import RuskeySavage.Statements.Selection
+public import RuskeySavage.Basic.Asymptotics
+public import RuskeySavage.Statements.ForestReserveGrid
+public import RuskeySavage.Statements.FlowAndPaths
+
+@[expose] public section
 
 /-!
 # Perfect matchings with the uniform weight satisfy the statements up to the flow theorem

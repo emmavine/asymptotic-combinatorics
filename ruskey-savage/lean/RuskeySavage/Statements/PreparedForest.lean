@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.FlowAndPaths
+module
+
+public import RuskeySavage.Statements.FlowAndPaths
+
+@[expose] public section
 
 /-!
 # Statements: the prepared linear forest

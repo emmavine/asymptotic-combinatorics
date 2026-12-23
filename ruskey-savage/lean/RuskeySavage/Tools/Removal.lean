@@ -1,6 +1,10 @@
-import RuskeySavage.Tools.Dispersion
-import RuskeySavage.Tools.Diffusion
-import RuskeySavage.Tools.EnergyLoss
+module
+
+public import RuskeySavage.Tools.Dispersion
+public import RuskeySavage.Tools.Diffusion
+public import RuskeySavage.Tools.EnergyLoss
+
+@[expose] public section
 
 /-!
 # The removal proposition

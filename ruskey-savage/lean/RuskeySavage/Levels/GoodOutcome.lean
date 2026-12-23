@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.TestFamily
+module
+
+public import RuskeySavage.Levels.TestFamily
+
+@[expose] public section
 
 /-!
 # What the tests give

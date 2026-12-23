@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.ForestLaw
+module
+
+public import RuskeySavage.Selection.ForestLaw
+
+@[expose] public section
 
 /-!
 # Signs of the covariances of the degrees (the concentration lemma for one rank, first part)

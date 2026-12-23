@@ -1,5 +1,9 @@
-import RuskeySavage.Merging.Squares.Demands
-import RuskeySavage.Merging.Squares.AfterRemoval
+module
+
+public import RuskeySavage.Merging.Squares.Demands
+public import RuskeySavage.Merging.Squares.AfterRemoval
+
+@[expose] public section
 
 /-!
 # The landmarks: designated sides and paths

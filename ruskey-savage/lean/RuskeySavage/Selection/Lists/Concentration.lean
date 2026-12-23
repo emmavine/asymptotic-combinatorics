@@ -1,6 +1,10 @@
-import RuskeySavage.Selection.Lists.Certificates
-import RuskeySavage.Selection.Lists.TreeBits
-import RuskeySavage.Selection.IntervalEntropy
+module
+
+public import RuskeySavage.Selection.Lists.Certificates
+public import RuskeySavage.Selection.Lists.TreeBits
+public import RuskeySavage.Selection.IntervalEntropy
+
+@[expose] public section
 
 /-!
 # The two concentration steps of the list proposition

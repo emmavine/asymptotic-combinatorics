@@ -1,5 +1,9 @@
-import RuskeySavage.Circuits.WalkEstimates
-import RuskeySavage.Statements.CircuitsAndSquares
+module
+
+public import RuskeySavage.Circuits.WalkEstimates
+public import RuskeySavage.Statements.CircuitsAndSquares
+
+@[expose] public section
 
 /-!
 # Circuits: the masses, and reversibility

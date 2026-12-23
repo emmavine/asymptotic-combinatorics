@@ -1,4 +1,8 @@
-import RuskeySavage.Flow.Obstruction
+module
+
+public import RuskeySavage.Flow.Obstruction
+
+@[expose] public section
 
 /-!
 # The flow theorem: conclusion

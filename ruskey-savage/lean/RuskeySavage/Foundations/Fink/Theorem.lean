@@ -1,10 +1,14 @@
-import RuskeySavage.Foundations.Components
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.EdgeSets
-import RuskeySavage.Foundations.Fink.Companions
-import RuskeySavage.Foundations.Fink.Crossing
-import RuskeySavage.Foundations.KnownTheorems
-import RuskeySavage.Foundations.Subcubes
+module
+
+public import RuskeySavage.Foundations.Components
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.EdgeSets
+public import RuskeySavage.Foundations.Fink.Companions
+public import RuskeySavage.Foundations.Fink.Crossing
+public import RuskeySavage.Foundations.KnownTheorems
+public import RuskeySavage.Foundations.Subcubes
+
+@[expose] public section
 
 /-!
 # Fink's theorem on perfect matchings

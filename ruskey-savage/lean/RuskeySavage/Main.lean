@@ -1,20 +1,24 @@
-import RuskeySavage.Assembly.FromSteps
-import RuskeySavage.Grid.Extremes.Main
-import RuskeySavage.Reserve.Main
-import RuskeySavage.Flow.Main
-import RuskeySavage.Merging.Squares.Main
-import RuskeySavage.Merging.Squares.DistantSquares
-import RuskeySavage.Grid.Main
-import RuskeySavage.Paths.Opening
-import RuskeySavage.Paths.Marks.Main
-import RuskeySavage.Paths.Blocks.Main
-import RuskeySavage.Levels.Walk.TwoTargets
-import RuskeySavage.Merging.Connections.Main
-import RuskeySavage.Landmarks.Main
-import RuskeySavage.Crossing.EndTypes.Main
-import RuskeySavage.Levels.Main
-import RuskeySavage.Selection.Lists.Main
-import RuskeySavage.Crossing.Main
+module
+
+public import RuskeySavage.Assembly.FromSteps
+public import RuskeySavage.Grid.Extremes.Main
+public import RuskeySavage.Reserve.Main
+public import RuskeySavage.Flow.Main
+public import RuskeySavage.Merging.Squares.Main
+public import RuskeySavage.Merging.Squares.DistantSquares
+public import RuskeySavage.Grid.Main
+public import RuskeySavage.Paths.Opening
+public import RuskeySavage.Paths.Marks.Main
+public import RuskeySavage.Paths.Blocks.Main
+public import RuskeySavage.Levels.Walk.TwoTargets
+public import RuskeySavage.Merging.Connections.Main
+public import RuskeySavage.Landmarks.Main
+public import RuskeySavage.Crossing.EndTypes.Main
+public import RuskeySavage.Levels.Main
+public import RuskeySavage.Selection.Lists.Main
+public import RuskeySavage.Crossing.Main
+
+@[expose] public section
 
 /-!
 # The main theorem

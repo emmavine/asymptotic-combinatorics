@@ -1,6 +1,10 @@
-import RuskeySavage.Paths.Marks.DemandChange
-import RuskeySavage.Paths.Marks.Positions
-import RuskeySavage.Crossing.SmallChange
+module
+
+public import RuskeySavage.Paths.Marks.DemandChange
+public import RuskeySavage.Paths.Marks.Positions
+public import RuskeySavage.Crossing.SmallChange
+
+@[expose] public section
 
 /-!
 # The marking proposition, the other tests

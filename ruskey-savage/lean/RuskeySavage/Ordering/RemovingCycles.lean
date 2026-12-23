@@ -1,5 +1,9 @@
-import RuskeySavage.Ordering.ActivatingSquares
-import RuskeySavage.Foundations.Components
+module
+
+public import RuskeySavage.Ordering.ActivatingSquares
+public import RuskeySavage.Foundations.Components
+
+@[expose] public section
 
 /-!
 # Removing the cycles of the support of `f`

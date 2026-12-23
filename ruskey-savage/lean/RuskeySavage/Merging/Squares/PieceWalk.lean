@@ -1,6 +1,10 @@
-import RuskeySavage.Tools.DispersionOfProducts
-import RuskeySavage.Merging.Squares.Access
-import RuskeySavage.Merging.Squares.AfterRemoval
+module
+
+public import RuskeySavage.Tools.DispersionOfProducts
+public import RuskeySavage.Merging.Squares.Access
+public import RuskeySavage.Merging.Squares.AfterRemoval
+
+@[expose] public section
 
 /-!
 # The walk on the pieces: row sums and dispersion

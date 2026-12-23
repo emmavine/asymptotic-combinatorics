@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Covariances
+module
+
+public import RuskeySavage.Selection.Covariances
+
+@[expose] public section
 
 /-!
 # A vertex-product law on a forest is determined by its local marginals

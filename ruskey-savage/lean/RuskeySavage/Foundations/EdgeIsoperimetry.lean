@@ -1,7 +1,11 @@
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.Hypercube
-import RuskeySavage.Foundations.HypercubeEdges
-import RuskeySavage.Foundations.IsoperimetryStatement
+module
+
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.Hypercube
+public import RuskeySavage.Foundations.HypercubeEdges
+public import RuskeySavage.Foundations.IsoperimetryStatement
+
+@[expose] public section
 
 /-!
 # The edge isoperimetric inequality
@@ -47,7 +51,7 @@ lemma key_ineq {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
   have hH := two_mul_log_two_le_binEntropy hp0 hp1
   have hbin : binEntropy (a / (a + b)) = -(a / (a + b) * log (a / (a + b))) -
       (1 - a / (a + b)) * log (1 - a / (a + b)) := by
-    simp only [binEntropy, log_inv]; ring
+    rw [binEntropy_eq_negMulLog_add_negMulLog_one_sub]; simp only [negMulLog]; ring
   rw [hbin] at hH
   rw [xlogx_split (x := a) hs0, xlogx_split (x := b) hs0, h1p]
   have hap : a = a / (a + b) * (a + b) := by field_simp

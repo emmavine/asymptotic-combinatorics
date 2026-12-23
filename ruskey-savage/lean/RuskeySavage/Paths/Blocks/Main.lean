@@ -1,6 +1,10 @@
-import RuskeySavage.Paths.Blocks.Draw
-import RuskeySavage.Paths.Blocks.Numbers
-import RuskeySavage.Tools.Choice.Main
+module
+
+public import RuskeySavage.Paths.Blocks.Draw
+public import RuskeySavage.Paths.Blocks.Numbers
+public import RuskeySavage.Tools.Choice.Main
+
+@[expose] public section
 
 /-!
 # The proposition on paths and their ends

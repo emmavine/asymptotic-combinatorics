@@ -9,13 +9,18 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import GrayCodes.VdW.Stable
-import Mathlib.Analysis.Complex.JensenFormula
-import Mathlib.Analysis.Analytic.Polynomial
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.Polynomial.Degree.SmallDegree
-import Mathlib.Tactic
+module
+
+public import GrayCodes.VdW.Stable
+public import Mathlib
+public import Mathlib.Analysis.Complex.JensenFormula
+public import Mathlib.Analysis.Analytic.Polynomial
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Filter MeasureTheory Metric Real Set
 

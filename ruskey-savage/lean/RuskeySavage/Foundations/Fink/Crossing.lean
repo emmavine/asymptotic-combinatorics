@@ -1,7 +1,11 @@
-import RuskeySavage.Foundations.Components
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.EdgeSets
-import RuskeySavage.Foundations.Fink.Companions
+module
+
+public import RuskeySavage.Foundations.Components
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.EdgeSets
+public import RuskeySavage.Foundations.Fink.Companions
+
+@[expose] public section
 
 /-!
 # Gluing two sets along a pair that joins them

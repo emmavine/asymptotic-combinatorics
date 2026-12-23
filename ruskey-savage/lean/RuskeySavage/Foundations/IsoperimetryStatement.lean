@@ -1,5 +1,9 @@
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.Hypercube
+module
+
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.Hypercube
+
+@[expose] public section
 
 /-!
 # Statement of the edge isoperimetric inequality

@@ -1,4 +1,8 @@
-import RuskeySavage.Merging.Squares.DistantSquares
+module
+
+public import RuskeySavage.Merging.Squares.DistantSquares
+
+@[expose] public section
 
 /-!
 # The two-target lemma: loss of norm along two steps

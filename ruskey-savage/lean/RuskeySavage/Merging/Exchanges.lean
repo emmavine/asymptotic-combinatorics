@@ -1,4 +1,8 @@
-import RuskeySavage.Foundations
+module
+
+public import RuskeySavage.Foundations
+
+@[expose] public section
 
 /-!
 # Merging cycles by exchanges, without orientation

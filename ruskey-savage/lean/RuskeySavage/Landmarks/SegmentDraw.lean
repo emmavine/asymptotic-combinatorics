@@ -1,4 +1,8 @@
-import RuskeySavage.Landmarks.SegmentKernel
+module
+
+public import RuskeySavage.Landmarks.SegmentKernel
+
+@[expose] public section
 
 /-!
 # The landmark theorem: the law on segment actions (three windows)

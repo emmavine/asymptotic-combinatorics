@@ -1,0 +1,89 @@
+version: "v0.4"
+
+project:
+  name: "Every matching of a high-dimensional hypercube extends to a Hamiltonian cycle"
+  description: >-
+    Ruskey and Savage asked in 1993 whether every matching of the n-dimensional hypercube Q_n, n at least 2, is contained in
+    a Hamiltonian cycle. This project proves it for all sufficiently large n: there is n_0 such that, for every n >= n_0,
+    every matching of Q_n (not necessarily perfect or maximal) is contained in a Hamiltonian cycle of Q_n. No explicit value
+    of n_0 is given, so the question remains open in the dimensions below n_0 that are not covered by earlier work. The case
+    of perfect matchings is Fink's theorem; earlier results for all matchings give a spanning union of cycles (Fink 2019) or
+    a single cycle through at least two thirds of the vertices (Fink and Mutze). The formal statement uses Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C70", "05C38"]
+
+sources:
+  - title: "Every matching of a high-dimensional hypercube extends to a Hamilton cycle"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25547202"
+    type: "original-proof"
+    relationship: "other"
+    location: "ruskey-savage/article/ruskey-savage.pdf in this repository"
+    note: "The result is first presented by this repository (article and formalization)."
+  - title: "Hamilton cycles that extend transposition matchings in Cayley graphs of S_n"
+    authors: ["Frank Ruskey", "Carla D. Savage"]
+    id: "doi:10.1137/0406012"
+    type: "paper"
+    relationship: "background"
+    note: "Origin of the question."
+  - title: "Perfect matchings extend to Hamilton cycles in hypercubes"
+    authors: ["Jiří Fink"]
+    id: "doi:10.1016/j.jctb.2007.02.007"
+    type: "paper"
+    relationship: "background"
+    note: "The case of perfect matchings. Fink's theorem is used in the proof and is proved again in the Lean sources."
+  - title: "Matchings extend into 2-factors in hypercubes"
+    authors: ["Jiří Fink"]
+    id: "doi:10.1007/s00493-017-3731-8"
+    type: "paper"
+    relationship: "background"
+    note: "Every matching lies in a spanning union of disjoint cycles."
+  - title: "Matchings in hypercubes extend to long cycles"
+    authors: ["Jiří Fink", "Torsten Mütze"]
+    id: "doi:10.1137/24M1670093"
+    type: "paper"
+    relationship: "background"
+    note: "Every matching lies in a single cycle through at least two thirds of the vertices."
+  - title: "Near-perfect matchings in large hypercubes extend to Hamilton cycles"
+    authors: ["emzeay"]
+    location: "https://github.com/emzeay/near-perfect-hypercube-matchings"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Preliminary manuscript and Lean code of November 2026, not peer reviewed. It announces the case of matchings with few
+      uncovered vertices, under hypotheses taken from published theorems. It predates this work, is not used, and its proof
+      has not been reviewed by us. The present theorem puts no condition on the number of uncovered vertices.
+
+status:
+  scope: >-
+    The main theorem of the article is formalized without further hypotheses. The threshold n_0 is not explicit, and nothing
+    is claimed for n < n_0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6", "Astra 6.2", "Astra 6.3"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: "AI-assisted search for the proof, writing of the article and Lean formalization, directed by the author."
+  notes: >-
+    This work relies heavily on AI systems. They contributed to the search for the proof, including its main ideas, to the
+    writing of the article, and to the entire Lean formalization. The author directed the work.
+
+fidelity:
+  divergences: "None known between the statement of Challenge.lean and the main theorem of the article."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The proof has been checked by the Lean kernel. The argument and the statement were read critically by AI systems. Neither
+    the written proof nor the formal statement has been reviewed by an independent human expert.

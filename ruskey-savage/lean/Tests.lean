@@ -1,20 +1,22 @@
-import Tests.Choice
-import Tests.CubeWalk
-import Tests.Grid
-import Tests.LargeLevels
-import Tests.ListsAndRelays
-import Tests.Opening
-import Tests.OrientedLinks
-import Tests.PerfectMatchings
-import Tests.Realize.Common
-import Tests.Realize.Landmarks
-import Tests.Realize.Levels
-import Tests.Realize.QuadraticLabel
-import Tests.Realize.SelectionData
-import Tests.Realize.SelectionLaw
-import Tests.Realize.UncoveredVertices
-import Tests.SquareExchange
-import Tests.Statement
-import Tests.TwoRegions
-import Tests.TwoRegionsLinks
-import Tests.UniformWeight
+module
+
+public import Tests.Choice
+public import Tests.CubeWalk
+public import Tests.Grid
+public import Tests.LargeLevels
+public import Tests.ListsAndRelays
+public import Tests.Opening
+public import Tests.OrientedLinks
+public import Tests.PerfectMatchings
+public import Tests.Realize.Common
+public import Tests.Realize.Landmarks
+public import Tests.Realize.Levels
+public import Tests.Realize.QuadraticLabel
+public import Tests.Realize.SelectionData
+public import Tests.Realize.SelectionLaw
+public import Tests.Realize.UncoveredVertices
+public import Tests.SquareExchange
+public import Tests.Statement
+public import Tests.TwoRegions
+public import Tests.TwoRegionsLinks
+public import Tests.UniformWeight

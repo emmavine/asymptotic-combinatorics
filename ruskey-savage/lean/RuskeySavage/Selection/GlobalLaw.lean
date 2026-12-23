@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.IntervalLaw
+module
+
+public import RuskeySavage.Selection.IntervalLaw
+
+@[expose] public section
 
 /-!
 # The global law of the interval theorem

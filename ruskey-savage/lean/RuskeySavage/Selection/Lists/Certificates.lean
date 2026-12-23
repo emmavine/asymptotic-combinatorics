@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Lists.RootedForests
+module
+
+public import RuskeySavage.Selection.Lists.RootedForests
+
+@[expose] public section
 
 /-!
 # The certificates

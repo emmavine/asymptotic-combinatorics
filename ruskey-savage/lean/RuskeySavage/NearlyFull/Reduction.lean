@@ -1,5 +1,9 @@
-import RuskeySavage.Cases.ThreeCases
-import RuskeySavage.NearlyFull.Main
+module
+
+public import RuskeySavage.Cases.ThreeCases
+public import RuskeySavage.NearlyFull.Main
+
+@[expose] public section
 
 /-!
 # Case (c) and the three cases

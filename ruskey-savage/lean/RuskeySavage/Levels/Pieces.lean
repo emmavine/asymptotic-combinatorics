@@ -1,5 +1,9 @@
-import RuskeySavage.Levels.AfterContraction
-import RuskeySavage.Levels.RemainingPieces
+module
+
+public import RuskeySavage.Levels.AfterContraction
+public import RuskeySavage.Levels.RemainingPieces
+
+@[expose] public section
 
 /-!
 # The pieces of a forest

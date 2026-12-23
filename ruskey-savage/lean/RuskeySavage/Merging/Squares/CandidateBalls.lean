@@ -1,4 +1,8 @@
-import RuskeySavage.Merging.Squares.PieceWalk
+module
+
+public import RuskeySavage.Merging.Squares.PieceWalk
+
+@[expose] public section
 
 /-!
 # Candidate squares and balls of the graph of the pieces

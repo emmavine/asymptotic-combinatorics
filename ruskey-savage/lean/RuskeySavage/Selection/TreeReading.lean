@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.ReadingLaw
-import RuskeySavage.Selection.TreeLaw
+module
+
+public import RuskeySavage.Selection.ReadingLaw
+public import RuskeySavage.Selection.TreeLaw
+
+@[expose] public section
 
 /-!
 # The reading of a selection datum selects with the tree law `treeW`

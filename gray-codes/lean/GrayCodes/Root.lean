@@ -1,4 +1,8 @@
-import GrayCodes.MainTheorem
+module
+
+public import GrayCodes.MainTheorem
+
+@[expose] public section
 
 /-!
 # The `2^n`-th root of the number of cycles

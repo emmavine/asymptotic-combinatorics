@@ -1,4 +1,8 @@
-import RuskeySavage.Ordering.ActivatingSquares
+module
+
+public import RuskeySavage.Ordering.ActivatingSquares
+
+@[expose] public section
 
 /-!
 # What a cut imposes on the columns

@@ -1,4 +1,8 @@
-import RuskeySavage.Crossing.OneCall
+module
+
+public import RuskeySavage.Crossing.OneCall
+
+@[expose] public section
 
 /-!
 # The crossing proposition: a doubling of the vertical step, resolving a matching of conflicts

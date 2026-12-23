@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Selection
+module
+
+public import RuskeySavage.Statements.Selection
+
+@[expose] public section
 
 /-!
 # A maximal matching with many holes (design for the selection data (D1) to (D4))

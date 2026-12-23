@@ -16,3 +16,6 @@ with a comment "PORT:". One theorem of the original that is not needed here was 
 (see GrayCodes/VdW/SourceBetheLower.lean). The namespace BeyondBethe of the original is kept.
 
 Only the files needed for Gurvits's Bethe lower bound on the permanent were taken.
+
+The files were later ported to the Lean module system (header "module", "public import", exposed public section, and an
+import of Mathlib in files that import parts of it).

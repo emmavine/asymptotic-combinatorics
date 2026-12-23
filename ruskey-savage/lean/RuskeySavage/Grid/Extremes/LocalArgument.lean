@@ -1,4 +1,8 @@
-import RuskeySavage.Grid.Extremes.Basic
+module
+
+public import RuskeySavage.Grid.Extremes.Basic
+
+@[expose] public section
 
 /-!
 # The lemma on extreme ranks: the local argument

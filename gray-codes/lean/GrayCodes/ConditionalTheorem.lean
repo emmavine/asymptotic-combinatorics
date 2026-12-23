@@ -1,7 +1,11 @@
-import GrayCodes.PermutationClasses
-import GrayCodes.Hypercube
-import GrayCodes.CycleCountBound
-import GrayCodes.Asymptotics
+module
+
+public import GrayCodes.PermutationClasses
+public import GrayCodes.Hypercube
+public import GrayCodes.CycleCountBound
+public import GrayCodes.Asymptotics
+
+@[expose] public section
 
 /-!
 # The main theorem, assuming the two permanent bounds

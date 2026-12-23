@@ -1,5 +1,9 @@
-import RuskeySavage.Ordering.ActivatingSquares
-import RuskeySavage.Foundations.Brouwer.L1Ball
+module
+
+public import RuskeySavage.Ordering.ActivatingSquares
+public import RuskeySavage.Foundations.Brouwer.L1Ball
+
+@[expose] public section
 
 /-!
 # A consistent optimum: the fixed point

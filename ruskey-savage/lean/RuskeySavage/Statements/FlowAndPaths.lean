@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Selection
+module
+
+public import RuskeySavage.Statements.Selection
+
+@[expose] public section
 
 /-!
 # Statements: from the selection to the paths

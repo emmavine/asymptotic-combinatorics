@@ -1,5 +1,9 @@
-import RuskeySavage.Grid.RandomSigns
-import RuskeySavage.Statements.ForestReserveGrid
+module
+
+public import RuskeySavage.Grid.RandomSigns
+public import RuskeySavage.Statements.ForestReserveGrid
+
+@[expose] public section
 
 /-!
 # The grid theorem: one step, from the mesh `h` to the mesh `2h`

@@ -1,6 +1,10 @@
-import RuskeySavage.Flow.Basics
-import RuskeySavage.Tools.CutCriterion
-import RuskeySavage.Basic.Asymptotics
+module
+
+public import RuskeySavage.Flow.Basics
+public import RuskeySavage.Tools.CutCriterion
+public import RuskeySavage.Basic.Asymptotics
+
+@[expose] public section
 
 /-!
 # The flow theorem: the deterministic assembly

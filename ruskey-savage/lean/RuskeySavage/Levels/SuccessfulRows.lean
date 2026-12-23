@@ -1,5 +1,9 @@
-import RuskeySavage.Levels.RandomRoles
-import RuskeySavage.Merging.Squares.Marking
+module
+
+public import RuskeySavage.Levels.RandomRoles
+public import RuskeySavage.Merging.Squares.Marking
+
+@[expose] public section
 
 /-!
 # Successful rows

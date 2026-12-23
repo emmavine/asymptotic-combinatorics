@@ -1,5 +1,9 @@
-import RuskeySavage.Foundations.Brouwer.Dominance
-import RuskeySavage.Foundations.Brouwer.Scarf
+module
+
+public import RuskeySavage.Foundations.Brouwer.Dominance
+public import RuskeySavage.Foundations.Brouwer.Scarf
+
+@[expose] public section
 
 /-!
 # Brouwer's theorem on a simplex

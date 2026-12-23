@@ -1,6 +1,10 @@
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.EdgeSets
-import RuskeySavage.Foundations.FiniteProbability
+module
+
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.EdgeSets
+public import RuskeySavage.Foundations.FiniteProbability
+
+@[expose] public section
 
 /-!
 # Elementary probability, and balls in the hypercube

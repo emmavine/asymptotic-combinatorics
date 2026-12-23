@@ -1,4 +1,8 @@
-import RuskeySavage.Paths.OneRegion
+module
+
+public import RuskeySavage.Paths.OneRegion
+
+@[expose] public section
 
 /-!
 # Why the orientation of the paths is given up

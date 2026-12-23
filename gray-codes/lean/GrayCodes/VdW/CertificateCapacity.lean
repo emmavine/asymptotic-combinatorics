@@ -9,9 +9,14 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import GrayCodes.VdW.ClusterFactors
-import GrayCodes.VdW.CapacityOrder
-import Mathlib.Analysis.MeanInequalities
+module
+
+public import GrayCodes.VdW.ClusterFactors
+public import GrayCodes.VdW.CapacityOrder
+public import Mathlib
+public import Mathlib.Analysis.MeanInequalities
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -1,4 +1,8 @@
-import RuskeySavage.Crossing.EndTypes.Couples
+module
+
+public import RuskeySavage.Crossing.EndTypes.Couples
+
+@[expose] public section
 
 /-!
 # Two regions: the contracted links and the four types of pieces

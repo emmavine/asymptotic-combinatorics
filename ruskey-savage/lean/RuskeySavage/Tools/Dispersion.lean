@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Walk
+module
+
+public import RuskeySavage.Tools.Walk
+
+@[expose] public section
 
 /-!
 # The dispersion lemma (i): dispersion in fixed time

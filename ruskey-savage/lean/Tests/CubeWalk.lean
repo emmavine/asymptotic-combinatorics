@@ -1,5 +1,9 @@
-import RuskeySavage.Tools.DispersionOfProducts
-import RuskeySavage.Crossing.SmallChange
+module
+
+public import RuskeySavage.Tools.DispersionOfProducts
+public import RuskeySavage.Crossing.SmallChange
+
+@[expose] public section
 
 /-!
 # The walk of the cube satisfies the hypotheses of the tools

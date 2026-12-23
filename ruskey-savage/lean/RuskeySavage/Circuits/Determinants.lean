@@ -1,4 +1,8 @@
-import RuskeySavage.Circuits.LoopErasure
+module
+
+public import RuskeySavage.Circuits.LoopErasure
+
+@[expose] public section
 
 /-!
 # Determinants and traces (the determinant lemma), and the generating function of the loop erasure

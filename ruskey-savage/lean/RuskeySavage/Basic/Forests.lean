@@ -1,4 +1,8 @@
-import RuskeySavage.Basic.Regions
+module
+
+public import RuskeySavage.Basic.Regions
+
+@[expose] public section
 
 /-!
 # Components, chords, marks, places and pieces

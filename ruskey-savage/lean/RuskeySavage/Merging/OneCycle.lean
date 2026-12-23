@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.Landmarks
-import RuskeySavage.Merging.Exchanges
+module
+
+public import RuskeySavage.Statements.Landmarks
+public import RuskeySavage.Merging.Exchanges
+
+@[expose] public section
 
 /-!
 # From the squares and the landmarks to a single cycle

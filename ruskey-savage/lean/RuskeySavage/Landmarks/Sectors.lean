@@ -1,5 +1,9 @@
-import RuskeySavage.Landmarks.GlobalStates
-import RuskeySavage.Flow.Basics
+module
+
+public import RuskeySavage.Landmarks.GlobalStates
+public import RuskeySavage.Flow.Basics
+
+@[expose] public section
 
 /-!
 # The landmark theorem: sectors of a system of levels with landmarks, admissible states and matchings of a sector

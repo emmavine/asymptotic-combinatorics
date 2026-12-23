@@ -1,5 +1,9 @@
-import RuskeySavage.Paths.OneRegion
-import RuskeySavage.Paths.Marks.Draw
+module
+
+public import RuskeySavage.Paths.OneRegion
+public import RuskeySavage.Paths.Marks.Draw
+
+@[expose] public section
 
 /-!
 # The block law lemma, separation inside a block and addition of chords

@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Lists.ListInequality
+module
+
+public import RuskeySavage.Selection.Lists.ListInequality
+
+@[expose] public section
 
 /-!
 # The concentration events of the list proposition

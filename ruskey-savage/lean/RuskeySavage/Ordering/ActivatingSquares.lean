@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.ForestReserveGrid
+module
+
+public import RuskeySavage.Statements.ForestReserveGrid
+
+@[expose] public section
 
 /-!
 # Activating squares

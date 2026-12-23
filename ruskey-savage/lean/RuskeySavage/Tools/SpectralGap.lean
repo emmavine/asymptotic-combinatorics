@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Relay
+module
+
+public import RuskeySavage.Tools.Relay
+
+@[expose] public section
 
 /-!
 # Two lower bounds for the spectral gap

@@ -1,0 +1,89 @@
+version: "v0.4"
+
+project:
+  name: "The number of Hamiltonian cycles of the hypercube"
+  description: >-
+    Let H_n be the number of unoriented Hamiltonian cycles of the hypercube Q_n, that is, of cyclic binary Gray codes of
+    length n up to the starting word and the direction. This project proves log(H_n)/2^n = log n - 1 + O(log n / n), hence
+    H_n^(1/2^n) = n/e + O(log n). In Problem P12 of Mutze's survey of combinatorial Gray codes, which asks for the constant
+    lambda in H_n^(1/2^n) = (lambda + o(1)) n/e and records lambda in [1/4, 1], this gives lambda = 1. The upper bound was
+    already known; the lower bound is, to the author's knowledge, new. The constants are not explicit. The article also
+    counts Gray codes with a prescribed spectrum; that second theorem is not formalized. The formal statements use Mathlib
+    only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A16", "05C45", "05C38"]
+
+sources:
+  - title: "Counting cyclic Gray codes with and without a prescribed spectrum"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25547340"
+    type: "original-proof"
+    relationship: "other"
+    location: "gray-codes/article/gray-codes.pdf in this repository"
+    note: "The result is first presented by this repository (article and formalization). Only its Theorem 1 is formalized."
+  - title: "Combinatorial Gray codes — an updated survey"
+    authors: ["Torsten Mütze"]
+    id: "arXiv:2202.01280"
+    type: "paper"
+    relationship: "background"
+    note: "Problem P12 asks for the constant."
+  - title: "Some properties of nonnegative matrices and their permanents"
+    authors: ["L. M. Brégman"]
+    type: "paper"
+    relationship: "background"
+    note: "Permanent bound behind the known upper bound; proved again in GrayCodes/Bregman.lean."
+  - title: "Nearly tight bounds on the number of Hamiltonian circuits of the hypercube and generalizations"
+    authors: ["Tomás Feder", "Carlos Subi"]
+    id: "doi:10.1016/j.ipl.2008.10.015"
+    type: "paper"
+    relationship: "background"
+    note: "Earlier lower and upper bounds."
+  - title: "On the number of Hamiltonian cycles in a Boolean cube"
+    authors: ["A. L. Perezhogin", "V. N. Potapov"]
+    type: "paper"
+    relationship: "background"
+    note: "Explicit form of the upper bound, and counts of perfect matchings and 2-factors."
+
+related_formalizations:
+  - id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    relationship: "builds-on"
+    note: >-
+      GrayCodes/VdW/ is ported, with modifications, from this project by Nima Anari (commit 325cda6, Apache-2.0). It gives the
+      lower bound on the permanent used in the proof; it does not contain the results stated here. See NOTICE.
+
+status:
+  scope: >-
+    Theorem 1 of the article (the total number of cycles) is formalized without further hypotheses. Theorem 2 (cycles with a
+    prescribed spectrum) is not formalized. The constants K and n_0 are not explicit.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Astra 6.3: search for the proofs, first version of the text, Lean formalization. Claude: rewriting, bibliography,
+        critical readings, preparation of the Lean repository.
+  notes: >-
+    This work relies heavily on AI systems. Astra 6.3 contributed to the search for the proofs, including their main ideas, to
+    the first version of the text, and to the Lean formalization, apart from the files adapted from formalization-beyond-bethe.
+    Claude was then used to prepare the present version. The author directed the work.
+
+fidelity:
+  divergences: "None known between Challenge.lean and Theorem 1 of the article. Theorem 2 is not formalized."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Theorem 1 has been checked by the Lean kernel. The arguments were read critically by AI systems. The work has not been
+    reviewed by an independent human expert.

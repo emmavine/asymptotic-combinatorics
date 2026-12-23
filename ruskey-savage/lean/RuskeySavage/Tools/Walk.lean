@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.Tools
-import RuskeySavage.Tools.SpectralGap
+module
+
+public import RuskeySavage.Statements.Tools
+public import RuskeySavage.Tools.SpectralGap
+
+@[expose] public section
 
 /-!
 # The walk of a weight

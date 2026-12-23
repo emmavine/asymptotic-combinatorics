@@ -1,6 +1,10 @@
-import RuskeySavage.Selection.FromLists
-import RuskeySavage.Selection.Lists.Tails
-import RuskeySavage.Selection.Lists.CertificateFamilies
+module
+
+public import RuskeySavage.Selection.FromLists
+public import RuskeySavage.Selection.Lists.Tails
+public import RuskeySavage.Selection.Lists.CertificateFamilies
+
+@[expose] public section
 
 /-!
 # The list proposition, and the end of the proof of the selection theorem

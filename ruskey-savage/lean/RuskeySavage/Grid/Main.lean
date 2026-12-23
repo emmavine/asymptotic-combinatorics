@@ -1,5 +1,9 @@
-import RuskeySavage.Grid.Doubling
-import RuskeySavage.Grid.FirstRounding
+module
+
+public import RuskeySavage.Grid.Doubling
+public import RuskeySavage.Grid.FirstRounding
+
+@[expose] public section
 
 /-!
 # The grid theorem

@@ -1,6 +1,10 @@
-import RuskeySavage.Crossing.InitialStage
-import RuskeySavage.Crossing.UnitSegments
-import RuskeySavage.Foundations.ProductExpectations
+module
+
+public import RuskeySavage.Crossing.InitialStage
+public import RuskeySavage.Crossing.UnitSegments
+public import RuskeySavage.Foundations.ProductExpectations
+
+@[expose] public section
 
 /-!
 # The crossing proposition: the grid step (first call)

@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.ChoiceHypotheses
+module
+
+public import RuskeySavage.Levels.ChoiceHypotheses
+
+@[expose] public section
 
 /-!
 # Numbers of places of each role

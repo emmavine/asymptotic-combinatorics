@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.GlobalLaw
-import RuskeySavage.Selection.IntervalEntropy
+module
+
+public import RuskeySavage.Selection.GlobalLaw
+public import RuskeySavage.Selection.IntervalEntropy
+
+@[expose] public section
 
 /-!
 # Paying the closures: an exponential supermartingale under the interval law

@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Signals
+module
+
+public import RuskeySavage.Selection.Signals
+
+@[expose] public section
 
 /-!
 # The history bounds of the reading proposition

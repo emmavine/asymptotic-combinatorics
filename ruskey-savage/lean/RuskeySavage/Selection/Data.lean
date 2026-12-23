@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.ForestReserveGrid
-import RuskeySavage.Basic.Asymptotics
+module
+
+public import RuskeySavage.Statements.ForestReserveGrid
+public import RuskeySavage.Basic.Asymptotics
+
+@[expose] public section
 
 /-!
 # Existence of selection data

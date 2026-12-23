@@ -1,5 +1,9 @@
-import RuskeySavage.Merging.Squares.LandmarkSet
-import RuskeySavage.Merging.Squares.PieceWalk
+module
+
+public import RuskeySavage.Merging.Squares.LandmarkSet
+public import RuskeySavage.Merging.Squares.PieceWalk
+
+@[expose] public section
 
 /-!
 # Visits close to a target and other local bounds

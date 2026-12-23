@@ -1,5 +1,9 @@
-import RuskeySavage.Reserve.Columns
-import RuskeySavage.Reserve.Matrices
+module
+
+public import RuskeySavage.Reserve.Columns
+public import RuskeySavage.Reserve.Matrices
+
+@[expose] public section
 
 /-!
 # Deficit and concentration of the columns

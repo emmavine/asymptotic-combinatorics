@@ -1,6 +1,10 @@
-import RuskeySavage.Tools.Diffusion
-import RuskeySavage.Tools.RegionPoincare
-import RuskeySavage.Statements.Tools
+module
+
+public import RuskeySavage.Tools.Diffusion
+public import RuskeySavage.Tools.RegionPoincare
+public import RuskeySavage.Statements.Tools
+
+@[expose] public section
 
 /-!
 # The balance lemma and the last correction of the choice theorem

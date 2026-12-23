@@ -1,6 +1,10 @@
-import RuskeySavage.Tools.RelayFromLists
-import RuskeySavage.Merging.Squares.SectorWeights
-import RuskeySavage.Statements.PreparedForest
+module
+
+public import RuskeySavage.Tools.RelayFromLists
+public import RuskeySavage.Merging.Squares.SectorWeights
+public import RuskeySavage.Statements.PreparedForest
+
+@[expose] public section
 
 /-!
 # Spectral gap of a graph of active places, from the rows of the lists 1 to 4

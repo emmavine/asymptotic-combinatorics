@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.ChoiceAndCuts
-import RuskeySavage.Basic.Asymptotics
+module
+
+public import RuskeySavage.Statements.ChoiceAndCuts
+public import RuskeySavage.Basic.Asymptotics
+
+@[expose] public section
 
 /-!
 # The lemma on the neighbors of dispersed centers, and the lemma on scattered vertices

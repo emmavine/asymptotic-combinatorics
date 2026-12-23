@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.LevelBlocks
-import RuskeySavage.Selection.FictitiousLeaves
+module
+
+public import RuskeySavage.Selection.LevelBlocks
+public import RuskeySavage.Selection.FictitiousLeaves
+
+@[expose] public section
 
 /-!
 # The positions of the interval law

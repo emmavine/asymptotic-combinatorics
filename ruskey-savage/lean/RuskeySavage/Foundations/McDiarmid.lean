@@ -1,9 +1,14 @@
-import Mathlib.Probability.Moments.SubGaussian
-import RuskeySavage.Foundations.Averaging
-import RuskeySavage.Foundations.FiniteProbability
-import RuskeySavage.Foundations.KnownTheorems
-import RuskeySavage.Foundations.ProbabilityAndBalls
-import RuskeySavage.Foundations.Resampling
+module
+
+public import Mathlib
+public import Mathlib.Probability.Moments.SubGaussian
+public import RuskeySavage.Foundations.Averaging
+public import RuskeySavage.Foundations.FiniteProbability
+public import RuskeySavage.Foundations.KnownTheorems
+public import RuskeySavage.Foundations.ProbabilityAndBalls
+public import RuskeySavage.Foundations.Resampling
+
+@[expose] public section
 
 /-!
 # McDiarmid's inequality

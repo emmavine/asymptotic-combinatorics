@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.CircuitsAndSquares
-import RuskeySavage.Tools.Removal
+module
+
+public import RuskeySavage.Statements.CircuitsAndSquares
+public import RuskeySavage.Tools.Removal
+
+@[expose] public section
 
 /-!
 # The removal proposition, as stated in `Statements/CircuitsAndSquares.lean`

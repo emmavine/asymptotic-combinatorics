@@ -1,7 +1,11 @@
-import RuskeySavage.Merging.OneCycle
-import RuskeySavage.Paths.OneRegion
-import RuskeySavage.Merging.ClosingTheCycle
-import RuskeySavage.Statements.CircuitsAndSquares
+module
+
+public import RuskeySavage.Merging.OneCycle
+public import RuskeySavage.Paths.OneRegion
+public import RuskeySavage.Merging.ClosingTheCycle
+public import RuskeySavage.Statements.CircuitsAndSquares
+
+@[expose] public section
 
 /-!
 # Non-vacuity checks: candidate squares and exchange

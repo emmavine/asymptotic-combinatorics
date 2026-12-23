@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.SpectralGap
+module
+
+public import RuskeySavage.Tools.SpectralGap
+
+@[expose] public section
 
 /-!
 # The four lists give the hypotheses of the relay lemma

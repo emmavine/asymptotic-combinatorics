@@ -1,5 +1,9 @@
-import RuskeySavage.Reserve.DeficitAndConcentration
-import RuskeySavage.Reserve.Cap
+module
+
+public import RuskeySavage.Reserve.DeficitAndConcentration
+public import RuskeySavage.Reserve.Cap
+
+@[expose] public section
 
 /-!
 # The slack over the reduced vertices

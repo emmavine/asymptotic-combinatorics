@@ -1,8 +1,12 @@
-import RuskeySavage.Paths.OneRegion
-import RuskeySavage.Merging.ClosingTheCycle
-import RuskeySavage.Merging.OneCycle
-import RuskeySavage.Selection.Data
-import RuskeySavage.NearlyFull.Reduction
+module
+
+public import RuskeySavage.Paths.OneRegion
+public import RuskeySavage.Merging.ClosingTheCycle
+public import RuskeySavage.Merging.OneCycle
+public import RuskeySavage.Selection.Data
+public import RuskeySavage.NearlyFull.Reduction
+
+@[expose] public section
 
 /-!
 # The main theorem from the steps

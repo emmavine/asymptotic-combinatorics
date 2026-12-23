@@ -1,4 +1,8 @@
-import GrayCodes.Splicing
+module
+
+public import GrayCodes.Splicing
+
+@[expose] public section
 
 /-!
 # The ladder cycle

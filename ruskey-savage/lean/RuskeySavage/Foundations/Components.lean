@@ -1,6 +1,10 @@
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.EdgeSets
-import RuskeySavage.Foundations.LinearForests
+module
+
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.EdgeSets
+public import RuskeySavage.Foundations.LinearForests
+
+@[expose] public section
 
 /-!
 # Components, pairings, and comparison with Mathlib

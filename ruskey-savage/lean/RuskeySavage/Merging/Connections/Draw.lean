@@ -1,5 +1,9 @@
-import RuskeySavage.Levels.Walk.Bridge
-import RuskeySavage.Merging.Connections.ChoosingWalks
+module
+
+public import RuskeySavage.Levels.Walk.Bridge
+public import RuskeySavage.Merging.Connections.ChoosingWalks
+
+@[expose] public section
 
 /-!
 # The lemma on disjoint connections: drawing one conditioned walk for each demand

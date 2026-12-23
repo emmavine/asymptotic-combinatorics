@@ -1,6 +1,10 @@
-import RuskeySavage.Levels.Permutations
-import RuskeySavage.Levels.RemainingPieces
-import RuskeySavage.Foundations.ProductExpectations
+module
+
+public import RuskeySavage.Levels.Permutations
+public import RuskeySavage.Levels.RemainingPieces
+public import RuskeySavage.Foundations.ProductExpectations
+
+@[expose] public section
 
 /-!
 # The random roles of the pieces

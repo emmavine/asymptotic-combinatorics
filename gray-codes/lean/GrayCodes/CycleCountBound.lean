@@ -1,4 +1,8 @@
-import GrayCodes.Definitions
+module
+
+public import GrayCodes.Definitions
+
+@[expose] public section
 
 /-!
 # The mean number of cycles of an allowed permutation

@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.AdmissibleTests
+module
+
+public import RuskeySavage.Tools.AdmissibleTests
+
+@[expose] public section
 
 /-!
 # Small positive terms, and conditioning by the local lemma

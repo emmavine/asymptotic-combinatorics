@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Choice.FirstTests
+module
+
+public import RuskeySavage.Tools.Choice.FirstTests
+
+@[expose] public section
 
 /-!
 # The choice theorem: the global tests with two regions

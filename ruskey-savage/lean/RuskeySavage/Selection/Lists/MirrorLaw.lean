@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.GlobalLaw
+module
+
+public import RuskeySavage.Selection.GlobalLaw
+
+@[expose] public section
 
 /-!
 # `law_exactL`: the mirror of `law_exactR`

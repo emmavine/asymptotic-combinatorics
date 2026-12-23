@@ -1,6 +1,10 @@
-import RuskeySavage.Selection.GlobalLaw
-import RuskeySavage.Selection.Lists.MirrorLaw
-import RuskeySavage.Selection.IntervalEntropy
+module
+
+public import RuskeySavage.Selection.GlobalLaw
+public import RuskeySavage.Selection.Lists.MirrorLaw
+public import RuskeySavage.Selection.IntervalEntropy
+
+@[expose] public section
 
 /-!
 # Exponential moments at exact positions

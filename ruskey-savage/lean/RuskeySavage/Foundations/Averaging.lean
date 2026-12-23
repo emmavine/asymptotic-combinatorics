@@ -1,6 +1,10 @@
-import RuskeySavage.Foundations.FiniteProbability
-import RuskeySavage.Foundations.ProbabilityAndBalls
-import RuskeySavage.Foundations.Resampling
+module
+
+public import RuskeySavage.Foundations.FiniteProbability
+public import RuskeySavage.Foundations.ProbabilityAndBalls
+public import RuskeySavage.Foundations.Resampling
+
+@[expose] public section
 
 /-!
 # Averaging one variable, and independence

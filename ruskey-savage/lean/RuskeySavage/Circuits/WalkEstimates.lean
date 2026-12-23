@@ -1,5 +1,9 @@
-import RuskeySavage.Circuits.Determinants
-import RuskeySavage.Tools.DispersionOfProducts
+module
+
+public import RuskeySavage.Circuits.Determinants
+public import RuskeySavage.Tools.DispersionOfProducts
+
+@[expose] public section
 
 /-!
 # Walk estimates for the circuit theorem: mixing, dispersion, exceptional rows, balls

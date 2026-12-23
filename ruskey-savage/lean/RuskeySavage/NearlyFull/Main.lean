@@ -1,7 +1,11 @@
-import RuskeySavage.Basic.MaximalMatchings
-import RuskeySavage.NearlyFull.Gluing
-import RuskeySavage.NearlyFull.Balance
-import RuskeySavage.NearlyFull.NumericalConditions
+module
+
+public import RuskeySavage.Basic.MaximalMatchings
+public import RuskeySavage.NearlyFull.Gluing
+public import RuskeySavage.NearlyFull.Balance
+public import RuskeySavage.NearlyFull.NumericalConditions
+
+@[expose] public section
 
 /-!
 # Few free edges in one direction: the theorem

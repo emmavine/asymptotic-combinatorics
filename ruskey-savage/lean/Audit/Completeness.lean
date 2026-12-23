@@ -1,4 +1,8 @@
-import Audit.Standalone
+module
+
+public import Audit.Standalone
+
+@[expose] public section
 
 /-!
 # Two further checks that the Mathlib-only statement loses nothing

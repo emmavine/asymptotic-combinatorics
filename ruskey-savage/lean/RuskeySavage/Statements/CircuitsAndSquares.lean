@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Landmarks
+module
+
+public import RuskeySavage.Statements.Landmarks
+
+@[expose] public section
 
 /-!
 # Statements: removal, two targets, circuits, distant squares, disjoint connections

@@ -1,7 +1,11 @@
-import RuskeySavage.Merging.Squares.Marking
-import RuskeySavage.Merging.Squares.CandidateBalls
-import RuskeySavage.Merging.Squares.Thresholds
-import RuskeySavage.Merging.Squares.Demands
+module
+
+public import RuskeySavage.Merging.Squares.Marking
+public import RuskeySavage.Merging.Squares.CandidateBalls
+public import RuskeySavage.Merging.Squares.Thresholds
+public import RuskeySavage.Merging.Squares.Demands
+
+@[expose] public section
 
 /-!
 # The lemma on distant squares

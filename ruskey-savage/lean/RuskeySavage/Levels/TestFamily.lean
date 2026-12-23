@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.RowsAsTests
+module
+
+public import RuskeySavage.Levels.RowsAsTests
+
+@[expose] public section
 
 /-!
 # The rows as one admissible family of tests

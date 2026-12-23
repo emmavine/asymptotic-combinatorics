@@ -1,4 +1,8 @@
-import RuskeySavage.Cases.Lists
+module
+
+public import RuskeySavage.Cases.Lists
+
+@[expose] public section
 
 /-!
 # Poincaré inequality of the cube, and separation of degrees

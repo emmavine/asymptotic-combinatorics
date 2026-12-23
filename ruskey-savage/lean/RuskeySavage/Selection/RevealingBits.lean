@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Covariances
+module
+
+public import RuskeySavage.Selection.Covariances
+
+@[expose] public section
 
 /-!
 # Concentration by revealing negatively correlated bits (the concentration lemma for one rank, second part)

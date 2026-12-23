@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.ForestReserveGrid
+module
+
+public import RuskeySavage.Statements.ForestReserveGrid
+
+@[expose] public section
 
 /-!
 # The lemma on extreme ranks: elementary facts

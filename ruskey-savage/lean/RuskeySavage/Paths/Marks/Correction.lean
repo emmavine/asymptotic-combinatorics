@@ -1,6 +1,10 @@
-import RuskeySavage.Tools.Choice.Correction
-import RuskeySavage.Tools.Removal
-import RuskeySavage.Grid.OneStep
+module
+
+public import RuskeySavage.Tools.Choice.Correction
+public import RuskeySavage.Tools.Removal
+public import RuskeySavage.Grid.OneStep
+
+@[expose] public section
 
 /-!
 # The marking proposition, correction of a small dispersed defect

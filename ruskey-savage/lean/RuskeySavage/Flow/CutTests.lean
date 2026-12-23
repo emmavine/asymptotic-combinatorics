@@ -1,6 +1,10 @@
-import RuskeySavage.Flow.OneSetTests
-import RuskeySavage.Flow.Representatives
-import RuskeySavage.Basic.Asymptotics
+module
+
+public import RuskeySavage.Flow.OneSetTests
+public import RuskeySavage.Flow.Representatives
+public import RuskeySavage.Basic.Asymptotics
+
+@[expose] public section
 
 /-!
 # The lemma on the cut tests

@@ -1,4 +1,8 @@
-import RuskeySavage.Foundations.Definitions
+module
+
+public import RuskeySavage.Foundations.Definitions
+
+@[expose] public section
 
 /-!
 # Number of vertices of a subcube

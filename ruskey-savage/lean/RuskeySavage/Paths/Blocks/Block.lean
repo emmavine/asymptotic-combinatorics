@@ -1,6 +1,10 @@
-import RuskeySavage.Paths.Blocks.Rounding
-import RuskeySavage.Paths.Blocks.Separation
-import RuskeySavage.Grid.OneStep
+module
+
+public import RuskeySavage.Paths.Blocks.Rounding
+public import RuskeySavage.Paths.Blocks.Separation
+public import RuskeySavage.Grid.OneStep
+
+@[expose] public section
 
 /-!
 # Blocks: masses and removals

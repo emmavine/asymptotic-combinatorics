@@ -1,4 +1,8 @@
-import RuskeySavage.Circuits.MassEstimates
+module
+
+public import RuskeySavage.Circuits.MassEstimates
+
+@[expose] public section
 
 /-!
 # The circuit theorem

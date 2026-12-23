@@ -1,6 +1,10 @@
-import RuskeySavage.Crossing.Data
-import RuskeySavage.Crossing.Designs
-import RuskeySavage.Crossing.SmallChange
+module
+
+public import RuskeySavage.Crossing.Data
+public import RuskeySavage.Crossing.Designs
+public import RuskeySavage.Crossing.SmallChange
+
+@[expose] public section
 
 /-!
 # The crossing proposition: one call of the small-change lemma, and the doubling

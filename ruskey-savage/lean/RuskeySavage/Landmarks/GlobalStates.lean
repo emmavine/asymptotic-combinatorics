@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.Landmarks
-import RuskeySavage.Tools.DispersionOfProducts
+module
+
+public import RuskeySavage.Statements.Landmarks
+public import RuskeySavage.Tools.DispersionOfProducts
+
+@[expose] public section
 
 /-!
 # The landmark theorem: abstract circuit interface on global states

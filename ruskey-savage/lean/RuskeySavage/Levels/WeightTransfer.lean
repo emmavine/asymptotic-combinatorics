@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.CountingEnds
+module
+
+public import RuskeySavage.Levels.CountingEnds
+
+@[expose] public section
 
 /-!
 # Weights on the vertices and weights on the places

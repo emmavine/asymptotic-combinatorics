@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.Marginal
+module
+
+public import RuskeySavage.Selection.Marginal
+
+@[expose] public section
 
 /-!
 # The law of the intervals (the interval theorem)

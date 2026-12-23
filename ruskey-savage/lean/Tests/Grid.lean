@@ -1,5 +1,9 @@
-import RuskeySavage.Grid.Main
-import Tests.UniformWeight
+module
+
+public import RuskeySavage.Grid.Main
+public import Tests.UniformWeight
+
+@[expose] public section
 
 /-!
 # The hypotheses of the grid theorem are satisfiable with `f ≠ 0`

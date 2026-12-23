@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.TreeLaw
+module
+
+public import RuskeySavage.Selection.TreeLaw
+
+@[expose] public section
 
 /-!
 # Readings whose selection has the tree law

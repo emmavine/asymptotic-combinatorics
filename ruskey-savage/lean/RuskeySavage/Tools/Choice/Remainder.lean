@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Choice.Transport
+module
+
+public import RuskeySavage.Tools.Choice.Transport
+
+@[expose] public section
 
 /-!
 # The choice theorem: what remains after `J` steps

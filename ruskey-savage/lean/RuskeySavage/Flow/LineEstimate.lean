@@ -1,4 +1,8 @@
-import RuskeySavage.Flow.Obstruction
+module
+
+public import RuskeySavage.Flow.Obstruction
+
+@[expose] public section
 
 /-!
 # The cut tests: tail bounds and the line estimate

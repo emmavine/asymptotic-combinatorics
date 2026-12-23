@@ -1,8 +1,12 @@
-import RuskeySavage.Flow.FromIngredients
-import RuskeySavage.Flow.ScatteredVertices
-import RuskeySavage.Flow.RepresentativesMain
-import RuskeySavage.Flow.CutTests
-import RuskeySavage.Tools.Rounding
+module
+
+public import RuskeySavage.Flow.FromIngredients
+public import RuskeySavage.Flow.ScatteredVertices
+public import RuskeySavage.Flow.RepresentativesMain
+public import RuskeySavage.Flow.CutTests
+public import RuskeySavage.Tools.Rounding
+
+@[expose] public section
 
 /-!
 # The flow theorem

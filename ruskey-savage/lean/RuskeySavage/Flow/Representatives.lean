@@ -1,7 +1,11 @@
-import RuskeySavage.Flow.GreedyCovering
-import RuskeySavage.Flow.Obstruction
-import RuskeySavage.Tools.Walk
-import RuskeySavage.Tools.Dispersion
+module
+
+public import RuskeySavage.Flow.GreedyCovering
+public import RuskeySavage.Flow.Obstruction
+public import RuskeySavage.Tools.Walk
+public import RuskeySavage.Tools.Dispersion
+
+@[expose] public section
 
 /-!
 # The representatives

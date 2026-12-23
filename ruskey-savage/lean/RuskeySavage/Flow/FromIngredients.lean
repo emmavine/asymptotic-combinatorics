@@ -1,4 +1,8 @@
-import RuskeySavage.Flow.Conclusion
+module
+
+public import RuskeySavage.Flow.Conclusion
+
+@[expose] public section
 
 /-!
 # The flow theorem, from its three ingredients

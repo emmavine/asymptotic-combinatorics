@@ -1,4 +1,8 @@
-import RuskeySavage.Merging.Squares.FreeWeights
+module
+
+public import RuskeySavage.Merging.Squares.FreeWeights
+
+@[expose] public section
 
 /-!
 # Landmarks connected by squares

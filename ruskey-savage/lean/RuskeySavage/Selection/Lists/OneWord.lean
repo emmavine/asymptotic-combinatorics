@@ -1,7 +1,11 @@
-import RuskeySavage.Selection.ChordTests
-import RuskeySavage.Selection.Lists.Certificates
-import RuskeySavage.Selection.Lists.TreeBits
-import RuskeySavage.Selection.Lists.Concentration
+module
+
+public import RuskeySavage.Selection.ChordTests
+public import RuskeySavage.Selection.Lists.Certificates
+public import RuskeySavage.Selection.Lists.TreeBits
+public import RuskeySavage.Selection.Lists.Concentration
+
+@[expose] public section
 
 /-!
 # The facts about one reading word used by the list proposition

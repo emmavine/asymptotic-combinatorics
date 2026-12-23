@@ -1,4 +1,8 @@
-import RuskeySavage.Flow.Assembly
+module
+
+public import RuskeySavage.Flow.Assembly
+
+@[expose] public section
 
 /-!
 # The flow theorem: the cost of an obstruction

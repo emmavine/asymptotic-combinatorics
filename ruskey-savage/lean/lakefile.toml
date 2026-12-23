@@ -4,9 +4,6 @@ description = "Every matching of a high-dimensional hypercube extends to a Hamil
 keywords = ["math", "combinatorics", "hypercube", "Hamiltonian cycle", "matching"]
 license = "Apache-2.0"
 defaultTargets = ["RuskeySavage", "Audit"]
-# The files are ordinary (non-module) Lean files. This only silences a warning about the module system.
-allowNonModules = true
-
 # Style only: these linters say nothing about correctness.
 [leanOptions]
 weak.linter.deprecated = false
@@ -34,3 +31,10 @@ name = "Audit"
 # Examples: the hypotheses of the intermediate statements can be satisfied.
 [[lean_lib]]
 name = "Tests"
+
+# The statement to read, and its proof under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

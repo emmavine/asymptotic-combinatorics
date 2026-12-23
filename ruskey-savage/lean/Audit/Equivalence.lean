@@ -1,5 +1,9 @@
-import Audit.Standalone
-import RuskeySavage.Main
+module
+
+public import Audit.Standalone
+public import RuskeySavage.Main
+
+@[expose] public section
 
 /-!
 # The main theorem, stated with Mathlib only

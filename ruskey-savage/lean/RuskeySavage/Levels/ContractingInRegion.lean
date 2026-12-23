@@ -1,4 +1,8 @@
-import RuskeySavage.Levels.ContractingLinks
+module
+
+public import RuskeySavage.Levels.ContractingLinks
+
+@[expose] public section
 
 /-!
 # Contracting links and forbidding links, inside one region

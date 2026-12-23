@@ -1,5 +1,9 @@
-import RuskeySavage.Paths.Blocks.State
-import RuskeySavage.Paths.Blocks.SpectralGap
+module
+
+public import RuskeySavage.Paths.Blocks.State
+public import RuskeySavage.Paths.Blocks.SpectralGap
+
+@[expose] public section
 
 /-!
 # The proposition on paths and their ends, the independent draw of the states of the blocks

@@ -1,4 +1,8 @@
-import GrayCodes.CycleLists
+module
+
+public import GrayCodes.CycleLists
+
+@[expose] public section
 
 /-!
 # The splicing lemma

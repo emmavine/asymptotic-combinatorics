@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.Lists.RevealingTerms
-import RuskeySavage.Selection.TreeLaw
+module
+
+public import RuskeySavage.Selection.Lists.RevealingTerms
+public import RuskeySavage.Selection.TreeLaw
+
+@[expose] public section
 
 /-!
 # Products of two decreasing functions of the degrees, for the tree law

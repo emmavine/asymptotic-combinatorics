@@ -1,8 +1,12 @@
-import RuskeySavage.Tools.Choice.Correction
-import RuskeySavage.Tools.Removal
-import RuskeySavage.Crossing.SmallChange
-import RuskeySavage.Grid.OneStep
-import RuskeySavage.Tools.StarNeighbors
+module
+
+public import RuskeySavage.Tools.Choice.Correction
+public import RuskeySavage.Tools.Removal
+public import RuskeySavage.Crossing.SmallChange
+public import RuskeySavage.Grid.OneStep
+public import RuskeySavage.Tools.StarNeighbors
+
+@[expose] public section
 
 /-!
 # The proposition on added degrees: supplements of degrees on stars

@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.FromReadings
-import RuskeySavage.Selection.TreeReading
+module
+
+public import RuskeySavage.Selection.FromReadings
+public import RuskeySavage.Selection.TreeReading
+
+@[expose] public section
 
 /-!
 # Exchanging the two parities of a rooted forest

@@ -1,4 +1,8 @@
-import RuskeySavage.Basic.Forests
+module
+
+public import RuskeySavage.Basic.Forests
+
+@[expose] public section
 
 /-!
 # The marking proposition, geometry: positions along the paths of a linear forest

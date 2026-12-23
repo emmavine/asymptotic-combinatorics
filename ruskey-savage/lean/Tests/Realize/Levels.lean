@@ -1,5 +1,9 @@
-import Tests.Realize.QuadraticLabel
-import Tests.Realize.Common
+module
+
+public import Tests.Realize.QuadraticLabel
+public import Tests.Realize.Common
+
+@[expose] public section
 
 /-!
 # A concrete realization of `LevelData` (conclusion of the levels theorem)

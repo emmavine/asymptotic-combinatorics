@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.IntervalEntropy
-import RuskeySavage.Selection.UnresolvedVertices
+module
+
+public import RuskeySavage.Selection.IntervalEntropy
+public import RuskeySavage.Selection.UnresolvedVertices
+
+@[expose] public section
 
 /-!
 # Reduction of the selection theorem to the readings of one level

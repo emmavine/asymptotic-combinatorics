@@ -1,4 +1,8 @@
-import RuskeySavage.Paths.Marks.Tests
+module
+
+public import RuskeySavage.Paths.Marks.Tests
+
+@[expose] public section
 
 /-!
 # The marking proposition, the numerical conditions hold for `n` large

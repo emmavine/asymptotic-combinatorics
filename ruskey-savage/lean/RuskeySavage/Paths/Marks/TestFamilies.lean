@@ -1,4 +1,8 @@
-import RuskeySavage.Paths.Marks.Draw
+module
+
+public import RuskeySavage.Paths.Marks.Draw
+
+@[expose] public section
 
 /-!
 # The marking proposition, families of tests

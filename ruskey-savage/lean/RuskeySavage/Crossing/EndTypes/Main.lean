@@ -1,4 +1,8 @@
-import RuskeySavage.Crossing.EndTypes.ContractedLinks
+module
+
+public import RuskeySavage.Crossing.EndTypes.ContractedLinks
+
+@[expose] public section
 
 /-!
 # The four types of paths, with two regions

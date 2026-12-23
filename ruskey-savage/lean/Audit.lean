@@ -1,3 +1,5 @@
-import Audit.Completeness
-import Audit.Equivalence
-import Audit.Standalone
+module
+
+public import Audit.Completeness
+public import Audit.Equivalence
+public import Audit.Standalone

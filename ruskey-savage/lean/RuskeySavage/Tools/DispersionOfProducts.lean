@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Dispersion
+module
+
+public import RuskeySavage.Tools.Dispersion
+
+@[expose] public section
 
 /-!
 # The dispersion lemma (ii): products of different transition matrices

@@ -9,9 +9,14 @@ THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, an
 the module paths were renamed BeyondBethe.* -> GrayCodes.VdW.*. Changes to the code
 are marked with a comment "PORT:".
 -/
-import GrayCodes.VdW.ClusterProduct
-import GrayCodes.VdW.PairStability
-import Mathlib.Data.Fin.Tuple.Embedding
+module
+
+public import GrayCodes.VdW.ClusterProduct
+public import GrayCodes.VdW.PairStability
+public import Mathlib
+public import Mathlib.Data.Fin.Tuple.Embedding
+
+@[expose] public section
 
 open scoped BigOperators
 

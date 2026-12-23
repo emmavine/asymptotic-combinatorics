@@ -1,4 +1,8 @@
-import RuskeySavage.Circuits.GeneratingFunction
+module
+
+public import RuskeySavage.Circuits.GeneratingFunction
+
+@[expose] public section
 
 /-!
 # Circuits: estimates of the masses

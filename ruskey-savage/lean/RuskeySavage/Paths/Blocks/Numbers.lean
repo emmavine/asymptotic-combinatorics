@@ -1,4 +1,8 @@
-import RuskeySavage.Paths.Marks.Numbers
+module
+
+public import RuskeySavage.Paths.Marks.Numbers
+
+@[expose] public section
 
 /-!
 # The proposition on paths and their ends, the numerical conditions hold for `n` large

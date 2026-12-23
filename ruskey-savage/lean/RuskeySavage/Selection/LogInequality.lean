@@ -1,4 +1,8 @@
-import RuskeySavage.Selection.IntervalLaw
+module
+
+public import RuskeySavage.Selection.IntervalLaw
+
+@[expose] public section
 
 /-!
 # The finite inequality behind one extension of an interval

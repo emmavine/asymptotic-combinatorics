@@ -1,4 +1,8 @@
-import RuskeySavage.Merging.Connections.Draw
+module
+
+public import RuskeySavage.Merging.Connections.Draw
+
+@[expose] public section
 
 /-!
 # The lemma on disjoint connections: the walk near the retained squares

@@ -1,260 +1,262 @@
-import RuskeySavage.Assembly.FromSteps
-import RuskeySavage.Basic.Asymptotics
-import RuskeySavage.Basic.FiniteLaws
-import RuskeySavage.Basic.Forests
-import RuskeySavage.Basic.FreeExponent
-import RuskeySavage.Basic.MaximalMatchings
-import RuskeySavage.Basic.Parameters
-import RuskeySavage.Basic.Regions
-import RuskeySavage.Basic.Weights
-import RuskeySavage.Cases.Lists
-import RuskeySavage.Cases.ThreeCases
-import RuskeySavage.Circuits.Determinants
-import RuskeySavage.Circuits.GeneratingFunction
-import RuskeySavage.Circuits.Kernel
-import RuskeySavage.Circuits.LoopErasure
-import RuskeySavage.Circuits.Main
-import RuskeySavage.Circuits.MassEstimates
-import RuskeySavage.Circuits.Replacements
-import RuskeySavage.Circuits.WalkEstimates
-import RuskeySavage.Crossing.Data
-import RuskeySavage.Crossing.Designs
-import RuskeySavage.Crossing.Doubling
-import RuskeySavage.Crossing.EndTypes.ContractedLinks
-import RuskeySavage.Crossing.EndTypes.Couples
-import RuskeySavage.Crossing.EndTypes.Main
-import RuskeySavage.Crossing.FirstRounding
-import RuskeySavage.Crossing.InitialStage
-import RuskeySavage.Crossing.LastDraw
-import RuskeySavage.Crossing.Main
-import RuskeySavage.Crossing.OneCall
-import RuskeySavage.Crossing.RemovingChords
-import RuskeySavage.Crossing.SmallChange
-import RuskeySavage.Crossing.SpectralGap
-import RuskeySavage.Crossing.SpoiledRows
-import RuskeySavage.Crossing.Tests
-import RuskeySavage.Crossing.UnitSegments
-import RuskeySavage.Flow.Assembly
-import RuskeySavage.Flow.Basics
-import RuskeySavage.Flow.Conclusion
-import RuskeySavage.Flow.CutTests
-import RuskeySavage.Flow.FromIngredients
-import RuskeySavage.Flow.GreedyCovering
-import RuskeySavage.Flow.LineEstimate
-import RuskeySavage.Flow.Main
-import RuskeySavage.Flow.Obstruction
-import RuskeySavage.Flow.OneSetTests
-import RuskeySavage.Flow.Representatives
-import RuskeySavage.Flow.RepresentativesMain
-import RuskeySavage.Flow.ScatteredVertices
-import RuskeySavage.Foundations
-import RuskeySavage.Grid.Doubling
-import RuskeySavage.Grid.Extremes.Basic
-import RuskeySavage.Grid.Extremes.Chord
-import RuskeySavage.Grid.Extremes.Cycle
-import RuskeySavage.Grid.Extremes.LocalArgument
-import RuskeySavage.Grid.Extremes.Main
-import RuskeySavage.Grid.FirstRounding
-import RuskeySavage.Grid.Main
-import RuskeySavage.Grid.OneStep
-import RuskeySavage.Grid.PathDecomposition
-import RuskeySavage.Grid.RandomSigns
-import RuskeySavage.Landmarks.BuildFrame
-import RuskeySavage.Landmarks.ChainSums
-import RuskeySavage.Landmarks.CycleActions
-import RuskeySavage.Landmarks.CycleCount
-import RuskeySavage.Landmarks.GlobalStates
-import RuskeySavage.Landmarks.LostMass
-import RuskeySavage.Landmarks.Main
-import RuskeySavage.Landmarks.ReplacementActions
-import RuskeySavage.Landmarks.Sectors
-import RuskeySavage.Landmarks.SegmentActions
-import RuskeySavage.Landmarks.SegmentCount
-import RuskeySavage.Landmarks.SegmentDraw
-import RuskeySavage.Landmarks.SegmentKernel
-import RuskeySavage.Landmarks.SegmentRead
-import RuskeySavage.Levels.AfterContraction
-import RuskeySavage.Levels.ChoiceHypotheses
-import RuskeySavage.Levels.ChoiceOnSectors
-import RuskeySavage.Levels.ContractingForests
-import RuskeySavage.Levels.ContractingInRegion
-import RuskeySavage.Levels.ContractingLinks
-import RuskeySavage.Levels.CountingEnds
-import RuskeySavage.Levels.Divisibility
-import RuskeySavage.Levels.FromOutcome
-import RuskeySavage.Levels.GapFromRows
-import RuskeySavage.Levels.GoodOutcome
-import RuskeySavage.Levels.Main
-import RuskeySavage.Levels.Permutations
-import RuskeySavage.Levels.Pieces
-import RuskeySavage.Levels.PlaceRoles
-import RuskeySavage.Levels.Preparation
-import RuskeySavage.Levels.RandomRoles
-import RuskeySavage.Levels.RemainingPieces
-import RuskeySavage.Levels.RowsAsTests
-import RuskeySavage.Levels.Sectors
-import RuskeySavage.Levels.SimultaneousChoice
-import RuskeySavage.Levels.SuccessfulRows
-import RuskeySavage.Levels.TestFamily
-import RuskeySavage.Levels.Walk.Bridge
-import RuskeySavage.Levels.Walk.LossOfNorm
-import RuskeySavage.Levels.Walk.TwoTargets
-import RuskeySavage.Levels.Walk.TwoTargetsCore
-import RuskeySavage.Levels.WeightTransfer
-import RuskeySavage.Main
-import RuskeySavage.Merging.ClosingTheCycle
-import RuskeySavage.Merging.Connections.ChoosingWalks
-import RuskeySavage.Merging.Connections.Draw
-import RuskeySavage.Merging.Connections.FromWalks
-import RuskeySavage.Merging.Connections.LoopErasure
-import RuskeySavage.Merging.Connections.Main
-import RuskeySavage.Merging.Connections.NearSquares
-import RuskeySavage.Merging.Exchanges
-import RuskeySavage.Merging.LiftedWeights
-import RuskeySavage.Merging.OneCycle
-import RuskeySavage.Merging.Squares.Access
-import RuskeySavage.Merging.Squares.AfterRemoval
-import RuskeySavage.Merging.Squares.CandidateBalls
-import RuskeySavage.Merging.Squares.Demands
-import RuskeySavage.Merging.Squares.DistantSquares
-import RuskeySavage.Merging.Squares.FreeWeights
-import RuskeySavage.Merging.Squares.LandmarkSet
-import RuskeySavage.Merging.Squares.Main
-import RuskeySavage.Merging.Squares.Marking
-import RuskeySavage.Merging.Squares.PieceWalk
-import RuskeySavage.Merging.Squares.SectorWeights
-import RuskeySavage.Merging.Squares.Thresholds
-import RuskeySavage.Merging.Squares.VisitsNearTarget
-import RuskeySavage.NearlyFull.Balance
-import RuskeySavage.NearlyFull.Colors
-import RuskeySavage.NearlyFull.Forest
-import RuskeySavage.NearlyFull.Gluing
-import RuskeySavage.NearlyFull.Main
-import RuskeySavage.NearlyFull.NumericalConditions
-import RuskeySavage.NearlyFull.PerfectMatching
-import RuskeySavage.NearlyFull.Pieces
-import RuskeySavage.NearlyFull.Reduction
-import RuskeySavage.NearlyFull.Regions
-import RuskeySavage.NearlyFull.Sparse
-import RuskeySavage.Ordering.ActivatingSquares
-import RuskeySavage.Ordering.Farkas
-import RuskeySavage.Ordering.Main
-import RuskeySavage.Ordering.Multipliers
-import RuskeySavage.Ordering.Optimum
-import RuskeySavage.Ordering.RemovingCycles
-import RuskeySavage.Paths.Blocks.Block
-import RuskeySavage.Paths.Blocks.BlockLaw
-import RuskeySavage.Paths.Blocks.Draw
-import RuskeySavage.Paths.Blocks.Main
-import RuskeySavage.Paths.Blocks.Numbers
-import RuskeySavage.Paths.Blocks.Rounding
-import RuskeySavage.Paths.Blocks.Separation
-import RuskeySavage.Paths.Blocks.SpectralGap
-import RuskeySavage.Paths.Blocks.State
-import RuskeySavage.Paths.Marks.Correction
-import RuskeySavage.Paths.Marks.DemandChange
-import RuskeySavage.Paths.Marks.Draw
-import RuskeySavage.Paths.Marks.Lists
-import RuskeySavage.Paths.Marks.Main
-import RuskeySavage.Paths.Marks.Numbers
-import RuskeySavage.Paths.Marks.Positions
-import RuskeySavage.Paths.Marks.SpreadingWalk
-import RuskeySavage.Paths.Marks.TestFamilies
-import RuskeySavage.Paths.Marks.Tests
-import RuskeySavage.Paths.Marks.Weight
-import RuskeySavage.Paths.OneRegion
-import RuskeySavage.Paths.Opening
-import RuskeySavage.Reserve.Cap
-import RuskeySavage.Reserve.Columns
-import RuskeySavage.Reserve.DeficitAndConcentration
-import RuskeySavage.Reserve.Main
-import RuskeySavage.Reserve.Matrices
-import RuskeySavage.Reserve.Scaling
-import RuskeySavage.Reserve.Slack
-import RuskeySavage.Selection.Announcements
-import RuskeySavage.Selection.Assembly
-import RuskeySavage.Selection.BoundaryConcentration
-import RuskeySavage.Selection.ChordTests
-import RuskeySavage.Selection.Completion
-import RuskeySavage.Selection.Covariances
-import RuskeySavage.Selection.Data
-import RuskeySavage.Selection.FictitiousLeaves
-import RuskeySavage.Selection.Flip
-import RuskeySavage.Selection.Forbidden
-import RuskeySavage.Selection.ForestLaw
-import RuskeySavage.Selection.ForestReading
-import RuskeySavage.Selection.FromLists
-import RuskeySavage.Selection.FromReadings
-import RuskeySavage.Selection.GlobalLaw
-import RuskeySavage.Selection.HistoryBounds
-import RuskeySavage.Selection.IntervalEntropy
-import RuskeySavage.Selection.IntervalLaw
-import RuskeySavage.Selection.LevelBlocks
-import RuskeySavage.Selection.Lists.CertificateFamilies
-import RuskeySavage.Selection.Lists.Certificates
-import RuskeySavage.Selection.Lists.Concentration
-import RuskeySavage.Selection.Lists.ExponentialMoments
-import RuskeySavage.Selection.Lists.ListInequality
-import RuskeySavage.Selection.Lists.Main
-import RuskeySavage.Selection.Lists.MirrorLaw
-import RuskeySavage.Selection.Lists.OneWord
-import RuskeySavage.Selection.Lists.Payment
-import RuskeySavage.Selection.Lists.Products
-import RuskeySavage.Selection.Lists.RevealingTerms
-import RuskeySavage.Selection.Lists.RootedForests
-import RuskeySavage.Selection.Lists.Tails
-import RuskeySavage.Selection.Lists.TreeBits
-import RuskeySavage.Selection.Lists.VertexProducts
-import RuskeySavage.Selection.LogInequality
-import RuskeySavage.Selection.Marginal
-import RuskeySavage.Selection.Positions
-import RuskeySavage.Selection.ReadingChain
-import RuskeySavage.Selection.ReadingDanger
-import RuskeySavage.Selection.ReadingLaw
-import RuskeySavage.Selection.RevealingBits
-import RuskeySavage.Selection.Signals
-import RuskeySavage.Selection.StatesAlongWords
-import RuskeySavage.Selection.TreeLaw
-import RuskeySavage.Selection.TreeReading
-import RuskeySavage.Selection.UnresolvedVertices
-import RuskeySavage.Selection.Watching
-import RuskeySavage.Selection.WatchingGraph
-import RuskeySavage.Statement
-import RuskeySavage.Statements.ChoiceAndCuts
-import RuskeySavage.Statements.Circuits
-import RuskeySavage.Statements.CircuitsAndSquares
-import RuskeySavage.Statements.FlowAndPaths
-import RuskeySavage.Statements.ForestReserveGrid
-import RuskeySavage.Statements.Landmarks
-import RuskeySavage.Statements.Levels
-import RuskeySavage.Statements.PreparedForest
-import RuskeySavage.Statements.Selection
-import RuskeySavage.Statements.Tools
-import RuskeySavage.Tools.AdmissibleTests
-import RuskeySavage.Tools.Choice.Coloring
-import RuskeySavage.Tools.Choice.Correction
-import RuskeySavage.Tools.Choice.FirstTests
-import RuskeySavage.Tools.Choice.GlobalTests
-import RuskeySavage.Tools.Choice.Main
-import RuskeySavage.Tools.Choice.Remainder
-import RuskeySavage.Tools.Choice.Setup
-import RuskeySavage.Tools.Choice.SmallSums
-import RuskeySavage.Tools.Choice.Transport
-import RuskeySavage.Tools.ConditionalLocalLemma
-import RuskeySavage.Tools.CubePoincare
-import RuskeySavage.Tools.CutCriterion
-import RuskeySavage.Tools.Diffusion
-import RuskeySavage.Tools.Dispersion
-import RuskeySavage.Tools.DispersionOfProducts
-import RuskeySavage.Tools.EnergyLoss
-import RuskeySavage.Tools.ListsAndGaps
-import RuskeySavage.Tools.RegionPoincare
-import RuskeySavage.Tools.Relay
-import RuskeySavage.Tools.RelayFromLists
-import RuskeySavage.Tools.Removal
-import RuskeySavage.Tools.RemovalStatement
-import RuskeySavage.Tools.Rounding
-import RuskeySavage.Tools.SpectralGap
-import RuskeySavage.Tools.StarNeighbors
-import RuskeySavage.Tools.Stars
-import RuskeySavage.Tools.Walk
+module
+
+public import RuskeySavage.Assembly.FromSteps
+public import RuskeySavage.Basic.Asymptotics
+public import RuskeySavage.Basic.FiniteLaws
+public import RuskeySavage.Basic.Forests
+public import RuskeySavage.Basic.FreeExponent
+public import RuskeySavage.Basic.MaximalMatchings
+public import RuskeySavage.Basic.Parameters
+public import RuskeySavage.Basic.Regions
+public import RuskeySavage.Basic.Weights
+public import RuskeySavage.Cases.Lists
+public import RuskeySavage.Cases.ThreeCases
+public import RuskeySavage.Circuits.Determinants
+public import RuskeySavage.Circuits.GeneratingFunction
+public import RuskeySavage.Circuits.Kernel
+public import RuskeySavage.Circuits.LoopErasure
+public import RuskeySavage.Circuits.Main
+public import RuskeySavage.Circuits.MassEstimates
+public import RuskeySavage.Circuits.Replacements
+public import RuskeySavage.Circuits.WalkEstimates
+public import RuskeySavage.Crossing.Data
+public import RuskeySavage.Crossing.Designs
+public import RuskeySavage.Crossing.Doubling
+public import RuskeySavage.Crossing.EndTypes.ContractedLinks
+public import RuskeySavage.Crossing.EndTypes.Couples
+public import RuskeySavage.Crossing.EndTypes.Main
+public import RuskeySavage.Crossing.FirstRounding
+public import RuskeySavage.Crossing.InitialStage
+public import RuskeySavage.Crossing.LastDraw
+public import RuskeySavage.Crossing.Main
+public import RuskeySavage.Crossing.OneCall
+public import RuskeySavage.Crossing.RemovingChords
+public import RuskeySavage.Crossing.SmallChange
+public import RuskeySavage.Crossing.SpectralGap
+public import RuskeySavage.Crossing.SpoiledRows
+public import RuskeySavage.Crossing.Tests
+public import RuskeySavage.Crossing.UnitSegments
+public import RuskeySavage.Flow.Assembly
+public import RuskeySavage.Flow.Basics
+public import RuskeySavage.Flow.Conclusion
+public import RuskeySavage.Flow.CutTests
+public import RuskeySavage.Flow.FromIngredients
+public import RuskeySavage.Flow.GreedyCovering
+public import RuskeySavage.Flow.LineEstimate
+public import RuskeySavage.Flow.Main
+public import RuskeySavage.Flow.Obstruction
+public import RuskeySavage.Flow.OneSetTests
+public import RuskeySavage.Flow.Representatives
+public import RuskeySavage.Flow.RepresentativesMain
+public import RuskeySavage.Flow.ScatteredVertices
+public import RuskeySavage.Foundations
+public import RuskeySavage.Grid.Doubling
+public import RuskeySavage.Grid.Extremes.Basic
+public import RuskeySavage.Grid.Extremes.Chord
+public import RuskeySavage.Grid.Extremes.Cycle
+public import RuskeySavage.Grid.Extremes.LocalArgument
+public import RuskeySavage.Grid.Extremes.Main
+public import RuskeySavage.Grid.FirstRounding
+public import RuskeySavage.Grid.Main
+public import RuskeySavage.Grid.OneStep
+public import RuskeySavage.Grid.PathDecomposition
+public import RuskeySavage.Grid.RandomSigns
+public import RuskeySavage.Landmarks.BuildFrame
+public import RuskeySavage.Landmarks.ChainSums
+public import RuskeySavage.Landmarks.CycleActions
+public import RuskeySavage.Landmarks.CycleCount
+public import RuskeySavage.Landmarks.GlobalStates
+public import RuskeySavage.Landmarks.LostMass
+public import RuskeySavage.Landmarks.Main
+public import RuskeySavage.Landmarks.ReplacementActions
+public import RuskeySavage.Landmarks.Sectors
+public import RuskeySavage.Landmarks.SegmentActions
+public import RuskeySavage.Landmarks.SegmentCount
+public import RuskeySavage.Landmarks.SegmentDraw
+public import RuskeySavage.Landmarks.SegmentKernel
+public import RuskeySavage.Landmarks.SegmentRead
+public import RuskeySavage.Levels.AfterContraction
+public import RuskeySavage.Levels.ChoiceHypotheses
+public import RuskeySavage.Levels.ChoiceOnSectors
+public import RuskeySavage.Levels.ContractingForests
+public import RuskeySavage.Levels.ContractingInRegion
+public import RuskeySavage.Levels.ContractingLinks
+public import RuskeySavage.Levels.CountingEnds
+public import RuskeySavage.Levels.Divisibility
+public import RuskeySavage.Levels.FromOutcome
+public import RuskeySavage.Levels.GapFromRows
+public import RuskeySavage.Levels.GoodOutcome
+public import RuskeySavage.Levels.Main
+public import RuskeySavage.Levels.Permutations
+public import RuskeySavage.Levels.Pieces
+public import RuskeySavage.Levels.PlaceRoles
+public import RuskeySavage.Levels.Preparation
+public import RuskeySavage.Levels.RandomRoles
+public import RuskeySavage.Levels.RemainingPieces
+public import RuskeySavage.Levels.RowsAsTests
+public import RuskeySavage.Levels.Sectors
+public import RuskeySavage.Levels.SimultaneousChoice
+public import RuskeySavage.Levels.SuccessfulRows
+public import RuskeySavage.Levels.TestFamily
+public import RuskeySavage.Levels.Walk.Bridge
+public import RuskeySavage.Levels.Walk.LossOfNorm
+public import RuskeySavage.Levels.Walk.TwoTargets
+public import RuskeySavage.Levels.Walk.TwoTargetsCore
+public import RuskeySavage.Levels.WeightTransfer
+public import RuskeySavage.Main
+public import RuskeySavage.Merging.ClosingTheCycle
+public import RuskeySavage.Merging.Connections.ChoosingWalks
+public import RuskeySavage.Merging.Connections.Draw
+public import RuskeySavage.Merging.Connections.FromWalks
+public import RuskeySavage.Merging.Connections.LoopErasure
+public import RuskeySavage.Merging.Connections.Main
+public import RuskeySavage.Merging.Connections.NearSquares
+public import RuskeySavage.Merging.Exchanges
+public import RuskeySavage.Merging.LiftedWeights
+public import RuskeySavage.Merging.OneCycle
+public import RuskeySavage.Merging.Squares.Access
+public import RuskeySavage.Merging.Squares.AfterRemoval
+public import RuskeySavage.Merging.Squares.CandidateBalls
+public import RuskeySavage.Merging.Squares.Demands
+public import RuskeySavage.Merging.Squares.DistantSquares
+public import RuskeySavage.Merging.Squares.FreeWeights
+public import RuskeySavage.Merging.Squares.LandmarkSet
+public import RuskeySavage.Merging.Squares.Main
+public import RuskeySavage.Merging.Squares.Marking
+public import RuskeySavage.Merging.Squares.PieceWalk
+public import RuskeySavage.Merging.Squares.SectorWeights
+public import RuskeySavage.Merging.Squares.Thresholds
+public import RuskeySavage.Merging.Squares.VisitsNearTarget
+public import RuskeySavage.NearlyFull.Balance
+public import RuskeySavage.NearlyFull.Colors
+public import RuskeySavage.NearlyFull.Forest
+public import RuskeySavage.NearlyFull.Gluing
+public import RuskeySavage.NearlyFull.Main
+public import RuskeySavage.NearlyFull.NumericalConditions
+public import RuskeySavage.NearlyFull.PerfectMatching
+public import RuskeySavage.NearlyFull.Pieces
+public import RuskeySavage.NearlyFull.Reduction
+public import RuskeySavage.NearlyFull.Regions
+public import RuskeySavage.NearlyFull.Sparse
+public import RuskeySavage.Ordering.ActivatingSquares
+public import RuskeySavage.Ordering.Farkas
+public import RuskeySavage.Ordering.Main
+public import RuskeySavage.Ordering.Multipliers
+public import RuskeySavage.Ordering.Optimum
+public import RuskeySavage.Ordering.RemovingCycles
+public import RuskeySavage.Paths.Blocks.Block
+public import RuskeySavage.Paths.Blocks.BlockLaw
+public import RuskeySavage.Paths.Blocks.Draw
+public import RuskeySavage.Paths.Blocks.Main
+public import RuskeySavage.Paths.Blocks.Numbers
+public import RuskeySavage.Paths.Blocks.Rounding
+public import RuskeySavage.Paths.Blocks.Separation
+public import RuskeySavage.Paths.Blocks.SpectralGap
+public import RuskeySavage.Paths.Blocks.State
+public import RuskeySavage.Paths.Marks.Correction
+public import RuskeySavage.Paths.Marks.DemandChange
+public import RuskeySavage.Paths.Marks.Draw
+public import RuskeySavage.Paths.Marks.Lists
+public import RuskeySavage.Paths.Marks.Main
+public import RuskeySavage.Paths.Marks.Numbers
+public import RuskeySavage.Paths.Marks.Positions
+public import RuskeySavage.Paths.Marks.SpreadingWalk
+public import RuskeySavage.Paths.Marks.TestFamilies
+public import RuskeySavage.Paths.Marks.Tests
+public import RuskeySavage.Paths.Marks.Weight
+public import RuskeySavage.Paths.OneRegion
+public import RuskeySavage.Paths.Opening
+public import RuskeySavage.Reserve.Cap
+public import RuskeySavage.Reserve.Columns
+public import RuskeySavage.Reserve.DeficitAndConcentration
+public import RuskeySavage.Reserve.Main
+public import RuskeySavage.Reserve.Matrices
+public import RuskeySavage.Reserve.Scaling
+public import RuskeySavage.Reserve.Slack
+public import RuskeySavage.Selection.Announcements
+public import RuskeySavage.Selection.Assembly
+public import RuskeySavage.Selection.BoundaryConcentration
+public import RuskeySavage.Selection.ChordTests
+public import RuskeySavage.Selection.Completion
+public import RuskeySavage.Selection.Covariances
+public import RuskeySavage.Selection.Data
+public import RuskeySavage.Selection.FictitiousLeaves
+public import RuskeySavage.Selection.Flip
+public import RuskeySavage.Selection.Forbidden
+public import RuskeySavage.Selection.ForestLaw
+public import RuskeySavage.Selection.ForestReading
+public import RuskeySavage.Selection.FromLists
+public import RuskeySavage.Selection.FromReadings
+public import RuskeySavage.Selection.GlobalLaw
+public import RuskeySavage.Selection.HistoryBounds
+public import RuskeySavage.Selection.IntervalEntropy
+public import RuskeySavage.Selection.IntervalLaw
+public import RuskeySavage.Selection.LevelBlocks
+public import RuskeySavage.Selection.Lists.CertificateFamilies
+public import RuskeySavage.Selection.Lists.Certificates
+public import RuskeySavage.Selection.Lists.Concentration
+public import RuskeySavage.Selection.Lists.ExponentialMoments
+public import RuskeySavage.Selection.Lists.ListInequality
+public import RuskeySavage.Selection.Lists.Main
+public import RuskeySavage.Selection.Lists.MirrorLaw
+public import RuskeySavage.Selection.Lists.OneWord
+public import RuskeySavage.Selection.Lists.Payment
+public import RuskeySavage.Selection.Lists.Products
+public import RuskeySavage.Selection.Lists.RevealingTerms
+public import RuskeySavage.Selection.Lists.RootedForests
+public import RuskeySavage.Selection.Lists.Tails
+public import RuskeySavage.Selection.Lists.TreeBits
+public import RuskeySavage.Selection.Lists.VertexProducts
+public import RuskeySavage.Selection.LogInequality
+public import RuskeySavage.Selection.Marginal
+public import RuskeySavage.Selection.Positions
+public import RuskeySavage.Selection.ReadingChain
+public import RuskeySavage.Selection.ReadingDanger
+public import RuskeySavage.Selection.ReadingLaw
+public import RuskeySavage.Selection.RevealingBits
+public import RuskeySavage.Selection.Signals
+public import RuskeySavage.Selection.StatesAlongWords
+public import RuskeySavage.Selection.TreeLaw
+public import RuskeySavage.Selection.TreeReading
+public import RuskeySavage.Selection.UnresolvedVertices
+public import RuskeySavage.Selection.Watching
+public import RuskeySavage.Selection.WatchingGraph
+public import RuskeySavage.Statement
+public import RuskeySavage.Statements.ChoiceAndCuts
+public import RuskeySavage.Statements.Circuits
+public import RuskeySavage.Statements.CircuitsAndSquares
+public import RuskeySavage.Statements.FlowAndPaths
+public import RuskeySavage.Statements.ForestReserveGrid
+public import RuskeySavage.Statements.Landmarks
+public import RuskeySavage.Statements.Levels
+public import RuskeySavage.Statements.PreparedForest
+public import RuskeySavage.Statements.Selection
+public import RuskeySavage.Statements.Tools
+public import RuskeySavage.Tools.AdmissibleTests
+public import RuskeySavage.Tools.Choice.Coloring
+public import RuskeySavage.Tools.Choice.Correction
+public import RuskeySavage.Tools.Choice.FirstTests
+public import RuskeySavage.Tools.Choice.GlobalTests
+public import RuskeySavage.Tools.Choice.Main
+public import RuskeySavage.Tools.Choice.Remainder
+public import RuskeySavage.Tools.Choice.Setup
+public import RuskeySavage.Tools.Choice.SmallSums
+public import RuskeySavage.Tools.Choice.Transport
+public import RuskeySavage.Tools.ConditionalLocalLemma
+public import RuskeySavage.Tools.CubePoincare
+public import RuskeySavage.Tools.CutCriterion
+public import RuskeySavage.Tools.Diffusion
+public import RuskeySavage.Tools.Dispersion
+public import RuskeySavage.Tools.DispersionOfProducts
+public import RuskeySavage.Tools.EnergyLoss
+public import RuskeySavage.Tools.ListsAndGaps
+public import RuskeySavage.Tools.RegionPoincare
+public import RuskeySavage.Tools.Relay
+public import RuskeySavage.Tools.RelayFromLists
+public import RuskeySavage.Tools.Removal
+public import RuskeySavage.Tools.RemovalStatement
+public import RuskeySavage.Tools.Rounding
+public import RuskeySavage.Tools.SpectralGap
+public import RuskeySavage.Tools.StarNeighbors
+public import RuskeySavage.Tools.Stars
+public import RuskeySavage.Tools.Walk

@@ -1,4 +1,8 @@
-import RuskeySavage.Tools.Choice.SmallSums
+module
+
+public import RuskeySavage.Tools.Choice.SmallSums
+
+@[expose] public section
 
 /-!
 # The lemma on disjoint connections: choosing the walks (local lemma, and masses after conditioning)

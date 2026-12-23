@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Selection
+module
+
+public import RuskeySavage.Statements.Selection
+
+@[expose] public section
 
 /-!
 # Statements: reserve, ranks, grid, extreme ranks

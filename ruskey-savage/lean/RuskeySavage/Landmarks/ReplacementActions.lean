@@ -1,5 +1,9 @@
-import RuskeySavage.Landmarks.GlobalStates
-import RuskeySavage.Circuits.Replacements
+module
+
+public import RuskeySavage.Landmarks.GlobalStates
+public import RuskeySavage.Circuits.Replacements
+
+@[expose] public section
 
 /-!
 # The landmark theorem: the replacement lemma for actions given by data `d`

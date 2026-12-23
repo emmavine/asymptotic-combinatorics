@@ -1,4 +1,8 @@
-import RuskeySavage.NearlyFull.Forest
+module
+
+public import RuskeySavage.NearlyFull.Forest
+
+@[expose] public section
 
 /-!
 # Few free edges in one direction, step 8: choice of the vertical edges

@@ -64,6 +64,13 @@ How to read it:
 the number used in the proof, where cycles are written as lists of vertices. `Audit/SmallCases.lean` proves `H 2 = 1` and
 `H 3 = 6` as tests of the definition.
 
+## Palomar registry files
+
+[`Challenge.lean`](Challenge.lean) states the three statements with Mathlib only; [`Solution.lean`](Solution.lean) gives the proofs under the same
+names. [`comparator.json`](comparator.json) lists the compared declarations for
+[Comparator](https://github.com/leanprover/comparator), and [`formalization.yaml`](formalization.yaml) records sources, authorship,
+use of AI and review status. The `sorry` in `Challenge.lean` is intentional: it is the statement to be proved.
+
 ## How to check the proof
 
 Requirements: [elan](https://github.com/leanprover/elan) (the Lean version manager) and git. The versions are fixed by

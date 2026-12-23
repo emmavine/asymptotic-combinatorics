@@ -1,4 +1,8 @@
-import RuskeySavage.Statements.Tools
+module
+
+public import RuskeySavage.Statements.Tools
+
+@[expose] public section
 
 /-!
 # The cut criterion for a finite bipartite graph

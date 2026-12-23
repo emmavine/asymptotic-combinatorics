@@ -1,5 +1,9 @@
-import RuskeySavage.Statements.PreparedForest
-import RuskeySavage.Merging.Exchanges
+module
+
+public import RuskeySavage.Statements.PreparedForest
+public import RuskeySavage.Merging.Exchanges
+
+@[expose] public section
 
 /-!
 # Statements: levels, and the single cycle

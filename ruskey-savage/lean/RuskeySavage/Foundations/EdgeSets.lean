@@ -1,6 +1,10 @@
-import RuskeySavage.Foundations.Definitions
-import RuskeySavage.Foundations.Hypercube
-import RuskeySavage.Foundations.HypercubeEdges
+module
+
+public import RuskeySavage.Foundations.Definitions
+public import RuskeySavage.Foundations.Hypercube
+public import RuskeySavage.Foundations.HypercubeEdges
+
+@[expose] public section
 
 /-!
 # Degrees, components and coordinate flips

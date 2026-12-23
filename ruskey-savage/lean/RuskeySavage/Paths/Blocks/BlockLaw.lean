@@ -1,4 +1,8 @@
-import RuskeySavage.Paths.Blocks.Block
+module
+
+public import RuskeySavage.Paths.Blocks.Block
+
+@[expose] public section
 
 /-!
 # The law of a block

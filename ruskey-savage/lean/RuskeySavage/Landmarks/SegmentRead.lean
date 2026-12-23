@@ -1,4 +1,8 @@
-import RuskeySavage.Landmarks.SegmentActions
+module
+
+public import RuskeySavage.Landmarks.SegmentActions
+
+@[expose] public section
 
 /-!
 # The landmark theorem: reading the old segment in the new state

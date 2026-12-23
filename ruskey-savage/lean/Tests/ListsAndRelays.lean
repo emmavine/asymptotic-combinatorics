@@ -1,7 +1,11 @@
-import RuskeySavage.Tools.RelayFromLists
-import RuskeySavage.Tools.ListsAndGaps
-import Tests.UniformWeight
-import Tests.TwoRegions
+module
+
+public import RuskeySavage.Tools.RelayFromLists
+public import RuskeySavage.Tools.ListsAndGaps
+public import Tests.UniformWeight
+public import Tests.TwoRegions
+
+@[expose] public section
 
 /-!
 # The hypotheses of the lemma on the lists, the Poincaré inequality and the relay lemma are satisfiable

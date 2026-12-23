@@ -1,5 +1,9 @@
-import RuskeySavage.Selection.ForestReading
-import RuskeySavage.Selection.Lists.VertexProducts
+module
+
+public import RuskeySavage.Selection.ForestReading
+public import RuskeySavage.Selection.Lists.VertexProducts
+
+@[expose] public section
 
 /-!
 # The local laws of a rooted forest, generically
