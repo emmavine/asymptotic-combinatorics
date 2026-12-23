@@ -1,7 +1,11 @@
-import ArcMarginals.Common.FiniteProbability
-import ArcMarginals.Common.Hypercube
-import Mathlib
-import ArcMarginals.Realization.Witness.Uses
+module
+
+public import ArcMarginals.Common.FiniteProbability
+public import ArcMarginals.Common.Hypercube
+public import Mathlib
+public import ArcMarginals.Realization.Witness.Uses
+
+@[expose] public section
 
 /-!
 # Tests on independent variables (Moser-Tardos)

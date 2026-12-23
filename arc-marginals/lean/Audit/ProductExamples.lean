@@ -1,4 +1,8 @@
-import ArcMarginals.Applications.Products.Undirected
+module
+
+public import ArcMarginals.Applications.Products.Undirected
+
+@[expose] public section
 
 /-!
 # Examples of the product criterion: triangles and paths on three vertices

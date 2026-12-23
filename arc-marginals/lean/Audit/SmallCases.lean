@@ -1,4 +1,8 @@
-import Audit.Statement
+module
+
+public import Audit.Statement
+
+@[expose] public section
 
 /-!
 # Tests of the definition of `H`: `H 2 = 1` and `H 3 = 6`

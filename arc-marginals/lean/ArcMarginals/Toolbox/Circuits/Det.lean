@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Circuits.Paths
+module
+
+public import ArcMarginals.Toolbox.Circuits.Paths
+
+@[expose] public section
 
 /-!
 # Determinants, traces and the generating function of the loop erasure

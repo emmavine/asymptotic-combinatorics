@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Steps
+module
+
+public import ArcMarginals.Realization.Steps
+
+@[expose] public section
 
 /-!
 # Matrix concentration for a product of independent sectors

@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Realization.System.Network
+module
+
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Realization.System.Network
+
+@[expose] public section
 
 /-!
 # The two ingredients of the assembly: the random network and the removal

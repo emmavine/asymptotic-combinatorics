@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Landmarks.SegmentRead
+module
+
+public import ArcMarginals.Toolbox.Landmarks.SegmentRead
+
+@[expose] public section
 
 /-!
 # Weighted count of the segment actions

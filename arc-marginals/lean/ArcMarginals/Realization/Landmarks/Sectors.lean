@@ -1,7 +1,11 @@
-import ArcMarginals.Realization.Landmarks.Statement
-import ArcMarginals.Realization.Landmarks.Concentration
-import ArcMarginals.Realization.Landmarks.Norm
-import ArcMarginals.Toolbox.Landmarks.Build
+module
+
+public import ArcMarginals.Realization.Landmarks.Statement
+public import ArcMarginals.Realization.Landmarks.Concentration
+public import ArcMarginals.Realization.Landmarks.Norm
+public import ArcMarginals.Toolbox.Landmarks.Build
+
+@[expose] public section
 
 /-!
 # One sector per level, and the product law

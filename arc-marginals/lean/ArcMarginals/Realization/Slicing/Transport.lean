@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Slicing.Final
+module
+
+public import ArcMarginals.Realization.Slicing.Final
+
+@[expose] public section
 
 /-!
 # Correcting the degrees by transport with two colours

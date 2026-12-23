@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.SlicingEstimates.Tools
+module
+
+public import ArcMarginals.Realization.SlicingEstimates.Tools
+
+@[expose] public section
 
 /-!
 # The walk on the places: powers, balls and slow functions

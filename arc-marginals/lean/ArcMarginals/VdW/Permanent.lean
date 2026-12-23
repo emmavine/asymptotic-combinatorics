@@ -7,11 +7,18 @@ Copyright (c) 2026 Nima Anari. Licensed under the Apache License, Version 2.0
 (see ArcMarginals/VdW/LICENSE-Apache-2.0.txt or http://www.apache.org/licenses/LICENSE-2.0).
 THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, and
 the module paths were renamed BeyondBethe.* -> ArcMarginals.VdW.*. Changes to the code
-are marked with a comment "PORT:".
+are marked with a comment "PORT:". The header was also converted to the Lean module system
+(`module`, `public import`, `@[expose] public section`).
 -/
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Rat.BigOperators
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Rat.BigOperators
+-- PORT: added for the module system, under which these lemmas are no longer imported transitively.
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
+@[expose] public section
 
 namespace Matrix
 

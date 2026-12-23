@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Network.Walk
+module
+
+public import ArcMarginals.Realization.Network.Walk
+
+@[expose] public section
 
 /-!
 # Access after removal of the landmarks, deterministic part

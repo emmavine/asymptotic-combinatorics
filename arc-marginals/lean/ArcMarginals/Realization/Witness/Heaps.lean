@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Landmarks.Witness
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Witness
+
+@[expose] public section
 
 /-!
 # The local lemma for replacements: weighted sums over heaps

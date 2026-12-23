@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Witness.Process
+module
+
+public import ArcMarginals.Realization.Witness.Process
+
+@[expose] public section
 
 /-!
 # The local lemma for replacements

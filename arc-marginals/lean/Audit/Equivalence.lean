@@ -1,8 +1,12 @@
-import Audit.Statement
-import ArcMarginals.Realization.Theorem
-import ArcMarginals.Realization.CubeAdmissible
-import ArcMarginals.Applications.Counting.Cube
-import ArcMarginals.Applications.Products.Undirected
+module
+
+public import Audit.Statement
+public import ArcMarginals.Realization.Theorem
+public import ArcMarginals.Realization.CubeAdmissible
+public import ArcMarginals.Applications.Counting.Cube
+public import ArcMarginals.Applications.Products.Undirected
+
+@[expose] public section
 
 /-!
 # The statements of `Audit/Statement.lean` are theorems

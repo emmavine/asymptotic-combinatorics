@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Walk
+module
+
+public import ArcMarginals.Toolbox.Walk
+
+@[expose] public section
 
 /-!
 # Loss of energy after deleting vertices and edges

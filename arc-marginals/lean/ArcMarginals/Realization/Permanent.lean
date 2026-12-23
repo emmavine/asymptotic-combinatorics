@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Statement
-import ArcMarginals.BetheBound
+module
+
+public import ArcMarginals.Realization.Statement
+public import ArcMarginals.BetheBound
+
+@[expose] public section
 
 /-!
 # `per W ≥ e^{-m}` for doubly stochastic `W`

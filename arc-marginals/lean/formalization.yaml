@@ -1,0 +1,145 @@
+version: "v0.4"
+
+project:
+  name: "Prescribing the arc marginals of a random Hamilton cycle"
+  description: >-
+    A doubly stochastic matrix is an average of permutation matrices. This project proves conditions under which it is an
+    average of permutation matrices with a single cycle: if W has zero diagonal and, at a large enough rank n, polynomially
+    bounded degrees, non-zero entries at least n^(-D), a spectral gap at least n^(-B) and operator norm at most n^(-a) on
+    all polynomially small submatrices, then there is a random Hamiltonian circuit of the support of W which uses each arc
+    x to y with probability exactly W(x,y). Consequences: a lower bound on the number of these circuits; the case of the
+    hypercube Q_n (a random Hamiltonian cycle using every oriented edge with probability 1/n, and at least
+    ((1 - e) n / exp 1)^(2^n) Hamiltonian cycles for every e in (0,1) and n large); and a criterion for the existence of a
+    Hamiltonian cycle in Cartesian products of many graphs, or strongly connected digraphs, of bounded order. All results
+    are asymptotic, with no explicit threshold. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C45", "05C20", "05C48", "05D40", "60C05"]
+
+sources:
+  - title: "Prescribing the arc marginals of a random Hamilton cycle"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25555561"
+    type: "original-proof"
+    relationship: "other"
+    location: "arc-marginals/article/arc-marginals.pdf in this repository"
+    note: >-
+      The realization theorem (Theorem 1.3 of the article) is first presented by this repository (article and
+      formalization). Its part (i) and parts of its consequences are compared; see status.scope. No claim of priority is made
+      for the applications, and the article makes no claim of novelty for the existence criterion for products of undirected
+      graphs.
+  - title: "Van der Waerden/Schrijver-Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials: one theorem for all"
+    authors: ["Leonid Gurvits"]
+    id: "doi:10.37236/790"
+    type: "paper"
+    relationship: "background"
+    note: "His lower bound on the permanent is used in the proof; it is proved again in the Lean sources (ArcMarginals/VdW/)."
+  - title: "Hamiltonicity of expanders: optimal bounds and applications"
+    authors: ["Nemanja Draganić", "Richard Montgomery", "David Munhá Correia", "Alexey Pokrovskiy", "Benny Sudakov"]
+    id: "doi:10.1017/fmp.2026.10039"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Existence of a Hamilton cycle in undirected expanders. Where such results apply, the existence of one cycle is known
+      under weaker hypotheses; the law with prescribed arc marginals is not part of them.
+  - title: "Hamiltonicity of mildly pseudorandom regular graphs"
+    authors: ["Alp Müyesser"]
+    id: "arXiv:2609.35766"
+    type: "paper"
+    relationship: "background"
+    note: "Existence of a Hamilton cycle in undirected pseudorandom regular graphs of polylogarithmic degree."
+  - title: "Hamiltonicity of regular sublinear expanders"
+    authors: ["Domagoj Bradač", "Oliver Janzer"]
+    id: "arXiv:2605.15043"
+    type: "paper"
+    relationship: "background"
+    note: "Existence of a Hamilton cycle in regular sublinear expanders."
+  - title: "Hamilton decompositions of regular expanders: a proof of Kelly's conjecture for large tournaments"
+    authors: ["Daniela Kühn", "Deryk Osthus"]
+    id: "doi:10.1016/j.aim.2013.01.005"
+    type: "paper"
+    relationship: "background"
+    note: "For uniform weights of linear degree, a cycle drawn from a Hamilton decomposition has exact marginals."
+  - title: "On the number of Hamilton cycles in pseudo-random graphs"
+    authors: ["Michael Krivelevich"]
+    id: "doi:10.37236/1177"
+    type: "paper"
+    relationship: "background"
+    note: "The number of Hamilton cycles under stronger spectral assumptions."
+  - title: "Hamiltonian cycles in Dirac graphs"
+    authors: ["Bill Cuckler", "Jeff Kahn"]
+    id: "doi:10.1007/s00493-009-2360-2"
+    type: "paper"
+    relationship: "background"
+    note: "The number of Hamilton cycles of dense graphs, expressed through an entropy."
+  - title: "Nearly tight bounds on the number of Hamiltonian circuits of the hypercube and generalizations"
+    authors: ["Tomás Feder", "Carlos Subi"]
+    id: "doi:10.1016/j.ipl.2008.10.015"
+    type: "paper"
+    relationship: "background"
+    note: "Earlier bounds on the number of Hamiltonian cycles of the hypercube."
+  - title: "Counting cyclic Gray codes with and without a prescribed spectrum"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25547340"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      A more precise estimate of the number of Hamiltonian cycles of the hypercube, by a direct construction (formalized in
+      gray-codes/lean of this repository). It implies the statement cubeLowerBound, which is given here only as a consequence
+      of the realization theorem.
+
+related_formalizations:
+  - id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    relationship: "builds-on"
+    note: >-
+      ArcMarginals/VdW/ is ported, with modifications, from this project by Nima Anari (commit 325cda6, Apache-2.0). It gives
+      the lower bound on the permanent used in the proof; it does not contain the results stated here. See NOTICE.
+
+status:
+  scope: >-
+    Compared statements: part (i) of Theorem 1.3 of the article (exact arc marginals); the lower bound on the number of
+    Hamiltonian circuits of an admissible matrix; the hypercube with the uniform weight; the lower bound on the number of
+    Hamiltonian cycles of the hypercube; the criterion of Theorem 15.1 for the existence of a Hamiltonian cycle in a product
+    of digraphs, and its form for connected graphs. The full Theorem 1.3, with the entropy bound (ii), the energy bound (iii)
+    and the bound on pairs of arcs of Remark 1.4, is proved in Lean (Realization.realization) but is not among the compared
+    statements. The hypotheses are not vacuous: the uniform weight of the hypercube satisfies them for every n >= 2
+    (Statement.admissible_cube). Not formalized (article, Section 16): for Corollary 14.2, the lower bound for the circuits satisfying (iii)
+    and the upper bound; Corollary 14.3; hypercube weights other than the uniform one; in Theorem 15.1, the bounds on W, the
+    random Hamilton cycle with marginals W and its entropy. No explicit threshold. The six sorry of Challenge.lean are the
+    statements to be proved; their proofs are in Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6", "Astra 6.2", "Astra 6.3"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: "AI-assisted search for the proof, writing of the article and Lean formalization, directed by the author."
+  notes: >-
+    This work relies heavily on AI systems: Claude (Anthropic; mainly the models Opus 5.6 and Sonnet 5.6, used through Claude
+    Code) and Astra (versions 6.2 and 6.3). They contributed to the search for the proof, including its main ideas, to the
+    writing of the text and the figures, to the bibliography, to repeated critical readings of the argument, and to the Lean
+    formalization. The author directed the work. The written proof has not been reviewed by an independent expert. The main
+    theorem has been checked by the Lean kernel; its consequences have been checked only in part, as described in Section 16.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states part (i) of Theorem 1.3 only, not parts (ii) and (iii). The spectral gap (H3) and the norm condition
+    (H5) are written as inequalities between finite sums (a Poincare inequality and a bound on a bilinear form; article,
+    Section 16.1). The counting statement is the lower bound for all oriented Hamiltonian circuits of the support. The
+    hypercube statement concerns the uniform weight. The product statements are existence criteria only. None other known.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel; the modules were also accepted one at a time by leanchecker. The argument and the statements
+    were read critically by AI systems. Neither the written proof nor the formal statements have been reviewed by an
+    independent human expert.

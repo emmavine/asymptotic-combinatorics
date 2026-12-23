@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Landmarks.Frame
-import ArcMarginals.Toolbox.Landmarks.Witness
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Frame
+public import ArcMarginals.Toolbox.Landmarks.Witness
+
+@[expose] public section
 
 /-!
 # Actions given by data: the system for the local lemma for replacements

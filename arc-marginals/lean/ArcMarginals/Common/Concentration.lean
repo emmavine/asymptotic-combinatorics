@@ -1,5 +1,9 @@
-import ArcMarginals.Common.FiniteProbability
-import Mathlib.Probability.Moments.SubGaussian
+module
+
+public import ArcMarginals.Common.FiniteProbability
+public import Mathlib.Probability.Moments.SubGaussian
+
+@[expose] public section
 
 /-!
 # Bounded differences (McDiarmid's inequality)

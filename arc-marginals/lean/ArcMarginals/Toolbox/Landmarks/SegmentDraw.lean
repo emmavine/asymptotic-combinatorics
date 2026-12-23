@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Landmarks.SegmentKernel
+module
+
+public import ArcMarginals.Toolbox.Landmarks.SegmentKernel
+
+@[expose] public section
 
 /-!
 # The law on segment actions (three windows)

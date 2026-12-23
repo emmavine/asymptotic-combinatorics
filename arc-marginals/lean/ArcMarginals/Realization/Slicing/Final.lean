@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Slicing.ActiveGap
+module
+
+public import ArcMarginals.Realization.Slicing.ActiveGap
+
+@[expose] public section
 
 /-!
 # Slicing from the existence of a law passing the tests

@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Reduction.Energy
-import ArcMarginals.Toolbox.Flow.MaxFlow
+module
+
+public import ArcMarginals.Realization.Reduction.Energy
+public import ArcMarginals.Toolbox.Flow.MaxFlow
+
+@[expose] public section
 
 /-!
 # Removing the loop arcs

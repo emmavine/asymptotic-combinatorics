@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Landmarks.SegmentDraw
+module
+
+public import ArcMarginals.Toolbox.Landmarks.SegmentDraw
+
+@[expose] public section
 
 /-!
 # The mass lost by forbidding a small set of arrivals

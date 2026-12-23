@@ -1,7 +1,11 @@
-import ArcMarginals.Realization.Reduction.Blocks
-import ArcMarginals.Realization.Reduction.Loops
-import ArcMarginals.Realization.Couplings.Corollaries
-import ArcMarginals.Realization.SlicingEstimates.Main
+module
+
+public import ArcMarginals.Realization.Reduction.Blocks
+public import ArcMarginals.Realization.Reduction.Loops
+public import ArcMarginals.Realization.Couplings.Corollaries
+public import ArcMarginals.Realization.SlicingEstimates.Main
+
+@[expose] public section
 
 /-!
 # Reduction to one cyclic class

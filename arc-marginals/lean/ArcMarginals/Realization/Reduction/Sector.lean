@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Toolbox.Landmarks.Sectors
+module
+
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Toolbox.Landmarks.Sectors
+
+@[expose] public section
 
 /-!
 # The law of a random matching of one block

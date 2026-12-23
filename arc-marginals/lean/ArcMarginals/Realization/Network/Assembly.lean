@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.System.Network
+module
+
+public import ArcMarginals.Realization.System.Network
+
+@[expose] public section
 
 /-!
 # The network from anchored paths (combinatorial part)

@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Realization.System.Exchange
+module
+
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Realization.System.Exchange
+
+@[expose] public section
 
 /-!
 # The network and its merging

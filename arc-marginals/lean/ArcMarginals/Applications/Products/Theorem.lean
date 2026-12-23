@@ -1,7 +1,11 @@
-import ArcMarginals.Applications.Products.Paths
-import ArcMarginals.Applications.Products.LocalNorm
-import ArcMarginals.Realization.OneClassMain.Main
-import ArcMarginals.Realization.Families.Main
+module
+
+public import ArcMarginals.Applications.Products.Paths
+public import ArcMarginals.Applications.Products.LocalNorm
+public import ArcMarginals.Realization.OneClassMain.Main
+public import ArcMarginals.Realization.Families.Main
+
+@[expose] public section
 
 /-!
 # The period criterion for products of many small digraphs

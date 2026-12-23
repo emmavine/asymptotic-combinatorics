@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.OneClass.Finish
+module
+
+public import ArcMarginals.Realization.OneClass.Finish
+
+@[expose] public section
 
 /-!
 # Contracted arcs: the pieces, and the circuit on the vertices

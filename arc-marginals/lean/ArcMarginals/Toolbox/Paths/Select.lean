@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Choice.SmallSums
+module
+
+public import ArcMarginals.Toolbox.Choice.SmallSums
+
+@[expose] public section
 
 /-!
 # Choosing walks: local lemma, and masses after conditioning

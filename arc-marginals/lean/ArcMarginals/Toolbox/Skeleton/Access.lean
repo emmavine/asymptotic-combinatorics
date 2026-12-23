@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Defs.Circuits
+module
+
+public import ArcMarginals.Toolbox.Defs.Circuits
+
+@[expose] public section
 
 /-!
 # Access after the removal of the touched points, abstract form

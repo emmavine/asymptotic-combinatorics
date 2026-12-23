@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Defs.Tools
-import ArcMarginals.Toolbox.Relay
+module
+
+public import ArcMarginals.Toolbox.Defs.Tools
+public import ArcMarginals.Toolbox.Relay
+
+@[expose] public section
 
 /-!
 # The walk of a weight

@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.OneClassMain.EnergyFree
+module
+
+public import ArcMarginals.Realization.OneClassMain.EnergyFree
+
+@[expose] public section
 
 /-!
 # Energy of one network: contracted arcs, landmarks and repaired arcs

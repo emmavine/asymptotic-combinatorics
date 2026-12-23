@@ -31,7 +31,8 @@ points. `Audit/Equivalence.lean` proves that the hypotheses hold for the walk on
 
 ## The statements
 
-The file to read is [`Audit/Statement.lean`](Audit/Statement.lean). It imports only Mathlib.
+The file to read is [`Challenge.lean`](Challenge.lean). It imports only Mathlib. The same definitions are written out in
+[`Audit/Statement.lean`](Audit/Statement.lean).
 
 | Statement | Content |
 |---|---|
@@ -42,11 +43,21 @@ The file to read is [`Audit/Statement.lean`](Audit/Statement.lean). It imports o
 | `Statement.ProductCriterion` | which products of many small connected graphs are Hamiltonian |
 | `Statement.DirectedProductCriterion` | the same for strongly connected digraphs, in terms of periods |
 
-`Audit/Equivalence.lean` proves all of them. `Audit/SmallCases.lean` proves `H 2 = 1` and `H 3 = 6` as tests of the
+`Audit/Equivalence.lean` proves all of them, as `Statement.theorem_holds`, `Statement.countingTheorem`,
+`Statement.hypercubeCorollary_holds`, `Statement.cubeLowerBound`, `Statement.productCriterion` and
+`Statement.directedProductCriterion`. `Audit/SmallCases.lean` proves `H 2 = 1` and `H 3 = 6` as tests of the
 definition of the number of cycles, and `Audit/ProductExamples.lean` applies the product criterion to examples.
 
 The stronger form `Realization.RealizationTheorem` (in `ArcMarginals/Realization/Statement.lean`) gives in addition a
 lower bound on the entropy of the law, a bound on the energy of every circuit and a bound on the probability of two arcs.
+
+## Palomar registry files
+
+[`Challenge.lean`](Challenge.lean) states the six statements with Mathlib only; [`Solution.lean`](Solution.lean) gives the
+proofs under the same names. [`comparator.json`](comparator.json) lists the compared declarations for
+[Comparator](https://github.com/leanprover/comparator), and [`formalization.yaml`](formalization.yaml) records sources,
+authorship, use of AI and review status. The six `sorry` in `Challenge.lean` are intentional: they are the statements to
+be proved.
 
 ## What is proved, and what is not
 
@@ -72,7 +83,8 @@ bash check.sh          # builds everything, then checks the axioms and the state
 ```
 
 On Windows, run `check.sh` in Git Bash. It has to end with `== All checks passed`. The expected axioms are the three
-standard ones: `propext`, `Classical.choice`, `Quot.sound`.
+standard ones: `propext`, `Classical.choice`, `Quot.sound`. The script does not compare the definitions of
+`Challenge.lean` with those of `Audit/Statement.lean`; this is the role of Comparator.
 
 ### Second check by the kernel
 
@@ -92,7 +104,8 @@ taken as compiled.
 
 | Folder | Contents |
 |---|---|
-| `Audit/` | the statements with Mathlib only, their proofs, tests |
+| `Challenge.lean`, `Solution.lean` | the statements with Mathlib only; their proofs |
+| `Audit/` | the same statements, their proofs from the library, tests |
 | `ArcMarginals/Realization/` | the realization theorem (`Theorem.lean`) and its proof |
 | `ArcMarginals/Applications/` | counting of circuits, the hypercube, products of graphs and digraphs |
 | `ArcMarginals/Toolbox/` | general lemmas: walks, loop erasure, concentration, local lemma, flows |

@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Circuits.Main2
+module
+
+public import ArcMarginals.Toolbox.Circuits.Main2
+
+@[expose] public section
 
 /-!
 # Estimates on the reversible circuits of a doubly stochastic matrix

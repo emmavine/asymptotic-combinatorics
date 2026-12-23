@@ -1,7 +1,11 @@
-import ArcMarginals.Realization.OneClassMain.Prepare
-import ArcMarginals.Realization.OneClassMain.Pieces
-import ArcMarginals.Realization.Reduction.Loops
-import ArcMarginals.Realization.OneClass.LevelSystem
+module
+
+public import ArcMarginals.Realization.OneClassMain.Prepare
+public import ArcMarginals.Realization.OneClassMain.Pieces
+public import ArcMarginals.Realization.Reduction.Loops
+public import ArcMarginals.Realization.OneClass.LevelSystem
+
+@[expose] public section
 
 /-!
 # The weight on the pieces

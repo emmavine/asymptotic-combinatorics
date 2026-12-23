@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.RoutingMain.Smallness
-import ArcMarginals.Realization.Families.Mixing
+module
+
+public import ArcMarginals.Realization.RoutingMain.Smallness
+public import ArcMarginals.Realization.Families.Mixing
+
+@[expose] public section
 
 /-!
 # Balls, the matrix families, and masses of words

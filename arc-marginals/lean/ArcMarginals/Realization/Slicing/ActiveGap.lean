@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Slicing.Reduction
-import ArcMarginals.Realization.Slicing.Moments
+module
+
+public import ArcMarginals.Realization.Slicing.Reduction
+public import ArcMarginals.Realization.Slicing.Moments
+
+@[expose] public section
 
 /-!
 # The gap of the active graph (deterministic part of the slicing)

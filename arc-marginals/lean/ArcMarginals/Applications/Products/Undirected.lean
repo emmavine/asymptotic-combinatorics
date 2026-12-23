@@ -1,4 +1,8 @@
-import ArcMarginals.Applications.Products.Theorem
+module
+
+public import ArcMarginals.Applications.Products.Theorem
+
+@[expose] public section
 
 /-!
 # Products of many small connected graphs

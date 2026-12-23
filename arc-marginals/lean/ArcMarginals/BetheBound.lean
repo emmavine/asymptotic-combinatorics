@@ -1,5 +1,9 @@
-import ArcMarginals.VdW.SourceBetheLower
-import ArcMarginals.VdW.SourceStableReindex
+module
+
+public import ArcMarginals.VdW.SourceBetheLower
+public import ArcMarginals.VdW.SourceStableReindex
+
+@[expose] public section
 
 /-!
 # The Bethe lower bound for all admissible matrices

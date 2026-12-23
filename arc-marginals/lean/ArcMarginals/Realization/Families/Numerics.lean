@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Families.Access
+module
+
+public import ArcMarginals.Realization.Families.Access
+
+@[expose] public section
 
 /-!
 # The order of the constants, and the inequalities at rank `n`

@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Landmarks.Sectors
+module
+
+public import ArcMarginals.Realization.Landmarks.Sectors
+
+@[expose] public section
 
 /-!
 # The frame, from one sector per level

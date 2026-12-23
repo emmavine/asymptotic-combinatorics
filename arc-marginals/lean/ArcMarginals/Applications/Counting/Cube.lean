@@ -1,5 +1,9 @@
-import ArcMarginals.Applications.Counting.Graphs
-import ArcMarginals.Realization.CubeAdmissible
+module
+
+public import ArcMarginals.Applications.Counting.Graphs
+public import ArcMarginals.Realization.CubeAdmissible
+
+@[expose] public section
 
 /-!
 # Hamiltonian cycles of the hypercube

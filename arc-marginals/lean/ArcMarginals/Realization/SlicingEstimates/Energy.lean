@@ -1,6 +1,10 @@
-import ArcMarginals.Realization.SlicingEstimates.Spectral
-import ArcMarginals.Realization.SlicingEstimates.Sampling
-import ArcMarginals.Realization.SlicingEstimates.Tests
+module
+
+public import ArcMarginals.Realization.SlicingEstimates.Spectral
+public import ArcMarginals.Realization.SlicingEstimates.Sampling
+public import ArcMarginals.Realization.SlicingEstimates.Tests
+
+@[expose] public section
 
 /-!
 # The global event: sampling of the slow energies and repaired places

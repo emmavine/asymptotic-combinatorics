@@ -1,13 +1,17 @@
-import ArcMarginals.Common.Concentration
-import ArcMarginals.Common.EdgeIsoperimetry
-import ArcMarginals.Common.FiniteProbability
-import ArcMarginals.Common.Hypercube
-import ArcMarginals.Common.LocalLemma
-import Mathlib
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Probability.Moments.SubGaussian
-import ArcMarginals.Toolbox.Basic.Weights
+module
+
+public import ArcMarginals.Common.Concentration
+public import ArcMarginals.Common.EdgeIsoperimetry
+public import ArcMarginals.Common.FiniteProbability
+public import ArcMarginals.Common.Hypercube
+public import ArcMarginals.Common.LocalLemma
+public import Mathlib
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Probability.Moments.SubGaussian
+public import ArcMarginals.Toolbox.Basic.Weights
+
+@[expose] public section
 
 /-!
 # The hypercube: regions, directions and edges

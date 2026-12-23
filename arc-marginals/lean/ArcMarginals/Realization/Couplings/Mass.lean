@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Toolbox.Circuits.Final
+module
+
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Toolbox.Circuits.Final
+
+@[expose] public section
 
 /-!
 # Two-sided mass of the circuits through one step

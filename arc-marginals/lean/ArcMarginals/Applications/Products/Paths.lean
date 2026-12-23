@@ -1,4 +1,8 @@
-import ArcMarginals.Applications.Products.Walks
+module
+
+public import ArcMarginals.Applications.Products.Walks
+
+@[expose] public section
 
 /-!
 # Departure graph of a product of small digraphs: connectivity and canonical paths

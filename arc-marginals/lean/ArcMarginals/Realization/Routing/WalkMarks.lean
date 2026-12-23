@@ -1,9 +1,13 @@
-import ArcMarginals.Realization.Routing.Corrected
-import ArcMarginals.Realization.CubeAdmissible
-import ArcMarginals.Realization.Network.Routed
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Realization.Routing.Marks
-import ArcMarginals.Toolbox.Paths.MixCore
+module
+
+public import ArcMarginals.Realization.Routing.Corrected
+public import ArcMarginals.Realization.CubeAdmissible
+public import ArcMarginals.Realization.Network.Routed
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Realization.Routing.Marks
+public import ArcMarginals.Toolbox.Paths.MixCore
+
+@[expose] public section
 
 /-!
 # Marks for the walk

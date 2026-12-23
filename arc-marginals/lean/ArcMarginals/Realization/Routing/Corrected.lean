@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Network.Routed
+module
+
+public import ArcMarginals.Realization.Network.Routed
+
+@[expose] public section
 
 /-!
 # The random network from the routed marks

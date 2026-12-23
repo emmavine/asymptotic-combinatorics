@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.CubePoincare
+module
+
+public import ArcMarginals.Toolbox.CubePoincare
+
+@[expose] public section
 
 /-!
 # Poincaré inequality by relays

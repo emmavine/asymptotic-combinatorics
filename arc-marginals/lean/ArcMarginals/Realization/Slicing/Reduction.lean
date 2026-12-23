@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Slicing.Correction
+module
+
+public import ArcMarginals.Realization.Slicing.Correction
+
+@[expose] public section
 
 /-!
 # Slicing from a sampling certificate

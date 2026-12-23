@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Toolbox.Diffusion
+module
+
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Toolbox.Diffusion
+
+@[expose] public section
 
 /-!
 # Exact balancing of an approximately balanced active weight

@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Skeleton.Candidates
+module
+
+public import ArcMarginals.Toolbox.Skeleton.Candidates
+
+@[expose] public section
 
 /-!
 # Mixing of a bistochastic walk, in abstract form

@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Reduction.Energy
+module
+
+public import ArcMarginals.Realization.Reduction.Energy
+
+@[expose] public section
 
 /-!
 # Energy splitting, final conditioning, expansion of contracted arcs

@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Couplings.Tools
+module
+
+public import ArcMarginals.Realization.Couplings.Tools
+
+@[expose] public section
 
 /-!
 # Access avoiding a polynomial set

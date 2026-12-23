@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Defs.Tools
-import ArcMarginals.Toolbox.ConditionalLocalLemma
+module
+
+public import ArcMarginals.Toolbox.Defs.Tools
+public import ArcMarginals.Toolbox.ConditionalLocalLemma
+
+@[expose] public section
 
 /-!
 # Concentration, simultaneous tests, averages after dispersion

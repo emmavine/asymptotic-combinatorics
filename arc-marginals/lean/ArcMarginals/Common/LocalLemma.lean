@@ -1,4 +1,8 @@
-import ArcMarginals.Common.FiniteProbability
+module
+
+public import ArcMarginals.Common.FiniteProbability
+
+@[expose] public section
 
 /-!
 # The Lovász local lemma (asymmetric form)

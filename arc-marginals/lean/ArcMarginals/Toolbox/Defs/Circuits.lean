@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Defs.Landmarks
+module
+
+public import ArcMarginals.Toolbox.Defs.Landmarks
+
+@[expose] public section
 
 /-!
 # Definitions: circuits of a matching

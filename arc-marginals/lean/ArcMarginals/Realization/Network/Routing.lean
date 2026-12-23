@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Paths.Select
-import ArcMarginals.Realization.Statement
+module
+
+public import ArcMarginals.Toolbox.Paths.Select
+public import ArcMarginals.Realization.Statement
+
+@[expose] public section
 
 /-!
 # The routing lemma, abstract core, as a law

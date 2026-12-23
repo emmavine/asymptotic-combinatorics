@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Landmarks.Frame
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Frame
+
+@[expose] public section
 
 /-!
 # Iterates of a doubly substochastic matrix and fibers of chain sums

@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Couplings.Theorem
-import ArcMarginals.Realization.Landmarks.Theorem
+module
+
+public import ArcMarginals.Realization.Couplings.Theorem
+public import ArcMarginals.Realization.Landmarks.Theorem
+
+@[expose] public section
 
 /-!
 # The couplings in the chain of steps

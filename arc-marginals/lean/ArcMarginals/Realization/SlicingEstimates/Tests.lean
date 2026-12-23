@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.SlicingEstimates.Walk
+module
+
+public import ArcMarginals.Realization.SlicingEstimates.Walk
+
+@[expose] public section
 
 /-!
 # The local tests of the slicing: definition, locality and failure probabilities

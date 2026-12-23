@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Steps
+module
+
+public import ArcMarginals.Realization.Steps
+
+@[expose] public section
 
 /-!
 # Short products of a dispersed walk

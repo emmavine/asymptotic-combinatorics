@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.RoutingMain.Demands
-import ArcMarginals.Realization.Routing.Corrected
+module
+
+public import ArcMarginals.Realization.RoutingMain.Demands
+public import ArcMarginals.Realization.Routing.Corrected
+
+@[expose] public section
 
 /-!
 # Mixing at all entries

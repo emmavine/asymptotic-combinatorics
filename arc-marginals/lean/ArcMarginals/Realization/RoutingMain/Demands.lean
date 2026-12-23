@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.RoutingMain.General
-import ArcMarginals.Toolbox.Paths.Erase
+module
+
+public import ArcMarginals.Realization.RoutingMain.General
+public import ArcMarginals.Toolbox.Paths.Erase
+
+@[expose] public section
 
 /-!
 # The two kinds of demands, and the simple paths they give

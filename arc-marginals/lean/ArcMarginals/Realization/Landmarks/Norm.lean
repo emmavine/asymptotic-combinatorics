@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Statement
-import ArcMarginals.Toolbox.Landmarks.Loss
+module
+
+public import ArcMarginals.Realization.Statement
+public import ArcMarginals.Toolbox.Landmarks.Loss
+
+@[expose] public section
 
 /-!
 # Walk estimates from the local norm

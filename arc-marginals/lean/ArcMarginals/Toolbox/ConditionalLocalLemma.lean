@@ -1,10 +1,14 @@
-import ArcMarginals.Common.Concentration
-import ArcMarginals.Common.EdgeIsoperimetry
-import ArcMarginals.Common.FiniteProbability
-import ArcMarginals.Common.Hypercube
-import ArcMarginals.Common.LocalLemma
-import Mathlib
-import Mathlib.Probability.Moments.SubGaussian
+module
+
+public import ArcMarginals.Common.Concentration
+public import ArcMarginals.Common.EdgeIsoperimetry
+public import ArcMarginals.Common.FiniteProbability
+public import ArcMarginals.Common.Hypercube
+public import ArcMarginals.Common.LocalLemma
+public import Mathlib
+public import Mathlib.Probability.Moments.SubGaussian
+
+@[expose] public section
 
 /-!
 # Local lemma with conditioning

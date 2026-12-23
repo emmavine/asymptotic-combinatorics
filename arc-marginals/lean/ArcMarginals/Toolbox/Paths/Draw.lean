@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Paths.Bridge
-import ArcMarginals.Toolbox.Paths.Select
+module
+
+public import ArcMarginals.Toolbox.Paths.Bridge
+public import ArcMarginals.Toolbox.Paths.Select
+
+@[expose] public section
 
 /-!
 # Drawing one conditioned walk for each demand

@@ -1,6 +1,10 @@
-import ArcMarginals.Realization.OneClassMain.Packets
-import ArcMarginals.Realization.OneClassMain.LevelData
-import ArcMarginals.Realization.OneClassMain.Pieces
+module
+
+public import ArcMarginals.Realization.OneClassMain.Packets
+public import ArcMarginals.Realization.OneClassMain.LevelData
+public import ArcMarginals.Realization.OneClassMain.Pieces
+
+@[expose] public section
 
 /-!
 # Push-forward of a law, and the density of a circuit of the pieces

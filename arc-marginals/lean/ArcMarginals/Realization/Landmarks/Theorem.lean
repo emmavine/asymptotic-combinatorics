@@ -1,8 +1,12 @@
-import ArcMarginals.Realization.Landmarks.Build
-import ArcMarginals.Realization.Landmarks.Actions
-import ArcMarginals.Realization.Witness.Repair
-import ArcMarginals.Toolbox.Landmarks.CycleCount
-import ArcMarginals.Toolbox.Landmarks.SegmentCount
+module
+
+public import ArcMarginals.Realization.Landmarks.Build
+public import ArcMarginals.Realization.Landmarks.Actions
+public import ArcMarginals.Realization.Witness.Repair
+public import ArcMarginals.Toolbox.Landmarks.CycleCount
+public import ArcMarginals.Toolbox.Landmarks.SegmentCount
+
+@[expose] public section
 
 /-!
 # Access to the landmarks from the reversible couplings

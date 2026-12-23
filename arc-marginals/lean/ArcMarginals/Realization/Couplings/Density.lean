@@ -1,7 +1,11 @@
-import ArcMarginals.Realization.Couplings.Tools
-import ArcMarginals.Realization.Couplings.Law
-import ArcMarginals.Realization.Permanent
-import ArcMarginals.Toolbox.Landmarks.Sectors
+module
+
+public import ArcMarginals.Realization.Couplings.Tools
+public import ArcMarginals.Realization.Couplings.Law
+public import ArcMarginals.Realization.Permanent
+public import ArcMarginals.Toolbox.Landmarks.Sectors
+
+@[expose] public section
 
 /-!
 # Density of the normalized law and concentration at rank `n`

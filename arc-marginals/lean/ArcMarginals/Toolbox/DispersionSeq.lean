@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Walk
+module
+
+public import ArcMarginals.Toolbox.Walk
+
+@[expose] public section
 
 /-!
 # Dispersion for products of different transition matrices

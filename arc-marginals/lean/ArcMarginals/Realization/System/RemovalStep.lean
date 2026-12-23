@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.System.Removal
+module
+
+public import ArcMarginals.Realization.System.Removal
+
+@[expose] public section
 
 /-!
 # The removal step

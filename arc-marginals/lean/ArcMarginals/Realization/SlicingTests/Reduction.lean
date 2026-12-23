@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Slicing.Transport
-import ArcMarginals.Realization.Witness.Condition
+module
+
+public import ArcMarginals.Realization.Slicing.Transport
+public import ArcMarginals.Realization.Witness.Condition
+
+@[expose] public section
 
 /-!
 # The tests of the slicing from estimates on a product space

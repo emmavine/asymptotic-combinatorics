@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Network.Walk
+module
+
+public import ArcMarginals.Realization.Network.Walk
+
+@[expose] public section
 
 /-!
 # Bounding the number of touched points by conditioning

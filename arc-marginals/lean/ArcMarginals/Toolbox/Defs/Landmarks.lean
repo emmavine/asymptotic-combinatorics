@@ -1,12 +1,16 @@
-import ArcMarginals.Common.Concentration
-import ArcMarginals.Common.EdgeIsoperimetry
-import ArcMarginals.Common.FiniteProbability
-import ArcMarginals.Common.Hypercube
-import ArcMarginals.Common.LocalLemma
-import ArcMarginals.Toolbox.Basic.Cube
-import Mathlib
-import Mathlib.Probability.Moments.SubGaussian
-import ArcMarginals.Toolbox.Defs.Tools
+module
+
+public import ArcMarginals.Common.Concentration
+public import ArcMarginals.Common.EdgeIsoperimetry
+public import ArcMarginals.Common.FiniteProbability
+public import ArcMarginals.Common.Hypercube
+public import ArcMarginals.Common.LocalLemma
+public import ArcMarginals.Toolbox.Basic.Cube
+public import Mathlib
+public import Mathlib.Probability.Moments.SubGaussian
+public import ArcMarginals.Toolbox.Defs.Tools
+
+@[expose] public section
 
 /-!
 # Definitions: landmarks

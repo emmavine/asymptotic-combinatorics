@@ -1,7 +1,11 @@
-import ArcMarginals.Realization.Couplings.Mix
-import ArcMarginals.Realization.Couplings.Access
-import ArcMarginals.Realization.Couplings.Density
-import ArcMarginals.Realization.Landmarks.Statement
+module
+
+public import ArcMarginals.Realization.Couplings.Mix
+public import ArcMarginals.Realization.Couplings.Access
+public import ArcMarginals.Realization.Couplings.Density
+public import ArcMarginals.Realization.Landmarks.Statement
+
+@[expose] public section
 
 /-!
 # Reversible circuits and the law of a matching for one sector

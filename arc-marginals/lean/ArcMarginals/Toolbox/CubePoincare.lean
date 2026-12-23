@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Pairs
+module
+
+public import ArcMarginals.Toolbox.Pairs
+
+@[expose] public section
 
 /-!
 # Poincaré inequality of the hypercube

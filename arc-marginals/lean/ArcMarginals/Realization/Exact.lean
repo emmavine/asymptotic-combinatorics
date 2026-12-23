@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Statement
+module
+
+public import ArcMarginals.Realization.Statement
+
+@[expose] public section
 
 /-!
 # From approximate to exact marginals

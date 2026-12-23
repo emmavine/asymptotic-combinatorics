@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Families.Geometry
+module
+
+public import ArcMarginals.Realization.Families.Geometry
+
+@[expose] public section
 
 /-!
 # What the system data give at rank `n`

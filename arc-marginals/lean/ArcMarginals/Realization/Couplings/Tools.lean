@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Couplings.Mass
+module
+
+public import ArcMarginals.Realization.Couplings.Mass
+
+@[expose] public section
 
 /-!
 # Dispersion from the local norm, limits, monotonicity of the mass coefficients

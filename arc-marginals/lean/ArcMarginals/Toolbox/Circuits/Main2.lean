@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Circuits.Main
-import ArcMarginals.Toolbox.Defs.Circuits
+module
+
+public import ArcMarginals.Toolbox.Circuits.Main
+public import ArcMarginals.Toolbox.Defs.Circuits
+
+@[expose] public section
 
 /-!
 # Weights of the circuits: determinant bounds

@@ -1,0 +1,7 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Statement.theorem_holds", "Statement.countingTheorem", "Statement.hypercubeCorollary_holds",
+    "Statement.cubeLowerBound", "Statement.productCriterion", "Statement.directedProductCriterion"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

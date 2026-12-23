@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Circuits.Estimates
-import ArcMarginals.Toolbox.Defs.Circuits
+module
+
+public import ArcMarginals.Toolbox.Circuits.Estimates
+public import ArcMarginals.Toolbox.Defs.Circuits
+
+@[expose] public section
 
 /-!
 # Weights of the circuits: two-sided bounds and reversibility

@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.SlicingEstimates.Walk
+module
+
+public import ArcMarginals.Realization.SlicingEstimates.Walk
+
+@[expose] public section
 
 /-!
 # The slow space of the walk

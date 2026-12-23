@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Landmarks.Walks
-import ArcMarginals.Toolbox.Landmarks.Actions
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Walks
+public import ArcMarginals.Toolbox.Landmarks.Actions
+
+@[expose] public section
 
 /-!
 # Segment actions

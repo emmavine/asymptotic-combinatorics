@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Landmarks.Segment
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Segment
+
+@[expose] public section
 
 /-!
 # Availability of the windows and the kernel on segment actions

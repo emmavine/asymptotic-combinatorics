@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Witness.Heaps
+module
+
+public import ArcMarginals.Realization.Witness.Heaps
+
+@[expose] public section
 
 /-!
 # The process and the heap of a run

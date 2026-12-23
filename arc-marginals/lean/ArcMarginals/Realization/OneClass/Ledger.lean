@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.OneClass.LevelSystem
-import ArcMarginals.Realization.Reduction.Main
+module
+
+public import ArcMarginals.Realization.OneClass.LevelSystem
+public import ArcMarginals.Realization.Reduction.Main
+
+@[expose] public section
 
 /-!
 # The assembled network applied to a level system: law, density and arc marginals

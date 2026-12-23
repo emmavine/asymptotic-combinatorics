@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.System.RemovalStep
-import ArcMarginals.Realization.Statement
+module
+
+public import ArcMarginals.Realization.System.RemovalStep
+public import ArcMarginals.Realization.Statement
+
+@[expose] public section
 
 /-!
 # Before slicing: sizes, pool of contracted arcs, removal of a bounded number of rows and columns

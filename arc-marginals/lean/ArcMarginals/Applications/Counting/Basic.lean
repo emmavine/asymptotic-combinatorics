@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.OneClassMain.Main
-import ArcMarginals.Realization.Families.Main
+module
+
+public import ArcMarginals.Realization.OneClassMain.Main
+public import ArcMarginals.Realization.Families.Main
+
+@[expose] public section
 
 /-!
 # Counting Hamiltonian circuits

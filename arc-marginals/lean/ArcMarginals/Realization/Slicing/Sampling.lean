@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Slicing.Moments
+module
+
+public import ArcMarginals.Realization.Slicing.Moments
+
+@[expose] public section
 
 /-!
 # Sampling of positive forms

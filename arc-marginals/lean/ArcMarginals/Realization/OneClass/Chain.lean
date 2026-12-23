@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.OneClass.Ledger
-import ArcMarginals.Realization.OneClass.Finish
+module
+
+public import ArcMarginals.Realization.OneClass.Ledger
+public import ArcMarginals.Realization.OneClass.Finish
+
+@[expose] public section
 
 /-!
 # The chain for one cyclic class

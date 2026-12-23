@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Landmarks.Actions
-import ArcMarginals.Realization.Witness.Lemma
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Actions
+public import ArcMarginals.Realization.Witness.Lemma
+
+@[expose] public section
 
 /-!
 # The system of actions for the local lemma for replacements

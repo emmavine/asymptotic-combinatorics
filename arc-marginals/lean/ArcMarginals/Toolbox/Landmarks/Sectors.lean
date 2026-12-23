@@ -1,14 +1,18 @@
-import ArcMarginals.Toolbox.Landmarks.Frame
-import ArcMarginals.Common.Concentration
-import ArcMarginals.Common.EdgeIsoperimetry
-import ArcMarginals.Common.FiniteProbability
-import ArcMarginals.Common.Hypercube
-import ArcMarginals.Common.LocalLemma
-import ArcMarginals.Toolbox.Basic.Cube
-import ArcMarginals.Toolbox.CubePoincare
-import ArcMarginals.Toolbox.Defs.Tools
-import Mathlib
-import Mathlib.Probability.Moments.SubGaussian
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Frame
+public import ArcMarginals.Common.Concentration
+public import ArcMarginals.Common.EdgeIsoperimetry
+public import ArcMarginals.Common.FiniteProbability
+public import ArcMarginals.Common.Hypercube
+public import ArcMarginals.Common.LocalLemma
+public import ArcMarginals.Toolbox.Basic.Cube
+public import ArcMarginals.Toolbox.CubePoincare
+public import ArcMarginals.Toolbox.Defs.Tools
+public import Mathlib
+public import Mathlib.Probability.Moments.SubGaussian
+
+@[expose] public section
 
 /-!
 # Sectors: states and matchings

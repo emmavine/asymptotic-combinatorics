@@ -1,6 +1,10 @@
-import ArcMarginals.Realization.OneClassMain.Tools
-import ArcMarginals.Realization.OneClassMain.Energy
-import ArcMarginals.Realization.OneClassMain.Reduced
+module
+
+public import ArcMarginals.Realization.OneClassMain.Tools
+public import ArcMarginals.Realization.OneClassMain.Energy
+public import ArcMarginals.Realization.OneClassMain.Reduced
+
+@[expose] public section
 
 /-!
 # The one-class theorem

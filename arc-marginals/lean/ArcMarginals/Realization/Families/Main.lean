@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Families.Numerics
+module
+
+public import ArcMarginals.Realization.Families.Numerics
+
+@[expose] public section
 
 /-!
 # The routed marks, and the assembly of the random network with the other ingredients

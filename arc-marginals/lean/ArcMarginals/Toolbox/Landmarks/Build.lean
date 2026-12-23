@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Landmarks.Sectors
-import ArcMarginals.Toolbox.Circuits.Final
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Sectors
+public import ArcMarginals.Toolbox.Circuits.Final
+
+@[expose] public section
 
 /-!
 # Reversible circuits for one sector, and the resulting frame

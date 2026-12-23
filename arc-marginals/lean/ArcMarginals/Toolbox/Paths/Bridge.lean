@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Paths.MixCore
+module
+
+public import ArcMarginals.Toolbox.Paths.MixCore
+
+@[expose] public section
 
 /-!
 # The walk conditioned by its two ends

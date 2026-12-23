@@ -1,10 +1,14 @@
-import ArcMarginals.Toolbox.Defs.Circuits
-import ArcMarginals.Toolbox.Defs.Landmarks
-import ArcMarginals.Toolbox.Diffusion
-import ArcMarginals.Toolbox.DispersionSeq
-import ArcMarginals.Toolbox.EnergyLoss
-import ArcMarginals.Toolbox.Skeleton.Access
-import ArcMarginals.Toolbox.Walk
+module
+
+public import ArcMarginals.Toolbox.Defs.Circuits
+public import ArcMarginals.Toolbox.Defs.Landmarks
+public import ArcMarginals.Toolbox.Diffusion
+public import ArcMarginals.Toolbox.DispersionSeq
+public import ArcMarginals.Toolbox.EnergyLoss
+public import ArcMarginals.Toolbox.Skeleton.Access
+public import ArcMarginals.Toolbox.Walk
+
+@[expose] public section
 
 /-!
 # Test weights for candidate configurations

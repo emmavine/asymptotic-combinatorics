@@ -1,6 +1,10 @@
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Realization.Slicing.Sampling
-import ArcMarginals.Toolbox.Circuits.Main
+module
+
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Realization.Slicing.Sampling
+public import ArcMarginals.Toolbox.Circuits.Main
+
+@[expose] public section
 
 /-!
 # Marginals and matrix concentration from reversibility

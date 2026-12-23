@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Families.Cycles
+module
+
+public import ArcMarginals.Realization.Families.Cycles
+
+@[expose] public section
 
 /-!
 # Family III: the bridges, and the frame

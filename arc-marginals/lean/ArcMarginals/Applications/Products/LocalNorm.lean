@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Statement
+module
+
+public import ArcMarginals.Realization.Statement
+
+@[expose] public section
 
 /-!
 # Local norm from degeneracy, and degeneracy of the Hamming graph

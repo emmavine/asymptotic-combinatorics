@@ -1,4 +1,8 @@
-import ArcMarginals.Common.Hypercube
+module
+
+public import ArcMarginals.Common.Hypercube
+
+@[expose] public section
 
 /-!
 # The edge isoperimetric inequality of the hypercube
@@ -51,7 +55,7 @@ lemma key_ineq {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
   have hH := two_mul_log_two_le_binEntropy hp0 hp1
   have hbin : binEntropy (a / (a + b)) = -(a / (a + b) * log (a / (a + b))) -
       (1 - a / (a + b)) * log (1 - a / (a + b)) := by
-    simp only [binEntropy, log_inv]; ring
+    simp only [binEntropy_eq_negMulLog_add_negMulLog_one_sub, negMulLog]; ring
   rw [hbin] at hH
   rw [xlogx_split (x := a) hs0, xlogx_split (x := b) hs0, h1p]
   have hap : a = a / (a + b) * (a + b) := by field_simp

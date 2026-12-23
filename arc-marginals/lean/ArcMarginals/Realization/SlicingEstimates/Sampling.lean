@@ -1,6 +1,10 @@
-import ArcMarginals.Realization.Slicing.Sampling
-import ArcMarginals.Realization.SlicingEstimates.Tools
-import ArcMarginals.Realization.SlicingEstimates.Walk
+module
+
+public import ArcMarginals.Realization.Slicing.Sampling
+public import ArcMarginals.Realization.SlicingEstimates.Tools
+public import ArcMarginals.Realization.SlicingEstimates.Walk
+
+@[expose] public section
 
 /-!
 # Sampling of positive forms with a colouring of the forms

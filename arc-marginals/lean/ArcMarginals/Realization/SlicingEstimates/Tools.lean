@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.SlicingTests.Reduction
+module
+
+public import ArcMarginals.Realization.SlicingTests.Reduction
+
+@[expose] public section
 
 /-!
 # Generic tools: products of copies, independence, concentration, coloured sampling

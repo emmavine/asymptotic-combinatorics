@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Steps
+module
+
+public import ArcMarginals.Realization.Steps
+
+@[expose] public section
 
 /-!
 # Cyclic classes: composition of the matchings and expansion of a circuit

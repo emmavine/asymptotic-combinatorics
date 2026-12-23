@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Realization.Witness.Uses
+module
+
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Realization.Witness.Uses
+
+@[expose] public section
 
 /-!
 # The local lemma for replacements, for permutations

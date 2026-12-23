@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.System.Reduction
+module
+
+public import ArcMarginals.Realization.System.Reduction
+
+@[expose] public section
 
 /-!
 # Walk lemmas for the access estimates

@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.OneClass.Levels
-import ArcMarginals.Realization.SlicingEstimates.Main
+module
+
+public import ArcMarginals.Realization.OneClass.Levels
+public import ArcMarginals.Realization.SlicingEstimates.Main
+
+@[expose] public section
 
 /-!
 # The level system obtained by slicing the packets

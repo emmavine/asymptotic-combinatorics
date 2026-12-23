@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.OneClassMain.LevelData
+module
+
+public import ArcMarginals.Realization.OneClassMain.LevelData
+
+@[expose] public section
 
 /-!
 # Energy of the circuit

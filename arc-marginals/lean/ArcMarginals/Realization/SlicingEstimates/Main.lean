@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.SlicingEstimates.Energy
+module
+
+public import ArcMarginals.Realization.SlicingEstimates.Energy
+
+@[expose] public section
 
 /-!
 # Balanced slicing without losing the gap

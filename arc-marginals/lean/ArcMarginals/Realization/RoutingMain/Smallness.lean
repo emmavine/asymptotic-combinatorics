@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.RoutingMain.General
-import ArcMarginals.Realization.Network.Walk
+module
+
+public import ArcMarginals.Realization.RoutingMain.General
+public import ArcMarginals.Realization.Network.Walk
+
+@[expose] public section
 
 /-!
 # The smallness hypotheses of the routing lemma, from dispersion and local counting

@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Defs.Tools
+module
+
+public import ArcMarginals.Toolbox.Defs.Tools
+
+@[expose] public section
 
 /-!
 # Cut criterion for a finite bipartite graph

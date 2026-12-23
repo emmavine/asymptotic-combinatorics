@@ -1,171 +1,173 @@
-import ArcMarginals.Applications.Counting.Basic
-import ArcMarginals.Applications.Counting.Cube
-import ArcMarginals.Applications.Counting.Graphs
-import ArcMarginals.Applications.Products.LocalNorm
-import ArcMarginals.Applications.Products.Paths
-import ArcMarginals.Applications.Products.Theorem
-import ArcMarginals.Applications.Products.Undirected
-import ArcMarginals.Applications.Products.Walks
-import ArcMarginals.BetheBound
-import ArcMarginals.Common.Concentration
-import ArcMarginals.Common.EdgeIsoperimetry
-import ArcMarginals.Common.FiniteProbability
-import ArcMarginals.Common.Hypercube
-import ArcMarginals.Common.LocalLemma
-import ArcMarginals.Realization.Couplings.Access
-import ArcMarginals.Realization.Couplings.Corollaries
-import ArcMarginals.Realization.Couplings.Density
-import ArcMarginals.Realization.Couplings.Law
-import ArcMarginals.Realization.Couplings.Mass
-import ArcMarginals.Realization.Couplings.Mix
-import ArcMarginals.Realization.Couplings.Theorem
-import ArcMarginals.Realization.Couplings.Tools
-import ArcMarginals.Realization.CubeAdmissible
-import ArcMarginals.Realization.Exact
-import ArcMarginals.Realization.Families.Access
-import ArcMarginals.Realization.Families.Bridges
-import ArcMarginals.Realization.Families.Cycles
-import ArcMarginals.Realization.Families.Geometry
-import ArcMarginals.Realization.Families.Main
-import ArcMarginals.Realization.Families.Marks
-import ArcMarginals.Realization.Families.Mixing
-import ArcMarginals.Realization.Families.Numerics
-import ArcMarginals.Realization.Families.Rank
-import ArcMarginals.Realization.Families.Stage
-import ArcMarginals.Realization.Landmarks.Actions
-import ArcMarginals.Realization.Landmarks.Build
-import ArcMarginals.Realization.Landmarks.Concentration
-import ArcMarginals.Realization.Landmarks.Norm
-import ArcMarginals.Realization.Landmarks.Sectors
-import ArcMarginals.Realization.Landmarks.Statement
-import ArcMarginals.Realization.Landmarks.Theorem
-import ArcMarginals.Realization.Network.Access
-import ArcMarginals.Realization.Network.Assembly
-import ArcMarginals.Realization.Network.Condition
-import ArcMarginals.Realization.Network.Routed
-import ArcMarginals.Realization.Network.Routing
-import ArcMarginals.Realization.Network.Walk
-import ArcMarginals.Realization.OneClass.Chain
-import ArcMarginals.Realization.OneClass.Finish
-import ArcMarginals.Realization.OneClass.Ledger
-import ArcMarginals.Realization.OneClass.LevelSystem
-import ArcMarginals.Realization.OneClass.Levels
-import ArcMarginals.Realization.OneClassMain.Energy
-import ArcMarginals.Realization.OneClassMain.EnergyFree
-import ArcMarginals.Realization.OneClassMain.LevelData
-import ArcMarginals.Realization.OneClassMain.Main
-import ArcMarginals.Realization.OneClassMain.Packets
-import ArcMarginals.Realization.OneClassMain.Pieces
-import ArcMarginals.Realization.OneClassMain.Prepare
-import ArcMarginals.Realization.OneClassMain.Reduced
-import ArcMarginals.Realization.OneClassMain.Tools
-import ArcMarginals.Realization.Permanent
-import ArcMarginals.Realization.Reduction.Blocks
-import ArcMarginals.Realization.Reduction.Compose
-import ArcMarginals.Realization.Reduction.Energy
-import ArcMarginals.Realization.Reduction.Loops
-import ArcMarginals.Realization.Reduction.Main
-import ArcMarginals.Realization.Reduction.Sector
-import ArcMarginals.Realization.Routing.Corrected
-import ArcMarginals.Realization.Routing.Marks
-import ArcMarginals.Realization.Routing.WalkMarks
-import ArcMarginals.Realization.RoutingMain.Demands
-import ArcMarginals.Realization.RoutingMain.General
-import ArcMarginals.Realization.RoutingMain.Smallness
-import ArcMarginals.Realization.Slicing.ActiveGap
-import ArcMarginals.Realization.Slicing.Correction
-import ArcMarginals.Realization.Slicing.Final
-import ArcMarginals.Realization.Slicing.Moments
-import ArcMarginals.Realization.Slicing.Reduction
-import ArcMarginals.Realization.Slicing.Sampling
-import ArcMarginals.Realization.Slicing.Transport
-import ArcMarginals.Realization.SlicingEstimates.Energy
-import ArcMarginals.Realization.SlicingEstimates.Main
-import ArcMarginals.Realization.SlicingEstimates.Sampling
-import ArcMarginals.Realization.SlicingEstimates.Spectral
-import ArcMarginals.Realization.SlicingEstimates.Tests
-import ArcMarginals.Realization.SlicingEstimates.Tools
-import ArcMarginals.Realization.SlicingEstimates.Walk
-import ArcMarginals.Realization.SlicingTests.Reduction
-import ArcMarginals.Realization.Statement
-import ArcMarginals.Realization.Steps
-import ArcMarginals.Realization.System.Exchange
-import ArcMarginals.Realization.System.Network
-import ArcMarginals.Realization.System.Reduction
-import ArcMarginals.Realization.System.Removal
-import ArcMarginals.Realization.System.RemovalStep
-import ArcMarginals.Realization.System.Short
-import ArcMarginals.Realization.System.Statement
-import ArcMarginals.Realization.Theorem
-import ArcMarginals.Realization.Witness.Condition
-import ArcMarginals.Realization.Witness.Heaps
-import ArcMarginals.Realization.Witness.Lemma
-import ArcMarginals.Realization.Witness.Process
-import ArcMarginals.Realization.Witness.Repair
-import ArcMarginals.Realization.Witness.Tests
-import ArcMarginals.Realization.Witness.Uses
-import ArcMarginals.Toolbox.Basic.Cube
-import ArcMarginals.Toolbox.Basic.Weights
-import ArcMarginals.Toolbox.Choice.SmallSums
-import ArcMarginals.Toolbox.Circuits.Det
-import ArcMarginals.Toolbox.Circuits.Estimates
-import ArcMarginals.Toolbox.Circuits.Final
-import ArcMarginals.Toolbox.Circuits.Main
-import ArcMarginals.Toolbox.Circuits.Main2
-import ArcMarginals.Toolbox.Circuits.Paths
-import ArcMarginals.Toolbox.ConditionalLocalLemma
-import ArcMarginals.Toolbox.CubePoincare
-import ArcMarginals.Toolbox.Defs.Circuits
-import ArcMarginals.Toolbox.Defs.Landmarks
-import ArcMarginals.Toolbox.Defs.Tools
-import ArcMarginals.Toolbox.Diffusion
-import ArcMarginals.Toolbox.DispersionSeq
-import ArcMarginals.Toolbox.EnergyLoss
-import ArcMarginals.Toolbox.Flow.MaxFlow
-import ArcMarginals.Toolbox.Landmarks.Actions
-import ArcMarginals.Toolbox.Landmarks.Build
-import ArcMarginals.Toolbox.Landmarks.Cycle
-import ArcMarginals.Toolbox.Landmarks.CycleCount
-import ArcMarginals.Toolbox.Landmarks.Frame
-import ArcMarginals.Toolbox.Landmarks.Loss
-import ArcMarginals.Toolbox.Landmarks.Sectors
-import ArcMarginals.Toolbox.Landmarks.Segment
-import ArcMarginals.Toolbox.Landmarks.SegmentCount
-import ArcMarginals.Toolbox.Landmarks.SegmentDraw
-import ArcMarginals.Toolbox.Landmarks.SegmentKernel
-import ArcMarginals.Toolbox.Landmarks.SegmentRead
-import ArcMarginals.Toolbox.Landmarks.Walks
-import ArcMarginals.Toolbox.Landmarks.Witness
-import ArcMarginals.Toolbox.Pairs
-import ArcMarginals.Toolbox.Paths.Bridge
-import ArcMarginals.Toolbox.Paths.Draw
-import ArcMarginals.Toolbox.Paths.Erase
-import ArcMarginals.Toolbox.Paths.MixCore
-import ArcMarginals.Toolbox.Paths.Select
-import ArcMarginals.Toolbox.Relay
-import ArcMarginals.Toolbox.Skeleton.Access
-import ArcMarginals.Toolbox.Skeleton.Candidates
-import ArcMarginals.Toolbox.Tests
-import ArcMarginals.Toolbox.Walk
-import ArcMarginals.VdW.Bethe
-import ArcMarginals.VdW.Birkhoff
-import ArcMarginals.VdW.CapacityOrder
-import ArcMarginals.VdW.CertificateCapacity
-import ArcMarginals.VdW.ClusterAlpha
-import ArcMarginals.VdW.ClusterCertificate
-import ArcMarginals.VdW.ClusterFactors
-import ArcMarginals.VdW.ClusterProduct
-import ArcMarginals.VdW.Entropy
-import ArcMarginals.VdW.PairStability
-import ArcMarginals.VdW.PairedCertificate
-import ArcMarginals.VdW.Permanent
-import ArcMarginals.VdW.SourceBetheLower
-import ArcMarginals.VdW.SourceStableBivariate
-import ArcMarginals.VdW.SourceStableClosure
-import ArcMarginals.VdW.SourceStableEncoding
-import ArcMarginals.VdW.SourceStableInduction
-import ArcMarginals.VdW.SourceStableReindex
-import ArcMarginals.VdW.SourceStableSlice
-import ArcMarginals.VdW.SourceStableSpecialization
-import ArcMarginals.VdW.SourceStableTable
-import ArcMarginals.VdW.Stable
+module
+
+public import ArcMarginals.Applications.Counting.Basic
+public import ArcMarginals.Applications.Counting.Cube
+public import ArcMarginals.Applications.Counting.Graphs
+public import ArcMarginals.Applications.Products.LocalNorm
+public import ArcMarginals.Applications.Products.Paths
+public import ArcMarginals.Applications.Products.Theorem
+public import ArcMarginals.Applications.Products.Undirected
+public import ArcMarginals.Applications.Products.Walks
+public import ArcMarginals.BetheBound
+public import ArcMarginals.Common.Concentration
+public import ArcMarginals.Common.EdgeIsoperimetry
+public import ArcMarginals.Common.FiniteProbability
+public import ArcMarginals.Common.Hypercube
+public import ArcMarginals.Common.LocalLemma
+public import ArcMarginals.Realization.Couplings.Access
+public import ArcMarginals.Realization.Couplings.Corollaries
+public import ArcMarginals.Realization.Couplings.Density
+public import ArcMarginals.Realization.Couplings.Law
+public import ArcMarginals.Realization.Couplings.Mass
+public import ArcMarginals.Realization.Couplings.Mix
+public import ArcMarginals.Realization.Couplings.Theorem
+public import ArcMarginals.Realization.Couplings.Tools
+public import ArcMarginals.Realization.CubeAdmissible
+public import ArcMarginals.Realization.Exact
+public import ArcMarginals.Realization.Families.Access
+public import ArcMarginals.Realization.Families.Bridges
+public import ArcMarginals.Realization.Families.Cycles
+public import ArcMarginals.Realization.Families.Geometry
+public import ArcMarginals.Realization.Families.Main
+public import ArcMarginals.Realization.Families.Marks
+public import ArcMarginals.Realization.Families.Mixing
+public import ArcMarginals.Realization.Families.Numerics
+public import ArcMarginals.Realization.Families.Rank
+public import ArcMarginals.Realization.Families.Stage
+public import ArcMarginals.Realization.Landmarks.Actions
+public import ArcMarginals.Realization.Landmarks.Build
+public import ArcMarginals.Realization.Landmarks.Concentration
+public import ArcMarginals.Realization.Landmarks.Norm
+public import ArcMarginals.Realization.Landmarks.Sectors
+public import ArcMarginals.Realization.Landmarks.Statement
+public import ArcMarginals.Realization.Landmarks.Theorem
+public import ArcMarginals.Realization.Network.Access
+public import ArcMarginals.Realization.Network.Assembly
+public import ArcMarginals.Realization.Network.Condition
+public import ArcMarginals.Realization.Network.Routed
+public import ArcMarginals.Realization.Network.Routing
+public import ArcMarginals.Realization.Network.Walk
+public import ArcMarginals.Realization.OneClass.Chain
+public import ArcMarginals.Realization.OneClass.Finish
+public import ArcMarginals.Realization.OneClass.Ledger
+public import ArcMarginals.Realization.OneClass.LevelSystem
+public import ArcMarginals.Realization.OneClass.Levels
+public import ArcMarginals.Realization.OneClassMain.Energy
+public import ArcMarginals.Realization.OneClassMain.EnergyFree
+public import ArcMarginals.Realization.OneClassMain.LevelData
+public import ArcMarginals.Realization.OneClassMain.Main
+public import ArcMarginals.Realization.OneClassMain.Packets
+public import ArcMarginals.Realization.OneClassMain.Pieces
+public import ArcMarginals.Realization.OneClassMain.Prepare
+public import ArcMarginals.Realization.OneClassMain.Reduced
+public import ArcMarginals.Realization.OneClassMain.Tools
+public import ArcMarginals.Realization.Permanent
+public import ArcMarginals.Realization.Reduction.Blocks
+public import ArcMarginals.Realization.Reduction.Compose
+public import ArcMarginals.Realization.Reduction.Energy
+public import ArcMarginals.Realization.Reduction.Loops
+public import ArcMarginals.Realization.Reduction.Main
+public import ArcMarginals.Realization.Reduction.Sector
+public import ArcMarginals.Realization.Routing.Corrected
+public import ArcMarginals.Realization.Routing.Marks
+public import ArcMarginals.Realization.Routing.WalkMarks
+public import ArcMarginals.Realization.RoutingMain.Demands
+public import ArcMarginals.Realization.RoutingMain.General
+public import ArcMarginals.Realization.RoutingMain.Smallness
+public import ArcMarginals.Realization.Slicing.ActiveGap
+public import ArcMarginals.Realization.Slicing.Correction
+public import ArcMarginals.Realization.Slicing.Final
+public import ArcMarginals.Realization.Slicing.Moments
+public import ArcMarginals.Realization.Slicing.Reduction
+public import ArcMarginals.Realization.Slicing.Sampling
+public import ArcMarginals.Realization.Slicing.Transport
+public import ArcMarginals.Realization.SlicingEstimates.Energy
+public import ArcMarginals.Realization.SlicingEstimates.Main
+public import ArcMarginals.Realization.SlicingEstimates.Sampling
+public import ArcMarginals.Realization.SlicingEstimates.Spectral
+public import ArcMarginals.Realization.SlicingEstimates.Tests
+public import ArcMarginals.Realization.SlicingEstimates.Tools
+public import ArcMarginals.Realization.SlicingEstimates.Walk
+public import ArcMarginals.Realization.SlicingTests.Reduction
+public import ArcMarginals.Realization.Statement
+public import ArcMarginals.Realization.Steps
+public import ArcMarginals.Realization.System.Exchange
+public import ArcMarginals.Realization.System.Network
+public import ArcMarginals.Realization.System.Reduction
+public import ArcMarginals.Realization.System.Removal
+public import ArcMarginals.Realization.System.RemovalStep
+public import ArcMarginals.Realization.System.Short
+public import ArcMarginals.Realization.System.Statement
+public import ArcMarginals.Realization.Theorem
+public import ArcMarginals.Realization.Witness.Condition
+public import ArcMarginals.Realization.Witness.Heaps
+public import ArcMarginals.Realization.Witness.Lemma
+public import ArcMarginals.Realization.Witness.Process
+public import ArcMarginals.Realization.Witness.Repair
+public import ArcMarginals.Realization.Witness.Tests
+public import ArcMarginals.Realization.Witness.Uses
+public import ArcMarginals.Toolbox.Basic.Cube
+public import ArcMarginals.Toolbox.Basic.Weights
+public import ArcMarginals.Toolbox.Choice.SmallSums
+public import ArcMarginals.Toolbox.Circuits.Det
+public import ArcMarginals.Toolbox.Circuits.Estimates
+public import ArcMarginals.Toolbox.Circuits.Final
+public import ArcMarginals.Toolbox.Circuits.Main
+public import ArcMarginals.Toolbox.Circuits.Main2
+public import ArcMarginals.Toolbox.Circuits.Paths
+public import ArcMarginals.Toolbox.ConditionalLocalLemma
+public import ArcMarginals.Toolbox.CubePoincare
+public import ArcMarginals.Toolbox.Defs.Circuits
+public import ArcMarginals.Toolbox.Defs.Landmarks
+public import ArcMarginals.Toolbox.Defs.Tools
+public import ArcMarginals.Toolbox.Diffusion
+public import ArcMarginals.Toolbox.DispersionSeq
+public import ArcMarginals.Toolbox.EnergyLoss
+public import ArcMarginals.Toolbox.Flow.MaxFlow
+public import ArcMarginals.Toolbox.Landmarks.Actions
+public import ArcMarginals.Toolbox.Landmarks.Build
+public import ArcMarginals.Toolbox.Landmarks.Cycle
+public import ArcMarginals.Toolbox.Landmarks.CycleCount
+public import ArcMarginals.Toolbox.Landmarks.Frame
+public import ArcMarginals.Toolbox.Landmarks.Loss
+public import ArcMarginals.Toolbox.Landmarks.Sectors
+public import ArcMarginals.Toolbox.Landmarks.Segment
+public import ArcMarginals.Toolbox.Landmarks.SegmentCount
+public import ArcMarginals.Toolbox.Landmarks.SegmentDraw
+public import ArcMarginals.Toolbox.Landmarks.SegmentKernel
+public import ArcMarginals.Toolbox.Landmarks.SegmentRead
+public import ArcMarginals.Toolbox.Landmarks.Walks
+public import ArcMarginals.Toolbox.Landmarks.Witness
+public import ArcMarginals.Toolbox.Pairs
+public import ArcMarginals.Toolbox.Paths.Bridge
+public import ArcMarginals.Toolbox.Paths.Draw
+public import ArcMarginals.Toolbox.Paths.Erase
+public import ArcMarginals.Toolbox.Paths.MixCore
+public import ArcMarginals.Toolbox.Paths.Select
+public import ArcMarginals.Toolbox.Relay
+public import ArcMarginals.Toolbox.Skeleton.Access
+public import ArcMarginals.Toolbox.Skeleton.Candidates
+public import ArcMarginals.Toolbox.Tests
+public import ArcMarginals.Toolbox.Walk
+public import ArcMarginals.VdW.Bethe
+public import ArcMarginals.VdW.Birkhoff
+public import ArcMarginals.VdW.CapacityOrder
+public import ArcMarginals.VdW.CertificateCapacity
+public import ArcMarginals.VdW.ClusterAlpha
+public import ArcMarginals.VdW.ClusterCertificate
+public import ArcMarginals.VdW.ClusterFactors
+public import ArcMarginals.VdW.ClusterProduct
+public import ArcMarginals.VdW.Entropy
+public import ArcMarginals.VdW.PairStability
+public import ArcMarginals.VdW.PairedCertificate
+public import ArcMarginals.VdW.Permanent
+public import ArcMarginals.VdW.SourceBetheLower
+public import ArcMarginals.VdW.SourceStableBivariate
+public import ArcMarginals.VdW.SourceStableClosure
+public import ArcMarginals.VdW.SourceStableEncoding
+public import ArcMarginals.VdW.SourceStableInduction
+public import ArcMarginals.VdW.SourceStableReindex
+public import ArcMarginals.VdW.SourceStableSlice
+public import ArcMarginals.VdW.SourceStableSpecialization
+public import ArcMarginals.VdW.SourceStableTable
+public import ArcMarginals.VdW.Stable

@@ -1,6 +1,10 @@
-import ArcMarginals.Realization.Exact
-import ArcMarginals.Realization.CubeAdmissible
-import ArcMarginals.Toolbox.Defs.Circuits
+module
+
+public import ArcMarginals.Realization.Exact
+public import ArcMarginals.Realization.CubeAdmissible
+public import ArcMarginals.Toolbox.Defs.Circuits
+
+@[expose] public section
 
 /-!
 # The steps of the proof, and the chain

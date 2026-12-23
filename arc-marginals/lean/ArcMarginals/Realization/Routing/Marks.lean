@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Network.Routing
+module
+
+public import ArcMarginals.Realization.Network.Routing
+
+@[expose] public section
 
 /-!
 # The marks: retention, concentration, conditioning

@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.OneClass.Chain
+module
+
+public import ArcMarginals.Realization.OneClass.Chain
+
+@[expose] public section
 
 /-!
 # The data of the level circuit, kept for the energy estimates

@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Families.Marks
-import ArcMarginals.Realization.Families.Bridges
+module
+
+public import ArcMarginals.Realization.Families.Marks
+public import ArcMarginals.Realization.Families.Bridges
+
+@[expose] public section
 
 /-!
 # One outcome of the marks and of the two families: network, access fields, balls

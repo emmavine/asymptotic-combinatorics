@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Families.Stage
+module
+
+public import ArcMarginals.Realization.Families.Stage
+
+@[expose] public section
 
 /-!
 # Family I: the cycles

@@ -7,12 +7,17 @@ Copyright (c) 2026 Nima Anari. Licensed under the Apache License, Version 2.0
 (see ArcMarginals/VdW/LICENSE-Apache-2.0.txt or http://www.apache.org/licenses/LICENSE-2.0).
 THIS FILE HAS BEEN MODIFIED from the original: it was ported to Lean v4.36.0, and
 the module paths were renamed BeyondBethe.* -> ArcMarginals.VdW.*. Changes to the code
-are marked with a comment "PORT:".
+are marked with a comment "PORT:". The header was also converted to the Lean module system
+(`module`, `public import`, `@[expose] public section`).
 -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace BeyondBethe
 

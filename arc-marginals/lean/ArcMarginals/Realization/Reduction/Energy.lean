@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Reduction.Sector
-import ArcMarginals.Realization.SlicingEstimates.Energy
+module
+
+public import ArcMarginals.Realization.Reduction.Sector
+public import ArcMarginals.Realization.SlicingEstimates.Energy
+
+@[expose] public section
 
 /-!
 # Sparse energies of a random matching are dominated by the energy of the block

@@ -1,7 +1,11 @@
-import ArcMarginals.Realization.Network.Access
-import ArcMarginals.Realization.Network.Condition
-import ArcMarginals.Realization.Network.Assembly
-import ArcMarginals.Realization.System.RemovalStep
+module
+
+public import ArcMarginals.Realization.Network.Access
+public import ArcMarginals.Realization.Network.Condition
+public import ArcMarginals.Realization.Network.Assembly
+public import ArcMarginals.Realization.System.RemovalStep
+
+@[expose] public section
 
 /-!
 # The data of one side of the marks, and the access estimates they give

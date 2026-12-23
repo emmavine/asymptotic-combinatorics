@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.RoutingMain.Demands
-import ArcMarginals.Realization.Families.Rank
+module
+
+public import ArcMarginals.Realization.RoutingMain.Demands
+public import ArcMarginals.Realization.Families.Rank
+
+@[expose] public section
 
 /-!
 # One application of the routing lemma

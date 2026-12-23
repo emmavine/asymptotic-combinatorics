@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Defs.Landmarks
-import ArcMarginals.Toolbox.DispersionSeq
+module
+
+public import ArcMarginals.Toolbox.Defs.Landmarks
+public import ArcMarginals.Toolbox.DispersionSeq
+
+@[expose] public section
 
 /-!
 # Abstract circuit interface on global states

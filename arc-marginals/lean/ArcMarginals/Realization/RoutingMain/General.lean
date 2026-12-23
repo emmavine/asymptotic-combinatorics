@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Network.Routing
-import ArcMarginals.Toolbox.Paths.Draw
+module
+
+public import ArcMarginals.Realization.Network.Routing
+public import ArcMarginals.Toolbox.Paths.Draw
+
+@[expose] public section
 
 /-!
 # The routing lemma for an arbitrary family of demands

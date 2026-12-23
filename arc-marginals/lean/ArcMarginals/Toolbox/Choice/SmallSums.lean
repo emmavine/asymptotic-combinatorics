@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Tests
+module
+
+public import ArcMarginals.Toolbox.Tests
+
+@[expose] public section
 
 /-!
 # Sums of independent variables: moments and Chernoff bounds, also after conditioning

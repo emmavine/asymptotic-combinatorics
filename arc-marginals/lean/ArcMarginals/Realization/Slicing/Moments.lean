@@ -1,6 +1,10 @@
-import Mathlib
-import ArcMarginals.Common.FiniteProbability
-import ArcMarginals.Common.Hypercube
+module
+
+public import Mathlib
+public import ArcMarginals.Common.FiniteProbability
+public import ArcMarginals.Common.Hypercube
+
+@[expose] public section
 
 /-!
 # Matrix moments and sampling of positive forms

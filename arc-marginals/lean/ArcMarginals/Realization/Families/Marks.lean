@@ -1,5 +1,9 @@
-import ArcMarginals.Realization.Families.Rank
-import ArcMarginals.Realization.Routing.WalkMarks
+module
+
+public import ArcMarginals.Realization.Families.Rank
+public import ArcMarginals.Realization.Routing.WalkMarks
+
+@[expose] public section
 
 /-!
 # Marks of `K` kinds, pairwise separated

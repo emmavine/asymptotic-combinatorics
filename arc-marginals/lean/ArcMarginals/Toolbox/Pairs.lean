@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Basic.Cube
+module
+
+public import ArcMarginals.Toolbox.Basic.Cube
+
+@[expose] public section
 
 /-!
 # Edges of the hypercube: counting lemmas

@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Steps
+module
+
+public import ArcMarginals.Realization.Steps
+
+@[expose] public section
 
 /-!
 # Couplings and landmarks with the concentration constant as a parameter

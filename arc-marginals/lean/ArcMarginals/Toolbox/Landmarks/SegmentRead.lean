@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Landmarks.Segment
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Segment
+
+@[expose] public section
 
 /-!
 # Reading the old segment in the new state

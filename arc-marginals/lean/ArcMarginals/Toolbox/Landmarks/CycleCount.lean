@@ -1,4 +1,8 @@
-import ArcMarginals.Toolbox.Landmarks.Cycle
+module
+
+public import ArcMarginals.Toolbox.Landmarks.Cycle
+
+@[expose] public section
 
 /-!
 # Weighted count of the cycle actions

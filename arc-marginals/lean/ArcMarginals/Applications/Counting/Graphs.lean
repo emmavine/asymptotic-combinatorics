@@ -1,4 +1,8 @@
-import ArcMarginals.Applications.Counting.Basic
+module
+
+public import ArcMarginals.Applications.Counting.Basic
+
+@[expose] public section
 
 /-!
 # From circuits to Mathlib's Hamiltonian cycles

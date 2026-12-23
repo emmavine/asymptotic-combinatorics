@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Reduction.Compose
+module
+
+public import ArcMarginals.Realization.Reduction.Compose
+
+@[expose] public section
 
 /-!
 # The blocks of an admissible matrix, and small facts on laws

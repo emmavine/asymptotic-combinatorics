@@ -1,5 +1,9 @@
-import ArcMarginals.Toolbox.Circuits.Det
-import ArcMarginals.Toolbox.DispersionSeq
+module
+
+public import ArcMarginals.Toolbox.Circuits.Det
+public import ArcMarginals.Toolbox.DispersionSeq
+
+@[expose] public section
 
 /-!
 # Walk estimates for reversible circuits: mixing, dispersion, exceptional rows, balls

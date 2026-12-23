@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Witness.Tests
+module
+
+public import ArcMarginals.Realization.Witness.Tests
+
+@[expose] public section
 
 /-!
 # Conditioning the resampled law on a likely event

@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Witness.Lemma
+module
+
+public import ArcMarginals.Realization.Witness.Lemma
+
+@[expose] public section
 
 /-!
 # Consequences of the bound on the touched sites

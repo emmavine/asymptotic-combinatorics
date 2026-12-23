@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.Couplings.Tools
+module
+
+public import ArcMarginals.Realization.Couplings.Tools
+
+@[expose] public section
 
 /-!
 # Mixing with relative error `1/n` after `L/4` steps

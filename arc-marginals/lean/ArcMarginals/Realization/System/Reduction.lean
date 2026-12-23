@@ -1,4 +1,8 @@
-import ArcMarginals.Realization.System.Statement
+module
+
+public import ArcMarginals.Realization.System.Statement
+
+@[expose] public section
 
 /-!
 # From the network and the removal to the system

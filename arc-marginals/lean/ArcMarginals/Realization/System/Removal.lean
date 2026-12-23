@@ -1,8 +1,12 @@
-import ArcMarginals.Realization.System.Statement
-import ArcMarginals.Realization.System.Short
-import ArcMarginals.Realization.System.Reduction
-import ArcMarginals.Realization.Slicing.Correction
-import ArcMarginals.Toolbox.EnergyLoss
+module
+
+public import ArcMarginals.Realization.System.Statement
+public import ArcMarginals.Realization.System.Short
+public import ArcMarginals.Realization.System.Reduction
+public import ArcMarginals.Realization.Slicing.Correction
+public import ArcMarginals.Toolbox.EnergyLoss
+
+@[expose] public section
 
 /-!
 # Balanced free weights after removing the landmarks, for one passage

@@ -1,6 +1,10 @@
-import ArcMarginals.Realization.Statement
-import ArcMarginals.Toolbox.CubePoincare
-import ArcMarginals.Toolbox.DispersionSeq
+module
+
+public import ArcMarginals.Realization.Statement
+public import ArcMarginals.Toolbox.CubePoincare
+public import ArcMarginals.Toolbox.DispersionSeq
+
+@[expose] public section
 
 /-!
 # Non-vacuity: the walk on the hypercube is admissible for every `n ≥ 2`
