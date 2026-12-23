@@ -1,0 +1,99 @@
+\section{Consequences}\label{sec:consequences}
+
+\subsection{Regular digraphs}
+Let $G$ be a digraph on $N$ vertices in which every in-degree and out-degree equals $d$, let $A_G$ be its
+adjacency matrix, and suppose that $W=A_G/d$ is admissible at scale $n$, with $n$ large.
+
+\begin{corollary}\label{cor:fractional}
+There is a probability distribution on the Hamilton cycles of $G$ in which every arc appears with probability
+exactly $1/d$. Each of these cycles is thin in the sense of Theorem~\ref{thm:main}\textup{(iii)}.
+\end{corollary}
+
+This is Theorem~\ref{thm:main}(i) and (iii). In other words $G$ has an exact fractional Hamilton decomposition:
+nonnegative weights on its Hamilton cycles, such that the total weight of the cycles through any arc is $1$.
+
+\begin{corollary}\label{cor:count}
+The number of Hamilton cycles of $G$, and the number of those satisfying \textup{(iii)}, are both
+$\bigl((1+o(1))\,d/e\bigr)^{N}$.
+\end{corollary}
+
+\begin{proof}
+The entropy of a law is at most the logarithm of the size of its support, and $\Ent(W)=N\log d$. So
+Theorem~\ref{thm:main}(ii) shows that there are at least $\exp(N\log d-N-o(N))$ thin Hamilton cycles. In the
+other direction, every Hamilton cycle is a permutation supported on $A_G$, and by Br\`egman's
+inequality \cite{Bre73} (the permanent of a $0$--$1$ matrix with row sums $d_i$ is at most $\prod_i(d_i!)^{1/d_i}$) the
+permanent of $A_G$ is at most $(d!)^{N/d}$. Since $d\ge n^{a}\to\infty$, this is
+$(d/e)^{N}e^{o(N)}$.
+\end{proof}
+
+For many of these graphs the existence of one Hamilton cycle was known (Table~\ref{tab:existence}), and for
+pseudorandom graphs under stronger spectral assumptions the count is due to Krivelevich~\cite{Kri12}.
+
+By Schrijver's theorem~\cite{Sch98}, a $d$-regular digraph has at least $\bigl((d-1)^{d-1}/d^{d-2}\bigr)^{N}
+=(d/e)^{N}e^{o(N)}$ spanning permutations as $d\to\infty$, so under our hypotheses asking for a single cycle
+loses only a factor $e^{o(N)}$.
+
+\begin{corollary}\label{cor:spectral}
+Suppose that $G$ is obtained from a $d$-regular graph by orienting each edge in both directions. Then the graph has
+a Hamilton cycle $H$ whose Laplacian satisfies $\mathcal L_H\preceq(2C_0/d)\,\mathcal L_G$, where $\mathcal L_G$ is
+the Laplacian of the graph.
+\end{corollary}
+
+\begin{proof}
+Take $H$ in the support of $\nu$ and apply (iii) with $f=g$, summed over the classes. The left side is
+$\sum_{(x,y)\in H}(f_x-f_y)^2$ and the right side is $(C_0/d)\sum_{(x,y)}A_{xy}(f_x-f_y)^2
+=(2C_0/d)\ip f{\mathcal L_Gf}$.
+\end{proof}
+
+In particular $H$ uses at most a fraction $2C_0/d$, in number of edges, of each cut of the graph: it is a thin
+Hamilton cycle, with a thinness of the best possible order.
+
+\subsection{The hypercube}
+We check that the hypotheses are satisfied by the hypercube $Q_n$, with a robustness to the weights.
+
+\begin{lemma}\label{lem:cube}
+Let $n$ be large and let $W$ be a doubly stochastic matrix supported on the arcs of $Q_n$, with all entries on
+these arcs between $1/(2n)$ and $2/n$. Then $W$ is admissible at scale $n$ with $r=2$, $a=1/4$, $B=1$, $D=2$ and a
+function $\nloc$ that does not depend on $W$. For $W_{xy}=1/n$ one can take $D=1$, for every $n\ge2$.
+\end{lemma}
+
+\begin{proof}
+\ref{H1}, \ref{H2} and \ref{H4} are clear, the classes being the two parity classes and $N=2^{n}$. For \ref{H3}:
+the energy of $W$ on the block $V_0\times V_1$ is at least half that of the uniform weight. The singular values of
+the uniform block are the numbers $\abs{1-2i/n}$, so its gap is $2/n$; hence the gap of $W_i$ is at least $1/n$
+(and $2/n$ in the uniform case).
+
+For \ref{H5} let $\abs S,\abs T\le n^{C}$. Then $\norm{W_{S,T}}\le(2/n)\,\mu$, where $\mu$ is the largest
+eigenvalue of the adjacency matrix of the subgraph $F$ of $Q_n$ induced by $S\cup T$. By the edge isoperimetric
+inequality, a set of $m$ vertices of the cube spans at most $\frac12m\log_2m$ edges. So every subgraph of $F$ has a
+vertex of degree at most $\delta=\log_2(2n^{C})$, and the edges of $F$ can be oriented with out-degrees at most
+$\delta$. The maximum degree of $F$ is at most $n$. For $x\ge0$ and $\beta>0$,
+\[
+\sum_{uv\in E(F)}2x_ux_v\le\sum_{u\to v}\bigl(\beta x_u^2+x_v^2/\beta\bigr)\le(\beta\delta+n/\beta)\norm x^2,
+\]
+so $\mu\le2\sqrt{\delta n}$ with $\beta=\sqrt{n/\delta}$. Therefore
+$\norm{W_{S,T}}\le4\sqrt{\delta/n}\le n^{-1/4}$ once $n$ is large in terms of $C$.
+\end{proof}
+
+\subsection{An illustration: counting on the hypercube}
+To see how sharp the entropy bound is, apply Corollary~\ref{cor:count} to the hypercube. Here $N=2^n$ and
+$d=n$, and $W=A/n$ is admissible by Lemma~\ref{lem:cube}. The number $h(n)$ of oriented Hamilton cycles of $Q_n$
+therefore satisfies
+\[
+h(n)=\Bigl((1+o(1))\,\frac ne\Bigr)^{2^n}:
+\]
+the lower bound is Theorem~\ref{thm:main}(ii), since $\Ent(W)=N\ln n$, and the upper bound is Br\`egman's
+inequality~\cite{Bre73}. A more precise estimate,
+$h(n)^{1/2^n}=n/e+O(\log n)$, is obtained by a direct construction in~\cite{Vin26gray}.
+
+\subsection{Weights on the hypercube}
+\begin{corollary}\label{cor:cubeweights}
+For all large $n$, every doubly stochastic matrix supported on the arcs of $Q_n$ with entries between $1/(2n)$ and
+$2/n$ on these arcs is the matrix of arc marginals of a random Hamilton cycle of the digraph $Q_n$, of entropy at
+least $\Ent(W)-2^{n}(1+o(1))$, all of whose cycles satisfy $\En_{H_i}\le C_0\En_{W_i}$.
+\end{corollary}
+
+For the uniform weight the existence of \emph{some} law with marginals $1/n$ follows
+from the symmetry of the cube, by applying a random automorphism to a Gray code. The entropy and the thinness do
+not follow from this argument, and for general weights there is no symmetry at all.
+

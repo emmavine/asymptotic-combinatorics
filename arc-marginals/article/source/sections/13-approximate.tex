@@ -1,0 +1,141 @@
+\section{Proof of the approximate theorem}\label{sec:approximate}
+
+We now prove Theorem~\ref{thm:approx} when $r=1$; by Section~\ref{sec:classes} this suffices. The plan is to cut
+the vertices into $k$ levels, apply Theorem~\ref{thm:system}, and read off the density, the marginals and the
+energy. Almost all of the final cycle comes from the initial random matching, and this is why the three
+estimates can be precise.
+
+Throughout, $W$ is admissible at scale $n$ with $r=1$, on $N$ vertices, and all error terms depend only on $a,B,D$
+and $\nloc$.
+
+\subsection{Constants}
+Let $\bar P$ be the symmetric walk of $W$ on its $2N$ places (exits and entrances of the vertices). Fix $j_E$
+such that the entries of $\bar P^{j_E}$ are at most $n^{-B-3}$ (Lemma~\ref{lem:prod}), and apply
+Theorem~\ref{thm:system} with the exponents $(a/2,B+1,D+1)$, the radius $\rho_0=j_E$ and the precision
+$M=B+D+20$. Fix an integer $k\ge\max(3,k_0)$; it depends only on $a,B,D$.
+
+\subsection{Pieces and packets}
+\emph{Divisibility.} Let $q=N\bmod k<k$. We need to get rid of $q$ vertices. Since $N$ exceeds every power of $n$
+and the degrees are at most $n^{D}$, we can choose greedily $T=\lceil n^{D+1}\rceil$ families of $k$ arcs of $W$,
+all the $2kT$ endpoints being distinct. We pick one family uniformly at random and contract its first $q$ arcs:
+an arc $x\to y$ so chosen becomes a single \emph{piece}, with entrance $x$ and exit $y$. The other vertices are
+pieces by themselves. There are now $N'=N-q=k\ell$ pieces, and an arc $u\to v$ between pieces is the arc of $W$
+from the exit of $u$ to the entrance of $v$; a loop may appear at a contracted piece, and we delete it.
+
+In matrix terms we have removed $q$ rows, $q$ columns and at most $q$ entries from $W$. At most $4kn^{D}$ places
+lose an edge, each at most $2k$ edges. So Corollary~\ref{cor:removal}, with $\alpha=0$, gives a doubly stochastic
+weight $W^\flat=(1+O(n^{-a}))W$ on the remaining arcs, with gap at least $(1-o(1))n^{-B}$.
+
+\emph{Packets.} We next partition the pieces into packets of size $k\lceil\log n\rceil$, the last one being
+larger (at most twice), \emph{with no arc inside a packet}. This is possible: take such a partition with the
+fewest internal arcs. If $u\to v$ lies inside a packet $X$, there is a piece $w$ in another packet $Y$ such that
+$w$ has no neighbour in $X$ and $u$ has no neighbour in $Y$, because this excludes only $O(n^{2D}(\log n)^2)$
+pieces; exchanging $u$ and $w$ would decrease the number of internal arcs. The partition is chosen by a fixed
+rule once the contracted arcs are known.
+
+\subsection{Levels}
+In each packet we distribute the pieces uniformly among the levels $j\in\Z/k$ in equal numbers. The $j$-th copy of
+$W^\flat$ has as active places the exits of the pieces of level $j$ and the entrances of those of level $j+1$:
+there are $\ell$ of each, every place is active with probability $1/k$, and no arc lies inside a packet. So
+Theorem~\ref{thm:slicing}, with the packets as groups, gives a choice of the levels and, for every $j$, a doubly
+stochastic block
+\begin{equation}\label{eq:Pj}
+P_j=(1+o(1))\,kW^\flat\quad(\text{active places}),\qquad\text{with gap at least }n^{-B-1}
+\end{equation}
+(the theorem gives $c_{1/k}n^{-B}$). Let $\mathbb G$ join two pieces when an arc of $W$, in either direction,
+joins their vertices. A piece has at most two vertices, so $\mathbb G$ has degree at most $4n^{D}\le n^{D+1}$. We
+have obtained a level system with exponents $(a/2,B+1,D+1)$ in the sense of Section~\ref{sec:network}.
+
+\subsection{The random cycle}
+We draw successively the contracted arcs (which determine the packets), denoted by $\kappa$; the levels
+$\lambda$; the landmarks $\mathsf R$; a matching $h_0$ from $\muh$ on the sector weights $\Pfree$; the actions,
+which give $h_1$; we then merge cycles as in Theorem~\ref{thm:system}(4) and expand the contracted arcs. The
+result is a Hamilton cycle $H$ of $W$. A last conditioning, in \S\ref{ssec:energy}, will give the law $\pi$. Put
+$\omega=(\kappa,\lambda)$.
+
+For the three estimates that follow it is useful to keep in mind where the arcs of $H$ come from. An arc is
+either \emph{contracted} (fewer than $k$ of them), or a \emph{landmark} unchanged by the merging, or an arc
+\emph{of the initial matching} $h_0$, or an arc \emph{created by an action}. The arcs created by the merging are
+counted with the landmarks, since they leave from exits of $\mathsf R$.
+
+\subsection{Density}
+Fix a cycle $H$ and condition on $\kappa$. For $H$ to be obtained it must contain the contracted arcs, and its
+other arcs must go up by one level; so $\lambda$ is determined by the level of one piece, hence there are at most
+$k$ possibilities. For such a $\lambda$ and a set of landmarks $\mathsf R$, the merging only changes landmarks, so
+$h_1$ is the restriction $y$ of $H$ to the free exits. By \eqref{eq:statedensity} and then \eqref{eq:mdens},
+\[
+\Prob(h_1=y)\le e^{o(N)}\,\muh(y)\le e^{N'+o(N)}\prod_{\text{free }e}\Pfree(e).
+\]
+Here $\Pfree(e)=(1+o(1))kW_e$, and there are at most $N'$ free arcs. The arcs of $H$ that do not occur in the
+product are the $q<k$ contracted ones and at most $N'n^{-M}$ landmarks, each of weight at least $n^{-D}$: they
+cost $e^{o(N)}$. Hence
+\[
+\Prob(H\mid\kappa,\lambda,\mathsf R)\le e^{N'+o(N)}\,k^{N'}\,w(H).
+\]
+It remains to bound $\Prob(\lambda\mid\kappa)$. A packet of $u$ pieces has at least $k^{u}/(u+1)^{k}$ balanced
+distributions; there are $O(N/\log n)$ packets, with $u=O(\log n)$, so the factors $(u+1)^{k}$ multiply to
+$\exp(O(kN\log\log n/\log n))=e^{o(N)}$, and so does the density of
+Theorem~\ref{thm:slicing}. Therefore $\Prob(\lambda\mid\kappa)\le e^{o(N)}k^{-N'}$. The two factors $k^{\pm N'}$
+cancel:
+\begin{equation}\label{eq:density}
+\Prob(H)\le e^{N+o(N)}\,w(H).
+\end{equation}
+
+\subsection{Marginals}
+Fix an arc $e=(x,y)$ of $W$. The probability that it is contracted, or that one of $x,y$ is an end of a contracted
+arc, is at most $3/T=o(n^{-D})=o(W_e)$. Otherwise $e$ belongs to $H$ only as an arc $u\to v$ between two distinct
+pieces. These lie in different packets, so $\lambda(v)=\lambda(u)+1$ has probability $1/k+o(1)$ (the levels in two
+packets are independent and uniform, up to a negligible total variation, by Theorem~\ref{thm:slicing}). Fix such an
+$\omega$. By Theorem~\ref{thm:system}(1), $u,v\notin D_*$ except with probability at most $2n^{-M}$. In that case
+$H$ and $h_1$ agree at the exit of $u$; moreover $h_0(u)\ne h_1(u)$ has probability $O(n^{-M})$
+(Corollary~\ref{cor:touched}), and by \eqref{eq:mmarg}, when $u$ and $v$ are free,
+$\Prob(h_0(u)=v\mid\mathsf R)=(1+o(1))\Pfree(u,v)=(1+o(1))kW_e$. Hence
+\[
+\Prob(e\in H\mid\omega)=(1+o(1))kW_e+O(n^{-M}).
+\]
+Integrating, $\Prob(e\in H)=(1+o(1))W_e$, since $W_e\ge n^{-D}$ and $M>D+1$.
+
+\subsection{Energy}\label{ssec:energy}
+For a function $g$ on the $2N$ places let $Q(g)=\sum_eW_e(g_{e^-}-g_{e^+})^2$, where $e^-$ is the exit and $e^+$
+the entrance of the arc $e$, and let $\En_H(g)=\sum_{e\in H}(g_{e^-}-g_{e^+})^2$. Let $U^\circ$ be the centred part
+of the slow space $U_{1/2}$ of $\bar P$. By \eqref{eq:smallmass}, for $g\in U^\circ$, a set $T$ of places and every
+$j$,
+\begin{equation}\label{eq:star}
+\sum_{z\in T}g_z^2\le4^{j}\,\norm{\bar P^j\1_T}_\infty\,n^{B}\,Q(g).
+\end{equation}
+
+\emph{The free arcs of the first matching.} Let $A_e$ be the matrix of $(g_{e^-}-g_{e^+})^2$ on $(U^\circ,Q)$. Then
+$\sum_eW_eA_e=I$, and by \eqref{eq:star} the norm of $A_e$ is negligible. Given $\omega$ and $\mathsf R$, we have
+$\sum\Pfree(e)A_e/(2k)\preceq I$. By \eqref{eq:mconc}, except with negligible probability, the free arcs given by
+$h_0$ have energy at most $20k\,Q(g)$ on $U^\circ$.
+
+\emph{All other arcs of $H$} are contracted arcs, landmarks, and arcs changed by the actions. They form a partial
+matching of the places, so their energy is at most $2\sum_{z\in T}g_z^2$, where $T$ is the set of their places.
+This set is covered by the three sets below, and by \eqref{eq:star} it suffices that each of them satisfies
+$\norm{\bar P^j\1_T}_\infty=O(n^{-B-3})$ for some fixed $j$.
+\begin{itemize}
+\item \emph{Contracted places.} There are at most $2k$ of them; take $j$ large.
+\item \emph{The places of the pieces of $D_*$.} Take $j=j_E$. A walk of $\bar P$ moves between pieces that are
+adjacent in $\mathbb G$, so from a place $z$ it reaches in $j_E$ steps only places of pieces within distance
+$\rho_0=j_E$ of the piece of $z$. There are $O(1)$ pieces of $D_*$ among them, with two places each. Hence
+$\norm{\bar P^{j_E}\1_T}_\infty=O(n^{-B-3})$.
+\item \emph{Arcs changed by the actions.} Let $I_u$ indicate that the piece $u$ is touched, and let $T(u)$ consist
+of its exit and of all neighbours of its exit in $\bar P$; the new arcs lie in $\bigcup_{I_u=1}T(u)$. For a row $v$
+of $\bar P^j$ the numbers $c_u=\sum_{z\in T(u)}\bar P^j(v,z)$ have sum at most $1+n^{D}$ and maximum at most
+$(1+n^{D})\max\bar P^j$. The supports of the actions have size $s\le n^{C}$ with a fixed $C$; choose $j$
+\emph{after} $C$ and apply Corollary~\ref{cor:touched} to $c_u/(1+n^{D})$ with
+$\delta=n^{-B-3}/(1+n^{D})$, which exceeds a constant times $\Gamma$ since $M>B+D+4$. Except with probability at
+most $\exp(-n^{D+2})$, $\norm{\bar P^j\1_T}_\infty\le n^{-B-3}$.
+\end{itemize}
+The integer $j$ of the last item is only used in the analysis; no parameter of the construction depends on it.
+
+\emph{Conclusion.} Except with negligible probability, $\En_H\le(20k+o(1))Q$ on $U^\circ$. Let now $g=c+g_1+g_2$
+with $c$ constant, $g_1\in U^\circ$ and $g_2\perp U_{1/2}$. Constants change nothing, $Q(g)=Q(g_1)+Q(g_2)$,
+$Q(g_2)\ge\norm{g_2}^2/2$ and $\En_H(g_2)\le2\norm{g_2}^2$. So
+\[
+\En_H(g)\le2\En_H(g_1)+2\En_H(g_2)\le41k\,Q(g).
+\]
+We condition on this event: this is the law $\pi$. The bound \eqref{eq:density} is multiplied by $1+o(1)$ and the
+marginals change by a negligible amount, hence by $o(W_e)$. This proves Theorem~\ref{thm:approx} for $r=1$, with
+$C_0=41k$, and therefore, by Section~\ref{sec:classes}, for every $r$. Together with Section~\ref{sec:exact},
+this proves Theorem~\ref{thm:main}.\qed

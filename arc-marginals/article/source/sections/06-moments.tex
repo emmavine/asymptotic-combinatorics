@@ -1,0 +1,50 @@
+\section{Controlling many quadratic forms at once}\label{sec:moments}
+
+The energy of a random matching is a quadratic form on a space whose dimension is comparable to $N$, and we need
+to bound it for all functions simultaneously. We do so with traces of high powers. One inequality serves both for
+independent choices (Section~\ref{sec:slicing}) and for perfect matchings, whose edges are not independent
+(Section~\ref{sec:matchings}): the only input is a reversible dynamics. The argument is a variant of the method of exchangeable pairs for
+matrices of Mackey, Jordan, Chen, Farrell and Tropp~\cite{MJCFT14}: here the reversible kernel need not be
+stochastic, and the variance proxy is bounded by the matrix itself. We write $X\preceq Y$ if $Y-X$ is
+positive semidefinite.
+
+\begin{lemma}\label{lem:moments}
+Let $\mu>0$ be a probability on a finite set, $K\ge0$ a reversible kernel, that is
+$\mu(h)K(h,h')=\mu(h')K(h',h)$ (no condition on the row sums), and $X(h)\succeq0$ symmetric matrices of order
+$m$. Let $\mathcal D(h)=\sum_{h'}K(h,h')(X(h)-X(h'))$ and $\mathcal V(h)=\sum_{h'}K(h,h')(X(h)-X(h'))^2$. If
+$\mathcal D\succeq cX-bI$ and $\mathcal V\preceq\delta(X+I)$ with $c>0$ and $b,\delta\ge0$, then for every integer $q\ge2$,
+\[
+\E_\mu\tr X^q\le m\,\bigl(\max\{1,(b+2q\delta)/c\}\bigr)^q .
+\]
+\end{lemma}
+
+\begin{proof}
+For $X,Y\succeq0$ one has $\tr(X-Y)(X^{q-1}-Y^{q-1})\le(q-1)\tr(X-Y)^2(X^{q-2}+Y^{q-2})$: expanded in
+eigenbases of $X$ and $Y$, both traces carry the same weights, and one applies the mean value theorem to the
+eigenvalues. By reversibility, with $X=X(h)$ and $X'=X(h')$,
+\begin{align*}
+c\,\E\tr X^q-b\,\E\tr X^{q-1}&\le\E\tr\mathcal D X^{q-1}
+=\tfrac12\E\sum_{h'}K\,\tr(X-X')(X^{q-1}-X'^{q-1})\\
+&\le(q-1)\,\E\tr\mathcal V X^{q-2}\le(q-1)\delta\,\E\tr(X^{q-1}+X^{q-2}).
+\end{align*}
+If $u=(\E\tr X^q/m)^{1/q}>1$, then by H\"older's inequality the normalised moments of orders $q-1$ and $q-2$
+are at most $u^{q-1}$. Divide by $mu^{q-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:sampling}
+Let $0\preceq X_i\preceq A_i$ be random forms on a space of dimension at most $\exp(n^{O(1)})$, where the $A_i$
+are deterministic, $\norm{\sum_iA_i}\le n^{O(1)}$ and $\max_i\norm{A_i}$ is negligible. The $X_i$ are functions
+of independent variables, $n^{O(1)}$ variables per form and $n^{O(1)}$ forms per variable. Then for every $M$,
+$\norm{\sum_i(X_i-\E X_i)}\le n^{-M}$ except with probability at most $\exp(-n^{M})$.
+\end{lemma}
+
+\begin{proof}
+Colour the forms with $n^{O(1)}$ colours so that forms of the same colour are independent; it suffices to treat
+one colour, and after dividing by a polynomial we may assume $\sum A_i\preceq I$. Let $Z=\sum\E X_i$ and
+$X=I-Z+\sum X_i\succeq0$, and let the kernel be the sum of the kernels that redraw a single $X_i$. Then
+$\mathcal D=X-I$, and with $\eta=\max\norm{A_i}$ the inequality $(Y-Y')^2\preceq2(Y^2+Y'^2)$ gives
+$\mathcal V\preceq2\eta\sum(X_i+\E X_i)\preceq2\eta(X+I)$. By Lemma~\ref{lem:moments},
+$\Prob(\norm X\ge1+n^{-M})\le m\bigl((1+4q\eta)/(1+n^{-M})\bigr)^q$. Since $\eta$ is negligible, a suitable
+polynomial value of $q$ makes this at most $\exp(-2n^{M})$. The other side is obtained with the forms
+$A_i-X_i$.
+\end{proof}

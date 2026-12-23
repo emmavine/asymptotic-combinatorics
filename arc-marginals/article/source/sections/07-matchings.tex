@@ -1,0 +1,174 @@
+\section{Random matchings and their reversible moves}\label{sec:matchings}
+
+We now construct the random permutations from which the Hamilton cycle will be made. We want a law on the perfect
+matchings of a block with marginals close to $W$, together with a way of changing a matching that is reversible
+for this law and that moves many places at once. Reversibility will give the marginals and will allow us to
+control all the energies; the moves themselves will later be used to repair the draw.
+
+\subsection{Sectors and moves}
+A sector is a block that satisfies the hypotheses \ref{H1}--\ref{H5} by itself, after the deterioration of the
+exponents caused by the various reductions. Precisely, a \emph{sector} is a doubly stochastic block $W$ of size $m$, dispersed with exponents $(a,D)$, with gap at least
+$n^{-B}$ and $\log m\le n^{D}$. Recall that $m$ then exceeds every power of $n$. Rows and columns are different
+places, so no diagonal is forbidden. A \emph{matching} is a bijection $h$ from rows to columns inside the support.
+
+Given $h$, let $R_{uv}=W_{u,h(v)}$; this is a doubly stochastic matrix indexed by the rows. A simple oriented
+cycle $C=(u_1,\dots,u_\ell)$ of the support of $R$ produces a new matching $h^C$, in which each row $u_i$
+receives the column of $u_{i+1}$. The reversed cycle $\bar C$, taken in $h^C$, undoes the change. A cycle of
+length one does nothing; we call it a loop. Put
+\[
+L=\lceil n^{B+D+4}\rceil ,
+\]
+which is longer than the mixing time of $R$. We shall move along cycles of length between $L$ and $2L$.
+
+\begin{theorem}\label{thm:moves}
+There are a measure $\mu>0$ on the matchings and weights $K_h(C)\ge0$, for the cycles of $R$ of length in
+$[L,2L]$ and for the loops, such that the following holds.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\mu(h)K_h(C)=\mu(h^C)K_{h^C}(\bar C)$. The weight $K_h(C)$ depends on $h$ only through its values on a set
+$U(C)$ of at most $n^{C_1}$ rows, determined by the rows of $C$ and the support of $W$. For each row $x$ there is a list of at most $n^{C_1}$ rows
+which every cycle $C$ with $x\in U(C)$ meets. Here $C_1$ depends only on $a,B,D$.
+\item With $\theta=e^{-1}-e^{-2}=\int_1^2e^{-x}\,dx$, uniformly in $h,u,v$,
+\begin{equation}\label{eq:movemass}
+\sum_{C\ni u}K_h(C)=\theta+o(1),\qquad\sum_{C\ni(u,v)}K_h(C)=(\theta+o(1))R_{uv},
+\end{equation}
+where $(u,v)$ means that $v$ follows $u$ on $C$ (for $u=v$ the only such cycle is the loop, of weight $\theta R_{uu}$
+by definition, so that the second formula is then exact). We let $C_2$ be a constant bounding these coefficients.
+\item For every set $S$ of rows of polynomial size there is a set $E=E_h(S)$ of rows with $\abs E=o(\abs S)$
+(uniformly for $\abs S\le n^{C'}$) such that: $(R\1_{S\cup E})_u\le1/2$ for $u\notin E$; and for $u,r\notin E$,
+the cycles that contain the step $u\to r$ and avoid $S\setminus\{u,r\}$ have total weight at least $cR_{ur}$,
+where $c>0$ is an absolute constant.
+\end{enumerate}
+\end{theorem}
+
+Point (3) is the property that makes the moves usable as repairs: one may require a row to be sent to a
+prescribed column, without disturbing a given small set of other rows.
+
+\subsection{The idea}
+Running a random walk of $R$ from $u$ until it returns, and erasing its loops in the order in which they
+appear~\cite{Law80}, produces a simple cycle through $u$. The total weight of all walks that produce a
+given cycle $C$ is the product of the weights of $C$ multiplied by a ratio of determinants. This ratio is
+symmetric enough to become reversible once $\mu$ is chosen as the product of the weights of the matching, slightly
+corrected on short closed walks. Since walks of length of order $L$ rarely intersect themselves in a long way,
+the resulting cycle has nearly the length of the walk, and it inherits from the walk the property of going where
+one wants and avoiding what one wants.
+
+\begin{proof}[Proof of Theorem~\ref{thm:moves}]
+\emph{Walks.} The singular values of $R$ are those of $W$. Hence for $i\ge L/4$,
+\begin{equation}\label{eq:mixing}
+(R^i)_{uv}=(1+o(1))/m ,
+\end{equation}
+because the error is at most $(1-n^{-B})^i=o(1/m)$. By Lemma~\ref{lem:prod},
+$\norm{(R^i)_{A,A'}}=O_i(n^{-ai})$ for fixed $i$, and the entries of $R^i$ are at most $n^{-p}$ once
+$i\ge J(p)$. Consequently, for $\abs A\le n^{O(1)}$ and every constant $M_1$,
+\begin{equation}\label{eq:return}
+\sum_{i=1}^{M_1L}\norm{(R^i)_{A,A}}=o(1),\qquad\sum_{i=1}^{M_1L}(i+1)\max_{u,v}(R^i)_{uv}=o(1).
+\end{equation}
+In particular, with $\Sigma=\sum_{i=1}^{3L}\bigl(R^i+(R^{\top})^i\bigr)$, one has $\norm{\Sigma_{A,A}}=o(1)$.
+
+\emph{Definitions.} Let $z=1-1/L$, so that $\sum_{t\ge0}z^t=L$ and $z^t$ is bounded below for $t\le2L$. Fix $J_0$
+such that the entries of $R^i$, $i>J_0$, are at most $n^{-10(B+D+10)}$, and let
+$\Theta(A)=\sum_{i=1}^{J_0}z^i\tr(A^i)/i$. Set
+\[
+\mu(h)=\Bigl(\prod_uW_{u,h(u)}\Bigr)e^{-\Theta(R)},\qquad
+K_h(C)=\frac mL\Bigl(\prod_{(u,v)\in C}zR_{uv}\Bigr)e^{\Theta(R)-\Theta(R_{\bar C})},
+\]
+where $R_{\bar C}$ is the principal submatrix outside $C$. For a loop, $K_h((u))=\theta R_{uu}$.
+
+\emph{Point (1).} In $\mu(h)K_h(C)$ the old and new links along $C$ appear symmetrically, and $R_{\bar C}$ is
+unchanged by the move. The difference $\Theta(R)-\Theta(R_{\bar C})$ only counts closed walks of length at most
+$J_0$ meeting $C$. Two rows that are consecutive in some $R$ have supports in $W$ that share a column; joining such
+rows gives a graph independent of $h$, of degree at most $n^{2D}$. Take for $U(C)$ the ball of radius $J_0$ around
+the rows of $C$.
+
+\emph{Loop erasure.} Consider the closed walks of $R$ at $u$, of length $t\ge1$, with weight multiplied by
+$z^t$. Set aside the last step and erase the loops of the rest (follow the step after the last visit to $u$, and
+start again from the vertex reached). This gives a simple cycle $C=(u=c_0,\dots,c_{\ell-1})$. The walks producing
+$C$ are obtained, in a unique way, by inserting at each $c_j$ an arbitrary closed walk of the graph deprived of
+$c_0,\dots,c_{j-1}$. The total weight of the insertions at $v$ in the remaining matrix $A$ is
+$[(I-zA)^{-1}]_{vv}=\det(I-zA_{\bar v})/\det(I-zA)$, by Cramer's rule. The product telescopes, so that the total
+weight of the walks producing $C$ is
+\[
+\Bigl(\prod_{(v,w)\in C}zR_{vw}\Bigr)\frac{\det(I-zR_{\bar C})}{\det(I-zR)},\qquad
+\log\frac{\det(I-zR_{\bar C})}{\det(I-zR)}=\sum_{i\ge1}\frac{z^i}{i}\bigl(\tr R^i-\tr R_{\bar C}^i\bigr).
+\]
+The difference of traces is at most $i\sum_{v\in C}(R^i)_{vv}$, so the terms with $i>J_0$ contribute at most
+$2L^2n^{-10(B+D+10)}=o(1)$. Hence this weight equals, uniformly,
+\begin{equation}\label{eq:walkmass}
+(1+o(1))\,\frac Lm\,K_h(C).
+\end{equation}
+The same holds if the walk is not allowed to return to $u$ before its end, that is, if the insertion at $c_0$ is
+removed: it weighs $1+O(J_0n^{-a}+Ln^{-10(B+D+10)})=1+o(1)$.
+
+\emph{Point (3).} Let $\xi=1/100$. Starting from $E=\emptyset$, add to $E$, as long as possible, a row $v\notin E$
+with $(\Sigma\1_{S\cup E})_v>\xi$. As long as $\abs E\le\abs S$,
+\[
+\xi\abs E\le\1_E^{\top}\Sigma\,\1_{S\cup E}\le\norm{\Sigma_{E,S\cup E}}\,\abs E^{1/2}\abs{S\cup E}^{1/2},
+\]
+so that $\abs E\le\xi^{-2}\norm{\Sigma_{S\cup E,S\cup E}}^2\abs{S\cup E}=o(\abs S)$: the size $\abs S$ is never
+reached. When the process stops, $R\le\Sigma$ gives the bound on $R\1_{S\cup E}$.
+
+Let $u,r\notin E$. If $u=r$ take the loop. Otherwise, with $R_{ur}>0$, consider the closed walks at $u$ of length
+$t\in[4L/3,5L/3]$ starting with $u\to r$; what follows is a bridge from $r$ to $u$ with $b=t-1$ steps, of mass
+$(R^b)_{ru}\sim1/m$. Under the law of the bridge, a visit to $v$ at time $j$ has probability
+$R^j_{rv}R^{b-j}_{vu}/R^b_{ru}$; replacing the longer factor by $(1+o(1))/m$ and summing, the probability of an
+interior visit to $S$ is at most $2\bigl((\Sigma\1_S)_r+(\Sigma\1_S)_u\bigr)\le4\xi$. That of an interior return
+to $u$ is $o(1)$, by the same computation and \eqref{eq:return}.
+
+It remains to check that loop erasure removes little. The erased intervals are disjoint and each joins two visits
+of the same vertex. Two times at distance $j$ coincide with probability at most
+$\max_v(R^j)_{vv}\,(R^{b-j})_{ru}/(R^b)_{ru}$. For $j\le b/2$ the sum of the corresponding lengths thus has
+expectation at most $(1+o(1))\,b\sum_jj\max_v(R^j)_{vv}=o(L)$. For $j>b/2$, put $e=b-j$: the probability that
+such a repetition exists is at most $(1+o(1))\sum_{e<b/2}(e+1)(R^e)_{ru}=o(1)$ (the term $e=0$ vanishes since
+$r\ne u$). Therefore with probability at least $1-4\xi-o(1)$ the bridge avoids $S$ and $u$ and fewer than $L/4$
+steps are erased: the resulting cycle contains $u\to r$, avoids $S\setminus\{u,r\}$ and has length in $[L,2L]$.
+The mass of these walks is at least $c_0LR_{ur}/m$, and \eqref{eq:walkmass} gives the lower bound.
+
+\emph{Point (2).} The case $u=r$ is exact, and the sum over the cycles through $u$ follows by summing over the
+steps leaving $u$. Let $r\ne u$; we count the walks that start with $u\to r$ and return to $u$ only at the end.
+They give $C\ni(u,r)$. The estimates on repetitions above, without a set to avoid, are valid for $L\le t\le M_1L$:
+apart from a fraction $o(1)$ of the mass, fewer than $\varepsilon L$ steps are erased. The times
+$t\in[(1+\varepsilon)L,2L]$ therefore give a lower bound for the mass sought. For an upper bound take all times in
+$[L,(2+\varepsilon)L]$, then a fraction $o(1)$ up to $M_1L$, and beyond that a mass $O(e^{-M_1}LR_{ur}/m)$ by
+\eqref{eq:mixing}. After multiplying by $m/L$, let $n\to\infty$, then $M_1\to\infty$, then $\varepsilon\to0$: the
+coefficient of $R_{ur}$ tends to $\int_1^2e^{-x}\,dx=\theta$.
+\end{proof}
+
+\subsection{Several sectors at once}
+Let a family of sectors, indexed by $\sigma$, be given, with the same $a,B,D$, sizes $m_\sigma$ and weights
+$W^\sigma$, and let $\muh=\bigotimes_\sigma\mu_\sigma/\mu_\sigma(\text{total})$. We write $h(u)$ for the column of
+the row $u$ and $W_{uj}$ for the weight in its sector. The next proposition collects everything that will be used
+about a random matching.
+
+\begin{proposition}\label{prop:matching}
+Uniformly,
+\begin{align}
+\muh(h(u)=j)&=(1+o(1))\,W_{uj},\label{eq:mmarg}\\
+\muh(h)&\le\exp\Bigl(\sum_\sigma m_\sigma(1+o(1))\Bigr)\prod_uW_{u,h(u)}.\label{eq:mdens}
+\end{align}
+Let $A_{uj}\succeq0$ be matrices of order at most $\exp(n^{O(1)})$, of negligible norms, with
+$\sum_{u,j}W_{uj}A_{uj}\preceq I$. Then for every fixed $M_2$ and $n$ large,
+\begin{equation}\label{eq:mconc}
+\muh\Bigl(\Bigl\lVert\sum_uA_{u,h(u)}\Bigr\rVert>10\Bigr)\le\exp(-n^{M_2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \eqref{eq:mmarg}: by reversibility the involution $(h,C)\mapsto(h^C,\bar C)$ shows that the average weight of
+the moves through $u$ after which $h^C(u)=j$ equals that of the moves through $u$ when $h(u)=j$. The former is the
+weight of the step $u\to h^{-1}(j)$, that is $(\theta+o(1))W_{uj}$, and the latter is
+$(\theta+o(1))\muh(h(u)=j)$.
+
+For \eqref{eq:mdens}: $0\le\Theta(R)=O(m_\sigma n^{-a})$. By the van der Waerden
+inequality, proved by Egorychev and Falikman~\cite{Ego81,Fal81},
+$\per W^\sigma\ge m_\sigma!/m_\sigma^{m_\sigma}\ge e^{-m_\sigma}$, so the normalising constant is at least
+$e^{-m_\sigma(1+o(1))}$.
+
+For \eqref{eq:mconc}: let $X=\sum_uA_{u,h(u)}$, and take for kernel the sum over the sectors of the moves
+$h\mapsto h^C$ with weights $K_h(C)$, which is reversible for $\muh$. In $\mathcal D$ the removed terms amount to
+$(\theta+o(1))X$, and the added ones to at most $(\theta+o(1))\sum W_{uj}A_{uj}\preceq(\theta+o(1))I$, by
+\eqref{eq:movemass} (a loop counts as a removal and an addition). Hence $\mathcal D\succeq(\theta/2)X-2\theta I$. A
+move changes at most $2L$ rows of one sector; the Cauchy--Schwarz inequality on at most $4L$ terms and
+$A^2\preceq\eta A$, with $\eta=\max\norm{A_{uj}}$, give $\mathcal V\preceq\delta(X+I)$ with $\delta=O(L\eta)$ negligible.
+Lemma~\ref{lem:moments} with $c=\theta/2$, $b=2\theta$ and a polynomial order $q$, followed by Markov's
+inequality, concludes.
+\end{proof}

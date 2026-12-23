@@ -1,0 +1,110 @@
+\section{Repairing a random object without losing its law}\label{sec:resampling}
+
+We shall draw an object with a known law and then remove its defects by local replacements, in the spirit of the
+algorithm of Moser and Tardos~\cite{MT10} for the local lemma~\cite{EL75}; control of the law of the output in
+that framework goes back to Haeupler, Saha and Srinivasan~\cite{HSS11}; for commutative algorithms see also
+Iliopoulos~\cite{Ili18} and Harris, Iliopoulos and Kolmogorov~\cite{HIK25}. We need to
+know three things about the result: that the procedure stops; that the final law is not much more concentrated
+than the initial one, for the entropy bound; and that few sites are touched, for the marginals and the energies.
+All three follow from one sum over witness trees.
+
+\subsection{Actions}
+The case to have in mind is that of Section~\ref{sec:landmarks}: a configuration is a matching, a site is one of
+its rows, and an action replaces $h$ by $h^{C}$ for a few long cycles $C$. Its support is the set of rows that
+determine the action (the exits of the defect and the sets $U(C)$); it contains all the rows whose values change.
+The index is the first exit of the defect.
+Let $\Omega$ be a nonempty finite set of configurations on a set $V_*$ of \emph{sites}, and $\mu>0$ a measure on
+$\Omega$. An \emph{action} $\alpha$ has an index $i(\alpha)\in V_*$, a support $S_\alpha\ni i(\alpha)$ of size at
+most $s$, two local states on $S_\alpha$ (\emph{before} and \emph{after}), and a number $p_\alpha\ge0$. It
+replaces the first local state by the second one, and it maps into $\Omega$ every configuration of $\Omega$ that
+shows the state before. Some states are declared \emph{unsatisfactory}. A rule chooses, in each unsatisfactory
+state, an index, and then draws an applicable action with that index, each action $\alpha$ with probability at
+most $p_\alpha$ (there is always at least one, and these probabilities add up to $1$). Let
+\[
+\Gamma=\max_{v\in V_*,\,y\in\Omega}\
+\sum_{\alpha:\,v\in S_\alpha,\ y\in\alpha(\Omega)}p_\alpha\,\frac{\mu(\alpha^{-1}y)}{\mu(y)} .
+\]
+The quantity $\Gamma$ measures, looking backwards from the state $y$, the total weight of the actions that could
+have just produced $y$ at the site $v$.
+
+\begin{lemma}\label{lem:witness}
+Suppose that $8s\Gamma\le1/2$. Starting from the law $\mu/\mu(\Omega)$, the rule stops almost surely. Let $\mu'$
+be the final law, and let $I_v$ indicate that $v$ lies in the support of some action that was used. With an
+absolute constant $C$,
+\begin{align}
+\mu'(y)&\le\frac{\mu(y)}{\mu(\Omega)}\,e^{C\Gamma\abs{V_*}},\label{eq:statedensity}\\
+\E\prod_v(1+\omega_vI_v)&\le\exp\Bigl(C\Gamma\sum_v\omega_v\Bigr)\qquad\bigl(0\le\omega_v\le1/(2s)\bigr).
+\label{eq:touched}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Normalise $\mu$. \emph{Forests.} In a run of the procedure, select some of the actions performed. Read the run
+backwards and retain an action if it is selected or if its support meets that of an action already retained. In the
+second case make it a child of one of those that it meets, one of maximal depth (ties broken by a fixed rule);
+its depth is one more than that of its parent. The other retained actions are roots. Two retained actions whose
+supports meet have different depths, the older one being deeper. Consequently: (a) the retained actions of a
+given index are the first ones drawn for that index, in an order that can be read from the forest; (b) the roots
+have disjoint supports, hence distinct indices; (c) one may apply to the initial state the retained actions only,
+by decreasing depth, because no omitted older action touched their supports.
+
+By (a) and induction on the number of prescriptions left, for a given initial state the probability that a given
+labelled forest occurs is at most $\prod p_\alpha$. \emph{Summing backwards.} Sum over the initial state $x$ and
+the compatible labels. If $y$ is the state obtained by the retained actions, then
+$\mu(x)\prod p_\alpha=\mu(y)\prod p_\alpha\,\mu(\alpha^{-1}z)/\mu(z)$, the ratios being taken in the
+intermediate states $z$ met when the actions are undone, from the roots to the leaves. Once the shape of the
+forest (a sequence of plane trees) is fixed, a root costs at most $\abs{V_*}\Gamma$ (choose a site, then an
+action) and a child at most $s\Gamma$ (its site is chosen in the support of its parent). There are at most
+$4^{m-1}$ plane trees with $m$ nodes.
+
+\emph{Termination.} Selecting a single action gives a tree, and two different times give different trees by (a).
+Hence the expected number of actions is at most
+$\sum_{m\ge1}4^{m-1}\abs{V_*}\Gamma(s\Gamma)^{m-1}=\abs{V_*}\Gamma/(1-4s\Gamma)$.
+
+\emph{Density.} Select all the actions of a run that ends in $y$. The forest and $y$ determine the initial state.
+By (b), a forest with $q$ trees corresponds to $q!$ ordered sequences of trees, whence
+$\mu'(y)\le\mu(y)\sum_q\frac1{q!}\bigl(\abs{V_*}\Gamma/(1-4s\Gamma)\bigr)^q$.
+
+\emph{Touched sites.} Expand the product as $\sum_J\prod_{v\in J}\omega_v\,\1[\text{all sites of $J$ are
+touched}]$. For each $v\in J$ select the last action that touches it and give it the label $v$. Every root then
+carries at least one label. Bounding by the sum over all forests and all attributions of labels, a node of action
+$\alpha$ costs an extra factor $\prod_{v\in S_\alpha}(1+\omega_v)\le e^{1/2}$, and, if it is a root,
+$\prod_{v\in S_\alpha}(1+\omega_v)-1\le e^{1/2}\sum_{v\in S_\alpha}\omega_v$. So a root costs
+$e^{1/2}\Gamma\sum_v\omega_v$ and a child $e^{1/2}s\Gamma$. The same division by $q!$ gives \eqref{eq:touched}.
+\end{proof}
+
+\begin{corollary}\label{cor:touched}
+Let $c\ge0$ on $V_*$ have total mass at most $1$ and maximum $m$, and let $\delta\ge4C\Gamma$. Then
+$\Prob(\sum_vc_vI_v\ge\delta)\le e^{-\delta/(8sm)}$. Moreover $\Prob(I_v=1)\le C\Gamma$ for every $v$.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:touched} with $\omega=c/(2sm)$, using $\log(1+\omega)\ge\omega/2$, then Markov's inequality. For
+a single site let its weight tend to $0$.
+\end{proof}
+
+\subsection{Tests on independent variables}\label{ssec:tests}
+In the simplest use, independent variables with finitely many values are subject to at most $\exp(n^{O(1)})$
+\emph{tests}; each test reads polynomially many variables and each variable is read by polynomially many tests.
+If each test fails with probability at most $\exp(-n^{\gamma})$ for a fixed $\gamma>0$, then all tests can be
+satisfied by redrawing the variables of a failed test as long as there is one. This is the case of
+Lemma~\ref{lem:witness} in which the sites are the variables and the tests, $p_\alpha$ is the probability of the
+new values, and the sum defining $\Gamma$, for a given test, is the probability that this test fails. Hence
+$\Gamma\le n^{O(1)}e^{-n^{\gamma}}$. In particular a given set of $n^{O(1)}$ variables is touched only with
+negligible probability.
+
+We also need to know that the redrawn variables are spread out, as seen by the walk.
+
+\begin{lemma}\label{lem:spread}
+Let $P$ be the walk on a dispersed block with at most $\exp(O(n^{D}))$ places, and run the procedure above on
+variables each of which affects $n^{O(1)}$ places, each place being affected by $n^{O(1)}$ variables. Let $T$ be
+the set of places affected by the variables that are touched. For every $M$ there is a fixed $j$ such that
+$\norm{P^j\1_T}_\infty\le n^{-M}$ except with probability at most $\exp(-n^{M+1})$.
+\end{lemma}
+
+\begin{proof}
+For a row $f$ of $P^j$, give to each variable the sum of $f$ over the places that it affects. These coefficients
+have a polynomial total, with an exponent independent of $j$, and a maximum as small as we wish if $j$ is large
+(Lemma~\ref{lem:prod}). Divide by the bound on the total, apply Corollary~\ref{cor:touched} with
+$\max(M,D)+1$ in place of $M$, and take the union over the rows.
+\end{proof}

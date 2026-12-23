@@ -1,0 +1,76 @@
+\section{Formalization}\label{sec:formal}
+
+The proofs written above do not depend on any computer verification. Theorem~\ref{thm:main}, and part of its
+consequences, have also been formalized in Lean~4~\cite{Lean4} with the library Mathlib~\cite{mathlib20}, using
+version 4.36.0 of both. The project is in the folder \lean{arc-marginals/lean} of the repository
+\url{https://github.com/emmavine/asymptotic-combinatorics}.
+
+\subsection{The formal statement}
+The statement of Theorem~\ref{thm:main}, together with the bound of Remark~\ref{rem:pairs}, is the proposition
+\lean{Realization.RealizationTheorem} of the file \lean{ArcMarginals/Realization/Statement.lean} of the
+accompanying project. It is proved, without any hypothesis, as \lean{Realization.realization} in
+\lean{ArcMarginals/Realization/Theorem.lean}. The file of the statement imports only Mathlib. It says the
+following. For all real $a\in(0,1)$ and $B,D\ge1$ there is $C_0$ such that for every function $\nloc$ there are
+$n_0$ and a sequence $\varepsilon_n\to0$ such that, for every $n\ge n_0$, every finite set $V$ and every matrix
+$W$ admissible at scale $n$ (\lean{Realization.Admissible}), there is a law $\nu$ on the permutations of $V$ with
+a single orbit and with $W_{x,\sigma x}\ne0$, which satisfies (i), (ii), (iii) and the bound on pairs of arcs.
+Two hypotheses are written as inequalities between finite sums. Condition \ref{H3} is the Poincar\'e inequality: for
+all $f,g$ there is a number $m$ with
+\[
+n^{-B}\Bigl(\sum_{x\in V_i}(f_x-m)^2+\sum_{y\in V_{i+1}}(g_y-m)^2\Bigr)\le\En_{W_i}(f,g),
+\]
+which for a doubly stochastic block is equivalent to $1-\sigma_2(W_i)\ge n^{-B}$. Condition \ref{H5} is the
+corresponding bound on the bilinear form of $W_{S,T}$.
+
+\subsection{Statements using Mathlib only}
+The file \lean{Audit/Statement.lean} also imports only Mathlib, and states some consequences in a form that can
+be read without the rest of the project. They are proved in \lean{Audit/Equivalence.lean}.
+\begin{itemize}
+\item \lean{Statement.Theorem}: the existence of a law with exact marginals, that is, part~(i) of
+Theorem~\ref{thm:main} alone.
+\item \lean{Statement.CountingTheorem}: the number of Hamilton cycles of $W$ is at least
+$\exp(\Ent(W)-N-o(N))$.
+\item \lean{Statement.HypercubeCorollary}: the uniform case of the marginal statement of
+Corollary~\ref{cor:cubeweights}.
+\item \lean{Statement.CubeLowerBound}: for every $0<\varepsilon<1$ and all large $n$, the hypercube $Q_n$ has
+at least $((1-\varepsilon)n/e)^{2^n}$ Hamilton cycles, counted as sets of edges.
+\item \lean{Statement.DirectedProductCriterion} and \lean{Statement.ProductCriterion}: the criterion of
+Theorem~\ref{thm:product}, and its form for connected graphs.
+\end{itemize}
+The same file of proofs shows that the hypotheses are not vacuous: the uniform weight of $Q_n$ is admissible for
+every $n\ge2$ (\lean{Statement.admissible_cube}). The definition of the number of cycles of $Q_n$ is tested on $Q_2$ and $Q_3$ in
+\lean{Audit/SmallCases.lean}, and the product criterion is applied to examples in \lean{Audit/ProductExamples.lean}. Further statements are in the folder
+\lean{ArcMarginals/Applications}: the lower bound of Corollary~\ref{cor:count} for regular digraphs
+(\lean{Applications.Counting.card_hamCircuits_regular}), and Hamiltonicity, a count and a uniform law for regular
+graphs (\lean{Applications.Counting.hamiltonian_of_admissible}).
+
+\subsection{What is not formalized}
+\begin{itemize}
+\item Theorem~\ref{thm:approx} is obtained in the course of the formal proof but is not recorded as a
+separate theorem; its statement is the proposition \lean{Realization.ApproximateTheorem}.
+\item In Corollary~\ref{cor:count} only the lower bound for the number of all Hamilton cycles is formalized: not
+the lower bound for those satisfying \textup{(iii)}, and not the upper bound from Br\`egman's inequality. The
+same upper bound in the illustration on the hypercube is not formalized.
+\item Corollary~\ref{cor:spectral} is not formalized.
+\item Lemma~\ref{lem:cube} is formalized for the uniform weight only. Of Corollary~\ref{cor:cubeweights} only the
+marginal statement for the uniform weight is recorded: weights between $1/(2n)$ and $2/n$ are not treated, and the
+entropy and thinness assertions are not stated separately for the hypercube.
+\item Of Theorem~\ref{thm:product} only the existence criterion is formalized. The bounds on $W$, the random
+Hamilton cycle with marginals $W$ and its entropy are \emph{not}.
+\end{itemize}
+
+\subsection{Axioms and third-party code}
+The project declares no axiom and uses neither \texttt{sorry}, \texttt{admit} nor \texttt{native\_decide}. The
+theorems named above use no axiom other than the three standard ones of Lean, \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The compiled modules of the project have also been submitted
+to the kernel a second time, with the program \texttt{leanchecker}, Mathlib being taken as compiled; two modules
+which only import others were left out.
+
+The formal proof follows the structure of this paper but not every argument; for instance, it replaces the witness
+trees of Lemma~\ref{lem:witness} by a computation on heaps of actions. The lower bound for the permanent of a
+doubly stochastic matrix is derived from Gurvits's lower bound; the 22 files for this part, in
+\lean{ArcMarginals/VdW/}, are adapted, with modifications, from the project
+\lean{formalization-beyond-bethe} of Nima Anari~\cite{Ana26}, distributed under the Apache License~2.0. The
+accompanying project is released under the same license. A reader who wants to rely on the formalization has to
+check that the formal statements express those of this paper, and has to trust the kernel of Lean. The
+formalization does not certify this text.

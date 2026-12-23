@@ -1,0 +1,53 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,decorations.pathmorphing}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\En}{\mathcal{E}}
+\newcommand{\nloc}{n_{\mathrm{loc}}}
+\newcommand{\famF}{\mathfrak{F}}
+\newcommand{\muh}{\widehat{\mu}}
+\newcommand{\Pfree}{P_{*}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\def\UrlBreaks{\do\.\do\_\do\/}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\per}{per}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\tikzset{
+  pt/.style={circle,draw,fill=black,inner sep=0pt,minimum size=3.5pt},
+  wpt/.style={circle,draw,fill=white,inner sep=0pt,minimum size=4.5pt},
+  freearc/.style={->,>=stealth},
+  lmk/.style={->,>=stealth,very thick,blue!65!black},
+  gone/.style={->,>=stealth,dashed,red!70!black},
+  new/.style={->,>=stealth,very thick},
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=5pt,font=\footnotesize},
+}

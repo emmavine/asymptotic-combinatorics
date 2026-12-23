@@ -1,0 +1,60 @@
+\section{From approximate to exact marginals}\label{sec:exact}
+
+We first state the construction with approximate marginals.
+
+\begin{theorem}[Approximate construction]\label{thm:approx}
+Under the quantifiers of Theorem~\ref{thm:main} there is a distribution $\pi$ on the Hamilton cycles of $W$ such that every cycle of
+its support satisfies \textup{(iii)} of that theorem, and, uniformly,
+\begin{align}
+\abs{\pi(e\in H)-W_e}&\le\varepsilon_nW_e&&\text{for every arc }e,\label{eq:approxmarg}\\
+\pi(H)&\le e^{N+\varepsilon_nN}\,w(H)&&\text{where }w(H)=\textstyle\prod_{e\in H}W_e.\label{eq:approxdens}
+\end{align}
+\end{theorem}
+
+In this section we assume it and deduce Theorem~\ref{thm:main}. The only idea is that a point which can be
+approached from every side lies in the convex hull.
+
+\begin{lemma}\label{lem:convex}
+Let $W$ be doubly stochastic and $0<\delta\le1/2$. Suppose that for every doubly stochastic $Y$ with the support
+of $W$ and $\abs{Y-W}\le\delta W$ entrywise there is a law $\pi_Y$ on the Hamilton cycles of $W$ whose matrix of
+arc marginals $p(Y)$ satisfies $\abs{p(Y)-Y}\le\varepsilon Y$, where $\varepsilon<\delta/(1+\delta)$. Then $W$
+is the matrix of arc marginals of a limit of mixtures of the laws $\pi_Y$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal Z$ be the space of matrices supported on the support of $W$ with all row and column sums zero, with the norm
+$\norm F_{\mathcal Z}=\max_e\abs{F_e}/W_e$. Take a nonzero linear form $\lambda$ on $\mathcal Z$, with dual norm $\norm\lambda_*$,
+choose $F$ with $\norm F_{\mathcal Z}=1$ and $\lambda(F)=\norm\lambda_*$, and let $Y=W+\delta F$. Then $p(Y)-W$ belongs to
+$\mathcal Z$, and since $Y\le(1+\delta)W$,
+\[
+\lambda\bigl(p(Y)-W\bigr)=\lambda\bigl(p(Y)-Y\bigr)+\delta\norm\lambda_*
+\ge\bigl(\delta-\varepsilon(1+\delta)\bigr)\norm\lambda_*>0 .
+\]
+Hence no linear form separates $0$ from the closed convex hull of the points $p(Y)-W$, which therefore
+contains~$0$. There are finitely many Hamilton cycles, so the corresponding mixtures of the laws $\pi_Y$ have a
+convergent subsequence, and its limit has marginals $W$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $W$ be admissible at scale $n$ and $\delta\le1/2$. Every matrix $Y$ as in the lemma is admissible at scale $n$
+with the parameters $(a/2,B+1,D+1)$ and a threshold function $\nloc'$ depending only on $a$ and $\nloc$, when $n$
+is large: the energies of $Y$ and $W$ differ by a factor at most $1+\delta$, which controls the spectral gap; the
+entries are at least $n^{-D}/2$; and $\norm{Y_{S,T}}\le(1+\delta)\norm{W_{S,T}}$ because the entries are
+nonnegative. So Theorem~\ref{thm:approx} applies to all of them with the same errors $\varepsilon_n$. Put
+$\delta_n=3\varepsilon_n+1/n$. For $n$ large, $\delta_n\le1/2$ and $\varepsilon_n<\delta_n/(1+\delta_n)$, and
+Lemma~\ref{lem:convex} gives a law $\nu$ with marginals exactly $W$. This is (i).
+
+Each $H$ in the support of some $\pi_Y$ satisfies
+$\En_{H_i}\le C\,\En_{Y_i}\le C(1+\delta_n)\En_{W_i}$, where $C$ is the constant of Theorem~\ref{thm:approx} for
+the exponents $(a/2,B+1,D+1)$. The support of $\nu$ consists of such cycles, so (iii) holds with $C_0=2C$.
+
+Finally $\pi_Y(H)\le e^{N+o(N)}w_Y(H)$ by \eqref{eq:approxdens}, where $w_Y$ is computed with $Y$, and
+$w_Y(H)\le(1+\delta_n)^Nw(H)=e^{o(N)}w(H)$. The bound $\pi_Y(H)\le e^{N+o(N)}w(H)$ passes to mixtures and
+limits, hence to $\nu$. Taking the expectation of $-\log\nu(H)$ and using (i),
+\[
+\Ent(\nu)\ge-N-o(N)-\sum_H\nu(H)\sum_{e\in H}\log W_e=-N-o(N)-\sum_eW_e\log W_e ,
+\]
+which is (ii).
+\end{proof}
+
+The rest of the paper is devoted to Theorem~\ref{thm:approx}.

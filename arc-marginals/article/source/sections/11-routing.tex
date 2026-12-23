@@ -1,0 +1,104 @@
+\section{Choosing very many paths at once}\label{sec:routing}
+
+The landmarks will form a network of paths. We must choose simultaneously a huge number of paths, essentially
+disjoint, whose union remains very sparse. Each path is drawn at random like a walk with prescribed ends, and we
+condition on the absence of conflicts.
+
+The outcome is Lemma~\ref{lem:routing}: its points (a) and (b) keep the paths apart, and its points (c) and (d)
+show that their union is too sparse for the walk to see. It is used twice in the next section.
+
+\subsection{Conditioning by the local lemma}
+\begin{lemma}\label{lem:lll}
+Let $B_i$ be events defined by independent variables, let $\mathcal N(i)$ be the set of events sharing a variable
+with $B_i$, and let $x_i\in[0,1)$ with $\Prob(B_i)\le x_i\prod_{j\in\mathcal N(i)}(1-x_j)$. Then
+$\mathcal G=\bigcap B_i^{c}$ has positive probability, and for an event $E$ whose variables meet only those of
+$B_i$, $i\in I_E$, one has $\Prob(E\mid\mathcal G)\le\Prob(E)\prod_{i\in I_E}(1-x_i)^{-1}$
+\textup{\cite{EL75,HSS11}}.
+\end{lemma}
+
+\begin{proof}
+By induction, $\Prob(B_i\mid\bigcap_{j\in F}B_j^{c})\le x_i$ for every family $F$: condition first on the
+non-neighbours; the denominator due to the neighbours is then at least $\prod(1-x_j)$. The same quotient gives the
+assertion on $E$.
+\end{proof}
+
+Consequently, if the $Y_i\ge0$ are functions of distinct independent variables, each of which meets only events
+$B_j$ with $\prod(1-x_j)^{-1}\le\kappa_1$, then $\E[\prod(1+Y_i)\mid\mathcal G]\le\prod(1+\kappa_1\,\E Y_i)$: expand the
+product and apply the lemma to each term.
+
+\subsection{Statement}
+The data are: a set of at most $\exp(O(n^{D}))$ points; a graph $\mathbb G$ on it of degree at most $n^{D}$; a
+family $\famF$ of boundedly many matrices, stable under transposition, dispersed with exponents $(a,D)$, with row
+and column sums at most $1$, whose steps have length at most $1$ in $\mathbb G$; and integers $F\ge1$, $\rho$, $J$.
+
+A family of \emph{demands} is given, possibly exponentially many. A demand consists of a matrix $U\in\famF$, two
+points $x\ne y$, and a random path $\gamma$ from $x$ to $y$, of fixed length $b\in[n,n^{F}]$, with steps in the support
+of $U$. It is required to be \emph{dominated by the walk}: its first half, read from $x$, has a probability at
+most $\kappa_0$ times that of the corresponding initial segment of the walk with matrix $U$, and its second half,
+read from $y$, at most $\kappa_0$ times that of the walk with matrix $U^{\top}$, where $\kappa_0$ is a constant.
+The demands are independent. Finally $S$ is a set containing all the ends, each point of $S$ being an end of
+$O(1)$ demands.
+
+\begin{lemma}\label{lem:routing}
+There are integers $J'$ and $\Delta_{\rm sep}$, depending only on $a,D,F,\rho,J$, such that if
+$\abs{B_{\mathbb G}(v,\Delta_{\rm sep})\cap S}=O(1)$ for every $v$, then there is a law of simple paths answering
+all the demands with the following properties, where $S'$ is the union of $S$ and of the paths.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The interiors of the paths are disjoint from each other and from $S$.
+\item $\abs{B_{\mathbb G}(v,\rho)\cap S'}=O(1)$; and a path is within distance $J$ of a point of $S$ only during
+its first $J'$ steps counted from one of its ends.
+\item Suppose that a constant integer $\eta$, a density $\chi=n^{-d}$ and a constant $A\ge0$ are given in advance,
+such that every product $\Phi$ of $\eta$ matrices of $\famF$ has all its entries at most $n^{-5d-5F-5D-20}$ and
+satisfies $\norm{\Phi\1_S}_\infty\le n^{A}\chi$. Then the law can be chosen so that moreover
+$\norm{\Phi\1_{S'}}_\infty\le n^{A+2F+5}\chi$ for all such products.
+\item For every point $v$,
+\[
+\Prob(v\in S')\le\1_S(v)+C n^{F}\sum_{t\le n^{F}}\sum_{U\in\famF}(U^t\1_S)_v .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $E_0>10F+4D(\rho+J+2)+30$, then $J'>\rho+J+2$ such that products of at least $J'$ factors have entries at most
+$n^{-E_0}$, and then $\Delta_{\rm sep}\ge4J'+4\rho+4J+10$. Let $\Phi$ be such a product. Its last $J'$ factors can
+only reach, from a given point, the points of $S$ within distance $J'$, and there are $O(1)$ of them. Hence
+$\norm{\Phi\1_S}_\infty=O(n^{-E_0})$, and likewise $\norm{\Phi\1_{B(S,J)}}_\infty=O(n^{D(J+1)-E_0})$, where $B(S,J)$ is
+the $J$-neighbourhood of $S$. For $1\le t<J'$, a visit of $S$ at time $t$ has probability $O(n^{-a})$.
+
+\emph{One demand.} Call a half bad if, read from its end: at a time $t\ge1$ it is in $S$; or at a time $t\ge J'$
+it is within distance $J$ of $S$; or at two times $t<t'$ with $t'-t\ge J'$ its positions are within distance
+$2\rho$. By domination, these events have probabilities $O(n^{-a}+n^{F-E_0})$, $O(n^{F+D(J+1)-E_0})$ and
+$O(n^{2F+D(2\rho+1)-E_0})$, hence $o(1)$. Condition each demand on having two good halves; the domination constants
+at most double, and the demands remain independent. Note that the two halves of a good path avoid $S$ except at
+their ends.
+
+\emph{Two demands.} Say that demands $i\ne j$ are in conflict, event $K_{ij}$, if at times $s,t\ge1$ counted from
+ends of their respective halves they occupy the same point, or, when $s,t\ge J'$, points within distance $2\rho$.
+Let us show that $\sum_j\Prob(K_{ij})=o(1)$ for every $i$. If $s,t<J'$, the end of $j$ used is within distance $2J'$
+of that of $i$; this leaves $O(1)$ demands $j$, each with a cost $O(n^{-a})$ by independence and domination. If
+$s$ or $t$ is at least $J'$, let $V$ be the matrix of the half of $i$, with end $x_i$, and $T$ those of the other
+halves (boundedly many choices). The sum over $j$ of the probabilities of being at $w$ at time $t$ is at most
+$C((T^{\top})^{t}\1_S)_w$. So the meetings cost at most $C(V^{s}(T^{\top})^{t}\1_S)_{x_i}=O(n^{-E_0})$ for each
+pair of times, and the near misses ($s,t\ge J'$), summing $(T^{\top})^{t}\1_S$ over a ball of radius $2\rho$, cost
+$O(n^{D(2\rho+1)-E_0})$. There are
+at most $n^{2F}$ pairs of times. Lemma~\ref{lem:lll} with the weights $x_{ij}=2\Prob(K_{ij})$ therefore allows us
+to condition on $\mathcal G=\bigcap K_{ij}^{c}$, and the law of one demand is at most doubled.
+
+\emph{Properties \textup{(a)} and \textup{(b)}.} (a) is $\mathcal G$ together with the goodness of the halves. In
+$B_{\mathbb G}(v,\rho)$, the visits made at times $\ge J'$ come from a single demand, with at most $J'$ of them per
+half; the visits made at times $<J'$ come from the $O(1)$ ends within distance $J'+\rho$ of $v$. The second part of
+(b) is the second condition of goodness.
+
+\emph{Property \textup{(c)}.} Let $f$ be a row of $\Phi$, and $X_i$ the sum of $f$ over the visits of the demand
+$i$. Then $0\le X_i\le m_0=4n^{F}\max f$, and, since the ends are counted by $\1_S$ with bounded multiplicity,
+$\sum_i\E X_i\le C\sum_{t\le n^{F}}\sum_{T\in\famF}(\Phi T^{t}\1_S)\le C'n^{A+2F}\chi$: the last $\eta$ factors of
+$\Phi T^{t}$ form a product of $\eta$ matrices of $\famF$, and the others are substochastic. With
+$Y_i=e^{X_i/m_0}-1$ we get $\E[e^{\sum X_i/m_0}\mid\mathcal G]\le\exp\bigl(2(e-1)\sum\E X_i/m_0\bigr)$, and
+Markov's inequality at the level $n^{A+2F+5}\chi/2$ gives a probability at most
+$\exp(-n^{A+2F+4}\chi/m_0)$, where $\chi/m_0\ge n^{4d+D}$. Take the union over the $\exp(O(n^{D}))$ rows and
+condition on success, which has probability $1-o(1)$.
+
+\emph{Property \textup{(d)}} follows by summing the domination over times and ends. Finally erase the loops of each
+path. The result is a subsequence, so distances to the ends along the path do not increase, (a)--(d) persist, and
+the path still follows the support of its matrix.
+\end{proof}

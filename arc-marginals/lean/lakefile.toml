@@ -1,0 +1,32 @@
+name = "arcMarginals"
+version = "1.0.0"
+description = "Hamiltonian circuits with prescribed arc marginals"
+keywords = ["math", "combinatorics", "Hamiltonian cycle", "random permutation", "doubly stochastic", "permanent"]
+license = "Apache-2.0"
+defaultTargets = ["ArcMarginals", "Audit"]
+# The files are ordinary (non-module) Lean files. This only silences a warning about the module system.
+allowNonModules = true
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The proof.
+[[lean_lib]]
+name = "ArcMarginals"
+
+# The statements with Mathlib only, their proofs, and tests.
+[[lean_lib]]
+name = "Audit"

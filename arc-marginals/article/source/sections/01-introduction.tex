@@ -1,0 +1,179 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $W$ be a doubly stochastic matrix indexed by a finite set $V$, with zero diagonal. We view it as a weighted
+digraph. By the theorem of Birkhoff and von Neumann, $W$ is a convex combination of permutation matrices: there
+is a random permutation $\sigma$ of $V$ with $\Prob(\sigma x=y)=W_{xy}$ for all $x,y$. The cycles of such a
+permutation may be very short. We ask when $\sigma$ can be chosen so that it has a \emph{single} cycle, that is,
+so that the arcs $(x,\sigma x)$ form an oriented Hamilton cycle of the support of $W$. In other words, we ask
+when $W$ lies in the convex hull of the Hamilton cycles, the polytope of the asymmetric travelling salesman
+problem.
+
+Some condition beyond double stochasticity is needed. A Hamilton cycle leaves every nonempty proper set
+$S\subset V$ at least once, so a necessary condition is
+\begin{equation}\label{eq:subtour}
+\sum_{x\in S,\ y\notin S}W_{xy}\ge 1\qquad(\emptyset\ne S\subsetneq V).
+\end{equation}
+It fails for instance if two vertices satisfy $W_{xy}+W_{yx}>1$: the set $S=\{x,y\}$ then sends total weight
+$2-W_{xy}-W_{yx}<1$ to its complement. It also fails if $V$ splits into two halves that exchange little weight.
+The first example concerns a small set and the second a large one. Our hypotheses rule out both, the first
+by asking that $W$ have small norm on small sets and the second by asking for a spectral gap. Ruling out
+these two obstructions does not obviously suffice. We give a sufficient condition for membership in this
+polytope, for sparse expanding matrices, together with information on the random cycle that realises $W$.
+
+\subsection{Admissible matrices}
+The statement is asymptotic in a parameter $n$, which one may think of as the degree. Fix real numbers
+$0<a<1$ and $B,D\ge1$, and a function $\nloc\colon\mathbb N\to\mathbb N$. Norms of matrices are Euclidean
+operator norms, $W_{S,T}$ is the submatrix with rows $S$ and columns $T$, and $N=\abs V$.
+
+\begin{definition}\label{def:admissible}
+A nonnegative matrix $W$ on $V$ is \emph{admissible at scale $n$} if the following hold.
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item\label{H1} $W$ is doubly stochastic, its diagonal vanishes, and $\log N\le n^{D}$.
+\item\label{H2} $V=V_0\sqcup\dots\sqcup V_{r-1}$ with $1\le r\le n^{D}$, all classes have the same size, and
+$W_{xy}>0$ with $x\in V_i$ implies $y\in V_{i+1}$, indices taken modulo $r$. We write $W_i$ for the block
+$V_i\times V_{i+1}$.
+\item\label{H3} $1-\sigma_2(W_i)\ge n^{-B}$ for every $i$, where $\sigma_2$ is the second largest singular value.
+\item\label{H4} Every nonzero entry of $W$ is at least $n^{-D}$.
+\item\label{H5} If $C\in\mathbb N$, $n\ge\nloc(C)$ and $\abs S,\abs T\le n^{C}$, then $\norm{W_{S,T}}\le n^{-a}$.
+\end{enumerate}
+\end{definition}
+
+By \ref{H4} each row and each column has at most $n^{D}$ nonzero entries. By \ref{H5} with singletons, every
+entry is at most $n^{-a}$, so the degrees are also at least $n^{a}$. Condition \ref{H5} says that $W$ looks like
+a matrix with no dense spot, at all polynomial scales. It forces $V$ to be much larger than any power of $n$: if
+$0<\abs{V_i}\le n^{C}$ and $n\ge\max(2,\nloc(C))$, then \ref{H5} gives $\norm{W_i}<1$, whereas a doubly stochastic
+block has norm $1$. The classes of \ref{H2} are there to include bipartite graphs and other periodic supports; a
+first reading may take $r=1$.
+
+\begin{example}\label{ex:cube}
+Let $W_{xy}=1/n$ if $x$ and $y$ are adjacent vertices of the hypercube $Q_n$, and $0$ otherwise. This matrix is
+admissible at scale $n\ge2$, with $r=2$, $a=1/4$ and $B=D=1$, for a suitable $\nloc$ (Lemma~\ref{lem:cube}).
+\end{example}
+
+\subsection{The theorems}
+A \emph{Hamilton cycle of $W$} is a cyclic permutation $H$ of $V$ with $W_{x,Hx}>0$ for all $x$; we identify it
+with its set of arcs, and we write $H_i$ for the arcs of $H$ from $V_i$ to $V_{i+1}$. For a set of weights $Y$
+on a block and two functions $f,g$, let
+\[
+\En_Y(f,g)=\sum_{x,y}Y_{xy}\,(f_x-g_y)^2 ;
+\]
+for a set of arcs we give each arc weight $1$. The functions $f$ (on tails) and $g$ (on heads) are independent,
+even when $r=1$. Finally $\Ent(W)=-\sum_{x,y}W_{xy}\log W_{xy}$ and
+$\Ent(\nu)=-\sum_H\nu(H)\log\nu(H)$.
+
+\begin{theorem}[Realization]\label{thm:main}
+For all $a,B,D$ there is a constant $C_0=C_0(a,B,D)$, and for every $\nloc$ there are a scale $n_0$ and a
+sequence $\varepsilon_n\to0$, such that the following holds. If $n\ge n_0$ and $W$ is admissible at scale $n$,
+then there is a probability distribution $\nu$ on the Hamilton cycles of $W$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\nu(xy\in H)=W_{xy}$ for all $x,y\in V$;
+\item $\Ent(\nu)\ge\Ent(W)-N-\varepsilon_nN$;
+\item every $H$ with $\nu(H)>0$ satisfies $\En_{H_i}(f,g)\le C_0\,\En_{W_i}(f,g)$ for all $i$, $f$, $g$.
+\end{enumerate}
+\end{theorem}
+
+Already part (i) alone says that admissible matrices belong to the travelling salesman polytope. Part (ii) says
+that the cycle is nearly as random as the marginals permit. When $W=A_G/d$ with $G$ a $d$-regular digraph and
+$d\to\infty$, even a random permutation with these marginals, with no constraint on its cycles, has entropy at
+most $\Ent(W)-N+o(N)$, by Br\`egman's bound on permanents~\cite{Bre73}: asking for a single cycle costs only $o(N)$. Part (iii) is a property of each cycle and not an average statement. By (i), the
+average of $\En_{H_i}$ is $\En_{W_i}$; (iii) says that no cycle of the support exceeds this average by more than
+the factor $C_0$, for any test functions. With $f=g$ indicating a set, it says that $H$ crosses every cut at
+most $C_0$ times more often than $W$ does.
+
+\begin{remark}\label{rem:pairs}
+The same law satisfies $\nu(e,e'\in H)\le n^{D}W_eW_{e'}$ for two distinct arcs $e,e'$: the left side is at
+most $\nu(e\in H)=W_e$, and it vanishes unless $W_{e'}\ge n^{-D}$.
+\end{remark}
+
+We do not settle here whether a local condition such as \ref{H5} is necessary.
+
+Theorem~\ref{thm:main} is deduced by a convexity argument from a construction with approximate marginals,
+Theorem~\ref{thm:approx} in Section~\ref{sec:exact}, which contains all the work.
+
+\subsection{Consequences}
+We record a few consequences; the proofs are in Sections~\ref{sec:consequences} and~\ref{sec:products}. Let $G$ be a
+digraph in which every vertex has in-degree and out-degree $d$, and suppose that $W=A_G/d$ is admissible at scale
+$n$. Then, for $n$ large,
+\begin{itemize}
+\item $G$ has an exact fractional Hamilton decomposition: a law on Hamilton cycles in which every arc has
+probability $1/d$ (Corollary~\ref{cor:fractional});
+\item the number of Hamilton cycles of $G$ is $\bigl((1+o(1))\,d/e\bigr)^{N}$, and this is already the number of
+those which satisfy \textup{(iii)} (Corollary~\ref{cor:count}); in particular, if $G$ is the digraph of an
+undirected graph, there are very many Hamilton cycles whose Laplacian is at most $2C_0/d$ times that of the graph.
+\end{itemize}
+For the hypercube we obtain that, for $n$ large, \emph{every} doubly stochastic weight on the arcs of $Q_n$ with entries between
+$1/(2n)$ and $2/n$ is the vector of arc marginals of a random Hamilton cycle
+(Corollary~\ref{cor:cubeweights}). No symmetry of the weight is
+assumed. Finally, Theorem~\ref{thm:main} applies to Cartesian products of
+many small strongly connected digraphs: we obtain a criterion for the existence of a Hamilton cycle in terms of the
+periods and the cyclic classes of the factors, together with a random Hamilton cycle whose arc probabilities are prescribed
+(Theorem~\ref{thm:product}).
+
+\subsection{Relation to previous work}
+To our knowledge, the statement of Theorem~\ref{thm:main}, a law on Hamilton cycles with exactly prescribed arc
+marginals for weighted digraphs whose spectral gap is only assumed to be polynomially small, under a local
+condition of the type of \ref{H5}, has not appeared before. The \emph{existence} of a Hamilton cycle under expansion hypotheses, on the other hand, is a much studied
+question, and for undirected regular graphs much stronger results are known. 
+In that case $W=A/d$ for a $d$-regular graph on $N$ vertices, and our hypotheses give a gap $\delta\ge n^{-B}$ and
+$n^{a}\le d\le n^{D}$. Table~\ref{tab:existence} lists recent results. In the range of degrees that they cover,
+they give a Hamilton cycle without any condition such as \ref{H5}, and our theorem adds nothing to the existence
+statement. Below those degree thresholds, for instance when the gap is weak and $d$ is a small power of
+$\log N$, the existence of a cycle under \ref{H3} and \ref{H5} does not follow from them. So the contribution of
+this paper is not existence in the undirected regular case: it is the law, with its exact marginals and its
+entropy, and the fact that the digraph and the weights are not assumed to be symmetric or uniform.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+reference & hypotheses (undirected, regular) & conclusion\\
+\midrule
+Dragani\'c et al.~\cite{DMMPS26} & $C$-expanders with $C$ a large constant; this includes
+$(N,d,\lambda)$-graphs with $d/\lambda$ large, at every degree & existence\\
+M\"uyesser~\cite{Muy26} & $(N,d,\lambda)$-graphs with $\lambda\le(1-\delta)d$ and
+$d\ge C\delta^{-6}\log^3N$ & existence\\
+Brada\v{c}--Janzer~\cite{BJ26} & regular $\gamma$-expanders, bipartite or far from bipartite, of degree at least
+a large power of $\gamma^{-1}\log N$ (which in the non-bipartite case also depends on the distance from being
+bipartite) & existence\\
+this paper & \ref{H1}--\ref{H5}: gap $n^{-B}$, degree in $[n^{a},n^{D}]$, small local norms; directed and weighted &
+law with exact marginals and entropy\\
+\bottomrule
+\end{tabular}
+\caption{Expansion hypotheses and Hamiltonicity.}\label{tab:existence}
+\end{table}
+
+For digraphs, Hamilton cycles in robust outexpanders of linear minimum semidegree were obtained by Lo and
+Patel~\cite{LP18} with a weak, sublinear expansion parameter; we do not know of a result for deterministic regular
+digraphs of polylogarithmic degree with a spectral gap.
+
+\emph{Marginals.} For uniform weights some cases are known. Large regular robustly expanding digraphs of linear
+degree decompose into Hamilton cycles (K\"uhn and Osthus~\cite{KO13,KO14}), and a cycle drawn from such a decomposition has exact
+uniform marginals. For pseudorandom graphs with $d/\lambda$ large there are approximate
+decompositions~\cite{DKLMPS}. Aigner-Horev, Hefetz and Person~\cite{AHP26} construct spread distributions on the
+Hamilton cycles of bijumbled graphs, which bound the marginals from above up to a constant factor. For matchings,
+hard-core distributions with prescribed marginals inside the matching polytope play a comparable role in the work
+of Kahn~\cite{Kah00}; their independence properties are the subject of a paper of Kahn and
+Kayll~\cite{KK97}.
+
+\emph{Counting.} The number in Corollary~\ref{cor:count} has the same order as in the results of
+Krivelevich~\cite{Kri12} for pseudorandom graphs under stronger spectral assumptions; for Dirac graphs, Cuckler
+and Kahn~\cite{CK09a} express the number of Hamilton cycles through an entropy. The thinness property (iii) is
+reminiscent of the thin trees used in approximation algorithms for the asymmetric travelling salesman
+problem~\cite{AGMOS17,AOG15}, although we are not aware of a direct application.
+
+\subsection{Conventions}
+All statements are uniform: a term $o(1)$ tends to $0$ as $n\to\infty$ at a rate that depends only on the fixed
+parameters and on $\nloc$, not on the matrix. Logarithms are natural. A quantity is \emph{negligible} if it is
+$O(n^{-M})$ for every fixed $M$. The exponents of the hypotheses deteriorate a little at each reduction, from
+$(a,B,D)$ to $(a/2,B+1,D+1)$; this happens a bounded number of times. The constants are chosen in a fixed order,
+recalled where each is introduced; the number of levels $k$ is chosen after all the other combinatorial
+parameters, and $n$ last.
+
+\subsection{Organisation}
+Section~\ref{sec:overview} explains the whole proof. Section~\ref{sec:exact} deduces Theorem~\ref{thm:main} from
+Theorem~\ref{thm:approx}. Sections~\ref{sec:walks}--\ref{sec:moments} contain three general tools: walks on a
+sparse block, a resampling lemma, and a matrix moment inequality. Sections~\ref{sec:matchings}
+to~\ref{sec:network} contain the construction, and Section~\ref{sec:approximate} puts it together. Sections~\ref{sec:consequences} and~\ref{sec:products}
+contain the consequences. The paper is
+self-contained apart from classical theorems that are quoted where they are used.

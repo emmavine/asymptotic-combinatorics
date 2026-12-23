@@ -1,0 +1,173 @@
+\section{Overview of the proof}\label{sec:overview}
+
+We describe the whole argument, ignoring the values of the constants. A case to keep in mind is the uniform walk
+of the hypercube $Q_n$: then $n$ is the dimension, there are $N=2^n$ vertices, the degrees are $n$, and there are
+$r=2$ classes, the even and the odd vertices. Figure~\ref{fig:plan} shows how the pieces
+depend on each other.
+
+\subsection{Two reductions}
+First, it is enough to hit the marginals approximately, provided that one can do so for every matrix close to
+$W$: a separation argument then writes $W$ itself as an average (Section~\ref{sec:exact}). This is why we
+construct, in Theorem~\ref{thm:approx}, a law with relative errors $o(1)$.
+
+Second, the cyclic classes can be removed (Section~\ref{sec:classes}). Choose random perfect matchings from
+$V_1$ to $V_2$, from $V_2$ to $V_3$, and so on up to $V_0$. A Hamilton cycle must now only decide, for each
+vertex of $V_0$, to which chain it jumps, and this is a problem on $V_0$ with a single class. From now on $r=1$.
+
+\subsection{Drawing a random permutation, then repairing it}
+A random perfect matching of the support taken with probability proportional to the product of its weights,
+that is a permutation $h$ with probability proportional to $\prod_xW_{x,h(x)}$, has two good features. Its density with respect to the product of the weights is at most
+$e^{N}$, by the van der Waerden permanent inequality, which is exactly the loss allowed in
+\eqref{eq:approxdens}. And its marginals are close to $W$. Heuristically it has about $\log N$ cycles, not one. The idea is to
+change it in very few places so that it becomes a single cycle. ``Very few'' must be understood strongly: the
+changed arcs should be invisible in the marginals, in the density and in the energy.
+
+To change a matching $h$ one uses cycles: if $u_1,\dots,u_\ell$ are tails, give to each $u_i$ the current head
+of $u_{i+1}$. We weight $h$ slightly differently from the uniform law, so that the moves along \emph{long}
+cycles become reversible (Section~\ref{sec:matchings}). Reversibility gives the marginals, controls all the
+energy forms of $h$ at once through a moment inequality (Section~\ref{sec:moments}), and lets us count how many
+ways there are to reach a given state, which is what a resampling argument needs
+(Section~\ref{sec:resampling}).
+
+\subsection{Levels}
+We then split the vertices at random into $k$ levels $V_0,\dots,V_{k-1}$, where $k$ is a large constant, and keep
+only the arcs from a level to the next one (Figure~\ref{fig:levels}). Short cycles disappear, and modifications
+made at different levels do not interfere. The delicate point is that each passage
+$V_j\to V_{j+1}$ must keep a doubly stochastic weight with a spectral gap of order $n^{-B}$, which may be much
+smaller than the random fluctuations of the degrees. It works because slowly mixing functions cannot
+concentrate on small sets, so that their energy is a sum of many tiny independent contributions
+(Section~\ref{sec:slicing}).
+
+Keeping only the arcs from one level to the next divides every degree by $k$, so a matching drawn at fixed levels
+is about $k^{N}$ times more concentrated than \eqref{eq:approxdens} allows. This is recovered from the choice of
+the levels, which is random: a given Hamilton cycle goes up one level at each step only for a proportion of about
+$k^{-N}$ of the level assignments. The two factors cancel (\S\ref{sec:approximate}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.1cm,y=0.55cm]
+\foreach \j/\lab in {0/V_0,1/V_1,2/V_2,3/V_3,4/{V_{k-1}}}{
+  \draw[rounded corners=4pt,gray] (\j-0.18,-0.4) rectangle (\j+0.18,4.4);
+  \node[below] at (\j,-0.5) {$\lab$};
+  \foreach \y in {0,1,2,3,4} \node[pt] (p\j\y) at (\j,\y) {};
+}
+\foreach \j/\k in {0/1,1/2,2/3}{
+  \foreach \y/\z in {0/1,1/0,2/2,4/3} \draw[freearc,gray] (p\j\y)--(p\k\z);
+}
+\draw[lmk] (p03)--(p14); \draw[lmk] (p14)--(p23); \draw[lmk] (p23)--(p34);
+\draw[freearc,gray] (p13)--(p24);
+\node at (3.5,2) {$\cdots$};
+\draw[freearc,gray,rounded corners=8pt] (p42)-- ++(0.45,0) -- ++(0,3.2) -- (-0.45,5.2) -- (-0.45,2) -- (p02);
+\end{tikzpicture}
+\caption{Arcs go from a level to the next, and from $V_{k-1}$ back to $V_0$. A few of them (thick) are imposed
+in advance: the landmarks.}\label{fig:levels}
+\end{figure}
+
+\subsection{Landmarks}
+Before drawing the matchings, we impose a very sparse set of arcs, the \emph{landmarks}, and draw the matchings
+only on the places that remain free. We then repair the draw by local moves until \emph{every cycle of the
+resulting permutation passes through a landmark} (Section~\ref{sec:landmarks}). The bad events are a short cycle
+without landmark, or a long stretch without landmark, and the repair redirects such a stretch into short walks
+that end at landmarks. After this step the only thing that matters is how the landmarks are connected to each
+other: the rest of the random permutation merely fills the gaps.
+
+To be able to redirect a stretch we need to reach landmarks from everywhere in a fixed number $t$ of steps. We
+therefore keep two sparse sets of \emph{marks}: a set $A$ of vertices where a landmark path starts, and a set $Z$
+of vertices where one ends. A repair takes a long stretch and replaces one of its arcs by a walk of $t$ steps to
+$A$, and a later one by a walk of $t$ steps from $Z$; this is done in three disjoint windows of the stretch, which
+is what makes the number of ways of reaching a state small enough (Section~\ref{sec:landmarks}). The walks of $t$
+steps spread a point almost uniformly, so that they end in $A$ with a predictable probability, small but only
+polynomially so.
+
+\subsection{Exchangers}
+The landmarks are chosen as a connected network of small gadgets, which we call exchangers. An exchanger is
+built from an alternating cycle $L_0R_1L_1R_2\cdots$ between two consecutive levels, of length divisible by
+four, together with return paths from $R_i$ to $L_{i+1}$ for $i\ne0,1$. Its two halves, the arcs $L_iR_i$ and
+the arcs $L_iR_{i+1}$, are two ways to cross it (Figure~\ref{fig:exchanger}). In both, the permutation goes through the exchanger along
+two paths, its \emph{traversals}, which enter at $L_1$ and $L_2$ and leave at $R_0$ and $R_1$; changing from one
+half to the other exchanges the two exits. So if the two traversals lie on different cycles of the permutation,
+switching merges these cycles. The length of the alternating cycle is divisible by four,
+which is what makes the two exits exchange. Since the exchangers are connected to each other by further paths,
+and every cycle meets the network, repeating this yields a single Hamilton cycle (Section~\ref{sec:network}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\small]
+\foreach \p in {0,1}{
+\begin{scope}[xshift=\p*6.4cm]
+\foreach \i in {0,1,2,3}{
+ \node[pt,label=above:$L_{\i}$] (L\i) at (\i,1.6) {};
+ \node[pt,label=below:$R_{\i}$] (R\i) at (\i,0) {};}
+\foreach \i in {0,1,2,3}{
+ \pgfmathtruncatemacro{\j}{mod(\i+\p,4)}
+ \draw[lmk] (L\i)--(R\j);}
+\draw[freearc,densely dashed] (R2)--(L3);
+\draw[freearc,densely dashed] (R3)--(L0);
+\end{scope}}
+\end{tikzpicture}
+\caption{An exchanger with $s=4$; the bridges are dashed. Left: the traversals are $L_1\to R_1$ and
+$L_2\to R_2\to L_3\to R_3\to L_0\to R_0$. Right, after switching: $L_1\to R_2\to L_3\to R_0$ and
+$L_2\to R_3\to L_0\to R_1$. The destinations of $L_1$ and $L_2$ are exchanged.}\label{fig:exchanger}
+\end{figure}
+
+The paths of the network are chosen simultaneously as random walks conditioned to
+avoid each other (Section~\ref{sec:routing}).
+
+\subsection{Why the output is what we want}
+The final cycle differs from the random matching only on the landmarks and on the places touched by the repairs,
+a proportion $o(n^{-M})$ for any fixed $M$. Hence each arc keeps, up to a factor $1+o(1)$, the probability it had
+in the random matching; the density is at most $e^{N+o(N)}w(H)$; and the energy of $H$ is that of the matching
+plus that of a set of arcs so sparse that slowly mixing functions do not see it
+(Section~\ref{sec:approximate}).
+
+Two technical points occur there. The number of vertices need not be divisible by $k$, so a few arcs are first
+contracted to single points. And the levels are drawn inside small \emph{packets} of vertices that contain no arc,
+which makes the arcs of different packets independent enough for the slicing. For the energy, the arcs of $H$ are
+split into those of the initial matching, controlled by the moment inequality, and all the others (contracted
+arcs, landmarks, repaired arcs), which form a partial matching on a very sparse set of places.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm]
+\node[box] (ex) {\S\ref{sec:exact}\\ exact marginals};
+\node[box,below=of ex] (ap) {\S\ref{sec:approximate}\\ Theorem~\ref{thm:approx}, one class};
+\node[box,right=of ex] (cl) {\S\ref{sec:classes}\\ remove classes};
+\node[box,below=of ap] (sys) {\S\ref{sec:network}\\ network, one cycle};
+\node[box,left=of sys] (sl) {\S\ref{sec:slicing}\\ levels};
+\node[box,below left=6mm and -6mm of sys] (lm) {\S\ref{sec:landmarks}\\ landmarks};
+\node[box,below right=6mm and -6mm of sys] (ro) {\S\ref{sec:routing}\\ routing};
+\node[box,below=of lm] (ma) {\S\ref{sec:matchings}\\ reversible matchings};
+\node[box,left=of ma] (to) {\S\S\ref{sec:walks}--\ref{sec:moments}\\ tools};
+\draw[->] (ap)--(ex); \draw[->] (cl)--(ex); \draw[->] (sys)--(ap); \draw[->] (sl)--(ap);
+\draw[->] (lm)--(sys); \draw[->] (ro)--(sys); \draw[->] (ma)--(lm); \draw[->] (to)--(sl);
+\draw[->] (to)--(ma); \draw[->] (ma) to[out=0,in=0,looseness=1.6] (ap);
+\end{tikzpicture}
+\caption{Logical structure. The reduction of \S\ref{sec:classes} also uses the matchings of
+\S\ref{sec:matchings}.}\label{fig:plan}
+\end{figure}
+
+\subsection{Notation}\label{ssec:notation}
+Table~\ref{tab:notation} lists the notation used across several sections. Letters not in the table are local.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+\toprule
+$n$; $N$; $r$ & scale parameter; number of vertices; number of cyclic classes\\
+$(a,B,D)$; $\nloc$ & exponents of (H1)--(H5); threshold of the local condition\\
+$\En_Y$; gap; $U_\beta$ & energy; spectral gap; slow space (\S\ref{ssec:slow})\\
+vertex; piece; place & vertex of $W$; vertex or contracted arc; an exit or an entrance\\
+site & variable or exit on which the resampling lemma acts\\
+$h$; $h^C$; $\muh$ & matching; matching after the move along $C$; product law\\
+$K_h(C)$; $U(C)$; $L$ & weight of a move; rows on whose matching it depends; least length of a move\\
+$\Gamma$; $p_\alpha$ & constant of the resampling lemma; bound on an action's probability\\
+$k$; $V_j$; $\ell$ & number of levels; level; its size\\
+$\mathsf R$; $D_*$; $\Pfree$ & landmarks; pieces that they touch; walk on free places\\
+$A$, $Z$; $t$; $\chi$ & marks; length of the access walks; mark density\\
+$L_i,R_i$ & vertices of an exchanger (not to be confused with the length $L$)\\
+$s$ & size of supports of actions (\S\ref{sec:resampling}); half-length of an exchanger; a local index elsewhere\\
+$M$ & an arbitrary precision exponent\\
+\bottomrule
+\end{tabular}
+\caption{Notation.}\label{tab:notation}
+\end{table}

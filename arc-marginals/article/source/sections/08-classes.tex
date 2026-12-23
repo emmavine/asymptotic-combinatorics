@@ -1,0 +1,129 @@
+\section{Reduction to a single class}\label{sec:classes}
+
+In this section we show that Theorem~\ref{thm:approx} for $r=1$ implies it for every $r$. The idea is to choose
+at random all the passages between classes except one. What remains to be chosen is a Hamilton cycle on the single
+class $V_0$, for a matrix that is essentially the remaining block with its columns renamed. Two things must be
+checked: that the random passages are thin, and that the loops created by the renaming carry so little energy that
+they can be removed.
+
+\subsection{Sparse energies of a random matching}
+Both checks are instances of one estimate, used with $c_{uj}=1$ for the passages and with $c_{uj}$ equal to the
+weight of a loop for the loops. Let $\bar W$ be a dispersed doubly stochastic block with gap at least
+$n^{-B}$ and write $\bar Q(f,g)=\En_{\bar W}(f,g)$. Let $W$ be a sector and $h$ a matching drawn from the law $\muh$ of
+Section~\ref{sec:matchings}. Suppose that to each pair $(u,j)$ are attached a number $0\le c_{uj}\le\kappa$, a row
+$\alpha_{uj}$ and a column $\beta_{uj}$ of $\bar W$, such that for every matching $h$ the rows
+$\alpha_{u,h(u)}$ are distinct and so are the columns $\beta_{u,h(u)}$, where $u$ runs over the rows with
+$c_{u,h(u)}>0$.
+
+\begin{lemma}\label{lem:sparseenergy}
+Suppose that $\kappa$ is at least a fixed negative power of $n$ and that for all $f,g$
+\[
+\sum_{u,j}W_{uj}c_{uj}(f_{\alpha_{uj}}-g_{\beta_{uj}})^2\le\kappa\,\bar Q(f,g).
+\]
+Then, except with negligible probability,
+$\sum_uc_{u,h(u)}(f_{\alpha_{u,h(u)}}-g_{\beta_{u,h(u)}})^2\le20\,\kappa\,\bar Q(f,g)$ for all $f,g$.
+\end{lemma}
+
+\begin{proof}
+View $(f,g)$ as one function $\phi$ on the places of $\bar W$ and let $U^\circ$ be the centred part of the slow space
+$U_{1/2}$ of the walk of $\bar W$ (\S\ref{ssec:slow}). Adding a constant to $\phi$ changes nothing. On $U^\circ$, normed by $\bar Q$, the
+matrices $A_{uj}$ of the forms $c_{uj}(\phi_{\alpha_{uj}}-\phi_{\beta_{uj}})^2/\kappa$ satisfy
+$\sum W_{uj}A_{uj}\preceq I$ and, by \eqref{eq:smallmass}, have negligible norms. So \eqref{eq:mconc} bounds the
+sum by $10\kappa \bar Q$ on $U^\circ$. For $\phi$ orthogonal to $U_{1/2}$ we have
+$\bar Q(\phi)\ge\norm\phi^2/2$, and the sum is at most $2\kappa\norm\phi^2\le4\kappa \bar Q(\phi)$ because the pairs
+$(\alpha,\beta)$ form a partial matching. A general centred $\phi$ is $\phi_1+\phi_2$ with $\phi_1\in U^\circ$,
+$\phi_2\perp U_{1/2}$ and $\bar Q(\phi)=\bar Q(\phi_1)+\bar Q(\phi_2)$; the sum at $\phi$ is at most twice the sum of the
+values at $\phi_1$ and $\phi_2$.
+\end{proof}
+
+\subsection{The reduction}
+Let $W$ be admissible with $r\ge2$ classes of size $m=N/r$, and $W_i$ the block $V_i\times V_{i+1}$. Each $W_i$ is
+a sector. For $1\le i\le r-1$ draw independently matchings $h_i\colon V_i\to V_{i+1}$ (with $V_r=V_0$) from the
+laws $\muh$ of these sectors. Let $\varphi=h_{r-1}\circ\dots\circ h_1\colon V_1\to V_0$ and
+\[
+\widetilde W(x,\varphi y)=W_0(x,y)\qquad(x\in V_0,\ y\in V_1),
+\]
+a matrix on $V_0$. If $\widetilde H$ is a Hamilton cycle of $\widetilde W$, then replacing each arc
+$x\to\varphi y$ by the path $x\to y\to h_1y\to\dots\to\varphi y$ gives a Hamilton cycle $H$ of $W$
+(Figure~\ref{fig:classes}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=0.8cm]
+\foreach \j/\lab in {0/V_0,1/V_1,2/V_2,3/V_0}{
+  \node[above] at (\j,2.3) {$\lab$};
+  \foreach \y in {0,1,2} \node[pt] (p\j\y) at (\j,\y) {};
+}
+\foreach \y/\z in {0/1,1/2,2/0} \draw[freearc,gray] (p1\y)--(p2\z);
+\foreach \y/\z in {0/0,1/2,2/1} \draw[freearc,gray] (p2\y)--(p3\z);
+\draw[lmk] (p02)--node[above]{\footnotesize$W_0$} (p12);
+\draw[lmk,dashed] (p12)--(p20); \draw[lmk,dashed] (p20)--(p30);
+\node[left] at (p02) {$x$}; \node[above right=-1pt] at (p12) {$y$}; \node[right] at (p30) {$\varphi y$};
+\node at (1.5,-0.7) {\footnotesize the arrows from $V_1$ to $V_0$ are drawn at random ($h_1$ then $h_2$)};
+\end{tikzpicture}
+\caption{For $r=3$: once $h_1,h_2$ are fixed, choosing the arc $x\to y$ amounts to jumping from $x$ to
+$\varphi y$ in $V_0$.}\label{fig:classes}
+\end{figure}
+
+\emph{The random passages are thin.} Lemma~\ref{lem:sparseenergy} with $\bar W=W=W_i$, $\alpha_{uj}=u$,
+$\beta_{uj}=j$, $c=\kappa=1$ gives, except with negligible probability,
+\begin{equation}\label{eq:thinblocks}
+\En_{h_i}(f,g)\le20\,\En_{W_i}(f,g)\qquad(1\le i\le r-1).
+\end{equation}
+
+\emph{The loops carry little energy.} The loops of $\widetilde W$ come from the arcs $(x,\varphi^{-1}x)$ of $W_0$; let
+\[
+\En_{\rm loop}(f,g)=\sum_{x\in V_0}W_0(x,\varphi^{-1}x)\,(f_x-g_{\varphi^{-1}x})^2 .
+\]
+There may be one in every row (think of $r=2$ and $W_1=W_0^{\top}$), but they have small weights. Condition on
+$h_1,\dots,h_{r-2}$, whose composition we call $\psi\colon V_1\to V_{r-1}$. Then, writing $u\in V_{r-1}$ for a row
+of the last matching and $j=h_{r-1}(u)\in V_0$, the loop at $j$ is the arc $(j,\psi^{-1}u)$. We apply
+Lemma~\ref{lem:sparseenergy} with $W=W_{r-1}$, $\bar W=W_0$, $\alpha_{uj}=j$, $\beta_{uj}=\psi^{-1}u$,
+$c_{uj}=W_0(j,\psi^{-1}u)\le n^{-a}=\kappa$; the hypothesis holds since
+$\sum_{u,j}W_{r-1}(u,j)c_{uj}(f_j-g_{\psi^{-1}u})^2\le\max W_{r-1}\cdot\En_{W_0}(f,g)$. Hence, except with
+negligible probability,
+\begin{equation}\label{eq:loops}
+\En_{\rm loop}(f,g)\le20\,n^{-a}\,\En_{W_0}(f,g)\qquad\text{for all }f,g.
+\end{equation}
+Since $r\le n^{D}$, the event that \eqref{eq:thinblocks} and \eqref{eq:loops} hold has probability $1-o(1)$, in
+fact $1$ minus a negligible quantity. We condition on it.
+
+\emph{Restoring the degrees.} Let $W^\flat$ be $W_0$ without the loop arcs. By \eqref{eq:loops} its energy is at
+least $(1-20n^{-a})\En_{W_0}$. We look for a correction $\Delta Y$ of the weights, with
+$\abs{\Delta Y_e}\le\eta W^\flat_e$, that returns to each place $v$ the weight $\delta_v$ that it lost (a loop takes the
+same weight from its row and from its column). Orienting a flow from the side of the rows to the side of the
+columns, this is a flow problem with symmetric capacities $\eta W^\flat$ and prescribed divergence
+$\sigma\delta$, where $\sigma=\pm1$ is the side, and $\sum_v\sigma_v\delta_v=0$. By the max-flow min-cut
+theorem~\cite{FF56}, applied after joining a source to the places with positive divergence and a
+sink to the others, a solution exists if for every set $S$ of places
+$\abs{\sum_{v\in S}\sigma_v\delta_v}\le\eta\,W^\flat(\partial S)$. A loop with both ends in $S$ does not contribute to
+the left side, so
+\[
+\Bigl\lvert\sum_{v\in S}\sigma_v\delta_v\Bigr\rvert\le\En_{\rm loop}(\1_S)\le20n^{-a}\,W_0(\partial S)
+\le\frac{20n^{-a}}{1-20n^{-a}}\,W^\flat(\partial S).
+\]
+We therefore get a doubly stochastic block $W'=(1+O(n^{-a}))W^\flat$, and the matrix
+$\widetilde W'(x,\varphi y)=W'(x,y)$ on $V_0$ has no loop. It is admissible at scale $n$ with one class and
+parameters $(a/2,B+1,D+1,\nloc')$, where $\nloc'$ depends only on $a$ and $\nloc$: renaming columns changes
+neither singular values nor local norms, and a relative change $o(1)$ of the entries changes them by a factor
+$1+o(1)$.
+
+\subsection{Conclusion}
+Apply Theorem~\ref{thm:approx} for one class, whose errors do not depend on the matrix, to $\widetilde W'$, and expand. Let $H$ be the
+resulting cycle, and $C_0'(\cdot)$ the thinness constant of the one-class theorem.
+
+\emph{Thinness.} The blocks $i\ge1$ are controlled by \eqref{eq:thinblocks}. For the block $0$,
+$\En_{H_0}(f,g)=\En_{\widetilde H}(f,g\circ\varphi^{-1})\le C_0'(1+o(1))\,\En_{W_0}(f,g)$.
+
+\emph{Density.} A cycle $H$ determines the $h_i$ and $\widetilde H$. Apply \eqref{eq:mdens} to the $r-1$
+matchings and \eqref{eq:approxdens} to $\widetilde H$ (the factors $(1+O(n^{-a}))^m$ coming from $W'$ are
+$e^{o(m)}$). Since $rm=N$ and the errors are uniform, $\Prob(H)\le e^{N+o(N)}w(H)$.
+
+\emph{Marginals.} For the blocks $i\ge1$ this is \eqref{eq:mmarg}; the conditioning adds a negligible error. An
+arc $(x,y)$ of the block $0$ belongs to $H$ if and only if $x\to\varphi y$ belongs to $\widetilde H$. If
+$\varphi y\ne x$, its conditional probability is $(1+o(1))W'(x,y)=(1+o(1))W_0(x,y)$. And $\Prob(\varphi y=x)=o(1)$:
+given $h_1,\dots,h_{r-2}$ this is $\Prob(h_{r-1}(\psi y)=x)\le(1+o(1))n^{-a}$. Hence
+$\Prob(xy\in H)=(1+o(1))W_0(x,y)$.
+
+So Theorem~\ref{thm:approx} holds for every $r$, with the constant
+$2\max\bigl(20,\,C_0'(a,B,D),\,C_0'(a/2,B+1,D+1)\bigr)$.\qed

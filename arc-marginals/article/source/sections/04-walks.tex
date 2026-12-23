@@ -1,0 +1,128 @@
+\section{Walks on a sparse block}\label{sec:walks}
+
+Throughout the construction we work with doubly stochastic blocks with a polynomial spectral gap and no dense
+spot. We collect here the four facts about them that are used: short products are small; an error in the degrees
+can be corrected; deleting a sparse set of places does not close the gap; and slowly mixing functions do not
+concentrate on small sets.
+
+\subsection{Blocks, energy, gap}
+A \emph{block} $W$ has a set of rows $I$ and a set of columns $I'$, with $\abs I=\abs{I'}$ for a doubly stochastic
+block. We regard it as a weighted bipartite graph on the \emph{places} $I\sqcup I'$, so that the tail and the head
+of an arc are different places even if they are the same vertex. For a symmetric weight $Y$ on the edges of a
+graph with weighted degrees $r_v>0$, let $P_{vu}=Y_{vu}/r_v$, let $\ip fg_r=\sum_vr_vf_vg_v$, and let
+\[
+\En_Y(f)=\sum_{\{u,v\}}Y_{uv}(f_u-f_v)^2=\ip f{(I-P)f}_r .
+\]
+The \emph{gap} of $Y$ is the largest $\lambda$ with $\En_Y(f)\ge\lambda\min_c\sum_vr_v(f_v-c)^2$. For a doubly
+stochastic block, $r\equiv1$, the walk $P$ on places is the symmetric matrix made of $W$ and $W^{\top}$, and the
+gap is $1-\sigma_2(W)$.
+
+Condition \ref{H5} will be used on many matrices derived from $W$, with slightly worse exponents. We give it a
+name.
+
+\begin{definition}
+A family of nonnegative matrices $A$ (depending on $n$, square or rectangular) is \emph{dispersed with exponents
+$(a,D)$} if each row and column has at most $n^{D}$ nonzero entries, and if for every fixed $C$, all large $n$
+and all $\abs S,\abs T\le n^{C}$ one has $\norm{A_{S,T}}\le c_{\rm d}n^{-a}$, where $c_{\rm d}$ is a constant.
+\end{definition}
+
+Taking singletons shows that the entries of a dispersed matrix are at most $c_{\rm d}n^{-a}$. A dispersed doubly
+stochastic block has more than $n^{C}$ rows for every $C$, if $n$ is large.
+
+\subsection{Short products}
+\begin{lemma}\label{lem:prod}
+Consider dispersed matrices whose row sums \emph{and} column sums are at most $1$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For fixed $j$ and sets $S,T$ of polynomial size, $\norm{(A_1\cdots A_j)_{S,T}}=O_j(n^{-aj})$.
+\item For every $M$ there is $J(M)$ such that every product of at least $J(M)$ factors has all its entries at
+most $n^{-M}$.
+\end{enumerate}
+The same holds if factors are transposed, composed with bijections, or have some entries erased.
+\end{lemma}
+
+\begin{proof}
+Starting from $S$, after each step only a set of polynomial size can be reached. Restrict each factor to these
+sets and multiply the norms. For (2), apply (1) with singletons to the last $J$ factors; the product of the
+factors preceding them has row sums at most $1$, so it does not increase the largest entry.
+\end{proof}
+
+\subsection{Correcting degrees}
+On a bipartite graph let $\sigma_v=\pm1$ indicate the side of $v$.
+
+\begin{lemma}\label{lem:poisson}
+Let $Y$ be a connected bipartite weighted graph with at most $\exp(O(n^{D}))$ vertices, with $r$ and $1/r$
+polynomially bounded and gap at least $n^{-B}$. Let $z$ be a function with $\sum_v\sigma_vz_v=0$, let
+$f_v=\sigma_vz_v/r_v$, and let $j\ge0$ be an integer. There is a signed change $\Delta Y$ of the weights whose
+degrees are $\sum_v\Delta Y_{uv}=z_u$, and such that on every edge $e$,
+\begin{equation}\label{eq:diffusion}
+\abs{\Delta Y_e}\le C\,Y_e\Bigl(\sum_{i<j}\norm{P^if}_\infty+n^{B+D}\norm{P^jf}_\infty\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $f$ has mean zero for the weights $r$. The lazy walk $Q=(I+P)/2$ has its spectrum in
+$[0,1-n^{-B}/2]$ on such functions. Comparing the uniform and the Euclidean norms costs a factor
+$(\sum r/\min r)^{1/2}\le\exp(O(n^{D}))$, so that there is $s=C'n^{B+D}$ with
+$\norm{Q^sh}_\infty\le\norm h_\infty/2$ for all centred $h$. As $Q$ contracts the uniform norm, the series
+\[
+g=\sum_{i<j}P^if+\tfrac12\sum_{\ell\ge0}Q^\ell P^jf
+\]
+converges, its uniform norm is at most a constant times the bracket in \eqref{eq:diffusion}, and $(I-P)g=f$
+since $I-P=2(I-Q)$. Put $\Delta Y_{uv}=\sigma_uY_{uv}(g_u-g_v)$. This is symmetric in $u,v$, and the sum over $v$
+equals $\sigma_ur_uf_u=z_u$.
+\end{proof}
+
+\subsection{Sparse deletions}
+\begin{lemma}\label{lem:loss}
+Let $Y$ have gap at least $n^{-B}$. Delete some vertices and edges, let $\eta_v$ be the fraction of its degree
+lost by a remaining vertex $v$, and set $\eta=0$ on deleted vertices. If for a fixed $j$ one has
+$\norm\eta_\infty=o(1)$ and $\norm{P^j\eta}_\infty=o(n^{-B})$, then the remaining weight has gap at least
+$(1-o(1))$ times that of $Y$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a function on the remaining vertices with mean zero for the old degrees, extended by $0$. The energy
+lost is at most $2\norm{\sqrt\eta f}_r^2$. Write $f=(I-P^j)f+P^jf$. A telescoping sum and
+$(1-x)^2\le2(1-x)$ on $[-1,1]$ give $\norm{(I-P^j)f}_r^2\le2j^2\En_Y(f)$. Jensen's inequality and reversibility
+give $\norm{\sqrt\eta\,P^jf}_r^2\le\norm{P^j\eta}_\infty\norm f_r^2$. As $\norm f_r^2\le n^{B}\En_Y(f)$, the loss
+is $o(\En_Y(f))$. On the remaining graph the degrees are smaller, so the variance is at most $\norm f_r^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:removal}
+Let $W$ be a doubly stochastic block, dispersed with exponents $(a,D)$, with at most $\exp(O(n^{D}))$ places and
+gap at least $n^{-B}$. Fix $0\le\alpha<a$, $C\ge D$ and $K$. There is $j_0=j_0(a,B,D,C,\alpha)$ with the
+following property. Remove equally many rows and columns, and some edges, and let $Y$ be the set of remaining
+places that lose an edge. Suppose that each of them loses at most $Kn^{\alpha}$ edges and that every ball of
+radius $j_0$, in the graph of the original support, contains at most $Kn^{C}$ points of $Y$. Then the remaining
+support carries a doubly stochastic weight
+\[
+W'=\bigl(1+O(n^{\alpha-a})\bigr)W
+\]
+with gap at least $(1-o(1))$ times that of $W$.
+\end{corollary}
+
+\begin{proof}
+The fraction $\eta$ of degree lost is $O(n^{\alpha-a})$ and supported on $Y$. For $j\le j_0$ the row $v$ of
+$P^j\eta$ only sees $Y\cap B(v,j)$, of size at most $Kn^{C}$, so Lemma~\ref{lem:prod} gives
+$\norm{P^j\eta}_\infty=O_j(n^{C/2-aj})$. Choose $j_0$ so that this is at most $n^{-2B-2D-5}$. By
+Lemma~\ref{lem:loss} the remaining graph has the required gap; in particular it is connected. To restore the
+degrees we apply Lemma~\ref{lem:poisson} with $z=\eta$: as many rows as columns were removed, so
+$\sum\sigma_vz_v=0$. The walk on the remaining graph is bounded by twice $P$, so its $j_0$-th power is as small
+as above. The correction has relative size $O(n^{\alpha-a})$, and a relative change $o(1)$ of the weights changes
+the gap by a factor $1+o(1)$.
+\end{proof}
+
+\subsection{Slow functions do not concentrate}\label{ssec:slow}
+Let $P$ be the walk on the places of a dispersed doubly stochastic block with gap at least $n^{-B}$. For a fixed
+$\beta>0$ let $U_\beta$ be the span of the eigenvectors of $P$ whose eigenvalue has modulus at least $\beta$
+(including $-1$). These are the \emph{slow} functions. Every $g\in U_\beta$ can be written $g=P^jv$ with
+$\norm v_2\le\beta^{-j}\norm g_2$; by Jensen's inequality and the symmetry of $P$, for every set $T$ of places,
+\begin{equation}\label{eq:smallmass}
+\sum_{x\in T}g_x^2\le\beta^{-2j}\,\norm{P^j\1_T}_\infty\,\norm g_2^2 .
+\end{equation}
+If $g$ has mean zero, then $\norm g_2^2\le n^{B}\En_P(g)$. By Lemma~\ref{lem:prod}, the factor
+$\norm{P^j\1_T}_\infty$ is smaller than any prescribed power of $n$ for $j$ large, provided that $T$ has
+polynomial size, or more generally that $T$ has at most $n^{C}$ points in every ball of radius $j$ (where $j$ is
+chosen after $C$). In particular the forms $g\mapsto g_x^2$ and $g\mapsto(g_x-g_y)^2$, on the centred part of
+$U_\beta$ normed by the energy, have negligible norm, uniformly in $x,y$. This is what makes matrix
+concentration work in this paper: a slow function is never carried by a few places.

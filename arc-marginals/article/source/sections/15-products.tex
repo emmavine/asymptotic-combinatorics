@@ -1,0 +1,142 @@
+\section{Products of many small graphs}\label{sec:products}
+
+Theorem~\ref{thm:main} reduces Hamiltonicity questions to the construction of a single doubly stochastic weight.
+For Cartesian products of many small digraphs this weight can be written down explicitly. For undirected graphs we make no claim of
+novelty for the existence criterion. What the present method adds concerns digraphs, where the
+periods of the factors enter, and the random cycle with prescribed arc probabilities.
+
+Let $F$ be a strongly connected loopless digraph. Its \emph{period} $p$ is the greatest common divisor of the
+lengths of its closed walks, and there is a \emph{class map} $h_F\colon V(F)\to\Z/p$ such that every arc increases
+$h_F$ by one. In the Cartesian product $F_1\times\dots\times F_n$ a step follows one arc in exactly one coordinate.
+Put $g=\gcd(p_1,\dots,p_n)$ and $h(x)=\sum_ih_{F_i}(x_i)\bmod g$.
+
+\begin{theorem}\label{thm:product}
+For every $b\ge2$ there is $n_0(b)$ such that the following holds for $n\ge n_0(b)$ and all strongly connected
+loopless digraphs $F_1,\dots,F_n$ with between $2$ and $b$ vertices. Their Cartesian product has a Hamilton cycle
+if and only if the $g$ fibres of $h$ have the same size. In that case there are an explicit doubly stochastic
+matrix $W$ on the arcs of the product, with all its entries on these arcs between $1/(2b^3n)$ and $2b^3/n$, and a
+random Hamilton cycle in which every arc $xy$ has probability exactly $W_{xy}$, of entropy at least
+$\Ent(W)-(1+o(1))\abs X$, where $X$ is the set of vertices of the product.
+\end{theorem}
+
+For symmetric digraphs, that is for connected graphs, the period is $2$ or $1$ according to whether the factor is
+bipartite or not, and the criterion says that the product is Hamiltonian unless all the factors are bipartite with
+colour classes of different sizes. For instance, $P_3^{n}$, where $P_3$ is the path with three vertices, has no Hamilton cycle, while the product of one
+triangle and $n-1$ copies of $P_3$ has one for large $n$. We have not surveyed the literature on the directed
+criterion and make no claim of priority for it.
+
+The condition is necessary since each step increases $h$ by one, so a cycle visits the fibres in turn. The rest of
+the section proves sufficiency. Let $X=\prod V(F_i)$, $\mathsf N=\abs X$ and $X_k=h^{-1}(k)$; we assume that
+$\abs{X_k}=\mathsf N/g$ for all $k$. Note that $g\le b$. Constants $C_b$ depend on $b$ only.
+
+\subsection{An explicit weight}
+\emph{On one factor.} Every arc of $F_i$ lies on a simple cycle. Choose one for each arc and let $Q_i$ be
+$b^{-3}$ times the sum of the indicators of these cycles. It is Eulerian (at each vertex, in-degree equals
+out-degree), at least $\beta=b^{-3}$ on every arc, and its degrees $q_i(u)=\sum_vQ_i(u,v)$ lie in $[\beta,1]$.
+
+\emph{On the product.} Let $x^{i\to v}$ be $x$ with $x_i$ replaced by $v$, and set
+\[
+Y(x,x^{i\to v})=Q_i(x_i,v)\,c_i(x),\qquad c_i(x)=\int_0^1\prod_{j\ne i}\bigl(1-t\,q_j(x_j)\bigr)\,dt .
+\]
+Since $c_i(x)$ does not depend on $x_i$, the in-degree of $Y$ at $y$ is $\sum_iq_i(y_i)c_i(y)$, the same as the
+out-degree. This common degree, $\deg_Y(x)$, is obtained by integrating a derivative:
+\[
+\deg_Y(x)=\sum_iq_i(x_i)c_i(x)=1-\varepsilon(x),\qquad\varepsilon(x)=\prod_j\bigl(1-q_j(x_j)\bigr)\le(1-\beta)^n .
+\]
+So $Y$ is Eulerian and almost stochastic, with an exponentially small defect. Moreover
+$1/n\le c_i(x)\le1/(n\beta)$, because $\beta\le q_j\le1$; hence $Y$ is between $\beta/n$ and $1/(\beta n)$ on
+every arc.
+
+\subsection{Canonical paths}
+Say that two vertices are \emph{adjacent for departures} if they have a common out-neighbour; they then lie in the
+same fibre. We join the vertices of a fibre by short paths of this graph, no vertex being used too often.
+
+\begin{lemma}\label{lem:departures}
+Let $K$ be a set of at least two coordinates, and let $x,z$ agree outside $K$ and satisfy
+$\sum_{i\in K}\bigl(h_{F_i}(z_i)-h_{F_i}(x_i)\bigr)\equiv0$ modulo $\gcd_{i\in K}p_i$. Then $x$ and $z$ are joined
+in the departure graph by a path which only changes coordinates of $K$.
+\end{lemma}
+
+\begin{proof}
+In a strongly connected digraph of period $p$, there are walks from $a$ to $b$ of every large enough length
+$\equiv h_F(b)-h_F(a)\pmod p$: the lengths of closed walks at a point form a semigroup with greatest common divisor
+$p$, so it contains all large multiples of $p$. By B\'ezout's theorem, and after adding suitable multiples of
+$\prod_{i\in K}p_i$, there are integers $m_i$, $i\in K$, with $\sum m_i=0$, with
+$m_i\equiv h_{F_i}(z_i)-h_{F_i}(x_i)\pmod{p_i}$, and with all $\abs{m_i}$ large. So there is a walk of length $m_i$
+from $x_i$ to $z_i$ if $m_i>0$, and of length $-m_i$ from $z_i$ to $x_i$ if $m_i<0$.
+
+We prove by induction on $\sum\abs{m_i}$ the following statement: if $\sum_{i\in K}m_i=0$, the vertices agree
+outside $K$, and for each $i$ there is a walk of length $\abs{m_i}$, from $x_i$ to $z_i$ if $m_i\ge0$ and from
+$z_i$ to $x_i$ if $m_i<0$, then $x$ and $z$ are joined as stated. If $\sum\abs{m_i}=0$ then $x=z$. Otherwise pick
+$m_i>0>m_j$, let $x_i\to v$ be the first step of the walk of the coordinate $i$, and $w\to x_j$ the last step of
+that of $j$. Let $x'$ be $x$ with $x_i,x_j$ replaced by $v,w$. Then $x$ with $x_i$ replaced by $v$ is an
+out-neighbour of both $x$ and $x'$. For $x'$, the integers $m_i-1$, $m_j+1$ and the shortened walks satisfy the
+hypotheses.
+\end{proof}
+
+Take a \emph{reserve} $K_0$ of at most $b+2$ coordinates containing the first two and one coordinate of each value of
+the period; every set $K\supset K_0$ has $\gcd_{i\in K}p_i=g$. Let $x,y\in X_k$. For $0\le t\le n$ let $z^{t}$
+coincide with $y$ on the coordinates $j\le t$ outside $K_0$ and with $x$ on the coordinates $j>t$ outside $K_0$, its
+coordinates in $K_0$ being chosen by a fixed rule so that $z^t\in X_k$. Consecutive points of the sequence
+$x,z^0,z^1,\dots,z^n,y$ differ only on $K_0$ and at most one further coordinate, that is, on a set of at most $b+3$
+coordinates containing $K_0$. Lemma~\ref{lem:departures} joins them by a path changing only these coordinates, which
+we may take simple, hence of length at most $b^{b+3}$. The concatenation is the canonical path from $x$ to $y$; it
+has length $O_b(n)$.
+
+Number the portions of the path by $t=0,\dots,n+1$, the two extreme ones being $x\to z^0$ and $z^n\to y$. A
+given vertex $v$ lies on the $t$-th portion of the path from $x$ to $y$ for at most $C_b\mathsf N$ pairs
+$(x,y)$. Indeed, outside the active coordinates $K$, the vertex $v$ displays $y_j$ for $j<t$ and $x_j$ for $j>t$;
+what remains to be chosen are the other letters $x_j$ ($j<t$) and $y_j$ ($j>t$), at most $\mathsf N$
+possibilities, and the coordinates of $x$ and $y$ in $K$, at most $b^{2(b+3)}$. Summing over $t$, \emph{each vertex
+lies on at most $C_bn\mathsf N$ canonical paths}.
+
+\subsection{Restoring the degrees}
+We now add to $Y$ a small signed weight $\Delta Y$, supported on the arcs, so that the block from $X_k$ to $X_{k+1}$
+has all its row and column sums equal to $1$. The row $x\in X_k$ misses $\varepsilon(x)$, and so does the column
+$y\in X_{k+1}$. The two totals are equal: summing $\deg_Y=1-\varepsilon$ over $X_k$ and over $X_{k+1}$ gives in both cases the
+total weight of the block, and $\abs{X_k}=\abs{X_{k+1}}$. Call this total defect $S_k$ and let
+\[
+\gamma(x,y)=\frac{\varepsilon(x)+\varepsilon(y)-S_k/\abs{X_k}}{\abs{X_k}}\qquad(x\in X_k,\ y\in X_{k+1}).
+\]
+Its row sums are $\varepsilon(x)$ and its column sums are $\varepsilon(y)$. It remains to transport the amount $\gamma(x,y)$ from
+the row $x$ to the column $y$ along arcs. Let $\pi y\in X_k$ be obtained from $y$ by moving its first coordinate to
+a fixed in-neighbour, and let $x=v_0,v_1,\dots,v_m=\pi y$ be the canonical path, $c_l$ being a common out-neighbour
+of $v_l$ and $v_{l+1}$. Add $\gamma(x,y)$ on the arcs $(v_l,c_l)$, subtract it on the arcs $(v_{l+1},c_l)$, and add
+it on the arc $(\pi y,y)$. All intermediate row and column sums cancel, so this changes the row $x$ and the column
+$y$ by $\gamma(x,y)$ and nothing else. Let $\Delta Y$ be the total of these changes over all pairs.
+
+Since $\abs{\gamma}\le2(1-\beta)^n/\abs{X_k}$, the map $\pi$ is at most $b$-to-one, and each vertex lies on at most
+$C_bn\mathsf N$ paths, we get $\abs{\Delta Y(v,c)}\le C_bn(1-\beta)^n$ on every arc. This is negligible compared with
+$Y\ge\beta/n$. Hence $W=Y+\Delta Y$ is doubly stochastic, zero off the arcs, and between $\beta/(2n)$ and
+$2/(\beta n)$ on the arcs, for $n$ large.
+
+\subsection{Admissibility}
+We check that $W$, with the classes $X_0,\dots,X_{g-1}$, is admissible at scale $n$ with $a=1/4$, $B=4$, $D=2$ and
+a function $\nloc$ depending only on $b$. For $n$ large, \ref{H1} holds since $\log\mathsf N\le n\log b\le n^2$, \ref{H2} since $g\le b$, and \ref{H4}
+since $W\ge\beta/(2n)\ge n^{-2}$ on the arcs.
+
+\emph{Gap.} Let $f$ be a function on $X_k$ and $f'$ on $X_{k+1}$, let
+$E(z)=\sum_cW_{zc}(f_z-f'_c)^2$, and $E=\sum_{z\in X_k}E(z)$. If $z,z'$ have a common out-neighbour $c$, then
+$\abs{f_z-f_{z'}}\le\abs{f_z-f'_c}+\abs{f_{z'}-f'_c}\le\sqrt{2n/\beta}\,(\sqrt{E(z)}+\sqrt{E(z')})$. Summing along a
+canonical path and using the Cauchy--Schwarz inequality,
+$(f_u-f_{u'})^2\le C_bn^2\sum_{z}E(z)$, the sum over the points of the path. Now
+$\sum_{u\in X_k}(f_u-\bar f)^2=\frac1{2\abs{X_k}}\sum_{u,u'}(f_u-f_{u'})^2$, each point lies on at most
+$C_bn\mathsf N$ paths, and $\mathsf N/\abs{X_k}=g\le b$. Hence $\sum_{X_k}(f-\bar f)^2\le C_bn^3E$. On the other side,
+$\sum_{c\in X_{k+1}}(f'_c-\bar f)^2=\sum_{z,c}W_{zc}(f'_c-\bar f)^2\le2E+2\sum_{X_k}(f-\bar f)^2$. So the block has
+gap at least $n^{-4}$ for $n$ large.
+
+\emph{Local norm.} Join two vertices of $X$ when they differ in exactly one coordinate. Every set $T$ of $m\ge1$
+vertices contains one with at most $(b-1)\log_2m$ neighbours in $T$. This is proved by induction on $m$: if $m>1$,
+some coordinate takes two values on $T$, and one of the corresponding layers has at most $m/2$ points; a point of
+that layer given by induction has at most $b-1$ further neighbours in $T$. The maximal degree of this graph is at
+most $(b-1)n$, and it contains the support of $W$. The argument of Lemma~\ref{lem:cube} then gives, for
+$\abs S,\abs T\le n^{C}$,
+\[
+\norm{W_{S,T}}\le C_b\,\frac1n\sqrt{n\log(2n^{C})}\le n^{-1/4}
+\]
+when $n$ is large in terms of $C$ and $b$.
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:product}]
+By Theorem~\ref{thm:main}, for $n$ large in terms of $b$ there is a law on the Hamilton cycles of $W$ with arc
+marginals $W$ and entropy at least $\Ent(W)-(1+o(1))\abs X$. The bounds on the entries of $W$ were proved above.
+\end{proof}

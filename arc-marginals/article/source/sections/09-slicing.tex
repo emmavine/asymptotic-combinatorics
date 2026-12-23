@@ -1,0 +1,121 @@
+\section{Cutting into levels without losing the gap}\label{sec:slicing}
+
+We now choose at random, group by group, which places are active in each of $k$ copies of a block, and we want
+every copy to carry a doubly stochastic weight whose gap is still of order $n^{-B}$. Controlling the degrees is
+not enough: the gap may be much smaller than their fluctuations, and a crude comparison would lose it. The way
+out is \S\ref{ssec:slow}: slow functions do not concentrate on small sets, so their energy is a sum of very many
+tiny independent terms.
+
+\subsection{Statement}
+Let $W$ be a doubly stochastic block, dispersed with exponents $(a,D)$, with gap at least $n^{-B}/2$, whose
+number of places is superpolynomial and at most $\exp(O(n^{D}))$. The places are divided into groups of size at
+most $(\log n)^{C}$ \emph{containing no edge of $W$}. Each group carries an independent variable, with a finite
+law, which decides which of its places are active in each of the $k$ copies, where $k$ is a constant. We assume
+that in each copy every place is active with the same constant probability $p>0$, and that in every outcome the
+number of active rows equals the number of active columns. Let $N_{\rm pl}$ be the total number of places of the
+$k$ copies.
+
+\begin{theorem}\label{thm:slicing}
+There is a law of the variables, every outcome of which is such that, in every copy, the active support carries a
+doubly stochastic weight
+\[
+W'_{xy}=(1+O(n^{-a/4}))\,W_{xy}/p\qquad(x,y\text{ active}),
+\]
+with gap at least $c_pn^{-B}$, where $c_p>0$ depends only on $p$. This law has density at most
+$\exp(o(N_{\rm pl}))$ with respect to the product law, and on any fixed family of $n^{O(1)}$ variables it is at
+negligible total variation distance from the product law.
+\end{theorem}
+
+The plan is as follows. A few local tests are imposed on the variables, and they are satisfied by the procedure of
+\S\ref{ssec:tests}. A global property of the energies, which holds except with negligible probability, then gives
+the gap. Finally the degrees are restored by a flow along edges whose weights do not depend on the variables that created the error. We argue one copy at a
+time; $\xi_x$ is the indicator that the place $x$ is active, $S$ is the active set and $P$ the walk of $W$.
+
+\subsection{Energies of slow functions}
+First we require
+\begin{equation}\label{eq:activedeg}
+(P\xi)_x=p+O(n^{-a/4})\qquad\text{for every place }x .
+\end{equation}
+This is a sum of independent contributions of the groups, each at most $n^{-a}(\log n)^{C}$ up to a constant,
+whose bounds add up to $1$; by Hoeffding's inequality~\cite{Hoe63} it fails with probability at most
+$\exp(-n^{a/3})$.
+
+Let $U=U_{p/4}$. For $g\in U$ let $Q(g)=\En_P(g)$,
+\[
+Q_S(g)=\sum_{\{x,y\}}P_{xy}\xi_x\xi_y(g_x-g_y)^2,\qquad \mathrm{cr}_x(g)=\sum_yP_{xy}(\xi_y-p)(g_x-g_y).
+\]
+
+\begin{lemma}\label{lem:activeenergy}
+For the initial draw, and still after the repairs performed for the tests, except with negligible probability,
+for every $g\in U$,
+\begin{equation}\label{eq:activeenergy}
+Q_S(g)=(p^2+o(1))\,Q(g),\qquad\sum_x\mathrm{cr}_x(g)^2=o(Q(g)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both forms ignore constants; we norm the centred part of $U$ by $Q^{1/2}$. \emph{Initial draw.} We have
+$\E Q_S=p^2Q$ because the two ends of an edge lie in different groups. For $\mathrm{cr}_x$, centred in each group,
+Cauchy--Schwarz inside each group gives $\E \mathrm{cr}_x(g)^2\le n^{-a}(\log n)^{C}\sum_yP_{xy}(g_x-g_y)^2$, up to a
+constant, hence $\sum_x\E \mathrm{cr}_x^2=o(Q)$. The terms of $Q_S$ are dominated by those of $Q$, and $\mathrm{cr}_x^2$ by
+$\sum_yP_{xy}(g_x-g_y)^2$, whose sum over $x$ is $2Q$. These majorants have negligible norms by
+\eqref{eq:smallmass}, so Lemma~\ref{lem:sampling} applies.
+
+\emph{After the repairs.} Let $T$ be the set of places that are redrawn, together with their neighbours up to
+distance two. Only terms touching $T$ are modified, and the sum of their majorants is at most
+$C'\sum_{x\in T}g_x^2$ since the rows of $P$ sum to $1$. Lemma~\ref{lem:spread} and then \eqref{eq:smallmass}
+make this $o(Q(g))$, uniformly.
+\end{proof}
+
+\subsection{The gap of the active graph}
+Let $f$ be supported on $S$. The orthogonal projection in $\ell^2(S)$ on the restrictions of functions of $U$
+writes $f=\xi g+w$, with $g\in U$, $w$ supported on $S$ and $w\perp U$ (because
+$\ip w{\xi v}=\ip wv$). By \eqref{eq:activedeg}, and since $\norm P\le p/4$ on $U^{\perp}$,
+\[
+Q_S(w)=\sum_{x\in S}(P\xi)_xw_x^2-\ip w{Pw}\ge(p/2)\norm w_2^2 .
+\]
+The cross term in $Q_S(g+w)$ is $\ip w{p(I-P)g+\mathrm{cr}(g)}=\ip w{\mathrm{cr}(g)}$ because $(I-P)g\in U$; by
+\eqref{eq:activeenergy} it is $o(1)\norm w_2Q(g)^{1/2}$. Hence $Q_S(f)\ge c_p\bigl(Q(g)+\norm w_2^2\bigr)$. The
+variance of $f$ on $S$, for the induced degrees $(P\xi)_x\le2p$, is at most
+$C_p(\norm{g-\bar g}_2^2+\norm w_2^2)\le C_p(n^{B}Q(g)+\norm w_2^2)$. So the active graph has gap at least
+$c_pn^{-B}$.
+
+\subsection{Restoring the degrees}
+Start from the weight $Y_{xy}=P_{xy}\xi_x\xi_y/p$. It has a small defect of degree at each active place, but the
+variables that create the defect also decide which edges are available to move it. We therefore use two colours:
+each group receives an independent uniform colour $c\in\{0,1\}$ (included in its variable), and the part of the
+defect that is due to colour $i$ is transported along edges that do not depend on those variables. Let $\sigma_x$ be the side of
+$x$. For $i=0,1$ let
+\[
+z^i_x=\sigma_x\xi_x\sum_{y:c(y)=i}P_{xy}(1-\xi_y/p),\qquad b^i_x=\sum_{y:c(y)\ne i}P_{xy}\xi_y,\qquad
+T_{xy}=\frac{P_{xy}\xi_y\1[c(y)\ne i]}{\max(b^i_x,p/4)}
+\]
+($T$ depends on $i$). On $S$ we have $z^0+z^1=\sigma\delta$, where $\delta_x=1-\sum_yY_{xy}$ is the defect. The matrix
+$T$ is dominated by $(4/p)P$, and its row at $x$ sums to $1$ if $b^i_x\ge p/4$. We add the tests
+$b^i_x\ge p/4$, $\abs{\sum_{c(y)=i}P_{xy}(1-\xi_y/p)}\le n^{-a/4}$ (same concentration as for
+\eqref{eq:activedeg}), and $\abs{(z^iT^{j_1})_v}\le n^{-q_0}$, where $q_0=B+D+6$ and $j_1$ is to be chosen.
+
+\emph{Probability that the last test fails.} For fixed $v$, the numbers $K_x=(T^{j_1})_{xv}$ have sum at most
+$(4/p)^{j_1}$, and maximum at most $n^{-q_1}$ if $j_1$ is large (Lemma~\ref{lem:prod}). Condition on all the colours and
+on the variables of the groups whose colour is not $i$. Then $T$ and $K$ are fixed, and $\sum_xz^i_xK_x$ is
+\emph{centred}: in each term the group of $y$, of colour $i$, is not that of $x$ (there is no edge inside a
+group), and $\E(1-\xi_y/p)=0$. Changing the variable of one group $A$ of colour $i$ changes the sum by at most
+$C_p\bigl(\sum_{x\in A}K_x+\sum_xK_x\sum_{y\in A}P_{xy}\bigr)$. These bounds have total $O_{p,j_1}(1)$ and maximum
+$O_p((\log n)^{C}n^{-q_1})$. The bounded differences inequality~\cite{McD89} gives a failure probability
+at most $\exp(-n^{2})$ if $q_1>2q_0+4$. So we choose $q_0$, then $q_1$, then $j_1$, and the tests are local in the
+sense of \S\ref{ssec:tests}.
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:slicing}]
+Suppose the tests are satisfied. For $0\le j<j_1$ send from $x$ to $y$ the amount $(z^iT^j)_xT_{xy}$. Only active
+edges are used and the total divergence is $z^i-z^iT^{j_1}$. As the columns of $T^j$ have bounded sums, the cost on an
+edge is $O(n^{-a/4})P_{xy}$. Add the two colours and turn the net flow into a change of degrees by multiplying it
+by $\sigma_x$: the remaining defect is $\delta'=\sigma\sum_iz^iT^{j_1}$, with $\norm{\delta'}_\infty\le2n^{-q_0}$. Since $T$
+preserves mass and the two sides of $S$ have the same size, $\sum\sigma\delta'=\sum\sigma\delta=0$.
+Lemma~\ref{lem:poisson} with $j=0$, applied to the active weight $Y$ (connected, of gap at least $c_pn^{-B}$),
+corrects $\delta'$ at a relative cost $o(n^{-a/4})$. This gives $W'$ and its gap.
+
+For the law, apply \S\ref{ssec:tests} to all the tests and then condition on \eqref{eq:activeenergy}, which fails
+with negligible probability (Lemma~\ref{lem:activeenergy}). There are at most $N_{\rm pl}n^{O(1)}$ sites and
+$\Gamma$ is subexponentially small, so \eqref{eq:statedensity} and Corollary~\ref{cor:touched} give the two
+assertions about the law.
+\end{proof}

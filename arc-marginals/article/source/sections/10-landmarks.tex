@@ -1,0 +1,278 @@
+\section{Forcing every cycle through a landmark}\label{sec:landmarks}
+
+This section and the next two live in the following setting. The \emph{pieces} are divided into $k$ levels
+$V_0,\dots,V_{k-1}$ of equal size, where $k$ is a constant; indices of levels are taken modulo $k$. Each piece
+has one \emph{exit} and one \emph{entrance}, and an arc $u\to v$ joins the exit of $u$ to the entrance of a piece
+$v$ of the next level. (In the application a piece is a vertex, or occasionally an arc contracted to one point.)
+
+A set $\mathsf R$ of arcs is imposed in advance, at most one per exit and one per entrance: the \emph{landmarks}.
+An exit or an entrance is \emph{free} if no landmark uses it. The free exits of $V_j$ and the free entrances of
+$V_{j+1}$ are equally many; we assume that they carry a weight $W^j$ which is a sector in the sense of
+Section~\ref{sec:matchings}, with the same exponents $a,B,D$ for all $j$. Choosing for each $j$ a matching of
+this sector gives a permutation of the pieces, made of the landmarks and of the matchings, which we denote by
+$h$. Let $\Pfree$ be the matrix of the walk that uses free places only: $\Pfree(u,v)=W^j_{uv}$ if the exit of
+$u\in V_j$ and the entrance of $v$ are free, and $0$ otherwise. Let $\muh$ be the product law of
+Proposition~\ref{prop:matching} on the $k$ sectors.
+
+In short, this section receives the landmarks, the weights of the free places and two sets $A$, $Z$ which are
+easy to reach (hypotheses \eqref{eq:accA}--\eqref{eq:accsup}); it returns a random matching whose density with respect to
+$\muh$ is at most $e^{o(N)}$, in which a given row is rarely changed, and without any cycle avoiding the
+landmarks.
+
+We must be able to reach landmarks from everywhere; this is expressed by two
+sets of pieces, $A$ whose exits are imposed and $Z$ whose entrances are imposed.
+
+\begin{theorem}\label{thm:landmarks}
+Let $A$ be a set of pieces with imposed exit and $Z$ a set of pieces with imposed entrance. Let $t=2\tau$ be
+even and $\chi=n^{-d}$ with $at/8>d+2$, and suppose that for constants $c,C'>0$
+\begin{align}
+(\Pfree^t\1_A)_v&\ge c\chi&&\text{if the exit of $v$ is free},\label{eq:accA}\\
+((\Pfree^{\top})^t\1_Z)_v&\ge c\chi&&\text{if the entrance of $v$ is free},\label{eq:accZ}\\
+\norm{\Pfree^j\1_A}_\infty+\norm{(\Pfree^{\top})^j\1_Z}_\infty&\le C'\chi&&(t/2\le j\le t).\label{eq:accsup}
+\end{align}
+For every $M$ there are $k_*$ and $C^{\sharp}$, depending only on $a,B,D,d,t,M$, such that, if $k\ge k_*$ and $n$ is
+large, there are actions in the sense of Lemma~\ref{lem:witness}, with supports of size $s\le n^{C^{\sharp}}$ and with
+$s\Gamma\le n^{-M}$ (so that $\Gamma\le n^{-M}$), which, applied to the law $\muh$, produce matchings such that every cycle of the resulting permutation meets a landmark. The constants
+$c,C'$ may depend on $k$.
+\end{theorem}
+
+\subsection{Two kinds of defects, and the principle of the repair}
+The sites of Lemma~\ref{lem:witness} are the free exits. Let $\Lambda=\lceil n^{b}\rceil$, with $b$ chosen at the
+end. We forbid: \textup{(i)} a cycle without landmark of length at most $\Lambda$; \textup{(ii)} a path of
+$\Lambda$ arcs without landmark through $\Lambda+1$ distinct pieces. If neither occurs then every cycle meets a
+landmark, since a longer cycle without landmark contains a path as in (ii).
+
+In an unsatisfactory state a fixed rule chooses a defect, and its index (its first exit), \emph{before} the
+random choices. An action changes the matching along moves taken in distinct sectors; its support is the set of
+exits of the defect together with the sets $U(C)$ of Theorem~\ref{thm:moves}(1). It stays applicable to every
+state that agrees on this support with the initial one. By reversibility, in the sum defining $\Gamma$ the
+product of the weights $K$ times the ratio of the measures becomes the product of the weights of the
+\emph{reverse} moves in the final state $y$. So to bound $\Gamma$ we have to \emph{reconstruct} the action
+backwards: given $y$, the landmarks, a site $x$ of the support and a small amount of recorded data, we recover
+the old links by summing over the reverse moves.
+
+It is useful to see where the smallness comes from. Suppose we want to recover old arcs $u_0\to u_1\to\dots\to
+u_m$, each of which was destroyed by a move through its source. Starting from $u_0$, the reverse move through
+$u_0$ determines $u_1$, the reverse move through $u_1$ determines $u_2$, and so on. By \eqref{eq:movemass} the
+total weight of these choices is at most $C_2^m$: harmless, but not small. If on the contrary \emph{both} $u_0$
+and $u_m$ are known, the total weight is at most $C_2^m$ times an entry of a product of $m$ walk matrices, which
+by Lemma~\ref{lem:prod} is at most $C_2^mn^{-p}$ for $m\ge r_0(p)$. A chain whose two ends can be read off from
+$y$ costs almost nothing.
+
+Two remarks on the use of Lemma~\ref{lem:witness}. An action need not remove the defect that triggered it: the
+procedure simply continues while some defect is present. And the choice of the moves may depend on the whole
+current state, for instance through the exceptional sets $E_h(S)$, which are not determined by the support; this
+is harmless because the lemma only requires $p_\alpha$ to be an upper bound for the probability of each action.
+
+\subsection{Short cycles}
+A forbidden cycle of length $\lambda\le\Lambda$ advances by one level at each arc, so $\lambda\ge k$. In each
+level let $S$ be the set of its exits on the cycle and $E=E(S)$ as in Theorem~\ref{thm:moves}(3). For
+$u\in S\setminus E$, summing that statement over $r\notin S\cup E$ gives a weight at least $c_0=c/2$, with $c$ the constant of that theorem,
+of moves through $u$ which avoid the other exits of the cycle. Since $\abs E=o(\abs S)$ in each level and $k$ is
+constant, one can find $k$ \emph{consecutive} arcs of the cycle whose sources are all non-exceptional; they lie
+at $k$ different levels. We draw in each of these levels such a move, proportionally to $K$, and apply them. Thus
+the probability of one action is at most $p_\alpha=c_0^{-k}\prod K_h(C)$.
+
+\emph{Reconstruction.} The $k$ changed arcs form a chain, and all other arcs of the cycle are unchanged in $y$.
+Let $x$ be a site of the support.
+\begin{itemize}
+\item If $x$ is an exit of the cycle outside the changed chain, record $\lambda$ and the position of $x$ in the
+unchanged portion ($\le\Lambda^2$ possibilities). This portion can be read in $y$ in both directions, so both
+ends of the changed chain are known.
+\item If $x\in U(C)$ for one of the moves, record $\lambda$ and the rank of $C$. The reverse of $C$ costs at most
+$n^{C_1}C_2$ to choose, by Theorem~\ref{thm:moves}(1) and \eqref{eq:movemass}, and there are at most $2L$ choices
+for the exit at which it was attached to the cycle. The reverse move then restores the arc at that exit. This
+cuts the chain in two parts. Traverse first the shorter one from its known end (a cost of at most $C_2$ per arc,
+since rows and columns of the walks sum to $1$). The unchanged portion of the cycle joins the point reached to the
+other end of the longer part, which contains at least $(k-1)/2$ arcs and therefore has both ends known. (When $\lambda=k$ the unchanged portion is empty and the two points to be
+joined coincide.)
+\end{itemize}
+In both cases the action is determined, and for $(k-1)/2\ge r_0(p)$,
+\begin{equation}\label{eq:gamcyc}
+\Gamma_{\rm cyc}\le C_k\,(\Lambda^2+\Lambda n^{C_1}L)\,n^{-p}.
+\end{equation}
+
+\subsection{Long paths: windows}
+Let $u_0\to u_1\to\dots\to u_\Lambda$ be a forbidden path. A \emph{window} is the portion from $u_i$ to
+$u_{i+2t}$. We wish to replace its first and last arcs by two paths of $t$ free arcs each,
+\begin{equation}\label{eq:cut}
+u_i\to\dots\to a\in A,\qquad Z\ni z\to\dots\to u_{i+2t},
+\end{equation}
+while keeping the $2t-2$ arcs from $u_{i+1}$ to $u_{i+2t-1}$. After this the path is cut by landmarks. If
+$k\ge2t$, the $2t$ new arcs leave from distinct levels, so they can be imposed independently, one move for each
+(Figure~\ref{fig:window}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2cm,y=1.35cm,font=\small]
+\node[pt,label=above:$u_i$] (u0) at (0,1) {};
+\node[pt,label=below:$u_{i+1}$] (u1) at (1,0) {};
+\node[pt,label=below:$u_{i+2}$] (u2) at (2.5,0) {};
+\node[pt,label=below:$u_{i+3}$] (u3) at (4,0) {};
+\node[pt,label=above:$u_{i+4}$] (u4) at (5,1) {};
+\node[pt,label=above:$w_1$] (w) at (1,1) {};
+\node[pt,label=below:{$a\in A$}] (a) at (2,1) {};
+\node[pt,label=below:{$z\in Z$}] (z) at (3,1) {};
+\node[pt,label=above:$v_1$] (v) at (4,1) {};
+\draw[gone] (u0)--(u1); \draw[gone] (u3)--(u4);
+\draw[freearc] (u1)--(u2); \draw[freearc] (u2)--(u3);
+\draw[new] (u0)--node[above]{$C_1$}(w);
+\draw[new] (w)--node[above]{$C_2$}(a);
+\draw[new] (z)--node[above]{$C_3$}(v);
+\draw[new] (v)--node[above]{$C_4$}(u4);
+\draw[lmk] (a)--(2,1.9); \draw[lmk] (3,1.9)--(z);
+\node[blue!65!black] at (2.5,1.9) {landmarks};
+\end{tikzpicture}
+\caption{A window with $t=2$. The dashed arcs disappear; the four thick arcs are created, each by one
+move. Each move other than a loop changes a whole cycle of at least $L$ arcs; only the arc that matters is drawn.}\label{fig:window}
+\end{figure}
+
+\emph{Which windows can be used.} In each level let $S$ be the set of exits among $u_0,\dots,u_{\Lambda-1}$ that
+belong to it, and $E=E(S)$. Discard the $o(\Lambda)$ windows for which $u_i$ or $u_{i+2t-1}$ lies in some $E$. Let
+$\mathcal F$ be the set consisting of the pieces of the path, the pieces whose exit lies in some $E$, and the pieces whose
+entrance is $h(u)$ for some $u$ in some $E$; then $\abs{\mathcal F}=O(\Lambda)$. We require the new paths \eqref{eq:cut} to
+avoid $\mathcal F$, except at their starting point on the path $u_0,\dots,u_\Lambda$. For a set $U$ of $O(\Lambda)$
+starting points, the mass of walks of $t$ steps from $U$ to $A$ which are in $\mathcal F$ at time $j\in[1,t]$ is at most
+\[
+\sqrt{\abs U}\;\norm{(\Pfree^j)_{U,\mathcal F}}\;\norm{(\Pfree^{t-j}\1_A)|_{\mathcal F}}_2 .
+\]
+The middle factor is $O(n^{-aj})$ by Lemma~\ref{lem:prod}. The last one is $O(\chi\sqrt\Lambda)$ if $j\le t/2$,
+by \eqref{eq:accsup}, and $O(\sqrt\Lambda)$ otherwise. Since $at/8>d+2$, the sum over $j$ is $o(\Lambda\chi)$. The
+same holds backwards towards $Z$. By \eqref{eq:accA} and \eqref{eq:accZ}, for all windows but $o(\Lambda)$ of them
+both masses of paths avoiding $\mathcal F$ are therefore at least $c\chi/2$.
+
+\emph{The moves.} To create the arc from the exit $u$ to the entrance $h(r)$ we take a move containing $u\to r$,
+where $R_{ur}=W^j_{u,h(r)}$. Avoiding $\mathcal F$ guarantees that $u,r\notin E$, and that neither $u$ nor $r$ belongs to
+$S$, with two exceptions that are wanted: $u=u_i$ for the first arc of the first path, and $r=u_{i+2t-1}$ for the
+last arc of the second. So Theorem~\ref{thm:moves}(3) gives moves avoiding the other exits of the path, of total
+weight at least $cR_{ur}$ (the loop if $u=r$: nothing to do). A set of $2t$ moves determines the two paths (follow
+them in the new permutation), so the total weight of the admissible sets of moves is at least $c_1\chi^2$, without
+double counting.
+
+\subsection{Why three windows}
+An action costs about $\chi^{-2}$ per window, a large but fixed power of $n$, and the window itself is chosen
+among about $\Lambda$ possibilities. In the reconstruction we shall have to record the position of one window in
+the path, about $\Lambda$ possibilities, and the support has size about $\Lambda$. With one window, the product
+$s\Gamma$ required by Lemma~\ref{lem:witness} would be of order $\chi^{-2}\Lambda$; with three independent
+windows, \emph{of which only one position needs to be recorded}, it is of order $\chi^{-6}\Lambda^{-1}$, which is
+small when $\Lambda$ is a large enough power of $n$. The other two windows are found by following $y$ from
+landmark to landmark.
+
+We therefore take three slices of the path of length at least $\Lambda/10$, at distance at least $\Lambda/10$ from
+each other, and prescribe in each the residue modulo $k$ of the starting level, so that the three intervals of
+$2t$ levels are disjoint modulo $k$ (possible if $k\ge6t$). There remain $\Omega_k(\Lambda)$ usable windows with
+the right residue in each slice. We draw one uniformly in each, and then for each a set of moves proportionally to
+$\prod K$. The three sets act in different sectors, so the six new paths exist simultaneously and the other arcs of
+the path are unchanged. Thus
+\begin{equation}\label{eq:probaseg}
+p_\alpha=C_k\,\Lambda^{-3}\chi^{-6}\prod K_h(C).
+\end{equation}
+
+\subsection{Reconstruction of a long path}
+We know $y$, the landmarks and the site $x$. We record only the following: in which of the cases below $x$ is, its
+position or the role of its move, which of the three windows is met first, and the position of the left window in
+the path. Everything else is read in $y$ or summed with the weights of the reverse moves. The sums rest on one
+elementary observation.
+
+\begin{lemma}\label{lem:reverse}
+Let $y=h^{C}$ be obtained by a move $C$ in one sector with weight matrix $W$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $u\in C$ and let $p$ be its predecessor on $C$. Then $h(u)=y(p)$, and $u\to p$ is a step of $\bar C$. So
+choosing the reverse move through $u$ chooses the old target of $u$, and the moves giving a prescribed target
+$h(u)$ have total weight $(\theta+o(1))W_{u,h(u)}$.
+\item Let $v=h(s)$ with $s\in C$, and $r=y^{-1}(v)$. Then $r$ lies on $C$ and $s$ is its predecessor on $\bar C$. So
+choosing the reverse move through $r$ chooses the old source of $v$, and the moves giving a prescribed source $s$
+have total weight $(\theta+o(1))W_{s,v}$.
+\end{enumerate}
+In both cases the total weight over all reverse moves through the known row is $\theta+o(1)$.
+\end{lemma}
+
+\begin{proof}
+In $y$ each row of $C$ holds the column of its successor on $C$. Hence $p$ holds $h(u)$, which is (i), and the row
+holding $h(s)$ is the predecessor of $s$ on $C$, which is (ii). The weights are given by \eqref{eq:movemass},
+applied in $y$: $R_y(u,p)=W_{u,y(p)}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.4cm,y=1.1cm,font=\small]
+\foreach \i/\n in {0/p,1/u,2/s}{
+ \node[pt,label=above:$\n$] (t\i) at (\i,1) {};
+ \node[pt] (b\i) at (\i,0) {};}
+\node[below] at (b0) {$h(p)$}; \node[below] at (b1) {$h(u)$}; \node[below] at (b2) {$h(s)$};
+\foreach \i in {0,1,2} \draw[gone] (t\i)--(b\i);
+\draw[new] (t0)--(b1); \draw[new] (t1)--(b2); \draw[new] (t2)--(b0);
+\end{tikzpicture}
+\caption{A move along $C=(p,u,s)$: the matching $h$ (dashed) becomes $y=h^{C}$ (solid). From $u$ one recovers
+$h(u)$ by guessing $p$; from the column $h(s)$ one reads $u=y^{-1}(h(s))$ and recovers $s$ by guessing the
+move.}\label{fig:reverse}
+\end{figure}
+
+In pieces: knowing a piece $u_i$ whose arc was changed, part (i) gives $u_{i+1}$ at cost at most $C_2$; knowing
+$u_{i+1}$, part (ii) gives $u_i$.
+
+Figure~\ref{fig:reading} shows the order of the reading, and Table~\ref{tab:data} what has to be recorded.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[freearc] (0,0)--(13,0);
+\node[below] at (0,0) {$u_0$}; \node[below] at (13,0) {$u_\Lambda$};
+\foreach \x/\n in {2/left,6/middle,10/right}{
+ \draw[very thick] (\x,0)--(\x+1.4,0);
+ \node[below] at (\x+0.7,0) {\n};
+ \draw[new] (\x,0)--(\x+0.45,0.9); \draw[new] (\x+0.95,0.9)--(\x+1.4,0);
+}
+\draw[->,dashed] (3.4,0.25)--node[above]{follow $y$}(5.9,0.25);
+\draw[->,dashed] (7.4,0.25)--(9.9,0.25);
+\draw[->,dashed] (1.9,0.25)--node[above]{back}(0.2,0.25);
+\end{tikzpicture}
+\caption{Reading a long path in $y$. Each window has two new paths, one ending at a landmark and one starting at a
+landmark (slanted; the landmarks themselves are not drawn). Following $y$ from the right end of a window leads to the first landmark of the next one.}
+\label{fig:reading}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+position of the site $x$ & recorded & choices & weight of reverse moves\\
+\midrule
+path, outside windows & direction of a window & $2$ & $O(1)$\\
+path, inside a window & position in the window & $2t$ & $O(1)$\\
+in $U(C)$ & role of $C$; attaching exit & $6t\cdot 2L$ & $n^{C_1}C_2$\\
+all cases & first window met; place of the left one & $3(\Lambda+1)$ & $O(1)$\\
+\bottomrule
+\end{tabular}
+\caption{Data recorded to reconstruct an action from $y$.}\label{tab:data}
+\end{table}
+
+\emph{Across a window.} From its left end $u_i$: the reverse move through $u_i$ gives $u_{i+1}$; follow the
+$2t-2$ unchanged arcs in $y$ to $u_{i+2t-1}$; the reverse move through $u_{i+2t-1}$ gives $u_{i+2t}$. From the
+right end $u_{i+2t}$ one proceeds in the same way backwards. Once both ends are known, the two new paths
+\eqref{eq:cut} are simply read in $y$, starting from $u_i$ forwards and from $u_{i+2t}$ backwards, and this gives
+an exit on each of the remaining moves, which are thereby chosen at cost at most $C_2$ each.
+
+\emph{From a window to the next one.} From the right end of a window follow $y$ until the first landmark: the
+arcs met are unchanged arcs of the path and then the first new path of the next window, none of which is a
+landmark. So the landmark is reached at the point $a$ of that window, and going back $t$ steps gives its left end.
+Reading backwards gives in the same way the previous window.
+
+\emph{Where to start.} If $x$ is an exit of the path outside the windows, we record the direction of a window; we
+follow $y$ to the first landmark and go back $t$ steps as above. If $x$ is one of the $2t-2$ unchanged exits inside
+a window, we record its position, walk back to $u_{i+1}$, and then choose the reverse move at the preceding exit,
+which gives $u_i$. If $x\in U(C)$, we record the role of $C$ among the $6t$ moves, choose its reverse (cost at most
+$n^{C_1}C_2$) and the exit where it was attached (at most $2L$ choices); since we know the rank of that exit in its
+new path, we walk in $y$ to the corresponding end of the window. After this we know which window we hold; we use the
+recorded position of the left window ($\le\Lambda+1$ choices) to recover the ends of the path. Each move is counted
+once. With \eqref{eq:probaseg},
+\begin{equation}\label{eq:gamseg}
+\Gamma_{\rm path}\le C'_k\,\Lambda^{-2}\chi^{-6}\,(1+n^{C_1}L).
+\end{equation}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:landmarks}]
+The constants $C_1$ and the exponent of $L$ depend only on $a,B,D$. Choose
+$b>6d+2C_1+2B+2D+M+30$, then $p>4b+4C_1+2B+2D+M+30$, and then $k_*$ such that $k\ge6t$ and $(k-1)/2\ge r_0(p)$.
+The supports have size $s=O_k(\Lambda+n^{C_1})=O_k(\Lambda)$, and \eqref{eq:gamcyc}, \eqref{eq:gamseg} give
+$s(\Gamma_{\rm cyc}+\Gamma_{\rm path})=o(n^{-M})$. Lemma~\ref{lem:witness} applies.
+\end{proof}

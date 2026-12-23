@@ -1,0 +1,213 @@
+\section{The network of landmarks and the single cycle}\label{sec:network}
+
+This is the only step where the pieces are assembled. We stay in the setting of Section~\ref{sec:landmarks}, and
+we now have to choose the landmarks.
+
+\subsection{Statement}
+A \emph{level system} with exponents $(a,B,D)$ consists of the following: a constant number $k$ of levels
+$V_0,\dots,V_{k-1}$ of pieces, each of size $\ell$, with $\log(k\ell)\le n^{D}$; for each $j$ a doubly stochastic
+block $P_j$ from $V_j$ to $V_{j+1}$, dispersed with exponents $(a,D)$ and with gap at least $n^{-B}$; and a graph
+$\mathbb G$ on the pieces, of degree at most $n^{D}$, which contains every arc of the support of the $P_j$. We
+write $P$ for the walk on pieces made of the $P_j$. Note that $\ell$ exceeds every power of $n$.
+
+\begin{theorem}\label{thm:system}
+Given $a,B,D$, a precision $M$ and a radius $\rho_0$, there are $k_0$ and $C^{\sharp}$ such that for every constant $k\ge k_0$, every
+level system with $k$ levels and all large $n$ the following holds.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item There is a random set of landmarks $\mathsf R$, arcs of $P$, such that the set $D_*$ of pieces that it
+touches satisfies $\abs{D_*}\le k\ell n^{-M}$, has $O(1)$ points in every ball of radius $\rho_0$ of $\mathbb G$,
+and $\Prob(x\in D_*)\le n^{-M}$ for every piece $x$.
+\item On the free places there are sector weights $\Pfree=(1+o(1))P$.
+\item The product law $\muh$ of these sectors, followed by actions with supports of size $s\le n^{C^{\sharp}}$ and with
+$s\Gamma\le n^{-M}$, produces matchings $h$.
+\item Changing only arcs that leave from exits of $\mathsf R$, one turns $\mathsf R\cup h$ into a
+\textbf{Hamilton cycle} of the pieces.
+\end{enumerate}
+\end{theorem}
+
+In short: the section receives a level system and returns a very sparse set of landmarks (point (1)), weights on the
+free places (2), and matchings which can be turned into one cycle (3, 4). The proof chooses the marks (the sets
+$A$, $Z$ of Theorem~\ref{thm:landmarks}), then short alternating cycles, then the paths that connect them, checks
+that $A$ and $Z$ remain easy to reach, and finally merges.
+
+The rest of the section is the proof. The order of the constants matters, so we fix it now.
+
+\subsection{Constants}
+Let $F=B+D+2$ and $T_0=\lceil n^{B+D+1}\rceil$. Enlarge $\rho_0$, to at least $1$, so that Corollary~\ref{cor:removal} applies when
+every ball of radius $\rho_0$ loses $O(1)$ points. Let $e_\star=4F+11$, and let $J$ be such that products of at least $J$
+steps of the walks have entries at most $n^{-e_\star-5}$. Then choose, in this order:
+\begin{itemize}
+\item the constants $J'_{\rm br},\Delta_{\rm br}$ of Lemma~\ref{lem:routing} for the radii $(\rho_0,J)$, used for
+the \emph{bridges};
+\item the constants $J'_{\rm cy},\Delta_{\rm cy}$ of the same lemma for the radii
+$\bigl(\Delta_{\rm br},\,J+J'_{\rm br}+\rho_0+2\bigr)$, used for the \emph{cycles};
+\item a separation $\Delta_{\rm mk}>2\Delta_{\rm cy}+10\,(\Delta_{\rm br}+J'_{\rm cy}+J'_{\rm br}+J+\rho_0)$;
+\item a mark density $\chi=n^{-d}$ with $d>e_\star+M+100(D+1)(\Delta_{\rm mk}+1)+30F+100$;
+\item a time $\tau>\Delta_{\rm mk}$ with $a\tau/8>d+2$ and such that products of $\tau$ steps have entries at most
+$n^{-10d-20F-10D-100}$; and $t=2\tau$;
+\item finally $k_0>10t+10\Delta_{\rm mk}$, also larger than $k_*(a/2,B+1,D+1,d,t,M)$ of Theorem~\ref{thm:landmarks}.
+\end{itemize}
+Nothing before the last line depends on $k$. Table~\ref{tab:constants} recalls where each constant serves.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+constant & used for\\
+\midrule
+$F$, $T_0$ & lengths of the bridges; mixing\\
+$\rho_0$ & balls for the removal of places\\
+$e_\star$, $J$ & smallness of $D_*$ as seen by the walk; access\\
+$J'$, $\Delta_{\rm br}$, $\Delta_{\rm cy}$ & the two routings\\
+$\Delta_{\rm mk}$, $d$ & separation and density of the marks\\
+$\tau$, $t$ & length of the access walks\\
+$k_0$ & number of levels\\
+\bottomrule
+\end{tabular}
+\caption{The constants of \S\ref{sec:network}, in the order of their choice.}\label{tab:constants}
+\end{table}
+
+\subsection{Mixing}
+The walk on pieces advances one level at each step and contracts centred vectors on a level by $1-n^{-B}$. Since
+$\ell\le\exp(n^{D})$, for $b\ge T_0$
+\begin{equation}\label{eq:fullmix}
+P^b(u,v)=(1+o(1))/\ell\qquad\text{whenever }\mathrm{level}(v)\equiv\mathrm{level}(u)+b\pmod k .
+\end{equation}
+This holds for \emph{all} pairs of pieces. Consequently, a walk of length $b\in[2T_0,2T_0+k]$ conditioned to go from $x$
+to $y$, which we call a \emph{bridge}, is dominated by the walk in the sense of Section~\ref{sec:routing}: the
+probability of a first half is that of the walk, multiplied by a ratio of two quantities
+$(1+o(1))/\ell$; similarly for the second half. The lengths are at most $n^{F}$, and the residue of $b$ modulo $k$
+is chosen according to the levels of $x$ and $y$.
+
+Let also $\check P$ be the symmetric walk of the first passage: $\check P(x,y)=P_0(x,y)=\check P(y,x)$ for $x\in V_0$, $y\in V_1$, and
+$0$ otherwise. It is bipartite, and since $T_0=\lceil n^{B+D+1}\rceil$ exceeds its mixing time,
+$\check P^{b}(z,x')=(1+o(1))/\ell$ for all $b\ge T_0$ and all $z\in V_0\cup V_1$, $x'\in V_0$ whose sides are
+compatible with the parity of $b$. Hence the walk of length $2T_0$ conditioned to go from $x\in V_0$ to $x'\in V_0$
+is also dominated by the walk. Let $\famF=\{P,P^{\top},\check P\}$.
+
+\subsection{Marks}
+Each piece is a candidate for $A$ with probability $\chi$, for $Z$ with probability $\chi$, and each piece of $V_0$
+a candidate for a third set $\mathcal C$ with probability $10k\chi$, all independently. A candidacy is retained if there is
+no other candidacy within distance $\Delta_{\rm mk}$ in $\mathbb G$ (the same piece included). So marked pieces are far
+from each other. Let $S_0=A\cup Z\cup\mathcal C$. With probability $1-o(1)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\abs A,\abs Z\le2k\ell\chi$ and $\abs{\mathcal C}\ge5k\ell\chi$;
+\item $\chi/2\le(P^j\1_A)_v\le2\chi$ and $\chi/2\le((P^{\top})^j\1_Z)_v\le2\chi$ for $\tau\le j\le t$ and all $v$;
+\item $\norm{\Phi\1_{S_0}}_\infty\le n\chi$ for every product $\Phi$ of $\tau$ matrices of $\famF$.
+\end{enumerate}
+Indeed, given a candidacy, it is retained with probability $1-o(1)$ since $n^{D(\Delta_{\rm mk}+1)}k\chi=o(1)$, so the
+expectations have the required margin. The retentions are not independent, but we can colour the candidacies with
+at most $n^{3D(\Delta_{\rm mk}+1)}$ colours so that those of one colour depend on disjoint sets of variables, and apply
+Hoeffding's inequality colour by colour: the normalised coefficients are at most $n^{-10d}$, or superpolynomially
+small for the cardinalities, so each failure has probability at most $\exp(-n^{D+2})$. We \emph{condition} on
+success; marking probabilities at most double.
+
+\subsection{The cycles}
+Pair up the points of $\mathcal C$ (one may be left over). For each pair $x,x'$ we ask for three demands of matrix $\check P$: the
+walk of length $2T_0$ from $x$ to $x'$, conditioned on these ends. Apply Lemma~\ref{lem:routing} with $S=S_0$; the
+separation of the marks gives the local bound. We get three simple paths from $x$ to $x'$,
+internally disjoint. Their lengths are no longer $2T_0$, since loops have been erased, and they need not be equal;
+but they are even because $\check P$ is bipartite. This is why three paths are drawn: two of the three lengths are congruent modulo $4$, and the union of these two
+paths is an alternating cycle of length $2s$ with $s$ \emph{even}. We keep this cycle and forget the third path. By
+(a) there are at least $2k\ell\chi$ cycles. We write such a cycle as
+\[
+L_0,R_1,L_1,R_2,\dots,L_{s-1},R_0\ (\text{and back to }L_0),\qquad L_i\in V_0,\ R_i\in V_1,
+\]
+so that $L_i\to R_i$ and $L_i\to R_{i+1}$ are arcs, indices modulo $s$. Let $S_1$ be the union of $A$, $Z$ and the cycles.
+
+\subsection{The bridges}
+We now ask for the following bridges of $P$:
+\begin{itemize}
+\item inside each cycle, from $R_i$ to $L_{i+1}$ for every $i\ne0,1$;
+\item the cycles being numbered $1,2,\dots$, from $R_0$ of each to $L_1$ of the next;
+\item from each $a\in A$ to $L_2$ of a cycle, a different cycle for each $a$;
+\item from $R_1$ of a cycle to each $z\in Z$, a different cycle for each $z$.
+\end{itemize}
+Figure~\ref{fig:network} shows how they connect everything.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=1cm,font=\small]
+\foreach \c/\x in {1/0,2/6.2,3/12.4}{
+ \node[box,minimum width=3.4cm,minimum height=1.6cm] (e\c) at (\x,0)
+  {exchanger \c\\[2pt] {\scriptsize cycle and bridges}\\ {\scriptsize $R_i\to L_{i+1}$}};
+}
+\draw[lmk] ([yshift=-3mm]e1.east)--node[below]{$R_0\to L_1$}([yshift=-3mm]e2.west);
+\draw[lmk] ([yshift=-3mm]e2.east)--node[below]{$R_0\to L_1$}([yshift=-3mm]e3.west);
+\node[pt,label=left:{$a\in A$}] (a) at (-0.9,1.9) {};
+\node[pt,label=right:{$z\in Z$}] (z) at (13.3,1.9) {};
+\draw[lmk] (a) to[bend left=10] node[above right]{$a\to L_2$} ([xshift=4mm]e2.north west);
+\draw[lmk] ([xshift=-4mm]e2.north east) to[bend left=10] node[above]{$R_1\to z$} (z);
+\end{tikzpicture}
+\caption{The network of landmarks. The exchangers are chained; each mark is attached by one bridge to some
+exchanger.}\label{fig:network}
+\end{figure}
+
+There are enough cycles, by (a). All the ends are distinct and belong to $S_1$. Apply Lemma~\ref{lem:routing} with
+$S=S_1$, and let $S_2$ be the resulting set. The landmarks $\mathsf R$ are the arcs $L_i\to R_i$ of the cycles and
+all the arcs of the bridges. There is at most one per exit and one per entrance, since the bridges have disjoint
+interiors, avoid $S_1$ and have distinct ends. The exits of $A$ and the entrances of $Z$ are imposed, while the
+entrances of $A$ and the exits of $Z$ are free. The touched set $D_*$ is contained in $S_2$.
+
+\subsection{Proof of points (1) and (2)}
+By Lemma~\ref{lem:routing}(b) for the bridges, $D_*$ has $O(1)$ points in every ball of radius $\rho_0$. Apply part
+(c) twice, starting from (c) of the marks: $\norm{\Phi\1_{D_*}}_\infty\le n^{e_\star}\chi$ for every product $\Phi$ of
+$\tau$ matrices of $\famF$. Taking $\Phi=P^{\tau}$ and summing over the rows, $\abs{D_*}\le k\ell n^{e_\star}\chi
+\le k\ell n^{-M}$. For the last assertion of (1), the marks have probability $O(k\chi)$; by
+Lemma~\ref{lem:routing}(d), each of the two routings multiplies the largest point probability by at most
+$Cn^{2F}$, the matrices of $\famF$ being substochastic in rows and columns. Hence
+$\Prob(x\in D_*)\le Ck\chi n^{4F}\le n^{-M}$.
+
+For (2), apply Corollary~\ref{cor:removal} to each passage $P_j$: the landmarks remove from it as many rows as
+columns, $O(1)$ in each ball. We get $\Pfree=(1+O(n^{-a}))P$ on the free places, with gap at least $(1-o(1))n^{-B}$. Being $(1+o(1))$ times a
+restriction of $P$, it is dispersed with exponents $(a,D)$, and the sectors have exponents $(a/2,B+1,D+1)$.
+
+\subsection{Access to the landmarks}
+We check the hypotheses \eqref{eq:accA}--\eqref{eq:accsup} of Theorem~\ref{thm:landmarks}; we treat $A$, the case
+of $Z$ being symmetric. The upper bound $\Pfree^j\1_A\le3\chi$ for $\tau\le j\le t$ follows from (b) and (2). For
+the lower bound, let $v$ have a free exit. A walk of $t$ steps of $P$ from $v$ to $A$ which avoids $D_*$ at times
+$1,\dots,t-1$ uses free places only, so $(\Pfree^t\1_A)_v$ is at least $1-o(1)$ times
+\[
+(P^t\1_A)_v-\sum_{j=1}^{t-1}\bigl(P^j[\1_{D_*}\,P^{t-j}\1_A]\bigr)_v .
+\]
+The first term is at least $\chi/2$, and we show that each of the losses is $o(\chi)$.
+
+\emph{Case $j\le\tau$.} Then $t-j\ge\tau$, so the loss is at most $2\chi\,(P^j\1_{D_*})_v$, and
+$\norm{P\1_{D_*}}_\infty=O(n^{-a})$ because $D_*$ has $O(1)$ points in balls of radius one.
+
+\emph{Case $j>\tau$ and $t-j\ge J$.} In $J$ steps a point reaches at most one mark of $A$, so
+$\norm{P^{t-j}\1_A}_\infty\le n^{-e_\star-5}$; together with $(P^j\1_{D_*})_v\le n^{e_\star}\chi$ the loss is at most
+$n^{-5}\chi$.
+
+\emph{Case $1\le t-j=m<J$.} We claim that no point $w\in D_*$ can reach a point $a\in A$ in $m$ steps. Note first
+that a cycle vertex is at distance more than $J+J'_{\rm br}+\rho_0+2$ from $a$: by Lemma~\ref{lem:routing}(b) for
+the cycle paths, being closer to $a\in S_0$ would force it to be within $J'_{\rm cy}$ steps of an end $x\in\mathcal C$, and
+then $x$ and $a$ would be closer than $\Delta_{\rm mk}$. So $w$ is not a cycle vertex, and it lies on some bridge
+$\beta$ (the points of $A$ and $Z$ are ends of bridges). Since $w$ is within distance $J$ of $a\in S_1$,
+Lemma~\ref{lem:routing}(b) says that $w$ is within $J'_{\rm br}$ steps along $\beta$ of an end $y$ of $\beta$, so
+$\dist(y,a)\le J'_{\rm br}+J$. The point $y$ is a cycle vertex, which is excluded, or a mark, which must then be
+$a$ itself. So $\beta$ is the bridge that starts at $a$, and $w$ is its $i$-th point with $0\le i<J'_{\rm br}$
+(its other end, a cycle vertex, being too far from $a$). Then $\mathrm{level}(w)=\mathrm{level}(a)+i$, and reaching
+$a$ from $w$ in $m$ steps forces $i+m\equiv0\pmod k$. This is impossible since $1\le i+m<J'_{\rm br}+J<k$.
+
+Summing the $t-1$ losses, $(\Pfree^t\1_A)_v\ge\chi/3$, which is \eqref{eq:accA}.
+
+\subsection{Exchangers and merging: proof of points (3) and (4)}
+Theorem~\ref{thm:landmarks}, with the exponents $(a/2,B+1,D+1)$, gives matchings $h$, obtained by actions with
+$\Gamma\le n^{-M}$, such that every cycle of $\mathsf R\cup h$ meets a landmark. This is (3).
+
+In $\mathsf R\cup h$, take one of the cycles of the network with its bridges $R_i\to L_{i+1}$ ($i\ne0,1$): an
+\emph{exchanger}. Its arcs $L_i\to R_i$ and bridges form two paths of the permutation, its \emph{traversals},
+which start at $L_1$ and $L_2$ and end at $R_1$ and $R_0$ respectively. Replace the arcs $L_i\to R_i$ by the arcs
+$L_i\to R_{i+1}$. Then one goes from $L_i$ to $L_{i+2}$, and since $s$ is even the traversal starting at $L_1$
+runs through the odd indices and ends at $R_0$, while that from $L_2$ ends at $R_1$. The two traversals cover the
+same pieces as before, and their destinations are exchanged (Figure~\ref{fig:exchanger}).
+
+
+Consequently, if the two traversals of an exchanger lie on different cycles of the permutation, switching it
+merges these two cycles, and leaves the others alone. Do this as long as possible; the number of cycles decreases,
+so the process ends, and then the two traversals of every exchanger lie on a common cycle. The bridge from $R_0$
+of one exchanger to $L_1$ of the next belongs to a cycle that contains a traversal of each; so all exchangers lie
+on one cycle. The bridges from $A$ end at some $L_2$ and those to $Z$ start at some $R_1$, so they lie on it too.
+Hence all landmarks lie on one cycle. Merging cycles preserves the property that every cycle meets a landmark.
+Therefore there is only one cycle, which proves (4) and Theorem~\ref{thm:system}.\qed
