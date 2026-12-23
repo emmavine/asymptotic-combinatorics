@@ -156,29 +156,14 @@ theorem numOrdered_eq_mul {n : ℕ} (hn : 0 < n) :
 
 /-! ## The statements -/
 
-lemma regCount_eq (N d : ℕ) : regCount N d = (regs N d).card := by
-  unfold regCount regs
-  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
-  congr 1
-  refine Finset.filter_congr fun G _ => forall_congr' fun v => ?_
-  rw [← SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.neighborFinset_eq_filter]
-
-/-- The stand-alone hypothesis is equivalent to the one of the project. -/
-theorem regularEnumeration_iff : RegularEnumeration ↔ RegularGraphs.LiebenauWormald := by
-  unfold RegularEnumeration RegularGraphs.LiebenauWormald
-  simp only [regCount_eq]
-  rfl
-
 theorem orderedStatement : OrderedStatement := by
-  intro h
-  have := mainTheorem_iff_tendsto.1
-    (oneFactorizations_asymptotic (regularEnumeration_iff.1 h))
+  have := mainTheorem_iff_tendsto.1 oneFactorizations_asymptotic
+  unfold OrderedStatement
   simp only [numOrdered_eq]
   exact this
 
 theorem unorderedStatement : UnorderedStatement := by
-  intro h
-  refine (orderedStatement h).congr' ?_
+  refine orderedStatement.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with n hn
   have h0 : ((2 * n - 1).factorial : ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos _).ne'
   rw [numOrdered_eq_mul hn]

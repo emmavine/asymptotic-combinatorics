@@ -1,0 +1,154 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Ribbon tilings and their entropy}
+A \emph{region} is a finite set of cells $(x,y)\in\Z^2$; it may be disconnected and may have holes. An \emph{$n$-ribbon} is a sequence of $n$ cells in which each cell after the first lies directly to the right of its predecessor or directly above it. For $n=2$ the ribbons are the dominoes. For $n>2$, ribbon tilings of general regions were first studied by Pak~\cite{Pak00}; Sheffield~\cite{She02} found an algorithm, linear in the area, which decides whether a simply connected region has such a tiling. Here we are interested in the number of tilings. Let $T_n(R)$ be the number of tilings of the region $R$ by $n$-ribbons, that is, of partitions of $R$ into $n$-ribbons (Figure~\ref{fig:tilings}). Every tiling uses $|R|/n$ ribbons, and we call
+\[
+    \frac{\log_2T_n(R)}{|R|/n}
+\]
+the \emph{entropy per tile} of $R$, in bits. How large can it be when $n$ is large? We write
+\[
+    \tau_n=\sup_{R}\frac{n\log_2T_n(R)}{|R|},\qquad
+    \mu_n=\sup_{R\text{ a rectangle}}\frac{n\log_2T_n(R)}{|R|},
+\]
+where the suprema are over nonempty regions that have at least one tiling. Both are also limits. The disjoint union of two regions shows that the maximal number of tilings with $N$ tiles is supermultiplicative in $N$, so $\tau_n$ is the limit of the maximal entropy per tile with $N$ tiles as $N\to\infty$ \cite[p.~4]{BCK25}. By a theorem of Chen and Kargin \cite[Theorem~2.2]{CK23a}, $\mu_n$ is the limit of the entropy per tile along any sequence of tileable rectangles whose two sides tend to infinity.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6.2mm,y=6.2mm,font=\small]
+% (a) one ribbon with its levels
+\begin{scope}
+\foreach \x/\y in {0/0,1/0,1/1,1/2,2/2}
+  \draw[cell] (\x-.5,\y-.5) rectangle ++(1,1);
+\draw[riba] (0,0)--(1,0)--(1,1)--(1,2)--(2,2);
+\foreach \x/\y/\l in {0/0/0,1/0/1,1/1/2,1/2/3,2/2/4}
+  \node[white,font=\scriptsize\bfseries] at (\x,\y) {\l};
+\node at (.8,-1.6) {(a)};
+\end{scope}
+% (b) a tiling of a rectangle
+\begin{scope}[xshift=30mm]
+\foreach \x in {0,...,5}\foreach \y in {0,...,3}
+  \draw[cell] (\x-.5,\y-.5) rectangle ++(1,1);
+\draw[ribc] (0,0)--(0,1)--(1,1);
+\draw[riba] (1,0)--(2,0)--(2,1);
+\draw[ribb] (0,2)--(0,3)--(1,3);
+\draw[ribc] (1,2)--(2,2)--(2,3);
+\draw[ribc] (3,0)--(4,0)--(5,0);
+\draw[riba] (3,1)--(4,1)--(4,2);
+\draw[ribb] (3,2)--(3,3)--(4,3);
+\draw[ribc] (5,1)--(5,2)--(5,3);
+\draw[densely dashed,line width=.6pt] (-.9,3.9)--(3.9,-.9) node[below right,inner sep=1pt] {level $3$};
+\node at (1.6,-1.6) {(b)};
+\end{scope}
+% (c) a tiling of a stair region
+\begin{scope}[xshift=81mm]
+\foreach \y in {0,...,5}\foreach \i in {0,1,2}
+  \draw[cell] (\y+\i-.5,\y-.5) rectangle ++(1,1);
+\draw[ribc] (0,0)--(1,0)--(1,1);
+\draw[ribb] (2,0)--(2,1)--(2,2);
+\draw[riba] (3,1)--(3,2)--(4,2);
+\draw[ribc] (3,3)--(4,3)--(5,3);
+\draw[ribb] (4,4)--(5,4)--(5,5);
+\draw[riba] (6,4)--(6,5)--(7,5);
+\node at (3,-1.6) {(c)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) A $5$-ribbon; each cell $(x,y)$ carries its level $x+y$. (b) One of the $235$ tilings of the $6\times4$ rectangle by $3$-ribbons. (c) A tiling of a stair region: six rows of $n=3$ cells, each shifted by one cell with respect to the row below. In (b) and (c) a ribbon is blue, green or orange if the level of its last cell is congruent to $0$, $1$ or $2$ modulo~$3$.}
+\label{fig:tilings}
+\end{figure}
+
+\subsection{Results}
+The numbers $\tau_n$ and $\mu_n$ are measured in bits, with $\log_2$. We write $\log$ for the natural logarithm. Finer estimates and proofs are stated in natural units, or nats, that is, for $\tau_n\log2$ and $\mu_n\log2$. Our first theorem holds for every $n$.
+
+\begin{maintheorem}\label{thm:finite}
+For every $n\ge2$,
+\begin{equation}\label{eq:finite}
+   \log_2\frac{n+1}{2}\ \le\ \mu_n\ \le\ \tau_n\ \le\ \frac{U_n}{\log2}\ <\ \log_2n-0.158,
+   \qquad U_n=-\int_0^1\log\Bigl(2\sin\frac{\pi y}{2n}\Bigr)\dif y .
+\end{equation}
+\end{maintheorem}
+
+The second one gives the asymptotic value.
+
+\begin{maintheorem}\label{thm:limit}
+As $n\to\infty$,
+\begin{equation}\label{eq:limit}
+   \tau_n-\log_2n\ \longrightarrow\ \log_2(\e/\pi)
+   \qquad\text{and}\qquad
+   \mu_n-\log_2n\ \longrightarrow\ \log_2(\e/\pi)=-0.20880\ldots
+\end{equation}
+More precisely, for every $n\ge2$,
+\begin{equation}\label{eq:explicit}
+   \log\frac{\e n}{\pi}-\frac{7}{\sqrt n}\ \le\ \mu_n\log2\ \le\ \tau_n\log2\ \le\ \log\frac{\e n}{\pi}+\frac{\pi^2}{60\,n^2}.
+\end{equation}
+\end{maintheorem}
+
+The numbers $\tau_n$ and $\mu_n$ themselves grow like $\log_2n$; only the differences converge.
+
+The last theorem improves the error in the lower bound. Its constant is absolute, and we have not computed it. The proof is longer and uses other tools; it is given in Appendix~\ref{sec:sharper}, on which nothing else in the paper depends.
+
+\begin{maintheorem}\label{thm:sharper}
+There is an absolute constant $C_0$ such that, for every $n\ge2$,
+\[
+   \mu_n\log2\ \ge\ \log\frac{\e n}{\pi}-\frac{C_0}{n}.
+\]
+\end{maintheorem}
+
+Thus a long ribbon in a large, well chosen region has on average about $\e n/\pi\approx0.865\,n$ possibilities, and rectangles are as good as any other shape up to an error $O(1/n)$ per tile. The same asymptotics hold for every class of regions that contains the rectangles, for instance the simply connected ones. In all these statements $n$ is fixed while the region grows; nothing is said about rectangles with sides comparable to $n$. Section~\ref{ss:known} explains which parts of these results were known before. \formalintro
+
+\subsection{The idea of the proof}\label{ss:idea}
+Cut the region into its \emph{levels}, the diagonals $x+y=\ell$. A ribbon has one cell on each of $n$ consecutive levels. On each level, read from left to right the names of the ribbons that cover its cells, where a ribbon is named after its last level. This gives a word. From one level to the next, the letters of one kind disappear, letters of one new kind appear, and all other letters keep their order; each of them moves by $0$ or $1$ in the coordinate $x$. A tiling is the same thing as a sequence of words that obeys these rules.
+
+\emph{Upper bound.} Between two consecutive levels, the only freedom is the set of positions of the letters that survive. The matrix which describes all possible moves of $s$ surviving letters is the $s$-th exterior power of the matrix which describes the moves of a single letter. The latter is the incidence matrix of a union of paths, whose singular values are of the form $2\cos(\pi u)$ with $0<u<\frac12$. The norm of the exterior power is the product of the $s$ largest singular values. On average a proportion $1-\frac1n$ of the letters survive, so all singular values are used except those with $\frac12-\frac1{2n}<u<\frac12$, and since $\int_0^{1/2}\log(2\cos\pi u)\,\dif u=0$, we are left with
+\[
+    U_n=-2n\int_{0}^{1/(2n)}\log(2\sin\pi t)\,\dif t\approx-\int_0^1\log\frac{\pi y}{n}\,\dif y=\log\frac{\e n}\pi .
+\]
+
+\emph{Lower bound.} The rule of motion can be stated as an interlacing condition: when the letters of one kind are replaced by new ones, the old and the new positions must alternate. We therefore construct a random sequence of words as follows. There are $n$ kinds of letters, called colours, and $m$ letters of each colour. Every letter has a hidden position on a line. At each step the $m$ points of one colour are replaced by $m$ new points which interlace with the old ones, according to the most random law that is possible for a single colour. This law is given again by singular vectors, and it has entropy $m\bigl(1-\log\pi+o(1)\bigr)$ per step when the unit of length contains one point of each colour. The $n$ colours evolve independently, and only the order of the $nm$ points is recorded in the word. Not much is lost by this: the points of the other $n-1$ colours divide the line into intervals of length about $1/(n-1)$, so that the word locates a new point with this precision. The entropy of a step is thus about $m\bigl(\log(n-1)+1-\log\pi\bigr)$, for $m$ new ribbons. This matches the upper bound.
+
+It remains to turn sequences of words into tilings. For arbitrary regions this is easy. All sequences with the same shifts of the band, a given first word and a given last word can be drawn in the same region, and there are few pairs of such words, so one region has almost as many tilings as there are sequences. For rectangles we use bands of cells that move back and forth; this is a longer construction, and it is needed for $\mu_n$ only.
+
+\subsection{What was known and what is new}\label{ss:known}
+The following was known before.
+\begin{itemize}
+\item \emph{Strips, and the upper bound.} Chen and Kargin proved that the entropy per tile of the strips, that is, of the $n\times N$ rectangles with $N\to\infty$, lies between $\frac1n\log_2(n!)$ and $\log_2n$ \cite[Theorem~2]{CK23b}. Blackburn, Chen and Kargin \cite[Theorem~1]{BCK25} proved the upper bound for all regions: $\tau_n\le\log_2n$.
+\item \emph{General regions.} For every $n$ there are regions whose entropy per tile converges to $\log_2\lceil n/2\rceil$; this is attributed in \cite[pp.~3--4]{BCK25} to a personal communication of D.~Bevan. For odd $n$, Chen and Kargin \cite[Theorem~2.6]{CK23a} had obtained the same value $\log_2(n+1)-1=\log_2\frac{n+1}2$ for the stair regions of Figure~\ref{fig:tilings}(c), when the number of rows grows. So $\tau_n\ge\log_2\lceil n/2\rceil\ge\log_2n-1$ was known for every $n$, and $\tau_n>\log_2n-1$ for odd $n$.
+\item \emph{Large rectangles.} Chen and Kargin \cite[Theorems~2.2--2.4]{CK23a} proved that $\mu_n$ is a limit, as explained above, and that
+\[
+   \log_2n-\log_2\e+\tfrac1n\bigl(\tfrac12\log_2n+\log_2\sqrt{2\pi}\bigr)\ \le\ \mu_n\ \le\ \log_2n+\log_2\e .
+\]
+\item \emph{The $n\times2n$ rectangle.} Alexandersson and Jordan \cite[Theorem~36]{AJ19} proved that its number of tilings $a(n)$ is, up to explicit factors, the Weil--Petersson volume of the moduli space of spheres with $n+3$ punctures. It therefore satisfies a recurrence found by Zograf \cite{Zog93}, quoted in \cite[Theorem~34]{AJ19}. As noted in \cite[pp.~3--4]{CK23a} and \cite[p.~3]{BCK25}, this gives the entropy per tile $\log_2n-1.1028+o(1)$ as $n\to\infty$, which is a better lower bound for $\mu_n$ than the previous one when $n$ is large. For small $n$ the numbers $a(n)$ give more: we evaluated the recurrence in exact arithmetic, and $\frac1{2n}\log_2a(n)>\log_2n-1$ for $2\le n\le21$. So for these $n$, odd or even, the inequality $\tau_n>\log_2n-1$ also follows from known results.
+\item \emph{Strips for $n\le8$.} The number of tilings of the $n\times N$ rectangle, for fixed $n$, is given by the powers of a transfer matrix, which Chen and Kargin computed for $n\le8$. They list the largest eigenvalues numerically \cite[Table~2]{CK23b}. The binary logarithms of these numbers are the entropies per tile of the strips; they are shown in the third column of Table~\ref{tab:bounds}. For $3\le n\le8$ they are larger than $\log_2\frac{n+1}2$.
+\item \emph{Dominoes.} For $n=2$ the formulas of Kasteleyn~\cite{Kas61} and of Temperley and Fisher~\cite{TF61} give $\mu_2=2\Cat/(\pi\log2)=0.8412\ldots$, where $\Cat$ is Catalan's constant; see \cite[Section~1]{CK23a}.
+\item \emph{The questions.} Chen and Kargin \cite[p.~4]{CK23a} suggested computing the limit of $\mu_n-\log_2n$. Blackburn, Chen and Kargin \cite[p.~4]{BCK25} asked for the value of $\tau_n$ for fixed $n$, and whether $\tau_n-\log_2n$ converges. About the inequalities $\log_2n-1\le\tau_n\le\log_2n$ they write: ``we conjecture that neither bound is tight''.
+\end{itemize}
+
+To our knowledge, the following is new.
+\begin{itemize}
+\item The limit $\log_2(\e/\pi)$, both for $\tau_n-\log_2n$ and for $\mu_n-\log_2n$, with the explicit error terms of Theorem~\ref{thm:limit} and the error $O(1/n)$ of Theorem~\ref{thm:sharper}. This answers the two questions about limits.
+\item The upper bound $\tau_n\le U_n/\log2$. In particular $\tau_n<\log_2n-0.158$ for every $n$.
+\item A proof, valid for every $n$, that rectangles reach the entropy per tile $\log_2\frac{n+1}2$. For large $n$ this improves the lower bounds for $\mu_n$ listed above; for $3\le n\le8$ it is weaker than the numerical values for strips. As a lower bound for $\tau_n$, it is the known one if $n$ is odd, and it is larger than $\log_2\lceil n/2\rceil$ if $n$ is even. It implies $\tau_n>\log_2n-1$ for every $n$, but by the list above this inequality is new only for even $n\ge22$.
+\end{itemize}
+The conjecture quoted above is thus true for every $n$. It is also true uniformly: $\tau_n-\log_2n$ stays away from $0$ and from $-1$, because it never takes these values and its limit is different from both. We claim no novelty for $n=2$, the case of dominoes. The value of $\tau_n$ for a fixed $n\ge3$ remains open.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rccccc}
+\toprule
+$n$ & $\log_2\frac{n+1}2$ & strips (numerical) & $U_n/\log2$ & $\log_2n$ & $\log_2(\e n/\pi)$\\
+\midrule
+$2$ & $0.5850$ & $0.6942$ & $0.8413$ & $1.0000$ & $0.7912$\\
+$3$ & $1.0000$ & $1.1586$ & $1.3983$ & $1.5850$ & $1.3762$\\
+$4$ & $1.3219$ & $1.5088$ & $1.8036$ & $2.0000$ & $1.7912$\\
+$5$ & $1.5850$ & $1.7902$ & $2.1211$ & $2.3219$ & $2.1131$\\
+$6$ & $1.8074$ & $2.0255$ & $2.3817$ & $2.5850$ & $2.3762$\\
+$7$ & $2.0000$ & $2.2277$ & $2.6026$ & $2.8074$ & $2.5986$\\
+$8$ & $2.1699$ & $2.4049$ & $2.7943$ & $3.0000$ & $2.7912$\\
+$100$ & $5.6582$ & & $6.4351$ & $6.6439$ & $6.4351$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Entropies per tile, in bits. The numbers $\mu_n$ and $\tau_n$ lie between the two bounds $\log_2\frac{n+1}2$ and $U_n/\log2$ of Theorem~\ref{thm:finite}. The third column contains the logarithms of the numerical values of \cite[Table~2]{CK23b}; they are lower bounds for $\mu_n$, up to rounding. The last column is the asymptotic value of Theorem~\ref{thm:limit}.}\label{tab:bounds}
+\end{table}
+
+\subsection{Organization}
+Section~\ref{sec:levels} describes tilings by words, and Section~\ref{sec:upper} proves the upper bounds. Section~\ref{sec:bands} turns sequences of words into tilings, of suitable regions in Section~\ref{ss:regions} and of rectangles in Section~\ref{ss:rectangles}, and completes the proof of Theorem~\ref{thm:finite}. Section~\ref{sec:elementary} proves Theorem~\ref{thm:limit}, with hidden positions in a finite set; only finite probability spaces and Shannon entropy are used. A reader interested in the limit can stop there, and a reader interested in $\tau_n$ only can also skip Section~\ref{ss:rectangles}. Section~\ref{sec:open} lists open questions, and Section~\ref{sec:formal} describes the formal verification. Appendix~\ref{sec:sharper} proves Theorem~\ref{thm:sharper} with continuous positions.

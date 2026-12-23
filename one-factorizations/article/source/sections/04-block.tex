@@ -83,9 +83,9 @@ In every nonzero term all $m_{ij}$ are even. On the event \eqref{eq:typical} the
 \[
  \sum_G\Col(G)^2=I_k\exp(-k^2/4+o(1)).
 \]
-Now $\E_{\mu_k}f_k^2=\mathcal N_k\sum_G\Col(G)^2/(\mathcal N_kP_k)^2$. Insert \eqref{eq:ck}, \eqref{eq:mk} and \eqref{eq:Ik}, and use $(m-1)!!=\sqrt2\,(m/\e)^{m/2}(1+O(1/m))$ for even $m$. All powers of $N$ and all factors $\sqrt2$, $2^k$ cancel and
+Now $\E_{\mu_k}f_k^2=\mathcal N_k\sum_G\Col(G)^2/(\mathcal N_kP_k)^2$. Insert \eqref{eq:ck}, \eqref{eq:mk} and \eqref{eq:Ik}, using in \eqref{eq:mk} only the upper bound, and use $(m-1)!!=\sqrt2\,(m/\e)^{m/2}(1+O(1/m))$ for even $m$. All powers of $N$ and all factors $\sqrt2$, $2^k$ cancel and
 \[
- \E_{\mu_k}f_k^2=(1+o(1))\exp\Bigl(\frac14-\frac k2\Bigr)\Bigl(1-\frac1{k-1}\Bigr)^{-(k-1)^2/2}.
+ \E_{\mu_k}f_k^2\le(1+o(1))\exp\Bigl(\frac14-\frac k2\Bigr)\Bigl(1-\frac1{k-1}\Bigr)^{-(k-1)^2/2}.
 \]
-The logarithm of the right side is $O(1/k)+o(1)$.
+The logarithm of the right side is $O(1/k)+o(1)$. Hence $\E_{\mu_k}f_k^2\le1+o(1)$, and since $\E_{\mu_k}f_k\to1$ this gives the claim.
 \end{proof}

@@ -1,0 +1,345 @@
+\section{A sharper error term}\label{sec:sharper}
+
+This appendix proves Theorem~\ref{thm:sharper}. The rest of the paper does not depend on it. The proof follows the plan of Section~\ref{sec:elementary}: independent colours, interlacing, and words that record only the order. From that section we use only Lemma~\ref{lem:signs}, the determinant computed in the proof of Lemma~\ref{lem:norm}, and the inequality~\eqref{eq:stirling}. The hidden positions are now real numbers. The words then lose less information, but we must understand the gaps between the points of the other colours, given only the word. This is done in Section~\ref{ss:gaps}.
+
+In this appendix $C$ denotes an absolute constant and $P(l)$ a quantity of the form $C(1+l)^C$; both may change from line to line. In particular they never depend on $m$ or $n$. We write $\hh$ for differential entropy, in nats.
+
+\subsection{One colour in continuous space}\label{ss:onecolour}
+Fix $m\ge1$, and let $\Delta$ be the set of $z\in\R^m$ with $0<z_1<\dots<z_m<m$. For $1\le j\le m$ put
+\[
+   \omega_j=\frac{\pi(j-\frac12)}m,\qquad
+   \varphi^+_j(z)=\sqrt{\tfrac2m}\,\cos(\omega_jz),\qquad
+   \varphi^-_j(z)=\sqrt{\tfrac2m}\,\sin(\omega_jz).
+\]
+The functions $\varphi^+_1,\dots,\varphi^+_m$ are orthonormal in $L^2[0,m]$, and so are $\varphi^-_1,\dots,\varphi^-_m$. Let
+\[
+    u(z)=\bigl|\det(\varphi^+_j(z_i))_{i,j}\bigr|,\qquad v(z)=\bigl|\det(\varphi^-_j(z_i))_{i,j}\bigr|\qquad(z\in\Delta).
+\]
+These determinants do not vanish on $\Delta$. Indeed $\cos((j-\frac12)\theta)/\cos\frac\theta2$ and $\sin((j-\frac12)\theta)/\sin\frac\theta2$ are polynomials of degree $j-1$ in $\cos\theta$. So each determinant is, up to a nonzero constant, the product of $\prod_i\cos\frac{\pi z_i}{2m}$ or $\prod_i\sin\frac{\pi z_i}{2m}$ and of the Vandermonde determinant of the numbers $\cos\frac{\pi z_i}m$. In particular each has a constant sign on $\Delta$, and $u$, $v$ are restrictions to $\Delta$ of smooth functions on $\R^m$.
+
+We shall often use the identity of Andr\'eief, whose history is told in~\cite{For18}: for bounded functions $f_j,g_j$ on $[0,m]$,
+\begin{equation}\label{eq:andreief}
+   \int_\Delta\det(f_j(z_i))\,\det(g_j(z_i))\,\dif z=\det\Bigl(\int_0^mf_ig_j\Bigr)_{i,j}.
+\end{equation}
+To prove it, note that the integrand is a symmetric function of $z$, replace $\Delta$ by $[0,m]^m$ with a factor $1/m!$, and expand both determinants. By~\eqref{eq:andreief}, $u^2$ and $v^2$ are probability densities on $\Delta$.
+
+As before we write $\xi\prec\eta$ if $\xi_1<\eta_1<\xi_2<\dots<\xi_m<\eta_m$.
+
+\begin{lemma}\label{lem:continuous}
+Let $\sigma=\prod_{j=1}^m\omega_j^{-1}$. The function $\frac1\sigma u(\xi)\ind_{\xi\prec\eta}v(\eta)$ is a probability density on $\Delta\times\Delta$, with marginal densities $u^2$ and $v^2$. If $(\xi,\eta)$ has this law, then
+\begin{equation}\label{eq:sigma}
+   \hh(\eta\mid\xi)+\hh(\xi\mid\eta)=2\log\sigma,\qquad \log\sigma\ge m(1-\log\pi)-\tfrac12\log2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For almost all $\xi,\eta\in\Delta$ we have $\ind_{\xi\prec\eta}=\det(\ind_{\xi_i<\eta_j})_{i,j}$, by the same argument as for the minors of $E$ in the proof of Lemma~\ref{lem:norm}. Moreover $\int_x^m\varphi^-_j=\varphi^+_j(x)/\omega_j$, because $\cos(\omega_jm)=0$, and $\int_0^y\varphi^+_j=\varphi^-_j(y)/\omega_j$. With~\eqref{eq:andreief} we obtain
+\[
+   \int_\Delta\ind_{\xi\prec\eta}\,v(\eta)\,\dif\eta=\sigma u(\xi),\qquad
+   \int_\Delta u(\xi)\,\ind_{\xi\prec\eta}\,\dif\xi=\sigma v(\eta),
+\]
+first up to sign, and then with the sign $+$ because both sides are nonnegative. This gives the marginal densities, and the total mass is $1$. The product of the two conditional densities at $(\xi,\eta)$ is $\sigma^{-2}$ wherever $\xi\prec\eta$. The entropies are finite, since $u$ and $v$ are bounded and $x^2|\log x|$ is bounded on bounded sets; taking $-\log$ and the expectation gives the first formula in~\eqref{eq:sigma}. Finally~\eqref{eq:stirling} gives
+\[
+   \log\sigma=m\log\frac{2m}\pi-\log\bigl(1\cdot3\cdots(2m-1)\bigr)\ge m\log\frac{2m}\pi-m\log\frac{2m}\e-\frac{\log2}2 .\qedhere
+\]
+\end{proof}
+
+\subsection{A Markov chain of words}\label{ss:chain}
+Give signs to the $n$ colours as in Section~\ref{sec:elementary}: at time $0$ they are $+,-,+,-,\dots$, and the sign of the active colour changes at each step. At step $k$ we consider the following random experiment. The $n$ colours have independent sets of $m$ points in $(0,m)$, with density $u^2$ for the colours of sign $+$ and $v^2$ for those of sign $-$, where the signs are those before the step. If the active colour has the sign $+$, then its set $\xi$ is replaced by a set $\eta$ with the conditional law of Lemma~\ref{lem:continuous} given $\xi$; if it has the sign $-$, its set $\eta$ is replaced by a set $\xi$ with the conditional law given $\eta$. Let $w$ and $w'$ be the words obtained by listing the colours of all $nm$ points from left to right, before and after the step. Almost surely all points are different. We denote by $\nu_k$ the joint law of $(w,w')$.
+
+\begin{lemma}\label{lem:markov}
+There is a Markov chain $w_0,w_1,\dots$ of words such that $(w_k,w_{k+1})$ has the law $\nu_k$ for every $k$. It is a legal history, with $\delta_k=1$ if the active colour of step $k$ has the sign $+$ before the step and $\delta_k=0$ otherwise. Consequently, for every $t$,
+\begin{equation}\label{eq:markoventropy}
+     \log\Lambda_t\ge\sum_{k=0}^{t-1}\HH(w_{k+1}\mid w_k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After step $k$ of the experiment, the colours are again independent, with the densities prescribed by the signs before step $k+1$. The second marginal of $\nu_k$ is therefore equal to the first marginal of $\nu_{k+1}$. Let $w_0$ have the first marginal law of $\nu_0$, and let the chain go from $w_k$ to $w_{k+1}$ with the conditional probabilities of $\nu_k$. By induction on $k$, $w_k$ has the first marginal law of $\nu_k$ and $(w_k,w_{k+1})$ has the law $\nu_k$. Under $\nu_k$ the survivors keep their order and the old and new points of the active colour alternate, so the step is legal by Lemma~\ref{lem:criterion}. For a Markov chain, $\HH(w_0,\dots,w_t)\ge\sum_k\HH(w_{k+1}\mid w_k)$, and the entropy of $(w_0,\dots,w_t)$ is at most $\log\Lambda_t$.
+\end{proof}
+
+The chain of words is not the sequence of words of a single evolution of the points. In such an evolution, earlier words would carry additional information on the gaps between the points. Here the positions are drawn anew at each step, given the current word, and only the current word matters. The main estimate is the following.
+
+\begin{proposition}\label{prop:step}
+Let $n\ge5$, $m\ge1$ and $k\ge0$. In the experiment that defines $\nu_k$, let $\mathsf{old}$ and $\mathsf{new}$ be the sets of points of the active colour before and after the step. Then
+\[
+    \HH(w'\mid w)\ \ge\ \hh(\mathsf{new}\mid\mathsf{old})+m\log(n-1)-\frac{Cm}{n-1}.
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharper} from Proposition~\ref{prop:step}]
+Let $n\ge5$. In a cycle of $2n$ steps each colour is active once with each sign. By~\eqref{eq:markoventropy}, Proposition~\ref{prop:step} and Lemma~\ref{lem:continuous},
+\[
+    \log\Lambda_{2nq}\ge2nq\Bigl(\log\sigma+m\log(n-1)-\frac{Cm}{n-1}\Bigr)\qquad(q\ge1).
+\]
+The definition~\eqref{eq:rate} of $\Gamma_n$ and the lower bound for $\log\sigma$ give
+\[
+    \Gamma_n\ge1-\log\pi+\log(n-1)-\frac C{n-1}-\frac{\log2}{2m}.
+\]
+Here $C$ does not depend on $m$. We let $m\to\infty$ and use $\log(n-1)\ge\log n-\frac2n$. This proves $\Gamma_n\ge\log\frac{\e n}\pi-\frac{C_0}n$ for $n\ge5$. For $n=2,3,4$ the same inequality follows from~\eqref{eq:mone}, if $C_0$ is large enough. We conclude with Proposition~\ref{prop:bands}.
+\end{proof}
+
+It remains to prove Proposition~\ref{prop:step}. The reflection $z\mapsto m-z$ of the interval $[0,m]$ exchanges $u$ and $v$, because $\cos(\omega_j(m-z))=\pm\sin(\omega_jz)$. It exchanges the signs of all colours, reverses the words, and transforms the relation $\xi\prec\eta$ into the same relation between the reflection of $\eta$ and that of $\xi$. A step in which the active colour has the sign $-$ thus becomes a step in which it has the sign $+$, with the same entropies. \emph{From now on the active colour has the sign $+$ before the step}: the old points are $\xi$, with density $u^2$, and the new points are $\eta$, with density $v^2$. By Lemma~\ref{lem:signs}, the numbers of signs $+$ and $-$ among the other colours differ by at most one.
+
+\subsection{Estimates for the points of the colours}\label{ss:points}
+Consider first a single colour, with the functions $\varphi_j=\varphi^+_j$ or $\varphi_j=\varphi^-_j$ according to its sign, and with density $p=\psi^2$, where $\psi(z)=\det(\varphi_j(z_i))$. Write $\varphi(z)=(\varphi_j(z))_{1\le j\le m}$ and $d(z)=|\varphi(z)|^2$; we write $d_+$ and $d_-$ if the sign has to be specified. Since $\omega_j<\pi$,
+\begin{equation}\label{eq:energies}
+    d_+(z)+d_-(z)=2,\qquad |\varphi^{(k)}(z)|^2\le2\pi^{2k}\quad(k=0,1,2).
+\end{equation}
+
+\begin{lemma}\label{lem:onecolour}
+For one colour, the following holds.
+\begin{enumerate}
+\item[(a)] The number of points in an interval $I\subset[0,m]$ has the law of a sum of independent Bernoulli variables with total mean $\int_Id$. In particular $I$ contains no point with probability at most $\exp(-\int_Id)$.
+\item[(b)] The one-point intensity is $d$, and the intensity of pairs of points at $z$ and $w$ is at most $4\pi^2|z-w|^2$.
+\item[(c)] For a bounded measurable function $\alpha$ on $[0,m]$, the random variable $\sum_i\alpha(z_i)\,\partial_i\log p(z)$ has mean $\int\alpha d'$ and variance at most $8\pi^2\int\alpha^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (a) is a general property of determinantal point processes \cite[Theorem~7]{HKPV06}; here is a direct proof. Let $I_1,\dots,I_c$ be disjoint intervals with numbers of points $\mathcal N_1,\dots,\mathcal N_c$, and let $G_a$ be the matrix with entries $\int_{I_a}\varphi_i\varphi_j$. We multiply one of the two determinants in $\psi^2$ by $\prod_i(1+\sum_as_a\ind_{I_a}(z_i))$ and apply~\eqref{eq:andreief}. This gives
+\begin{equation}\label{eq:generating}
+      \E\prod_a(1+s_a)^{\mathcal N_a}=\det\Bigl(\Id+\sum_as_aG_a\Bigr).
+\end{equation}
+For a single interval $I$ the matrix $G$ satisfies $0\le G\le\Id$. If $g_1,\dots,g_m\in[0,1]$ are its eigenvalues, then~\eqref{eq:generating} is $\prod_i(1+sg_i)$, the generating function of a sum of independent Bernoulli variables with means $g_i$, and $\sum_ig_i=\int_Id$. The probability of no point is $\prod_i(1-g_i)\le\exp(-\sum_ig_i)$. This proves (a) and the first part of (b).
+
+For two disjoint intervals, the coefficient of $s_1s_2$ in~\eqref{eq:generating} gives
+\[
+  \E[\mathcal N_1\mathcal N_2]=\operatorname{tr}G_1\operatorname{tr}G_2-\operatorname{tr}(G_1G_2)=\int_{I_1}\int_{I_2}\bigl(|\varphi(z)|^2|\varphi(w)|^2-\langle\varphi(z),\varphi(w)\rangle^2\bigr)\dif w\,\dif z .
+\]
+The integrand is the squared area of the parallelogram spanned by $\varphi(z)$ and $\varphi(w)$. It is at most $|\varphi(z)|^2|\varphi(w)-\varphi(z)|^2\le2\cdot2\pi^2|z-w|^2$, by~\eqref{eq:energies}.
+
+For (c), let $\psi_k$ be the determinant obtained from $\psi$ when the function $\varphi_k$ is replaced by $\alpha\varphi_k'$. By the product rule, $\sum_i\alpha(z_i)\partial_i\psi=\sum_k\psi_k$. Decompose $\alpha\varphi_k'=\sum_jc_{jk}\varphi_j+\chi_k$ with $\chi_k$ orthogonal to $\varphi_1,\dots,\varphi_m$. Determinants with two equal columns vanish, so $\psi_k=c_{kk}\psi+\widetilde\psi_k$, where $\widetilde\psi_k$ is obtained from $\psi$ by replacing $\varphi_k$ by $\chi_k$. The functions $\psi,\widetilde\psi_1,\dots,\widetilde\psi_m$ are pairwise orthogonal in $L^2(\Delta)$. Indeed, by~\eqref{eq:andreief}, the inner product of $\widetilde\psi_k$ and $\widetilde\psi_{k'}$ with $k\ne k'$ is a determinant of inner products in which the row of the function $\varphi_{k'}$ vanishes, and in the inner product of $\widetilde\psi_k$ and $\psi$ the row of $\chi_k$ vanishes. In the same way $\norm{\widetilde\psi_k}^2=\norm{\chi_k}^2\le\norm{\alpha\varphi'_k}^2$. The random variable in (c) equals $2\sum_k\psi_k/\psi$. Under the density $\psi^2$ its mean is $2\sum_kc_{kk}=2\sum_k\int\alpha\varphi_k\varphi_k'=\int\alpha d'$, and its variance is
+\[
+     4\Bigl\Vert\sum_k\widetilde\psi_k\Bigr\Vert^2\le4\int\alpha^2|\varphi'|^2\le8\pi^2\int\alpha^2 .\qedhere
+\]
+\end{proof}
+
+A family of independent colours is called \emph{balanced} if its numbers of signs $+$ and $-$ differ by at most one. The inactive colours form a balanced family of $M=n-1$ colours. In a balanced family of $M$ colours, the colours can be grouped into $\lfloor M/2\rfloor$ pairs of opposite signs, with at most one colour left. By~\eqref{eq:energies}, the expected number of points of a pair in an interval of length $l$ is exactly $2l$.
+
+\begin{lemma}\label{lem:family}
+Consider all points of a balanced family of $M\ge2$ colours, and an interval $I\subset[0,m]$ of length $l>0$.
+\begin{enumerate}
+\item[(a)] For $t\in I$, let $g(t)$ be the length of the longest interval in $I$ that contains $t$ and has no point of the family in its interior. Then $\E g(t)\le C/M$ and $\E g(t)^2\le C/M^2$.
+\item[(b)] Suppose $Ml\ge1$, and let $\mathcal N_t$ be the number of points in the first part of $I$, of length $t\le l$. Then
+\[
+     \Bigl|\E\frac{\mathcal N_t}M-t\Bigr|\le\frac lM,\qquad
+     \E\Bigl|\frac{\mathcal N_t}M-t\Bigr|^k\le C\gamma^k\quad(k=1,2,4),\qquad \gamma=\sqrt{\frac lM}+\frac lM .
+\]
+Moreover, if $M\ge4$, then $\PP(\mathcal N_l+1<\frac{Ml}2)\le\e^{-Ml/24}$.
+\item[(c)] Let $\alpha$ be a measurable function with $|\alpha|\le l$ on $I$ and $\alpha=0$ outside $I$, and let $S$ be the sum of the variables of Lemma~\ref{lem:onecolour}(c) over all colours of the family. Then $\E S^2\le C(l^4+Ml^3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The distance from $t$ to the next point on the right, or to the end of $I$, exceeds $h$ only if an interval of length $h$ in $I$ contains no point. By Lemma~\ref{lem:onecolour}(a) this has probability at most $\exp(-2h\lfloor M/2\rfloor)\le\e^{-2Mh/3}$. The same holds on the left, and the moments follow by integration.
+
+(b) We have $|\E\mathcal N_t-Mt|\le t$ by the pairing. The variable $\mathcal N_t$ is a sum of independent Bernoulli variables, so its variance is at most its mean, which is at most $(M+1)l\le2Ml$, and
+\[
+   \E(\mathcal N_t-\E\mathcal N_t)^4\le\Var\mathcal N_t+3(\Var\mathcal N_t)^2\le14(Ml)^2 .
+\]
+This gives the case $k=4$, and the cases $k=1,2$ follow by H\"older's inequality. For the last claim let $M\ge4$. Then $\E\mathcal N_l\ge(M-1)l$ and $\frac{Ml}2\le\frac23(M-1)l$. The standard lower tail bound $\PP(\mathcal N\le\frac23\E\mathcal N)\le\e^{-\E\mathcal N/18}$ for sums of independent Bernoulli variables gives at most $\e^{-(M-1)l/18}\le\e^{-Ml/24}$.
+
+(c) In a pair, the means $\int\alpha d_+'$ and $\int\alpha d_-'$ cancel. So $|\E S|\le l\cdot l\cdot\sup|d'|\le Cl^2$, with $|d'|=2|\langle\varphi,\varphi'\rangle|\le4\pi$. The variance of $S$ is at most $M\cdot8\pi^2l^3$.
+\end{proof}
+
+\subsection{Mean gaps, given the word}\label{ss:gaps}
+Consider a balanced family of $M\ge4$ colours and an interval $I\subset[0,m]$ of length $l>0$. We use the coordinate $t\in[0,l]$ on $I$. Let $\mathcal N$ be the number of points in $I$, let $z_1<\dots<z_{\mathcal N}$ be these points, and put $z_0=0$, $z_{\mathcal N+1}=l$. The gaps are
+\[
+     g_i=z_{i+1}-z_i\qquad(0\le i\le\mathcal N).
+\]
+For $t\in[0,l]$ let $\mathcal N_t$ be the number of points $z_j<t$, so that $t$ lies in the gap with index $\mathcal N_t$. Let $\cF$ be the information given by the coloured points outside $I$ and by the \emph{word} of the points inside $I$; in particular $\cF$ determines $\mathcal N$, but not the positions of the $z_i$. Let
+\[
+    \bar g_i=\E(g_i\mid\cF),\qquad \eps_i=M\bar g_i-1 .
+\]
+If the points inside $I$ were evenly spread, $\eps_i$ would be close to $0$. We show that this is true in the mean square (Lemma~\ref{lem:squares}), and that the average of $\eps$ against a smooth density is even smaller (Lemma~\ref{lem:gaps}). Both facts rest on an identity for $\bar g_i$.
+
+Let $p$ be the product of the densities of all colours, and for $0\le i\le\mathcal N$ put
+\[
+    S_i=\sum_{j=1}^{\mathcal N}\bigl(l\,\ind_{j>i}-z_j\bigr)\,\partial_j\log p ,
+\]
+where $\partial_j$ is the derivative with respect to $z_j$. If the points were independent and uniform, $p$ would be constant, $S_i$ would vanish and all the mean gaps would be equal to $l/(\mathcal N+1)$. In general $S_i$ measures the difference.
+
+\begin{lemma}\label{lem:identity}
+Almost surely, for $0\le i\le\mathcal N$,
+\begin{equation}\label{eq:parts}
+     (\mathcal N+1)\,\bar g_i=l+\E(g_iS_i\mid\cF).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\mathcal N=0$ both sides are equal to $l$. Let $\mathcal N\ge1$. Given $\cF$, the vector $(z_1,\dots,z_{\mathcal N})$ lies in the simplex $0<z_1<\dots<z_{\mathcal N}<l$ and its conditional density is proportional to $p$, as a function of these variables. By Section~\ref{ss:onecolour}, $p$ is the square of a function that is smooth up to the boundary of the simplex, and almost surely, that is, for almost all positions of the points outside $I$, it is positive in the interior. So $\log p$ is defined in the interior, and the products $p\,\partial_j\log p=\partial_jp$ are bounded.
+
+Consider the motion of the points with velocities $l\,\ind_{j>i}-z_j$. It contracts all gaps except the $i$-th one, which grows. We multiply the velocities by $g_i$ and obtain the vector field with components $g_i\,(l\,\ind_{j>i}-z_j)$, $1\le j\le\mathcal N$. It is tangent to all faces of the simplex. On the face where $g_i=0$ it vanishes. On a face $z_j=z_{j+1}$ with $j\ne i$, the components $j$ and $j+1$ are equal. On the face $z_1=0$, if $i\ne0$, the first component is $0$; on the face $z_{\mathcal N}=l$, if $i\ne\mathcal N$, the last component is $0$. Its divergence is
+\[
+    -\mathcal Ng_i+(l-z_{i+1})+z_i=l-(\mathcal N+1)g_i ,
+\]
+where the two terms in the middle come from the derivatives of the factor $g_i=z_{i+1}-z_i$; the formula also holds for $i=0$ and for $i=\mathcal N$. We multiply the field by $p$ and apply the divergence theorem. The boundary terms vanish, and we get~\eqref{eq:parts}.
+\end{proof}
+
+\begin{lemma}\label{lem:squares}
+For every balanced family of $M\ge4$ colours and every interval $I$ of length $l$,
+\begin{equation}\label{eq:squares}
+     \E\sum_{i=0}^{\mathcal N}\eps_i^2\le P(l).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $Ml\le1$, then $0\le\bar g_i\le l$ gives $-1\le\eps_i\le0$, and the left side is at most $\E\mathcal N+1\le3$. We now assume $Ml\ge1$.
+
+On the event $\mathcal N+1<\frac{Ml}2$ we use $|\eps_i|\le1+Ml$. The sum of the $\eps_i^2$ is then at most $(1+Ml)^3$, and by Lemma~\ref{lem:family}(b) this event contributes at most $(1+Ml)^3\e^{-Ml/24}\le C$. On the complementary event, \eqref{eq:parts} gives
+\[
+    \eps_i=\frac{Ml-(\mathcal N+1)}{\mathcal N+1}+\frac{M\,\E(g_iS_i\mid\cF)}{\mathcal N+1},\qquad \mathcal N+1\ge\frac{Ml}2 .
+\]
+We square, sum over the $\mathcal N+1$ values of $i$, and apply the conditional Cauchy--Schwarz inequality. The contribution of this event is at most
+\[
+    \frac4{Ml}\,\E(\mathcal N+1-Ml)^2+\frac8{l^2}\,\E\sum_ig_i^2S_i^2 .
+\]
+The first term is at most $P(l)$, since $\mathcal N$ has variance at most $2Ml$ and $|\E\mathcal N+1-Ml|\le1+l$. For the second term we write
+\[
+     \E\sum_{i=0}^{\mathcal N}g_i^2S_i^2=\int_0^l\E\bigl[g_{\mathcal N_t}\,S_{\mathcal N_t}^2\bigr]\dif t .
+\]
+Fix $t$. The condition $j>\mathcal N_t$ means $z_j\ge t$. So $S_{\mathcal N_t}$ is the sum $S$ of Lemma~\ref{lem:family}(c) for the \emph{deterministic} function $\alpha(z)=l\,\ind_{z\ge t}-z$ on $I$, with $\alpha=0$ outside $I$. In order to separate the gap from the sum $S$, we split the family into two balanced families of at least $\lfloor M/2\rfloor\ge2$ colours each: if there are $n_+$ signs $+$ and $n_-$ signs $-$, the first family takes $\lceil n_+/2\rceil$ and $\lfloor n_-/2\rfloor$ of them. Then $S=S^{(1)}+S^{(2)}$, and the gap $g_{\mathcal N_t}$ is at most the gap around $t$ in $I$ formed by the points of either family alone, which we denote by $g^{(1)}(t)$ and $g^{(2)}(t)$. The two families are independent. By Lemma~\ref{lem:family}(a) and~(c),
+\[
+    \E\bigl[g_{\mathcal N_t}S^2\bigr]\le2\,\E g^{(2)}(t)\,\E\bigl(S^{(1)}\bigr)^2+2\,\E g^{(1)}(t)\,\E\bigl(S^{(2)}\bigr)^2\le\frac CM\bigl(l^4+Ml^3\bigr).
+\]
+Hence $\frac8{l^2}\E\sum_ig_i^2S_i^2\le C(l^3/M+l^2)\le P(l)$, which completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:gaps}
+Let $M\ge4$ and $I$ be as in Lemma~\ref{lem:squares}. For every twice continuously differentiable probability density $f$ on $[0,l]$,
+\begin{equation}\label{eq:smooth}
+     \int_0^lf(t)\,\E\,\eps_{\mathcal N_t}\,\dif t\le\frac{P(l)}M\Bigl(\frac1l+\norm{f'}_1+\norm{f''}_1\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $Ml\le1$, then $\eps_i\le0$ for all $i$, as we have just seen, and the left side is at most $0$. We now assume $Ml\ge1$.
+
+\emph{Decomposition.} Extend $f$ to $[0,\infty)$ by $f(t)=f(l)$ for $t>l$; norms without further indication refer to $[0,l]$. We cut the integral in~\eqref{eq:smooth} at the points $z_i$, and compare $f$ on the $i$-th gap with $f(i/M)$. Since $\mathcal N$ and the $\eps_i$ are determined by $\cF$, we may replace $g_i$ by $\bar g_i=(1+\eps_i)/M$ in the main term. The left side of~\eqref{eq:smooth} becomes $T_1+T_2+T_3$ with
+\[
+    T_1=\frac1M\E\sum_if\Bigl(\frac iM\Bigr)\eps_i,\quad
+    T_2=\frac1M\E\sum_if\Bigl(\frac iM\Bigr)\eps_i^2,\quad
+    T_3=\E\sum_i\eps_i\int_{z_i}^{z_{i+1}}\Bigl(f(t)-f\Bigl(\frac iM\Bigr)\Bigr)\dif t .
+\]
+We shall prove that
+\begin{equation}\label{eq:three}
+    |T_1|+|T_2|+|T_3|\le\frac{P(l)}M\bigl(\norm f_\infty+\norm{f'}_1+l\norm{f'}_\infty+l\norm{f''}_1\bigr).
+\end{equation}
+This implies~\eqref{eq:smooth}, because $\norm f_\infty\le\frac1l+\norm{f'}_1$ and $l\norm{f'}_\infty\le\norm{f'}_1+l\norm{f''}_1$: a continuous function on $[0,l]$ differs from its mean by at most the integral of the absolute value of its derivative.
+
+\emph{The terms $T_2$ and $T_3$.} By~\eqref{eq:squares}, $|T_2|\le P(l)\norm f_\infty/M$. In $T_3$, on the $i$-th gap we have $i=\mathcal N_t$ and $|f(t)-f(i/M)|\le\norm{f'}_\infty|t-\mathcal N_t/M|$. We apply the Cauchy--Schwarz inequality on each gap, then to the sum over $i$ and to the expectation:
+\[
+    |T_3|\le\norm{f'}_\infty\Bigl(\E\sum_i\eps_i^2\Bigr)^{1/2}\Bigl(\int_0^l\E\Bigl[g_{\mathcal N_t}\Bigl(t-\frac{\mathcal N_t}M\Bigr)^2\Bigr]\dif t\Bigr)^{1/2}.
+\]
+By Lemma~\ref{lem:family}(a), (b) and the Cauchy--Schwarz inequality, the last expectation is at most $C\gamma^2/M$. Since
+\begin{equation}\label{eq:gammabound}
+     \gamma^2\le\frac{2l(1+l)}M ,
+\end{equation}
+we get $|T_3|\le\frac{P(l)}M\,l\norm{f'}_\infty$.
+
+\emph{The term $T_1$.} This term is of first order in $\eps_i$, and we need a cancellation. We write it as the difference of two approximations of the same integral $\int_0^lf$, one by the points $z_i$ and one by the regular subdivision of step $1/M$. Indeed, since $\frac1M\eps_i=\bar g_i-\frac1M$, and since $\mathcal N$ is determined by $\cF$,
+\[
+    T_1=\E\sum_if\Bigl(\frac iM\Bigr)\Bigl(g_i-\frac1M\Bigr)=\int_0^l\E f\Bigl(\frac{\mathcal N_t}M\Bigr)\dif t-\frac1M\E\sum_{i=0}^{\mathcal N}f\Bigl(\frac iM\Bigr).
+\]
+Consider first the second term. The quantity
+\[
+    \frac1M\sum_{i=0}^{\mathcal N}f\Bigl(\frac iM\Bigr)-\int_0^{\mathcal N/M}f
+\]
+is at most $\frac1M(\norm f_\infty+\norm{f'}_1)$ in absolute value. With $X=\mathcal N/M$, we have $\int_l^Xf=f(l)(X-l)$ if $X\ge l$, and this formula has an error of at most $\frac12\norm{f'}_\infty(X-l)^2$ if $X<l$. By Lemma~\ref{lem:family}(b) with $t=l$,
+\[
+    \Bigl|\E\int_l^{\mathcal N/M}f\Bigr|\le\norm f_\infty\frac lM+C\norm{f'}_\infty\gamma^2 .
+\]
+
+For the first term of $T_1$, fix $t\in[0,l)$ and put $X_t=\mathcal N_t/M$ and $\Theta_t=|X_t-t|$. Then
+\[
+    f(X_t)=f(t)+f'(t)(X_t-t)+\int_t^{X_t}\bigl(f'(s)-f'(t)\bigr)\dif s ,
+\]
+where $f'=0$ on $(l,\infty)$. The linear term contributes at most $\norm{f'}_1\,l/M$ to the integral over $t$, by Lemma~\ref{lem:family}(b). Let $\nu$ be the measure $|f''(s)|\dif s$ on $[0,l]$ plus a mass $|f'(l)|$ at the point $l$; it bounds the variation of the extended function $f'$, including its jump at $l$. The remainder is at most
+\[
+     \Theta_t\,\nu\bigl(\{s:|s-t|\le\Theta_t\}\bigr)=\int\Theta_t\,\ind_{\Theta_t\ge|s-t|}\,\nu(\dif s).
+\]
+By Lemma~\ref{lem:family}(b) and Markov's inequality, $\E[\Theta_t\ind_{\Theta_t\ge c}]\le\min(\E\Theta_t,\E\Theta_t^4/c^3)\le C\min(\gamma,\gamma^4/c^3)$ for $c>0$, uniformly in $t$. The integral of the right side over $c=|s-t|$, for $t\in\R$, is at most $C\gamma^2$. So the remainder contributes at most
+\[
+     C\gamma^2\nu([0,l])\le C\gamma^2\bigl(\norm{f''}_1+\norm{f'}_\infty\bigr)
+\]
+to the integral over $t$. In the difference $T_1$ the two integrals $\int_0^lf$ cancel. Adding up the errors, and using~\eqref{eq:gammabound},
+\[
+    |T_1|\le\frac{P(l)}M\bigl(\norm f_\infty+\norm{f'}_1+l\norm{f'}_\infty+l\norm{f''}_1\bigr).
+\]
+This completes the proof of~\eqref{eq:three} and of the lemma.
+\end{proof}
+
+\subsection{The new points of the active colour}\label{ss:newpoints}
+Let $(\xi,\eta)$ be the old and new points of the active colour, with the law of Lemma~\ref{lem:continuous}, and put $\xi_{m+1}=m$. The new point $\eta_i$ lies in the interval $I_i=(\xi_i,\xi_{i+1})$. We write $l_i$ for its length and $f_i(\,\cdot\mid\xi)$ for the conditional density of $\eta_i$ on $I_i$, given $\xi$.
+
+\begin{lemma}\label{lem:newpoints}
+Given $\xi$, the density $f_i$ is smooth on the closure of $I_i$. For every $P(l)=C(1+l)^C$,
+\begin{equation}\label{eq:newpoints}
+    \E\sum_{i=1}^mP(l_i)\Bigl(\frac1{l_i}+\norm{f_i'}_1+\norm{f_i''}_1\Bigr)\le C'm,
+\end{equation}
+where $C'$ depends only on $C$.
+\end{lemma}
+
+\begin{proof}
+\emph{Short intervals.} The intervals $I_i$ with $i<m$ and $l_i\le1$ correspond to pairs of old points at distance at most $1$. By Lemma~\ref{lem:onecolour}(b), the expected sum of $1/l_i$ over these intervals is at most
+\[
+    \int_0^m\int_z^{z+1}\frac{4\pi^2(w-z)^2}{w-z}\,\dif w\,\dif z=2\pi^2m .
+\]
+For the last interval $I_m=(\xi_m,m)$ we use that all functions $\varphi^+_j$ vanish at $m$. By~\eqref{eq:energies}, $d_+(z)\le2\pi^2(m-z)^2$, and the expectation of $\frac1{l_m}\ind_{l_m\le1}$ is at most $\int_{m-1}^m2\pi^2(m-z)\,\dif z=\pi^2$.
+
+\emph{Long intervals.} Summing the cosines in $d_+(z)=\frac2m\sum_j\cos^2(\omega_jz)$ gives
+\[
+     d_+(z)=1+\frac{\sin(2\pi z)}{2m\sin(\pi z/m)} .
+\]
+If $z$ is at distance at least $\frac12$ from both ends of $[0,m]$, then $\sin\frac{\pi z}m\ge\frac1m$ and so $d_+(z)\ge\frac12$. Let $z\in[0,m]$ and $h\ge4$. If $z$ is in an interval of length more than $h$ without old points, then one of the intervals $(z,z+\frac h2)$ and $(z-\frac h2,z)$ is contained in $[0,m]$ and has no old points. By Lemma~\ref{lem:onecolour}(a) this has probability at most $2\exp\bigl(-\frac12(\frac h2-1)\bigr)\le C\e^{-h/4}$. For an integer $k\ge1$, the sum $\sum_il_i^k$ is at most the integral over $z\in[0,m]$ of the $(k-1)$-th power of the length of the interval between old points, or ends of $[0,m]$, which contains $z$. Its expectation is thus at most $C_km$, for some constants $C_k$ which do not depend on $m$. Together with the bound for short intervals, this shows that
+\begin{equation}\label{eq:lengths}
+      \E\sum_i\frac{P(l_i)}{l_i}\le C'm,\qquad \E\sum_iP(l_i)^2\le C'm .
+\end{equation}
+
+\emph{Derivatives.} Given $\xi$, the density of $\eta$ on the box $I_1\times\dots\times I_m$ is $v(\eta)/(\sigma u(\xi))$, and $v$ is smooth on the closure of this box. The density $f_i$ is obtained by integrating over all variables except the $i$-th one. So $f_i$ is smooth, and for $k=1,2$
+\[
+     \norm{f_i^{(k)}}_1\le\frac1{\sigma u(\xi)}\int_{I_1\times\dots\times I_m}|\partial_i^kv(\eta)|\,\dif\eta=\E\Bigl(\frac{|\partial_i^kv(\eta)|}{v(\eta)}\Bigm|\xi\Bigr).
+\]
+The density of $\eta$ is $v^2$. By the Cauchy--Schwarz inequality,
+\[
+     \E\sum_iP(l_i)\norm{f_i^{(k)}}_1\le\Bigl(\E\sum_iP(l_i)^2\Bigr)^{1/2}\Bigl(\int_\Delta\sum_i|\partial_i^kv|^2\Bigr)^{1/2}.
+\]
+To compute the last integral, replace $\Delta$ by $[0,m]^m$ with a factor $1/m!$; by symmetry all indices $i$ contribute equally. Expand the determinant along the row of $z_1$. By~\eqref{eq:andreief}, in one dimension less, the minors that multiply the functions $(\varphi^-_j)^{(k)}(z_1)$ are pairwise orthogonal with squared norm $(m-1)!$. Hence
+\[
+     \int_\Delta\sum_i|\partial_i^kv|^2=\sum_{j=1}^m\norm{(\varphi_j^-)^{(k)}}^2=\sum_{j=1}^m\omega_j^{2k}\le\pi^{2k}m .
+\]
+With~\eqref{eq:lengths} this proves~\eqref{eq:newpoints}.
+\end{proof}
+
+\subsection{The entropy of one step}
+\begin{proof}[Proof of Proposition~\ref{prop:step}]
+Let $M=n-1\ge4$ be the number of inactive colours. They form a balanced family, which is independent of $(\xi,\eta)$; its points are the survivors. Given $w$, the word $w'$ is determined by the numbers
+\[
+     \lambda_i=\text{number of survivors on the left of }\eta_i\qquad(1\le i\le m),
+\]
+and it determines them. By the chain rule,
+\begin{equation}\label{eq:ranks}
+     \HH(w'\mid w)=\sum_{i=1}^m\HH(\lambda_i\mid w,\lambda_1,\dots,\lambda_{i-1}).
+\end{equation}
+
+\emph{More conditioning.} Let $\cF_i$ be the information $\cF$ of Section~\ref{ss:gaps} for the family of inactive colours and for the interval $I_i=(\xi_i,\xi_{i+1})$: the survivors outside $I_i$ with their colours and positions, and the word of the survivors inside $I_i$. Let $\mathcal G_i$ consist of $\xi$, of $\eta_1,\dots,\eta_{i-1}$ and of $\cF_i$. Then $\mathcal G_i$ determines $w$, because $I_i$ contains no old point, and it determines $\lambda_1,\dots,\lambda_{i-1}$, because $\eta_1,\dots,\eta_{i-1}$ lie outside $I_i$. So the $i$-th term of~\eqref{eq:ranks} is at least $\HH(\lambda_i\mid\mathcal G_i)$. Moreover, given $\mathcal G_i$, knowing $\lambda_i$ amounts to knowing the index of the gap of $I_i$ which contains $\eta_i$.
+
+\emph{Comparison with a uniform point.} Fix $i$ and the information $\mathcal G_i$. Let $\widetilde f_i$ be the conditional density of $\eta_i$ on $I_i$ given $\xi,\eta_1,\dots,\eta_{i-1}$. Since the survivors are independent of the active colour, the point $\eta_i$ still has the density $\widetilde f_i$ given $\mathcal G_i$, and it is independent of the positions of the survivors in $I_i$. Let $\bar g_0,\bar g_1,\dots$ be the mean gaps in $I_i$ given $\cF_i$, as in Section~\ref{ss:gaps}, and $\eps_j=M\bar g_j-1$. Let $a_j$ be the conditional probability that $\eta_i$ falls in the gap number $j$. If $\eta_i$ were replaced by a uniform point of $I_i$, independent of the survivors, this probability would be $\bar g_j/l_i$. The gap index is obtained from the point through the same random map in both cases. Relative entropy does not increase under such a map, so
+\[
+     \sum_ja_j\log\frac{a_j}{\bar g_j/l_i}\le\int_{I_i}\widetilde f_i\log\frac{\widetilde f_i}{1/l_i}=\log l_i-\hh(\widetilde f_i).
+\]
+We rearrange and use $\log(1+\eps)\le\eps$:
+\[
+\begin{aligned}
+    -\sum_ja_j\log a_j&\ge\hh(\widetilde f_i)-\sum_ja_j\log\bar g_j=\hh(\widetilde f_i)+\log M-\sum_ja_j\log(1+\eps_j)\\
+    &\ge\hh(\widetilde f_i)+\log M-\sum_ja_j\eps_j .
+\end{aligned}
+\]
+
+\emph{Summation.} We take expectations. By the chain rule for differential entropy, the sum over $i$ of the expectations of $\hh(\widetilde f_i)$ is $\hh(\eta\mid\xi)$. The numbers $\eps_j$ depend on the survivors and on $I_i$ only, not on $\eta_1,\dots,\eta_{i-1}$. Given $\xi$, the density of $\eta_i$ is $f_i$. So the conditional expectation of $\sum_ja_j\eps_j$ given $\xi$ is the left side of~\eqref{eq:smooth} for the interval $I_i$ and the density $f_i$. By Lemmas~\ref{lem:gaps} and~\ref{lem:newpoints}, the sum over $i$ of the expectations of $\sum_ja_j\eps_j$ is at most
+\[
+    \frac1M\,\E\sum_{i=1}^mP(l_i)\Bigl(\frac1{l_i}+\norm{f_i'}_1+\norm{f_i''}_1\Bigr)\le\frac{Cm}M .
+\]
+Hence $\HH(w'\mid w)\ge\hh(\eta\mid\xi)+m\log M-Cm/M$, as claimed.
+\end{proof}

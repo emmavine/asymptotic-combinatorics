@@ -1,0 +1,163 @@
+\section{The limit}\label{sec:elementary}
+
+This section proves the lower bound in Theorem~\ref{thm:limit}, in the form of a lower bound for the number $\Gamma_n$ of~\eqref{eq:rate}. For this it is enough to construct random legal histories with a fixed schedule and with large entropy, because the entropy of a random variable is at most the logarithm of the number of its values. Proposition~\ref{prop:regions} then gives the result for arbitrary regions, and Proposition~\ref{prop:bands} for rectangles. We write $\HH$ for the Shannon entropy, in nats.
+
+The hidden positions of the letters are taken in a finite set $\{1,\dots,B\}$, whose elements we call \emph{bins}. At each time every colour occupies $m$ different bins; different colours may share bins. We describe first the motion of a single colour, then the words, and finally estimate the entropy lost when only the words are observed.
+
+\subsection{One colour: interlacing sets}
+Let $1\le m\le B/2$. For two sets $\xi=\{\xi_1<\dots<\xi_m\}$ and $\eta=\{\eta_1<\dots<\eta_m\}$ of bins, we write $\xi\prec\eta$ if
+\begin{equation}\label{eq:interlace}
+      \xi_1<\eta_1<\xi_2<\eta_2<\dots<\xi_m<\eta_m .
+\end{equation}
+Let $D$ be the matrix with rows and columns indexed by the $m$-element sets of bins, with $D_{\xi\eta}=1$ if $\xi\prec\eta$ and $D_{\xi\eta}=0$ otherwise.
+
+\begin{lemma}\label{lem:norm}
+Let $N=B-m$. The norm of $D$ is
+\begin{equation}\label{eq:norm}
+     \sigma_B=\prod_{j=1}^m\Bigl(2\sin\frac{(2j-1)\pi}{4N+2}\Bigr)^{-1}.
+\end{equation}
+There is a pair of random sets $(\xi,\eta)$ such that $\xi\prec\eta$ always holds and $\HH(\eta\mid\xi)+\HH(\xi\mid\eta)=2\log\sigma_B$.
+\end{lemma}
+
+\begin{proof}
+A set $\xi$ which indexes a nonzero row satisfies $\xi_{i+1}\ge\xi_i+2$ and $\xi_m\le B-1$. A set $\eta$ which indexes a nonzero column satisfies $\eta_{i+1}\ge\eta_i+2$ and $\eta_1\ge2$. The substitutions $\xi'_i=\xi_i-i+1$ and $\eta'_i=\eta_i-i$ identify each of these two families with the family of all $m$-element subsets of $\{1,\dots,N\}$, and~\eqref{eq:interlace} becomes
+\begin{equation}\label{eq:weakinterlace}
+      \xi'_1\le\eta'_1<\xi'_2\le\eta'_2<\dots<\xi'_m\le\eta'_m .
+\end{equation}
+Let $E$ be the $N\times N$ matrix with $E_{ij}=1$ for $i\le j$ and $E_{ij}=0$ for $i>j$. We claim that the minor of $E$ with rows $\xi'$ and columns $\eta'$ is $1$ if~\eqref{eq:weakinterlace} holds, and $0$ otherwise. The $i$-th row of this minor is $(0,\dots,0,1,\dots,1)$, where the number of zeros is the number of $j$ with $\eta'_j<\xi'_i$. These numbers of zeros do not decrease with $i$. If two of them are equal, or if the last one is $m$, the minor vanishes. Otherwise they are $0,1,\dots,m-1$, the submatrix is triangular with ones on the diagonal, and the condition obtained is exactly~\eqref{eq:weakinterlace}. So, apart from zero rows and columns, $D$ is the exterior power $\bigwedge^mE$, and its norm is the product of the $m$ largest singular values of $E$.
+
+The inverse of $E$ has the entries $1$ on the diagonal, $-1$ just above it, and $0$ elsewhere. Hence $E^{-1}(E^{-1})^\T$ is tridiagonal, with diagonal $(2,\dots,2,1)$ and with $-1$ next to the diagonal. For $\theta=\frac{(2j-1)\pi}{2N+1}$, $1\le j\le N$, the vector $(\sin i\theta)_{1\le i\le N}$ is an eigenvector with eigenvalue $2-2\cos\theta=4\sin^2\frac\theta2$; in the last row this uses $\sin(N+1)\theta=\sin N\theta$, which holds because $(N+\frac12)\theta$ is an odd multiple of $\frac\pi2$. These $N$ eigenvalues are distinct. The singular values of $E$ are therefore the numbers $\bigl(2\sin\frac{(2j-1)\pi}{4N+2}\bigr)^{-1}$. They decrease with $j$, and~\eqref{eq:norm} follows.
+
+Since the entries of $D$ are nonnegative, the maximum of $u^\T Dv$ over unit vectors is attained at vectors $u,v$ with nonnegative entries, and these satisfy $Dv=\sigma_Bu$ and $D^\T u=\sigma_Bv$. Let $(\xi,\eta)$ have the law
+\[
+    \PP(\xi,\eta)=\frac{u_\xi D_{\xi\eta}v_\eta}{\sigma_B}.
+\]
+The probabilities add up to $u^\T Dv/\sigma_B=1$, and the two marginal laws are $u_\xi^2$ and $v_\eta^2$. For a pair of positive probability,
+\[
+     \PP(\eta\mid\xi)\,\PP(\xi\mid\eta)=\frac{v_\eta}{\sigma_Bu_\xi}\cdot\frac{u_\xi}{\sigma_Bv_\eta}=\sigma_B^{-2}.
+\]
+Taking $-\log$ and the expectation proves the last assertion.
+\end{proof}
+
+We write $\pi_+$ for the law of $\xi$ and $\pi_-$ for the law of $\eta$ in the lemma. Each colour carries a sign. A colour with sign $+$ occupies a random set of bins with law $\pi_+$. When it is active, this set is replaced by a set with the conditional law of $\eta$ given $\xi$, and the sign becomes $-$. A colour with sign $-$ has the law $\pi_-$; when it is active, the set is replaced according to the conditional law of $\xi$ given $\eta$, and the sign becomes $+$. The old and the new set always interlace, and the law of the new set is the one that corresponds to the new sign.
+
+\subsection{All colours: from bins to words}
+At time $0$, give the colours $0,1,2,\dots,n-1$ the signs $+,-,+,-,\dots$, and choose their sets of bins independently, with the laws $\pi_\pm$ prescribed by the signs. At step $k$ the active colour is $k\bmod n$; it is updated as above, independently of everything else. At each time the sets of the $n$ colours are thus independent, with the laws given by the current signs. The signs are deterministic and return to their initial values after a \emph{cycle} of $2n$ steps, in which each colour is active once with each sign.
+
+\begin{lemma}\label{lem:signs}
+At each step, the numbers of signs $+$ and $-$ among the $n-1$ colours that are not active differ by at most one. In particular each sign occurs at least $\frac{n-2}2$ times.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be the active colour in one of the first $n$ steps. The colours $0,\dots,c-1$ have already changed sign and have the signs $-,+,-,\dots$; the colours $c+1,\dots,n-1$ have alternating signs beginning with $(-1)^{c+1}$. If $c$ is even, the first group contains as many $+$ as $-$, and the second one begins with $-$. If $c$ is odd, the first group contains one more $-$ than $+$, and the second one begins with $+$. In both cases the number of $-$ minus the number of $+$ is $0$ or $1$. In the next $n$ steps all signs are reversed, and then the pattern repeats.
+\end{proof}
+
+The word at a given time lists the pairs (colour, bin occupied by this colour) in the order of the bins. It remains to say how the letters in the same bin are ordered. At time $0$ we use an arbitrary fixed rule. At a step, the survivors keep their order. For each new letter, in bin $b$ say, let $C_b$ be the number of survivors in bin $b$; they leave $1+C_b$ places for the new letter in this bin, before, between and after them, and we choose one of these places uniformly at random, independently of all other choices. There is at most one new letter in each bin.
+
+\begin{lemma}\label{lem:islegal}
+The words obtained in this way form a legal history. In its schedule, $\delta_k=1$ if the active colour has the sign $+$ before step $k$, and $\delta_k=0$ if it has the sign $-$.
+\end{lemma}
+
+\begin{proof}
+Every colour has $m$ letters, and the survivors keep their order. By~\eqref{eq:interlace} the $2m$ bins of the old and the new set of the active colour are different, and in the order of the bins the old and the new letters alternate, wherever they are placed inside their bins. For the sign $+$ this order begins with an old letter, that is, with a removal; for the sign $-$ it begins with an insertion. Lemma~\ref{lem:criterion} applies.
+\end{proof}
+
+\subsection{How much do the words forget?}
+We now assume $n\ge3$. Let
+\[
+     \rho_b=\tfrac12\bigl(\pi_+\{\xi\ni b\}+\pi_-\{\eta\ni b\}\bigr),\qquad \sum_{b=1}^B\rho_b=m .
+\]
+
+\begin{proposition}\label{prop:value}
+For $n\ge3$ and $1\le m\le B/2$ we have $m\,\Gamma_n\ge V$, where
+\begin{equation}\label{eq:value}
+    V=\log\sigma_B+\sum_b\rho_b\log\bigl((n-2)\rho_b\bigr)-\frac{2B\log3}{n-2}-(\log B)\sum_b\rho_b\,\e^{-(n-2)\rho_b},
+\end{equation}
+and both sums are over the bins $b$ with $\rho_b>0$.
+\end{proposition}
+
+The first term is the entropy of the motion of one colour. The second one is the gain from the choice of the places inside the bins. The last two terms bound the information on the bins that cannot be read off from the words.
+
+\begin{proof}
+Consider one step. Let $\past$ be the complete past: all sets of bins and all words up to the time just before the step. Let $\eta$ be the new set of the active colour (for either sign) and $w'$ the new word. Given $\past$ and $\eta$, the word $w'$ determines the places chosen inside the bins, and conversely. The number $C_b$ of survivors in bin $b$ is a function of $\past$ and is independent of $\eta$, because the colours evolve independently. Therefore
+\begin{align}
+   \HH(w'\mid\past)&=\HH(w',\eta\mid\past)-\HH(\eta\mid w',\past)\notag\\
+   &=\HH(\eta\mid\past)+\sum_b\PP(b\in\eta)\,\E\log(1+C_b)-\HH(\eta\mid w',\past).\label{eq:chain}
+\end{align}
+
+\emph{The last term.} We describe $\eta$, when $w'$ and $\past$ are known. The word $w'$ locates each new letter between two survivors, whose bins are known. Its own bin is in doubt only if these two bins are different. More precisely, for each new letter, look at the nearest survivor on its left and the nearest survivor on its right in the word $w'$. If both exist and are in the same bin, this is the bin of the new letter. Otherwise one of the following holds: the new letter is in the same bin as its left neighbour; it is in the same bin as its right neighbour; its bin contains no survivor. We record which case occurs, and in the third case we also record the bin. These records determine $\eta$. The set of letters that need a record is a function of $w'$ and $\past$. By the chain rule, applied first to the list of cases and then to the list of bins,
+\begin{equation}\label{eq:records}
+   \HH(\eta\mid w',\past)\le(\log3)\,\E[\text{number of records}]+(\log B)\sum_b\PP(b\in\eta)\,\PP(C_b=0).
+\end{equation}
+A new letter in bin $b$ needs a record only if it is placed before all survivors of its bin or after all of them. Given $C_b$, this has probability at most $\frac2{1+C_b}$, also when $C_b=0$. So the expected number of records is at most $2\sum_b\PP(b\in\eta)\,\E\frac1{1+C_b}$.
+
+\emph{The number of survivors in a bin.} The variable $C_b$ is a sum of $n-1$ independent Bernoulli variables, and by Lemma~\ref{lem:signs} its mean is at least $\frac{n-2}2\bigl(\pi_+\{\xi\ni b\}+\pi_-\{\eta\ni b\}\bigr)=(n-2)\rho_b$. For $0\le z\le1$ this gives $\E z^{C_b}\le\e^{-(n-2)\rho_b(1-z)}$. If $\rho_b>0$, we deduce
+\begin{equation}\label{eq:Cb}
+\begin{gathered}
+   \PP(C_b=0)\le\e^{-(n-2)\rho_b},\qquad
+   \E\frac1{1+C_b}=\int_0^1\E z^{C_b}\,\dif z\le\frac1{(n-2)\rho_b},\\
+   \E\log(1+C_b)\ge-\log\E\frac1{1+C_b}\ge\log\bigl((n-2)\rho_b\bigr);
+\end{gathered}
+\end{equation}
+the last line uses Jensen's inequality.
+
+\emph{Average over a cycle.} In a cycle of $2n$ steps, each colour is active once with each sign. By Lemma~\ref{lem:norm}, the average of $\HH(\eta\mid\past)$ over the cycle is $\log\sigma_B$. The average of $\PP(b\in\eta)$ is $\rho_b$, since $n$ steps lead to the law $\pi_-$ and $n$ steps to $\pi_+$. We insert~\eqref{eq:records} and~\eqref{eq:Cb} in~\eqref{eq:chain} and take the average. The records contribute at most
+\[
+     2(\log3)\sum_{b:\,\rho_b>0}\rho_b\cdot\frac1{(n-2)\rho_b}\le\frac{2B\log3}{n-2};
+\]
+here it matters that we average over both signs, so that $\PP(b\in\eta)$ becomes $\rho_b$ and cancels the denominator. The average of $\HH(w'\mid\past)$ over a cycle is thus at least $V$.
+
+\emph{Conclusion.} Let $t$ be a multiple of $2n$. By the chain rule, and since conditioning on more information decreases the entropy, the entropy of $(w_0,\dots,w_t)$ is at least $tV$. The schedule is deterministic, so $\log\Lambda_t\ge tV$, and the result follows from the definition of $\Gamma_n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:limit}}
+The upper bound in~\eqref{eq:explicit} is contained in Proposition~\ref{prop:upper}. We prove that $\Gamma_n\ge\log\frac{\e n}\pi-\frac7{\sqrt n}$ for every $n\ge2$. Suppose first that $n\le150$. Then $\frac7{\sqrt n}\ge\frac7{\sqrt{150}}>0.571$, while $\log2+1-\log\pi<0.549$. So~\eqref{eq:mone} gives
+\[
+    \Gamma_n>\log n-\log2>\log\frac{\e n}\pi-\frac7{\sqrt n}.
+\]
+
+Let now $n\ge150$. We apply Proposition~\ref{prop:value} with
+\[
+     B=n,\qquad m=\lceil\sqrt n\,\rceil,\qquad r=\frac mn\ge\frac1{\sqrt n},
+\]
+and estimate the terms of $V$. The number $r$ is the average of the $\rho_b$.
+
+\emph{Unequal bins and empty bins.} Put $\Phi(\rho)=\rho\log\frac\rho r-\rho+r$, with $\Phi(0)=r$. Since $\sum_b\rho_b=m=nr$,
+\[
+    \sum_b\rho_b\log\bigl((n-2)\rho_b\bigr)=m\log\bigl((n-2)r\bigr)+\sum_b\Phi(\rho_b).
+\]
+The function $\Phi$ is nonnegative and convex, with minimum $\Phi(r)=0$. The sum of the $\Phi(\rho_b)$ compensates the last term of~\eqref{eq:value} for the bins with small $\rho_b$. Indeed, if $\rho_b\le\frac r2$, then
+\[
+    \Phi(\rho_b)\ge\Phi\Bigl(\frac r2\Bigr)=\frac{1-\log2}2\,r\ge\frac{1-\log2}{2\sqrt n}\ge\frac{\log n}{\e(n-2)}\ge(\log n)\,\rho_b\,\e^{-(n-2)\rho_b}.
+\]
+The third inequality holds for $n\ge150$, because $\frac{\sqrt n\log n}{n-2}$ is decreasing in this range and is at most $0.4147$ at $n=150$, while $\frac{\e(1-\log2)}2>0.417$. The last inequality is $z\e^{-z}\le\e^{-1}$. For the bins with $\rho_b>\frac r2$ we have $(n-2)\rho_b\ge\frac{n-2}{2\sqrt n}=\frac{\sqrt n}2-\frac1{\sqrt n}$. Altogether,
+\[
+    V\ge\log\sigma_B+m\log\frac{(n-2)m}n-\frac{2n\log3}{n-2}-m(\log n)\,\e^{-\sqrt n/2+1/\sqrt n}.
+\]
+
+\emph{The norm.} Since $2\sin x\le2x$ for $x\ge0$, we have, with $N=n-m$,
+\[
+   \log\sigma_B\ge m\log\frac{2N+1}\pi-\log\bigl(1\cdot3\cdots(2m-1)\bigr).
+\]
+Stirling's formula with its classical error bounds $\frac1{12k+1}<\log\frac{k!}{\sqrt{2\pi k}\,(k/\e)^k}<\frac1{12k}$ gives
+\begin{equation}\label{eq:stirling}
+     1\cdot3\cdots(2m-1)=\frac{(2m)!}{2^mm!}\le\sqrt2\,\Bigl(\frac{2m}\e\Bigr)^m\qquad(m\ge1).
+\end{equation}
+Hence
+\[
+    \log\sigma_B\ge m\log\frac{\e\,(N+\frac12)}{\pi m}-\frac{\log2}2 ,\qquad N+\tfrac12=n-m+\tfrac12\ge n-\sqrt n-\tfrac12 .
+\]
+
+\emph{Sum.} We divide by $m\ge\sqrt n$ and obtain $\Gamma_n\ge V/m\ge\log\frac{\e n}\pi-\beta_n$ with
+\[
+    \beta_n=-\log\Bigl(1-\frac2n\Bigr)-\log\Bigl(1-\frac1{\sqrt n}-\frac1{2n}\Bigr)+\frac{\log2}{2\sqrt n}+\frac{2n\log3}{(n-2)\sqrt n}+(\log n)\,\e^{-\sqrt n/2+1/\sqrt n}.
+\]
+Each of the five terms, multiplied by $\sqrt n$, is nonincreasing for $n\ge150$: for the first two this follows from the power series of the logarithm in the variable $1/\sqrt n$, and the others are immediate. At $n=150$ we have $\sqrt n\,\beta_n<3.98$. Therefore
+\begin{equation}\label{eq:four}
+    \Gamma_n\ge\log\frac{\e n}\pi-\frac4{\sqrt n}\qquad(n\ge150),
+\end{equation}
+which is stronger than what we need. By Proposition~\ref{prop:regions}, the lower bound for $\Gamma_n$ holds for $\tau_n\log2$, and by Proposition~\ref{prop:bands} it holds for $\mu_n\log2$. This proves~\eqref{eq:explicit}, and the limits in~\eqref{eq:limit} follow.\qed
+
+\begin{remark}
+With $B$ bins, the records cost about $2B(\log3)/(nm)$ per letter, and the fact that letters of the same colour exclude one another from some bins costs about $m/B$ per letter. The product of these two losses does not depend on $B$ or $m$. This suggests that the method of this section cannot give a better error than $n^{-1/2}$. In Appendix~\ref{sec:sharper} the bins disappear, and with them both losses.
+\end{remark}

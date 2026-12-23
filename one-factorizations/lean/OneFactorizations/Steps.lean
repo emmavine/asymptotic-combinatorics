@@ -1,7 +1,7 @@
 module
 
 public import OneFactorizations.Glue
-public import OneFactorizations.SparseFormula
+public import OneFactorizations.Defs
 
 @[expose] public section
 
@@ -160,8 +160,8 @@ def ProductAsymptotic : Prop :=
 def StepNormColours : Prop := NormTailColours
 /-- The Gaussian estimate. -/
 def StepGauss : Prop := GaussIntegral
-/-- Concentration for few colours, from the sparse formula and the Gaussian estimate. -/
-def StepSmallBlock : Prop := McKayWormald → GaussIntegral → SmallBlock
+/-- Concentration for few colours, from the Gaussian estimate. -/
+def StepSmallBlock : Prop := GaussIntegral → SmallBlock
 /-- Two blocks, from the concentration for few colours. -/
 def StepTwoBlocks : Prop := SmallBlock → TwoBlocks
 /-- The entropy gain, from the two blocks. -/

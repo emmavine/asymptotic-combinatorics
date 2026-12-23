@@ -21,7 +21,7 @@ A one-factorization of the complete graph $K_N$, $N=2n$, is a partition of its e
 \[
  (1+o(1))\,2^{n-1}\e^{n/2-2/3}\Bigl(\frac{d!^{\,2}}{d^{d}}\Bigr)^{n},
 \]
-and that a uniformly random schedule, apart from its last $h$ rounds for any $h\to\infty$, is close in total variation to the schedule obtained by choosing one admissible round at a time uniformly at random. The upper bound compares a uniformly random schedule with the random greedy one through their relative entropy. The formula agrees with a numerical prediction implicit in work of Hasheminezhad and McKay. The only external input for the formula is the published asymptotic number of regular graphs, and assuming it the formula has also been proved in Lean~4.
+and that a uniformly random schedule, apart from its last $h$ rounds for any $h\to\infty$, is close in total variation to the schedule obtained by choosing one admissible round at a time uniformly at random. The upper bound compares a uniformly random schedule with the random greedy one through their relative entropy. The formula agrees with a numerical prediction implicit in work of Hasheminezhad and McKay. The formula needs the number of regular graphs in two cases only; both are known, and short proofs are given in an appendix. The formula has also been proved in Lean~4, without any hypothesis.
 \end{abstract}
 
 \maketitle
@@ -40,6 +40,8 @@ and that a uniformly random schedule, apart from its last $h$ rounds for any $h\
 \input{sections/12-entropy}
 \input{sections/13-evaluation}
 \input{sections/14-formal}
+\appendix
+\input{sections/15-appendix}
 \input{sections/declaration}
 
 \bibliographystyle{alphaurl}

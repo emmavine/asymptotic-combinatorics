@@ -1,0 +1,184 @@
+\section{From words to tilings}\label{sec:bands}
+
+For the lower bounds it is convenient to work with a band of cells whose ends move from level to level, and to count sequences of words in such a band. In this section we turn these sequences into tilings: first of suitable regions, which is short, and then of rectangles, which takes more work.
+
+\subsection{Legal histories}
+Fix $m\ge1$ and put $W=nm$. We now replace the label of a ribbon by its residue modulo $n$, which we call the \emph{colour} of the ribbon; it is an element of $\Z/n\Z$. On a given level, two ribbons with the same colour have the same label. The ribbons that end at level $\ell$ and those that begin at level $\ell+1$ have labels $\ell$ and $\ell+n$, hence the same colour $\ell\bmod n$. We call it the \emph{active} colour of the step from $\ell$ to $\ell+1$. In a step, the letters of the active colour are thus removed, and new letters of the same colour are inserted. A word of length $W$ is \emph{balanced} if it contains each of the $n$ colours $m$ times.
+
+Consider a band which has $W$ consecutive cells on each level, and suppose that its leftmost cell on level $\ell+1$ has a first coordinate larger by $\delta\in\{0,1\}$ than its leftmost cell on level $\ell$. Number the cells of each level from left to right by $1,\dots,W$. If a surviving letter moves from position $i$ to position $j$, then its first coordinate increases by $j-i+\delta$. Condition~(ii) of Lemma~\ref{lem:coding} becomes
+\begin{equation}\label{eq:legal}
+    j-i\in\{0,1\}\ \text{ if }\delta=0,\qquad j-i\in\{-1,0\}\ \text{ if }\delta=1 .
+\end{equation}
+A \emph{legal history} of length $t$ with \emph{schedule} $(\delta_0,\dots,\delta_{t-1})\in\{0,1\}^t$ is a sequence of balanced words $w_0,\dots,w_t$ such that, for $0\le k<t$, the words $w_k$ and $w_{k+1}$ have the same survivors, in the same order, when the active colour is $k\bmod n$, and all the survivors satisfy~\eqref{eq:legal} with $\delta=\delta_k$. An example of a step is shown in Figure~\ref{fig:step}. All letters of the active colour are considered as removed, and those of the next word as inserted, even if a letter reappears at the same place. The rules thus say nothing about the active letters; only the other letters have to be followed.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9mm,y=9mm,font=\small]
+\foreach \x/\y in {2/2,3/3,4/5,6/6,7/8,8/9}
+   \draw[line width=1pt,black!55] (\x,0)--(\y,1.6);
+\foreach \x/\y/\c/\f in {2/0/B/ribtwo,3/0/C/ribthree,4/0/D/ribfour,6/0/C/ribthree,7/0/B/ribtwo,8/0/D/ribfour,
+    2/1.6/B/ribtwo,3/1.6/C/ribthree,5/1.6/D/ribfour,6/1.6/C/ribthree,8/1.6/B/ribtwo,9/1.6/D/ribfour}
+   \node[fill=\f,text=white,rounded corners=1.2pt,minimum size=6mm,inner sep=0pt] at (\x,\y) {$\c$};
+\foreach \x/\y in {1/0,5/0,4/1.6,7/1.6}
+   \node[fill=ribone,text=white,circle,minimum size=6.4mm,inner sep=0pt] at (\x,\y) {$A$};
+\node[left] at (.4,0) {level $\ell$};
+\node[left] at (.4,1.6) {level $\ell+1$};
+\end{tikzpicture}
+\caption{A legal step with $n=4$, $m=2$ and $\delta=1$. The active colour is $A$ (discs): its two letters are removed and two new ones are inserted. Cells with the same first coordinate are drawn above each other. Every survivor moves by $0$ or $1$ to the right.}
+\label{fig:step}
+\end{figure}
+
+The number $j-i$ in~\eqref{eq:legal} is the number of letters inserted before the survivor minus the number of letters removed before it. This gives a convenient criterion.
+
+\begin{lemma}\label{lem:criterion}
+Suppose that $m$ letters of the active colour are removed and $m$ are inserted, and that the removals and the insertions can be arranged in one linear order, compatible with their places among the survivors, in which they alternate. If this order begins with an insertion, the step is legal with $\delta=0$; if it begins with a removal, the step is legal with $\delta=1$.
+\end{lemma}
+
+\begin{proof}
+If the alternating sequence begins with an insertion, then every initial segment of it contains as many insertions as removals, or one more. So $j-i\in\{0,1\}$ for every survivor. The other case is the same with the roles exchanged.
+\end{proof}
+
+\subsection{Regions with many tilings}\label{ss:regions}
+For $m,t\ge1$ let $\Lambda_t=\Lambda_t(m)$ be the largest number of legal histories of length $t$ with a common schedule. It is at least $1$, because a history in which the word never changes is legal for every schedule. We put
+\begin{equation}\label{eq:rate}
+    \Gamma_n=\sup_{m\ge1}\ \limsup_{t\to\infty}\frac{\log\Lambda_t(m)}{mt}.
+\end{equation}
+The denominator is natural: a band contains $m$ new ribbons per level. Our lower bounds for $\tau_n$ and $\mu_n$ are lower bounds for $\Gamma_n$.
+
+Let $K_t=K_t(m)$ be the largest number of legal histories of length $t$ which have the same schedule, the same first word and the same last word. There are at most $W!$ balanced words, so there are at most $(W!)^2$ pairs of a first and a last word, and
+\begin{equation}\label{eq:pigeonhole}
+    K_t\ge\max\Bigl(1,\frac{\Lambda_t}{(W!)^2}\Bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:regions}
+Let $n\ge2$. For all $m,t\ge1$ there is a region which is tiled by $m(t+n)$ ribbons and has at least $K_t(m)$ tilings. Consequently $\tau_n\log2\ge\Gamma_n$.
+\end{proposition}
+
+\begin{proof}
+Choose a schedule $(\delta_k)$ and two words $w,w'$ for which there are $K_t$ legal histories from $w$ to $w'$. Let $X_k=\delta_0+\dots+\delta_{k-1}$. The band consists of the cells of the levels $0,1,\dots,t$ whose first coordinate $x$ satisfies $X_k\le x<X_k+W$, where $k$ is the level.
+
+Let $w_0,\dots,w_t$ be one of these histories, and write the letters of $w_k$ in the cells of level $k$ of the band. We replace each colour on level $k$ by the label $j\in\{k,\dots,k+n-1\}$ which belongs to it. By~\eqref{eq:legal} we can join the survivors from level to level, as in Lemma~\ref{lem:coding}. This gives a partition of the band into ribbons, some of which are cut at level $0$ or at level $t$. We complete the ribbons vertically. If a ribbon with label $j<n-1$ covers the cell $(x,-x)$ of level $0$, we add the cells below this one, down to level $j-n+1$. If a ribbon with label $j>t$ covers the cell $(x,t-x)$ of level $t$, we add the cells above this one, up to level $j$. Different ribbons use different columns below level $0$, and also above level $t$, so the completed ribbons are disjoint. They tile a region $R$. Their labels are $0,1,\dots,t+n-1$, and each label occurs $m$ times.
+
+The cells added below the band depend only on the first word $w$, and those added above it only on the last word $w'$. Between them, the whole band is covered. So $R$ is the same for all the $K_t$ histories. Different histories give different tilings of $R$, by Lemma~\ref{lem:coding}. This proves the first assertion. With~\eqref{eq:pigeonhole},
+\[
+    \tau_n\log2\ge\frac{\log K_t}{m(t+n)}\ge\frac{\log\Lambda_t-2\log(W!)}{m(t+n)} .
+\]
+For fixed $m$ the number $W=nm$ is fixed. We take the upper limit as $t\to\infty$, and then the supremum over $m$.
+\end{proof}
+
+Regions are allowed to have holes and several components, but the regions of this proof have neither. Since $X_{k+1}-X_k\in\{0,1\}$ for all $k$, every column meets $R$ in consecutive cells, and neighbouring columns contain adjacent cells of the band.
+
+\subsection{One letter of each colour}\label{ss:mone}
+\begin{lemma}\label{lem:mone}
+For every $n\ge2$,
+\begin{equation}\label{eq:mone}
+      \Gamma_n\ge\log\frac{n+1}2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $m=1$. The word is then a permutation of the $n$ colours, and a step moves a single letter. Suppose that the active letter is at position $i$. If $\delta=0$, it can go to each of the positions $1,\dots,i$: the letters between its new and its old position move by one to the right. If $\delta=1$, it can go to each of the positions $i,\dots,n$. The two numbers of possibilities add up to $n+1$, whatever the word is. So the total number of legal histories of length $t$, for all $2^t$ schedules together, is $n!\,(n+1)^t$, and some schedule has at least $n!\bigl(\frac{n+1}2\bigr)^t$ of them.
+\end{proof}
+
+\begin{remark}
+In the stair regions of Figure~\ref{fig:tilings}(c), with $n$ odd, the levels away from the two ends have alternately $\frac{n-1}2$ and $\frac{n+1}2$ cells. One ribbon starts at every second step and may be inserted at any of $\frac{n+1}2$ places; one ribbon ends at each of the other steps. This gives $\frac{n+1}2$ choices per ribbon, in agreement with \cite[Theorem~2.6]{CK23a}. The lemma obtains the same number, for every $n$, as an average over the two directions in which a band can move.
+\end{remark}
+
+\subsection{Rectangles}\label{ss:rectangles}
+\emph{The rest of this section is needed for $\mu_n$ only.} A reader interested in arbitrary regions can pass directly to Section~\ref{sec:elementary}: with Proposition~\ref{prop:regions}, it gives the limit of $\tau_n-\log_2n$.
+
+\begin{proposition}\label{prop:bands}
+For every $n\ge2$ we have $\mu_n\log2\ge\Gamma_n$.
+\end{proposition}
+
+We now have to close the two moving ends of the bands without losing entropy. The proof has three steps: we make a band return to its initial word (Lemma~\ref{lem:period}), we let many bands cross a strip with fixed ends (Lemma~\ref{lem:strip}), and we place such strips in a rectangle. We first explain how to pass from one word to another.
+
+\begin{lemma}\label{lem:connect}
+Let $w$ and $w'$ be two words of length $h$ over $\Z/n\Z$, each colour having the same number of letters in both. Starting at any level divisible by $n$, one can go from $w$ to $w'$ in exactly $c_h=nh^2$ steps which obey~\eqref{eq:legal} with $\delta=0$.
+\end{lemma}
+
+\begin{proof}
+A step with $\delta=0$ may leave the word unchanged. It may also exchange a letter of the active colour with its left neighbour, if this neighbour has another colour: the neighbour survives and moves one position to the right, and all other survivors stay in place. Hence any two adjacent letters of different colours can be exchanged at a step where the colour of the right one is active. At most $h(h-1)/2$ such exchanges lead from $w$ to $w'$, and we wait less than $n$ steps before each of them. We complete the sequence with steps which change nothing.
+\end{proof}
+
+Several disjoint intervals of a word can be modified at the same time in this way, since with $\delta=0$ each interval keeps its place.
+
+Let $\mathbf a=(n-1,0,1,\dots,n-2)$, and let $\mathbf a^m$ be the word $\mathbf a$ repeated $m$ times.
+
+\begin{lemma}\label{lem:period}
+Let $m,t\ge1$, let $K=K_t(m)$, and let $t'$ be the smallest multiple of $n$ with $t'\ge t$. There is a schedule of length $L=2t'+4c_W$ such that
+\begin{enumerate}
+\item[(i)] at least $K^2$ legal histories with this schedule begin and end with the word $\mathbf a^m$;
+\item[(ii)] the schedule contains exactly $t'$ steps with $\delta=1$, and every colour is active in exactly $t'/n$ of them.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose a schedule and two words $w,w'$ with $K$ legal histories of length $t$ from $w$ to $w'$, and add to each of them $t'-t$ steps with $\delta=0$ in which the word does not change. We compose the following pieces. All their lengths are divisible by $n$, so that each piece begins with the active colour $0$.
+\begin{enumerate}
+\item[1.] Go from $\mathbf a^m$ to $w$ in $c_W$ steps with $\delta=0$, by Lemma~\ref{lem:connect}.
+\item[2.] Follow one of the $K$ histories from $w$ to $w'$, in $t'$ steps.
+\item[3.] Go from $w'$ to $\mathbf a^m$ in $c_W$ steps with $\delta=0$.
+\item[4.] Repeat 1--3 with another of the $K$ histories, chosen independently, but reflected: all words of this history are reversed and every $\delta_k$ is replaced by $1-\delta_k$. The connections are made as before with $\delta=0$, now from $\mathbf a^m$ to the reversal of $w$ and from the reversal of $w'$ to $\mathbf a^m$.
+\end{enumerate}
+Reversing the words changes $j-i$ into $i-j$, so the reflected history is legal by~\eqref{eq:legal}. This proves (i). For each $k<t'$, exactly one of the two histories has $\delta=1$ in its step number $k$, whose active colour is $k\bmod n$. This proves (ii).
+\end{proof}
+
+We call the piece of length $L$ constructed in this lemma a \emph{period}. During a period, the band moves to the right by $t'$ cells. Let $\mathbf b$ be the word of length $t'$ that lists, in \emph{reverse} order, the active colours of the steps with $\delta=1$. By (ii), it contains every colour $t'/n$ times.
+
+\begin{lemma}\label{lem:strip}
+We keep the notation of Lemma~\ref{lem:period}. Let $J,Q\ge1$ and $X=JW+Qt'$. In a strip with $X$ cells on every level and with fixed ends, at least $K^{2JQ}$ sequences of $QL$ steps, which begin with the active colour $0$ and obey~\eqref{eq:legal} with $\delta=0$, lead from the word $\mathbf a^{mJ}\mathbf b^Q$ to the word $\mathbf b^Q\mathbf a^{mJ}$.
+\end{lemma}
+
+\begin{proof}
+Put $J$ bands side by side at the left of the strip, and let each of them run through $Q$ periods. They have the same schedule, but their histories are chosen independently, which gives $K^{2JQ}$ choices. The other $Qt'$ cells of the strip serve as a reservoir (Figure~\ref{fig:strip}). When the bands do not move, the letters of the reservoir stay in place. When the bands move by one cell, all letters of the reservoir move by one cell to the right; the last letter of the strip is removed, and a letter of the active colour is inserted at the left end.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.95cm,y=.8cm,font=\small]
+\foreach \x/\y in {0/0,1.5/1,3/2}{
+ \draw[fill=black!18] (\x,\y) rectangle ++(7,.62);
+ \node at (\x+3.5,\y+.31) {$J$ bands};
+}
+\foreach \x/\y/\w in {0/2/3,7/0/3,0/1/1.5,8.5/1/1.5}
+ \draw (\x,\y) rectangle ++(\w,.62);
+\node at (8.5,.31) {$\mathbf b^Q$};
+\node at (1.5,2.31) {$\mathbf b^Q$};
+\draw[-{Stealth}] (-.4,.05)--(-.4,2.6) node[midway,left] {level};
+\end{tikzpicture}
+\caption{The bands cross a strip with fixed ends. The white cells are the reservoir.}
+\label{fig:strip}
+\end{figure}
+
+For example, let $n=2$, $t'=2$ and $Q=1$, and suppose that the bands move at two steps, with the active colours $0$ and then $1$. Then $\mathbf b=10$. If $[\cdots]$ stands for the bands, the word of the strip is successively
+\[
+    [\cdots]\,1\,0,\qquad 0\,[\cdots]\,1,\qquad 1\,0\,[\cdots].
+\]
+At each move, the removed letter is of the active colour, as it must be. This holds in general, because the reservoir on the right is read from its right end, and $\mathbf b$ lists the active colours of the moves in reverse order. After $Q$ periods the bands are at the right end, and the letters inserted on their left form the word $\mathbf b^Q$.
+
+It remains to check~\eqref{eq:legal} with $\delta=0$ for the strip. A surviving letter of a band changes its first coordinate by $j-i+\delta_k\in\{0,1\}$, where $i$ and $j$ are its positions in the band. A surviving letter of the reservoir moves by $0$ or $1$ to the right, as we have seen. Every step removes and inserts the same number of letters, all of the active colour.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bands}]
+We use the notation of the two lemmas. Let $Y$ be a multiple of $n$, large compared with $X$, and consider the rectangle $0\le x<X$, $0\le y<Y$. The levels $\ell$ with $X-1\le\ell\le Y-1$ have $X$ cells; we call them full. In the tiling by vertical ribbons, the ribbon that covers the cells $(x,jn),\dots,(x,jn+n-1)$ has the colour of $x-1$. Since $X$ is divisible by $n$, the word of this tiling on every full level is $\mathbf a^{X/n}$.
+
+Starting from this word at a full level divisible by $n$, we perform the following \emph{loop}.
+\begin{enumerate}
+\item[1.] In $c_{t'}$ steps, transform the last $Q$ blocks of length $t'$ from $\mathbf a^{t'/n}$ into $\mathbf b$, all at the same time. This is possible by Lemma~\ref{lem:connect}.
+\item[2.] Let the bands cross the strip, in $QL$ steps, by Lemma~\ref{lem:strip}.
+\item[3.] In $c_{t'}$ steps, transform the first $Q$ blocks from $\mathbf b$ into $\mathbf a^{t'/n}$.
+\end{enumerate}
+The loop leads from the word of the vertical tiling to itself. Its length $QL+2c_{t'}$ is divisible by $n$, and it offers at least $K^{2JQ}$ choices. Repeat it as often as the full levels permit, and use the vertical tiling elsewhere. By Lemma~\ref{lem:coding}, all these sequences of words correspond to different tilings of the rectangle, which consist of $XY/n$ ribbons. Letting $Y\to\infty$ with all other parameters fixed, we get
+\[
+     \mu_n\log2\ \ge\ \frac nX\cdot\frac{2JQ\log K}{QL+2c_{t'}}=\frac{2nJQ\log K}{(JW+Qt')(QL+2c_{t'})}.
+\]
+Now let $J\to\infty$ and then $Q\to\infty$. Since $W=nm$ and $t'<t+n$, this gives, with~\eqref{eq:pigeonhole},
+\[
+     \mu_n\log2\ \ge\ \frac{2\log K}{mL}\ \ge\ \frac{\log\Lambda_t-2\log(W!)}{m(t+n+2c_W)}.
+\]
+As before, we take the upper limit as $t\to\infty$ for fixed $m$, and then the supremum over $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+The lower bound follows from Lemma~\ref{lem:mone} and Proposition~\ref{prop:bands}, the inequality $\mu_n\le\tau_n$ is obvious, and the upper bounds are contained in Proposition~\ref{prop:upper}.
+\end{proof}

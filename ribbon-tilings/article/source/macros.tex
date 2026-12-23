@@ -1,0 +1,61 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Cat}{\mathsf{G}}
+\newcommand{\HH}{\mathsf{H}}          % Shannon entropy, in nats
+\newcommand{\hh}{\mathsf{h}}          % differential entropy, in nats
+\newcommand{\past}{\mathcal{P}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\rank}{rank}
+
+% AI systems used for the original manuscripts.
+\newcommand{\originaltools}{Astra~6.3}
+% Sentences on formal verification: abstract, introduction, declaration.
+\newcommand{\formalabstract}{The two limits, the inequality $\tau_n<\log_2n$ and an explicit lower bound for $\mu_n$ have been formally verified in Lean~4.}
+\newcommand{\formalintro}{Theorem~\ref{thm:finite}, apart from the constant $0.158$, and Theorem~\ref{thm:limit}, apart from the error term of the upper bound, have also been proved formally in Lean~4; Theorem~\ref{thm:sharper} has not. Section~\ref{sec:formal} gives the details.}
+\newcommand{\formalstatus}{The Lean kernel has checked the limits and the bounds listed in Section~\ref{sec:formal}; Theorem~\ref{thm:sharper} and the other statements named there have not been checked in this way.}
+
+% Colours and styles of the figures.
+\definecolor{ribone}{RGB}{24,76,135}
+\definecolor{ribtwo}{RGB}{0,140,120}
+\definecolor{ribthree}{RGB}{214,120,40}
+\definecolor{ribfour}{RGB}{105,105,115}
+\tikzset{
+  ribbon/.style={line width=6.2mm*#1,line cap=round,line join=round},
+  riba/.style={ribbon=.46,draw=ribone!85},
+  ribb/.style={ribbon=.46,draw=ribtwo!75},
+  ribc/.style={ribbon=.46,draw=ribthree!85},
+  cell/.style={draw=black!35,line width=.35pt}
+}

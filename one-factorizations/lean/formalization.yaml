@@ -3,10 +3,10 @@ version: "v0.4"
 project:
   name: "The number of one-factorizations of the complete graph"
   description: >-
-    Let d = 2n - 1. Assuming the enumeration theorem for regular graphs of Liebenau and Wormald (J. Eur. Math. Soc. 26
-    (2024), Corollary 1.5), this project proves that the number of one-factorizations of the complete graph K_{2n} with
-    numbered matchings is equivalent to 2^(n-1) e^(n/2 - 2/3) (d!^2/d^d)^n as n tends to infinity. The assumed theorem is a
-    hypothesis of the formal statements. The formal statements use Mathlib only.
+    Let d = 2n - 1. This project proves that the number of one-factorizations of the complete graph K_{2n} with numbered
+    matchings is equivalent to 2^(n-1) e^(n/2 - 2/3) (d!^2/d^d)^n as n tends to infinity. No published theorem is assumed.
+    The two cases of the enumeration of regular graphs which the proof needs (degree n on 2n vertices; an upper bound for
+    small degrees) are proved here; they were known. The formal statements use Mathlib only.
   authors:
     - "Emma Vine"
   license: "Apache-2.0"
@@ -25,15 +25,30 @@ sources:
     relationship: "other"
     location: "one-factorizations/article/one-factorizations.pdf in this repository"
     note: >-
-      Only its Theorem A is formalized. Theorem A uses one external theorem, the one of Liebenau and Wormald. Theorem B
-      (for h < N^(1/200)) and Corollary C (for j < N^(1/200)) use in addition a theorem of P. Gao (Random Structures
-      Algorithms 62 (2023), doi:10.1002/rsa.21127). The formal proof does not follow every argument of the article.
+      Only its Theorem A is formalized. Since its version 2, the article does not assume an enumeration theorem for
+      Theorem A either (see its Appendix A). Theorem B (for h < N^(1/200)) and Corollary C (for j < N^(1/200)) use in
+      addition a theorem of P. Gao (Random Structures Algorithms 62 (2023), doi:10.1002/rsa.21127). The formal proof does
+      not follow every argument of the article.
   - title: "Asymptotic enumeration of graphs by degree sequence, and the degree sequence of a random graph"
     authors: ["Anita Liebenau", "Nick Wormald"]
     id: "doi:10.4171/JEMS/1355"
     type: "paper"
     relationship: "background"
-    note: "Corollary 1.5 is assumed, not proved."
+    note: >-
+      Not assumed. Covers the two cases of the enumeration of regular graphs which are proved here; its general theorem is
+      not formalized.
+  - title: "Asymptotic enumeration by degree sequence of graphs of high degree"
+    authors: ["Brendan D. McKay", "Nicholas C. Wormald"]
+    id: "European J. Combin. 11 (1990)"
+    type: "paper"
+    relationship: "background"
+    note: "Covers the case of degree n on 2n vertices, proved here."
+  - title: "Asymptotic enumeration by degree sequence of graphs with degrees o(n^(1/2))"
+    authors: ["Brendan D. McKay", "Nicholas C. Wormald"]
+    id: "Combinatorica 11 (1991)"
+    type: "paper"
+    relationship: "background"
+    note: "Covers the upper bound for small degrees, proved here."
   - title: "Factorisation of the complete graph into spanning regular factors"
     authors: ["Mahdieh Hasheminezhad", "Brendan D. McKay"]
     id: "doi:10.1016/j.aam.2023.102487"
@@ -58,8 +73,8 @@ sources:
 
 status:
   scope: >-
-    Theorem A of the article (the asymptotic number of one-factorizations) is formalized, conditionally on Corollary 1.5 of
-    Liebenau and Wormald for regular graphs, which appears as a hypothesis. Theorem B and Corollary C are not formalized.
+    Theorem A of the article (the asymptotic number of one-factorizations) is formalized, without any hypothesis. Theorem B
+    and Corollary C are not formalized.
     No explicit threshold. The two sorry of Challenge.lean are the statements to be proved; their proofs are in
     Solution.lean.
   sorry_count: 0
@@ -78,16 +93,15 @@ automation:
     This work relies heavily on AI systems. Astra 6.3 produced the first manuscripts: it contributed to the search for the
     proofs, including their main ideas, and to the first version of the text of the article. Claude (Anthropic; the models
     Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to merge and rewrite these drafts, to find new proofs
-    of the bounds for the centred moments, the norm, the variance and the concentration, to formalize the main theorem in
-    Lean, and to read the arguments critically. The author directed the work.
+    of the bounds for the centred moments, the norm, the variance and the concentration, to formalize the main theorem and
+    the two enumeration results in Lean, and to read the arguments critically. The author directed the work.
 
 fidelity:
   divergences: >-
-    None known between Challenge.lean and Theorem A of the article, except the assumption: the formal statement assumes the
-    enumeration theorem of Liebenau and Wormald.
+    None known between Challenge.lean and Theorem A of the article.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Checked by the Lean kernel; the 88 modules of the proof were also accepted one at a time by leanchecker.
-    The statement was audited by a separate AI agent. The work has not been reviewed by an independent human expert.
+    Checked by the Lean kernel; the 94 modules of the proof were also accepted one at a time by leanchecker.
+    The statement and its definitions were audited by a separate AI agent, again after the hypothesis was removed. The work has not been reviewed by an independent human expert.

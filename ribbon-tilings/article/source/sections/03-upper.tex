@@ -1,0 +1,81 @@
+\section{The upper bound}\label{sec:upper}
+
+\subsection{One matrix per level}
+Let $R$ be a region with at least one tiling. Let $A_\ell$ be the $v_\ell\times v_{\ell+1}$ matrix whose rows and columns are indexed by the cells of levels $\ell$ and $\ell+1$, with entry $1$ if a ribbon can pass from the first cell to the second, that is, if $x'-x\in\{0,1\}$ for their first coordinates $x$ and $x'$, and entry $0$ otherwise. For a matrix $A$ and $s\ge0$, the exterior power $\bigwedge^sA$ is the matrix of all minors of order $s$ of $A$; by convention $\bigwedge^0A=(1)$. By the singular value decomposition and the multiplicativity of exterior powers, its Euclidean operator norm $\norm{\bigwedge^sA}$ is the product of the $s$ largest singular values of $A$.
+
+\begin{proposition}\label{prop:product}
+With $s_\ell$ as in~\eqref{eq:survivors},
+\begin{equation}\label{eq:product}
+     T_n(R)\le\prod_\ell\Bigl\Vert\bigwedge\nolimits^{\!s_\ell}A_\ell\Bigr\Vert .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $x_1<\dots<x_s$ be cells of level $\ell$ and $x'_1<\dots<x'_s$ cells of level $\ell+1$, given by their first coordinates. If a bijection between them uses only allowed steps, then it is increasing, by the first lines of the proof of Lemma~\ref{lem:coding}. In the expansion of the minor of $A_\ell$ with these rows and columns, only the identity permutation can contribute, so the minor equals $1$ if $x'_i-x_i\in\{0,1\}$ for all $i$, and $0$ otherwise.
+
+Let $M_\ell$ be the matrix with rows indexed by the words that can stand on level $\ell$, with the numbers of letters found in Section~\ref{sec:levels}, and columns indexed by those on level $\ell+1$, with entry $1$ if conditions (i) and (ii) of Lemma~\ref{lem:coding} hold, and $0$ otherwise. By the lemma, $T_n(R)$ is the product of the matrices $M_\ell$ over all levels, from an empty level below $R$ to an empty level above $R$; at both ends the only word is the empty one, so this product is a number. Hence $T_n(R)\le\prod_\ell\norm{M_\ell}$.
+
+A word on level $\ell$ is given by the word $\omega$ of its survivors and the set $S$ of their positions, because all the other letters are equal to $\ell$. Similarly, a word on level $\ell+1$ is given by its survivor word and their positions $S'$. The entry of $M_\ell$ for $(\omega,S)$ and $(\omega',S')$ is zero if $\omega\ne\omega'$, and otherwise it is the minor of $A_\ell$ with rows $S$ and columns $S'$. So $M_\ell$ is a direct sum of copies of $\bigwedge^{s_\ell}A_\ell$, one for each $\omega$, and has the same norm.
+\end{proof}
+
+\subsection{Unions of paths}
+Interleave the cells of two consecutive levels on a line, by putting the cell with first coordinate $x$ of level $\ell$ at $x$, and the cell with first coordinate $x'$ of level $\ell+1$ at $x'-\frac12$. Allowed steps join neighbours at distance $\frac12$. The bipartite graph with biadjacency matrix $A_\ell$ is thus a disjoint union of paths.
+
+\begin{lemma}\label{lem:path}
+Let $A$ be the biadjacency matrix of a disjoint union of paths with $q\ge1$ vertices in total, and let $0\le s\le\rank A$. Then
+\[
+     \log\Bigl\Vert\bigwedge\nolimits^{\!s}A\Bigr\Vert\le q\,F(s/q),\qquad F(x)=\int_0^x\log(2\cos\pi u)\,\dif u\quad(0\le x\le\tfrac12).
+\]
+\end{lemma}
+
+\begin{proof}
+The adjacency matrix of the path with $h$ vertices has the eigenvalues $2\cos\frac{\pi j}{h+1}$, $1\le j\le h$, with eigenvectors $\bigl(\sin\frac{\pi ij}{h+1}\bigr)_i$. Its positive eigenvalues, those with $1\le j\le\lfloor h/2\rfloor$, are the nonzero singular values of the biadjacency matrix. They do not depend on the choice of the side that indexes the rows. So for a union of paths with $h_1,\dots,h_c$ vertices, the norm in the lemma depends on these numbers only. We denote it by $\Pi(h_1,\dots,h_c;s)$; it is the product of the $s$ largest elements of the list formed by all the numbers $2\cos\frac{\pi j}{h_i+1}$ with $1\le i\le c$ and $1\le j\le\lfloor h_i/2\rfloor$.
+
+We claim that $\Pi(h_1,\dots,h_c;s)\le\Pi(h_1+\dots+h_c;s)$. Indeed the union of paths is obtained from a single path with $h_1+\dots+h_c$ vertices by deleting edges. Order the vertices of both sides along this path. As in the proof of Proposition~\ref{prop:product}, all minors are $0$ or $1$, and a minor equals $1$ exactly if the increasing bijection between its rows and columns uses edges only. Deleting edges can only decrease the entries of the exterior power, which are nonnegative, and hence its norm.
+
+Now take $k$ copies of the given union of paths. In the list of singular values every element is repeated $k$ times, so the product of the $ks$ largest elements is the $k$-th power of the product of the $s$ largest ones. With the claim,
+\[
+    k\log\Pi(h_1,\dots,h_c;s)\le\log\Pi(kq;ks)=\sum_{j=1}^{ks}\log\Bigl(2\cos\frac{\pi j}{kq+1}\Bigr)
+    \le(kq+1)\,F\Bigl(\frac{ks}{kq+1}\Bigr).
+\]
+The last step holds because $u\mapsto\log(2\cos\pi u)$ is decreasing on $[0,\frac12)$, so that each term of the sum is at most $kq+1$ times the integral of this function over $\bigl[\frac{j-1}{kq+1},\frac j{kq+1}\bigr]$. Note that $s\le q/2$, so these intervals are contained in $[0,\frac12)$. Divide by $k$ and let $k\to\infty$; since $F$ is continuous on $[0,\frac12]$, the lemma follows.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proposition}\label{prop:upper}
+For every $n\ge2$ we have $\tau_n\log2\le U_n$, where $U_n$ is defined in~\eqref{eq:finite}. Moreover $U_n-\log n$ is strictly decreasing in $n$, and
+\begin{equation}\label{eq:Un}
+      U_n<(\log2)(\log_2n-0.158),\qquad
+      \log\frac{\e n}\pi<U_n\le\log\frac{\e n}\pi+\frac{\pi^2}{60\,n^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $a=|R|/n$ be the number of tiles, and let $q_\ell=v_\ell+v_{\ell+1}$. Summing over all levels, including the empty levels just below and just above $R$, gives
+\[
+    \sum_\ell q_\ell=2|R|=2na,\qquad \sum_\ell s_\ell=\sum_\ell(v_\ell-r_\ell)=(n-1)a .
+\]
+The function $F$ is concave with $F(0)=0$, since its derivative is decreasing. We have $s_\ell\le\rank A_\ell$, because $R$ has a tiling and so some minor of order $s_\ell$ does not vanish. By Proposition~\ref{prop:product}, Lemma~\ref{lem:path} and Jensen's inequality with the weights $q_\ell$,
+\[
+     \frac{\log T_n(R)}{a}\le\frac1a\sum_{\ell:\,q_\ell>0}q_\ell\,F\Bigl(\frac{s_\ell}{q_\ell}\Bigr)\le2n\,F\Bigl(\frac{n-1}{2n}\Bigr).
+\]
+By the classical log-sine integral, $F(\frac12)=0$. The substitution $u=\frac12-\frac y{2n}$ gives
+\[
+     2n\,F\Bigl(\frac{n-1}{2n}\Bigr)=-2n\int_{\frac12-\frac1{2n}}^{1/2}\log(2\cos\pi u)\,\dif u=-\int_0^1\log\Bigl(2\sin\frac{\pi y}{2n}\Bigr)\dif y=U_n .
+\]
+
+Next, $U_n-\log n=-\int_0^1\log\bigl(2n\sin\frac{\pi y}{2n}\bigr)\dif y$. For fixed $y\in(0,1]$ the number $n\sin\frac{\pi y}{2n}$ increases strictly with $n$, because $(\sin t)/t$ is strictly decreasing on $(0,\pi)$. So $U_n-\log n$ is strictly decreasing. For $n=2$ the classical value $-\int_0^{\pi/4}\log(2\sin t)\,\dif t=\Cat/2$ gives
+\begin{equation}\label{eq:U2}
+    U_2=\frac{2\Cat}\pi=0.58312\ldots,\qquad \frac{U_2}{\log2}=0.84126\ldots=1-0.15873\ldots,
+\end{equation}
+which proves the first inequality in~\eqref{eq:Un}. Finally,
+\[
+    U_n=-\int_0^1\log\frac{\pi y}n\,\dif y-\int_0^1\log\frac{\sin(\pi y/2n)}{\pi y/2n}\,\dif y ,
+\]
+and the first integral, with its sign, equals $\log\frac{\e n}\pi$. For $0<t\le\frac\pi4$ we have $0<-\log\frac{\sin t}t\le\frac{t^2}5$: the function $-t^{-2}\log\frac{\sin t}t$ has a power series with nonnegative coefficients, so it is increasing, and at $t=\frac\pi4$ it is less than $0.171$. Integrating $\frac15\bigl(\frac{\pi y}{2n}\bigr)^2$ gives the bound $\frac{\pi^2}{60n^2}$.
+\end{proof}
+
+The power series also gives the expansion $U_n=\log\frac{\e n}\pi+\frac{\pi^2}{72\,n^2}+O(n^{-4})$.
+
+\subsection{Example: dominoes}
+Let $n=2$. The levels of the $2\times2$ square have $1$, $2$ and $1$ cells, and one ribbon survives at each of the two steps. The matrices are $(1\ 1)$ and its transpose, both of norm $\sqrt2$, and the product in~\eqref{eq:product} equals $2$. This is exactly the number of tilings. For the $8\times8$ chessboard the product in~\eqref{eq:product} is about $1.91\cdot10^7$, while the number of tilings is $12\,988\,816$, or $0.7385$ bits per domino. For large squares the entropy per tile converges to $\mu_2=2\Cat/(\pi\log2)$, the classical value quoted in Section~\ref{ss:known}. By~\eqref{eq:U2} this is $U_2/\log2$. So $\mu_2=\tau_2=U_2/\log2$, and the upper bound of Theorem~\ref{thm:finite} is sharp for $n=2$.

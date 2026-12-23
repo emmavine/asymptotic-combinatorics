@@ -59,9 +59,14 @@ public import OneFactorizations.MeanExpansion.Large
 public import OneFactorizations.MeanExpansion.Main
 public import OneFactorizations.MeanExpansion.Pattern
 public import OneFactorizations.MeanExpansion.Small
-public import OneFactorizations.RegularGraphs.Enumeration
+public import OneFactorizations.MiddleDegree.Central
+public import OneFactorizations.MiddleDegree.Far
+public import OneFactorizations.MiddleDegree.Final
+public import OneFactorizations.MiddleDegree.Fourier
+public import OneFactorizations.MiddleDegree.Main
 public import OneFactorizations.RegularGraphs.Final
-public import OneFactorizations.RegularGraphs.Hypothesis
+public import OneFactorizations.RegularGraphs.Logs
+public import OneFactorizations.RegularGraphs.Product
 public import OneFactorizations.SaddlePoint.Gamma
 public import OneFactorizations.SaddlePoint.Main
 public import OneFactorizations.SaddlePoint.Rook
@@ -76,7 +81,8 @@ public import OneFactorizations.Sequential.Templates
 public import OneFactorizations.SmallBlocks.Moments
 public import OneFactorizations.SmallBlocks.SmallBlock
 public import OneFactorizations.SmallBlocks.TwoBlocks
-public import OneFactorizations.SparseFormula
+public import OneFactorizations.SparseUpper.Main
+public import OneFactorizations.SparseUpper.Switch
 public import OneFactorizations.Statement
 public import OneFactorizations.Steps
 public import OneFactorizations.Tests
@@ -85,3 +91,4 @@ public import OneFactorizations.Variance.CountVariance
 public import OneFactorizations.Variance.Dense
 public import OneFactorizations.Variance.Targets
 public import OneFactorizations.Variance.Unconditional
+

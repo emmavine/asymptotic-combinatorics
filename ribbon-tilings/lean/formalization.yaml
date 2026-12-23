@@ -1,0 +1,75 @@
+version: "v0.4"
+
+project:
+  name: "The entropy of long ribbon tilings"
+  description: >-
+    Entropy per tile of the tilings of finite regions of the square lattice by ribbons of length n. Bounds for every
+    n >= 2, an explicit lower bound for rectangles, and the limits of tau_n - log_2 n and mu_n - log_2 n, both equal to
+    log_2(e/pi). No hypothesis is assumed. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B45", "05A16", "52C20", "94A17"]
+
+sources:
+  - title: "The entropy of long ribbon tilings in rectangles and in arbitrary regions"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25558896"
+    type: "original-proof"
+    relationship: "other"
+    location: "ribbon-tilings/article/ribbon-tilings.pdf in this repository"
+    note: >-
+      Partly formalized: the finite bounds (with U_n < log n only), the explicit lower bound with constant 7 and the two
+      limits. The formal proof does not follow every argument of the article.
+  - title: "On enumeration and entropy of ribbon tilings"
+    authors: ["Yinsong Chen", "Vladislav Kargin"]
+    id: "doi:10.37236/10991"
+    type: "paper"
+    relationship: "background"
+    note: "Theorem 2.2 (mu_n is a limit over large rectangles) is not formalized and not used."
+  - title: "An upper bound on the per-tile entropy of ribbon tilings"
+    authors: ["Simon R. Blackburn", "Yinsong Chen", "Vladislav Kargin"]
+    id: "doi:10.5070/C65365562"
+    type: "paper"
+    relationship: "background"
+    note: "Asked whether tau_n - log_2 n converges."
+
+status:
+  scope: >-
+    Formalized: for n >= 2, log_2((n+1)/2) <= mu_n <= tau_n <= U_n/log 2 and U_n < log n; log(en/pi) - 7/sqrt(n) <=
+    mu_n log 2; the limits of tau_n - log_2 n and mu_n - log_2 n. Not formalized: the identification of mu_n and tau_n
+    with limits, the upper bound with error pi^2/(60 n^2), the inequality U_n/log 2 < log_2 n - 0.158, and the lower
+    bound with error O(1/n) of the appendix. The three sorry of Challenge.lean are the statements to be proved; their
+    proofs are in Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Astra 6.3: original manuscripts. Claude: preparation of the article, Lean formalization, preparation of the Lean
+        repository.
+  notes: >-
+    This work relies heavily on AI systems. The original manuscripts were prepared with Astra 6.3. Claude (Anthropic;
+    the models Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to prepare the present version and the
+    formal proof. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states less than the theorems of the article: see the field status.scope. The constant of the explicit
+    lower bound is 7, as in the statement of the article. mu_n and tau_n are defined as suprema.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The statements were audited by a
+    separate AI agent. The work has not been reviewed by a human expert.

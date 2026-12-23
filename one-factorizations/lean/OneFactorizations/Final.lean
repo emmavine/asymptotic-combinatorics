@@ -10,16 +10,18 @@ public import OneFactorizations.MeanBound.Main
 /-!
 # The asymptotic number of one-factorizations of the complete graph
 
-The only hypothesis is the published asymptotic formula for the number of regular graphs
-(`RegularGraphs.LiebenauWormald`: Liebenau and Wormald, J. Eur. Math. Soc. 26 (2024), Corollary 1.5).
+The theorem has no hypothesis. The two cases of the enumeration of regular graphs which the proof needs are proved
+here: the middle degree `n` on `2n` vertices (`MiddleDegree.tendsto_dlt`; known from McKay and Wormald, European J.
+Combin. 11 (1990), and from Liebenau and Wormald, J. Eur. Math. Soc. 26 (2024)) and an upper bound for small degrees
+(`SparseUpper.card_regs_le_sparse`; known from McKay and Wormald, Combinatorica 11 (1991)).
 -/
 
 namespace OneFactorizations
 
 /-- The number of ordered one-factorizations of `K_{2n}` is asymptotic to
 `2^(n-1) * exp (n/2 - 2/3) * (d!^2 / d^d)^n`, `d = 2n - 1`. -/
-theorem oneFactorizations_asymptotic (lw : RegularGraphs.LiebenauWormald) : MainTheorem :=
-  RegularGraphs.main_of_normTail_concentration lw MeanBound.normTailRegular MeanBound.concentration
+theorem oneFactorizations_asymptotic : MainTheorem :=
+  RegularGraphs.main_of_normTail_concentration MeanBound.normTailRegular MeanBound.concentration
 
 end OneFactorizations
 

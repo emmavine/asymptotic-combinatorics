@@ -1,0 +1,39 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+\input{lean-names}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\hypersetup{pdftitle={The entropy of long ribbon tilings in rectangles and in arbitrary regions},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+
+\begin{document}
+
+\title[The entropy of long ribbon tilings]{The entropy of long ribbon tilings\\ in rectangles and in arbitrary regions}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05B45; Secondary 05A16, 52C20, 94A17}
+\keywords{Ribbon tiling, domino tiling, entropy, transfer matrix, exterior power, interlacing}
+
+\begin{abstract}
+A ribbon of length $n$ is a path of $n$ cells of the square lattice in which every step goes up or to the right. Let $\tau_n$ be the largest possible entropy per tile of the tilings of a finite region by such ribbons, that is, the supremum over all regions of the binary logarithm of the number of tilings divided by the number of tiles, and let $\mu_n$ be the same quantity for rectangles. We prove that $\tau_n-\log_2n$ and $\mu_n-\log_2n$ both converge to $\log_2(\e/\pi)=-0.2088\ldots$ as $n\to\infty$. This answers a question of Blackburn, Chen and Kargin, and a question of Chen and Kargin on rectangles. The upper bound comes from the exterior powers of the incidence matrices between consecutive diagonals, and it gives $\tau_n<\log_2n$ for every $n\ge2$. The lower bound comes from a random process in which independent families of points interlace and only their order is recorded. An elementary version of the argument gives the limit with an explicit error of order $n^{-1/2}$; a finer version, given in an appendix, improves the error to $O(n^{-1})$. \formalabstract
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-levels}
+\input{sections/03-upper}
+\input{sections/04-bands}
+\input{sections/05-elementary}
+\input{sections/06-questions}
+\input{sections/07-formal}
+\appendix
+\input{sections/appendix-sharper}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

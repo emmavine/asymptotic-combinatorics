@@ -1,0 +1,21 @@
+\section{Formal verification}\label{sec:formal}
+
+The following statements have been proved in Lean~4 with the library Mathlib (version \leanversion{} of both), without any hypothesis. For every $n\ge2$:
+\begin{itemize}
+\item the entropy per tile of every nonempty region is at most $U_n/\log2$;
+\item $\log_2\frac{n+1}2\le\mu_n\le\tau_n\le U_n/\log2$, and $U_n<\log n$;
+\item $\mu_n\log2\ge\log\frac{\e n}\pi-\frac7{\sqrt n}$.
+\end{itemize}
+Moreover, $\tau_n-\log_2n$ and $\mu_n-\log_2n$ tend to $\log_2(\e/\pi)$ as $n\to\infty$. This is Theorem~\ref{thm:finite} with $\tau_n<\log_2n$ in place of $\tau_n<\log_2n-0.158$, and Theorem~\ref{thm:limit} without the explicit error term of the upper bound.
+
+The development is available at
+\begin{center}
+\leanrepository.
+\end{center}
+{\sloppy The file to read is \leanfilestatement. It imports only Mathlib. It defines regions as finite subsets of $\Z^2$, then ribbons, tilings, the number of tilings (\leancount), the entropy per tile (\leanentropy), the suprema $\tau_n$ and $\mu_n$ (\leantau{} and \leanmu) and the number $U_n$ (\leanU), and it states the results above as three theorems: \leanbounds, \leanexplicit{} and \leanlimits. Their proofs are left open in this file, and are given under the same names in \leanfilesolution. The script \leanfilecheck{} builds the project and checks that they depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In addition, the \leanmodules{} modules of the project have been rechecked by the kernel, one at a time, with the program \texttt{leanchecker}, Mathlib being taken as compiled. As a check of the definitions, Lean also proves that the $3\times4$ and $4\times4$ rectangles have $11$ and $36$ tilings by dominoes, and that the $3\times3$ and $6\times4$ rectangles have $6$ and $235$ tilings by $3$-ribbons (file \leanfilecases).\par}
+
+The formal proof follows the plan of Sections~\ref{sec:levels}--\ref{sec:elementary}, but not every argument. For example, for the upper bound it uses explicit positive eigenvectors, given by determinants of sines, instead of singular values and exterior powers. For the lower bound, the Shannon entropy is replaced by one application of Jensen's inequality at each step, and the number of letters of each colour is $\lceil2\sqrt n\,\rceil$ instead of $\lceil\sqrt n\,\rceil$.
+
+The following have \emph{not} been formally verified: Theorem~\ref{thm:sharper} and Appendix~\ref{sec:sharper}; the constant $0.158$ and the error term $\frac{\pi^2}{60n^2}$ in Proposition~\ref{prop:upper}; the intermediate bound~\eqref{eq:four}; the numerical values quoted in the paper; and the theorem of Chen and Kargin that $\mu_n$ is also a limit, which is not used in our proofs. In the formal statement $\mu_n$ is the supremum over rectangles, as in Section~\ref{sec:intro}.
+
+A reader who wants to rely on the formalization has to check that \leanfilestatement{} expresses the statements above, and has to trust the kernel of Lean. The formalization does not certify this text.

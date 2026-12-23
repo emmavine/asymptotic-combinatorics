@@ -1,42 +1,47 @@
 # The number of one-factorizations of the complete graph
 
 This folder contains a formal proof, in Lean 4 with Mathlib, of an asymptotic formula for the number of
-one-factorizations of the complete graph, **assuming one published theorem**. A one-factorization of `K_{2n}` is a
-partition of its edges into `d = 2n − 1` perfect matchings, that is, a schedule of a round-robin tournament for `2n` teams.
+one-factorizations of the complete graph. No published theorem is assumed: apart from Mathlib, everything is proved here.
+A one-factorization of `K_{2n}` is a partition of its edges into `d = 2n − 1` perfect matchings, that is, a schedule of a
+round-robin tournament for `2n` teams.
 
-> **Theorem.** Assume the enumeration theorem for regular graphs of Liebenau and Wormald. Then, as `n → ∞`, the number of
-> one-factorizations of `K_{2n}` with numbered matchings is equivalent to
+> **Theorem.** As `n → ∞`, the number of one-factorizations of `K_{2n}` with numbered matchings is equivalent to
 >
 > `2^(n−1) · e^(n/2 − 2/3) · (d!² / d^d)^n`, where `d = 2n − 1`.
 >
 > Without numbering the matchings, it is equivalent to the same expression divided by `d!`.
 
-## What is assumed
+The formal theorems have no hypothesis, and `#print axioms` shows the three standard axioms of Lean only: `propext`,
+`Classical.choice`, `Quot.sound`.
 
-One theorem, used without proof:
+## Enumeration of regular graphs
 
-> A. Liebenau and N. Wormald, *Asymptotic enumeration of graphs by degree sequence, and the degree sequence of a random
-> graph*, J. Eur. Math. Soc. 26 (2024), 1–40, [doi:10.4171/JEMS/1355](https://doi.org/10.4171/JEMS/1355), Corollary 1.5
-> (the McKay–Wormald conjecture), for regular graphs.
+The proof needs two cases of the asymptotic enumeration of labelled regular graphs. Both were known; they are proved here
+so that nothing has to be assumed.
 
-It says that the number of `d`-regular graphs on `N` labelled vertices (`N·d` even) is equivalent to
-`√2 · e^(1/4) · (μ^μ (1−μ)^(1−μ))^(N(N−1)/2) · C(N−1, d)^N`, with `μ = d/(N−1)`, when `N · min(d, N−d−1) → ∞`. The
-corollary is stated there without a separate proof; for constant degree it follows from Theorem 1.4 of that paper together
-with McKay–Wormald 1990 and 1991.
+- **Degree `n` on `2n` vertices** (`OneFactorizations/MiddleDegree/`, `MiddleDegree.tendsto_dlt`): an asymptotic
+  formula, from an integral representation of the count.
+- **Small degrees** (`OneFactorizations/SparseUpper/`, `SparseUpper.card_regs_le_sparse`): the upper bound
+  `(1 + o(1)) · (2nk−1)!!/(k!)^(2n) · e^(−(k²−1)/4)` for the number of `k`-regular graphs on `2n` vertices, uniformly for
+  `1 ≤ k ≤ 2⌊(2n)^(1/200)⌋`, by switchings in the configuration model. Only the upper bound is needed and proved.
 
-It appears as an explicit hypothesis of the formal theorem (`Statement.RegularEnumeration`), not as a Lean `axiom`. So
-`#print axioms` does **not** show it: read the statement.
+These cases are covered by B. D. McKay and N. C. Wormald, *Asymptotic enumeration by degree sequence of graphs of high
+degree*, European J. Combin. 11 (1990), and *Asymptotic enumeration by degree sequence of graphs with degrees
+o(n^(1/2))*, Combinatorica 11 (1991); and by A. Liebenau and N. Wormald, *Asymptotic enumeration of graphs by degree
+sequence, and the degree sequence of a random graph*, J. Eur. Math. Soc. 26 (2024), 1–40,
+[doi:10.4171/JEMS/1355](https://doi.org/10.4171/JEMS/1355). The general theorem of these papers is not formalized here.
 
 ## What is proved, and what is not
 
-- Proved in Lean: the formula above (Theorem A of the article), from that hypothesis.
-- **Not** formalized: the hypothesis itself (the theorem of Liebenau and Wormald).
+- Proved in Lean: the formula above (Theorem A of the article), without any hypothesis.
 - **Not** formalized: Theorem B of the article (the random round-by-round construction is close in total variation to a
   uniform schedule) and Corollary C (the union of `j` rounds is close to a uniform `j`-regular graph).
-- In the article, Theorem A uses the same single external theorem. Theorem B when `h < N^(1/200)`, and Corollary C when
-  `j < N^(1/200)` (`N = 2n`, `j` the number of rounds, `h` the number of rounds left out), use in addition a theorem of
-  P. Gao, *The number of perfect matchings, and the nesting properties, of random regular graphs*, Random Structures
-  Algorithms 62 (2023), [doi:10.1002/rsa.21127](https://doi.org/10.1002/rsa.21127).
+- Since its version 2, the article does not assume an enumeration theorem for Theorem A either: its Appendix A proves the
+  two cases above on paper.
+- In the article, Theorem B when `h < N^(1/200)`, and Corollary C when `j < N^(1/200)` (`N = 2n`, `j` the number of
+  rounds, `h` the number of rounds left out), use in addition a theorem of P. Gao, *The number of perfect matchings, and
+  the nesting properties, of random regular graphs*, Random Structures Algorithms 62 (2023),
+  [doi:10.1002/rsa.21127](https://doi.org/10.1002/rsa.21127).
 - The formal proof follows the general architecture of the article, but not every argument, and several of its error terms
   are weaker than those of the article.
 - The formula is asymptotic: no rate of convergence and no explicit threshold is stated. It says nothing about small `n`,
@@ -64,7 +69,8 @@ its page as mainly AI-generated and not verified by a human).
 | Gaussian representation of a matching polynomial and forest interpolation (Appendix A there; the Gaussian identity is that of Divoux and Wang, [arXiv:2610.23755](https://arxiv.org/abs/2610.23755)) | a zero-free disc of radius a power of the degree, and the passage from all matchings to perfect matchings |
 | | a bound for the mean deviation of the number of perfect matchings of a random regular graph, uniform over all degrees `≥ N^(1/200)`, through centred moments proved by switchings (for small degrees Gao gives the variance); evaluation of the product of expectations and of the constant |
 
-The Lean proof does not use the forest interpolation.
+The Lean proof does not use the forest interpolation. It uses the last bound of the table only summed over the degrees from
+`N^(1/200)` to `d − N^(1/200)`.
 
 ## The statement
 
@@ -94,7 +100,7 @@ with those of `Audit/Statement.lean`; this is the role of Comparator.
 
 `#print axioms` does not reveal a declaration that was added without being examined by the kernel. `check.sh` searches the
 sources for the option that allows this. A stronger check submits the compiled code to the kernel once more, with the
-program `leanchecker` that comes with Lean. The 88 modules of the proof have been accepted by it, one at a time:
+program `leanchecker` that comes with Lean. The 94 modules of the proof have been accepted by it, one at a time:
 
 ```bash
 bash scripts/kernel_check.sh                            # all modules, one after the other
@@ -118,7 +124,9 @@ taken as compiled.
 | `OneFactorizations/ColourNorm/`, `Inclusion/`, `MeanBound/`, `CentredMoments/` | random regular graphs: edges, norms, moments |
 | `OneFactorizations/SaddlePoint/`, `ClusterExpansion/` | zero-free disc for the matching polynomial |
 | `OneFactorizations/Cumulants/`, `Variance/`, `MeanExpansion/`, `Sequential/` | comparison of logarithms, mean and variance |
-| `OneFactorizations/RegularGraphs/` | the assumed theorem and the assembly |
+| `OneFactorizations/MiddleDegree/` | the number of regular graphs of degree `n` on `2n` vertices |
+| `OneFactorizations/SparseUpper/` | upper bound for the number of regular graphs of small degree |
+| `OneFactorizations/RegularGraphs/` | the product of the expectations and the assembly |
 | `OneFactorizations/Final.lean` | `oneFactorizations_asymptotic` |
 
 ## Origin of the code
@@ -130,7 +138,7 @@ The files were written for this project, on top of Mathlib. No code from another
 This work relies heavily on AI systems. Astra 6.3 produced the first manuscripts: it contributed to the search for the
 proofs, including their main ideas, and to the first version of the text of the article. Claude (Anthropic; the models
 Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to merge and rewrite these drafts, to find new proofs of
-the bounds for the centred moments, the norm, the variance and the concentration, to formalize the main theorem in Lean,
+the bounds for the centred moments, the norm, the variance and the concentration, to formalize the main theorem and the two enumeration results in Lean,
 and to read the arguments critically. The author directed the work. No independent human expert has reviewed it. The
 statements above have been checked by the Lean kernel.
 

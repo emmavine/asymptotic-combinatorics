@@ -1,0 +1,95 @@
+\section{Two cases of the enumeration of regular graphs}\label{app:enum}
+
+The proof of Theorem~\ref{thm:main} needs the number $\mathcal N_k$ of $k$-regular graphs on $N=2n$ vertices for $k=n$, asymptotically, and for $k\le 2b$, as an upper bound. Both results are known: they are contained in work of McKay and Wormald \cite{MW,MWdense} and of Liebenau and Wormald \cite[Corollary~1.5]{LW}. For these two cases there are short proofs, which we give so that the proof of Theorem~\ref{thm:main} rests on standard tools only. The methods are not new either: integrals of this kind are evaluated in \cite{MWdense}, and switchings of configurations are used in \cite{MW}.
+
+\subsection{Degree \texorpdfstring{$n$}{n} on \texorpdfstring{$2n$}{2n} vertices}
+
+\begin{proposition}\label{prop:middle}
+As $n\to\infty$, with $d=2n-1$ and $p_n=n/d$,
+\[
+ \mathcal N_n\sim\sqrt2\,\e^{1/4}\,2^{nd}(\pi n)^{-n}\sim\sqrt2\,\e^{1/4}\bigl(p_n^{p_n}(1-p_n)^{1-p_n}\bigr)^{nd}\binom dn^{N}.
+\]
+\end{proposition}
+
+The number $\mathcal N_n$ is a coefficient of a product, hence an integral over a torus. The integrand is concentrated near two points which play the same role, and near each of them it is a small perturbation of a Gaussian density.
+
+\begin{proof}
+The second equivalence is Stirling's formula. For the first, $\mathcal N_n$ is the coefficient of $\prod_vx_v^n$ in $\prod_{u<v}(1+x_ux_v)$. Put $x_v=\e^{\mathrm i\theta_v}$ and $s=\sum_v\theta_v$, and use $1+\e^{\mathrm it}=2\cos(t/2)\,\e^{\mathrm it/2}$. With $\mathbb T=(-\pi,\pi]$ this gives
+\[
+ (2\pi)^N\mathcal N_n=2^{\binom N2}\int_{\mathbb T^N}F(\theta)\,\dif\theta,\qquad F(\theta)=\e^{-\mathrm is/2}\prod_{u<v}\cos\frac{\theta_u+\theta_v}2 .
+\]
+The function $F$ is $2\pi$-periodic in each variable, and it is unchanged by the translation $\tau$ which adds $\pi$ to all variables. Let $Q=\{\theta:\ |\theta_v|\le\frac12\text{ for all }v\}$. The sets $Q$ and $\tau Q$ are disjoint, so that
+\[
+ \int_{\mathbb T^N}F=2\int_QF+\int_{\mathbb T^N\setminus(Q\cup\tau Q)}F .
+\]
+Put $g_N=(8\pi/(N-2))^{N/2}$.
+
+\emph{Far from the two points.} We show that the last integral is $o(g_N)$. Let $w=\sum_v\cos\theta_v$ and $D=\sum_{u<v}\bigl(1-\cos(\theta_u+\theta_v)\bigr)$. Since $\cos^2(t/2)=1-\frac12(1-\cos t)$, we have $|F|\le\e^{-D/4}$. Moreover $\sum_{u,v}\cos(\theta_u+\theta_v)\le w^2$, whence $2D\ge N^2-w^2-2N$. Let $\eps_0=(1-\cos\frac14)/4$.
+
+If $|w|\le(1-\eps_0)N$, then $|F|\le\exp\bigl(-(\eps_0N^2-2N)/8\bigr)$, and the contribution of this region is $o(g_N)$.
+
+Let $w\ge(1-\eps_0)N$ and $\theta\notin Q$, and let $\mathcal B=\{v:|\theta_v|>\frac12\}$, $m=|\mathcal B|\ge1$ and $g=N-m$. Since $\sum_v(1-\cos\theta_v)\le\eps_0N$, at most $N/4$ vertices have $|\theta_v|>\frac14$. So $m\le N/4$, and the set $\mathcal B_0=\{v:|\theta_v|\le\frac14\}$ has at least $3N/4$ elements. For a pair of vertices outside $\mathcal B$ we have $t=\theta_u+\theta_v\in[-1,1]$ and $|\cos(t/2)|\le\e^{-t^2/8}$; the sum of $t^2$ over these pairs is $(g-2)\sum_{v\notin\mathcal B}\theta_v^2+\bigl(\sum_{v\notin\mathcal B}\theta_v\bigr)^2$. For $u\in\mathcal B$ and $v\in\mathcal B_0$ we have $\frac14\le|t|\le\pi+\frac14$, hence $|\cos(t/2)|\le c=\cos\frac18$. Therefore
+\[
+ |F|\le c^{3mN/4}\exp\Bigl(-\frac{g-2}8\sum_{v\notin\mathcal B}\theta_v^2\Bigr),
+\]
+and the integral over the part of the region with a given set $\mathcal B$ is at most
+\[
+ c^{3mN/4}(2\pi)^m\Bigl(\frac{8\pi}{g-2}\Bigr)^{g/2}\le g_N\,q_N^m,\qquad q_N=4Nc^{3N/4},
+\]
+because the quotient of the left side by $g_N$ is $\bigl(1+\frac m{g-2}\bigr)^{g/2}\bigl(2\pi\sqrt{(N-2)/(8\pi)}\,c^{3N/4}\bigr)^m$ and the first factor is at most $\e^m$ for $g\ge4$. Summing over the nonempty sets $\mathcal B$ gives at most $g_N\bigl((1+q_N)^N-1\bigr)=o(g_N)$.
+
+Finally $\tau$ maps the region $w\le-(1-\eps_0)N$ to the region $w\ge(1-\eps_0)N$, preserving $F$ and the set $Q\cup\tau Q$.
+
+\emph{Near the origin.} Let $\gamma$ be the law of $N$ independent centred Gaussian variables $\theta_v$ of variance $\sigma^2=4/(N-2)$, and put $r(t)=-\log\cos(t/2)-t^2/8$ and $R=\sum_{u<v}r(\theta_u+\theta_v)$. Since $\sum_{u<v}(\theta_u+\theta_v)^2=(N-2)\sum_v\theta_v^2+s^2$, we have exactly
+\[
+ \int_QF=g_N\int\ind_Q\,\e^{-R}\,\e^{-s^2/8-\mathrm is/2}\,\dif\gamma .
+\]
+Under $\gamma$ the variable $s$ is Gaussian with variance $N\sigma^2\to4$, so that $\int\e^{-s^2/8-\mathrm is/2}\,\dif\gamma\to\e^{-1/4}/\sqrt2$. It remains to see that $\ind_Q\e^{-R}\to\e^{-1/2}$ in $L^1(\gamma)$. The power series of $-\log\cos$ has nonnegative coefficients, whence $0\le r(t)-t^4/192\le t^6/192$ for $|t|\le1$; in particular $R\ge0$ on $Q$. With $T=\sum_{u<v}(\theta_u+\theta_v)^4/192$,
+\[
+ \bigl|\ind_Q\e^{-R}-\e^{-1/2}\bigr|\le\sum_v(2\theta_v)^4+\Bigl|T-\frac12\Bigr|+\sum_{u<v}\frac{(\theta_u+\theta_v)^6}{192}.
+\]
+The first sum has expectation $48N\sigma^4\to0$ and the last one $O(N^2\sigma^6)\to0$. Finally $\E T=\binom N2\,12\sigma^4/192\to\frac12$, and $\Var T=O(N^3\sigma^8)\to0$, since the terms of two disjoint pairs are independent.
+
+\emph{Conclusion.} We have shown that $\int_QF\sim g_N\,\e^{-3/4}/\sqrt2$, so that $(2\pi)^N\mathcal N_n\sim2^{nd}\sqrt2\,\e^{-3/4}g_N$. Now $(2\pi)^{-N}g_N=(\pi(n-1))^{-n}\sim\e\,(\pi n)^{-n}$.
+\end{proof}
+
+\subsection{Small degrees: an upper bound}
+
+\begin{proposition}\label{prop:sparse}
+Uniformly for $1\le k\le 2b$,
+\[
+ \mathcal N_k\le(1+o(1))\,\frac{(Nk-1)!!}{k!^{N}}\,\e^{-(k^2-1)/4}.
+\]
+\end{proposition}
+
+We use the configuration model and the method of switchings. A configuration without loops and multiple edges is rare; its probability is bounded from above by showing that configurations with a prescribed number of loops and of double edges are at least as numerous as the Poisson heuristic predicts.
+
+\begin{proof}
+Take $k$ \emph{half-edges} at each vertex and let $\mathcal K$ be the set of perfect matchings $\sigma$ of the $Nk$ half-edges, regarded as fixed point free involutions; $|\mathcal K|=(Nk-1)!!$. Let $\mathsf L(\sigma)$ be the set of half-edges $a$ such that $a$ and $\sigma a$ are at the same vertex (a loop), and $\mathsf D(\sigma)$ the set of ordered pairs $(a,a')$ of distinct half-edges at one vertex $u$ such that $\sigma a,\sigma a'$ are at one vertex $v\ne u$. Let $\mathcal K_{l,m}$ be the set of $\sigma$ with $|\mathsf L(\sigma)|=2l$ and $|\mathsf D(\sigma)|=4m$; a double edge counts for $1$ in $m$. Labelling in all possible ways the half-edges at each vertex by its neighbours shows that $\mathcal N_k\,k!^{N}\le|\mathcal K_{0,0}|$. Let $\mathsf X(\sigma)$ consist of $\mathsf L(\sigma)$ and of the first entries of the pairs in $\mathsf D(\sigma)$; it is stable under $\sigma$, and $|\mathsf X(\sigma)|\le 2l+4m$ on $\mathcal K_{l,m}$.
+
+\emph{Effect of an exchange.} Let $\sigma,\sigma'\in\mathcal K$ agree outside a set $U$ of half-edges which both map to itself, with $U\cap\mathsf X(\sigma)=\emptyset$. Suppose that $U_0\subset U$ is such that the half-edges of $U_0$ lie on loops of $\sigma'$, and that for $a\in U\setminus U_0$ the edge $\{a,\sigma'a\}$ joins two distinct vertices which are not adjacent in $\sigma$. Then $\mathsf L(\sigma')$ is the disjoint union of $\mathsf L(\sigma)$ and $U_0$, and $\mathsf D(\sigma')$ consists of $\mathsf D(\sigma)$ and of the pairs of $\mathsf D(\sigma')$ with both entries in $U$: a new edge cannot be parallel to an old one.
+
+\emph{Creating a loop.} Let $\sigma\in\mathcal K_{l,m}$, let $a_1\ne a_2$ be half-edges at a vertex $u$ and $c$ a half-edge, and put $x_i=\sigma a_i$, $c'=\sigma c$. Define $\sigma'$ by replacing the edges $\{a_1,x_1\}$, $\{a_2,x_2\}$, $\{c,c'\}$ by $\{a_1,a_2\}$, $\{x_1,c\}$, $\{x_2,c'\}$. We require: $a_1,a_2,c\notin\mathsf X(\sigma)$; $c\notin\{a_1,a_2,x_1,x_2\}$; the vertices of $x_1$ and $c$ are distinct and not adjacent, and so are those of $x_2$ and $c'$; and it does not happen that $c'$ is at the vertex of $x_1$ while $c$ is at the vertex of $x_2$. Then the six half-edges are distinct, the two new edges other than the loop are not parallel to each other (the vertices of $x_1$ and $x_2$ differ, since $a_1\notin\mathsf X(\sigma)$), and $\sigma'\in\mathcal K_{l+1,m}$. There are at least $Nk(k-1)-2|\mathsf X(\sigma)|(k-1)$ admissible pairs $(a_1,a_2)$, and for each of them at most
+\[
+ |\mathsf X(\sigma)|+4+2k(k+1)+k
+\]
+half-edges $c$ violate one of the conditions. Conversely, given $\sigma'$, there are $2(l+1)$ choices for $(a_1,a_2)$ on a loop, and at most $(Nk)^2$ for $(x_1,x_2)$; these determine $c,c'$ and $\sigma$. Hence, with $r_1=3|\mathsf X|+4+2k(k+1)+k$, where $|\mathsf X|$ is bounded by $2l+4m$,
+\begin{equation}\label{eq:loop}
+ |\mathcal K_{l,m}|\,\frac{k-1}2\Bigl(1-\frac{r_1}{Nk}\Bigr)\le(l+1)\,|\mathcal K_{l+1,m}| .
+\end{equation}
+
+\emph{Creating a double edge.} Let $\sigma\in\mathcal K_{l,m}$, let $a_1\ne a_2$ be at a vertex $u$ and $a'_1\ne a'_2$ at a vertex $v\ne u$, and put $x_i=\sigma a_i$, $y_i=\sigma a'_i$. Replace the edges $\{a_i,x_i\}$, $\{a'_i,y_i\}$ by $\{a_i,a'_i\}$, $\{x_i,y_i\}$, $i=1,2$. We require: $a_i,a'_i\notin\mathsf X(\sigma)$; $u$ and $v$ are not adjacent; for $i=1,2$ the vertices of $x_i$ and $y_i$ are distinct and not adjacent; and it does not happen both that $x_1,y_2$ are at the same vertex and that $y_1,x_2$ are. Then $\sigma'\in\mathcal K_{l,m+1}$. Among the $(Nk(k-1))^2$ choices of $(a_1,a_2,a'_1,a'_2)$, the proportion violating a condition (including $u=v$) is at most $r_2/(Nk)$, where
+\[
+ r_2=4|\mathsf X(\sigma)|+3k(k+1)+k .
+\]
+Given $\sigma'$, there are $4(m+1)$ choices of the ordered pair $(a_1,a_2)$ on a double edge, which determine $a'_1,a'_2$, and at most $(Nk)^2$ choices of $(x_1,x_2)$. Hence, with $|\mathsf X(\sigma)|$ again replaced by its bound $2l+4m$ in $r_2$,
+\begin{equation}\label{eq:double}
+ |\mathcal K_{l,m}|\,\Bigl(\frac{k-1}2\Bigr)^2\Bigl(1-\frac{r_2}{Nk}\Bigr)\le(m+1)\,|\mathcal K_{l,m+1}| .
+\end{equation}
+
+\emph{Conclusion.} Fix an integer $t_0\ge1$ and put $h_k=2k^2+t_0$. For $l,m\le h_k$ both $r_1$ and $r_2$ are $O(k^2+1)$, so that $r_1,r_2\le\eps Nk$ with $\eps=O(N^{-99/100})$, uniformly for $k\le2b$; in particular $\eps k^2\to0$. Let $\alpha=(1-\eps)(k-1)/2$ and $\beta=(1-\eps)(k-1)^2/4$. Iterating \eqref{eq:double} from $(0,0)$ and then \eqref{eq:loop} gives $|\mathcal K_{l,m}|\ge|\mathcal K_{0,0}|\,\alpha^l\beta^m/(l!\,m!)$ for $l,m\le h_k$. The classes are disjoint, hence
+\[
+ |\mathcal K|\ge|\mathcal K_{0,0}|\,E(\alpha)E(\beta),\qquad E(x)=\sum_{i\le h_k}\frac{x^i}{i!}.
+\]
+For $0\le x\le k^2/4$ we have $\e^x-E(x)\le 2^{-h_k-1}\e^{2x}\le 2^{-t_0}\e^{x}$, so that $E(x)\ge(1-2^{-t_0})\e^x$. Since $\alpha+\beta=(1-\eps)(k^2-1)/4$ and $t_0$ is arbitrary, we get $|\mathcal K_{0,0}|\le(1+o(1))\,\e^{-(k^2-1)/4}|\mathcal K|$.
+\end{proof}

@@ -1,6 +1,7 @@
 module
 
 public import OneFactorizations.SmallBlocks.Moments
+public import OneFactorizations.SparseUpper.Main
 
 @[expose] public section
 
@@ -123,7 +124,7 @@ lemma rS_bounds {m : ℕ} (hm : 0 < m) : Real.exp (-(1 / (24 * (m : ℝ)))) ≤ 
     simp only [Function.comp, Nat.succ_eq_add_one] at this
     rwa [show m - 1 + 1 = m by omega, show 2 * m - 1 + 1 = 2 * m by omega] at this
 
-/-! ## The sparse formula, uniformly in the degree -/
+/-! ## The sparse upper bound, uniformly in the degree -/
 
 def mkMain (n k : ℕ) : ℝ :=
   ((2 * n * k - 1).doubleFactorial : ℝ) / (k.factorial : ℝ) ^ (2 * n) *
@@ -136,34 +137,10 @@ lemma mkMain_pos (n k : ℕ) : 0 < mkMain n k := by
   unfold mkMain
   positivity
 
-lemma mckay_uniform (mw : McKayWormald) {τ : ℝ} (hτ : 0 < τ) :
+lemma sparse_upper {τ : ℝ} (hτ : 0 < τ) :
     ∀ᶠ n in atTop, ∀ k, 1 ≤ k → k ≤ 2 * bsize n →
-      ((regs (2 * n) k).card : ℝ) ≤ (1 + τ) * mkMain n k := by
-  have hmax : ∀ n : ℕ, ∃ w ∈ Icc 1 (max 1 (2 * bsize n)), ∀ k ∈ Icc 1 (max 1 (2 * bsize n)),
-      ((regs (2 * n) k).card : ℝ) / mkMain n k ≤ ((regs (2 * n) w).card : ℝ) / mkMain n w :=
-    fun n => exists_max_image _ _ ⟨1, mem_Icc.2 ⟨le_rfl, le_max_left _ _⟩⟩
-  choose w hw hwmax using hmax
-  have h3 : Tendsto (fun n => ((w n : ℝ) ^ 3) / (2 * n)) atTop (𝓝 0) := by
-    refine squeeze_zero' (Eventually.of_forall fun n => by positivity) ?_
-      (tendsto_As.const_div_atTop (27 : ℝ))
-    filter_upwards [tendsto_As.eventually_ge_atTop 1] with n ha
-    have h1 : (w n : ℝ) ≤ 3 * As n := by
-      have h := (mem_Icc.1 (hw n)).2
-      have h' : (w n : ℝ) ≤ max 1 (2 * (bsize n : ℝ)) := by exact_mod_cast h
-      refine h'.trans (max_le (by linarith) ?_)
-      linarith [bsize_le_As n]
-    have h2 : (w n : ℝ) ^ 3 ≤ 27 * As n ^ 3 := by
-      have := pow_le_pow_left₀ (Nat.cast_nonneg _) h1 3
-      linarith [show (3 * As n) ^ 3 = 27 * As n ^ 3 by ring]
-    have e : (2 * (n : ℝ)) = ((2 * n : ℕ) : ℝ) := by push_cast; ring
-    rw [e]
-    exact (div_le_div_of_nonneg_right h2 (Nat.cast_nonneg _)).trans
-      (pow_div_le (by norm_num) ha (by norm_num))
-  have h := mw w (Eventually.of_forall fun n => (mem_Icc.1 (hw n)).1) h3
-  filter_upwards [h.eventually_le_const (show (1 : ℝ) < 1 + τ by linarith)] with n hn k hk1 hk2
-  have hk : k ∈ Icc 1 (max 1 (2 * bsize n)) := mem_Icc.2 ⟨hk1, hk2.trans (le_max_right _ _)⟩
-  have := (hwmax n k hk).trans hn
-  rwa [div_le_iff₀ (mkMain_pos n k)] at this
+      ((regs (2 * n) k).card : ℝ) ≤ (1 + τ) * mkMain n k :=
+  SparseUpper.card_regs_le_sparse hτ
 
 /-! ## The main term -/
 
@@ -344,7 +321,7 @@ set_option maxHeartbeats 2000000 in
 -- one long assembly of explicit estimates
 
 theorem stepSmallBlock : StepSmallBlock := by
-  intro mw gauss ε hε
+  intro gauss ε hε
   obtain ⟨hI, C, hat⟩ := gauss
   -- the final function of the common error `σ`
   set g : ℝ → ℝ := fun σ => (1 + σ) ^ 2 * (Real.exp σ + σ) * Real.exp σ * Real.exp σ * Real.exp σ
@@ -363,7 +340,7 @@ theorem stepSmallBlock : StepSmallBlock := by
   have hC'0 : 0 ≤ C' := le_max_right _ _
   have hexp : ∀ᶠ n in atTop, Real.exp (-As n) ≤ σ :=
     (Real.tendsto_exp_neg_atTop_nhds_zero.comp tendsto_As).eventually_le_const hσ
-  filter_upwards [hI σ hσ, hat, mckay_uniform mw hσ, tendsto_As.eventually_ge_atTop 4,
+  filter_upwards [hI σ hσ, hat, sparse_upper hσ, tendsto_As.eventually_ge_atTop 4,
     ev_const_div (4 * C' + 1000) hσ, ev_const_div 180 hσ, ev_const_div 1 hσ,
     ev_const_div (2 * C') one_pos, hexp, eventually_gt_atTop 0]
     with n hIn hatn hmk ha4 e1 e2 e3 e4 e5 hn k hk0 hkb

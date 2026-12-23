@@ -1,6 +1,6 @@
 \section{Formal verification}\label{sec:formal}
 
-Theorem~\ref{thm:main} has been proved in Lean~4 (version \leanversion) with the library Mathlib (same version), in both of its forms: for numbered matchings and for unnumbered ones. The single hypothesis of the formal theorems is the enumeration of regular graphs. In words: assuming only the theorem of Liebenau and Wormald on the asymptotic number of regular graphs \cite[Corollary~1.5]{LW}, which settles a conjecture of McKay and Wormald, the number of one-factorizations of $K_{2n}$ is asymptotic to the expressions of Theorem~\ref{thm:main}. The corollary rests on Theorem~1.4 of that paper together with the earlier sparse and dense estimates of McKay and Wormald \cite{MW,MWdense}.
+Theorem~\ref{thm:main} has been proved in Lean~4 (version \leanversion) with the library Mathlib (same version), in both of its forms: for numbered matchings and for unnumbered ones. The formal theorems have no hypothesis: apart from Mathlib, everything which they use is proved in the development.
 
 The development is available at
 \begin{center}
@@ -10,15 +10,19 @@ The file to read is \leanfilestatement. It imports only Mathlib and contains the
 {\sloppy
 \begin{itemize}
 \item The numbers \leannumordered{} and \leannumunordered{} of one-factorizations of $K_{2n}$, with numbered and unnumbered matchings.
-\item The hypothesis \leanhypothesis. It says that for every $\eps>0$ there is $M$ such that, whenever $Nk$ is even, $k\le N-1$ and $N\min\{k,N-k-1\}\ge M$, the number of $k$-regular graphs on $N$ labelled vertices is within a relative error $\eps$ of
-\[
- \sqrt2\,\e^{1/4}\bigl(\mu^{\mu}(1-\mu)^{1-\mu}\bigr)^{\binom N2}\binom{N-1}{k}^{N},\qquad\mu=\frac{k}{N-1}.
-\]
 \item The statements to be proved:\\ \leanordered{} and\\ \leanunordered.\\ Their proofs are left open in this file, and are given under the same names in \leanfilesolution.
 \end{itemize}
 \par}
-{\sloppy The final theorem of the proof is \leantheorem{} (file \leanfilefinal). The script \leanfilecheck{} builds the project and checks that the statements depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In addition, the \leanmodules{} modules of the proof have been rechecked by the kernel, one at a time, with the program \texttt{leanchecker}, Mathlib being taken as compiled. As a check of the definitions, Lean also proves that $K_4$ has $1$ and $K_6$ has $6$ one-factorizations with unnumbered matchings.\par}
+{\sloppy The final theorem of the proof is \leantheorem{} (file \leanfilefinal). It uses the two cases of the enumeration of regular graphs of Appendix~\ref{app:enum}, both known before (McKay and Wormald \cite{MW,MWdense}; Liebenau and Wormald \cite{LW}):
+\begin{itemize}
+\raggedright
+\item the asymptotic number of graphs of degree $n$ on $2n$ vertices, in the folder \leanfoldermiddle{} (theorem\\ \leanmiddle);
+\item the upper bound for degrees $k\le 2\lfloor(2n)^{1/200}\rfloor$, in the folder \leanfoldersparse{} (theorem\\ \leansparse).
+\end{itemize}
+The general theorems of these authors are not formalised here.\par}
 
-The formal proof follows the general architecture of this paper, but not every argument. For instance, the zero-free disc is obtained there without the forest formula, the lower bound without the coupling of Lemma~\ref{lem:coupling}, and several error terms are weaker than the ones stated here (for example in Lemma~\ref{lem:incprob} and in \eqref{eq:densez}), which is sufficient for Theorem~\ref{thm:main}. The following have \emph{not} been formally verified: Theorem~\ref{thm:tv}; Corollary~\ref{cor:union}; the sharper error terms of this text; the theorem of Gao; and the enumeration of regular graphs itself. Apart from Mathlib, the development imports no third-party code.
+{\sloppy The script \leanfilecheck{} builds the project and checks that the statements depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In addition, the \leanmodules{} modules of the proof have been rechecked by the kernel, one at a time, with the program \texttt{leanchecker}, Mathlib being taken as compiled. As a check of the definitions, Lean also proves that $K_4$ has $1$ and $K_6$ has $6$ one-factorizations with unnumbered matchings.\par}
+
+The formal proof follows the general architecture of this paper, but not every argument. For instance, the zero-free disc is obtained there without the forest formula, the lower bound without the coupling of Lemma~\ref{lem:coupling}, and several error terms are weaker than the ones stated here (for example in Lemma~\ref{lem:incprob} and in \eqref{eq:densez}), which is sufficient for Theorem~\ref{thm:main}. The following have \emph{not} been formally verified: Theorem~\ref{thm:tv}; Corollary~\ref{cor:union}; the sharper error terms of this text; and the theorem of Gao. Apart from Mathlib, the development imports no third-party code.
 
 The correspondence between the formal statements and Theorem~\ref{thm:main} can be checked by reading \leanfilestatement{} alone; the correctness of the proofs is checked by Lean.

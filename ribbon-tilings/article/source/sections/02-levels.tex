@@ -1,0 +1,30 @@
+\section{Tilings as sequences of words}\label{sec:levels}
+
+Let $R$ be a region. The \emph{level} of the cell $(x,y)$ is $x+y$, and $v_\ell$ denotes the number of cells of $R$ on level $\ell$. We list the cells of a level by increasing $x$. A ribbon has exactly one cell on each of $n$ consecutive levels; we label it by the \emph{last} of these levels. A ribbon that covers a cell of level $\ell$ has its label in $\{\ell,\ell+1,\dots,\ell+n-1\}$.
+
+Suppose that $R$ is tiled, and let $r_j$ be the number of ribbons with label $j$. Counting the cells of level $\ell$ gives
+\begin{equation}\label{eq:counts}
+    v_\ell=r_\ell+r_{\ell+1}+\dots+r_{\ell+n-1}\qquad(\ell\in\Z).
+\end{equation}
+Since $r_j=0$ for all sufficiently small $j$, these equations determine $r_j$ successively. The numbers $r_j$ therefore depend on $R$ only, not on the tiling.
+
+Let $w_\ell$ be the word formed by the labels of the ribbons that cover the cells of level $\ell$, read from left to right. It has $v_\ell$ letters, among which $r_j$ letters $j$ for $\ell\le j\le\ell+n-1$. When we pass from level $\ell$ to level $\ell+1$, the ribbons with label $\ell$ end and those with label $\ell+n$ begin. We say that the other ribbons, and the corresponding letters, \emph{survive}. Their number is
+\begin{equation}\label{eq:survivors}
+    s_\ell=v_\ell-r_\ell=v_{\ell+1}-r_{\ell+n}.
+\end{equation}
+
+\begin{lemma}\label{lem:coding}
+The map which sends a tiling of $R$ to the sequence $(w_\ell)_{\ell\in\Z}$ is injective. Its image consists of all sequences of words with the prescribed numbers of letters such that, for every $\ell$,
+\begin{enumerate}
+\item[(i)] deleting the letters $\ell$ from $w_\ell$ and the letters $\ell+n$ from $w_{\ell+1}$ leaves the same word;
+\item[(ii)] for $1\le i\le s_\ell$, if the $i$-th surviving letter of $w_\ell$ is at the cell with first coordinate $x$, and the $i$-th surviving letter of $w_{\ell+1}$ at the cell with first coordinate $x'$, then $x'-x\in\{0,1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider two surviving ribbons of a tiling, at $x_1<x_2$ on level $\ell$ and at $x_1',x_2'$ on level $\ell+1$. Then $x_1'\le x_1+1\le x_2\le x_2'$, and $x_1'\ne x_2'$, so $x_1'<x_2'$. Survivors thus keep their order. This gives (i) and (ii), and it shows that the $i$-th surviving cell of level $\ell$ is followed, in its ribbon, by the $i$-th surviving cell of level $\ell+1$. The words therefore determine the tiling. Conversely, given words with these properties, join the $i$-th surviving cell of level $\ell$ to the $i$-th surviving cell of level $\ell+1$, for all $\ell$ and $i$. By (i) the two cells carry the same letter, and by (ii) the second lies to the right of the first or above it. A letter $j$ occurs exactly on the levels $j-n+1,\dots,j$, so the cells are joined into $n$-ribbons, and these form a tiling with the given words.
+\end{proof}
+
+In Figure~\ref{fig:tilings}(b), for instance, name the colours blue, green and orange by $A$, $B$ and $C$; they stand for the labels congruent to $0$, $1$ and $2$ modulo~$3$. The words on levels $2$, $3$ and $4$ are $BCA$, $BCAC$ and $BCAC$. From level $3$ to level $4$ the letters $A$ are replaced and $B$, $C$, $C$ survive.
+
+The lemma is close to \cite[Lemma~1]{BCK25}, which says that a tiling is determined by the positions of the first cells of its ribbons.
