@@ -1,0 +1,92 @@
+version: "v0.4"
+
+project:
+  name: "The number of one-factorizations of the complete graph"
+  description: >-
+    Let d = 2n - 1. Assuming the enumeration theorem for regular graphs of Liebenau and Wormald (J. Eur. Math. Soc. 26
+    (2024), Corollary 1.5), this project proves that the number of one-factorizations of the complete graph K_{2n} with
+    numbered matchings is equivalent to 2^(n-1) e^(n/2 - 2/3) (d!^2/d^d)^n as n tends to infinity. The assumed theorem is a
+    hypothesis of the formal statements. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05A16", "05B15", "05C80"]
+
+sources:
+  - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    type: "original-proof"
+    relationship: "other"
+    location: "one-factorizations/article/one-factorizations.pdf in this repository"
+    note: >-
+      Only its Theorem A is formalized. Theorem A uses one external theorem, the one of Liebenau and Wormald. Theorem B
+      (for h < N^(1/200)) and Corollary C (for j < N^(1/200)) use in addition a theorem of P. Gao (Random Structures
+      Algorithms 62 (2023), doi:10.1002/rsa.21127). The formal proof does not follow every argument of the article.
+  - title: "Asymptotic enumeration of graphs by degree sequence, and the degree sequence of a random graph"
+    authors: ["Anita Liebenau", "Nick Wormald"]
+    id: "doi:10.4171/JEMS/1355"
+    type: "paper"
+    relationship: "background"
+    note: "Corollary 1.5 is assumed, not proved."
+  - title: "Factorisation of the complete graph into spanning regular factors"
+    authors: ["Mahdieh Hasheminezhad", "Brendan D. McKay"]
+    id: "doi:10.1016/j.aam.2023.102487"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The formula, with its constant, can be read off the numerical work of this paper, which states neither a theorem nor
+      a conjecture in this case.
+  - title: "Counting and exact uniform generation of labeled Latin squares"
+    authors: ["Mira"]
+    id: "https://hexagonmath.org/pdf/2612.02237v1"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Preprint hexagon:2612.02237v1, 14 December 2026; described on its page as mainly AI-generated and not verified by a
+      human. The overall plan of the proof of the upper bound follows its ideas: comparison of the first and the last
+      rounds after a random ordering of the colours; the use of two early blocks to compensate for the last rounds; the
+      role of repeated colours on short cycles; Gaussian representation of a matching polynomial and forest interpolation
+      (its Appendix A; the Gaussian identity is that of Divoux and Wang). Specific to the complete graph: the second moment
+      for small regular graphs, the entropy inequality, the zero-free disc and the passage to perfect matchings, the
+      concentration of the number of perfect matchings, and the evaluation of the constant.
+
+status:
+  scope: >-
+    Theorem A of the article (the asymptotic number of one-factorizations) is formalized, conditionally on Corollary 1.5 of
+    Liebenau and Wormald for regular graphs, which appears as a hypothesis. Theorem B and Corollary C are not formalized.
+    No explicit threshold. The two sorry of Challenge.lean are the statements to be proved; their proofs are in
+    Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Astra 6.3: first manuscripts. Claude: merging and rewriting of the drafts, new proofs, Lean formalization, critical
+        readings, preparation of the Lean repository.
+  notes: >-
+    This work relies heavily on AI systems. Astra 6.3 produced the first manuscripts: it contributed to the search for the
+    proofs, including their main ideas, and to the first version of the text of the article. Claude (Anthropic; the models
+    Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to merge and rewrite these drafts, to find new proofs
+    of the bounds for the centred moments, the norm, the variance and the concentration, to formalize the main theorem in
+    Lean, and to read the arguments critically. The author directed the work.
+
+fidelity:
+  divergences: >-
+    None known between Challenge.lean and Theorem A of the article, except the assumption: the formal statement assumes the
+    enumeration theorem of Liebenau and Wormald.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel; the 88 modules of the proof were also accepted one at a time by leanchecker.
+    The statement was audited by a separate AI agent. The work has not been reviewed by an independent human expert.

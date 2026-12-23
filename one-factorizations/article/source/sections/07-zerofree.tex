@@ -1,0 +1,144 @@
+\section{A polynomial and its zero-free disc}\label{sec:zerofree}
+
+Concentration and comparison both use one device: the number of perfect matchings of a regular graph is the value at $t=1$ of a polynomial whose logarithm is, up to a negligible error, a bounded number of its Taylor coefficients, and these are combinations of small subgraph counts.
+
+\subsection{The polynomial}
+Let $H$ be a $j$-regular graph, $Y=Y_H$ and $B=B_H=Y/N$ as in Section~\ref{sec:incl}. Let $M$ be a uniform perfect matching of $K_N$ and
+\[
+ W_H(t)=\E_M\prod_{e\in M}(1+tY_e)=\sum_{k=0}^{n}W_kt^k .
+\]
+Then $W_H(0)=1$ and $W_H(1)=Z(H)/(\pmk p^n)$, where $p=j/d$. Moreover
+\begin{equation}\label{eq:Wk}
+ W_k=\frac{\sum\prod_{i=1}^kY_{x_{2i-1}x_{2i}}}{2^kk!\,(N-1)(N-3)\cdots(N-2k+1)},
+\end{equation}
+the sum over ordered $2k$-tuples of distinct vertices. Distinctness can be removed by M\"obius inversion on set partitions of the $2k$ positions: a partition has the multiplier $\prod_U(-1)^{|U|-1}(|U|-1)!$ over its blocks $U$, and carries the \emph{quotient multigraph} whose vertices are the blocks and whose edges are the $k$ pairs, summed over unrestricted vertex labels. A loop gives zero since $Y_{xx}=0$, and a vertex of degree one gives zero since row sums vanish. So all quotients have minimum degree at least two and at most $k$ vertices.
+
+\subsection{The disc}
+\begin{lemma}\label{lem:zero}
+Let $\eta=10^{-5}$, $j\ge b$, and let $H$ be $j$-regular with $\|B_H\|_{\op}\le 2j^{-1/3}$. For all large $N$, $W_H$ has no zero on $|t|\le j^{\eta}$ and $\log W_H(t)=O(N)$ there, for the branch vanishing at $0$. Consequently, with $L$ fixed such that $\eta(L+1)>1200$,
+\begin{equation}\label{eq:finite}
+ \log W_H(1)=\sum_{i=1}^{L}[t^i]\log W_H(t)+O(N^{-4}).
+\end{equation}
+\end{lemma}
+
+The factor $2$, compared with \eqref{eq:norm}, gives the room needed in Section~\ref{sec:concentration}, where one perfect matching is added to the graph. The last statement follows from the first by Cauchy's estimate, since $j\ge b$.
+
+\emph{Plan of the proof.} Let $R_B(z)=\sum_{S}\prod_{e\in S}zB_e$, the sum over all matchings $S$ of $K_N$, the empty one included, and put $\Omega=zB$. First, $R_B(z)$ is a Gaussian expectation with covariance $\Gamma=\Omega(I+\Omega)^{-1}$ (Lemma~\ref{lem:gaussrep}). Second, a cluster expansion, organised by trees with interpolated covariances $\Gamma_{ac}\Theta_{ac}$, shows that $R_B$ has no zero on a large disc (Lemma~\ref{lem:rook}). Third, a random rescaling of the variable turns $R_B$ into $W_H$. In this subsection and the next two, $j$ and $H$ are as in Lemma~\ref{lem:zero}, $N$ is large and $|z|\le j^{2\eta}$.
+
+\subsection{Gaussian representation}
+Let $\Omega=zB$, $\Gamma=\Omega(I+\Omega)^{-1}$ and $g(w)=(1+w)\e^{-w+w^2/2}-1$, so that $g(w)=O(w^3)$. For a complex symmetric matrix $\Sigma$ of small norm let $\E_\Sigma$ be the holomorphic Gaussian expectation with $\E_\Sigma\xi_a\xi_c=\Sigma_{ac}$, defined on monomials by Wick's formula; if $\|\Sigma\|_{\op}\le\delta$ it is realised by $\xi=X_1+\mathrm iX_2$ with real Gaussian $(X_1,X_2)$ of covariance
+\begin{equation}\label{eq:real}
+ \frac12\begin{pmatrix}2\delta I+\Re \Sigma&\Im \Sigma\\ \Im \Sigma&2\delta I-\Re \Sigma\end{pmatrix},
+\end{equation}
+whose eigenvalues lie between $\delta/2$ and $3\delta/2$.
+
+\begin{lemma}\label{lem:gaussrep}
+Under the assumptions above,
+\begin{equation}\label{eq:wick}
+ R_B(z)=\det(I+\Omega)^{-1/2}\,\E_\Gamma\prod_{a=1}^N\bigl(1+g(\xi_a)\bigr).
+\end{equation}
+with the branch of the square root equal to $1$ at $\Omega=0$.
+\end{lemma}
+\begin{proof}
+We have $R_B(z)=\E_\Omega\prod_a(1+w_a)$, by Wick's formula, since the sites occurring in each product are distinct. The row sums of $\Omega$ vanish, so $\sum_aw_a$ has zero covariance with every $w_c$, and we may insert the factor $\e^{-\sum w_a}$. Now $(1+w)\e^{-w}=(1+g(w))\e^{-w^2/2}$. For real positive definite $\Sigma$ of small norm, completing the square gives
+\[
+ \E_\Sigma\Bigl[\prod(1+g(w_a))\e^{-\sum_aw_a^2/2}\Bigr]=\det(I+\Sigma)^{-1/2}\,\E_{\Sigma(I+\Sigma)^{-1}}\prod(1+g(\xi_a)).
+\]
+Both sides are analytic in $\Sigma$, so this holds for all complex symmetric $\Sigma$ of small norm, in particular for $\Sigma=\Omega$.
+\end{proof}
+
+\subsection{No zeros for the polynomial of all matchings}
+\begin{lemma}\label{lem:rook}
+Under the assumptions above, uniformly,
+\begin{equation}\label{eq:rook}
+ R_B(z)\ne0,\qquad\log R_B(z)=o(N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Bounds for the covariance.} We have $\|\Gamma\|_{\op}\le\delta=4j^{2\eta-1/3}$ and $\max_a\sum_c|\Gamma_{ac}|\le j^{1/20}$. For the second bound note that the absolute row sums of $B$ are at most $2$; expand $\Gamma$ in powers of $\Omega$, use the row sum bound for the first $1000$ powers and, for the tail, that an absolute row sum is at most $\sqrt N$ times the operator norm: $\sqrt N\,j^{-1001/3+1}\to0$ since $j\ge b$. (The number $1000$ is simply large enough for this tail to be negligible.)
+
+\emph{Cluster expansion.} For a nonempty set $S\subset[N]$ let $\omega(S)$ be the joint cumulant of $g(\xi_a)$, $a\in S$, so that
+\[
+ \E_\Gamma\prod_a(1+g(\xi_a))=\Xi([N]),\qquad\Xi(\mathcal S)=\sum\prod\omega(S_i),
+\]
+the sum over collections of pairwise disjoint nonempty subsets $S_i$ of $\mathcal S$. We have the forest interpolation formula
+\begin{equation}\label{eq:tree}
+ \omega(S)=\sum_{T\text{ tree on }S}\ \prod_{ac\in T}\Gamma_{ac}\int_{[0,1]^{|S|-1}}\E_{\Sigma(T,u)}\prod_{a\in S}g^{(\deg_Ta)}(\xi_a)\,\dif u,
+\end{equation}
+where $\Sigma(T,u)_{ac}=\Gamma_{ac}\Theta_{ac}$ and $\Theta_{ac}$ is the minimum of the parameters $u$ on the path of $T$ from $a$ to $c$ ($\Theta_{aa}=1$). For polynomials in place of $g$: the joint cumulant is the sum over the Wick pairings which connect $S$. Give every pair of the pairing joining two different sites an independent uniform priority; almost surely there is a unique maximal spanning tree. The probability that the pairs of given priorities $u$ forming a tree $T$ are maximal is the product of $\Theta_{ac}$ over the other pairs joining different sites. Summing over the choice of the tree pairs, which accounts for the derivatives, gives \eqref{eq:tree}. The case of entire functions of growth $\e^{C|w|^2}$ follows by Taylor approximation and Gaussian domination.
+
+\emph{Estimates.} The matrix $\Theta=(\Theta_{ac})$ is the average over $\tau\in[0,1]$ of the matrices of the equivalence relations ``joined by edges with parameter at least $\tau$'', hence positive semidefinite with unit diagonal; therefore $\|\Sigma(T,u)\|_{\op}\le\|\Gamma\|_{\op}\le\delta$. By \eqref{eq:real}, on $v$ sites the density of the realisation is at most $3^v$ times that of independent real Gaussians of variance $3\delta/2$. Since $g$ vanishes to order three, Cauchy's estimate on circles of radius $\sqrt{m+1}$ gives
+\[
+ |g^{(m)}(w)|\le C^{m+1}\sqrt{m!}\,|w|^{\max(3-m,0)}\e^{C|w|^2}.
+\]
+With $v=|S|$, $\sum_{a\in S}\max(3-\deg_Ta,0)\ge3v-2(v-1)=v+2$, so the integral in \eqref{eq:tree} is at most $C^v\delta^{(v+2)/2}\prod_a\sqrt{(\deg_Ta)!}$. To sum over the sets $S$ containing a given site, place the other sites successively along the tree, dropping distinctness, each at a cost $j^{1/20}$, and divide by $(v-1)!$ for the labelling. By Cayley's formula with prescribed degrees, the sum of $\prod\sqrt{(\deg)!}$ over trees on $v$ labelled sites, divided by $(v-1)!$, is at most $C^v$, because $\sum_{m\ge0}\sqrt{(m+1)!}/m!<\infty$. Hence
+\[
+ \max_a\sum_{S\ni a}|\omega(S)|\,\e^{2|S|}\le\sum_{v\ge1}C^v\delta^{(v+2)/2}j^{(v-1)/20}=o(1).
+\]
+By induction on $|\mathcal S|$ one gets $\Xi(\mathcal S)\ne0$ and $|\Xi(\mathcal S\setminus\{a\})/\Xi(\mathcal S)|\le2$: indeed $\Xi(\mathcal S)=\Xi(\mathcal S\setminus\{a\})+\sum_{a\in S\subset\mathcal S}\omega(S)\,\Xi(\mathcal S\setminus S)$, and by induction the sum is $o(1)\,\Xi(\mathcal S\setminus\{a\})$ in absolute value. So $\log\Xi([N])=o(N)$. Also $\log\det(I+\Omega)=o(N)$. By \eqref{eq:wick}, $R_B(z)=\det(I+\Omega)^{-1/2}\,\Xi([N])$, and all quantities are analytic in $z$; this proves \eqref{eq:rook}.
+\end{proof}
+
+\subsection{Perfect matchings: proof of Lemma~\ref{lem:zero}}
+Let $X$ have the Gamma law with shape $(N+1)/2$ and rate $N/2$. Then
+\begin{equation}\label{eq:gamma}
+ W_H(t)=\E\,R_B(t/X).
+\end{equation}
+Indeed a matching of size $k$ is contained in $(N-2k-1)!!$ perfect matchings, so $[t^k]W_H=N^k\frac{(N-2k-1)!!}{(N-1)!!}[z^k]R_B$, while $\E X^{-k}=\prod_{i=1}^k\frac{N}{N-2i+1}=N^k\frac{(N-2k-1)!!}{(N-1)!!}$. Note $\E X^{-k}\le C\e^{k}$ for $k\le n$.
+
+Let $|t|\le j^\eta$. \emph{The part with $|X-1|\ge\frac14$ is exponentially small.} By \eqref{eq:rook} and Cauchy, $|[z^k]R_B|\le\e^{o(N)}j^{-2\eta k}$. For $k\le N/32$ the Gamma law weighted by $X^{-k}$ puts exponentially small mass outside the interval; for $k>N/32$ the factor $(\e j^{-\eta})^k$ suffices.
+
+\emph{The central part.} There $|t/x|\le j^{2\eta}$, and up to a factor independent of $t$ it is the integral of $x^{-1/2}\exp(N\Phi_t(x))$, where
+\[
+ \Phi_t(x)=\tfrac12(\log x-x+1)+N^{-1}\log R_B(t/x).
+\]
+The second term is $o(1)$, uniformly for complex $x$ with $|x-1|\le\frac12$, together with its derivatives on smaller discs. By Rouch\'e's theorem there is a unique critical point $x_t=1+o(1)$, analytic in $t$. Shift the segment of integration to $x_t+[-\frac14,\frac14]$; the two connecting pieces are exponentially small. On the new segment $\Re \Phi_t''$ is at most a negative constant, so by Laplace's method the integral is
+\[
+ (1+o(1))\,x_t^{-1/2}\exp(N\Phi_t(x_t))\Bigl(\frac{2\pi}{-N\Phi_t''(x_t)}\Bigr)^{1/2},
+\]
+with the branch continuous from $t=0$. Divide by the same expression at $t=0$, where $W_H(0)=1$. Since $\Phi_t(x_t)=o(1)$, the exponentially small parts are negligible relative to it. This gives $W_H(t)\ne0$ and $\log W_H(t)=o(N)$, which is more than claimed, on $|t|\le j^\eta$, proving Lemma~\ref{lem:zero}.\qed
+
+\subsection{Shape of the Taylor coefficients}
+In this subsection graphs are multigraphs, and $\homm(F,B)$ is the sum over all maps $\varphi$ of the vertices of $F$ into $[N]$ of $\prod_{uv\in F}B_{\varphi(u)\varphi(v)}$.
+
+The coefficients involve a Gamma variable, whose negative powers are nearly independent in the following sense.
+
+\begin{lemma}\label{lem:invcumulant}
+Let $X$ be the variable of \eqref{eq:gamma}. For fixed $\chi$ and bounded integers $k_1,\dots,k_\chi\ge1$, the joint cumulant of $X^{-k_1},\dots,X^{-k_\chi}$ is $O(N^{1-\chi})$.
+\end{lemma}
+\begin{proof}
+For $\chi=1$ the cumulant is $\E X^{-k_1}=O(1)$. Let $\chi\ge2$. Note that for bounded $m$
+\[
+ \log\E X^{-m}=\sum_{\nu\ge1}\frac{N^{-\nu}}{\nu}\sum_{i'=1}^m(2i'-1)^\nu=\sum_{\nu\ge1}N^{-\nu}p_\nu(m),
+\]
+where $p_\nu$ is a polynomial of degree at most $\nu+1$ without constant term. For a set $S\subset[\chi]$ take $m=\sum_{s\in S}k_s$, and group the monomials of $p_\nu(\sum_{s\in S}k_s)$ in the variables $k_s$ according to the set $U$ of variables which they involve. This gives $\log\E\prod_{s\in S}X^{-k_s}=\sum_{\emptyset\ne U\subset S}\psi(U)$, where $\psi(U)=O(1/N)$ does not depend on $S$, and in $\psi(U)$ the coefficient of $N^{-\nu}$ vanishes unless $|U|\le\nu+1$. Expanding the exponential of this sum and comparing with the relation between moments and cumulants shows that the joint cumulant of all $\chi$ variables is the sum of the contributions of those families of sets $U$ which cover $[\chi]$ and form a connected hypergraph. Such a family satisfies $\sum_U(|U|-1)\ge\chi-1$, so its total order in $1/N$ is at least $\chi-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:templates}
+For fixed $i$, $[t^i]\log W_H(t)$ is a fixed finite linear combination of quantities $\homm(F,B)$, where $F$ has $i$ edges and each of its components has minimum degree at least two. The scalar in front of a term with $\chi$ components is $O_i(N^{1-\chi})$ and does not depend on $H$.
+\end{lemma}
+\begin{proof}
+Write $\ell_k=[z^k]\log R_B(z)$. As in the discussion after \eqref{eq:Wk}, the coefficient of $z^k$ in $R_B$ is $\frac1{2^kk!}$ times a sum over distinct vertices, and M\"obius inversion expresses it through quotient multigraphs; loops and vertices of degree one give zero. Since weights and multipliers factorise over components, the exponential formula shows that $\ell_k$ is the sum of the connected terms. By \eqref{eq:gamma}, $W_H(t)=\E\exp\bigl(\sum_k\ell_kt^kX^{-k}\bigr)$ as formal power series up to order $n$, so $[t^i]\log W_H$ is a combination of products $\ell_{k_1}\cdots\ell_{k_\chi}$, $\sum k_s=i$, with the joint cumulants of $X^{-k_1},\dots,X^{-k_\chi}$. Such a cumulant is $O_i(N^{1-\chi})$ by Lemma~\ref{lem:invcumulant}. (We may assume $N\ge2L$, so that all orders up to $L$ are at most $n$.)
+\end{proof}
+
+\subsection{Reduction to subgraph counts}
+Let $L$ be the fixed integer of Lemma~\ref{lem:zero} and put
+\[
+ \Lambda_H=\sum_{i=1}^{L}[t^i]\log W_H(t).
+\]
+For graphs $F,H$ let $\inj(F,H)$ be the number of injective maps $\varphi\colon V(F)\to V(H)$ with $\varphi(F)\subset H$.
+
+\begin{lemma}\label{lem:shape}
+There are finitely many simple graphs $F_i$, $i\in\mathcal I$, not depending on $N$ or $j$, each with a cycle, such that for every $j$-regular graph $H$, $1\le j\le d$,
+\[
+ \Lambda_H=c_0+\sum_{i\in\mathcal I}c_i\inj(F_i,H),
+\]
+where $c_0$ and the $c_i$ depend only on $N$ and $j$. If $F_i$ has $v$ vertices, $e$ edges and $\chi$ components (isolated vertices included), then
+\begin{equation}\label{eq:tpl}
+ |c_i|\le CN^{1-\chi}j^{-e}\qquad\text{and}\qquad v+1\le e+\chi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:templates}, $\Lambda_H$ is a combination of finitely many $\homm(F,B)$, with scalars $O(N^{1-\chi_0})$ when $F$ has $\chi_0$ components. In $\homm(F,B)$ write each entry, for distinct vertices, as $B_{uv}=\frac{d}{Nj}(A_H)_{uv}-\frac1N$; an entry with equal ends vanishes. Expand, and split according to which vertices of $F$ have equal images (no edge may join two such vertices). We obtain a combination of counts $\inj(F',H)$ of simple graphs $F'$, formed by the edges which received $A_H$ after identifying equal vertices and suppressing repeated edges. If $\mu$ edges received the constant and $m$ edges the matrix $A_H$, and $F'$ has $\chi$ components, $v$ vertices and $e$ edges, then the coefficient is $O(N^{1-\chi_0-\mu}j^{-m})$, and $\chi\le\chi_0+\mu$, $e\le m$. So the coefficient is $O(N^{1-\chi}j^{-e})$.
+
+If $F'$ is a forest, write $\inj(F',H)$ as $\homm(F',A_H)=N^{\chi}j^{e}$, which is the same for every $j$-regular graph, minus the injective counts of the proper quotients of $F'$. These have fewer vertices, no more components and no more edges, so the bound on the coefficient is preserved. By induction on the number of vertices we may therefore assume that $F'$ has a cycle, the constants being collected in $c_0$. Then $v-e\le\chi-1$.
+\end{proof}

@@ -1,0 +1,36 @@
+name = "oneFactorizations"
+version = "1.0.0"
+description = "The asymptotic number of one-factorizations of the complete graph"
+keywords = ["math", "combinatorics", "one-factorization", "perfect matching", "regular graph", "asymptotic enumeration"]
+license = "Apache-2.0"
+defaultTargets = ["OneFactorizations", "Audit"]
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The proof.
+[[lean_lib]]
+name = "OneFactorizations"
+
+# The statement with Mathlib only, its proof, and small cases.
+[[lean_lib]]
+name = "Audit"
+
+# The statement to read, and its proof under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

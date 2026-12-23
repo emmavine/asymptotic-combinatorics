@@ -1,0 +1,45 @@
+\section{The variance of the subgraph counts}\label{sec:var}
+
+By Lemma~\ref{lem:shape}, the fluctuations of $\Lambda_G$ are those of a few subgraph counts. This section shows that each of them, with its coefficient, has variance $O(j^{-3})$ under $\mu_j$.
+
+\begin{proposition}\label{prop:countvar}
+Let $F$ be a simple graph with $v$ vertices, $e$ edges, $\chi$ components and $v+1\le e+\chi$, and let $|c|\le C_0N^{1-\chi}j^{-e}$. Then $\Var_{\mu_j}(c\,\inj(F,G))\le Cj^{-3}$ for $1\le j\le d-1$. Consequently $\Var_{\mu_j}\Lambda_G\le Cj^{-3}$.
+\end{proposition}
+
+The last statement follows from Lemma~\ref{lem:shape}. To prove the first, expanding $A_e=p+a_e$ writes $\inj(F,G)$ as a combination of centred counts. A leaf of a centred pattern can be removed exactly, because row sums vanish; a pattern without leaves has at least three edges, and then Lemma~\ref{lem:repeated} already gives $j^{-3}$ for the second moment.
+
+For a set $T$ of edges on the vertex set $[v]$ let
+\[
+ S_T=\sum_{\varphi}\prod_{f\in T}a_{\varphi f},
+\]
+the sum over injective maps $\varphi\colon[v]\to[N]$. Say that $T$ has \emph{excess at most $k$} if $|S|\le|V(S)|+k$ for all $S\subset T$, where $V(S)$ is the set of ends of the edges of $S$.
+
+\begin{lemma}\label{lem:centredcount}
+Let $1\le j\le d-1$. If $v$ and $t=|T|$ are bounded and $T$ has excess at most $k\ge0$, then
+\[
+ \Var S_T\le CN^{2v+k}p^{2t}j^{-3}.
+\]
+\end{lemma}
+\begin{proof}
+Induction on $v$, for all $T$ and $k$ simultaneously. For $T=\varnothing$ there is nothing to prove.
+
+\emph{No leaf} (isolated vertices are allowed). Then $t\ge3$. Expand $\E_jS_T^2$ over pairs $\varphi,\psi$. Let the two images of $T$ have $\sigma$ common edges and the two images of $[v]$ have $w$ common vertices. By Lemma~\ref{lem:repeated} the expectation is at most $C_1p_*^{2t-\sigma}j_*^{-(t-\sigma)}\le Cp^{2t-\sigma}j^{-(t-\sigma)}$ (for $p>\frac12$ use $p_*=1-p\le p$ and $(1-p)/(d-j)=1/d=p/j$; recall that $t-\sigma\ge0$). There are $O(N^{2v-w})$ such pairs. Since $1/p\le N/j$, their total is at most
+\[
+ CN^{2v-w}p^{2t-\sigma}j^{-(t-\sigma)}\le CN^{2v}p^{2t}\,N^{\sigma-w}j^{-t},
+\]
+and $\sigma-w\le k$, as the common edges span at most $w$ vertices.
+
+\emph{A leaf} $x$ with neighbour $u$. Put $T_0=T\setminus\{xu\}$. Summing over the image of $x$ and using that the row of $\psi(u)$ in $V$ vanishes,
+\[
+ S_T=-\sum_{z\in[v]\setminus\{x,u\}}\ \sum_{\psi\colon[v]\setminus\{x\}\to[N]} a_{\psi(u)\psi(z)}\prod_{f\in T_0}a_{\psi f},
+\]
+the inner sum over injective $\psi$. If $uz\notin T_0$, the inner sum is $S_{T_0\cup\{uz\}}$ on $v-1$ vertices, with $t$ edges and excess at most $k+1$; induction gives $CN^{2v+k-1}p^{2t}j^{-3}$. If $uz\in T_0$, then by $a^2=(q-p)a+pq$ the inner sum is $(q-p)S_{T_0}+pq\,S_{T_0\setminus\{uz\}}$, on $v-1$ vertices; both excesses are at most $k$, and since $1/(pN)\le 1/j\le 1$ both variances are again at most $CN^{2v+k}p^{2t}j^{-3}$. There are fewer than $v$ terms.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:countvar}]
+We have $\inj(F,G)=\sum_{T\subset F}p^{e-|T|}S_T$. Every $T\subset F$ has excess at most $k=e+\chi-1-v\ge0$: a nonempty $S\subset T$ has cyclomatic number $|S|-|V(S)|+c(S)\le e-v+\chi$, where $c(S)\ge1$ is its number of components. Hence, with $t=|T|$ and $p/j=1/d$,
+\[
+ \Var\bigl(c\,p^{e-t}S_T\bigr)\le CN^{2-2\chi}j^{-2e}p^{2e}N^{2v+k}j^{-3}\le C'N^{1-\chi+v-e}j^{-3}\le C'j^{-3}.
+\]
+There are boundedly many $T$.
+\end{proof}

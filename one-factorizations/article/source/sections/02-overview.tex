@@ -1,0 +1,105 @@
+\section{Overview of the proof}\label{sec:overview}
+
+\subsection{Notation}
+All graphs are simple and labelled on the vertex set $[N]=\{1,\dots,N\}$, unless multigraphs are mentioned. We write $N=2n$, $d=N-1$, and $\pmk=(N-1)!!$ for the number of perfect matchings of $K_N$. For a regular graph $G$,
+\begin{itemize}
+\item $Z(G)$ is the number of perfect matchings of $G$;
+\item $\Col(G)$ is the number of ordered partitions of its edge set into perfect matchings.
+\end{itemize}
+A \emph{schedule} is a numbered one-factorization; its matchings are its \emph{rounds}, and the number of a round is also called its \emph{colour}.
+
+The letter $j$ always denotes a degree, and $\jc=d-j$ the degree of the complementary graph. Let $\mu_j$ be the uniform law on $j$-regular graphs, $\mathcal N_j$ their number, and
+\[
+ z_j=\E_{\mu_j}Z,\qquad P_j=\prod_{i=1}^{j}z_i,\qquad f_j(G)=\frac{\Col(G)}{P_j}\quad(G\ j\text{-regular}),\qquad P_0=1.
+\]
+
+\subsection{The heuristic and the difficulty}
+Build a schedule round by round and call the remaining graph $G_j$ when its degree is $j$. The number of choices for the next round is $Z(G_j)$. If $G_j$ behaved like a uniform $j$-regular graph and $Z$ were concentrated, then $\Col(K_N)$ would be close to $\prod_{j\le d}z_j=P_d$. We prove that this is indeed so:
+\begin{equation}\label{eq:goal}
+ \Col(K_N)\sim P_d ,
+\end{equation}
+and evaluating $P_d$ is a computation (Section~\ref{sec:evaluation}). The difficulty is that the heuristic says nothing about the last rounds, where the graph is sparse, may have no perfect matching, and the fluctuations of $Z$ are of order one.
+
+We therefore cut the schedule at the degree $b=\lfloor N^{1/200}\rfloor$. In the proof of Theorem~\ref{thm:main} the last $b$ colours are never separated: they enter only through the \emph{total} number $\Col(G_b)=P_bf_b(G_b)$. A feature of ordinary graphs which has no bipartite analogue makes this necessary: a regular graph need not have a perfect matching at all.
+
+\subsection{Three estimates}
+\begin{itemize}
+\item[(a)] \emph{The small block is typical} (Section~\ref{sec:block}). For a uniform $k$-regular graph with $k\to\infty$, $k\le 2b$, we have $\E(f_k-1)^2=o(1)$. The second moment of $\Col$ counts pairs of colourings of one graph; dropping the condition that the graph be simple, it becomes a Gaussian integral of a power of a $k\times k$ permanent, which can be evaluated by Laplace's method.
+\item[(b)] \emph{Perfect matching counts are concentrated} (Sections~\ref{sec:moments} to~\ref{sec:concentration}). Uniformly for $b\le j\le d$,
+\begin{equation}\label{eq:concoverview}
+ \E_{\mu_j}\Bigl|\frac{Z}{z_j}-1\Bigr|=O\bigl(j^{-3/2}+N^{-2}\bigr),
+\end{equation}
+and for the first $b$ rounds $Z(G)/z_j=1+O((d-j)^2/N)$ for \emph{every} $G$ (Lemma~\ref{lem:nearcomplete}). The exponent $3/2$ matters: these errors are summable. Consequently the uniform graphs of consecutive degrees can be coupled by successive perfect matchings, and along the random construction $\sum_{j>b}|Z(G_j)/z_j-1|\to0$ in probability.
+
+The proof of \eqref{eq:concoverview} has four steps.
+\begin{enumerate}
+\item With $p=j/d$, the centred edge indicators $a_e=\ind_{\{e\in G\}}-p$ of a random $j$-regular graph satisfy $|\E\prod_{e\in H}a_e|=O(p^{|H|}j^{-\lceil|H|/2\rceil})$ for $p\le\frac12$, with a symmetric bound for $p>\frac12$ (Section~\ref{sec:moments}). The proof exchanges edges and lengthens paths, and it gives the inclusion probabilities and a bound for the norm of the centred adjacency matrix (Section~\ref{sec:incl}).
+\item When that norm is small, $\log Z(G)$ equals, up to $O(N^{-4})$, a constant plus a finite combination $\Lambda_G$ of counts of subgraphs with a cycle (Section~\ref{sec:zerofree}).
+\item The centred moments show that $\Var_{\mu_j}\Lambda_G=O(j^{-3})$ (Section~\ref{sec:var}).
+\item It remains to see that $z_j$ is not much larger than what typical graphs predict, that is $\log z_j\le\log(\pmk p^n)+\E_{\mu_j}\Lambda_G+O(j^{-3/2}+N^{-2})$ (Section~\ref{sec:concentration}). For dense degrees this is direct, since exceptional graphs are extremely rare. For sparse degrees we view a graph counted $Z(G)$ times as a graph of degree $j-1$ plus a perfect matching; the complement of the former is dense, where the second moment of $Z$ is already under control.
+\end{enumerate}
+\item[(c)] \emph{Logarithms can be compared} (Sections~\ref{sec:zerofree} and~\ref{sec:comparison}). Under the uniform law the graph $G_j$ is the union of $j$ colours of a random schedule, and the concentration under $\mu_j$ says nothing about it. Let $\Fac_j$ be the union of $j$ colours chosen at random from a \emph{fixed} schedule $\Fac$. Then $\sum_{j>b}(\E\log Z(\Fac_j)-\log z_j)\le o(1)+\frac Cb\sum_wX_w(\Fac)$, where the finitely many quantities $X_w(\Fac)$ count short cycles with prescribed repeated colours. The colours matter only through repetitions: a fixed subgraph with $e$ edges which uses $\sigma<e$ colours lies in $\Fac_j$ with probability about $p^{\sigma}$ instead of $p^{e}$, where $p=j/d$. A single repetition is compensated, on average, by the inclusion probabilities under $\mu_j$; the remaining excess adds up to $o(1)$ over $j>b$, except for the contribution of short cycles all of whose colours are repeated, which a particular schedule may contain in large number. This rests again on the fact that $\log Z(H)$ is, up to a negligible error, a finite combination of small subgraph counts of $H$.
+\end{itemize}
+
+\subsection{How they combine}
+Let $\Qlaw$ be the law of the random construction and $\U$ the uniform law on numbered schedules. Summing over the first $d-b$ rounds gives the exact identity
+\[
+ \frac{\Col(K_N)}{P_d}=\E_{\Qlaw}\Bigl[f_b(G_b)\prod_{j>b}\frac{Z(G_j)}{z_j}\Bigr]
+\]
+(a failed construction contributes $0$). The integrand is nonnegative and tends to $1$ in probability by (a) and (b). This gives the lower bound $\Col(K_N)\ge(1-o(1))P_d$.
+
+For the upper bound let $\Ent$ be the relative entropy of the first $d-b$ rounds under $\U$ with respect to $\Qlaw$. The same telescoping, read under $\U$, gives
+\[
+ \Ent+\log\frac{\Col(K_N)}{P_d}=\E_{\U}\log f_b(G_b)+\sum_{j>b}\E_{\U}\log\frac{Z(G_j)}{z_j}.
+\]
+The first term is at most $\Ent/2+o(1)$. Indeed, under $\U$ the colours are exchangeable, so the last block can be replaced by either of the first two blocks $G^{(1)},G^{(2)}$ of $b$ rounds, and \emph{two} disjoint blocks are still nearly independent under $\Qlaw$:
+\[
+ 2\,\E_{\U}\log f_b(G_b)=\E_{\U}\log f_b(G^{(1)})f_b(G^{(2)})\le\Ent+\log\E_{\Qlaw}f_b(G^{(1)})f_b(G^{(2)})=\Ent+o(1).
+\]
+(The use of two early blocks is taken from \cite{Mira}; the entropy argument is ours.) The second term is controlled by (c) with $\Fac$ random: it is at most $o(1)+C\Ent/b$. Hence
+\[
+ \Ent+\log\frac{\Col(K_N)}{P_d}\le\frac{\Ent}{2}+O\Bigl(\frac{\Ent}{b}\Bigr)+o(1),
+\]
+and together with the lower bound this forces $\Ent=o(1)$ and \eqref{eq:goal}. Theorem~\ref{thm:tv} is then Pinsker's inequality (Section~\ref{sec:entropy}).
+
+\subsection{Constants}
+Throughout, $o(\cdot)$ and $O(\cdot)$ refer to $N\to\infty$. The fixed choices are collected in Table~\ref{tab:constants}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l l l}
+\toprule
+symbol & value & role\\
+\midrule
+$b$ & $\lfloor N^{1/200}\rfloor$ & size of the blocks that are not split\\
+$\rho$ & $N^{-2/5}$ & radius of the Laplace neighbourhood in Section~\ref{sec:block}\\
+$\eta$ & $10^{-5}$ & zero-free disc $|t|\le j^{\eta}$ in Section~\ref{sec:zerofree}\\
+$L$ & fixed, $\eta(L+1)>1200$ & number of Taylor coefficients kept\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Fixed parameters. The values of $b$ and $\eta$ are not optimised.}\label{tab:constants}
+\end{table}
+
+\subsection{What is taken from Mira, and what is specific to the complete graph}\label{ss:borrowed}
+The overall plan of the proof of the upper bound follows ideas of \cite{Mira}, and we give complete arguments for the versions we need (Table~\ref{tab:borrowed}).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}}
+\toprule
+Ideas taken from \cite{Mira} & Ingredients specific to this paper\\
+\midrule
+comparison of the first and the last rounds after a random ordering of the colours; the use of two early blocks to compensate for the last rounds & second moment of the number of schedules of a small regular graph, through $\E(\per X)^N$; approximate disjointness of two such graphs\\
+\addlinespace
+the role of repeated colours on short cycles & the implementation of this compensation through an entropy inequality\\
+\addlinespace
+Gaussian representation of a matching polynomial and forest interpolation (\cite[Appendix~A]{Mira}; the Gaussian identity is that of Divoux and Wang \cite{DW}) & a zero-free disc of radius a power of the degree, and the passage from all matchings to perfect matchings\\
+\addlinespace
+ & a bound for the mean deviation of the number of perfect matchings of a random regular graph, uniform over all degrees $\ge N^{1/200}$, through centred moments proved by switchings (for small degrees Gao \cite{Gao} gives the variance); evaluation of the product of expectations and of the constant\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Origin of the ingredients.}\label{tab:borrowed}
+\end{table}
+

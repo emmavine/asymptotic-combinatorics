@@ -1,0 +1,144 @@
+\section{Centred moments of a random regular graph}\label{sec:moments}
+
+This section and the next four prove that the number of perfect matchings of a random regular graph is concentrated. Everything rests on one estimate for the law $\mu_j$, proved in this section by exchanging edges. We write $\E_j$ for the expectation under $\mu_j$, so that the graph $G$ has law $\mu_j$, and
+\[
+ p=\frac jd,\qquad q=1-p,\qquad A_e=\ind_{\{e\in G\}},\qquad a_e=A_e-p
+\]
+for an edge $e$ of $K_N$. For a set $H$ of edges of $K_N$ we put $a_H=\prod_{e\in H}a_e$, with $a_\varnothing=1$, and we put $p_*=\min(p,q)$, $j_*=\min(j,d-j)$. Constants $C$ depend only on the fixed graphs and integers named in a statement.
+
+\begin{proposition}\label{prop:moments}
+For every $k$ there is $C$ such that for all even $N$, all $1\le j\le d-1$ and every set $H$ of at most $k$ edges,
+\begin{equation}\label{eq:moment}
+ |\E_j\,a_H|\le C\,p_*^{|H|}\,j_*^{-\lceil |H|/2\rceil}.
+\end{equation}
+\end{proposition}
+
+If the edges were independent, the left side would be $0$. In a regular graph one loses a factor of order $1/j$ for every two edges. The proof gains these factors one at a time: exchanging two edges rewrites the moment of $H$ as that of a set in which one edge of $H$ is replaced by a path with three edges, up to error terms which are small because every row of the centred adjacency matrix sums to zero. A long enough path then makes the moment negligible. For dense degrees ($\min(j,d-j)\ge N/\log N$) estimates of this kind, in general with a weaker exponent, are contained in the work of Sah and Sawhney \cite[Proposition~2.7 of the arXiv version]{SS}; we need all degrees.
+
+Taking complements changes $a_e$ into $-a_e$ and $j$ into $d-j$. So it suffices to treat $1\le j\le n-1$, where $p<\frac12$, $p_*=p$ and $j_*=j$. Bounded values of $N$ are absorbed in $C$.
+
+\subsection{A crude bound}
+The first lemma says that containing $F$ costs at least the right power of $p$. It follows from one exchange per edge.
+
+\begin{lemma}\label{lem:crude}
+If $F$ is a set of at most $N/16$ edges then $\mu_j(F\subset G)\le(8p)^{|F|}$, and consequently $\E_j|a_F|\le(9p)^{|F|}$.
+\end{lemma}
+\begin{proof}
+If $j>N/8$ then $8p>1$ and there is nothing to prove. Let $j\le N/8$, let $E$ be a set of edges, $uv\notin E$, and $U$ the set of ends of the edges of $E\cup\{uv\}$, with $|U|\le N/8$. Take $G\supset E\cup\{uv\}$ and an oriented edge $ab$ of $G$ with $a\notin U\cup N_G(u)$ and $b\notin U\cup N_G(v)$; there are at least $Nj-2j(|U|+j)\ge Nj/2$ of them. Replacing $uv,ab$ by $ua,vb$ gives a $j$-regular graph containing $E$ but not $uv$. A graph $G'$ arises in this way at most $j^2$ times, since $a\in N_{G'}(u)$, $b\in N_{G'}(v)$, and $(G',a,b)$ determines $G$. Hence $\mu_j(E\cup\{uv\}\subset G)\le(2j/N)\mu_j(E\subset G)\le 2p\,\mu_j(E\subset G)$. Induction gives the first claim. For the second use $|a_e|\le A_e+p$ and expand.
+\end{proof}
+
+\subsection{The norm of the centred matrix, dense degrees}
+Let $A$ be the adjacency matrix of $G$, $\mathbf J$ the all-ones matrix and $V=A-p(\mathbf J-I)$. The next lemma is a crude concentration bound; it is useful only when $j$ is at least a power of $N$.
+
+\begin{lemma}\label{lem:hoeffding}
+For $1\le j\le d$ and $\tau>0$, $\mu_j(\|V\|_{\op}>\tau)\le 2\cdot 9^N N^{N+2}\e^{-\tau^2/4}$.
+\end{lemma}
+\begin{proof}
+Let $\mathbb P$ be the law of the random graph with independent edges of probability $p$. All $j$-regular graphs have $Nj/2$ edges, so $\mu_j$ is $\mathbb P$ conditioned on $j$-regularity. Now $Nj/2=p\binom N2$ is the mode of the number of edges, so $\mathbb P(e(G)=Nj/2)\ge N^{-2}$. Given $e(G)=Nj/2$ the graph is uniform, and there are at most $N^N$ degree sequences. The regular one is carried by the largest number of graphs: if $\boldsymbol g=(g_1,\dots,g_N)$ is a degree sequence with $g_u\ge g_v+2$, fix all edges except those joining $u$ or $v$ to the set $S$ of vertices adjacent to exactly one of $u,v$. The graphs with these data and degrees $\boldsymbol g$ are obtained by choosing the set of $k$ neighbours of $u$ in $S$, where $2k-|S|=g_u-g_v\ge2$. Passing to $g_u-1$, $g_v+1$ replaces $\binom{|S|}{k}$ by $\binom{|S|}{k-1}$, which is not smaller. Such moves lead from any sequence of sum $Nj$ to the constant one. Hence $\mathbb P(G\text{ is }j\text{-regular})\ge N^{-N-2}$.
+
+It remains to bound $\mathbb P(\|V\|_{\op}>\tau)$. A $\frac14$-net $\mathcal X$ of the unit sphere of $\mathbb R^N$ has at most $9^N$ points, and $\|V\|_{\op}\le2\max_{x\in\mathcal X}|x^{\T}Vx|$ since $V$ is symmetric. Here $x^{\T}Vx=\sum_{u<v}2x_ux_v(A_{uv}-p)$ and $\sum_{u<v}(2x_ux_v)^2\le2$, so Hoeffding's inequality gives $\mathbb P(|x^{\T}Vx|>\tau/2)\le2\e^{-\tau^2/4}$.
+\end{proof}
+
+\subsection{Centring and switching}
+The row sums of $V$ vanish. Let $V_0\subset[N]$ and let $f$ be a function of $G$ unchanged by the relabellings which fix $V_0$ pointwise. Then, for $x\in V_0$ and distinct $a,c\notin V_0$,
+\begin{align}
+ (N-|V_0|)\,\E_j[f\,a_{xa}]&=-\sum_{y\in V_0\setminus\{x\}}\E_j[f\,a_{xy}],\label{eq:pend}\\
+ (N-|V_0|)(N-|V_0|-1)\,\E_j[f\,a_{ac}]&=\sum_{\substack{x,y\in V_0\\ x\ne y}}\E_j[f\,a_{xy}].\label{eq:free}
+\end{align}
+The first is the vanishing of the row of $x$, all vertices outside $V_0$ playing the same role. For the second, the vanishing of the rows gives $\sum_{a\ne c\notin V_0}a_{ac}=-\sum_{a\notin V_0,\,x\in V_0}a_{xa}=\sum_{x\ne y\in V_0}a_{xy}$.
+
+Now let $u,v,a,b$ be distinct, and let $\Psi$ be a function of the edges other than $uv,ab,ua,vb$. Exchanging $\{uv,ab\}$ and $\{ua,vb\}$ is a bijection between $j$-regular graphs, so with $x_1,x_2,x_3,x_4$ the indicators of $uv,ab,ua,vb$ we have $\E_j[\Psi\,x_1x_2(1-x_3)(1-x_4)]=\E_j[\Psi\,x_3x_4(1-x_1)(1-x_2)]$, that is
+\[
+ \E_j\bigl[\Psi\,(x_1x_2-x_3x_4+(x_1+x_2)x_3x_4-x_1x_2(x_3+x_4))\bigr]=0.
+\]
+Writing $x_i=p+\bar x_i$, this becomes
+\begin{equation}\label{eq:switch}
+\begin{aligned}
+ \E_j\Bigl[\Psi\bigl(&pq(\bar x_1+\bar x_2-\bar x_3-\bar x_4)+(q-p)(\bar x_1\bar x_2-\bar x_3\bar x_4)\\
+ &+(\bar x_1+\bar x_2)\bar x_3\bar x_4-\bar x_1\bar x_2(\bar x_3+\bar x_4)\bigr)\Bigr]=0.
+\end{aligned}
+\end{equation}
+
+\subsection{The induction}
+Fix $j\le n-1$. For an integer $s\ge0$ let $\mathsf S(s)$ be the statement: for every $k$ there is $C$ with $|\E_ja_H|\le Cp^{|H|}j^{-\min(\lceil|H|/2\rceil,s)}$ for all sets $H$ of at most $k$ edges, all $j\le n-1$ and all large $N$. Note that $\mathsf S(s)$ concerns sets of \emph{every} bounded size; this is used below, where the sets grow. Lemma~\ref{lem:crude} gives $\mathsf S(0)$, and Proposition~\ref{prop:moments} is $\mathsf S(s)$ for all $s$. We assume $\mathsf S(s)$ and prove $\mathsf S(s+1)$; only sets with $|H|\ge 2s+1$ need attention.
+
+Put $\beta(m)=Cj^{-\min(\lceil m/2\rceil,s)}$, with $C$ given by $\mathsf S(s)$ for a large enough $k$. Let $\mathcal E$ be a set of $\gamma$ edges with ends in $V_0$, and $e$ an edge with ends in $V_0$. Then
+\begin{equation}\label{eq:rep}
+ |\E_j[a_\mathcal E a_e]|\le 2p^{\gamma}\beta(\gamma-1).
+\end{equation}
+Indeed this is clear from $\mathsf S(s)$ if $e\notin\mathcal E$, and if $e\in\mathcal E$ one uses $a_e^2=(q-p)a_e+pq$. (For $\gamma=0$ read $\beta(-1)=\beta(0)$.)
+
+The next lemma says that an edge leaving $V_0$ costs an extra factor of order $p/j$, by \eqref{eq:pend} and \eqref{eq:free}.
+
+\begin{lemma}\label{lem:three}
+Let $\nu_0=|V_0|\le N/4$, let $\mathcal E$ be a set of $\gamma$ edges with ends in $V_0$, let $u\in V_0$, let $a,b\notin V_0$ be distinct, and let $y\in V_0\cup\{a\}$. Then
+\begin{align}
+ |\E_j[a_\mathcal E a_{ua}]|&\le 4\nu_0\,p^{\gamma+1}j^{-1}\beta(\gamma-1),\label{eq:L1}\\
+ |\E_j[a_\mathcal E a_{ab}]|&\le 8\nu_0^2p^{\gamma+2}j^{-2}\beta(\gamma-1),\label{eq:L2}\\
+ |\E_j[a_\mathcal E a_{ua}a_{yb}]|&\le 4\nu_0\,p^{\gamma+2}j^{-1}\beta(\gamma).\label{eq:L3}
+\end{align}
+\end{lemma}
+\begin{proof}
+Note that $1/(N-\nu_0-1)\le 2/(N-1)=2p/j$. Apply \eqref{eq:pend}, resp.\ \eqref{eq:free}, with $f=a_\mathcal E$, and bound each term by \eqref{eq:rep}. For \eqref{eq:L3} apply \eqref{eq:pend} to the new vertex $b$, with the set $V_0\cup\{a\}$ and $f=a_{\mathcal E\cup\{ua\}}$: the sum has $\nu_0$ terms, each at most $2p^{\gamma+1}\beta(\gamma)$ by \eqref{eq:rep}.
+\end{proof}
+
+\begin{lemma}\label{lem:rec}
+Let $|H|\ge 2s+1$, $uv\in H$, let $V_0$ be a set of bounded size containing the ends of the edges of $H$, and $a,b\notin V_0$. Let $H'$ be obtained from $H$ by replacing the edge $uv$ with the path $ua,ab,bv$. Then
+\[
+ |\E_ja_H|\le\frac2p\,|\E_ja_{H'}|+32(|V_0|+1)^2\,C\,p^{|H|}j^{-s-1}.
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:switch} with $\Psi=a_{H^-}$, where $H^-=H\setminus\{uv\}$ has $\gamma_0\ge 2s$ edges. One term of \eqref{eq:switch} is $pq\,\E_ja_H$, and one, $\E_j[\Psi\bar x_2\bar x_3\bar x_4]$, is $\E_ja_{H'}$. All the $\beta(m)$ below have $m\ge\gamma_0-1$; since $\gamma_0-1\ge2s-1$ gives $\lceil(\gamma_0-1)/2\rceil\ge s$, they all equal $Cj^{-s}$. Put $\lambda=Cp^{\gamma_0+1}j^{-s-1}$. Lemma~\ref{lem:three} gives, with $\nu_0=|V_0|$, the following bounds.
+\begin{center}
+\begin{tabular}{l l l}
+\toprule
+term & estimate used & bound\\
+\midrule
+$\E_j[\Psi\bar x_2]$ & \eqref{eq:L2}, $\mathcal E=H^-$ & $8\nu_0^2\lambda$\\
+$\E_j[\Psi\bar x_3]$, $\E_j[\Psi\bar x_4]$ & \eqref{eq:L1}, $\mathcal E=H^-$ & $4\nu_0\lambda$\\
+$\E_j[\Psi\bar x_1\bar x_2]$ & \eqref{eq:L2}, $\mathcal E=H$ & $8\nu_0^2p\lambda$\\
+$\E_j[\Psi\bar x_3\bar x_4]$ & \eqref{eq:L3}, $\mathcal E=H^-$, $y=v$ & $4\nu_0p\lambda$\\
+$\E_j[\Psi\bar x_1\bar x_3\bar x_4]$ & \eqref{eq:L3}, $\mathcal E=H$, $y=v$ & $4\nu_0p\lambda$\\
+$\E_j[\Psi\bar x_1\bar x_2\bar x_3]$, $\E_j[\Psi\bar x_1\bar x_2\bar x_4]$ & \eqref{eq:L3}, $\mathcal E=H$, $y$ the other new vertex & $4\nu_0p\lambda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two lines carry the factor $pq\le p$ in \eqref{eq:switch}. So all terms other than the two named ones add up to at most $16(\nu_0+1)^2p\lambda$, and $pq\ge p/2$.
+\end{proof}
+
+\begin{proof}[Proof of $\mathsf S(s+1)$, hence of Proposition~\ref{prop:moments}]
+Let $|H|\ge 2s+1$. We apply Lemma~\ref{lem:rec} a bounded number of times, each time with $V_0$ the set of ends of the current set of edges and with two new vertices $a,b\notin V_0$; let $c$ be a bound for the resulting factors $32(|V_0|+1)^2$.
+
+\emph{Case $Np^5\le1$.} Here $p$ is so small that no path structure is needed. Apply Lemma~\ref{lem:rec} five times, each time at an arbitrary edge; the set grows by two edges each time. After $k$ applications one has, by induction on $k$ and since $2p\le1$,
+\[
+ |\E_ja_H|\le p^{|H|}\bigl(kcCj^{-s-1}+(2p)^kCj^{-s}\bigr).
+\]
+For $k=5$ we have $(2p)^5\le 32/N\le 32/j$.
+
+\emph{Case $Np^5>1$.} Choose $uv\in H$ and put $H^-=H\setminus\{uv\}$. Apply Lemma~\ref{lem:rec} repeatedly, always at the first edge of the path which has replaced $uv$. After $i$ steps the set is $H_i=H^-\cup Q_i$, where $Q_i$ is a path from $u$ to $v$ with $2i$ internal vertices, none of them an end of $H$. Stop at $i=3s+5$, so that the path has $\ell=6s+10$ internal vertices. It is enough to show
+\begin{equation}\label{eq:end}
+ |\E_ja_{H_{3s+5}}|\le C'p^{|H_{3s+5}|}j^{-s-1},
+\end{equation}
+since Lemma~\ref{lem:rec} and $2p\le 1$ then give $|\E_ja_{H_i}|\le p^{|H_i|}\bigl((3s+5-i)cC+C'\bigr)j^{-s-1}$ by descending induction on $i$.
+
+Let $V_0$ be the set of ends of $H$ and take disjoint sets $U_1,\dots,U_\ell$ outside $V_0$, each of size $t=\lfloor (N-|V_0|)/\ell\rfloor\ge N/(2\ell)$. By symmetry the moment does not depend on which vertices $v_i\in U_i$ are used as internal vertices of the path. Summing over all choices,
+\[
+ t^\ell\,\E_ja_{H_{3s+5}}=\E_j\Bigl[a_{H^-}\sum_{v_i\in U_i}a_{uv_1}a_{v_1v_2}\cdots a_{v_\ell v}\Bigr].
+\]
+The sum is an entry of a product of $\ell+1$ submatrices of $V$, so it is at most $\|V\|_{\op}^{\ell+1}$ in absolute value, and also at most $t^\ell$. Use the first bound when $\|V\|_{\op}\le N^{3/5}$ and the second otherwise, together with Lemma~\ref{lem:crude}:
+\[
+ |\E_ja_{H_{3s+5}}|\le(9p)^{|H^-|}N^{3(\ell+1)/5}t^{-\ell}+\mu_j(\|V\|_{\op}>N^{3/5}).
+\]
+By Lemma~\ref{lem:hoeffding} the last term is at most $\exp(-N^{6/5}/5)$, which is negligible since $p,1/j\ge 1/N$. In the first term, $N^{3(\ell+1)/5-\ell}=N^{(3-2\ell)/5}$, while $p^{\ell+1}j^{-s-1}\ge N^{-(\ell+1)/5-s-1}$; and $3-2\ell\le-(\ell+1)-5(s+1)$ because $\ell\ge 5s+9$. This proves \eqref{eq:end}.
+\end{proof}
+
+\subsection{Repeated edges}
+Second moments lead to products in which an edge occurs more than once. Only the edges occurring once gain a power of $1/j$.
+
+\begin{lemma}\label{lem:repeated}
+Consider a product of a bounded number of factors $a_e$ in which $m$ distinct edges occur, $u$ of them exactly once. Its expectation under $\mu_j$, $1\le j\le d-1$, is at most $Cp_*^{m}j_*^{-\lceil u/2\rceil}$ in absolute value.
+\end{lemma}
+\begin{proof}
+Let first $p\le\frac12$. For $k\ge2$ we have $a_e^k=c_ka_e+c'_k$ with $|c_k|\le1$ and $|c'_k|\le p$ (start from $a_e^2=(q-p)a_e+pq$ and use induction). Expand the powers; in each resulting term the surviving edges form a set containing the $u$ single ones, and each missing edge is compensated by a factor $c'_k$. Apply Proposition~\ref{prop:moments}. For $p>\frac12$ take complements.
+\end{proof}

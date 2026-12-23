@@ -1,0 +1,101 @@
+\section{Concentration of the number of perfect matchings}\label{sec:concentration}
+
+\begin{proposition}\label{prop:conc}
+Uniformly for $b\le j\le d$,
+\begin{equation}\label{eq:conc}
+ \E_{\mu_j}\Bigl|\frac{Z}{z_j}-1\Bigr|\le C\bigl(j^{-3/2}+N^{-2}\bigr).
+\end{equation}
+In particular the sum of the left side over $h_0\le j\le d$ tends to $0$ if $h_0\to\infty$ and $h_0\ge b$. Moreover, for $2j\ge n$,
+\begin{equation}\label{eq:densez}
+ \E_{\mu_j}\Bigl(\frac{Z}{z_j}-1\Bigr)^2\le CN^{-3},\qquad \log z_j=\log(\pmk p^n)+\E_{\mu_j}\Lambda_G+O(N^{-3}).
+\end{equation}
+\end{proposition}
+
+The statement ``in particular'' follows, since $\sum_{j\ge h_0}j^{-3/2}=O(h_0^{-1/2})$ and $N\cdot N^{-2}\to0$. The rest of the section proves the two displays. We know from Section~\ref{sec:zerofree} that $Z(G)$ is close to $\pmk p^n\exp\Lambda_G$ when $G$ satisfies the norm bound, and from Proposition~\ref{prop:countvar} that $\Lambda_G$ is concentrated. What remains is to control the rare graphs. For dense degrees this is immediate, because they are extremely rare. For sparse degrees they could still carry a large part of $z_j$, and excluding this is the main point.
+
+\subsection{Dense degrees: \texorpdfstring{$2j\ge n$}{2j >= n}}
+For $j=d$ there is nothing to prove. Here $p$ is bounded below, so $|B_{uv}|\le C/N$; as every component of a multigraph in Lemma~\ref{lem:templates} has at least as many edges as vertices, $\Lambda_G$ is bounded on \emph{all} $j$-regular graphs. Put $\bar{\Lambda}_j=\E_j\Lambda_G$, $\Delta=\Lambda_G-\bar{\Lambda}_j$ and $\Upsilon=Z/(\pmk p^n\e^{\bar{\Lambda}_j})=W_G(1)\e^{-\bar{\Lambda}_j}$. Call $G$ good if $\|V\|_{\op}\le j^{2/3}/2$. For good $G$ we have $\|B\|_{\op}\le j^{-1/3}/2$, so Lemma~\ref{lem:zero} gives $\Upsilon=\exp(\Delta+O(N^{-4}))$, whence
+\[
+ |\Upsilon-1-\Delta|\le C(\Delta^2+N^{-4}),\qquad |\Upsilon-1|\le C(|\Delta|+N^{-4}).
+\]
+By Lemma~\ref{lem:hoeffding} a graph is not good with probability at most $\exp(-cN^{4/3})$, while $\Upsilon\le\e^{CN}$ always, since $Z\le\pmk$. So these graphs are negligible. As $\E_j\Delta=0$ and $\E_j\Delta^2\le CN^{-3}$ by Proposition~\ref{prop:countvar}, we get $\E_j\Upsilon=1+O(N^{-3})$ and $\E_j(\Upsilon-1)^2=O(N^{-3})$. Since $Z/z_j=\Upsilon/\E_j\Upsilon$, this proves \eqref{eq:densez}, and hence \eqref{eq:conc} for $2j\ge n$.
+
+\subsection{Sparse degrees: reduction to an upper bound for \texorpdfstring{$z_j$}{z\_j}}
+From now on $b\le j$ and $2j<n$, and $N$ is large. Define $\bar{\Lambda}_j$ as above and put $\alpha_j=z_j/(\pmk p^n\e^{\bar{\Lambda}_j})$ and $\zeta=Z/z_j$. Call $G$ good if it satisfies the norm bound \eqref{eq:norm}. Since $\E_j\zeta=1$ we have $\E_j|\zeta-1|=2\E_j(1-\zeta)^+$, and on good graphs $\log\zeta=(\Lambda_G-\bar{\Lambda}_j)-\log\alpha_j+O(N^{-4})$. Since $(1-\zeta)^+$ is at most $1$, and at most $(-\log\zeta)^+$,
+\[
+ \E_j|\zeta-1|\le 2\Bigl((\Var_{\mu_j}\Lambda_G)^{1/2}+\max(\log\alpha_j,0)+CN^{-4}+\mu_j(G\text{ not good})\Bigr).
+\]
+By Proposition~\ref{prop:countvar} and Lemma~\ref{lem:norm}, it remains to prove
+\begin{equation}\label{eq:alpha}
+ \log\alpha_j\le C\bigl(j^{-3/2}+N^{-2}\bigr).
+\end{equation}
+
+\subsection{The upper bound}
+Jensen's inequality only gives a lower bound for $z_j$. For the other direction we show that the graphs on which $\log Z\approx\Lambda_G$ may fail carry a small part $\nu$ of $\E_jZ$; to see this, a graph counted $Z(G)$ times is viewed as a graph of degree $j-1$ plus a perfect matching.
+
+Call $G$ \emph{exceptional} if $\|B_G\|_{\op}>2j^{-1/3}$ or $|\Lambda_G-\bar{\Lambda}_j|>1$, and let $\nu=\E_j[Z\ind_{\{G\text{ exceptional}\}}]/z_j$. On the other graphs, by Lemma~\ref{lem:zero} and since $\e^x\le1+x+x^2$ for $|x|\le1$, with $\Delta=\Lambda_G-\bar{\Lambda}_j$,
+\[
+ Z=\pmk p^nW_G(1)\le\pmk p^n\e^{\bar{\Lambda}_j+CN^{-4}}(1+\Delta+\Delta^2).
+\]
+The last factor is positive for every $\Delta$, so we may average over all graphs: $(1-\nu)z_j\le\pmk p^n\e^{\bar{\Lambda}_j+CN^{-4}}(1+\Var_{\mu_j}\Lambda_G)$. Hence, if $\nu\le\frac12$,
+\[
+ \log\alpha_j\le CN^{-4}+\Var_{\mu_j}\Lambda_G+2\nu .
+\]
+So it is enough to show that $\nu\le C(j^{-3/2}+N^{-2})$.
+
+\emph{Seeing $G$ through a perfect matching it contains.} Weighting by $Z(G)$ amounts to adding a perfect matching to a graph of degree $j-1$; the latter is then weighted by the number of perfect matchings of its dense complement, which is concentrated. Precisely, $(G,M)\mapsto(G'=G\setminus M,M)$ is a bijection from the pairs ($G$ $j$-regular, $M$ a perfect matching of $G$) to the pairs ($G'$ $(j-1)$-regular, $M$ a perfect matching of the complement $\bar G'$). Let $r(G')$ be the proportion of perfect matchings $M$ of $\bar G'$ such that $G'\cup M$ is exceptional. The graph $\bar G'$ is uniform of degree $N-j>3n/2$, and there are as many $(j-1)$-regular as $(N-j)$-regular graphs. By the Cauchy--Schwarz inequality and since $0\le r\le1$,
+\[
+ \nu=\frac{\E_{j-1}[Z(\bar G')\,r(G')]}{\E_{j-1}Z(\bar G')}
+ \le\Bigl(\frac{\E_{N-j}Z^2}{z_{N-j}^2}\Bigr)^{1/2}\bigl(\E_{j-1}r^2\bigr)^{1/2}
+ \le\bigl(2\,\E_{j-1}r\bigr)^{1/2},
+\]
+using \eqref{eq:densez} at the degree $N-j$. It remains to show that $\E_{j-1}r\le C(N^{-4}+j^{-3})$.
+
+\emph{When is $G'\cup M$ exceptional?} Write $G=G'\cup M$.
+
+(i) \emph{Norm.} Let $p'=(j-1)/d$ and $Y'=Y_{G'}$, and let $\Pi$ be the adjacency matrix of $M$. Then $Y_G=(1-1/j)Y'-(\mathbf J-I)/j+\Pi/p$. Since $pN\ge j$ and $j\ge3$, if $\|Y'/N\|_{\op}\le(j-1)^{-1/3}$ then
+\[
+ \|Y_G/N\|_{\op}\le(1-1/j)(j-1)^{-1/3}+2/j\le 2j^{-1/3}.
+\]
+So the norm condition can fail only if $G'$ violates its own norm bound, which by Lemma~\ref{lem:norm} has probability $O(N^{-4})$.
+
+(ii) \emph{The subgraph counts.} We have $\inj(F_i,G)=\inj(F_i,G')+\mathrm{new}_i(G',M)$, where $\mathrm{new}_i$ counts the embeddings of $F_i$ into $G$ which use an edge of $M$. Hence $\Lambda_G-\bar{\Lambda}_j=\Delta'(G')+\varsigma+\sum_{i\in\mathcal I}c_i\,\mathrm{new}_i$, where the $c_i$ are those of degree $j$,
+\[
+ \Delta'(G')=\sum_{i}c_i\bigl(\inj(F_i,G')-\E_{j-1}\inj(F_i,\cdot)\bigr),\qquad
+ \varsigma=\sum_{i}c_i\bigl(\E_{j-1}-\E_j\bigr)\inj(F_i,\cdot).
+\]
+By Lemma~\ref{lem:incprob}, $\E_l\inj(F,\cdot)=(N)_v(l/d)^e(1+O(1/l))$ for a graph with $v$ vertices and $e$ edges, so the means for $l=j-1$ and $l=j$ differ by $O((N)_vp^e/j)$; with \eqref{eq:tpl} this gives $\varsigma=O(1/j)$. So $|\varsigma|\le\frac13$, and $|\Lambda_G-\bar{\Lambda}_j|>1$ forces $|\Delta'(G')|>\frac13$ or $|c_i|\,\mathrm{new}_i>1/(3|\mathcal I|)$ for some $i$.
+
+(iii) Consequently, writing $\E_M$ for the mean over the perfect matchings of $\bar G'$,
+\[
+ r(G')\le\ind_{\{\|Y'/N\|_{\op}>(j-1)^{-1/3}\}}+9\Delta'(G')^2+\sum_i(3|\mathcal I|c_i)^4\,\E_M\,\mathrm{new}_i^4 .
+\]
+The coefficients $c_i$ of degree $j$ satisfy the hypothesis of Proposition~\ref{prop:countvar} at the degree $j-1$ too, so $\E_{j-1}{\Delta'}^2\le Cj^{-3}$. It remains to see that $c_i^4\,\E_{j-1}\E_M\mathrm{new}_i^4\le Cj^{-4}$, which follows from the next two lemmas.
+
+The first says that a perfect matching of a very dense regular graph contains prescribed edges with probability at most a constant factor larger than in $K_N$.
+
+\begin{lemma}\label{lem:matchprob}
+Let $H$ be a $D$-regular graph on $[N]$, $D\ge 3N/4$, and $S$ a bounded set of edges, $N\ge16(|S|+1)$. A uniform perfect matching of $H$ contains $S$ with probability at most $(4/N)^{|S|}$.
+\end{lemma}
+\begin{proof}
+It suffices to show $\PP(S\cup\{uv\}\subset M)\le(4/N)\,\PP(S\subset M)$ for $uv\notin S$. Let $S\cup\{uv\}\subset M$. Choose an edge $xy$ of $M$, with an orientation, away from the ends of $S\cup\{uv\}$ and with $ux,vy\in H$; there are at least $2D-N-4|S|-4\ge N/4$ choices. Replace $uv,xy$ by $ux,vy$. The new matching contains $S$, and it determines the old one, since $x,y$ are the partners of $u,v$.
+\end{proof}
+
+\begin{lemma}\label{lem:new}
+Let $F$ be a simple graph as in Proposition~\ref{prop:countvar} and $2j<n$. Then $\E_{j-1}\E_M\,\mathrm{new}^4\le Cj^{4(e-1)}N^{4(\chi-1)}$.
+\end{lemma}
+\begin{proof}
+First, for a bounded set $R$ of edges of $K_N$,
+\begin{equation}\label{eq:weightsum}
+ \sum_{\varphi}N^{-|\varphi F\setminus R|}\le CN^{\chi-1},
+\end{equation}
+the sum over injective maps $\varphi\colon V(F)\to[N]$. Let $U$ be the set of vertices of $F$ which $\varphi$ sends outside the ends of $R$. For a given $U$ there are $O(N^{|U|})$ maps, and $\varphi F\setminus R$ contains the images of all edges of $F$ meeting $U$. There are at least $|U|+1-\chi$ of these: if $U$ is everything this is $e\ge v+1-\chi$; otherwise at most $\chi-1$ components lie inside $U$, and a component $\mathcal C$ has at least $|\mathcal C\cap U|$ edges meeting $U$ if it leaves $U$, and at least $|\mathcal C|-1$ if not.
+
+Now expand $\mathrm{new}^4$ over four embeddings $\varphi_1,\dots,\varphi_4$, and let $F^{\cup}=\bigcup_t\varphi_tF$. For a nonzero term, $S=F^{\cup}\cap M$ meets every $\varphi_tF$, and $F^{\cup}\setminus S\subset G'$. There are boundedly many possible sets $S$, and by Lemmas~\ref{lem:matchprob} and~\ref{lem:crude} (the degree of $\bar G'$ is $N-j\ge 3N/4$),
+\[
+ \E\,\ind_{\{S\subset M,\ F^{\cup}\setminus S\subset G'\}}\le C N^{-|S|}(j/N)^{|F^{\cup}|-|S|}=Cj^{|F^{\cup}\setminus S|}N^{-|F^{\cup}|}.
+\]
+Here $|F^{\cup}\setminus S|\le 4(e-1)$. Finally $\sum_{\varphi_1,\dots,\varphi_4}N^{-|F^{\cup}|}\le CN^{4(\chi-1)}$, by applying \eqref{eq:weightsum} to one embedding after the other, with $R$ the union of the previous images.
+\end{proof}
+
+With $|c|\le CN^{1-\chi}j^{-e}$, Lemma~\ref{lem:new} gives $c^4\,\E\,\mathrm{new}^4\le Cj^{-4}$. This proves $\E_{j-1}r\le C(N^{-4}+j^{-3})$, hence \eqref{eq:alpha} and Proposition~\ref{prop:conc}.\qed

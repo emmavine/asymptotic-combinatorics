@@ -1,0 +1,61 @@
+\section{Introduction}
+
+\subsection{The problem}
+Suppose that $N=2n$ teams are to play a round-robin tournament: there are $d=N-1$ rounds, in each round every team plays exactly one match, and every two teams meet exactly once. In graph language a round is a perfect matching of the complete graph $K_N$, and the whole schedule is a \emph{one-factorization} of $K_N$, a partition of its edges into perfect matchings. How many schedules are there?
+
+The teams are labelled. We count schedules in which the rounds are numbered $1,\dots,d$ and call the number $\Col(K_N)$; it is also the number of proper edge colourings of $K_N$ with the colours $1,\dots,d$. Forgetting the order of the rounds divides the number by $d!$.
+
+\begin{maintheorem}\label{thm:main}
+As $n\to\infty$, with $N=2n$ and $d=N-1$,
+\begin{equation}\label{eq:main}
+ \Col(K_N)=(1+o(1))\,2^{n-1}\,\e^{n/2-2/3}\left(\frac{d!^{\,2}}{d^{d}}\right)^{n}.
+\end{equation}
+The number of one-factorizations without an order on the matchings is obtained by dividing the right side by $d!$.
+\end{maintheorem}
+
+The second statement concerns the obvious way of building a schedule: choose a first round uniformly at random, then a second round uniformly among the perfect matchings that avoid the first, and so on. The procedure may get stuck; we then say that it fails.
+
+\begin{maintheorem}\label{thm:tv}
+Let $h=h(N)\to\infty$ with $h\le d$. The total variation distance between the law of the first $d-h$ rounds built in this way and the law of the first $d-h$ rounds of a uniformly random numbered schedule tends to zero. In particular the procedure survives $d-h$ rounds with probability $1-o(1)$.
+\end{maintheorem}
+
+Theorem~\ref{thm:tv} allows one to transfer to a uniformly random schedule any property which the random construction has with high probability before its last $h$ rounds. For instance it gives the following.
+
+\begin{maincorollary}\label{cor:union}
+Let $j=j(N)$ with $j\to\infty$ and $d-j\to\infty$, and fix any $j$ of the $d$ round numbers. In a uniformly random schedule, the total variation distance between the law of the graph formed by the matches of these rounds and the uniform law on $j$-regular graphs tends to zero.
+\end{maincorollary}
+
+\subsection{Small cases}
+Table~\ref{tab:values} compares the known numbers of unordered one-factorizations with the value of the formula. The values for $N\le14$ are exact \cite{OEIS} (the case $N=14$ is due to Kaski and \"Osterg\aa rd \cite{KO}); the value for $N=16$ is an estimate obtained by Dinitz, Garnick and McKay \cite{DGM} from partial search, published without an error bar.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r l l r}
+\toprule
+$N$ & number of unordered one-factorizations & formula \eqref{eq:main} divided by $d!$ & exact/formula\\
+\midrule
+4 & $1$ & $0.827$ & $1.209$\\
+6 & $6$ & $7.50$ & $0.800$\\
+8 & $6240$ & $5450$ & $1.145$\\
+10 & $1225566720$ & $1.251\times10^{9}$ & $0.980$\\
+12 & $252282619805368320$ & $2.508\times10^{17}$ & $1.006$\\
+14 & $98758655816833727741338583040$ & $9.851\times10^{28}$ & $1.0025$\\
+\midrule
+16 & $\approx1.48\times10^{44}$ (estimate) & $1.484\times10^{44}$ & $\approx0.997$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Numbers of one-factorizations of $K_N$ and the asymptotic formula.}\label{tab:values}
+\end{table}
+
+\subsection{Earlier work}
+What was proved before concerns the leading exponential order. Ferber, Jain and Sudakov \cite{FJS} showed that a $d$-regular graph on $N=2n$ vertices with $d\ge(1/2+\eps)N$ has at least $\bigl((1+o(1))\,d/\e^{2}\bigr)^{nd}$ one-factorizations; together with the upper bound of Linial and Luria \cite{LL} this determines $\log\Col(K_N)$ up to $o(N^2)$. For the enumeration of designs see Keevash \cite{KeeCount}. Hou and Zhang \cite{HZ} recently obtained the leading exponential order of the number of resolutions for several classes of regular hypergraphs. Theorem~\ref{thm:main} determines $\Col(K_N)$ up to a factor $1+o(1)$.
+
+The formula \eqref{eq:main} had appeared as a numerical prediction. Hasheminezhad and McKay \cite{HM} studied factorisations of $K_N$ into regular factors of prescribed degrees and proposed, for a range of degrees, an explicit approximation $R'$. For factorisations consisting of some perfect matchings and one remaining regular graph they observed numerically that the ratio of the true number to $R'$ appears to approach a function of the proportion $x$ of matchings, and their figure for $N=12,14$ displays the curve $\e^{-x/6}$. At $x=1$, that is for one-factorizations, $R'$ equals $d!^{\,N}d^{-N(N-1)/2}\e^{(N-2)/4}2^{(N-2)/2}$, and $\e^{-1/6}R'$ is exactly the right side of \eqref{eq:main}. They state neither a theorem nor a conjecture at $x=1$, and their Conjecture~1.2 excludes that range; but the formula, including its constant, can be read off their numerical work. To our knowledge no proof of it had been given.
+
+The corresponding problem for complete bipartite graphs is the enumeration of Latin squares. There a formula with relative error $o(1)$ was conjectured by Eberhard, Manners and Mrazovi\'c (as reported in \cite[Section~4.1]{ADRS}). For Latin rectangles with $k$ rows and $n$ columns, Leckey, Liebenau and Wormald \cite{LLW} proved the formula of Godsil and McKay for all $k=o(n/\log^2 n)$. For Latin squares, proofs were announced in December 2026 by Mineev \cite{Mineev} and by Mira \cite{Mira}. The overall plan of our upper bound follows ideas of Mira; what is taken from \cite{Mira} and what is specific to $K_N$ is listed in Section~\ref{ss:borrowed}.
+
+\subsection{What the proof depends on, and how it has been checked}\label{ss:status}
+Theorem~\ref{thm:main} uses one external theorem: the asymptotic formula for the number of regular graphs. It was proved by McKay and Wormald for sparse degrees \cite{MW} and for dense degrees \cite{MWdense}, and Liebenau and Wormald \cite[Corollary~1.5]{LW} established it for all degrees. Theorem~\ref{thm:tv} when $h<N^{1/200}$, and Corollary~\ref{cor:union} when $j<N^{1/200}$, use in addition a theorem of Gao \cite{Gao}.
+
+Theorem~\ref{thm:main} has been formally proved in Lean~4, assuming only the enumeration of regular graphs; Theorem~\ref{thm:tv} and Corollary~\ref{cor:union} have not been formalised (Section~\ref{sec:formal}).

@@ -1,0 +1,91 @@
+\section{The small block}\label{sec:block}
+
+\begin{proposition}\label{prop:block}
+Uniformly along $k\to\infty$ with $k\le 2b$,
+\[
+ \E_{\mu_k}(f_k-1)^2=o(1).
+\]
+\end{proposition}
+
+By \eqref{eq:ck}, $\E_{\mu_k}f_k=C_k/(\mathcal N_kP_k)\to1$, so only the second moment is needed. The idea is that $\sum_G\Col(G)^2$ counts pairs of edge colourings of one graph, and that such a pair can be described vertex by vertex: each vertex records which colour of the second colouring goes with each colour of the first. Without the requirement that the graph be simple, these data are counted by a Gaussian integral.
+
+\subsection{Cells}
+Let $(\pi_v)_{v\in[N]}$ be permutations of $[k]$ and put
+\[
+ S_{ij}=\{v:\pi_v(i)=j\},\qquad m_{ij}=|S_{ij}|\qquad(1\le i,j\le k).
+\]
+Choose a perfect matching on each \emph{cell} $S_{ij}$. If no edge is chosen in two different cells, the union of all cells is a simple $k$-regular graph, the unions over $j$ of the cells $(i,j)$ form one ordered colouring of it, and the unions over $i$ form a second one. Every pair of ordered colourings of one $k$-regular graph arises exactly once in this way. Hence, if $X=(X_{ij})$ has independent standard Gaussian entries and
+\[
+ I_k=\E(\per X)^N=\sum_{(\pi_v)}\E\prod_{i,j}X_{ij}^{m_{ij}}=\sum_{(\pi_v)}\prod_{i,j}(m_{ij}-1)!!
+\]
+(a factor is $0$ for odd $m_{ij}$, and $1$ for $m_{ij}=0$), then $I_k$ counts all choices of permutations and cell matchings, and $\sum_G\Col(G)^2$ counts those in which the cells are edge-disjoint.
+
+\begin{lemma}\label{lem:cells}
+Let $S_1,\dots,S_s$ be subsets of $[N]$ of even sizes $m_a\ge m_*$, carrying independent uniform perfect matchings $\nu_a$, where $s\le k^2$ and $k^2=o(m_*)$. The probability that no edge lies in two of the matchings is
+\begin{equation}\label{eq:cellprob}
+ \exp\Bigl\{-\bigl(1+O(k^2/m_*)\bigr)\sum_{a<c}\binom{|S_a\cap S_c|}{2}\frac{1}{m_am_c}\Bigr\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Exclude, one at a time, the events $\{e\in\nu_a\cap\nu_c\}$. We show that, conditionally on the previous exclusions, the next event has probability $(1+O(k^2/m_*))/(m_am_c)$; multiplying the complements then gives \eqref{eq:cellprob}. Conditionally on the previous exclusions and on all matchings but $\nu_{a'}$, the matching $\nu_{a'}$ is uniform on $S_{a'}$ with a forbidden graph of degree at most $k^2$; so by Lemma~\ref{lem:edge} each edge has conditional probability at most $(1+O(k^2/m_*))/m_{a'}$, and exactly this if the edge is not forbidden. The edge $e$ is forbidden in $\nu_c$ only if it occurs in another matching $\nu_{a'}$ for which the event $\{e\in\nu_c\cap\nu_{a'}\}$ was excluded before; this has probability $O(k^2/m_*)$. Hence $\PP(e\in\nu_c)=(1+O(k^2/m_*))/m_c$. Condition now also on $e\in\nu_c$. The event $\{e\in\nu_a\cap\nu_c\}$ being tested has not been excluded, so $\nu_c$ does not block $e$ in $\nu_a$, and the same argument gives $(1+O(k^2/m_*))/m_a$.
+\end{proof}
+
+\subsection{The Gaussian integral}
+The global behaviour of the integrand is governed by the following inequality of Hadamard type (compare \cite{CLL}), with the additional information that the extremal matrix is reached monotonically.
+
+\begin{lemma}\label{lem:hadamard}
+Let $x$ be a $k\times k$ matrix with nonnegative entries and $c=\|x\|/k$, where $\|x\|$ is the Frobenius norm, and let $\mathbf J$ be the all-ones matrix. Then $\per x\le\per(c\mathbf J)=k!\,c^k$, and $x$ can be joined to $c\mathbf J$ by a path along which $\|x\|$ is constant and $\per x$ does not decrease.
+\end{lemma}
+\begin{proof}
+Replace the squares of the entries of two rows $i,i'$, column by column, by $(1-\tau)x_{il}^2+\tau x_{i'l}^2$ and $\tau x_{il}^2+(1-\tau)x_{i'l}^2$, where $\tau$ increases from $0$ to $1/2$. This keeps $\|x\|$ fixed. We claim that $\per x$ does not decrease. Expanding $\per x$ along these two rows, it is a sum, with nonnegative coefficients, of the expressions $x_{il}x_{i'm}+x_{im}x_{i'l}$. Writing $(x_{il},x_{i'l})=r_l(\cos(\pi/4+\varphi_l),\sin(\pi/4+\varphi_l))$, such an expression equals $r_lr_m\cos(\varphi_l+\varphi_m)$. The operation keeps $r_l$ and replaces $\varphi_l$ by $g(\varphi_l)$ with $g(\varphi)=\frac12\arcsin((1-2\tau)\sin2\varphi)$. The function $g$ is odd and $1$-Lipschitz on $[-\pi/4,\pi/4]$, hence $|g(\varphi_l)+g(\varphi_m)|=|g(\varphi_l)-g(-\varphi_m)|\le|\varphi_l+\varphi_m|$, which proves the claim; applying it to successive values of $\tau$ gives monotonicity along the whole path.
+
+Averaging completely, and repeatedly, the two rows of squares that are farthest apart makes all rows converge to their mean, because the sum of squared distances to the mean is multiplied at each step by at most $1-1/(2k)$. Doing the same with the columns afterwards gives a constant matrix $c\mathbf J$ with $c=\|x\|/k$.
+\end{proof}
+
+\begin{lemma}\label{lem:gauss}
+Uniformly for $3\le k\le 2b$ (with $N\to\infty$),
+\begin{equation}\label{eq:Ik}
+ I_k\sim k!^{N}\Bigl(\frac{N}{\e k}\Bigr)^{Nk/2}2^{k-1/2}\Bigl(1-\frac1{k-1}\Bigr)^{-(k-1)^2/2}.
+\end{equation}
+Moreover, under the probability on $(\pi_v)$ proportional to the terms of $I_k$, outside an event of probability at most $\exp(-N^{1/10})$ one has, for all $i\ne i'$, $j\ne j'$,
+\begin{equation}\label{eq:typical}
+ m_{ij}=\frac Nk\bigl(1+O(N^{-1/10})\bigr),\qquad |S_{ij}\cap S_{i'j'}|=\frac{N}{k(k-1)}\bigl(1+O(N^{-1/10})\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substituting $X=\sqrt{N/k}\,x$ gives
+\[
+ I_k=k!^{N}\Bigl(\frac{N}{\e k}\Bigr)^{Nk/2}\Bigl(\frac{N}{2\pi k}\Bigr)^{k^2/2}\int_{\mathbb R^{k\times k}}\e^{NF(x)}\dif x,\qquad F(x)=\log\frac{|\per x|}{k!}-\frac{\|x\|^2-k^2}{2k},
+\]
+where $\|x\|$ is the Frobenius norm. Let $\mathbf J$ be the all-ones $k\times k$ matrix.
+
+\emph{The local behaviour.} The gradient of $F$ vanishes at $\mathbf J$. The second differential of $\log\per$ at $\mathbf J$ in the direction $U$ is
+\[
+ \frac{(\sum U_{ij})^2-\|U\ind\|^2-\|U^{\T}\ind\|^2+\|U\|^2}{k(k-1)}-\frac{(\sum U_{ij})^2}{k^2}.
+\]
+It follows that $-\dif^2F(\mathbf J)$ has eigenvalue $2/k$ on the $(2k-1)$-dimensional space of matrices $(u_i+v_{j})$, and eigenvalue $(k-2)/(k(k-1))\ge 1/(2k)$ on its orthogonal complement. For the remainder, $\per x/k!$ is the average over $\sigma$ of $\prod_i x_{i\sigma(i)}$, and $\sum_i|U_{i\sigma(i)}|\le\sqrt k\,\|U\|$. Hence, for $\|x-\mathbf J\|\le\rho=N^{-2/5}$, the average is $1+o(1)$, its derivatives of order $m\le3$ in the direction $U$ are $O((\sqrt k\,\|U\|)^m)$, and the third order Taylor remainder of $F$ is at most $Ck^{3/2}\|x-\mathbf J\|^3$; note that $Nk^{3/2}\rho^3=o(1)$.
+
+\emph{A global bound on the nonnegative orthant.} Let $x\ge0$ and $c=\|x\|/k$. By Lemma~\ref{lem:hadamard},
+\begin{equation}\label{eq:perbound}
+ F(x)\le F(c\mathbf J)=k\Bigl(\log c-\frac{c^2-1}{2}\Bigr)\le0.
+\end{equation}
+Joining $c\mathbf J$ to $\mathbf J$, along which $F$ again increases, we obtain a path from $x$ to $\mathbf J$ along which $F$ does not decrease. If $\|x-\mathbf J\|>\rho$, this path crosses the sphere of radius $\rho$, where the local expansion applies. Hence $F(x)\le-\rho^2/(8k)$ outside the ball of radius $\rho$.
+
+\emph{Signs.} For general $x$, $|\per x|\le\per|x|$ and $\|x\|=\||x|\|$, where $|x|$ is the matrix of absolute values. Suppose $\||x|-\mathbf J\|\le\rho$. If the sign matrix of $x$ is of the form $(\alpha_i\beta_j)$, then $|\per x|=\per|x|$; there are $2^{2k-1}$ such patterns. Otherwise some $2\times2$ submatrix of signs has product $-1$, and pairing the permutations that use one diagonal of it with those using the other shows that $|\per x|\le(1-(2-o(1))/(k(k-1)))\per|x|$, since all products of $k$ entries of $|x|$ are $1+o(1)$. In that case $F(x)\le F(|x|)-k^{-2}$. Call $x$ \emph{good} if $|x|$ lies in the ball and the signs have the product form. Then $F(x)\le-\rho^2/(8k)$ for every $x$ that is not good.
+
+\emph{Integration.} For $\|x\|\le4k$, volume and normalisation cost $\exp(O(k^2\log N))$, while $N\rho^2/(8k)\ge N^{1/8}$; the integral over points that are not good is negligible there. For $\|x\|>4k$, \eqref{eq:perbound} gives $F(x)\le-\|x\|^2/(4k)$, and the Gaussian tail is negligible. On each of the $2^{2k-1}$ good regions the integral is the same; the Taylor error is $o(1)$, and the Gaussian mass outside the ball is exponentially small because $2k^3/N=o(\rho^2)$. With the eigenvalues above, the contribution of one region, including the factor $(N/2\pi k)^{k^2/2}$, is asymptotic to $2^{-(2k-1)/2}(1-1/(k-1))^{-(k-1)^2/2}$. Multiplying by $2^{2k-1}$ gives \eqref{eq:Ik}.
+
+\emph{Typical permutations.} Every term $\E\prod_{i,j}X_{ij}^{m_{ij}}$ of $I_k$ is nonnegative, and the sum of the terms over a set of bad $(\pi_v)$ is at most the expectation of the corresponding sum of products of absolute values. Where $|x|$ lies in the ball, this sum of products is $(\per|x|)^N$ times the probability of the bad event for independent permutations with weights proportional to $\prod_i|x_{i\pi(i)}|$. For these, the events $\{\pi(i)=j\}$ and $\{\pi(i)=j,\pi(i')=j'\}$ have their uniform probabilities up to a factor $1+O(k\rho)$, and $k\rho=o(N^{-1/10})$. Chernoff's inequality, with a union bound over $k^4$ events, bounds the probability of violating \eqref{eq:typical} by $\exp(-cN^{4/5}/k^2)$, which also absorbs the factor $2^{k^2}$ for the sign patterns. Outside the ball, \eqref{eq:perbound} and the path argument make the integral negligible. This proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:block}]
+In every nonzero term all $m_{ij}$ are even. On the event \eqref{eq:typical} there are $k^2(k-1)^2/2$ unordered pairs of cells that can intersect; hence the sum in \eqref{eq:cellprob} is $k^2/4+o(1)$, and the error factor $O(k^2/m_*)$ contributes $o(1)$. The exceptional event of Lemma~\ref{lem:gauss} is negligible even compared with $\e^{-k^2/4}$. Therefore
+\[
+ \sum_G\Col(G)^2=I_k\exp(-k^2/4+o(1)).
+\]
+Now $\E_{\mu_k}f_k^2=\mathcal N_k\sum_G\Col(G)^2/(\mathcal N_kP_k)^2$. Insert \eqref{eq:ck}, \eqref{eq:mk} and \eqref{eq:Ik}, and use $(m-1)!!=\sqrt2\,(m/\e)^{m/2}(1+O(1/m))$ for even $m$. All powers of $N$ and all factors $\sqrt2$, $2^k$ cancel and
+\[
+ \E_{\mu_k}f_k^2=(1+o(1))\exp\Bigl(\frac14-\frac k2\Bigr)\Bigl(1-\frac1{k-1}\Bigr)^{-(k-1)^2/2}.
+\]
+The logarithm of the right side is $O(1/k)+o(1)$.
+\end{proof}

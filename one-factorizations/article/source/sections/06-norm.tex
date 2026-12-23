@@ -1,0 +1,42 @@
+\section{Inclusion probabilities and the norm bound}\label{sec:incl}
+
+Two consequences of Proposition~\ref{prop:moments} are used repeatedly: the probability that a random regular graph contains a given graph, to relative precision $O(j^{-2})$, and a bound for the norm of the centred adjacency matrix. The second also holds for unions of colours of a factorization.
+
+\subsection{Inclusion probabilities}
+The idea is to write $\ind_{\{e\in G\}}=p+a_e$ and to expand: one edge contributes nothing, two edges contribute exactly computable terms, and three or more edges are negligible by \eqref{eq:moment}.
+
+\begin{lemma}\label{lem:incprob}
+Let $F$ be a fixed graph with $e$ edges and $\iota$ pairs of adjacent edges. Uniformly for $1\le j\le d$, with $p=j/d$,
+\begin{equation}\label{eq:incprob}
+ \mu_j(F\subset G)=p^{e}\Bigl\{1-\iota\Bigl(\frac1j-\frac1d\Bigr)+O(j^{-2})\Bigr\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j=d$ both sides are $1$. Expand $\mu_j(F\subset G)=\E_j\prod_{f\in F}(p+a_f)=\sum_{S\subset F}p^{e-|S|}\E_ja_S$. Here $\E_ja_\varnothing=1$ and $\E_ja_f=0$. For two edges the value is exact: the vanishing of the row sums gives $\E_j[a_fa_g]=-pq/(N-2)$ for adjacent $f\ne g$, and then $(\sum_fa_f)^2=0$ gives $\E_j[a_fa_g]=2pq/((N-2)(N-3))$ for disjoint $f,g$. Since $1/j-1/d=q/(pd)$, an adjacent pair contributes to $\mu_j(F\subset G)/p^e$ the amount $-q/(p(N-2))=-(1/j-1/d)+O(j^{-2})$, and a disjoint pair $O(q/(pN^2))=O(j^{-2})$. For $|S|\ge3$, \eqref{eq:moment} gives $|\E_ja_S|/p^{|S|}\le C(p_*/p)^{|S|}j_*^{-\lceil|S|/2\rceil}$. If $p\le\frac12$ this is at most $Cj^{-2}$. If $p>\frac12$ then $p_*/p\le 2(d-j)/d$ and $j_*=d-j$, so it is at most $C(d-j)^{|S|-\lceil|S|/2\rceil}d^{-|S|}\le Cd^{-2}$.
+\end{proof}
+
+\subsection{The norm bound}
+For a $j$-regular graph $H$ with adjacency matrix $A_H$, let $Y_H$ be the matrix with zero diagonal and $(Y_H)_{xy}=(A_H)_{xy}/p-1$ for $x\ne y$, and put $B_H=Y_H/N$; the index is omitted when the graph is clear. The row sums of $Y_H$ vanish, and $Y_H=V/p$ with $V=A_H-p(\mathbf J-I)$, so that $\|B_H\|_{\op}=\|V\|_{\op}/(pN)$ with $pN\ge j$. We say that $H$ satisfies the \emph{norm bound} if
+\begin{equation}\label{eq:norm}
+ \|B_H\|_{\op}\le j^{-1/3}.
+\end{equation}
+
+Fix an ordered one-factorization $\Fac$ of $K_N$ and let $\Fac_j$ be the union of a uniformly random set of $j$ of its $d$ colours. This random $j$-regular graph is studied in Section~\ref{sec:comparison}.
+
+\begin{lemma}\label{lem:norm}
+Let $c>0$ and $K$ be fixed. Uniformly for $j\ge b/2$,
+\[
+ \mu_j\bigl(\|B_G\|_{\op}>c\,j^{-1/3}\bigr)=O(N^{-K}),
+\]
+and for $\Fac_j$ in place of $G$ the same bound holds, uniformly in $\Fac$.
+\end{lemma}
+\begin{proof}
+It suffices to show that $\E\tr V^{2k}\le C_kNj^k$ for every fixed $k$, since Markov's inequality then bounds the probability by $\E\tr V^{2k}/(cj^{2/3})^{2k}\le C'Nj^{-k/3}$, and $k$ is arbitrary.
+
+\emph{For $\mu_j$.} For $j=d$ we have $B=0$. Let $1\le j\le d-1$; we show the stronger bound $\E_j\tr V^{2k}\le CNj_*^k$. Taking complements changes $V$ into $-V$, so let $p\le\frac12$. The trace is a sum over closed walks of length $2k$ in $K_N$. Let a walk have $v$ distinct vertices and $m$ distinct edges, $u$ of them used once; then $v\le m+1$ and $2m-u\le 2k$. By Lemma~\ref{lem:repeated} its term is at most $Cp^mj^{-\lceil u/2\rceil}$, and there are $O(N^v)$ walks of a given shape. Since $Np\le 2j$,
+\[
+ N^{m+1}p^mj^{-u/2}\le 2^mN\,j^{m-u/2}\le 2^mNj^k .
+\]
+
+\emph{For $\Fac_j$.} Let $\Pi_c$ be the adjacency matrix of colour $c$; then $\sum_c\Pi_c=\mathbf J-I$. Choose each colour independently with probability $p$, with indicators $\xi_c$, and consider $\sum_c(\xi_c-p)\Pi_c$. In the expansion of the expected trace of its $2k$th power, a word of colours contributes only if each of its letters occurs at least twice, and then at most $N(2p)^{\sigma}$ in absolute value, $\sigma$ being the number of distinct letters. As there are at most $C_kd^{\sigma}$ such words and $\sigma\le k$, the total is at most $C_kNj^k$. Conditioning on exactly $j$ colours costs a factor at most $d+1$, since $j=pd$ is the mode of the binomial law; this is absorbed by taking $k$ larger.
+\end{proof}

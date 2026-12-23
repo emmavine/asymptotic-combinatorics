@@ -1,0 +1,61 @@
+\section{Coupling of degrees and typical paths}\label{sec:paths}
+
+For $1\le i\le d$ let $\delta_i=\frac12\E_{\mu_i}|Z/z_i-1|$. It is the total variation distance between $\mu_i$ and its size-biased version with density $Z/z_i$, and $2\delta_i\le(\E_{\mu_i}(Z/z_i-1)^2)^{1/2}$. By Proposition~\ref{prop:conc}, $\sum_{i\ge b}\delta_i\to0$. This is what allows one to run through the degrees one perfect matching at a time. Couplings of random regular graphs of consecutive degrees by perfect matchings are studied in \cite{Gao}.
+
+The idea is that a random perfect matching removed from a $(j+1)$-regular graph, chosen with probability proportional to its number of perfect matchings, leaves a $j$-regular graph whose law is uniform up to a second bias of the same kind.
+
+\begin{lemma}\label{lem:coupling}
+Let $1\le k_0<k_1<d$. There are random graphs $H_j$ $(k_0\le j\le k_1)$, each with law exactly $\mu_j$, on the same probability space as a random construction $G_{k_1},G_{k_1-1},\dots,G_{k_0}$ started from $G_{k_1}=H_{k_1}$ (at each step a uniform perfect matching of $G_{j+1}$ is removed; if there is none the construction stops, which we count as $G_i\ne H_i$ for all $i\le j$), such that
+\[
+ \PP(H_j\ne G_j\text{ for some }j)\le\sum_{j=k_0}^{k_1-1}(\delta_{j+1}+\delta_{d-j}).
+\]
+\end{lemma}
+\begin{proof}
+Given $H_{j+1}\sim\mu_{j+1}$, couple it optimally with a graph $H^*$ of law $\mu_{j+1}$ biased by $Z$: they differ with probability $\delta_{j+1}$. Remove from $H^*$ a uniform perfect matching. A pair (graph of degree $j+1$, matching in it) chosen uniformly is the same as a pair (graph $K$ of degree $j$, matching in its complement) chosen uniformly; hence the law of $K=H^*-M$ is $\mu_j$ biased by the number of perfect matchings of the complement. Since the complement of a $\mu_j$-distributed graph has law $\mu_{d-j}$, the distance from this law to $\mu_j$ is $\delta_{d-j}$. Couple $K$ optimally with $H_j\sim\mu_j$. For the construction, remove the same matching $M$ if $G_{j+1}=H^*$, and otherwise an independent uniform perfect matching of $G_{j+1}$; in both cases the matching removed is uniform given $G_{j+1}$. If $G_{j+1}=H_{j+1}=H^*$ then $G_j=K$, which equals $H_j$ unless the second coupling fails. A union bound finishes the proof.
+\end{proof}
+
+\subsection{Typical behaviour of the random construction}
+Let $\Qlaw$ be the law of the construction started at $G_d=K_N$: given $G_j$, choose a uniform perfect matching of it and remove it to get $G_{j-1}$; if there is none, record failure.
+
+\begin{proposition}\label{prop:typical}
+Under $\Qlaw$ the construction reaches $G_b$ with probability $1-o(1)$, and, in probability,
+\[
+ \sum_{j>b}\Bigl|\frac{Z(G_j)}{z_j}-1\Bigr|\longrightarrow0,\qquad f_b(G_b)\longrightarrow1 .
+\]
+Moreover the law of $G_b$ is within $o(1)$ of $\mu_b$ in total variation.
+\end{proposition}
+\begin{proof}
+\emph{The first $b$ steps.} Here $\jc=d-j<b$. By Lemma~\ref{lem:nearcomplete}, $|Z(G_j)/z_j-1|=O(\jc^{\,2}/N)$ whatever the graph, so these steps never fail for large $N$ and contribute $O(b^3/N)=o(1)$ to the sum.
+
+\emph{The graph after $b$ steps.} Let $G^{(1)}$ be the union of the first $b$ matchings, so $G_{d-b}$ is its complement. By Remark~\ref{rem:uniformtuple}, the law of the first $b$ matchings is within $o(1)$ of the uniform law on ordered $b$-tuples of disjoint matchings, and under the latter $G^{(1)}$ has density $\Col(H)/\E_{\mu_b}\Col=f_b(H)/\E_{\mu_b}f_b$ with respect to $\mu_b$. By Proposition~\ref{prop:block} this density tends to $1$ in $L^1$. So $G_{d-b}$ is within $o(1)$ of $\mu_{d-b}$.
+
+\emph{The middle.} Apply Lemma~\ref{lem:coupling} with $k_1=d-b$ and $k_0=b$, coupling $H_{d-b}$ with $G_{d-b}$ at the start. All indices $j+1$ and $d-j$ are at least $b$, so with probability $1-o(1)$ we have $G_j=H_j$ for $b\le j\le d-b$. Since each $H_j$ has law $\mu_j$,
+\[
+ \E\sum_{b<j\le d-b}\Bigl|\frac{Z(H_j)}{z_j}-1\Bigr|=\sum_{b<j\le d-b}2\delta_j\to0 .
+\]
+Finally $G_b=H_b\sim\mu_b$ with high probability, and $f_b\to1$ in $L^2(\mu_b)$ by Proposition~\ref{prop:block}.
+\end{proof}
+
+\subsection{Two early blocks}
+Let $G^{(1)}$ and $G^{(2)}$ be the unions of the first $b$ and of the next $b$ matchings. Note that $2b\le d-b$.
+
+\begin{lemma}\label{lem:pack}
+Let $H,H'$ be any two $b$-regular graphs on $[N]$ and $\sigma$ a uniform permutation of $[N]$. Then, uniformly in $H,H'$,
+\[
+ \PP\bigl(\sigma(H')\text{ and }H\text{ have no common edge}\bigr)=(1+o(1))\,\e^{-b^2/2}.
+\]
+\end{lemma}
+\begin{proof}
+Exclude one at a time the events ``$\sigma$ maps the edge $e'$ of $H'$ to the edge $e$ of $H$''; there are $(Nb/2)^2$ of them. We show that, given the previous exclusions, each has probability $\frac{2}{N(N-1)}(1+O(b^2/N))$; this gives $\exp(-b^2/2+O(b^4/N))$. Let $\mathcal A$ be the set of permutations satisfying the previous exclusions.
+
+\emph{Upper bound.} For $\sigma$ uniform in $\mathcal A$, conditioned on a bounded number of values, the probability of one further value $\sigma(x)=a$ is at most $(N-O(b^2+1))^{-1}$. Indeed, given $\sigma\in\mathcal A$ with $\sigma(x)=a$, exchange the images of $x$ and of another free vertex $z$. The new permutation lies in $\mathcal A$ unless an edge of $H'$ at $x$ or at $z$ now lands on a forbidden place: this excludes $O(b^2)$ values of $z$, and we also omit the neighbours of $x$. The original $\sigma$ can be recovered. Applying this twice and counting the two orientations gives the upper bound.
+
+\emph{Lower bound.} Let $e'=xy$, $e=ac$, and take $\sigma$ uniform in $\mathcal A$, with $u=\sigma^{-1}(a)$, $v=\sigma^{-1}(c)$. Define $\sigma'$ by $x\mapsto a$, $y\mapsto c$, $u\mapsto\sigma(x)$, $v\mapsto\sigma(y)$, and $\sigma'=\sigma$ elsewhere. We show $\sigma'\in\mathcal A$ with probability $1-O(b^2/N)$; since $\sigma$ is determined by $\sigma'$ and $(u,v)$, this gives at least $(1-O(b^2/N))|\mathcal A|/N^2$ elements of $\mathcal A$ with $x\mapsto a$, $y\mapsto c$, and hence the claim. By the upper bound (also applied to $\sigma^{-1}$), with probability $1-O(b/N)$ the vertices $x,y,u,v$ are distinct and span no edge of $H'$ other than $xy$; the edge $xy$ goes to $ac$, which is not yet excluded. For a neighbour $z$ of $x$ or $y$ outside these four vertices, $\sigma(z)$ must avoid the neighbours of $a$, resp.\ $c$, in $H$: this fails with probability $O(b^2/N)$. For neighbours of $u,v$, condition first on $u$, $v$, $\sigma(x)$ and $\sigma(y)$ and apply the same bound.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+$\E_{\Qlaw}f_b(G^{(1)})f_b(G^{(2)})=1+o(1)$.
+\end{proposition}
+\begin{proof}
+Here $f_b(H)$ is understood for the $b$-regular graphs $G^{(1)},G^{(2)}$. Under $\Qlaw$ all ordered $2b$-tuples of disjoint matchings have asymptotically the same probability (Remark~\ref{rem:uniformtuple}). Two independent uniform ordered $b$-tuples, conditioned to be disjoint from each other, form a uniform such $2b$-tuple. The law of each tuple is invariant under relabelling and so is $f_b$; hence, by Lemma~\ref{lem:pack}, the conditioning changes the expectation of $f_b(G^{(1)})f_b(G^{(2)})$ by a factor $1+o(1)$ only, and without the conditioning the expectation is the square of $\E f_b(G^{(1)})$. For a uniform tuple, $\E f_b(G^{(1)})=\E_{\mu_b}f_b^2/\E_{\mu_b}f_b=1+o(1)$ by Proposition~\ref{prop:block}.
+\end{proof}

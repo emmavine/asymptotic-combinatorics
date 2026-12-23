@@ -1,0 +1,58 @@
+\section{Elementary counting}\label{sec:counting}
+
+\subsection{Matchings avoiding a sparse graph}
+\begin{lemma}\label{lem:edge}
+Let $m$ be even and let a graph of maximum degree at most $l=o(m)$ be forbidden in $K_m$. For every allowed edge $xy$, the probability that $xy$ belongs to a uniform allowed perfect matching is $m^{-1}\bigl(1+O((l+1)/m)\bigr)$.
+\end{lemma}
+\begin{proof}
+Allowed perfect matchings exist by Dirac's theorem. \emph{Upper bound.} Given a matching containing $xy$, choose an oriented matching edge $uv$ and replace $xy,uv$ by $xu,yv$. At least $m-O(l+1)$ choices give an allowed matching, and each resulting matching arises at most once, since $u,v$ are the partners of $x,y$ in it. \emph{Lower bound.} Given an allowed matching in which $x$ and $y$ are not matched together, let $u,v$ be their partners and replace $xu,yv$ by $xy,uv$. This is allowed unless $uv$ is forbidden, and each matching containing $xy$ arises at most $m$ times. Given the partner $u$ of $x$, at most $l$ choices of the partner $v$ of $y$ make $uv$ forbidden, and by the upper bound on the remaining graph each has probability $O(1/m)$. Since $xy$ itself has probability $O(1/m)$ by the upper bound, we get $1-O((l+1)/m)\le m\,\PP(xy)$, which is the lower bound.
+\end{proof}
+
+Applying Lemma~\ref{lem:edge} to the edges to be excluded one at a time shows the following: if $m_0$ edges of $K_m$ are forbidden, forming a graph of maximum degree at most $l=o(m)$, the probability that a uniform perfect matching of $K_m$ avoids them is
+\begin{equation}\label{eq:avoid}
+ \exp\bigl(-m_0/m+O(m_0(l+1)/m^2)\bigr).
+\end{equation}
+
+When the graph is almost complete this gives the number of its perfect matchings, uniformly over all such graphs.
+
+\begin{lemma}\label{lem:nearcomplete}
+Uniformly for $0\le\jc\le N^{1/4}$, with $j=d-\jc$, every $j$-regular graph $G$ satisfies
+\[
+ Z(G)=\pmk\exp\bigl(-\jc/2+O(\jc^{\,2}/N)\bigr),\qquad\text{and consequently}\qquad\Bigl|\frac{Z(G)}{z_j}-1\Bigr|\le\frac{C\,\jc^{\,2}}{N}.
+\]
+\end{lemma}
+\begin{proof}
+The graph $G$ is obtained from $K_N$ by forbidding a $\jc$-regular graph, so \eqref{eq:avoid} with $m=N$, $m_0=N\jc/2$, $l=\jc$ gives the first formula (for $\jc=0$ there is nothing to prove). The number $z_j$, an average of such numbers, has the same form.
+\end{proof}
+
+\subsection{Incidences}
+Counting pairs (a $j$-regular graph, a perfect matching contained in it) in two ways, the second time by removing the matching, gives
+\begin{equation}\label{eq:inc}
+ \mathcal N_jz_j=\mathcal N_{j-1}z_{N-j},\qquad\text{hence}\qquad \mathcal N_jP_j=\prod_{i=1}^{j}z_{N-i}.
+\end{equation}
+Indeed the complement of a uniform $(j-1)$-regular graph is a uniform $(N-j)$-regular graph, and $\mathcal N_0=1$.
+
+\subsection{Small degrees}
+Let $C_k=\sum_G\Col(G)$, the sum over all $k$-regular graphs; it is the number of ordered $k$-tuples of disjoint perfect matchings.
+
+\begin{lemma}\label{lem:smallcounts}
+Uniformly for $k\le 2b$,
+\begin{equation}\label{eq:ck}
+ C_k=\pmk^{k}\exp\bigl(-k(k-1)/4+O(k^3/N)\bigr),\qquad \mathcal N_kP_k=C_k(1+o(1)),
+\end{equation}
+and
+\begin{equation}\label{eq:mk}
+ \mathcal N_k=\frac{(Nk-1)!!}{k!^{N}}\exp\bigl(-(k^2-1)/4+o(1)\bigr)\qquad(k\ge1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+When $i$ disjoint matchings have been chosen, the next one must avoid $Ni/2$ edges forming an $i$-regular graph; \eqref{eq:avoid} gives the factor $\pmk\exp(-i/2+O(i^2/N))$, uniformly in the previous choices. Multiplying over $i<k$ gives the first relation. By \eqref{eq:inc}, $\mathcal N_kP_k=\prod_{i\le k}z_{N-i}$, and $z_{N-i}$ is the average over $(i-1)$-regular graphs of the number of perfect matchings of the complement, which is $\pmk\exp(-(i-1)/2+O(i^2/N))$ by the same estimate. This gives the second relation. Formula \eqref{eq:mk} follows from the enumeration theorem of McKay and Wormald \cite{MW}: for $1\le k=o(N^{1/2})$,
+\[
+ \mathcal N_k=\frac{(Nk-1)!!}{k!^{N}}\exp\Bigl(-\frac{k^2-1}4-\frac{k^3}{12N}+O\Bigl(\frac{k^2}N\Bigr)\Bigr),
+\]
+and for $k\le2b$ the last two terms are $o(1)$.
+\end{proof}
+
+\begin{remark}\label{rem:uniformtuple}
+By the first part of the proof, the random construction gives to each ordered $k$-tuple of disjoint matchings the probability $(1+O(k^3/N))/C_k$, for $k\le 2b$. This is used in Sections~\ref{sec:paths} and~\ref{sec:entropy}.
+\end{remark}

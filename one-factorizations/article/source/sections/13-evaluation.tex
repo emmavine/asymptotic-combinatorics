@@ -1,0 +1,63 @@
+\section{Evaluation of the product}\label{sec:evaluation}
+
+It remains to compute $P_d$. By complementation it is enough to know $z_j$ for $j\ge n$, and there Proposition~\ref{prop:conc} reduces $\log z_j$ to the expectation of $\Lambda_G$, which involves a few small sums.
+
+\begin{lemma}\label{lem:dense}
+For $n\le j\le d$ put $p=j/d$ and $\kappa_j=d/j-1=(1-p)/p$, written $\kappa$ when $j$ is fixed. Uniformly,
+\begin{equation}\label{eq:dense}
+ \log z_j=\log(\pmk p^n)+\frac \kappa4+\frac{5\kappa+\kappa^2}{12N}+o(N^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $j\ge n$, \eqref{eq:densez} gives $\log z_j=\log(\pmk p^n)+\E_{\mu_j}\Lambda_G+O(N^{-3})$, so only $\E_{\mu_j}\Lambda_G$ has to be computed. Expectations below are under $\mu_j$.
+
+\emph{The coefficients.} Let $\ell_k=[z^k]\log R_B(z)$. We claim that, coefficient by coefficient up to the order $L$,
+\begin{equation}\label{eq:rookco}
+ \sum_{k\le L}z^k\,\E\ell_k=\frac{\kappa z^2}4+\frac1N\Bigl(-\frac{\kappa z^2}4+\frac{\kappa(\kappa-1)z^3}{3}-\frac{\kappa^2z^4}{2}\Bigr)+o(1/N).
+\end{equation}
+Recall from the proof of Lemma~\ref{lem:templates} that $\ell_k$ is a sum over connected quotient multigraphs with $k$ edges. The partitions into pairs give cycles; counting them, their total is $(-1)^k\tr B^k/(2k)$. For $k=2$, exactly $\tr B^2=(1-1/N)\kappa$. For $k\ge3$ the sum over distinct vertices of a cycle has expectation $o(1/N)$: by \eqref{eq:incprob}, after removing the factor $p^e$, the terms of first order involve at most two edges, and the centring $A/p-1$ annihilates them; the error term of \eqref{eq:incprob} is $O(N^{-2})$ here.
+
+Every other term has at most $k-1$ distinct vertex labels, and only those with exactly $k-1$ labels matter at order $1/N$. To leading order the edge variables are then independent by \eqref{eq:incprob}, so every edge must occur at least twice (a single edge costs a further factor $1/N$, as for a triangle with one doubled edge). Connectedness on $k-1$ vertices requires $k-2$ distinct edges, so $k\le4$. For $k=3$ we have the triple edge: there are $4$ partitions giving it, with multiplier $4$, so its contribution is
+\[
+ \frac{4\cdot4}{2^3\,3!}\sum_{x,y}B_{xy}^3=\frac13\sum_{x,y}B_{xy}^3=\frac{\kappa(\kappa-1)}{3N}+O(N^{-2}).
+\]
+For $k=4$ we have a path of two doubled edges. It arises from the $4$-cycle by identifying one of the two pairs of opposite vertices, which contributes $2\cdot\frac18\cdot\frac{\kappa^2}{N}=\frac{\kappa^2}{4N}$, and from partitions into blocks of sizes $4,2,2$, of which there are $3\cdot2^4$, with multiplier $-6$, contributing
+\[
+ -\frac34\sum_x\Bigl(\sum_yB_{xy}^2\Bigr)^2=-\frac{3\kappa^2}{4N}+O(N^{-2}).
+\]
+This proves \eqref{eq:rookco}.
+
+\emph{Passing to perfect matchings.} By \eqref{eq:gamma}, $W(t)=\E_X\exp\ell(t/X)$ with $\ell(z)=\sum_k\ell_kz^k$. Since $\E X^{-m}=1+m^2/N+O(N^{-2})$, coefficientwise $\E f(t/X)=f(t)+N^{-1}(t\partial_t)^2f(t)+O(N^{-2})$. Taking the logarithm,
+\[
+ \log W(t)=\ell(t)+N^{-1}\bigl\{(t\partial_t)^2\ell(t)+(t\partial_t\ell(t))^2\bigr\}+O(N^{-2}).
+\]
+The $\ell_k$ are bounded, $\ell_2$ is deterministic, and $\ell_k\to0$ in mean square for $k\ge3$: apply \eqref{eq:incprob} to two copies of a cycle, noting that copies sharing a vertex are a proportion $O(1/N)$. So the expectation of the braces is $\kappa t^2+\kappa^2t^4/4+o(1)$, coefficient by coefficient. Adding this to \eqref{eq:rookco}, with $z=t$, and putting $t=1$ gives $\E\Lambda_G=\frac \kappa4+\frac{5\kappa+\kappa^2}{12N}+o(1/N)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:pd} it is enough to evaluate $P_d$. From \eqref{eq:inc} with $j=n-1$, $\mathcal N_{n-1}P_{n-1}=\prod_{i=n+1}^{d}z_i$, and $\mathcal N_{n-1}=\mathcal N_n$ by complementation. Hence
+\[
+ P_d=\frac{z_n}{\mathcal N_n}\prod_{j=n+1}^{d}z_j^{2}.
+\]
+The number $\mathcal N_n$ of graphs of degree $n$ on $2n$ vertices is given by the enumeration of dense regular graphs \cite{MWdense}, \cite[Corollary~1.5]{LW}: with $p_n=n/d$,
+\[
+ \mathcal N_n\sim\sqrt2\,\e^{1/4}\bigl(p_n^{p_n}(1-p_n)^{1-p_n}\bigr)^{nd}\binom{d}{n}^{N}.
+\]
+Put $\mathcal D_n=(d!^{\,2}/d^{d})^{n}$. The product in which each $z_j$ is replaced by $\pmk(j/d)^n$ contains $\pmk^{d}$, and after division by $\mathcal N_n$ a direct simplification gives
+\[
+ \sim\frac{\pmk^{d}\,n!^{\,2n}}{\sqrt2\,\e^{1/4}\,n^{n(n+1)}(n-1)^{n(n-1)}},
+\]
+whose logarithm is $\log\mathcal D_n+d/2-\log2+o(1)$ by Stirling's formula. The first correction in \eqref{eq:dense} contributes, with $\kappa_j=d/j-1$ and $\sum_{j=n}^{2n-1}1/j=\log2+1/(4n)+O(n^{-2})$,
+\[
+ \frac14\Bigl(2\sum_{j=n}^{d}\kappa_j-\kappa_n\Bigr)=\frac d2\log2-\frac n2+o(1).
+\]
+The second is a Riemann sum:
+\[
+ \frac{1}{12N}\Bigl(2\sum_{j=n}^d(5\kappa_j+\kappa_j^2)-(5\kappa_n+\kappa_n^2)\Bigr)\to\frac16\int_{1/2}^{1}\Bigl(\frac1{x^2}+\frac3x-4\Bigr)\dif x=\frac12\log2-\frac16 .
+\]
+The errors $o(1/N)$ add up to $o(1)$. Altogether
+\[
+ \log P_d=\log\mathcal D_n+(n-1)\log2+\frac n2-\frac23+o(1),
+\]
+which is \eqref{eq:main}.
+\end{proof}

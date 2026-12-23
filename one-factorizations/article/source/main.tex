@@ -1,0 +1,48 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+\input{lean-names}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\hypersetup{pdftitle={An asymptotic formula for the number of one-factorizations of the complete graph},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+
+\begin{document}
+
+\title[Counting one-factorizations]{An asymptotic formula for the number of\\ one-factorizations of the complete graph}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05C70; Secondary 05A16, 05B15, 05C80}
+\keywords{One-factorization, round-robin schedule, random regular graph, perfect matching, entropy method}
+
+\begin{abstract}
+A one-factorization of the complete graph $K_N$, $N=2n$, is a partition of its edges into $N-1$ perfect matchings; it is the same thing as a schedule of a round-robin tournament for $N$ teams. Let $d=N-1$. The best two-sided estimate we know of determined the logarithm of the number of one-factorizations up to an error $o(N^2)$ (lower bound by Ferber, Jain and Sudakov, upper bound by Linial and Luria). We prove that the number of one-factorizations with numbered matchings is
+\[
+ (1+o(1))\,2^{n-1}\e^{n/2-2/3}\Bigl(\frac{d!^{\,2}}{d^{d}}\Bigr)^{n},
+\]
+and that a uniformly random schedule, apart from its last $h$ rounds for any $h\to\infty$, is close in total variation to the schedule obtained by choosing one admissible round at a time uniformly at random. The upper bound compares a uniformly random schedule with the random greedy one through their relative entropy. The formula agrees with a numerical prediction implicit in work of Hasheminezhad and McKay. The only external input for the formula is the published asymptotic number of regular graphs, and assuming it the formula has also been proved in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-overview}
+\input{sections/03-counting}
+\input{sections/04-block}
+\input{sections/05-moments}
+\input{sections/06-norm}
+\input{sections/07-zerofree}
+\input{sections/08-variance}
+\input{sections/09-concentration}
+\input{sections/10-paths}
+\input{sections/11-comparison}
+\input{sections/12-entropy}
+\input{sections/13-evaluation}
+\input{sections/14-formal}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

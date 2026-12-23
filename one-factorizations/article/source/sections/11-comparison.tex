@@ -1,0 +1,47 @@
+\section{Comparison of logarithms}\label{sec:comparison}
+
+The concentration under $\mu_j$ says nothing about the graph formed by $j$ colours of a \emph{given} schedule. This section compares the two on average, at the level of logarithms. Fix an ordered one-factorization $\Fac$ of $K_N$, and let, as before, $\Fac_j$ be the union of a uniformly random set of $j$ of its $d$ colours. A \emph{cyclic word} $w$ is a sequence of letters $w_1,\dots,w_m$, $m\ge3$, in which cyclically consecutive letters are distinct. Assign to the distinct letters of $w$ distinct colours, and count the sequences of distinct vertices $v_1,\dots,v_m$ such that $v_iv_{i+1}$ (indices mod $m$) has the colour of $w_i$. Let $X_w(\Fac)$ be the average of this count over all assignments of colours. For example, for $w=abab$ one counts the $4$-cycles whose edges alternate between two colours, and averages over the ordered pairs of distinct colours.
+
+\begin{proposition}\label{prop:comp}
+There are a finite set $\mathcal W$ of cyclic words in which every letter occurs at least twice, and a constant $C$, such that uniformly in $\Fac$,
+\begin{equation}\label{eq:comp}
+ \sum_{j>b}\bigl(\E\log Z(\Fac_j)-\log z_j\bigr)\le o(1)+\frac Cb\sum_{w\in\mathcal W}X_w(\Fac).
+\end{equation}
+\end{proposition}
+
+The proof replaces both logarithms by the same polynomial in small subgraph counts and compares the counts term by term.
+
+\subsection{Proof of Proposition~\ref{prop:comp}}
+\emph{Passing to polynomials.} Recall $\Lambda_H=\sum_{i=1}^{L}[t^i]\log W_H(t)$. By Lemma~\ref{lem:templates} and since $|B_{uv}|\le1$, $\Lambda_H$ is bounded by a fixed power of $N$. For a graph satisfying \eqref{eq:norm}, Lemma~\ref{lem:zero} gives $\log(Z(H)/(\pmk p^n))=\Lambda_H+O(N^{-4})$.
+
+For $G$ of law $\mu_j$ we need a \emph{lower} bound for $\log z_j$. Let $\mathcal G$ be the event \eqref{eq:norm}. By Jensen's inequality and since $Z\ge0$,
+\[
+ \E[\log(Z/(\pmk p^n))\mid\mathcal G]\le\log\E[Z/(\pmk p^n)\mid\mathcal G]\le\log\frac{z_j}{\pmk p^n}-\log\PP(\mathcal G).
+\]
+With Lemma~\ref{lem:norm} this gives $\log(z_j/(\pmk p^n))\ge\E_{\mu_j}\Lambda_G-O(N^{-4})$. For $\Fac_j$, which always has a perfect matching, $|\log(Z(\Fac_j)/(\pmk p^n))|=O(N\log N)$ off $\mathcal G$. Hence
+\[
+ \E\log Z(\Fac_j)-\log z_j\le\E\,\Lambda_{\Fac_j}-\E_{\mu_j}\Lambda_G+O(N^{-4}),
+\]
+and it remains to compare the two polynomial averages.
+
+\emph{Reduction to injective counts.} By Lemma~\ref{lem:shape} applied with the same degree $j$,
+\[
+ \E\,\Lambda_{\Fac_j}-\E_{\mu_j}\Lambda_G=\sum_{i\in\mathcal I}c_i\bigl(\E\inj(F_i,\Fac_j)-\E_{\mu_j}\inj(F_i,G)\bigr).
+\]
+Since each $F_i$ has a cycle, $v+1\le e+\chi$ in \eqref{eq:tpl}, and consequently $c_i(N)_vp^e$ is bounded.
+
+\emph{The colour computation.} Fix one of the $F_i$, call it $F$ and its coefficient $c$. For an embedding $\varphi$ of $F$ into $K_N$ let $\varpi$ be the partition of the edges of $F$ by equality of colour in $\Fac$, $\sigma$ its number of classes and $m_2$ the number of pairs of edges of equal colour; let $K_\varpi$ count the embeddings with pattern $\varpi$. Then $\PP(\varphi(F)\subset \Fac_j)=\theta_\sigma$, where $\theta_i=(j)_i/(d)_i$. For a uniformly random embedding, each of the $\iota_0=\binom e2-\iota$ pairs of non-adjacent edges has equal colours with probability $1/(N-3)$, and adjacent edges never do. In the following decomposition the first two terms are those which reproduce the inclusion probabilities of Lemma~\ref{lem:incprob}; the bracket is what repeated colours add. Writing
+\[
+ \theta_\sigma=\theta_e+m_2(\theta_{e-1}-\theta_e)+\bigl[\theta_\sigma-\theta_e-m_2(\theta_{e-1}-\theta_e)\bigr],
+\]
+and noting that the bracket vanishes when $e-\sigma\le1$, we get
+\[
+ \E\inj(F,\Fac_j)=(N)_v\Bigl[\theta_e+\frac{\iota_0}{N-3}(\theta_{e-1}-\theta_e)\Bigr]+\sum_{\varpi:\,e-\sigma\ge2}\bigl[\theta_\sigma-\theta_e-m_2(\theta_{e-1}-\theta_e)\bigr]K_\varpi .
+\]
+The first part, divided by $(N)_vp^e$, equals $1-\iota(1/j-1/d)+O(j^{-2})$: indeed $\theta_e/p^e=1-\binom e2(1/j-1/d)+O(j^{-2})$ and $(\theta_{e-1}-\theta_e)/p^e=(d/j-1)(1+O(1/j))$. By Lemma~\ref{lem:incprob} it therefore differs from $\E_{\mu_j}\inj(F,G)/((N)_vp^e)$ by $O(j^{-2})$. Multiplied by the bounded quantity $c(N)_vp^e$, these differences add up to $O(1/b)=o(1)$ over $j>b$.
+
+\emph{Repeated colours.} Choose a cycle of $F$ and let $w$ be its colour word under $\varpi$. Given the colours, the image of this cycle is one of the cycles counted by $X_w$, its first vertex determines it, the rest of its component is then determined, and every other component has at most $N$ positions. Hence $K_\varpi\le(d)_\sigma N^{\chi-1}X_w(\Fac)$. The bracket is $O(\theta_\sigma)$, and $(d)_\sigma\theta_\sigma=(j)_\sigma$. With \eqref{eq:tpl}, the contribution to $c\,\E\inj(F,\Fac_j)$ is at most
+\[
+ C\,N^{1-\chi}j^{-e}(j)_\sigma N^{\chi-1}X_w\le Cj^{\sigma-e}X_w\le Cj^{-2}X_w,
+\]
+since $\sigma\le e-2$. The sum over $j>b$ is at most $CX_w/b$. Finally, if some letter occurs only once in $w$, then the first vertex and the other colours determine its two ends and hence its colour, so that $X_w\le N/(d-|w|)=O(1)$, where $|w|$ is the length of $w$, and the term is $O(1/b)$. The remaining words form a finite set.\qed

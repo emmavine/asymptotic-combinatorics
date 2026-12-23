@@ -1,0 +1,70 @@
+\section{Entropy and proof of the theorems}\label{sec:entropy}
+
+Let $\U$ be the uniform law on ordered one-factorizations of $K_N$ (they exist, by the classical round-robin construction) and $\Qlaw$ the law of the random construction.
+
+The estimates are now combined: the lower bound uses concentration, the upper bound compares the uniform schedule with the random construction through their relative entropy.
+
+\subsection{The lower bound}
+Each successful sequence of the first $d-b$ matchings has $\Qlaw$-probability $\prod_{j>b}Z(G_j)^{-1}$ and can be completed in $\Col(G_b)=P_bf_b(G_b)$ ways. Since $P_d=P_b\prod_{j>b}z_j$,
+\begin{equation}\label{eq:identity}
+ \frac{\Col(K_N)}{P_d}=\E_{\Qlaw}\Bigl[f_b(G_b)\prod_{j>b}\frac{Z(G_j)}{z_j}\Bigr],
+\end{equation}
+failed sequences contributing $0$. The integrand is nonnegative and tends to $1$ in probability by Proposition~\ref{prop:typical}. Hence
+\begin{equation}\label{eq:lower}
+ \Col(K_N)\ge(1-o(1))\,P_d .
+\end{equation}
+
+\subsection{The upper bound}
+Let $\Ent$ be the relative entropy of the law of the first $d-b$ matchings under $\U$ with respect to their law under $\Qlaw$. It is finite, since every initial part of a one-factorization has positive $\Qlaw$-probability. Under $\U$ this initial part has probability $\Col(G_b)/\Col(K_N)$, so the ratio of the two probabilities is $\Col(G_b)\prod_{j>b}Z(G_j)/\Col(K_N)$ and
+\begin{equation}\label{eq:kl}
+ \Ent+\log\frac{\Col(K_N)}{P_d}=\E_{\U}\log f_b(G_b)+\sum_{j>b}\E_{\U}\log\frac{Z(G_j)}{z_j}.
+\end{equation}
+We use the variational inequality: for a nonnegative function $g$ of the initial part,
+\begin{equation}\label{eq:dv}
+ \E_{\U}\log g\le\Ent+\log\E_{\Qlaw}g,
+\end{equation}
+which follows from Jensen's inequality applied to $\log\E_{\U}[g\,\dif\Qlaw/\dif\U]$.
+
+\emph{The last block.} Under $\U$ the colours are exchangeable: the last block $G_b$ has the same law as $G^{(1)}$ and as $G^{(2)}$. Both are determined by the initial part since $2b\le d-b$. Apply \eqref{eq:dv} to $g=f_b(G^{(1)})f_b(G^{(2)})$, which is positive under $\U$, and Proposition~\ref{prop:two}:
+\[
+ 2\,\E_{\U}\log f_b(G_b)=\E_{\U}\log g\le\Ent+o(1).
+\]
+
+\emph{The other terms.} By exchangeability again, under $\U$ the graph $G_j$ has the law of $\Fac_j$ built from a uniformly random one-factorization $\Fac$. Averaging Proposition~\ref{prop:comp} over $\Fac$ gives
+\[
+ \sum_{j>b}\E_{\U}\log\frac{Z(G_j)}{z_j}\le o(1)+\frac Cb\sum_{w\in\mathcal W}\E_{\U}X_w(\Fac).
+\]
+
+\emph{Short cycles.} We show that $\E_{\U}X_w\le\Ent+O_w(1)$. Let $m$ be the length of $w$. By exchangeability $\E_{\U}X_w=\E_{\U}Y$, where $Y$ counts the cycles with colour word $w$ when the letters are given fixed names among the first colours. So $Y$ is a function of a bounded number of initial matchings and, by \eqref{eq:dv} with $g=\e^{Y}$, it suffices that $\E_{\Qlaw}\e^{Y}=O(1)$. Under $\Qlaw$ these initial matchings have a density bounded with respect to independent uniform matchings, by \eqref{eq:avoid}; so we may take them independent. As a vertex in a given position determines the whole cycle, each counted cycle meets at most $m^2$ others; hence if $Y\ge m^2\sigma$, there are $\sigma$ vertex-disjoint counted cycles. The expected number of sets of $\sigma$ such cycles is at most
+\[
+ \frac{N^{m\sigma}}{\sigma!}\Bigl(\frac{\e}{N}\Bigr)^{m\sigma},
+\]
+because $k$ prescribed disjoint edges lie in a uniform matching with probability $1/((N-1)(N-3)\cdots(N-2k+1))\le(\e/N)^k$. So $\PP(Y\ge m^2\sigma)\le\e^{m\sigma}/\sigma!$, and $\E\e^{Y}$ is bounded.
+
+\subsection{Proof that \texorpdfstring{$\Col(K_N)\sim P_d$}{Col(K\_N) \textasciitilde\ P\_d}}
+Combining \eqref{eq:kl} with the three bounds,
+\[
+ \Ent+\log\frac{\Col(K_N)}{P_d}\le\frac{\Ent}2+O\Bigl(\frac{\Ent}b\Bigr)+o(1).
+\]
+By \eqref{eq:lower} the logarithm is at least $-o(1)$. Hence $\Ent=o(1)$, and then $\log(\Col(K_N)/P_d)\le o(1)$. So
+\begin{equation}\label{eq:pd}
+ \Col(K_N)\sim P_d .
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:tv}}
+\emph{The case $h\ge b$.} Since $\Ent=o(1)$, Pinsker's inequality shows that the total variation distance between the laws of the first $d-b$ matchings under $\U$ and under $\Qlaw$ is $o(1)$; the first $d-h$ matchings are among them.
+
+\emph{The case $h<b$, $h\to\infty$.} Only here, and in the corresponding range of Corollary~\ref{cor:union}, is Gao's theorem needed. Given the first $d-b$ matchings, $\U$ continues with a uniform one-factorization of $G_b$, while $\Qlaw$ continues the construction. The first $d-b$ matchings are asymptotically equal in law and, under $\Qlaw$, $G_b$ is close to $\mu_b$ (Proposition~\ref{prop:typical}). So it suffices to show that for $G_b$ of law $\mu_b$ the two continuations down to degree $h$ are asymptotically equal in law. On a successful path with $\Col(G_b)>0$, the ratio of the probability given by the uniform factorization to that given by the construction is
+\[
+ \frac{\Col(G_h)}{\Col(G_b)}\prod_{j=h+1}^{b}Z(G_j)=\frac{f_h(G_h)}{f_b(G_b)}\prod_{j=h+1}^{b}\frac{Z(G_j)}{z_j},
+\]
+and it is enough that this tend to $1$ in probability under the construction. We need the concentration of $Z$ for small degrees. By Gao's theorem \cite[Theorem~10 of the arXiv version]{Gao}, for $3\le j\le b$,
+\[
+ \E_{\mu_j}Z^2=\Bigl(1+\frac1{6j^3}+O\Bigl(j^{-4}+\frac{j^3}{N}+\sqrt{j/N}\,\log^3N\Bigr)\Bigr)(\E_{\mu_j}Z)^2,
+\]
+which is valid for $j=o(N^{1/3})$; since $2\delta_j\le(\E_{\mu_j}(Z/z_j-1)^2)^{1/2}$ and $j\le b$, it gives $\delta_j=O(j^{-3/2})$ there. Together with Proposition~\ref{prop:conc} this gives $\sum_{j>h}\delta_j\to0$, and Lemma~\ref{lem:coupling}, with $k_1=b$ and $k_0=h$, couples $G_j$ $(h\le j\le b)$ with graphs $H_j$ of law $\mu_j$ so that they agree with probability $1-o(1)$. It follows as in Proposition~\ref{prop:typical} that $\prod_{h<j\le b}Z(G_j)/z_j\to1$, while $f_b(G_b)\to1$ and $f_h(G_h)\to1$ by Proposition~\ref{prop:block}. This proves Theorem~\ref{thm:tv}.\qed
+
+\subsection{Proof of Corollary~\ref{cor:union}}
+By exchangeability the graph formed by $j$ rounds of a uniform schedule has the law under $\U$ of $G_j$, the union of the last $j$ matchings. It depends only on the first $d-j$ matchings, so by Theorem~\ref{thm:tv} with $h=j$ its law is within $o(1)$ in total variation of the law of $G_j$ under $\Qlaw$. It remains to compare the latter with $\mu_j$; we may treat three ranges separately.
+
+If $b\le j\le d-b$, the proof of Proposition~\ref{prop:typical} shows that $G_j=H_j$ with probability $1-o(1)$, where $H_j$ has law $\mu_j$. If $j<b$, the coupling used for Theorem~\ref{thm:tv} (with $h=j\to\infty$; this uses Gao's theorem), started from $G_b$, whose law is close to $\mu_b$, shows that the law of $G_j$ is within $o(1)$ of $\mu_j$. If $j>d-b$ we do not need Gao's theorem, since Theorem~\ref{thm:tv} was used with $h=j\ge b$. In this case $G_j$ is the complement of the union of the first $k=d-j$ matchings, where $k<b$ and $k\to\infty$. By Remark~\ref{rem:uniformtuple} the law of this union is within $o(1)$ of the law with density $f_k/\E_{\mu_k}f_k$ with respect to $\mu_k$, hence within $o(1)$ of $\mu_k$ by Proposition~\ref{prop:block}. Taking complements gives the claim.\qed
