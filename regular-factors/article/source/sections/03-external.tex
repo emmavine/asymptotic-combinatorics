@@ -1,0 +1,48 @@
+\section{Results used from the literature}\label{sec:external}
+
+\subsection{Factors of dense graphs}
+The theorem of Isaev and McKay concerns arbitrary degree sequences and gives any polynomial precision. We need the following particular case. For $\lambda\in(0,1)$ let $c_\ell=c_\ell(\lambda)$ be the Taylor coefficients of $\log(1+\lambda(\e^{\mathrm iz}-1))=\sum_{\ell\ge1}c_\ell z^\ell$.
+
+\begin{theorem}[{\cite[Theorem~1.2]{IM}}, regular case]\label{thm:IM}
+Let $\tau,\sigma'\in(0,1)$ be fixed, and put $\ell_0=2\lceil2/\sigma'\rceil$ and $r_0=\ell_0-2$. Let $G$ be a $g$-regular graph on $n$ vertices and let $d$ be an integer with $1\le d<g$ and $nd$ even. Suppose that
+\begin{equation}\label{eq:IMhyp}
+\Lambda\ge\tfrac12n^{\sigma'-1},\qquad q(G)\ge\tau n,\qquad h(G)\ge\Lambda^{-1}\log^2n .
+\end{equation}
+Then, for all $n\ge n_0(\tau,\sigma')$,
+\begin{equation}\label{eq:IM}
+\N(G,d)=\frac{2\,\e^{gnH(\lambda)/2}}{(2\pi)^{n/2}\det(\Lambda Q)^{1/2}}\exp\bigl(S(G)+O(1/n)\bigr),\qquad S(G)=\sum_{r=1}^{r_0}\frac{\kappa_r(f(Y))}{r!},
+\end{equation}
+where $Y=(Y_x)_{x\in V(G)}$ is a centred Gaussian vector with covariance matrix $(\Lambda Q)^{-1}$, $\kappa_r$ is the $r$-th cumulant, and
+\[
+f(\theta)=\sum_{\ell=3}^{\ell_0}c_\ell(\lambda)\sum_{xy\in E(G)}(\theta_x+\theta_y)^\ell .
+\]
+The constant implied by $O(1/n)$ depends only on $\tau$ and $\sigma'$.
+\end{theorem}
+
+This is what~\cite[Theorem~1.2]{IM} gives with precision $p=1$ and with all the parameters $\beta_x$ equal to $\frac12\log\frac{\lambda}{1-\lambda}$. Indeed, in the notation of~\cite{IM}, one then has $\lambda_{xy}=\lambda$ for every edge and $\delta=0$, so their Assumptions~1.1(b) and~(e) hold trivially; (a) is $d\le g$; (c) and~(d) are~\eqref{eq:IMhyp}; and their matrix is $Q/n$. The dependence of the constants is stated in~\cite[Section~1.1]{IM}. This is the only place where the preprint is used.
+
+\subsection{Regular graphs}
+
+\begin{theorem}[McKay and Wormald~\cite{MW90,MW91}, Liebenau and Wormald~\cite{LW}]\label{thm:regular}
+As $n\to\infty$, uniformly over all integers $1\le d\le n-2$ with $nd$ even, the number of $d$-regular graphs on $n$ labelled vertices is
+\[
+(1+o(1))\,\gamma\,\frac{W(n-1)}{W(d)\,W(n-1-d)} .
+\]
+\end{theorem}
+
+The statement for all $d$ is given in this form in~\cite[(1.1)]{IMSZ} and, in an equivalent form, in the introduction of~\cite{LW}. (In the arXiv version of~\cite{HM}, the only one we have read, Theorem~1.1 has the constant $\e^{1/2}2^{1/2}$ instead of $\e^{1/4}2^{1/2}$. This is a misprint, as one sees by taking $d=1$ or by comparing with their Conjecture~1.2 for $k=1$; it may have been corrected in the published version.)
+
+\subsection{Small degrees}
+
+\begin{theorem}[{\cite[Theorem~3.6]{HM}}]\label{thm:HM}
+Let $d_0,\dots,d_k\ge1$ satisfy $\sum_{i=0}^kd_i=n-1$ and~\eqref{eq:parity}, and let $s=\sum_{i=1}^kd_i$. If $s^3=o(n)$ and $\sum_{1\le i\le j<t\le k}d_id_jd_t^2=o(n)$, then
+\[
+R(n;d_0,\dots,d_k)=R'(n;d_0,\dots,d_k)\Bigl(1+O\Bigl(\frac{s^3}n+\frac1n\sum_{1\le i\le j<t\le k}d_id_jd_t^2\Bigr)\Bigr).
+\]
+\end{theorem}
+
+We use this theorem only for fixed $k$ and $d_1,\dots,d_k<n^{1/5}$.
+
+\begin{remark}
+This remark concerns the arXiv version of~\cite{HM}. We have not read the published version, in which these points may have been corrected. In the count of reverse switchings in~\cite[Lemma~3.1]{HM}, two graphs of degrees $d$ and $h$ have $t$ common edges, with $t\le\max\{8dh,\log n\}$. The number of pairs $(e,f)$ for which $a,e,b,f$ are not distinct is bounded there by $4n$; it is in fact at most $4d$, and this is what the stated error requires. The edges $ab$ which touch a common edge must also be excluded; they are a proportion $O(t/n)$ of all choices. This is also the relative size of the terms $4tn$ and $2td$ which appear in that proof. The relative error in the lemma is therefore $O((dh+t)/n)$, hence $O((dh+\log n)/n)$, instead of $O(dh/n)$. For $k$ fixed and degrees below $n^{1/5}$ this adds only $O(n^{-3/5}\log n)$ to the error in Theorem~\ref{thm:HM}, so the application below is not affected.
+\end{remark}

@@ -1,0 +1,129 @@
+\section{Few cycles close}\label{sec:cycles}
+
+In this section we prove Proposition~\ref{prop:layer}. That a random union of cycles has few cycles is known in great generality. Christoph, Dragani\'c, Gir\~ao, Hurley, Michel and M\"uyesser \cite[Theorem~1.1]{CDGHMM25} proved that a uniformly random cycle-factor of a directed $d$-regular graph on $V$ vertices has $O(V\log d/d)$ cycles on average, and their Theorem~1.2 gives an exponential tail. This is not enough here. We need the much smaller bound $1.25\,T$ with $T=Vd^{-1.12}$, which is specific to the cube, for the cycles formed with an arbitrary pairing of the holes.
+
+Let $R$ be admissible, so that $|R|\le1.25\,T$ and $\Phi(R)\le T$, and let $\cX_0$ be the family of sets $X$ counted in Proposition~\ref{prop:layercount}. Property~(i) of Proposition~\ref{prop:layer} holds for all $X\in\cX_0$ by construction: the horizontal edges at $B$ go to $A$, and $G$ contains no edge of $R$. Since $|S|\le2.5\,T$ and $Vd^{-1.3}(\log d)^C=o(T)$, \eqref{eq:layer} becomes
+\begin{equation}\label{eq:layer2}
+   \log|\cX_0|\ge V(\log d-1)-\tfrac12\bigl(|H|+|S|\bigr)\log\frac d2-(1+o(1))\,T\log d ,
+\end{equation}
+which implies~(ii) for every subfamily that contains at least half of $\cX_0$. Let $X$ be uniformly random in $\cX_0$. We show that~(iii) holds with probability $1-o(1)$. The first part of~(iii) bounds the number of cycles. The second part requires two properties of the chosen edges: room, which is Lemma~\ref{lem:room}, and~\eqref{eq:admissible}, which we shall prove for \emph{every} choice of one edge in each cycle.
+
+\subsection{The probability of a collection of cycles}
+We go back to the description in which the paths through $B$ are not contracted. Let $\pi$ be the partial matching on $H\cup S$ formed by the partial pairing of $H$ and by $R$. A \emph{cycle} is made of edges of $X$ and of \emph{jumps} from a vertex of $H\cup S$ to its partner in $\pi$. Let $\ell$ denote its number of horizontal edges.
+
+Consider a collection of disjoint possible cycles. Let $U$ be the set of their vertices, let $\ell$ be the total number of their horizontal edges, and let $j$ be the number of their jumps. Then $|U\cap(H\cup S)|=2j$ and $|U|=\ell+j$. If all these cycles occur, the rest of $X$ is a subgraph of $Q_d-U$ that has degree one on $W=(H\cup S)\setminus U$ and degree two elsewhere. So they occur for at most $\cC(U,W)$ elements $X$ of $\cX_0$. We compare Lemma~\ref{lem:upper} with~\eqref{eq:layer2}. The main terms give
+\[
+        -|U|\log d+\tfrac12\bigl(|U\cap(H\cup S)|\bigr)\log\tfrac d2=-(\ell+j)\log d+j\log\tfrac d2\le-\ell\log d .
+\]
+For the errors, we bound $e(U\cup W)$ by $e(U)+d|S|+(|U|+|H|)\,d^{0.1}(\log d)^{20}$, using Lemma~\ref{lem:contacts} for the edges with an end in $H$. The errors that do not involve $U$ are then absorbed by $o(T\log d)$. Indeed $V\log d/d^2$, $|W|\log d/d$ and $|H|d^{0.1}(\log d)^{20}/d$ are at most $\Os(Vd^{-1.9})=o(T)$, and $d|S|/d=O(T)$. This precision is needed, because the margin in~\eqref{eq:margin1} is small. So the probability that all cycles of the collection occur is at most
+\begin{equation}\label{eq:collection}
+  \exp\left\{(1+o(1))\,T\log d+C\Bigl(\frac{(\log d)^{21}}{d^{0.9}}|U|+\frac{e(U)}d\Bigr)\right\}d^{-\ell}.
+\end{equation}
+The first term is paid once for the whole collection.
+
+We also note that there is no cycle with $\ell=1$. Its edge would join two partners. But $X$ contains no edge of $R$, and no edge with both ends in $B$.
+
+\subsection{Sums over cycles}\label{sec:weights}
+Give each possible cycle the weight $d^{-\ell}$. Here $\av$, acting on functions on $\cV$, is the transition matrix of the simple random walk on $Q_d$. Let $\Pi$ be the matrix of $\pi$: $\Pi_{vv'}=1$ if $v,v'$ are partners, and $0$ otherwise. Its operator norm is at most $1$.
+
+Traverse a cycle starting with a horizontal edge, and record after which horizontal steps there is a jump. For each of the $2^\ell$ patterns, the sum of the weights of the cycles with this pattern is at most $\tr(\av\Pi_1\av\Pi_2\cdots\av\Pi_\ell)$, where $\Pi_i\in\{I,\Pi\}$, since all matrices have nonnegative entries. We claim that
+\begin{equation}\label{eq:trace}
+   \tr(\av\Pi_1\cdots\av\Pi_\ell)\le\tr|\av|^\ell=V\,\E\,\Bigl|1-\frac{2\xi}d\Bigr|^\ell\le V\Bigl(C\sqrt{\ell/d}\Bigr)^\ell,
+   \qquad\xi\sim\mathrm{Bin}(d,\tfrac12).
+\end{equation}
+For the first inequality, let $E_s$ be the spectral projection of $|\av|$ on $(s,1]$, and let $\operatorname{sgn}(\av)$ be the sign of $\av$. Then $\av=\int_0^1\operatorname{sgn}(\av)E_s\dif s$. So the trace is the integral over $(s_1,\dots,s_\ell)\in[0,1]^\ell$ of the trace of a product of matrices of norm at most $1$, one of which is $E_{s}$ with $s=\max s_i$. The absolute value of such a trace is at most the rank of $E_{\max s_i}$, which is the number of eigenvalues $\lambda$ of $\av$ with $|\lambda|>\max s_i$. The integral of this number is $\sum_\lambda|\lambda|^\ell$. The equality in~\eqref{eq:trace} holds because the eigenvalues of $\av$ are $1-2k/d$ with multiplicity $\binom dk$. The last inequality follows from $\PP(|1-2\xi/d|\ge x)\le2\e^{-dx^2/2}$.
+
+\emph{Lengths $2$ and $3$.} A cycle with $\ell\le3$ contains a jump, because $Q_d$ is simple and bipartite. Start just after a jump. There are at most $|H|+|S|$ starting points and $2^\ell$ patterns, and the last horizontal step must go to the partner of the starting point. So the total weight is $O((|H|+|S|)/d)=\Os(V/d^2)$.
+
+\emph{Lengths $4\le\ell\le\gamma d$.} Let $\gamma>0$ be a small absolute constant. For a collection of disjoint cycles, $|U|\le2\ell$ and $e(U)\le d|U|/2$. So the second term in the exponent of~\eqref{eq:collection} is at most $C'\ell$, and we can include it by giving each cycle the weight $(\e^{C'}/d)^\ell$. Summing~\eqref{eq:trace} over the patterns, the total weight of the cycles of length $\ell$ is at most $V(C''\sqrt{\ell/d})^\ell$. If $\gamma$ is small, this decreases at least geometrically up to $\ell=\gamma d$. Let $K_0=10^4$. We call cycles with $2\le\ell\le K_0$ \emph{short} and cycles with $K_0<\ell\le\gamma d$ \emph{intermediate}. With the weights $(\e^{C'}/d)^\ell$, the sums are
+\begin{equation}\label{eq:weights}
+      \Sigma_{\mathrm{short}}=\Os(V/d^2),\qquad\Sigma_{\mathrm{inter}}\le Vd^{-K_0/2}=Vd^{-5000}.
+\end{equation}
+
+\emph{Marked short cycles.} Mark one horizontal edge in each short cycle. This multiplies the sum by at most $K_0$. If the marked edge must belong to a given set $\mathcal P$ of edges, then the sum of the weights is at most
+\begin{equation}\label{eq:predict}
+                          C\,|\mathcal P|/d^2 .
+\end{equation}
+Indeed, start with the marked edge, in one of its two directions; it has weight $1/d$. There is at least one other horizontal step, and the last one must go to a prescribed vertex, which gives another factor $1/d$.
+
+\subsection{The number of cycles}\label{sec:number}
+The sum of the weights of the sets of $t$ disjoint cycles in a given class is at most the $t$-th power of the sum over the class, divided by $t!$.
+
+\emph{Short cycles.} Let $t=\lceil1.18\,T\rceil$. By~\eqref{eq:collection} and~\eqref{eq:weights}, the probability that there are $t$ short cycles is at most
+\[
+   \e^{(1+o(1))T\log d}\Bigl(\frac{\e\,\Sigma_{\mathrm{short}}}t\Bigr)^t
+   =\e^{(1+o(1))T\log d}\,\bigl(d^{-0.88+o(1)}\bigr)^t,
+\]
+since $V/d^2=Td^{-0.88}$. The exponent, in units of $T\log d$, is
+\begin{equation}\label{eq:margin1}
+       1-1.18\cdot0.88+o(1)=-0.0384+o(1)<0 .
+\end{equation}
+So this probability tends to zero. This is the tightest margin in the proof. The first $1$ in~\eqref{eq:margin1} comes from $\Phi(R)\log d\le T\log d$.
+
+\emph{Intermediate cycles.} For $t=\lceil0.001\,T\rceil$ the same computation gives the exponent $1-0.001\cdot(5000-1.12)+o(1)<0$.
+
+\emph{Long cycles.} Now let $\ell>\gamma d$. Since $X$ has at most $V$ edges, at most $Vd^{-1.15}$ cycles have $\ell>d^{1.15}$. At most $(|H|+|S|)d^{-1/4}=\Os(Vd^{-1.12-1/4}+Vd^{-5/4})$ cycles have more than $d^{1/4}$ jumps. Both numbers are $o(T)$. It remains to consider the cycles with $\gamma d<\ell\le d^{1.15}$ and at most $d^{1/4}$ jumps. For such $\ell$,
+\[
+    \E|1-2\xi/d|^\ell\le\PP\bigl(\xi\notin[\tfrac d4,\tfrac{3d}4]\bigr)+2^{-\ell}\le\e^{-c_1d},
+\]
+and there are only $\e^{o(d)}$ patterns. By~\eqref{eq:trace}, the sum of the weights $d^{-\ell}$ of these cycles is at most $V\e^{-c_2d}$.
+
+Suppose that there are at least $t_0=\lceil Vd^{-1.15}\rceil$ of them, and select $t_0$. We claim that there are $t_1=\lfloor t_0d^{-1/4}\rfloor$ among them whose union $U$ satisfies
+\begin{equation}\label{eq:thin}
+              e(U)\le C\,t_1\bigl(d^{1.15}\log d+d^{1.9}\bigr).
+\end{equation}
+A set of $s$ vertices of a cube spans at most $\frac s2\log_2s$ edges. (Induction on the dimension: if the two faces contain $s_0\le s_1$ of the vertices, there are at most $s_0$ edges between them, and $\frac{s_0}2\log_2s_0+\frac{s_1}2\log_2s_1+s_0\le\frac{s}2\log_2s$, because $\hh(x)\ge2x\log2$ for $x\le\frac12$.) Each cycle has at most $2d^{1.15}$ vertices, so the edges inside its vertex set are controlled by the first term. For the edges between different cycles, take a uniformly random subset of $t_1$ of the $t_0$ cycles. Given that a cycle is taken, each other one is taken with probability at most $d^{-1/4}$. The vertices of one cycle have at most $2d^{2.15}$ edges. So the expected number of edges between different cycles of the subset is at most $2t_1d^{1.9}$, and~\eqref{eq:thin} follows.
+
+For such a subset, $e(U)/d=o(dt_1)$ and $|U|d^{-0.9}(\log d)^{21}=o(dt_1)$. Moreover $dt_1$ has order $Vd^{-0.4}$, which is much larger than $T\log d$. So the exponent in~\eqref{eq:collection} is $o(dt_1)$. The probability that such a subset exists is at most
+\[
+      \e^{o(dt_1)}\,\frac{(V\e^{-c_2d})^{t_1}}{t_1!}\le\e^{o(dt_1)}\Bigl(\frac{\e V}{t_1}\Bigr)^{t_1}\e^{-c_2dt_1}=o(1),
+\]
+because $V/t_1$ is a power of $d$.
+
+Altogether, with probability $1-o(1)$,
+\begin{equation}\label{eq:numbers}
+   \text{there are at most $1.18\,T$ short cycles and at most $0.002\,T$ other cycles.}
+\end{equation}
+This gives the first part of~(iii), and it shows that the number of chosen edges is at most $1.25\,T$.
+
+\subsection{The openings are not concentrated}\label{sec:concentration}
+Let $R'$ be a set that contains one edge of $X$ in each cycle. It remains to show that with probability $1-o(1)$ we have $\Phi(R')\le T$ for all choices of $R'$. The bound~\eqref{eq:numbers} alone would only give $\Phi(R')\le(1.182+o(1))T$, and this constant would grow from layer to layer.
+
+Adding one edge to a set changes $\nu_e$ by one for $d$ edges $e$. Since the derivative of $x\log(1+x)$ is at most $\log(1+x)+1$, this increases $\Phi$ by at most
+\[
+            \frac{\log(1+d)+1}{\log d}=1+o(1).
+\]
+Suppose that~\eqref{eq:numbers} holds and that $\Phi(R')>T$. Let $\Theta\subset R'$ be the set of the chosen edges on short cycles, and let $t=|\Theta|$. Then
+\begin{equation}\label{eq:bad}
+              \Phi(\Theta)\ge0.997\,T,\qquad0.99\,T\le t\le1.18\,T .
+\end{equation}
+The idea is that a set $\Theta$ with this property is predictable: a small sample $\Theta_0$ of its elements determines a small set $\mathcal P(\Theta_0)$ that contains many of the others, and we can use~\eqref{eq:predict}.
+
+\emph{Many edges near heavy edges.} We say that an edge $f$ is \emph{heavy} if $\nu_f(\Theta)\ge d^{0.7}$. Let $\chi=d^{-1}\sum_{f\text{ heavy}}\nu_f(\Theta)$. Since $\sum_f\nu_f(\Theta)=dt$, we have
+\[
+          0.997\,T\le\Phi(\Theta)\le(0.7+o(1))(t-\chi)+(1+o(1))\chi .
+\]
+With $t\le1.18\,T$ this gives $\chi\ge0.55\,T$. For $e\in\Theta$, let $\rho_e$ be the proportion of the directions $j$ for which $e^j$ is heavy. Then $\sum_{e\in\Theta}\rho_e=\chi$. So at least $0.45\,T$ elements $e$ of $\Theta$ have $\rho_e\ge0.1$. Otherwise $\chi<0.9\cdot0.45\,T+0.1\,t\le0.523\,T$.
+
+\emph{Prediction.} For $\Theta_0\subset\Theta$ put
+\begin{align*}
+ \mathcal B(\Theta_0)&=\{f:f^j\in\Theta_0\text{ for some direction }j\},\\
+ \mathcal P(\Theta_0)&=\{e:e^j\in\mathcal B(\Theta_0)\text{ for at least }0.05\,d\text{ directions }j\}.
+\end{align*}
+Let $t_*=\lceil Td^{-0.6}\rceil$. We claim that there is a set $\Theta_0$ of size $t_*$ such that $\mathcal P(\Theta_0)$ contains at least $0.43\,T$ elements of $\Theta\setminus\Theta_0$. Take $\Theta_0$ uniformly at random among the subsets of $\Theta$ of size $t_*$. For a heavy edge $f$, at least $d^{0.7}$ of the edges $f^j$ are in $\Theta$. The probability that none of them is in $\Theta_0$ is at most
+\[
+     \Bigl(1-\frac{d^{0.7}}t\Bigr)^{t_*}\le\exp\Bigl(-\frac{d^{0.7}\,t_*}t\Bigr)\le\exp\Bigl(-\frac{d^{0.1}}{1.18}\Bigr)=o(1).
+\]
+So the expected number of pairs $(e,j)$ with $e\in\Theta$ and $e^j$ heavy but not in $\mathcal B(\Theta_0)$ is $o(dt)$. Fix $\Theta_0$ for which this number is $o(dt)$. An element $e$ with $\rho_e\ge0.1$ that is not in $\mathcal P(\Theta_0)$ belongs to at least $0.05\,d$ of these pairs. Hence all but $o(t)$ of the $0.45\,T$ elements above belong to $\mathcal P(\Theta_0)$. Since $t_*=o(T)$, the claim follows. Moreover, double counting gives
+\begin{equation}\label{eq:small}
+     |\mathcal P(\Theta_0)|\le20\,|\mathcal B(\Theta_0)|\le20\,d\,t_*\le40\,T\,d^{0.4}.
+\end{equation}
+
+\emph{Union bound.} Fix $t$ as in~\eqref{eq:bad}. We bound the sum of the probabilities~\eqref{eq:collection} over all sets of $t$ marked short cycles whose marks $\Theta$ have the property just proved. Choose first the $t_*$ marked cycles with marks $\Theta_0$, then $\lceil0.43\,T\rceil$ marked cycles with marks in $\mathcal P(\Theta_0)$, and then the others. As in Section~\ref{sec:number}, the sum over the sets of $s$ cycles of a class is at most $(\e\Sigma/s)^s$, where $\Sigma$ is the sum over the class. For the first group, $\Sigma/t_*=\Os(V/d^2)/(Td^{-0.6})=d^{-0.28+o(1)}$, so this factor is at most $1$. For the second group, \eqref{eq:predict} and~\eqref{eq:small} give $\Sigma=O(Td^{-1.6})$, and the factor is $(d^{-1.6+o(1)})^{0.43\,T}$. The third group has at least $(0.56-o(1))\,T$ cycles, and its factor is at most $(d^{-0.88+o(1)})^{(0.56-o(1))T}$, as in~\eqref{eq:margin1}. In units of $T\log d$, the exponent of the resulting bound is at most
+\begin{equation}\label{eq:margin2}
+      1-1.6\cdot0.43-0.88\cdot0.56+o(1)=-0.1808+o(1)<0 .
+\end{equation}
+There are at most $V$ values of $t$, so the total probability is $o(1)$. Since the sum runs over all possible marks, this proves $\Phi(R')\le T$ for every choice of $R'$, with probability $1-o(1)$.
+
+\subsection{End of the proof of Proposition~\ref{prop:layer}}
+Let $\cX$ be the set of the $X\in\cX_0$ for which~\eqref{eq:numbers} holds and $\Phi(R')\le T$ for every choice of $R'$. For large $d$ it contains at least half of $\cX_0$, so (i) and (ii) hold. For $X\in\cX$, Lemma~\ref{lem:room} gives one ordinary edge in each cycle such that the set $S'$ of the ends has room. Ordinary edges have both ends outside $B$, so $S'\cap B=\varnothing$. The chosen edges lie on disjoint cycles, so they form a matching $R'$, and it satisfies~\eqref{eq:admissible}. Thus $R'$ is admissible, and (iii) holds. All estimates also hold if $B=H=\varnothing$; then $A=\varnothing$ and $P_A=0$. \qed

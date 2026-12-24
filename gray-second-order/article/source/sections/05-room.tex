@@ -1,0 +1,84 @@
+\section{Saturating \texorpdfstring{$B$}{B}, and room for the openings}\label{sec:room}
+
+In this section and the next three we consider one layer, with its holes $H$, an incoming matching $R$, and a partial pairing of $H$. We put $S=V(R)$. In Sections~\ref{sec:room} and~\ref{sec:completion} we use only that $S$ has room and is disjoint from $B$; the bounds~\eqref{eq:admissible} are not needed before Section~\ref{sec:cycles}.
+
+\subsection{The horizontal edges at $B$}
+A vertex $v\in B$ needs $k_v=2-\ind_H(v)$ horizontal edges in this layer. We choose these edges first. They go to distinct vertices outside $B\cup S$, which are also distinct for different $v\in B$. Let $A$ be the set of these other ends, and let $P_A$ be the set of chosen edges, also regarded as an indicator field. Then
+\begin{equation}\label{eq:A}
+ |A|=2|B|-|H|,\qquad\bd(P_A+P_H)=\ind_A+2\cdot\ind_B .
+\end{equation}
+
+\begin{lemma}\label{lem:A}
+The edges at $B$ can be chosen in at least
+\[
+ \exp\left\{|A|\log d-(|B|-|H|)\log2-\Os\bigl(Vd^{-1.8}+|S|d^{-0.9}\bigr)\right\}
+\]
+ways such that
+\begin{equation}\label{eq:Agood}
+ \max_v|N(v)\cap A|=\Os(d^{0.2}),\qquad M(\av P_A)=\Os(d^{-0.8}),\qquad\max_e|(\av^3P_A)_e|=\Os(d^{-1.8}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Give $k_v$ labelled slots to each $v\in B$, and let each slot choose, uniformly and independently, one of the $k^*_v$ neighbors of $v$ outside $B\cup S$. Since $S$ has room, $k^*_v\ge\alpha d-d^{0.1}(\log d)^{20}\ge\alpha d/2$. The number of all choices is $\prod_v(k^*_v)^{k_v}$. Its logarithm differs from $|A|\log d$ by
+\[
+ \sum_{v\in B}k_v\log\frac d{k^*_v}\le\frac4{\alpha d}\sum_{v\in B}|N(v)\cap(B\cup S)|=\Os\bigl(Vd^{-1.8}+|S|d^{-0.9}\bigr).
+\]
+Here we used the first property in Lemma~\ref{lem:contacts}, counting the edges between $B$ and $S$ from the side of $S$.
+
+We need the probability that the slots choose distinct ends and satisfy two more conditions. Let $\Delta=d^{0.2}(\log d)^{100}$. We require that
+\begin{itemize}
+\item[(a)] for every vertex $x$, at most $\Delta$ slots choose an end in $N(x)$;
+\item[(b)] for every edge $e$, at most $\Delta$ slots choose one of the edges $e^{jk}$, $1\le j<k\le d$.
+\end{itemize}
+
+\emph{Collisions.} Two given slots choose the same end with some probability; let the parameter $x_i$ of this event, in the local lemma, be twice this probability. For a given slot and a given end, at most $2d^{0.1}(\log d)^{20}$ other slots can choose this end, each with probability at most $2/(\alpha d)$. So the parameters of the collisions that involve a given slot have sum $\Os(d^{-0.9})$.
+
+\emph{Condition} (a). The slots that can choose an end in $N(x)$ belong to vertices with a neighbor in $N(x)$, and there are at most $2d^{1.1}(\log d)^{20}$ of them. The at most two slots at $x$ itself always count. Any other vertex has at most two common neighbors with $x$, so each other slot counts with probability at most $4/(\alpha d)$. The expected number is $\Os(d^{0.1})$, and (a) fails with probability at most $\exp(-\Delta/2)$.
+
+\emph{Condition} (b). Let $e=xy$. A slot at $v$ can choose an edge $e^{jk}$ only if $v$ is at distance two from $x$ or from $y$. By parity only one of these cases occurs, and then $j,k$ and the edge are determined by $v$. There are at most $4d^{1.1}(\log d)^{20}$ such slots, and each of them succeeds with probability at most $2/(\alpha d)$. So (b) fails with probability at most $\exp(-\Delta/2)$.
+
+\emph{Local lemma.} Give the parameter $\exp(-\Delta/4)$ to the failures of (a) and (b). All numbers of dependencies are polynomial in $d$. The sum of the parameters of the collisions that share a slot with a given condition is at most $\Os(d^{1.1})\cdot\Os(d^{-0.9})$. More precisely, it is $O(d^{0.2}(\log d)^{40})=o(\Delta)$. The sum of the parameters of all events that share a slot with a given collision is $o(1)$. Since $1-x\ge\e^{-2x}$ for $0\le x\le\frac12$, the hypotheses of the local lemma hold. The sum of all parameters is $\Os(|A|d^{-0.9})=\Os(Vd^{-1.8})$, so all conditions hold with probability at least $\exp(-\Os(Vd^{-1.8}))$. Forgetting the order of the two slots at each vertex of $B\setminus H$ divides the number of choices by $2^{|B|-|H|}$. This proves the lower bound for the number of choices.
+
+\emph{The norms.} The first bound in~\eqref{eq:Agood} is (a). For the second, the sum of $|\av P_A|$ over the edges at $v$ is at most $\frac1d(|N(v)\cap A|+2|N(v)\cap B|)$. For the third, (b) gives
+\[
+     (\av^2P_A)_e=\frac1dP_A(e)+\frac2{d^2}\sum_{j<k}P_A(e^{jk})\le\frac1dP_A(e)+\frac{2\Delta}{d^2}.
+\]
+Every edge of $P_A$ has an end in $B$. So $e^j\in P_A$ for only $\Os(d^{0.1})$ values of $j$, and a third averaging gives $(\av^3P_A)_e\le\Os(d^{0.1})\,d^{-2}+2\Delta/d^2=\Os(d^{-1.8})$.
+\end{proof}
+
+From now on $P_A$ is fixed, and satisfies~\eqref{eq:Agood}.
+
+\subsection{Ordinary edges and extra edges}\label{sec:extra}
+It remains to choose the horizontal edges in $Q_d-B$; we call them \emph{ordinary}. They must form a subgraph of degrees
+\begin{equation}\label{eq:deg}
+      2-g_v,\qquad g_v:=\ind_A(v)+\ind_S(v)\in\{0,1\}\qquad(v\in\cV\setminus B).
+\end{equation}
+
+The rest of the structure is represented by \emph{extra edges}. Contract the paths through $B$: a vertex of $B\setminus H$ joins its two neighbors in $A$, and two paired holes join their neighbors in $A$. This gives a partial matching on $A$. (The neighbor of an unpaired hole stays unpaired.) The edges of this matching and the edges of $R$ are the extra edges. Together they form a matching on $A\cup S$. The cycles in Proposition~\ref{prop:layer} correspond to the cycles formed by ordinary and extra edges.
+
+To avoid a particular obstruction, we forbid some ordinary edges. For every extra edge $xy$ on $A$ and every common neighbor $z\notin B$ of $x$ and $y$ in $Q_d$, we forbid $xz$ and $yz$. Let $\cF$ be the set of these edges. Since two vertices of $Q_d$ have at most two common neighbors,
+\begin{equation}\label{eq:F-set}
+ |\cF|\le2|A|,\qquad\max_v\deg_\cF(v)\le2+\max_v|N(v)\cap A|=\Os(d^{0.2}),
+\end{equation}
+and every edge of $\cF$ has an end in $A$. We also forbid the edges of $R$. The ordinary edges are thus chosen in
+\begin{equation}\label{eq:G}
+             G=(Q_d-B)-\cF-R .
+\end{equation}
+
+\begin{lemma}\label{lem:room}
+Let $X_0$ be a subgraph of $G$ with the degrees~\eqref{eq:deg}. One can choose one ordinary edge in each cycle formed by $X_0$ and the extra edges, so that the set $S'$ of all ends of the chosen edges has room.
+\end{lemma}
+\begin{proof}
+\emph{Short cycles.} The extra edges form a matching, so every cycle contains an ordinary edge. If it contains only one, then this edge has the same ends as an extra edge; this extra edge is not in $R$, and so both ends are in $A$. If a cycle contains exactly two ordinary edges, then it has two extra edges and is an alternating cycle of length four. Otherwise it would be a triangle $x,z,y$ with one extra edge $xy$. If $xy$ is on $A$, this contradicts the choice of $\cF$. If $xy\in R$, it contradicts the fact that $Q_d$ is bipartite.
+
+\emph{Random choice.} Choose one ordinary edge in each cycle, independently: uniformly among three fixed ones if there are at least three, and uniformly among all of them otherwise. A vertex is on at most two ordinary edges, and on only one in an alternating cycle of length four. So each vertex outside $A\cup B$ avoids $S'$ with probability at least $\frac13$. Its status depends on the choice in one cycle only, and each choice affects at most six vertices.
+
+\emph{One edge.} Fix an oriented edge $uv$. Consider the five vertices of Definition~\ref{def:admissible}. We discard some of the $d^3-O(d^2)$ triples $(j,k,l)$. First, those for which one of the five vertices is in $A\cup B$. If we fix all but one of the indices on which this vertex depends, then the last index has $\Os(d^{0.2})$ values. So we discard $\Os(d^{2.2})$ triples. Second, we discard the triples for which two of the five vertices depend on the same cycle. The five vertices depend on different sets of indices, so for any two of them, one depends on an index that the other does not use. Fixing the two other indices leaves at most six values for this one. This discards $O(d^2)$ triples. For each remaining triple the five vertices avoid $S'$ with probability at least $3^{-5}$. So the expected number of remaining triples that avoid $S'$ is at least $d^3/(2\cdot3^5)>2\alpha d^3$.
+
+A given vertex appears in $O(d^2)$ triples. So changing the choice in one cycle changes the number of these triples by $O(d^2)$, while the sum of these changes over all cycles is $O(d^3)$. The sum of their squares is thus $O(d^5)$. By McDiarmid's inequality~\cite{McD89}, fewer than $\alpha d^3$ of the remaining triples avoid $S'$ with probability at most $\exp(-cd)$, where $c>0$ is an absolute constant.
+
+\emph{All edges.} This event depends on the choices in at most $5d^3$ cycles. Each choice affects at most six vertices, and each vertex matters for at most $O(d^4)$ oriented edges $uv$. So the numbers of dependencies are polynomial in $d$, and the local lemma shows that with positive probability $S'$ has room.
+\end{proof}
+
+The cycles in this proof can be very long, and the vertices controlled by one choice can be far apart. This is allowed, because the local lemma only uses the numbers of dependencies.

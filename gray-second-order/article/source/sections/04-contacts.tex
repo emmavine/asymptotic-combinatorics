@@ -1,0 +1,98 @@
+\section{The contacts}\label{sec:contacts}
+
+\subsection{Notation for fields}
+For a vertex $v$ of $Q_d$, let $v^j$ be the vertex obtained by flipping coordinate $j$; several superscripts mean several flips. The same notation applies to the two ends of an edge. Let $\av$ be the operator that averages over the $d$ translations by one bit, for functions of vertices and for functions of edges:
+\[
+      (\av f)_v=\frac1d\sum_{j=1}^df(v^j),\qquad(\av x)_e=\frac1d\sum_{j=1}^dx(e^j).
+\]
+It commutes with $\bd$. For a real field $x$ on the edges put
+\[
+     M(x)=\max_v\sum_{e\ni v}|x_e|,\qquad\|x\|_2^2=\sum_e|x_e|^2 .
+\]
+Clearly $M(\av x)\le M(x)$. We write $\ind_U$ for the indicator of a set $U$ of vertices, and $N(v)$ for the set of neighbors of $v$.
+
+We use the \emph{local lemma} several times, in the following form \cite[Chapter~5]{AS08}. Let $(E_i)$ be finitely many events, each depending on some of a family of independent random variables. Write $i\sim j$ if $i\ne j$ and $E_i,E_j$ share a variable. If there are numbers $0\le x_i<1$ with $\PP(E_i)\le x_i\prod_{j\sim i}(1-x_j)$ for all $i$, then with probability at least $\prod_i(1-x_i)$ none of the events occurs. We say that a probability is \emph{negligible} if it is smaller than every power of $1/d$ for large $d$.
+
+\subsection{Choice of the contacts}
+Let $m$ be the number of edges of $Q_b$ with both ends ordinary. Since $Q_b$ has $Lb/2$ edges and at most $4b$ of them touch the four final layers,
+\begin{equation}\label{eq:m}
+                    \tfrac12Lb-4b\le m\le\tfrac12Lb .
+\end{equation}
+Let
+\[
+ \kappa=\bigl\lceil\log_2\bigl(d^{1.1}(\log d)^3\bigr)\bigr\rceil,\qquad K=2^\kappa,\qquad
+ r=\lfloor K/d\rfloor,\qquad p=2r/K .
+\]
+Thus $\frac2d(1-\frac dK)\le p\le\frac2d$. The first $\kappa$ coordinates are called \emph{core coordinates}. They partition $Q_d$ into $V/K$ subcubes of $K$ vertices, the \emph{core subcubes}.
+
+For each of the $m$ pairs of adjacent ordinary layers we choose, in every core subcube, $r$ positions of each parity. All chosen positions are distinct, also for different pairs of layers. So each pair of layers receives $pV$ contacts, $|B|=mpV=\Os(Vd^{-0.9})$, and $|H|\le bpV=\Os(V/d)$ for each layer.
+
+\begin{lemma}\label{lem:contacts}
+There are at least
+\begin{equation}\label{eq:choices}
+ \exp\left\{mpV\left(\log\frac1p+1-O\Bigl(\frac{\log d}r+\frac md\Bigr)\right)\right\}
+\end{equation}
+choices of the contacts with the following two properties.
+\begin{enumerate}
+\item Every vertex has at most $d^{0.1}(\log d)^{20}$ neighbors in $B$.
+\item For every ordinary layer, with holes $H$, there is a real field $P_H$ on the edges of $Q_d$ such that
+\begin{equation}\label{eq:PH}
+ \bd P_H=\ind_H,\qquad M(\av P_H)=\Os(d^{-0.9}),\qquad\max_e|(\av^3P_H)_e|=\Os(d^{-1.5}).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+The field $P_H$ will be used in Section~\ref{sec:completion}. It distributes the holes over the edges in such a way that, after three averagings, almost nothing of their position remains. The entries of $P_H$ have both signs.
+
+\begin{proof}
+\emph{The number of choices.} In one core subcube there are $\bigl((K/2)!/((K/2-mr)!\,r!^m)\bigr)^2$ choices. By Stirling's formula the logarithm of this number is
+\[
+     2mr\Bigl(\log\frac K{2r}+1-O\Bigl(\frac{mr}K+\frac{\log d}r\Bigr)\Bigr).
+\]
+Since $K/(2r)=1/p$, $mr/K=O(m/d)$ and $2mr\cdot V/K=mpV$, the total number of choices has the form~\eqref{eq:choices}. The error term leaves room for a further factor $\exp(-V/d^{10})$. It is therefore enough to show that a uniformly random choice has the two properties with probability at least $\exp(-V/d^{10})$.
+
+\emph{Two local conditions.} Choose the contacts at random. The choices in different core subcubes are independent. For a given layer, every position belongs to $H$ with probability exactly $\eta=|H|/V\le bp\le2b/d$, and it belongs to $B$ with probability $mp$. We claim that for each fixed vertex $v$, outside an event of negligible probability,
+\begin{align}
+  &|N(v)\cap B|\le d^{0.1}(\log d)^{20},\label{eq:visits}\\
+  &\Bigl|\#\{(j,k):\kappa<j<k\le d,\ v^{jk}\in H\}-\tbinom{d-\kappa}2\eta\Bigr|\le d^{0.5}(\log d)^{20}.\label{eq:twoshift}
+\end{align}
+For~\eqref{eq:visits}, the core subcube of $v$ contains $\kappa$ neighbors of $v$. The other neighbors lie in distinct core subcubes, so their contributions are independent, and the sum of the means is at most $dmp\le2m=\Os(d^{0.1})$; more precisely it is at most $d^{0.1}(\log d)^5$. For independent variables $0\le Y_i\le1$ we have $\PP(\sum Y_i\ge y)\le\exp(2\sum\E Y_i-y)$, and this gives the claim. For~\eqref{eq:twoshift}, the vertices $v^{jk}$ with $\kappa<j<k$ also lie in distinct core subcubes. So the number in~\eqref{eq:twoshift} is a sum of independent indicators with mean $\binom{d-\kappa}2\eta$ and variance at most $d^2\eta\le2bd$. The claim follows from Bernstein's inequality \cite[Section~2.8]{BLM13}.
+
+Consider the events that~\eqref{eq:visits} fails for some vertex, or~\eqref{eq:twoshift} for some vertex and some layer. There are at most $Vd^3$ of them, each of negligible probability. Each depends on the choices in the core subcubes at distance at most two from a given one, so an event shares variables with at most $d^{10}$ others. The local lemma with all $x_i=d^{-16}$ shows that no such event occurs with probability at least $(1-d^{-16})^{Vd^3}\ge\exp(-V/d^{10})$. From now on we assume that~\eqref{eq:visits} and~\eqref{eq:twoshift} always hold. This is property~(i).
+
+\emph{An explicit field.} For a function $f$ on $\cV$ put $f_1=f$ and, for $1\le i\le\kappa$,
+\[
+        f_{i+1}(v)=\tfrac12\bigl(f_i(v)-f_i(v^i)\bigr).
+\]
+Define a field $\mathsf Lf$ on the edges by
+\[
+     (\mathsf Lf)_{\{v,v^i\}}=\tfrac12\bigl(f_i(v)+f_i(v^i)\bigr)\quad(i\le\kappa),\qquad(\mathsf Lf)_{\{v,v^i\}}=0\quad(i>\kappa).
+\]
+Since $f_i(v)=\frac12(f_i(v)+f_i(v^i))+f_{i+1}(v)$, the incident sums telescope: $\bd(\mathsf Lf)=f_1-f_{\kappa+1}$. Moreover
+\[
+     f_{\kappa+1}(v)=\frac1K\sum_x\pm f(x),
+\]
+where $x$ runs over the core subcube of $v$, and the sign is $+$ if $x$ has the same parity as $v$. We call $f$ \emph{balanced} if in each core subcube it has the same sum over the even and over the odd vertices. For a balanced function, $f_{\kappa+1}=0$, and hence $\bd(\mathsf Lf)=f$. We also note that $|(\mathsf Lf)_e|\le\sup|f|$ for every edge $e$, and that $\mathsf L$ commutes with translations, hence with $\av$.
+
+The function $\ind_H$ is balanced, because each layer has as many even as odd contacts in each core subcube. Constants are balanced. So we can put
+\[
+         P_H=\mathsf L(\ind_H-\eta)+\frac\eta d\quad\text{on every edge},
+\]
+and we have $\bd P_H=(\ind_H-\eta)+\eta=\ind_H$.
+
+\emph{The bounds.} At most $\kappa$ edges at a vertex carry a nonzero value of $\mathsf L$. Therefore
+\[
+    M(\av P_H)\le\kappa\,\sup|\av\ind_H-\eta|+\eta=\Os(d^{-0.9}),
+\]
+since $(\av\ind_H)_v=|N(v)\cap H|/d=\Os(d^{-0.9})$ by~\eqref{eq:visits}. For two averagings we have
+\[
+   (\av^2\ind_H)_v=\frac1d\ind_H(v)+\frac2{d^2}\#\{(j,k):j<k,\ v^{jk}\in H\}.
+\]
+The pairs with $j\le\kappa$ contribute at most $\kappa\cdot d^{0.1}(\log d)^{20}$ to the last number, by~\eqref{eq:visits} at the vertices $v^j$. We use~\eqref{eq:twoshift} for the others, and we get
+\[
+   (\av^2\ind_H)_v=\frac1d\ind_H(v)+\eta+\Os(d^{-1.5}).
+\]
+A third averaging replaces the first term by $\frac1d(\av\ind_H)_v=\Os(d^{-1.9})$. So $\sup|\av^3\ind_H-\eta|=\Os(d^{-1.5})$. Since $\av^3P_H=\mathsf L(\av^3\ind_H-\eta)+\eta/d$, this proves~\eqref{eq:PH}.
+\end{proof}
+
+From now on the contacts are fixed and have the properties of Lemma~\ref{lem:contacts}.

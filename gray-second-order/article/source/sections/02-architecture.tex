@@ -1,0 +1,166 @@
+\section{Architecture of the proof}\label{sec:architecture}
+
+The upper bound in~\eqref{eq:main} is short: a Hamilton cycle is a $2$-factor, and Lemma~\ref{lem:upper} bounds the number of $2$-factors. This section describes the proof of the lower bound.
+
+\subsection{Layers}
+Throughout, $n$ is large and
+\begin{equation}\label{eq:b}
+ b=\bigl\lfloor\log_2\bigl(n^{1/10}(\log n)^3\bigr)\bigr\rfloor,\qquad d=n-b,\qquad V=2^d,\qquad L=2^b .
+\end{equation}
+We view $Q_n$ as $Q_d\sq Q_b$. It consists of $L$ \emph{layers}, which are copies of $Q_d$ indexed by the vertices of $Q_b$. Edges inside a layer are \emph{horizontal}, the others are \emph{vertical}. The elements of $\cV=V(Q_d)$ are called \emph{positions}.
+
+We order the layers along a Hamilton path of $Q_b$ whose last four vertices are the vertices of a square: traverse $Q_{b-2}$ in a Gray order, and above each of its vertices traverse the square $Q_2$ along a fixed path, alternately forwards and backwards. The last four layers are called \emph{final}, the $L-4$ others are \emph{ordinary}.
+
+\subsection{The missing entropy}
+Suppose first that we choose a union of cycles in each layer separately and then join everything at a negligible cost. A layer has about $\exp(V(\log d-1))$ choices, so the total would be $\log d-1$ per vertex. Since
+\begin{equation}\label{eq:logn}
+  \log n=\log d+\frac bd+O\Bigl(\frac{b^2}{d^2}\Bigr),
+\end{equation}
+we would lose $b/d$ per vertex, that is, at least a constant for $H_n^{1/2^n}$. This loss is due to the $b$ directions that are not used. We recover it as follows.
+
+For each pair of adjacent ordinary layers we choose in advance a set of $pV$ positions, with $p\approx2/d$, and use the vertical edges at these positions. We call them \emph{contacts}. All these sets of positions are disjoint. A set of $pV$ positions can be chosen in about $\exp\bigl(pV(\log(1/p)+1)\bigr)$ ways. On the other hand, a vertex with a contact needs only one horizontal edge instead of two, and this reduces the entropy of its layer by $\frac12\log(d/2)$. Each contact has two ends. So the balance for one pair of layers is
+\[
+      pV\Bigl(\log\frac1p+1\Bigr)-2\cdot pV\cdot\tfrac12\log\frac d2\ \approx\ pV\ \approx\ \frac{2V}d ,
+\]
+and there are about $Lb/2$ pairs. The total gain is $LVb/d$, exactly what was missing in~\eqref{eq:logn}.
+
+For an ordinary layer we write $H\subset\cV$ for the positions of its contacts, called its \emph{holes}. We write $B$ for the set of positions of all contacts between ordinary layers. Thus $H\subset B$, and $B$ is the same for all layers. The final layers have no contacts.
+
+\subsection{Openings}
+We choose the horizontal edges in the layers one after the other. In a layer with holes $H$, each hole gets one horizontal edge and the other vertices get two. Some cycles close. We open each of them: we remove one of its horizontal edges $uv$ in the present layer, and we connect its two ends to the next layer by the vertical edges at $u$ and $v$. In the next layer, the path already built from $u$ to $v$ is represented by an extra edge $uv$ (Figure~\ref{fig:opening}). The extra edges of this kind form a matching $R$ of $Q_d$. We write
+\[
+             S=V(R)
+\]
+for the set of its vertices. In the next layer, a vertex of $S$ needs only one horizontal edge. We also forbid the horizontal copies of the edges of $R$ there; otherwise a cycle could close immediately at the same place.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\definecolor{ink}{RGB}{24,76,135}
+\definecolor{chgreen}{RGB}{0,115,91}
+\foreach \x/\lab in {0/{\text{a cycle closes}},4.5/{\text{it is opened at }uv},9/{\text{next layer}}}{
+  \draw[fill=ink!4,draw=ink!40,rounded corners] (\x,0) rectangle ++(3.1,1.28);
+  \node[ink] at (\x+1.55,-.32){$\lab$};
+  \foreach \t/\name in {.7/u,2.4/v}{
+    \fill[ink] (\x+\t,.84) circle(1.7pt);
+    \node[above left=-1pt] at (\x+\t,.84){$\name$};
+  }
+}
+\foreach \x in {0,4.5}{
+\draw[ink,very thick] (\x+.7,.84) .. controls (\x-.2,-.04) and (\x+3.3,-.04) .. (\x+2.4,.84);
+}
+\draw[chgreen,very thick] (.7,.84)--(2.4,.84);
+\draw[ink,dashed] (5.2,.84)--(6.9,.84);
+\foreach \x in {5.2,6.9}{
+\draw[chgreen,very thick,-{Latex[length=2mm]}] (\x,.84) -- ++(.54,1.04);}
+\draw[chgreen,very thick] (9.7,.84)--(11.4,.84);
+\draw[ink,thick] (9.7,.84) -- (9.27,.47) (11.4,.84)--(11.81,.38);
+\node[chgreen] at (10.55,.47){$uv\in R$};
+\draw[-{Latex[length=2mm]},thick] (3.45,.64)--(4.14,.64);
+\draw[-{Latex[length=2mm]},thick] (7.95,.64)--(8.64,.64);
+\end{tikzpicture}
+\caption{Opening a cycle. The path from $u$ to $v$ can be arbitrarily long and can visit many earlier layers. In the next layer it is represented by one extra edge.}
+\label{fig:opening}
+\end{figure}
+
+The paths that end at two holes of the present layer are represented in the same way, by a partial pairing of $H$. This pairing depends on all the earlier choices. It does not follow the edges of the cube, and we know nothing about it. All our estimates are therefore uniform over all partial pairings of $H$.
+
+\subsection{What must be controlled}
+Put
+\begin{equation}\label{eq:T}
+                        T=Vd^{-1.12}.
+\end{equation}
+All decimal exponents in this paper are exact. For a set $R$ of edges of $Q_d$ and an edge $e$, let $e^j$ be the edge obtained from $e$ by flipping coordinate $j$ at both ends; in particular $e^j=e$ if $j$ is the direction of $e$. Put
+\begin{equation}\label{eq:Phi}
+  \nu_e(R)=\#\{j\in[d]:e^j\in R\},\qquad
+  \Phi(R)=\frac1{d\log d}\sum_{e\in E(Q_d)}\nu_e(R)\log\bigl(1+\nu_e(R)\bigr).
+\end{equation}
+Here $\sum_e\nu_e(R)=d|R|$. The quantity $\Phi(R)$ is of order $|R|/\log d$ when the edges of $R$ are well spread, and is about $|R|$ when they are concentrated in bundles of parallel edges at distance two from one another. Such bundles are the worst case for the entropy.
+
+We also need a local condition. For an edge $uv$ of direction $i$ and distinct $j,k,l\in[d]\setminus\{i\}$, consider the path
+\begin{equation}\label{eq:path}
+   u,\quad u^j,\quad u^{jk},\quad u^{jkl},\quad v^{jkl},\quad v^{kl},\quad v^l,\quad v,
+\end{equation}
+where superscripts are flipped coordinates. In Section~\ref{sec:completion}, weights will be moved from $uv$ to such paths. Fix $\alpha=10^{-5}$.
+
+\begin{definition}\label{def:admissible}
+A set $S\subset\cV$ \emph{has room} if, for every edge $uv$ of $Q_d$ and each of its two orientations, there are at least $\alpha d^3$ ordered triples $(j,k,l)$ such that the five inner vertices $u^j,u^{jk},u^{jkl},v^{kl},v^l$ of~\eqref{eq:path} are outside $S$. A matching $R$ of $Q_d$ is \emph{admissible} if $S=V(R)$ has room and is disjoint from $B$, and if
+\begin{equation}\label{eq:admissible}
+     |R|\le1.25\,T,\qquad \Phi(R)\le T .
+\end{equation}
+\end{definition}
+The empty matching is admissible. If $S$ has room, then every vertex has at least $\alpha d$ neighbors outside $S$: look at the vertex $u^j$ in~\eqref{eq:path}. (The sixth inner vertex $v^{jkl}$ depends on the same indices as $u^{jkl}$. It is not needed, since every edge of the path has one of the five others as an end.)
+
+The main step of the proof is the following statement. The contacts, that is, the sets $B$ and $H$, are those provided by Lemma~\ref{lem:contacts}.
+
+\begin{proposition}[one layer]\label{prop:layer}
+Let $d$ be large. Consider an ordinary layer with holes $H$, an admissible matching $R$ with $S=V(R)$, and a partial pairing of $H$. There is a family $\cX$ of sets of horizontal edges with the following properties.
+\begin{enumerate}
+\item Every $X\in\cX$ has degree one at the vertices of $H\cup S$ and degree two at the others. It contains no edge of $R$ and no edge with both ends in $B$.
+\item $\displaystyle \log|\cX|\ge V(\log d-1)-\tfrac12|H|\log\frac d2-O(T\log d).$
+\item For every $X\in\cX$, the union of $X$, of $R$ and of the partial pairing of $H$ contains at most $1.25\,T$ cycles. One can choose in each of them an edge of $X$ with both ends outside $B$, so that the chosen edges form an admissible matching.
+\end{enumerate}
+The same holds with $B=H=\varnothing$. The implicit constant does not depend on the layer, on $R$ or on the pairing.
+\end{proposition}
+
+The constants in Definition~\ref{def:admissible} are the same before and after the step. So the proposition can be applied $L-3$ times without any accumulation of errors.
+
+\subsection{Plan}
+\begin{itemize}
+\item Section~\ref{sec:counting} contains the counting tools: perfect matchings of the cube, an upper bound for subgraphs with prescribed degrees that is sensitive to deleted vertices, and a lower bound of the type of van der Waerden's.
+\item Section~\ref{sec:contacts} chooses the contacts.
+\item Sections~\ref{sec:room} to~\ref{sec:cycles} prove Proposition~\ref{prop:layer}. First we saturate the positions of $B$, and we show that the openings can always be chosen with room (Section~\ref{sec:room}). Then we construct a fractional solution of the remaining degree problem (Section~\ref{sec:completion}). Its entropy gives a lower bound for the number of choices (Section~\ref{sec:entropy}). Finally, comparing this lower bound with the upper bound of Section~\ref{sec:counting} shows that few cycles close and that their openings are not concentrated (Section~\ref{sec:cycles}).
+\item Section~\ref{sec:joining} joins the four final layers, and Section~\ref{sec:proof} assembles the proof. Section~\ref{sec:formal} describes the formal verification.
+\end{itemize}
+
+\subsection{Parameters, errors, and the exponent \texorpdfstring{$1/10$}{1/10}}\label{sec:exponents}
+We write $\Os(f)$ for a quantity bounded by $f\,(\log d)^{C}$, where $C$ is an absolute constant. ``For large $d$'' is always understood. Tables~\ref{tab:parameters} and~\ref{tab:errors} collect the parameters and the errors.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Symbol & Size & Meaning\\
+\midrule
+$L=2^b$ & $\asymp d^{0.1}(\log d)^3$ & number of layers; $d=n-b$\\
+$m$ & $Lb/2-O(b)$ & number of pairs of adjacent ordinary layers\\
+$K=2^\kappa$ & $\asymp d^{1.1}(\log d)^3$ & size of the small subcubes used to place the contacts\\
+$r$ & $\lfloor K/d\rfloor\asymp d^{0.1}(\log d)^3$ & contacts per pair of layers, small subcube and parity\\
+$p$ & $2r/K=\frac2d(1-O(\frac1r))$ & density of the contacts of one pair of layers\\
+$|H|$ & $\Os(V/d)$ & holes of one layer\\
+$|B|$ & $mpV=\Os(Vd^{-0.9})$ & positions of all contacts\\
+$|A|$ & $2|B|-|H|$ & other ends of the horizontal edges at $B$ (Section~\ref{sec:room})\\
+$\Delta$ & $d^{0.2}(\log d)^{100}$ & bound for the number of elements of $A$ in a neighborhood\\
+$T$ & $Vd^{-1.12}$ & scale for the number of openings\\
+$|R|,\ |S|$ & $\le1.25\,T,\ \le2.5\,T$ & incoming openings, and their ends\\
+$\alpha$ & $10^{-5}$ & constant in the definition of room\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Parameters.}\label{tab:parameters}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Source of the error & Size per vertex & Where\\
+\midrule
+pairs of layers without contacts, near the final layers & $b/(Ld)=\Os(d^{-1.1})$ & \eqref{eq:m}\\
+rounding in the number of contacts & $b\log d/(dr)=\Os(d^{-1.1})$ & Lemma~\ref{lem:contacts}\\
+disjointness of the sets of contacts & $bm/d^2=\Os(d^{-1.9})$ & Lemma~\ref{lem:contacts}\\
+lists of openings, probability of closing, $\Phi(R)$ & $T\log d/V=\Os(d^{-1.12})$ & \eqref{eq:layer}, Sections~\ref{sec:cycles}, \ref{sec:proof}\\
+entropy of the fractional completion & $d\|w\|_2^2/V=\Os(d^{-1.3})$ & \eqref{eq:w}, \eqref{eq:KL}\\
+second order in~\eqref{eq:logn} & $b^2/d^2=\Os(d^{-2})$ & \eqref{eq:logn}\\
+number of perfect matchings (upper bounds) & $\log d/d^2=\Os(d^{-2})$ & Proposition~\ref{prop:pm}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Errors in $2^{-n}\log H_n$. The first two lines are the largest; with the logarithms included they are $O(d^{-1.1}/\log d)$.}\label{tab:errors}
+\end{table}
+
+The exponent $1/10$ is the exponent of $d$ in the number $L$ of layers. The contacts near the final layers are missing, and this costs $b/(Ld)\approx d^{-1.1}$ per vertex in the logarithm, hence $d^{-0.1}$ for $H_n^{1/2^n}$. The other errors are then made smaller. In particular, $T/V$ must be a little smaller than $d^{-1.1}$, which explains the exponent $1.12$. This exponent is also limited from above, by the competition in~\eqref{eq:margin1} below: if $T=Vd^{-\tau}$ and if we allow $cT$ openings, we need $c\,(2-\tau)>1$. With the constant $c=1.25$ of~\eqref{eq:admissible}, this means $\tau<1.2$. The limit $1.2$ thus comes only from our choice of the constant: as far as~\eqref{eq:margin1} is concerned, a larger $c$ allows any exponent $\tau<2$.
+
+A larger number of layers would decrease the first error, but it would increase the density of $B$, and then the loss in the completion. \emph{Heuristically} (we have only counted exponents), if $L$ is about $d^\lambda$, then the estimates of Section~\ref{sec:completion}, as they are written, lose about $d^{-1.5+2\lambda}$ per vertex. This must be smaller than $d^{-1-\lambda}$, so these estimates are too weak to go beyond $\lambda=1/6$. We have not tried to improve them.

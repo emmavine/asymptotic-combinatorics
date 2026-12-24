@@ -1,0 +1,115 @@
+\section{Fractional completion}\label{sec:completion}
+
+We keep the notation of Section~\ref{sec:room}: $S=V(R)$ has room and is disjoint from $B$, the edges $P_A$ at $B$ are fixed, and $G$ is the graph~\eqref{eq:G} of allowed ordinary edges. We need weights between $0$ and $1$ on the edges of $G$, with the incident sums $2-g_v$ prescribed in~\eqref{eq:deg}. They must be so regular that their entropy is known up to $O(T\log d)$. Recall $\nu_e(R)$ from~\eqref{eq:Phi}.
+
+\begin{proposition}\label{prop:flow}
+There are weights $y=y^0+z+w$ on the edges of $G$ such that $0\le y_e\le1-\alpha/2$ for all $e$, $(\bd y)_v=2-g_v$ for all $v\in\cV\setminus B$, and
+\begin{align}
+   y^0_{uv}&=\frac{2-g_u-g_v}d,\label{eq:y0}\\
+   0\le z_e&\le\frac{\nu_e(R)+s_e}d,\quad\text{where $s_e\in\{0,1,2\}$ is the number of ends of $e$ in $S$},\label{eq:z}\\
+   M(w)&=\Os(d^{-0.8}),\qquad\|w\|_2^2=\Os\bigl(Vd^{-2.3}+|S|d^{-1.6}\bigr).\label{eq:w}
+\end{align}
+Moreover $w_e\ge-\Os(d^{-1.5})$ for all $e$, and $w_e<0$ only if $e$ has an end outside $A\cup S$. In that case $y^0_e\ge1/d$.
+\end{proposition}
+
+Summing~\eqref{eq:z} gives
+\begin{equation}\label{eq:zsum}
+      \sum_ez_e\le|R|+|S|=3|R|.
+\end{equation}
+The rest of the section proves the proposition.
+
+\subsection{Taking \texorpdfstring{$R$}{R} into account}
+Start with the weight $(2-\ind_A(u)-\ind_A(v))/d$ on each edge $uv$ of $G$. At a vertex of $S$, one edge of $R$ is missing, and this already decreases the sum by $2/d$. We want to decrease the sum by $1$ in total. Put
+\[
+        \sigma=\frac{d-2}{d(d-1)}\le\frac1d,\qquad\text{so that}\qquad\frac2d+(d-1)\sigma=1 .
+\]
+Let $uv\in R$, and let $j$ be a direction other than that of $uv$, such that $u^j,v^j\notin A\cup B$.
+\begin{itemize}
+\item If $u^jv^j\notin R$, subtract $\sigma$ on $uu^j$ and on $vv^j$, and add $\sigma$ on $u^jv^j$.
+\item If $u^jv^j\in R$, treat the two parallel edges $uv,u^jv^j$ together, once: subtract $\sigma$ on $uu^j$ and on $vv^j$.
+\end{itemize}
+All edges that are modified belong to $G$. Indeed, they have no end in $B$. They are not in $\cF$: the ends of $uv$ are in $S$, so none of the vertices involved is in $A$. They are not in $R$, because the only edge of $R$ at $u$ is $uv$, and because of the condition in the first case.
+
+In both cases the sums at $u$ and $v$ decrease by $\sigma$ for this pair $(uv,j)$, and the sums at $u^j,v^j$ do not change on its account. (In the second case, their decrease is counted for the pair $(u^jv^j,j)$.) Let $t_{uv}$ be the number of directions $j$ that were skipped because $u^j$ or $v^j$ is in $A\cup B$. Then $t_{uv}=\Os(d^{0.2})$, and the sum at each end of $uv$ has decreased by $1-\sigma t_{uv}$ in total.
+
+Call the resulting field $y^0+z$, with $y^0$ as in~\eqref{eq:y0}. On an edge $e$, the starting weight is $y^0_e+s_e/d$. Each end of $e$ in $S$ causes at most one subtraction of $\sigma$ on $e$, so that $z_e\ge0$. The additions on $e$ come from distinct directions $j$ with $e^j\in R$, so there are at most $\nu_e(R)$ of them. This proves~\eqref{eq:z}. Moreover, let $x$ be an end of $e$. If $e\in E(G)$ and $e^j\in R$, then $j$ is not the direction of $e$, and $x^j\in S$. Since $x$ has at least $\alpha d$ neighbors outside $S$, $\nu_e(R)\le(1-\alpha)d$, and therefore
+\begin{equation}\label{eq:margin}
+       y^0_e+z_e\le1-\alpha+4/d .
+\end{equation}
+
+\subsection{The correction that remains}
+We compute the sums of $y^0+z$ at a vertex $v\notin B$. On the full cube, the weights $(2-\ind_A(u)-\ind_A(v))/d$ would have the sum $2-\ind_A(v)-(\av\ind_A)_v$. The edges to $B$, those of $\cF$, and those of $R$ are missing. So we need a field $x$ with
+\begin{equation}\label{eq:need}
+ (\bd x)_v=(\av\ind_A)_v+\frac{2-\ind_A(v)}d|N(v)\cap B|
+       +\sum_{\substack{uv\in\cF}}\frac{2-\ind_A(u)-\ind_A(v)}d-\sum_{uv\in R}\sigma t_{uv}\qquad(v\notin B),
+\end{equation}
+where the sums are over the edges at $v$. We first construct such a field on the whole cube, with $(\bd x)_v=0$ for $v\in B$.
+
+Let $P=P_A+P_H$ and $f=\ind_A+2\cdot\ind_B$, so that $\bd P=f$ by~\eqref{eq:A}. Put $f^*=\av f-\av^2f$ and
+\begin{equation}\label{eq:x0}
+     x^0_{uv}=\frac{f^*_u+f^*_v}d+(\av^3P)_{uv}.
+\end{equation}
+The incident sums of the first term are $f^*+\av f^*=\av f-\av^3f$, and those of the second term are $\av^3f$. Hence $\bd x^0=\av f$. By the neighborhood bounds, $0\le\av f=\Os(d^{-0.8})$ everywhere, so that $|f^*|=\Os(d^{-0.8})$. With~\eqref{eq:PH}, \eqref{eq:Agood} and $M(\av^3P)\le M(\av P)$ we get
+\[
+        M(x^0)=\Os(d^{-0.8}),\qquad|x^0_e|=\Os(d^{-1.5})\ \text{ for every edge }e.
+\]
+
+Now modify $x^0$ as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Edges & Change & Number of such edges at a vertex\\
+\midrule
+$uv$ with $u\in A$, $v\in B$ & $-1/d$ & $\Os(d^{0.2})$\\
+$uv$ with $u,v\in B$ & $-2/d$ & $\Os(d^{0.1})$\\
+$uv\in\cF$ & $+(2-\ind_A(u)-\ind_A(v))/d$ & $\Os(d^{0.2})$\\
+$uv\in R$ & $-\sigma t_{uv}=-\Os(d^{-0.8})$ & at most one\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $x$ be the result. At $v\in B$, the first two changes subtract $\frac1d(|N(v)\cap A|+2|N(v)\cap B|)=(\av f)_v$, so $(\bd x)_v=0$. At $v\notin B$, the first change subtracts $\ind_A(v)|N(v)\cap B|/d$ from $(\av f)_v=(\av\ind_A)_v+\frac2d|N(v)\cap B|$, and the last two changes give the last two terms of~\eqref{eq:need}. So~\eqref{eq:need} holds. The table also gives
+\begin{equation}\label{eq:x}
+       M(x)=\Os(d^{-0.8}) .
+\end{equation}
+
+\subsection{Rerouting}
+It remains to move $x$ to the edges of $G$ and to remove its large negative entries. We use the following operation. An entry $\theta$ on an edge $uv$ can be replaced by $\theta,-\theta,\theta,\dots,\theta$ on the edges of a path of odd length from $u$ to $v$, without changing the incident sums. We always take averages over many paths, so that each single edge receives little.
+
+\begin{lemma}\label{lem:offB}
+There is a field $x'$ on the edges of $Q_d-B$, with the same incident sums as $x$ on $\cV\setminus B$, such that $M(x')=\Os(d^{-0.8})$ and $|x'_e-x_e|=\Os(d^{-1.8})$ for every edge $e$ of $Q_d-B$.
+\end{lemma}
+\begin{proof}
+Keep the entries of $x$ on the edges that do not meet $B$, and let $\gamma$ be the restriction of $x$ to the edges that meet $B$. Then $(\bd\gamma)_v=0$ for $v\in B$, and all entries of $\gamma$ are at most $3/d$ in absolute value. Replace each entry $\gamma_{uv}$ by the paths $u,u^j,v^j,v$, with uniform weights over the set $\mathcal J_{uv}$ of the $j$ such that $j$ is not the direction of $uv$ and $u^j,v^j\notin B$. By Lemma~\ref{lem:contacts}, $|\mathcal J_{uv}|\ge d-\Os(d^{0.1})\ge d/2$.
+
+\emph{The edges that do not meet $B$.} Such an edge receives at most $2\cdot\frac2dM(\gamma)$ as a side $uu^j$ or $v^jv$. It receives something as an opposite edge $u^jv^j$ only if its translate $uv$ meets $B$. This happens for $\Os(d^{0.1})$ values of $j$, so this part is at most $\Os(d^{0.1})\cdot\frac2d\cdot\sup|\gamma|$. In total the edge receives $\Os(d^{-1.8})$. At a vertex outside $B$, the sum of the absolute values received is at most $5M(\gamma)$.
+
+\emph{The edges that meet $B$.} Let $\gamma'$ be the part of the new field on these edges. Only sides contribute to it, and its entries are at most $\frac2dM(\gamma)$. At $v\in B$ we have
+\[
+      \gamma'_{vv^j}=\sum_{u\sim v}\gamma_{uv}\frac{\ind\{j\in\mathcal J_{uv}\}}{|\mathcal J_{uv}|}
+      =\sum_{u\sim v}\gamma_{uv}\left(\frac{\ind\{j\in\mathcal J_{uv}\}}{|\mathcal J_{uv}|}-\frac1d\right),
+\]
+because $\sum_u\gamma_{uv}=0$. For each $u$, the sum over $j$ of the absolute value of the last bracket is $\Os(d^{-0.9})$. So $\sum_j|\gamma'_{vv^j}|\le\Os(d^{-0.9})M(\gamma)$. At a vertex outside $B$ there are $\Os(d^{0.1})$ edges to $B$, each with an entry at most $\frac2dM(\gamma)$. Altogether $M(\gamma')\le\Os(d^{-0.9})M(\gamma)\le\frac12M(\gamma)$. Moreover $(\bd\gamma')_v=0$ for $v\in B$, since the incident sums have not changed and all edges at $v$ meet $B$.
+
+So we can repeat the operation with $\gamma'$, and so on, and each time keep the part that does not meet $B$. The amounts decrease geometrically, so the process converges, and the sums of all the bounds above are of the same order as in the first round.
+\end{proof}
+
+\subsection{Forbidden edges and negative entries}
+Outside $B$, the changes in the table concern only $\cF$ and $R$. So Lemma~\ref{lem:offB} gives $|x'_e|\le3/d$ on $\cF$, $x'_e=-\sigma t_e+\Os(d^{-1.5})$ on $R$, and $x'_e=\Os(d^{-1.5})$ on the other edges.
+
+We keep the nonnegative entries on edges of $G$. All other entries, that is, those on the forbidden edges $\cF\cup R$ and all negative ones, are moved to the paths~\eqref{eq:path}. Fix an orientation of each edge $uv$. Since $S$ has room, there are at least $\alpha d^3$ triples $(j,k,l)$ for which the inner vertices of the path, except possibly $v^{jkl}$, are outside $S$. We discard those for which an inner vertex is in $A\cup B$, or for which $uu^j$ or $vv^l$ is in $\cF$. By the neighborhood bounds and~\eqref{eq:F-set}, this discards $\Os(d^{2.2})$ triples. We average uniformly over the others, of which there are at least $\alpha d^3/2$. Let $w$ be the result.
+
+\emph{The new edges are in $G$.} They do not meet $B$. Every edge of the path has an inner end other than $v^{jkl}$, and this end is outside $A\cup S$. In particular, no edge of the path is in $R$. An edge with two inner ends has no end in $A$, so it is not in $\cF$; for the first and the last edge this was required. We also see that $w_e<0$ is possible only if $e$ has an end outside $A\cup S$, and then $y^0_e\ge1/d$.
+
+\emph{The edges other than the middle one.} Suppose that we know an edge and its place in the path, which is not the middle. Its direction gives one of the indices $j,k,l$. There are at most $d^2$ choices for the two others, and they determine $u$ or $v$. The entries of $x'$ at this vertex have total absolute value at most $M(x')$. So each edge receives in these places a total absolute amount of at most
+\begin{equation}\label{eq:side}
+       C\,d^2\cdot\frac2{\alpha d^3}\cdot M(x')=\Os(d^{-1.8}).
+\end{equation}
+
+\emph{The middle edge.} As the middle edge $u^{jkl}v^{jkl}$, an edge $e$ receives at most $\frac2{\alpha d^3}$ times the sum of $|x'(e^{jkl})|$ over the triples for which this entry is moved. The entries of size $\Os(d^{-1.5})$ contribute $\Os(d^{-1.5})$. If $e^{jkl}\in\cF$, then $e^{jkl}$ has an end in $A$, and for fixed $j,k$ this leaves $\Os(d^{0.2})$ values of $l$; so $\cF$ contributes at most $\Os(d^{2.2})\cdot\frac2{\alpha d^3}\cdot\frac3d=\Os(d^{-1.8})$. There remain the terms $-\sigma t$ on $R$. The sign on the middle edge is opposite to that of the entry, so their contribution $w^R_e$ is nonnegative. It satisfies $w^R_e=\Os(d^{-0.8})$ and $\sum_ew^R_e\le\sum_{e\in R}\sigma t_e=\Os(|S|d^{-0.8})$.
+
+\emph{Conclusion.} We have found that $w=w'+w^R$ with $|w'_e|=\Os(d^{-1.5})$ and $w^R_e\ge0$. This gives the lower bound for $w_e$. At a given vertex, the middle edges receive together at most $CM(x')/\alpha$: choose $j,k,l$, and then the entries at one vertex. With~\eqref{eq:side} we get $M(w)=\Os(d^{-0.8})$, and the same for $w'$ and $w^R$. Therefore
+\[
+   \|w'\|_2^2\le\sup_e|w'_e|\cdot\sum_e|w'_e|\le\Os(d^{-1.5})\cdot V\cdot\Os(d^{-0.8}),\qquad
+   \|w^R\|_2^2\le\sup_ew^R_e\cdot\sum_ew^R_e=\Os(|S|d^{-1.6}),
+\]
+which proves~\eqref{eq:w}. The incident sums of $y=y^0+z+w$ are $2-g_v$ by~\eqref{eq:need}. By~\eqref{eq:margin}, $y_e\le1-\alpha+4/d+M(w)\le1-\alpha/2$. If $w_e<0$, then $y_e\ge y^0_e+w_e\ge1/d-\Os(d^{-1.5})>0$. This proves Proposition~\ref{prop:flow}.\qed

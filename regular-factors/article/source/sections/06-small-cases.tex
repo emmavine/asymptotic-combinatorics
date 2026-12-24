@@ -1,0 +1,40 @@
+\section{Small cases}\label{sec:small}
+
+Table~\ref{tab:small} compares the formulas with exact values, computed by the program \texttt{check.py} distributed with this paper. On the left, the ratio $R/R'$. On the right, the host is the complete tripartite graph $K_{m,m,m}$, which has $n=3m$ and $g=2m$; we denote by $r_{\det}$ and $r_{\mathrm{ps}}$ the exact number of its $d$-factors divided by the right-hand sides of~\eqref{eq:host} and~\eqref{eq:pseudo} respectively, without the $o(1)$. This host is not pseudo-random, as $\rho(G)=g/2$, and~\eqref{eq:pseudo} does not apply to it. Here $\det(Q/g)=\frac12$, so by~\eqref{eq:host} the ratio $r_{\mathrm{ps}}$ should tend to $2\e^{-5/8}\approx1.0705$ and not to~$1$.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}[t]{rlcc}
+\toprule
+$n$ & degrees & $R/R'$ & $n(1-R/R')$\\
+\midrule
+ 8 & $3,2,2$ & 0.9267 & 0.587\\
+ 9 & $4,2,2$ & 0.9356 & 0.580\\
+10 & $3,3,3$ & 0.9410 & 0.590\\
+12 & $5,3,3$ & 0.9523 & 0.573\\
+12 & $4,4,3$ & 0.9517 & 0.579\\
+13 & $4,4,4$ & 0.9556 & 0.577\\
+ 9 & $2,2,2,2$ & 0.9073 & 0.835\\
+10 & $3,2,2,2$ & 0.9193 & 0.807\\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{rrrccc}
+\toprule
+$n$ & $g$ & $d$ & $r_{\det}$ & $n(1-r_{\det})$ & $r_{\mathrm{ps}}$\\
+\midrule
+ 9 &  6 & 2 & 0.9249 & 0.676 & 0.9901\\
+12 &  8 & 3 & 0.9466 & 0.640 & 1.0134\\
+12 &  8 & 4 & 0.9485 & 0.618 & 1.0153\\
+15 & 10 & 4 & 0.9586 & 0.620 & 1.0263\\
+18 & 12 & 4 & 0.9652 & 0.626 & 1.0333\\
+18 & 12 & 5 & 0.9662 & 0.609 & 1.0343\\
+24 & 16 & 3 & 0.9721 & 0.669 & 1.0407\\
+36 & 24 & 2 & 0.9794 & 0.743 & 1.0484\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact values divided by the asymptotic formulas. Left: partitions of $K_n$. Right: $d$-factors of $K_{n/3,n/3,n/3}$.}\label{tab:small}
+\end{table}
+
+The data are consistent with a relative error of order $1/n$. They only check the constants, and say nothing about degrees of order $n^\sigma$ with $\sigma<1$.

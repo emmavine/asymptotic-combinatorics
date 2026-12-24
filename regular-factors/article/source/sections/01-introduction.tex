@@ -1,0 +1,74 @@
+\section{Introduction}
+
+\subsection{The problem}
+All graphs are simple and have labelled vertices. For integers $d_0,\dots,d_k\ge1$ with $\sum_{i=0}^kd_i=n-1$, let $R(n;d_0,\dots,d_k)$ be the number of sequences $(F_0,\dots,F_k)$ of spanning subgraphs of the complete graph $K_n$ such that $F_i$ is $d_i$-regular and every edge of $K_n$ belongs to exactly one $F_i$. The factors $F_i$ are not required to be connected. Such partitions can exist only if
+\begin{equation}\label{eq:parity}
+nd_i\ \text{is even for}\ 0\le i\le k,
+\end{equation}
+that is, if all the $d_i$ are even when $n$ is odd; we always assume this. With $\lambda_i=d_i/(n-1)$, put
+\begin{equation}\label{eq:Rprime}
+R'(n;d_0,\dots,d_k)=\Bigl(\prod_{i=0}^k\lambda_i^{\lambda_i}\Bigr)^{\binom n2}\binom{n-1}{d_0,\dots,d_k}^{n}\e^{k/4}\,2^{k/2}.
+\end{equation}
+Hasheminezhad and McKay~\cite[Conjecture~1.2]{HM} conjectured that $R\sim R'$ whenever $k=o(n)$. For $k=1$ this is the formula for the number of regular graphs, which is known for all degrees. The formula has a simple meaning. Colour the edges of $K_n$ independently, with colour $i$ having probability $\lambda_i$, and let $p$ be the probability that a multinomial variable with parameters $n-1$ and $(\lambda_i)$ takes its most likely value $(d_0,\dots,d_k)$. Then $R\sim R'$ says that every colour class $i$ is $d_i$-regular with probability $(1+o(1))(2^{1/2}\e^{1/4})^kp^n$: up to the constant, the $n$ vertices behave as if they were independent.
+
+\subsection{Results}
+
+\begin{maintheorem}[conditional on {\cite[Theorem~1.2]{IM}}]\label{thm:main}
+Let $k\ge1$ be fixed. As $n\to\infty$,
+\[
+R(n;d_0,\dots,d_k)=(1+o(1))\,R'(n;d_0,\dots,d_k)
+\]
+uniformly over all integers $d_0,\dots,d_k\ge1$ with $\sum_id_i=n-1$ and~\eqref{eq:parity}. In other words, for every $k\ge1$ and $\eps>0$ there is $n_0(k,\eps)$ such that $\abs{R/R'-1}\le\eps$ for all $n\ge n_0(k,\eps)$ and all such degrees.
+\end{maintheorem}
+
+For instance, if $k$ is fixed and $(k+1)d=n-1$, with $nd$ even, then
+\[
+R(n;d,\dots,d)\sim(2^{1/2}\e^{1/4})^k\Bigl(\frac{(n-1)!}{(d!)^{k+1}}\,(k+1)^{-(n-1)/2}\Bigr)^{n}.
+\]
+
+\emph{Status of the theorem.} The proof uses three results from the literature, stated with their hypotheses in Section~\ref{sec:external}: the asymptotic number of regular graphs~\cite{MW90,MW91,LW}, a theorem of Hasheminezhad and McKay for small degrees~\cite[Theorem~3.6]{HM}, and \cite[Theorem~1.2]{IM}. The first two are published. The third is, to our knowledge, only available as a preprint; we have not checked its proof, and the statements which depend on it are marked as conditional.
+
+The second theorem concerns the number $\N(G,d)$ of spanning $d$-regular subgraphs, or \emph{$d$-factors}, of a graph $G$. For a $g$-regular graph $G$ on $n$ vertices let $A$ be its adjacency matrix and $Q=gI+A$ its signless Laplacian. Let $q(G)$ be the least eigenvalue of $Q$, let $\rho(G)$ be the norm of $A$ on the orthogonal complement of the constant vector $\bone$, and let $h(G)=\min_{1\le\abs U\le n/2}\abs{\partial U}/\abs U$, where $\partial U$ is the set of edges of $G$ with exactly one end in $U$. Put
+\begin{equation}\label{eq:W}
+\gamma=2^{1/2}\e^{1/4},\qquad W(s)=W_n(s)=\Bigl(\frac{s!}{s^{s/2}}\Bigr)^{n}\qquad(s\ge1).
+\end{equation}
+
+\begin{maintheorem}[conditional on {\cite[Theorem~1.2]{IM}}]\label{thm:host}
+Let $\tau,\sigma\in(0,1)$ be fixed. As $n\to\infty$,
+\begin{equation}\label{eq:host}
+\N(G,d)=(1+o(1))\,\frac{2\,\e^{-n/(4g)}}{\det(Q/g)^{1/2}}\,\frac{W(g)}{W(d)\,W(g-d)}
+\end{equation}
+uniformly over all regular graphs $G$ on $n$ vertices, of any degree $g$, with $q(G)\ge\tau n$ and $h(G)\ge\tau n$, and all integers $d$ with $nd$ even and $n^\sigma\le d\le g-n^\sigma$. If moreover $\rho(G)\le\eta_nn$ for a fixed sequence $\eta_n\to0$, then, uniformly again,
+\begin{equation}\label{eq:pseudo}
+\N(G,d)=(1+o(1))\,\gamma\,\frac{W(g)}{W(d)\,W(g-d)} .
+\end{equation}
+\end{maintheorem}
+
+The last factor in~\eqref{eq:host} is $\binom gd^n\bigl(\lambda^\lambda(1-\lambda)^{1-\lambda}\bigr)^{gn/2}$ with $\lambda=d/g$. The notation $W$ makes the algebra transparent: \eqref{eq:Rprime} reads
+\begin{equation}\label{eq:RprimeW}
+R'(n;d_0,\dots,d_k)=\gamma^k\,\frac{W(n-1)}{\prod_{i=0}^kW(d_i)},
+\end{equation}
+so that the products obtained by choosing the factors one after the other telescope.
+
+\subsection{What was known}\label{sec:known}
+The conjecture was known in the following cases. The first four are due to, or collected in, \cite{HM}.
+\begin{enumerate}
+\item $k=1$ and all degrees: this is the enumeration of regular graphs by McKay and Wormald~\cite{MW90,MW91} and Liebenau and Wormald~\cite{LW}.
+\item $\sum_{i\ge1}d_i=o(n^{1/3})$ and $\sum_{1\le i\le j<t\le k}d_id_jd_t^2=o(n)$~\cite[Theorem~3.6]{HM}.
+\item $k=o(n^{5/6})$ and $d_1=\dots=d_k=1$, a consequence of a theorem of McLeod~\cite{McL} explained in~\cite[Section~3]{HM}.
+\item $\min\{d_1,n-1-d_1\}\ge cn/\log n$ for a constant $c>\frac23$, and $\sum_{i\ge2}d_i=O(n^\eps)$ for a sufficiently small $\eps>0$~\cite[Theorem~3.7]{HM}.
+\item $k=2$ and $d_1,d_2=\omega(n/\log n)$: this is~\cite[Theorem~1.7]{IMSZ}, by Isaev, McKay, Southwell and Zhukovskii.
+\end{enumerate}
+The authors of~\cite{IMSZ} also write that they believe that their method extends to an arbitrary fixed number of factors, provided that all the factors are sufficiently dense. The dense part of Theorem~\ref{thm:main} was therefore expected, and we do not claim the idea of treating it by counting factors in dense pseudo-random graphs. Hasheminezhad and McKay announced a future paper on many factors of high degree~\cite[Section~4]{HM}; we have not found it.
+
+As far as we know, Theorem~\ref{thm:main} is new, for example, for $k=2$ when two of the degrees are close to $\sqrt n$, and for $k=3$ when all four degrees are close to $n/4$.
+
+We now turn to the earlier results on the number of factors of a dense host. McKay~\cite[Theorem~3]{McK} treated the hosts close to $K_n$, namely the complements of graphs with maximum degree $O(n^{1/2+\eps})$ and $O(n^{1+2\eps})$ edges for a small $\eps>0$, when $d$ and $n-1-d$ are at least $cn/\log n$ with $c>\frac23$. Gao, Isaev and McKay~\cite[Theorem~5.1]{GIM} went much further: they allow every host $G$ of maximum degree $g$ in which any two vertices have between $\eta g^2/n$ and $\eta^{-1}g^2/n$ common neighbours, for a fixed $\eta>0$, when $\lambda(1-\lambda)g=\omega(n/\log n)$. Such a host need not be pseudo-random, and for regular graphs their formula already contains the factor $\det(Q)^{-1/2}$, multiplied by the exponential of two explicit Gaussian moments. In the same range of $d$, Isaev, McKay, Southwell and Zhukovskii deduced~\eqref{eq:pseudo} from it for regular hosts in which any two vertices have $g^2/n+o(g^3/n^2)$ common neighbours~\cite[Corollary~3.2(b)]{IMSZ}. Finally, \cite[Theorem~1.2]{IM} allows $d$ to be any power of $n$, with a sum of cumulants instead of the two moments. So neither the range of $d$ nor the presence of the determinant in Theorem~\ref{thm:host} is due to us. Our contribution is the evaluation of the sum of cumulants for all the regular hosts considered there.
+
+A related question is whether the union of two disjoint random regular graphs is close to a uniform random regular graph~\cite[Conjecture~1.1]{IMSZ}. For even $n$, Portier~\cite[Theorems~1.2 and~1.3]{Por} proved that, for $d\to\infty$ with $d\le n^{1/10}$, the union of $d$ uniformly random edge-disjoint perfect matchings is within $o(1)$, in total variation, of the uniform random $d$-regular graph, and the same for the union of two edge-disjoint random regular graphs whose degrees add up to $d$. Such statements say that almost all $d$-regular graphs have nearly the same number of decompositions of a given type. They concern sparse graphs and do not give new cases of the conjecture, since the corresponding numbers $R$ are covered by case (2) or (3) above; conversely Theorem~\ref{thm:main} does not imply them.
+
+\subsection{Conventions}
+Asymptotic statements refer to $n\to\infty$. ``Uniformly'' over a class of parameters means that the $o(1)$ is bounded in absolute value by a sequence tending to $0$ which depends only on the quantities declared fixed. Matrix norms are operator norms for the Euclidean norm, and $\log$ is the natural logarithm. The papers~\cite{MW90,MW91,McL} are cited through~\cite{HM,IMSZ,LW}; we have seen only their bibliographic records. We write $\lambda=d/g$, $\Lambda=\lambda(1-\lambda)$ and $H(\lambda)=-\lambda\log\lambda-(1-\lambda)\log(1-\lambda)$. Thus
+\begin{equation}\label{eq:logW}
+\log\frac{W(g)}{W(d)W(g-d)}=n\log\binom gd-\frac{gn}2H(\lambda).
+\end{equation}

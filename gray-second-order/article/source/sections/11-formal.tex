@@ -1,0 +1,23 @@
+\section{Formal verification}\label{sec:formal}
+
+Both forms of Theorem~\ref{thm:main} have been formalized in Lean~4~\cite{Lean4} with the library Mathlib~\cite{mathlib20}, using version 4.36.0 of both. The code is in the folder \lean{gray-second-order/lean} of the repository \url{https://github.com/emmavine/asymptotic-combinatorics}.
+
+\subsection*{What is verified}
+The formal statements are \lean{GrayFine.Statement.MainTheorem} and \lean{GrayFine.Statement.RootEstimate}, in the file \lean{GrayFine/Statement.lean}, which imports only Mathlib. This file defines the hypercube and identifies a Hamilton cycle with its set of edges. The first statement is~\eqref{eq:main}, with constants $C$ and $n_0$ whose existence is asserted; the second one is $H_n^{1/2^n}-n/\e=O(n^{-1/10})$. They are proved, without further hypotheses, as \lean{GrayFine.mainTheorem} and \lean{GrayFine.rootEstimate}. The proofs depend on the three standard axioms of Lean (propositional extensionality, choice, and quotient soundness) and on no others. As tests of the definition, the project also proves $H_2=1$ and $H_3=6$.
+
+The files in \lean{GrayFine/} were written for this theorem. The folders \lean{Gray/} and \lean{RS/} are reused from two earlier projects of the author, \lean{gray-codes}, which accompanies~\cite{Vin26}, and \lean{ruskey-savage}, in the same repository. The 22 files in \lean{Gray/VdW/} are not original: they are adapted, with modifications, from the project \lean{formalization-beyond-bethe} of N.~Anari~\cite{Ana26}, distributed under the Apache License~2.0. They contain the inequality of Anari and Oveis Gharan used in Lemma~\ref{lem:capacity}.
+
+\subsection*{Where the formal proof differs from the text}
+The architecture is the same, and the main statements of Sections~\ref{sec:counting} to~\ref{sec:proof} have formal counterparts. In these counterparts, powers of $\log d$ are replaced by small powers of $d$, and several exponents are weaker than in the text, by at most $0.3$. For instance, the bound for $\av^3P_A$ in~\eqref{eq:Agood} is $d^{-1.5}$ instead of $\Os(d^{-1.8})$, and the error $\Os(Vd^{-1.3})$ in~\eqref{eq:layer} becomes $Vd^{-1.15}$. These weaker bounds are still sufficient for the theorem. There are also the following differences.
+\begin{itemize}
+\item In the formal definition of room, the vertex $v^k$ must also be outside $S$. So neither version of Proposition~\ref{prop:layer} implies the other. This does not affect the theorem.
+\item The iteration of~\eqref{eq:onestep} along the walk, in the proof of Proposition~\ref{prop:pm}, is replaced by an explicit function on paths that satisfies the reverse inequality.
+\item The upper bound in~\eqref{eq:main} is deduced from Proposition~\ref{prop:pm} and local reflection, by counting pairs of disjoint perfect matchings, and not from Lemma~\ref{lem:upper}.
+\item In Lemma~\ref{lem:offB}, the limit of the repeated rerouting is replaced by the inversion of a linear map.
+\item In Section~\ref{sec:cycles}, a weaker form of~\eqref{eq:trace} is used, and the subfamily of long cycles in~\eqref{eq:thin} is chosen without randomness.
+\item Lemma~\ref{lem:last} is taken from an earlier library. The statement is the same, but the matchings that give a single cycle are obtained there by a parity argument on two-colorings, and not by merging two cycles that meet outside $x_0$.
+\item In Section~\ref{sec:proof}, the paths of $\mathcal G_i$ are not constructed. The formal proof works with connected components: each component contains a vertex with a pending edge, and the final cycle is recognized as a connected graph in which all degrees are two.
+\end{itemize}
+
+\subsection*{What is not verified}
+Lean certifies the two statements above, and not this text. In particular, it does not certify the arguments of the text at the places just listed, nor the intermediate estimates in the exact form given here. The constants $C$ and $n_0$ are not made explicit in the statements. The heuristic remarks in the introduction and in Section~\ref{sec:exponents}, the comparison with earlier work, and Table~\ref{tab:small} for $n\ge4$ are not covered. A reader who wants to rely on the formalization has to check that the formal statements express Theorem~\ref{thm:main}, and has to trust the kernel of Lean.

@@ -1,0 +1,177 @@
+\section{Counting tools}\label{sec:counting}
+
+\subsection{Perfect matchings of the cube}\label{sec:matchings}
+Let $\pmc(G)$ be the number of perfect matchings of a graph $G$, and for $j\ge1$ put
+\[
+   F_j=2^{-j}\log\pmc(Q_j),\qquad
+   \beta_j=\tfrac12\bigl((j-1)\log(j-1)-(j-2)\log j\bigr)\quad(j\ge2).
+\]
+Expanding the logarithm gives $\beta_j=\frac12(\log j-1)+\frac1{4j}+O(j^{-2})$.
+
+\begin{proposition}\label{prop:pm}
+For $j\ge2$ we have $\beta_j\le F_j\le\beta_j+O(\log j/j^2)$. In particular
+\begin{equation}\label{eq:F}
+      F_j=\frac{\log j-1}2+\frac1{4j}+O\Bigl(\frac{\log j}{j^2}\Bigr).
+\end{equation}
+Moreover, there is a constant $C$ such that, for all large $d$ and all $1\le j\le d$,
+\begin{equation}\label{eq:Fdiff}
+     F_d-F_j\ge(d-j)\Bigl(\frac1{2d}-\frac{C\log d}{d^2}\Bigr).
+\end{equation}
+\end{proposition}
+
+The lower bound $F_j\ge\beta_j$ is Schrijver's theorem~\cite{Sch98}; it is also the special case $y_e=1/j$, $b_v=1$ of Lemma~\ref{lem:capacity} below. For the upper bound we compare the cube with the infinite $d$-regular tree, for which $\beta_d$ is the exact value. For a fixed degree $d$, it is known that $\beta_d$ is the limit of $\log\pmc(G)/|V(G)|$ along $d$-regular bipartite graphs $G$ of large girth \cite[Theorem~1.5(c)]{ACFK16}. Here the degree grows, and the cube has many cycles of length four.
+
+\begin{proof}[Proof of the upper bound]
+We may assume that $d$ is large. For $s>0$ let $Z(s)=\sum_M(s/d)^{|M|}$, where $M$ runs over all matchings of $Q_d$, and let $\Psi(s)=V^{-1}\log Z(s)$. Keeping only the perfect matchings, we get
+\begin{equation}\label{eq:pmstart}
+     F_d\le\Psi(s)-\tfrac12\log s+\tfrac12\log d\qquad(s>0).
+\end{equation}
+
+\emph{The recursion on paths.} For a simple path $P=(v_0,\dots,v_\ell)$ in $Q_d$, let $G_P$ be the probability that $v_\ell$ is not covered by a random matching of $Q_d-\{v_0,\dots,v_{\ell-1}\}$, where a matching $M$ has weight $(s/d)^{|M|}$. Sorting the matchings by the edge at $v_\ell$ gives the well-known recursion (see~\cite{BGKNT07})
+\begin{equation}\label{eq:recursion}
+       \frac1{G_P}=1+\frac sd\sum_yG_{Py},
+\end{equation}
+where $y$ runs over the neighbors of $v_\ell$ that are not on $P$, and $Py$ is the extended path. By symmetry $G_{(v_0)}$ does not depend on $v_0$; we denote it by $G_0(s)$. Since $1-G_0$ is the probability that a vertex is covered, $\Psi'(s)=(1-G_0(s))/(2s)$.
+
+\emph{The tree.} Let $\varphi=\varphi(s)\in(0,1)$ be the solution of $\frac1\varphi=1+\frac{d-1}d\,s\varphi$, and let $\varphi_0=1/(1+s\varphi)$. These are the values given by~\eqref{eq:recursion} if every vertex other than the root has exactly $d-1$ available neighbors. Let $\Psi_{\mathrm{tree}}(s)=\int_0^s\frac{1-\varphi_0(x)}{2x}\dif x$. We claim that
+\begin{equation}\label{eq:tree}
+   \Psi_{\mathrm{tree}}(s)=\log(1+s\varphi)-\frac d2\log\Bigl(1+\frac{s\varphi^2}d\Bigr),\qquad
+   \Psi_{\mathrm{tree}}(s)-\tfrac12\log s+\tfrac12\log d\le\beta_d+2\varphi(s)\ \text{ if }\varphi(s)\le\tfrac12.
+\end{equation}
+Put $\omega=s\varphi^2/d$, so that $\varphi=1-(d-1)\omega$ and $\varphi(1+s\varphi)=1+\omega$. The derivative with respect to $\varphi$, at fixed $s$, of the right side of the first formula is $\frac s{1+s\varphi}-\frac{s\varphi}{1+\omega}=0$. So its derivative in $s$ is the partial derivative $\frac \varphi{1+s\varphi}-\frac{\varphi^2}{2(1+\omega)}=\frac \varphi{2(1+s\varphi)}=\frac{1-\varphi_0}{2s}$. This proves the first formula. Writing everything in terms of $\omega$, we find
+\[
+   \Psi_{\mathrm{tree}}(s)-\tfrac12\log s+\tfrac12\log d=-\bigl(\tfrac d2-1\bigr)\log(1+\omega)-\tfrac12\log \omega .
+\]
+At $\omega=1/(d-1)$ this is $\beta_d$. The derivative in $\log \omega$ is between $-1$ and $0$, and $(d-1)\omega=1-\varphi$, so the value at $\omega$ exceeds $\beta_d$ by at most $-\log(1-\varphi)\le2\varphi$.
+
+We also note two simple bounds. From $s\varphi^2(d-1)/d\le1$ we get $\varphi\le\sqrt{2/s}$. From $1/\varphi\le1+s\varphi$ we get $s\varphi^2+\varphi\ge1$, hence $\varphi\ge1/(2\sqrt s)$ for $s\ge1$ and $\varphi\ge\frac12$ for $s\le1$.
+
+\emph{Comparison.} Put $s_1=d^4/(1600\log d)^2$. We shall prove that
+\begin{equation}\label{eq:G0}
+      |G_0(s)-\varphi_0(s)|\le C/d^2\qquad(0<s\le s_1).
+\end{equation}
+All values $G_P,\varphi,\varphi_0$ lie in $[1/(1+s),1]$, so we also have $|G_0-\varphi_0|\le s$. Integrating, we get
+\[
+  \Psi(s_1)-\Psi_{\mathrm{tree}}(s_1)\le\int_0^{d^{-2}}\frac{\dif s}2+\int_{d^{-2}}^{s_1}\frac{C}{2d^2s}\dif s=O\Bigl(\frac{\log d}{d^2}\Bigr).
+\]
+Since $\varphi(s_1)=O(\log d/d^2)$, \eqref{eq:pmstart} and~\eqref{eq:tree} with $s=s_1$ give $F_d\le\beta_d+O(\log d/d^2)$.
+
+\emph{Proof of~\eqref{eq:G0}: one step.} For a simple path $P$ with $\ell\ge1$ edges, let $r_P=G_P/\varphi$, and let $m_P$ be the number of neighbors of $v_\ell$, other than $v_{\ell-1}$, that lie on $P$. For $\ell=0$ let $r_P=G_P/\varphi_0$. Put $D_P=\max(r_P,1/r_P)-1\ge0$. We now write $\omega=(1-\varphi)/(d-1)$; this agrees with the previous definition. For $\ell\ge1$, multiplying~\eqref{eq:recursion} by $\varphi$ gives
+\[
+     \frac1{r_P}=\varphi+\omega\sum_yr_{Py},\qquad\text{with $d-1-m_P$ terms in the sum, and }\ \varphi+(d-1)\omega=1 .
+\]
+Let $a=1-\omega m_P$, and suppose that $a\ge\frac12$; we shall use this step only when $m_P\le50\log d$, and then the condition holds for large $d$, because $\omega\le1/(d-1)$. Then $\frac1{r_P}-1\le \omega\sum_yD_{Py}$. For the other direction, $\varphi+\omega\sum_yr_{Py}$ is $a$ times a weighted mean of the numbers $1$ and $r_{Py}$. By convexity of $x\mapsto1/x$,
+\[
+      r_P\le\frac1{a^2}\Bigl(\varphi+\omega\sum_y\frac1{r_{Py}}\Bigr)\le\frac1{a^2}\Bigl(a+\omega\sum_yD_{Py}\Bigr).
+\]
+Now $\omega\le1/(d-1)\le2/d$, and $-\log(1-x)\le2x$ for $0\le x\le\frac12$. So both bounds give
+\begin{equation}\label{eq:onestep}
+      D_P\le\frac{4m_P}d+\exp\Bigl(\frac{8m_P}d\Bigr)\,\omega\sum_yD_{Py}.
+\end{equation}
+For $\ell=0$ the same computation with $m_P=0$ gives $D_P\le\frac{1-\varphi_0}d\sum_yD_{Py}$.
+
+\emph{The walk.} Let $v_0,v_1,\dots$ be the nonbacktracking walk on $Q_d$: $v_1$ is a uniform neighbor of $v_0$, and each later $v_{\ell+1}$ is uniform among the $d-1$ neighbors of $v_\ell$ other than $v_{\ell-1}$. Let $P_\ell=(v_0,\dots,v_\ell)$. In~\eqref{eq:onestep}, $\omega\sum_yD_{Py}$ is $1-\varphi$ times the conditional expectation of $D_{P_{\ell+1}}$, restricted to simple paths, given $P_\ell=P$. Put $\Lambda=d^3$. We call $P_\ell$ \emph{tame} if it is simple, if no two vertices $v_i,v_j$ with $j-i>41$ are adjacent, and if $\sum m_{P_j}\le50\log d$ over any $d$ consecutive indices $j\le\ell$. In particular $m_{P_\ell}\le50\log d$ for a tame path, so that~\eqref{eq:onestep} applies to it. We show below that
+\begin{equation}\label{eq:tame}
+    \PP(\text{some }P_\ell,\ \ell\le\Lambda,\text{ is simple but not tame})\le d^{-12},\qquad
+    \E\bigl[m_{P_\ell}\ind\{P_\ell\text{ tame}\}\bigr]\le\frac2d .
+\end{equation}
+We iterate~\eqref{eq:onestep} along the walk until $\ell=\Lambda$ or until the path is no longer tame. At that moment we use $D_P\le s$. As long as the path is tame, the product of the exponential factors up to step $\ell$ is at most $\exp(400(\ell+d)\log d/d^2)\le2\exp(\varphi\ell/2)$. Here we used $\varphi\ge1/(2\sqrt{s_1})=800\log d/d^2$. Hence
+\[
+   D_{P_0}\le C\sum_{\ell\ge1}\e^{-\varphi\ell/2}\cdot\frac4d\cdot\frac2d+Cs\bigl(d^{-12}+\e^{-\varphi\Lambda/2}\bigr)\le\frac{C'}{d^2\varphi},
+\]
+because $s\le d^4$ and $\varphi\Lambda\ge800\,d\log d$. Since $|G_0-\varphi_0|\le \varphi_0D_{P_0}$ and $\varphi_0\le \varphi$, this proves~\eqref{eq:G0}.
+
+\emph{Proof of~\eqref{eq:tame}.} The idea is that a walk which comes back next to one of its earlier vertices must repeat directions, and each repetition has probability $O(1/d)$. The shortest return, after three steps, costs one repetition; it has probability about $1/d$ and is treated separately. All others cost at least two. Now for the details. Given the past, each given direction is chosen with probability at most $1/(d-1)$. Fix an odd $h\ge3$ and $i\le j-h$, and condition on $P_{j-h}$. Let $I$ be the set of coordinates in which $v_i$ and $v_{j-h}$ differ. If $v_j$ is adjacent to $v_i$, then $|I|\le h+1$, and at most one direction outside $I$ is used an odd number of times in the last $h$ steps. So at most $(h+1)/2$ directions outside $I$ are used in these steps. The $(h-1)/2$ or more other steps use a direction of $I$ or one that was used before in the last $h$ steps. Summing over the positions of these steps, we get
+\begin{equation}\label{eq:return}
+   \PP(v_j\sim v_i\mid P_{j-h})\le2^h\Bigl(\frac{|I|+h}{d-1}\Bigr)^{(h-1)/2}\quad\text{if }|I|\le h+1,
+\end{equation}
+and this probability is $0$ otherwise.
+For $h=41$ this is $O(d^{-20})$, and there are at most $d^6$ pairs $i<j\le\Lambda$. This gives the condition on pairs with $j-i>41$, up to probability $O(d^{-14})$.
+
+If $v_i,v_j$ are adjacent and $j-i\ge2$, then $j-i$ is odd, hence at least $3$. If $j-i=3$, the three directions used are of the form $x,y,x$, since the walk does not turn back, so the last one is determined by the past, and this has conditional probability at most $1/(d-1)$. The number of such $j$ in $d$ consecutive indices is thus dominated by a binomial variable of parameters $d$ and $1/(d-1)$. It exceeds $40\log d$ with probability $O(d^{-30})$. If $5\le j-i\le41$, we apply~\eqref{eq:return} with $h=j-i$ and $I=\varnothing$. The conditional probability is $O(d^{-2})$. If there are more than $q$ such pairs with $j$ in a given window of $d$ indices, then there are at least $cq$ of them with disjoint intervals $[i,j]$, for an absolute $c>0$. For $cq\ge20$ this has probability at most $(41d)^{20}O(d^{-2})^{20}=O(d^{-20})$. Together, these estimates bound the sum of $m_{P_j}$ over each window by $50\log d$, and a union bound over the windows gives the first part of~\eqref{eq:tame}. The second part follows from the bounds $1/(d-1)$ and $O(d^{-2})$ just used for a single $j$.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:Fdiff}]
+By~\eqref{eq:F}, $F_l-F_{l-1}\ge\frac1{2l}-C\frac{\log l}{l^2}$ for $l\ge2$, and the right side is decreasing in $l$ for $l\ge l_0$. For $2\le l\le l_0$ we use $F_l>F_{l-1}$: two independent perfect matchings in opposite faces give $\pmc(Q_l)\ge\pmc(Q_{l-1})^2$, and there is another perfect matching, made of the edges between the two faces. So all differences with $l\le d$ are at least $\frac1{2d}-C\frac{\log d}{d^2}$ for large $d$. Sum over $j<l\le d$.
+\end{proof}
+
+\subsection{An upper bound with deleted vertices}
+\begin{lemma}[local reflection]\label{lem:reflection}
+Suppose that every edge of $Q_d$ is labelled by $0$ or $1$ and that every vertex $v$ has a nonnegative function $f_v$ of the $d$ labels at $v$, listed by coordinates. Let $\mathcal Z((f_v)_v)$ be the sum over all labellings of $\prod_vf_v$, and let $\mathcal Z(f)$ be its value when all vertices have the same function $f$. Then
+\[
+        \mathcal Z((f_v)_v)\le\prod_{v}\mathcal Z(f_v)^{1/2^d}.
+\]
+\end{lemma}
+\begin{proof}
+Cut the cube into two faces along the first coordinate. For fixed labels on the edges between the faces, the sum is a product of a sum over each face. By Cauchy--Schwarz, $\mathcal Z((f_v)_v)$ is at most the geometric mean of two values of $\mathcal Z$: in the first, the functions of the first face have been copied to the second face by the reflection; in the second, the converse. Repeat this with each other coordinate. After $d$ steps we have $2^d$ terms, and each of them has a constant function, equal to $f_v$ for exactly one vertex $v$.
+\end{proof}
+
+This lemma is a form of the \emph{chessboard estimate} known from reflection positivity; see \cite[Section~5.3]{Bis09}. Deng \cite[Lemma~2.2]{Den26} uses the same argument for partitions of a cube with deleted vertices into subcubes. We use it as follows. In a subgraph of $Q_d$, let $W$ be the set of retained vertices, and let $j_v$ be the number of edges allowed at $v\in W$. For $v\in W$ let $f_v=1$ if exactly one label at $v$ is $1$ and this edge is allowed at $v$. For a deleted vertex let $f_v=1$ if all labels are $0$. When all vertices have the function $f_v$ with $v\in W$, only $j_v$ directions remain, and we count the perfect matchings of $2^{d-j_v}$ copies of $Q_{j_v}$. The number of these matchings is $\pmc(Q_{j_v})^{2^{d-j_v}}$. Hence
+\begin{equation}\label{eq:reflection}
+      \log(\text{number of perfect matchings of the subgraph})\le\sum_{v\in W}F_{j_v}.
+\end{equation}
+If some $j_v=0$, there is no perfect matching.
+
+For disjoint sets $U,W\subset\cV$, let $\cC(U,W)$ be the number of subgraphs of $Q_d-U$ that have degree one at the vertices of $W$ and degree two at all other vertices of $\cV\setminus U$. For $Y\subset\cV$, let $e(Y)$ be the number of edges of $Q_d$ with both ends in $Y$.
+
+\begin{lemma}\label{lem:upper}
+For an absolute constant $C$ and all large $d$,
+\begin{align}
+ \log\cC(U,W)\le{}& V(\log d-1)-|U|\log d-\tfrac12|W|\log\frac d2\notag\\
+   &+C\Bigl(\frac{V\log d}{d^2}+\frac{(|U|+|W|)\log d+e(U\cup W)}d\Bigr).\label{eq:upper}
+\end{align}
+\end{lemma}
+\begin{proof}
+The components of such a subgraph are cycles of even length and at least $|W|/2$ paths. Color the edges of each component alternately with two colors. There are at least $2^{|W|/2}$ ways to do this. The first color is a perfect matching $M_1$ of the vertices outside $U\cup W_1$ and the second one a perfect matching $M_2$ of the vertices outside $U\cup W_2$, for some partition $W=W_1\cup W_2$. There are at most $2^{|W|}$ partitions. So, up to a factor $2^{|W|/2}$, we have to bound the number of pairs $(M_1,M_2)$ for a fixed partition.
+
+We count $M_1$ by~\eqref{eq:reflection}. Then we count $M_2$ by~\eqref{eq:reflection}, in the graph from which $M_1$ has been removed. In the two steps together there are $2V-2|U|-|W|$ retained vertices. The sum over them of the losses $d-j_v$ is at least
+\begin{align*}
+  &d\,|U\cup W_1|-2e(U\cup W_1)+d\,|U\cup W_2|-2e(U\cup W_2)+\bigl(V-|U|-|W_1|-2|W_2|\bigr)\\
+  &\qquad\ge d(2|U|+|W|)-4e(U\cup W)+V-|U|-2|W| .
+\end{align*}
+Here the first terms count the edges to deleted vertices, and the last bracket is a lower bound for twice the number of edges of $M_1$ between two vertices retained for $M_2$. By~\eqref{eq:F} and~\eqref{eq:Fdiff}, the logarithm of the number of pairs is at most
+\begin{align*}
+  &\bigl(2V-2|U|-|W|\bigr)F_d
+    -\Bigl(\frac1{2d}-\frac{C\log d}{d^2}\Bigr)\bigl(d(2|U|+|W|)-4e(U\cup W)+V-|U|-2|W|\bigr)\\
+  &=V(\log d-1)+\frac V{2d}-\bigl(|U|+\tfrac12|W|\bigr)(\log d-1)-\bigl(|U|+\tfrac12|W|\bigr)-\frac V{2d}+\text{error},
+\end{align*}
+where the error is bounded by the last line of~\eqref{eq:upper}. The two terms $V/(2d)$ cancel. Adding $\frac12|W|\log2$ gives~\eqref{eq:upper}.
+\end{proof}
+
+With $U=W=\varnothing$, Lemma~\ref{lem:upper} bounds the number of $2$-factors of $Q_d$. Applied with $d=n$, it proves the upper bound in~\eqref{eq:main}.
+
+\subsection{A lower bound at prescribed degrees}
+For $0\le x\le1$ let $\hh(x)=-x\log x-(1-x)\log(1-x)$. For a field $y$ on the edges of a graph, let $(\bd y)_v$ be the sum of $y_e$ over the edges $e$ at $v$. Lower bounds of the following type go back to Gurvits~\cite{Gur08}. We deduce it from an inequality of Anari and Oveis Gharan.
+
+\begin{lemma}\label{lem:capacity}
+Let $G$ be a bipartite graph with degrees $d_v$. Let $0\le y_e\le1$ be weights on its edges such that the numbers $b_v=(\bd y)_v$ are integers. Then the number of subgraphs of $G$ with degrees $b_v$ has logarithm at least
+\begin{equation}\label{eq:lower}
+  \sum_e\hh(y_e)+\sum_v\log\left[\binom{d_v}{b_v}\Bigl(\frac{b_v}{d_v}\Bigr)^{b_v}\Bigl(1-\frac{b_v}{d_v}\Bigr)^{d_v-b_v}\right],
+\end{equation}
+where $0^0=1$, and the bracket is $1$ if $d_v=0$.
+\end{lemma}
+\begin{proof}
+\emph{Two polynomials.} Let $\mathcal A$ and $\mathcal B$ be the two classes of $G$. Take one variable $z_e$ for each edge $e$. For a vertex $v$, let $p_v$ be the elementary symmetric polynomial of degree $b_v$ in the variables $z_e$, $e\ni v$, and put $p_{\mathcal A}=\prod_{v\in\mathcal A}p_v$ and $p_{\mathcal B}=\prod_{v\in\mathcal B}p_v$. Each edge has one end in each class, so these polynomials have degree at most one in each variable. The coefficient of $\prod_{e\in X}z_e$ in $p_{\mathcal A}$ is $1$ if the set $X$ has degree $b_v$ at every $v\in\mathcal A$, and $0$ otherwise; similarly for $p_{\mathcal B}$. So the number of subgraphs that we want is the sum over $X$ of the products of the two coefficients.
+
+A real polynomial is \emph{real stable} if it does not vanish when all its variables have positive imaginary parts. Up to a constant factor, $p_v$ is the derivative of order $d_v-b_v$ in $\zeta$ of $\prod_{e\ni v}(\zeta+z_e)$, taken at $\zeta=0$. Stability is preserved by differentiation and by giving a real value to a variable, unless one gets the zero polynomial \cite[Lemma~2.4]{Wag11}. Here $p_v\ne0$, because $0\le b_v\le d_v$. So $p_v$ is real stable, and so are $p_{\mathcal A}$ and $p_{\mathcal B}$. For two such polynomials, with nonnegative coefficients and of degree at most one in each variable, Anari and Oveis Gharan \cite[Theorem~1.1, (4)]{AO17} proved that the sum of the products of the coefficients is at least
+\begin{equation}\label{eq:AO}
+   \prod_ey_e^{y_e}(1-y_e)^{1-y_e}\cdot\inf_{z>0}\frac{p_{\mathcal A}(z)}{\prod_ez_e^{y_e}}\cdot\inf_{z>0}\frac{p_{\mathcal B}(z)}{\prod_ez_e^{y_e}} ,
+\end{equation}
+for any numbers $0\le y_e\le1$. We use it with the given weights. The first factor is $\exp(-\sum_e\hh(y_e))$.
+
+\emph{One vertex.} Let $k=d_v$ and $j=b_v$. We show that, for all positive values of the variables,
+\begin{equation}\label{eq:onevertex}
+   p_v(z)\ge\binom kj\Bigl(\frac jk\Bigr)^j\Bigl(1-\frac jk\Bigr)^{k-j}\exp\Bigl(\sum_{e\ni v}\hh(y_e)\Bigr)\prod_{e\ni v}z_e^{y_e}.
+\end{equation}
+Let $\psi(\zeta)=\prod_{e\ni v}(1+\zeta z_e)=\sum_ic_i\zeta^i$, so that $c_j=p_v(z)$. For $\zeta>0$, the weighted inequality of arithmetic and geometric means gives $1+\zeta z_e\ge(\zeta z_e/y_e)^{y_e}(1-y_e)^{-(1-y_e)}$. Multiplying over the edges at $v$, and using $\sum_{e\ni v}y_e=j$, we get
+\[
+     \inf_{\zeta>0}\frac{\psi(\zeta)}{\zeta^j}\ge\exp\Bigl(\sum_{e\ni v}\hh(y_e)\Bigr)\prod_{e\ni v}z_e^{y_e}.
+\]
+So it is enough to show that $c_j$ is at least $\binom kj(\frac jk)^j(1-\frac jk)^{k-j}$ times this infimum. For $j=0$ and $j=k$, let $\zeta\to0$ or $\zeta\to\infty$. Let $0<j<k$, and write $c_i=\binom ki\,q_i$ with $q_i>0$. All roots of $\psi$ are real, so Newton's inequalities $q_i^2\ge q_{i-1}q_{i+1}$ \cite[Theorem~51]{HLP52} show that the sequence $q_i$ is log-concave. So there is $\mu>0$ with $q_i\le q_j\mu^{i-j}$ for all $i$, and hence $\psi(\zeta)\le q_j\mu^{-j}(1+\mu\zeta)^k$. At $\zeta=j/(\mu(k-j))$ this gives
+\[
+   \frac{\psi(\zeta)}{\zeta^j}\le q_j\,\frac{k^k}{j^j(k-j)^{k-j}},
+\]
+as required.
+
+\emph{Conclusion.} Multiply~\eqref{eq:onevertex} over all vertices. Each edge has one end in each class, so the product of the two infima in~\eqref{eq:AO} is at least $\exp(2\sum_e\hh(y_e))$ times the product of the brackets in~\eqref{eq:lower}.
+\end{proof}

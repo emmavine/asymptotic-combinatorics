@@ -1,0 +1,46 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\sq}{\mathbin\square}
+\newcommand{\av}{\mathsf{W}}          % average over the d translations by one bit
+\newcommand{\hh}{\mathsf{h}}          % binary entropy
+\newcommand{\Os}{O_*}                 % O up to powers of log d
+\newcommand{\bd}{\partial}            % incident sums of an edge field
+\newcommand{\kl}[2]{\mathsf{D}(#1\,\|\,#2)}
+\DeclareMathOperator{\pmc}{pm}
+\DeclareMathOperator{\tr}{tr}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\def\UrlBreaks{\do\.\do\_\do\/\do\-}
+\newcommand{\placeholder}[1]{\fbox{\textbf{#1}}}

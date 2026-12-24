@@ -1,0 +1,42 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\newcommand{\papertitle}{Counting cyclic Gray codes with a vanishing additive error}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Emma Vine}}
+
+\begin{document}
+
+\title[Cyclic Gray codes with a vanishing additive error]{\papertitle}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05C45; Secondary 05A16, 05C70, 94A17}
+\keywords{Hypercube, Hamilton cycle, Gray code, perfect matching, entropy, fractional factor}
+
+\begin{abstract}
+Let $H_n$ be the number of Hamilton cycles of the $n$-dimensional hypercube, that is, of cyclic binary Gray codes of length $n$ up to the starting word and the direction. We prove that $H_n^{1/2^n}=n/\e+O(n^{-1/10})$. An earlier paper of the author gave the error term $O(\log n)$. In the expansion of $2^{-n}\log H_n$ the first terms are therefore $\log n-1$, and the coefficient of $1/n$ is zero. For the lower bound, the cube is cut into about $n^{1/10}$ layers. The layers are joined by many edges chosen in advance, whose positions carry the missing entropy, and the cycles that close too early are opened one layer after the other. The two main tools are a fractional completion in a cube with prescribed degrees and deleted vertices, and a bound on the number of closed cycles that is uniform over all pairings of the exceptional vertices. The result is asymptotic. It has been formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Cyclic Gray codes with a vanishing additive error}}{\MakeUppercase{Cyclic Gray codes with a vanishing additive error}}
+
+\input{sections/01-introduction}
+\input{sections/02-architecture}
+\input{sections/03-counting}
+\input{sections/04-contacts}
+\input{sections/05-room}
+\input{sections/06-completion}
+\input{sections/07-entropy}
+\input{sections/08-cycles}
+\input{sections/09-joining}
+\input{sections/10-proof}
+\input{sections/11-formal}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

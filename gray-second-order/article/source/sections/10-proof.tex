@@ -1,0 +1,38 @@
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+The upper bound was proved after Lemma~\ref{lem:upper}. We prove the lower bound.
+
+\subsection{The construction}
+Number the layers $1,2,\dots,L$ in the order of Section~\ref{sec:architecture}; the last four are final. Choose the contacts as in Lemma~\ref{lem:contacts}. We construct horizontal edge sets $X_1,\dots,X_{L-4}$ in the ordinary layers and admissible matchings $R_0=\varnothing,R_1,\dots,R_{L-4}$, one after the other. Given $X_1,\dots,X_i$ and $R_1,\dots,R_i$, let $\mathcal G_i$ be the graph on the vertices of layers $1,\dots,i$ with the following edges:
+\begin{itemize}
+\item the edges of $X_h$ that are not in $R_h$, in layer $h$, for $h\le i$;
+\item the contacts between two of these layers;
+\item for $h<i$ and for each vertex $u$ of $R_h$, the vertical edge at $u$ between layers $h$ and $h+1$.
+\end{itemize}
+Besides these, there are \emph{pending} vertical edges, which go from layers $1,\dots,i$ to later layers: contacts, and the vertical edges at the vertices of $R_i$ from layer $i$ to layer $i+1$. We maintain the following invariant.
+\begin{quote}
+\emph{Every vertex of $\mathcal G_i$ has degree two if the pending edges are counted, and it has at most one pending edge. The graph $\mathcal G_i$ has no cycle. So it is a union of paths, and the ends of these paths are the vertices with a pending edge. For each edge $uv$ of $R_i$, the vertices $u$ and $v$ of layer $i$ are the two ends of the same path.}
+\end{quote}
+
+Consider layer $i+1\le L-4$, with its holes $H$. Pair two holes if their contacts go to earlier layers and lead to the two ends of the same path of $\mathcal G_i$. This is a partial pairing of $H$. A hole whose contact goes to a later layer, or whose path leads to a later layer, remains unpaired. By the invariant, the vertices of $S=V(R_i)$ are paired by $R_i$. Now apply Proposition~\ref{prop:layer} with $R=R_i$, and choose $X_{i+1}\in\cX$. Its degrees are such that every vertex of layer $i+1$ has degree two, counting the contacts and the vertical edges from $R_i$. The cycles that close are exactly the cycles formed by $X_{i+1}$, $R_i$ and the pairing of $H$. By~(iii) we can choose one edge in each of them, outside $B$, so that these edges form an admissible matching $R_{i+1}$; we do this by a fixed rule. We remove these edges from layer $i+1$ and we add the vertical edges from their ends to layer $i+2$. Since $V(R_{i+1})\cap B=\varnothing$, no vertex has both a contact and one of these new edges. A vertex of $R_{i+1}$ that is also in $S$ now has two vertical edges, to layers $i$ and $i+2$. The invariant holds for $i+1$.
+
+After layer $L-4$ there are no pending contacts. The pending edges go from the vertices of $R:=R_{L-4}$ to the first final layer, whose index in the square $Q_2$ of the final layers we call $a_0$. The matching $R$ is not empty: the graph $\mathcal G_{L-4}$ is a nonempty union of paths, and the ends of these paths have pending edges. We apply Proposition~\ref{prop:layer} once more, with this $R$ and with $B=H=\varnothing$. For every $X\in\cX$, the graph $X\cup R$ is a $2$-factor of $Q_d$ that contains $R$ and has at most $1.25\,T$ cycles. So Lemma~\ref{lem:last} applies to $Q_d$, which has a Hamilton path, with $t=1.25\,T$. By~(ii) it gives at least
+\begin{equation}\label{eq:final}
+     \exp\bigl(4V(\log d-1)-O(T\log d)\bigr)
+\end{equation}
+Hamilton cycles of the union of the final layers that contain the copy of $R$ in layer $a_0$. In such a cycle, we replace each edge $uv$ of this copy by the path of $\mathcal G_{L-4}$ between the copies of $u$ and $v$ in layer $L-4$, with the two pending edges. By the invariant the result is a Hamilton cycle of $Q_n$.
+
+\subsection{The number of cycles obtained}
+We claim that the Hamilton cycle and the matchings $R_1,\dots,R_{L-4}$ determine all choices. The vertical edges between ordinary layers are the contacts and the edges at the vertices of the $R_i$; since the latter are known, we recover the contacts. The set $X_i$ is the set of horizontal edges in layer $i$ together with $R_i$. Finally, we recover the cycle in the final layers if we replace the paths through the ordinary layers by the edges of $R_{L-4}$.
+
+The number of possible matchings $R_i$, that is, of sets of at most $1.25\,T$ edges of $Q_d$, is $\exp(O(T\log d))$. So the number of Hamilton cycles is at least the product of the numbers of choices, divided by $\exp(O(LT\log d))$. We use~\eqref{eq:choices} for the contacts, Proposition~\ref{prop:layer}(ii) for the ordinary layers, and~\eqref{eq:final} for the final ones. The sum of $|H|$ over all ordinary layers is $2mpV$. Therefore
+\[
+  \log H_n\ge LV(\log d-1)+mpV\left(\log\frac1p+1-\log\frac d2-O\Bigl(\frac{\log d}r+\frac md\Bigr)\right)-O(LT\log d).
+\]
+We have $p=\frac2d(1-O(\frac1r))$, so $\log\frac1p-\log\frac d2=O(1/r)$. Moreover $m=\frac{Lb}2(1-O(\frac1L))$ by~\eqref{eq:m}. Dividing by $LV=2^n$, we get
+\[
+   \frac{\log H_n}{2^n}\ge\log d-1+\frac bd-O\left(\frac b{Ld}+\frac{b\log d}{dr}+\frac{bm}{d^2}+\frac{T\log d}V\right).
+\]
+By~\eqref{eq:logn}, $\log d+\frac bd=\log n-O(b^2/d^2)$. Since $b=O(\log d)$ and since $L$ and $r$ are at least $cd^{1/10}(\log d)^3$, the error is $O(d^{-11/10})$. See also Table~\ref{tab:errors}. As $d=n-O(\log n)$, this is $O(n^{-11/10})$, and the lower bound in~\eqref{eq:main} is proved.
+
+For the last statement of the theorem, $H_n^{1/2^n}=\frac n\e\exp(\eps_n)$ with $-Cn^{-11/10}\le\eps_n\le C\log n/n^2$, so $H_n^{1/2^n}=\frac n\e+O(n^{-1/10})$. \qed

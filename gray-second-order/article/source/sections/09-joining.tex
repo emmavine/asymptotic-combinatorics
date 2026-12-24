@@ -1,0 +1,37 @@
+\section{Joining the four final layers}\label{sec:joining}
+
+Feder and Subi \cite[Theorem~5]{FS09} already combined independent choices in four copies of a graph into one Hamilton cycle, by exchanging edges in the squares $Q_2$; they used perfect matchings. We need a version for $2$-factors that contain a given matching. The next lemma does not use the cube. In our application, $\mathcal Q=Q_d$ and the matching $R$ represents the paths that have been built in all the ordinary layers. We fix a vertex $a_0$ of the square $Q_2$.
+
+\begin{lemma}\label{lem:last}
+Let $\mathcal Q$ be a simple graph with $V$ vertices and maximum degree at most $d$, which has a Hamilton path $\Gamma$. Let $R$ be a matching of $\mathcal Q$, and let $\mathcal S$ be a nonempty family of $2$-factors of $\mathcal Q$ that all contain $R$ and have at most $t$ cycles each, where $1\le t+|R|\le V$. Then the number of Hamilton cycles of $\mathcal Q\sq Q_2$ that contain the copy of $R$ in layer $a_0$ has logarithm at least
+\[
+           4\log|\mathcal S|-O\Bigl((t+|R|)\log\frac{\e Vd}{t+|R|}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Marks.} Let $F\in\mathcal S$. Contract the cycles of $F$; the edges of $\Gamma$ connect them. So we can choose a set $\Gamma_F$ of edges of $\Gamma$, called \emph{links}, that forms a spanning tree on the cycles of $F$. A link is not an edge of $F$. \emph{Mark} all ends of links and all vertices of $V(R)$; if there are none, mark one vertex. Then every cycle of $F$ contains a mark. Finally mark every vertex whose two neighbors in $F$ are already marked. This creates no new vertex of this kind, since the neighbors of a new mark are old marks, and it at most doubles the number of marks, which is $O(t+|R|)$. When the marks are deleted, $F$ becomes a set of paths, and each path has at least one edge.
+
+\emph{Records.} The record of $F$ consists of its set $Y$ of marks, of the edges of $F$ with at least one end in $Y$, and of $\Gamma_F$. The number of records is at most the exponential of the error term in the lemma: count the subsets of $V(\mathcal Q)$ and of $\Gamma$ of the given sizes, and at most $d^2$ possibilities for the edges at each mark. Let $\mathcal S'\subset\mathcal S$ be a largest class of $2$-factors with the same record. It suffices to construct $|\mathcal S'|^4$ different Hamilton cycles.
+
+In this class, the set $Y$ is fixed. So is the set $\mathcal E$ of the ends of the paths $F-Y$: these are the unmarked vertices joined in $F$ to a mark. Each $x\in\mathcal E$ is joined to exactly one mark, which we denote by $\mu(x)$. The $2$-factor $F$ is determined by the record and by the paths $F-Y$.
+
+\emph{Four choices.} Choose $F_a\in\mathcal S'$ for each vertex $a$ of $Q_2$, independently, and place the paths $F_a-Y$ in layer $a$. They pair the elements of $\mathcal E$ by a perfect matching $\pi_a$ of $\mathcal E$. The union of the four matchings $\pi_a$, with multiplicities, is a $4$-regular multigraph on $\mathcal E$. Let $\mathcal K$ be the set of its components.
+
+\emph{One component.} Let $J\in\mathcal K$. At each $x\in J$ add one of the two perfect matchings of the square $\{x\}\sq Q_2$. Then the paths with ends in $J$, in the four layers, form disjoint cycles. We claim that the matchings can be chosen so that there is only one cycle, even if the matching at one given $x_0\in J$ is prescribed. If two different cycles meet at $x$, that is, if the two vertical edges at $x$ belong to different cycles, then exchanging the matching at $x$ for the other one merges them. So it is enough to show the following: if there are at least two cycles, then two of them meet at some $x\ne x_0$.
+
+First, the multigraph remains connected when $x_0$ is deleted. Let $J_1$ be a component of $J\setminus\{x_0\}$. It is joined to $x_0$ in some $\pi_a$. All other elements of $J_1$ are paired by $\pi_a$ inside $J_1$, so $|J_1|$ is odd. By parity, $J_1$ is then joined to $x_0$ in each of the four matchings. So no edge at $x_0$ is left for another component, and $J_1=J\setminus\{x_0\}$. Now suppose that no two cycles meet outside $x_0$. Then all paths ending at a given $x\ne x_0$ are in the same cycle. By connectivity, all paths with an end in $J\setminus\{x_0\}$ are in the same cycle, and these are all paths of $J$. So there is only one cycle, which proves the claim.
+
+\emph{The auxiliary tree.} At each mark $y\in Y$ take the whole square $\{y\}\sq Q_2$, which is a cycle of length four. Consider the graph with vertex set $Y\cup\mathcal K$ and the following edges: the links; the recorded edges between two marks, among which are all the edges of $R$; and, for each $x\in\mathcal E$, one edge between $\mu(x)$ and the component that contains $x$. This graph is connected. Indeed, for any fixed $a$, the graph $F_a\cup\Gamma_{F_a}$ is connected, and the two ends of a path of $F_a-Y$ are in the same component. A mark has degree at most $4$: at most two edges of $F$ and at most two links. The edges of $R$ form a forest, so there is a spanning tree $\mathcal T$ that contains them. We root $\mathcal T$ at a mark.
+
+\emph{Colors.} We assign to every edge of $\mathcal T$ one of the four edges of $Q_2$, its \emph{color}, such that
+\begin{itemize}
+\item the edges of $\mathcal T$ at a mark have distinct colors;
+\item the color of an edge of $R$ contains $a_0$;
+\item for every component $J$ we have chosen matchings as in the claim, so that $J$ gives one cycle, and the color of the edge of $\mathcal T$ at $x\in J$, if there is one, belongs to the matching chosen at $x$.
+\end{itemize}
+We go from the root to the leaves. At a mark, we first color the edge of $R$ that goes to a child, if there is one; at most one color is already used, by the edge to the parent, and two colors contain $a_0$. The other edges to children receive any distinct unused colors, which is possible since the degree is at most $4$. At a component $J$, let $x_0\in J$ be the end of the edge to the parent. Its color prescribes the matching at $x_0$. We choose the other matchings by the claim, and we color the edge to a child at $x\in J$ by one of the two edges of the matching at $x$.
+
+\emph{Switches.} For every edge of $\mathcal T$, let $xy$ be the corresponding edge of $\mathcal Q$ and $aa'$ its color. Remove the vertical edges $(x,a)(x,a')$ and $(y,a)(y,a')$, and add the horizontal edges $(x,a)(y,a)$ and $(x,a')(y,a')$. The removed edges are present and distinct: at a mark the colors are distinct, and at an element of $\mathcal E$ there is at most one edge of $\mathcal T$. Each switch joins two different cycles, because $\mathcal T$ is a tree. At the end there is one cycle, and it is a Hamilton cycle of $\mathcal Q\sq Q_2$. It contains the copy of $R$ in layer $a_0$, by the choice of the colors.
+
+Every edge added by a switch has a marked end. So the edges between unmarked vertices in layer $a$ are those of $F_a-Y$. Hence the four $2$-factors $F_a$ can be recovered from the Hamilton cycle.
+\end{proof}

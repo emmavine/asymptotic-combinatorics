@@ -1,0 +1,78 @@
+version: "v0.4"
+
+project:
+  name: "Counting cyclic Gray codes with a vanishing additive error"
+  description: >-
+    Let H_n be the number of unoriented Hamiltonian cycles of the hypercube Q_n, that is, of cyclic binary Gray codes of
+    length n up to the starting word and the direction. This project proves
+    log n - 1 - C n^(-11/10) <= log(H_n)/2^n <= log n - 1 + C log n / n^2 for large n, hence
+    H_n^(1/2^n) = n/e + O(n^(-1/10)). The constants are not explicit. No hypothesis is assumed. The formal statements use
+    Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05A16", "05C70"]
+
+sources:
+  - title: "Counting cyclic Gray codes with a vanishing additive error"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25606591"
+    type: "original-proof"
+    relationship: "other"
+    note: "Both forms of Theorem 1 are formalized. The formal proof does not follow every argument of the article."
+  - title: "Counting cyclic Gray codes with and without a prescribed spectrum"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25601876"
+    type: "paper"
+    relationship: "background"
+    note: "Earlier estimate with error O(log n); parts of its formalization are reused."
+  - title: "A generalization of permanent inequalities and applications in counting and optimization"
+    authors: ["Nima Anari", "Shayan Oveis Gharan"]
+    id: "arXiv:1702.02937"
+    type: "paper"
+    relationship: "background"
+    note: "Theorem 1.1, inequality (4), used for the lower bound at prescribed degrees."
+
+related_formalizations:
+  - id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    relationship: "builds-on"
+    note: >-
+      Gray/VdW/ is ported, with modifications, from this project by Nima Anari (commit 325cda6, Apache-2.0). It does not
+      contain the results stated here. See NOTICE.
+
+status:
+  scope: >-
+    Both forms of Theorem 1 of the article are formalized without further hypotheses. The constants C and n_0 are not
+    explicit. The heuristic remarks and the comparison with earlier work are not formalized. The two sorry of
+    Challenge.lean are the statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6", "Astra 6.3", "Astra 6.2"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Claude: formalization of this theorem and preparation of the Lean folder. Astra 6.3: parts reused from the project
+        gray-codes. Claude and Astra 6.2 and 6.3: parts reused from the project ruskey-savage.
+  notes: >-
+    This work relies heavily on AI systems. The original manuscripts of the article were produced with
+    Astra 6.3. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states both forms of Theorem 1 of the article. Several proofs differ from those of the article: see
+    README.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel. The statements were audited by a separate AI agent. The work has not been reviewed by a
+    human expert.

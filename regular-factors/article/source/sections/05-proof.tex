@@ -1,0 +1,80 @@
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+For a $g$-regular graph $G$ on $n$ vertices and integers $d_0,\dots,d_\ell\ge1$ with sum $g$, let $R(G;d_0,\dots,d_\ell)$ be the number of sequences $(F_0,\dots,F_\ell)$ of spanning subgraphs which partition the edges of $G$, with $F_i$ regular of degree $d_i$. We write $A_G$ for the adjacency matrix of $G$.
+
+\subsection{Atypical factors are negligible}
+
+\begin{lemma}\label{lem:atypical}
+Let $\ell\ge1$, let $G$ be a $g$-regular graph on $n$ vertices and let $d_0,\dots,d_\ell\ge1$ have sum $g$. The number of partitions counted by $R(G;d_0,\dots,d_\ell)$ for which $\norm{A_{F_1}-\frac{d_1}gA_G}>n^{3/4}$ is at most
+\[
+2\cdot9^n\,n^{\ell n}\,\e^{-n^{3/2}/4}\,\frac{W(g)}{\prod_{i=0}^\ell W(d_i)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\lambda_i=d_i/g$ and colour the edges of $G$ independently, with colour $i$ having probability $\lambda_i$. Let $B$ be the adjacency matrix of the class of colour $1$ and $M=B-\lambda_1A_G$. For a unit vector $x$,
+\[
+x^\T Mx=\sum_{uv\in E(G)}2x_ux_v\bigl(B_{uv}-\lambda_1\bigr)
+\]
+is a sum of independent centred variables with ranges of length $2\abs{x_ux_v}$, and $\sum_{uv\in E(G)}4x_u^2x_v^2\le2(\sum_ux_u^2)^2=2$. By Hoeffding's inequality $\PP(\abs{x^\T Mx}>t)\le2\e^{-t^2}$. Let $\mathcal X$ be a $\frac14$-net of the unit sphere of $\mathbb R^n$ with at most $9^n$ points. For a symmetric matrix, $\norm M\le2\max_{x\in\mathcal X}\abs{x^\T Mx}$. Hence
+\[
+\PP\bigl(\norm M>n^{3/4}\bigr)\le2\cdot9^n\,\e^{-n^{3/2}/4}.
+\]
+Each partition $(F_0,\dots,F_\ell)$ is the sequence of colour classes with probability $p_0=\prod_i\lambda_i^{nd_i/2}$, so the number of partitions in the statement is at most $2\cdot9^n\e^{-n^{3/2}/4}/p_0$. Finally, by~\eqref{eq:W},
+\[
+p_0\,\frac{W(g)}{\prod_iW(d_i)}=\Bigl(\binom g{d_0,\dots,d_\ell}\prod_{i=0}^\ell\lambda_i^{d_i}\Bigr)^n .
+\]
+The number in brackets is the probability that a multinomial variable with parameters $g$ and $(\lambda_i)$ equals $(d_0,\dots,d_\ell)=(\lambda_ig)$. This is its most likely value: the ratio of the probability of $(m_i)$ to that of $(d_i)$ is $\prod_i\frac{d_i!}{m_i!}d_i^{m_i-d_i}$, and each factor is at most $1$. As the variable takes at most $(g+1)^\ell\le n^\ell$ values, the bracket is at least $n^{-\ell}$, and the lemma follows.
+\end{proof}
+
+\subsection{Factors which are not small}
+
+\begin{proposition}[conditional on {\cite[Theorem~1.2]{IM}}]\label{prop:large}
+Let $\tau\in(0,1)$, $K>0$ and $\ell\ge0$ be fixed. As $n\to\infty$,
+\[
+R(G;d_0,\dots,d_\ell)=(1+o(1))\,\gamma^\ell\,\frac{W(g)}{\prod_{i=0}^\ell W(d_i)}
+\]
+uniformly over all regular graphs $G$ on $n$ vertices with $\rho(G)\le Kn^{3/4}$ and all integers $d_0\ge\tau n$ and $d_1,\dots,d_\ell\ge n^{1/5}$ such that $\sum_id_i$ is the degree $g$ of $G$ and all $nd_i$ are even.
+\end{proposition}
+
+\begin{proof}
+We use induction on $\ell$, for all $K$ simultaneously. For $\ell=0$ both sides are equal to $1$. Let $\ell\ge1$. We have
+\begin{equation}\label{eq:sum}
+R(G;d_0,\dots,d_\ell)=\sum_{F_1}R(G-F_1;d_0,d_2,\dots,d_\ell),
+\end{equation}
+where $F_1$ runs over the $d_1$-factors of $G$. Call $F_1$ \emph{typical} if $\norm{A_{F_1}-\frac{d_1}gA_G}\le n^{3/4}$. By Lemma~\ref{lem:atypical} the atypical $F_1$ contribute $o\bigl(W(g)/\prod_iW(d_i)\bigr)$ to~\eqref{eq:sum}, uniformly.
+
+Next we count the typical $F_1$. We have $g\ge d_0\ge\tau n$ and $\rho(G)=o(n)$. Hence $q(G)\ge g-\rho(G)\ge\frac\tau4n$ for $n$ large. Also, for a set $U$ of $u\le n/2$ vertices,
+\[
+\abs{\partial U}=\bone_U^\T(gI-A_G)\bone_U\ge(g-\rho(G))\norm{\bone_U-\tfrac un\bone}^2=(g-\rho(G))\,u\Bigl(1-\frac un\Bigr),
+\]
+so that $h(G)\ge\frac12(g-\rho(G))\ge\frac\tau4n$ for $n$ large. Finally $d_1\ge n^{1/5}$ and $g-d_1\ge d_0\ge n^{1/5}$ for $n$ large. Theorem~\ref{thm:host}, applied with $\frac\tau4$ and $\sigma=\frac15$, shows that $G$ has $(1+o(1))\gamma W(g)/(W(d_1)W(g-d_1))$ factors of degree $d_1$. By Lemma~\ref{lem:atypical}, applied to the two degrees $g-d_1$ and $d_1$, a proportion $o(1)$ of them is atypical.
+
+If $F_1$ is typical then $G-F_1$ is regular of degree $g-d_1$ and
+\[
+A_{G-F_1}=\Bigl(1-\frac{d_1}g\Bigr)A_G-\Bigl(A_{F_1}-\frac{d_1}gA_G\Bigr),
+\]
+so $\rho(G-F_1)\le\rho(G)+n^{3/4}\le(K+1)n^{3/4}$. By the induction hypothesis, with $K+1$ instead of $K$, the corresponding term of~\eqref{eq:sum} is $(1+o(1))\gamma^{\ell-1}W(g-d_1)/(W(d_0)\prod_{i\ge2}W(d_i))$, uniformly. Multiplying by the number of typical $F_1$ we obtain $(1+o(1))\gamma^\ell W(g)/\prod_iW(d_i)$, and the atypical $F_1$ do not change this.
+\end{proof}
+
+\subsection{Conclusion}
+Let $k$ be fixed and let $d_0,\dots,d_k$ be as in Theorem~\ref{thm:main}. Both $R$ and $R'$ are symmetric functions of the degrees, so we may assume that $d_0=\max_id_i\ge\frac{n-1}{k+1}\ge\tau n$, with $\tau=\frac1{2(k+1)}$. Let
+\[
+I=\{i\ge1:d_i<n^{1/5}\},\qquad J=\{1,\dots,k\}\setminus I,\qquad s=\sum_{i\in I}d_i<kn^{1/5},\qquad g=n-1-s .
+\]
+A partition of $K_n$ is obtained by choosing first the edge-disjoint factors $(F_i)_{i\in I}$, and then a partition of the remaining graph $G=K_n-\bigcup_{i\in I}F_i$ into factors of degrees $d_0$ and $d_i$, $i\in J$.
+
+The number of choices of $(F_i)_{i\in I}$ is $R(n;g,(d_i)_{i\in I})$; note that $ng$ is even. If $I=\emptyset$ this number is $1$. Otherwise the hypotheses of Theorem~\ref{thm:HM} hold, because $s^3=O(n^{3/5})$ and the other sum has at most $k^3$ terms, each at most $n^{4/5}$. In both cases, by~\eqref{eq:RprimeW},
+\begin{equation}\label{eq:small}
+R(n;g,(d_i)_{i\in I})=(1+o(1))\,\gamma^{\abs I}\,\frac{W(n-1)}{W(g)\prod_{i\in I}W(d_i)} .
+\end{equation}
+
+For each choice, $G$ is $g$-regular. On the orthogonal complement of $\bone$ the adjacency matrix of $K_n$ acts as multiplication by $-1$, and the adjacency matrix of $\bigcup_{i\in I}F_i$ has norm at most $s$. So $\rho(G)\le1+s\le1+kn^{1/5}\le n^{3/4}$ for $n$ large. Proposition~\ref{prop:large}, with $K=1$ and $\ell=\abs J$, shows that the number of partitions of $G$ is
+\begin{equation}\label{eq:largepart}
+(1+o(1))\,\gamma^{\abs J}\,\frac{W(g)}{W(d_0)\prod_{i\in J}W(d_i)},
+\end{equation}
+uniformly in the choice of $(F_i)_{i\in I}$. The product of~\eqref{eq:small} and~\eqref{eq:largepart} is $(1+o(1))\gamma^kW(n-1)/\prod_{i=0}^kW(d_i)$, which is $(1+o(1))R'(n;d_0,\dots,d_k)$ by~\eqref{eq:RprimeW}. The error terms are uniform in the degrees, because there are finitely many possibilities for $I$. This proves Theorem~\ref{thm:main}.\qed
+
+\begin{remark}\label{rem:slow}
+The theorem implies formally that the conjecture holds for $k$ tending to infinity sufficiently slowly: if $n_0(k,\eps)$ is as in Theorem~\ref{thm:main} and $k(n)$ is the largest integer $m\le n$ such that $n_0(k,1/m)\le n$ for all $k\le m$ (and $k(n)=1$ if there is none), then $k(n)\to\infty$ and $R\sim R'$ uniformly over $k\le k(n)$. We have no explicit lower bound for $k(n)$.
+\end{remark}

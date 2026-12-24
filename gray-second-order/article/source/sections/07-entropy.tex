@@ -1,0 +1,68 @@
+\section{The number of choices in one layer}\label{sec:entropy}
+
+\begin{proposition}\label{prop:layercount}
+For every partial pairing of $H$, the number of sets $X$ of horizontal edges obtained from Lemma~\ref{lem:A} and from the subgraphs of $G$ with the degrees~\eqref{eq:deg} has logarithm at least
+\begin{equation}\label{eq:layer}
+   V(\log d-1)-\tfrac12\bigl(|H|+|S|\bigr)\log\frac d2-\Phi(R)\log d-\Os(Vd^{-1.3})-O(|S|).
+\end{equation}
+\end{proposition}
+It is important that the coefficient of $\Phi(R)\log d$ is $1$; see~\eqref{eq:margin1}.
+
+\begin{proof}
+Fix $P_A$. We apply Lemma~\ref{lem:capacity} to $G$ and to the weights $y$ of Proposition~\ref{prop:flow}. Put $q=2/d$ and
+\[
+  \kl tq=t\log\frac tq+(1-t)\log\frac{1-t}{1-q}\,.
+\]
+
+\emph{Step 1: the relative entropy.} We show that
+\begin{equation}\label{eq:KL}
+   \sum_{e\in E(G)}\kl{y_e}q\le|A|(1-\log2)+\Phi(R)\log d+\Os(Vd^{-1.3})+O(|S|).
+\end{equation}
+Let first $t_e=y^0_e+w_e\ge0$. We use the inequality $\kl tq\le(t-q)^2/(q(1-q))\le d(t-q)^2$.
+\begin{itemize}
+\item On edges without end in $A\cup S$, $t_e-q=w_e$. The total is at most $d\|w\|_2^2=\Os(Vd^{-1.3}+|S|d^{-0.6})$.
+\item There are at most $d|S|$ edges with an end in $S$. On them $|t_e-q|\le\frac2d+|w_e|$, and the total is at most $O(|S|)+2d\|w\|_2^2$.
+\item There are at most $d|A|$ edges with one end in $A$ and no end in $S$. On them $y^0_e=1/d$, and $\kl{\frac1d}{\frac2d}=(1-\log2)/d+O(d^{-2})$. This gives $|A|(1-\log2)+O(|A|/d)$. The numbers $t_e$ lie between $\frac1{2d}$ and $\Os(d^{-0.8})$, where the derivative of $\kl\cdot q$ is $O(\log d)$. So $w$ changes the total by at most $O(\log d)\,|A|\,M(w)=\Os(Vd^{-1.7})$.
+\item There are $\Os(|A|d^{0.2})$ edges with both ends in $A$. On them $y^0_e=0$, and the total is at most $\Os(|A|d^{0.2})d^{-1}+2d\|w\|_2^2=\Os(Vd^{-1.3}+|S|d^{-0.6})$.
+\end{itemize}
+
+Now we add $z$. Since $t_e+z_e\le1-\alpha/2$, integrating the derivative $\log\frac{s(1-q)}{q(1-s)}$ from $t_e$ to $t_e+z_e$ gives
+\[
+     \kl{t_e+z_e}q-\kl{t_e}q\le z_e\Bigl(\log\frac{t_e+z_e}q+C\Bigr).
+\]
+Write $\nu=\nu_e(R)$. By~\eqref{eq:z}, $(t_e+z_e)/q\le\frac12(4+\nu+d|w_e|)\le2(1+\nu)\bigl(1+\frac{d|w_e|}{1+\nu}\bigr)$. So the increase is at most
+\[
+   z_e\log(1+\nu)+C'z_e+z_e\frac{d|w_e|}{1+\nu} .
+\]
+Since $z_e\le2(1+\nu)/d$, the last term is at most $\frac12z_e+\frac12z_e\frac{d^2w_e^2}{(1+\nu)^2}\le\frac12z_e+d\,w_e^2$. The terms in $z_e$ have total $O(|S|)$ by~\eqref{eq:zsum}. For the first term, we use~\eqref{eq:z} and $\log(1+x)\le x$:
+\begin{equation}\label{eq:phi-use}
+  \sum_ez_e\log(1+\nu_e(R))\le\sum_e\frac{\nu_e(R)\log(1+\nu_e(R))}d+\frac2d\sum_e\nu_e(R)=\Phi(R)\log d+2|R|.
+\end{equation}
+This proves~\eqref{eq:KL}.
+
+\emph{Step 2: the entropy.} The number of ordinary edges is
+\[
+    m_1=\sum_ey_e=V-|B|-\tfrac12(|A|+|S|),
+\]
+and $|E(G)|=\frac{Vd}2-d|B|+\Os(Vd^{-0.8})+O(|S|)$. From the identity $\hh(t)=-\kl tq-t\log q-(1-t)\log(1-q)$ we get
+\begin{align*}
+ \sum_e\hh(y_e)&=-|E(G)|\log(1-q)+m_1\log\frac{1-q}q-\sum_e\kl{y_e}q\\
+   &=m_1\log\frac d2+V-2|B|-\frac Vd-\sum_e\kl{y_e}q+\Os(Vd^{-1.8})+O(|S|/d).
+\end{align*}
+Indeed $-|E(G)|\log(1-q)=V+\frac Vd-2|B|+\cdots$ and $m_1\log(1-q)=-\frac{2V}d+\cdots$.
+
+\emph{Step 3: the vertex terms.} All degrees $d_v$ in $G$ are $d-\Os(d^{0.2})$. The bracket in~\eqref{eq:lower} has logarithm $\log2-2+1/d_v+O(d_v^{-2})$ if $b_v=2$, and $-1+O(1/d_v)$ if $b_v=1$. There are $|A|+|S|$ vertices with $b_v=1$, and $V-|B|-|A|-|S|$ with $b_v=2$. The sum is
+\[
+ (V-|B|)(\log2-2)+(|A|+|S|)(1-\log2)+\frac Vd+\Os(Vd^{-1.8})+O(|S|/d).
+\]
+
+\emph{Step 4: the sum.} We add Steps 2 and 3 and use~\eqref{eq:KL}. The terms $V/d$ cancel, and so do the terms $|A|(1-\log2)$. For a fixed $P_A$, the logarithm of the number of subgraphs is at least
+\[
+ V(\log d-1)-|B|\log d-\tfrac12\bigl(|A|+|S|\bigr)\log\frac d2-\Phi(R)\log d-\Os(Vd^{-1.3})-O(|S|).
+\]
+Finally we add the logarithm of the number of choices of $P_A$ in Lemma~\ref{lem:A}. Since $|A|=2|B|-|H|$,
+\[
+ -|B|\log d-\tfrac12|A|\log\frac d2+|A|\log d-(|B|-|H|)\log2=-\tfrac12|H|\log\frac d2 .
+\]
+Different pairs ($P_A$, subgraph of $G$) give different sets $X$, because $P_A$ consists of the edges of $X$ that meet $B$. This proves~\eqref{eq:layer}.
+\end{proof}

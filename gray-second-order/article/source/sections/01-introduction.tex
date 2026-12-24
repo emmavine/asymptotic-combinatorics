@@ -1,0 +1,77 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The result}
+The vertices of the hypercube $Q_n$ are the $N=2^n$ words of $n$ bits, and two words are adjacent if they differ in exactly one bit. A Hamilton cycle of $Q_n$ is a cyclic binary Gray code. Let $H_n$ be the number of Hamilton cycles of $Q_n$, counted as sets of edges, so that neither the starting word nor the direction of traversal matters. All logarithms are natural unless a base is shown.
+
+\begin{maintheorem}\label{thm:main}
+There are constants $C$ and $n_0$ such that, for all $n\ge n_0$,
+\begin{equation}\label{eq:main}
+ \log n-1-Cn^{-11/10}\ \le\ \frac{\log H_n}{2^n}\ \le\ \log n-1+C\,\frac{\log n}{n^2}.
+\end{equation}
+In particular, $H_n^{1/2^n}=\dfrac n\e+O(n^{-1/10})$.
+\end{maintheorem}
+
+The second statement follows by taking exponentials. In words: the additive error in the approximation of $H_n^{1/2^n}$ by $n/\e$ tends to zero, and if $2^{-n}\log H_n$ has an expansion $\log n-1+c_1/n+o(1/n)$, then $c_1=0$. The theorem shows that this expansion holds. It says nothing about the term of order $n^{-2}$.
+
+\subsection{What was known}
+The value $n/\e$ is an old conjecture. In 1975 Smith~\cite{Smi75} proved that
+\[
+   H_n<\tfrac12\bigl((n!)^{1/n}+0.137\bigr)^{2^n}\qquad(n\ge5).
+\]
+Since $(n!)^{1/n}=\frac n\e+\frac{\log(2\pi n)}{2\e}+o(1)$, this already gives the upper bound
+\begin{equation}\label{eq:smith}
+      H_n^{1/2^n}\le\frac n\e+O(\log n).
+\end{equation}
+Smith ended his paper by saying that his result supports ``the conjecture'' that $H_n^{1/2^n}/n\to1/\e$. He gives no source for it. A draft of Knuth's book \cite[answer to Exercise~46]{KnuDraft} reports the same asymptotics as an unpublished conjecture of Leo Moser. M\"utze's survey \cite[Section~3.11, Problem~P12]{Mut23} asks for the constant $\lambda$ in $H_n^{1/2^n}=(\lambda+o(1))\,n/\e$ and records that $\lambda\in[1/4,1]$. Perezhogin and Potapov~\cite{PP01} determined the logarithms of the numbers of perfect matchings and of $2$-factors of $Q_n$ up to an error $o(2^n)$, and proved the explicit upper bound \cite[Theorem~3]{PP01}
+\[
+   \frac{\log H_n}{2^n}\le\log n-1+\frac1{2n}\Bigl(\log(2\pi n)+\frac1{6n}\Bigr)\qquad(n\ge3).
+\]
+Feder and Subi \cite[Corollary~3]{FS09} determined $\log H_n$ up to a factor $1+o(1)$; their upper bound also has an error $O(\log n/n)$ in the logarithm.
+
+The earlier paper~\cite{Vin26} of the author proves that $\lambda=1$, in the form
+\[
+   H_n^{1/2^n}=\frac n\e+O(\log n),\qquad\text{that is,}\qquad \frac{\log H_n}{2^n}=\log n-1+O\Bigl(\frac{\log n}n\Bigr),
+\]
+and this statement has been checked in Lean. The upper half of this estimate is not new: it is Smith's bound~\eqref{eq:smith}. The paper~\cite{Vin26} says that the upper bound was known, and refers to Br\'egman's theorem~\cite{Bre73} and to~\cite{PP01}; it should have cited Smith. It should also have cited the theorem of Christoph et al.~\cite{CDGHMM25} on the number of cycles in a random union of cycles (see Section~\ref{sec:cycles}): together with the van der Waerden bound and the construction of~\cite{Vin26}, this theorem already gives $\lambda=1$, with the error $O(\log^2n)$. So the contribution of~\cite{Vin26} to the estimate above is the construction that joins the layers, which gives the lower bound, and the saving of one logarithm. We know of no other published \emph{two-sided} estimate of $H_n^{1/2^n}$ that is finer than a factor $1+o(1)$. For the upper bound alone, the explicit results above all have an error of order $\log n/n$ in the logarithm.
+
+\subsection{What is added here}
+The present paper improves the error term from $O(\log n)$ to $O(n^{-1/10})$, on both sides. This is a refinement of a known asymptotic formula, not a new leading term, and the proof is much longer than that of~\cite{Vin26}. The text can be read independently of~\cite{Vin26}; Section~\ref{sec:architecture} explains why the simpler construction loses at least a constant.
+
+Along the way we need the number of perfect matchings of $Q_d$ with one more term than Br\'egman's theorem gives:
+\[
+    2^{-d}\log\pmc(Q_d)=\frac{\log d-1}2+\frac1{4d}+O\Bigl(\frac{\log d}{d^2}\Bigr).
+\]
+To estimate $\pmc(Q_d)$ is Problem~1.1(i) of Alon, Balogh and Potapov~\cite{ABP25}. Their Proposition~1.3 gives $\frac1{4d}$ as a lower bound for the second term and $(1+o(1))\frac{\log d}{4d}$ as an upper bound. Two recent papers quote the state of the art as $2^{-d}\log\pmc(Q_d)=\frac{\log d-1}2+O(\frac{\log d}d)$ \cite[(1.1)]{GKW26}, \cite[Section~1]{Den26}. The lower bound comes from a theorem of Schrijver~\cite{Sch98}. We prove in Section~\ref{sec:matchings} that it gives the right term of order $1/d$; we have not found this in the literature.
+
+\subsection{Small dimensions, and the next term}
+The exact values of $H_n$ are known for $n\le6$ \cite{OEIS,HO14}. Table~\ref{tab:small} compares them with $n/\e$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crcccc}
+\toprule
+$n$ & $H_n$ & $H_n^{1/2^n}$ & $n/\e$ & $\delta_n=H_n^{1/2^n}-n/\e$ & $n\,\delta_n$\\
+\midrule
+$2$ & $1$ & $1.0000$ & $0.7358$ & $0.264$ & $0.53$\\
+$3$ & $6$ & $1.2510$ & $1.1036$ & $0.147$ & $0.44$\\
+$4$ & $1344$ & $1.5686$ & $1.4715$ & $0.097$ & $0.39$\\
+$5$ & $906545760$ & $1.9051$ & $1.8394$ & $0.066$ & $0.33$\\
+$6$ & $35838213722570883870720$ & $2.2512$ & $2.2073$ & $0.044$ & $0.26$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact values. The difference $\delta_n$ already decreases, which agrees with Theorem~\ref{thm:main} but does not prove anything.}\label{tab:small}
+\end{table}
+
+\emph{Heuristic, neither proved nor formalized.} We expect that
+\begin{equation}\label{eq:conjecture}
+ \frac{\log H_n}{2^n}=\log n-1+\frac1{6n^2}+o(n^{-2}),\qquad\text{that is,}\qquad
+ H_n^{1/2^n}=\frac n\e+\frac1{6\e n}+o\Bigl(\frac1n\Bigr).
+\end{equation}
+The reasoning is as follows. For the lattice $\mathbb Z^d$, a formal expansion of the entropy of perfect matchings in powers of $1/d$ is known to many terms \cite{BFP13}. It begins with $\frac12\log(2d)-\frac12+\frac1{8d}+\frac5{96d^2}$, that is, $\frac12(\log k-1)+\frac1{4k}+\frac5{24k^2}$ in terms of the degree $k=2d$. If the cube has the same first terms, as formal computations suggest, then the number of ordered pairs of disjoint perfect matchings of $Q_n$ should have logarithm $N(\log n-1+\frac5{12n^2}+\cdots)$. The union of such a pair is a union of cycles. In a random pair, one expects about $N/(4n^2)$ components that are cycles of length four, with a distribution close to a Poisson law, and few other short cycles. Forbidding them should cost $N/(4n^2)$ in the logarithm, and $\frac5{12}-\frac14=\frac16$. In Table~\ref{tab:small} the last column is still far from $1/(6\e)\approx0.061$; the data neither confirm nor refute~\eqref{eq:conjecture}.
+
+\subsection{What stops the method}
+The exponent $1/10$ is a convenient choice and not a natural limit; Section~\ref{sec:exponents} explains where it comes from. There is, however, an obstacle that better exponents cannot remove. We take a random union of cycles in each layer and open every cycle that closes. As said above, one expects about $V/(4d^2)$ closed squares in a layer with $V=2^d$ vertices. In our accounting, each opening costs a multiple of $\log d$, because its position must be recorded. So the method as it stands cannot give an error smaller than about $\log n/n^2$ in the logarithm, or $\log n/n$ for $H_n^{1/2^n}$, and it cannot reach~\eqref{eq:conjecture}. For that, one would have to recover the entropy of the openings and not only to bound it. On the side of the upper bound, one would have to show that a random pair of disjoint matchings avoids closed squares with probability at most $\exp(-(\frac14-o(1))N/n^2)$.
+
+\subsection{Status of the proof}
+Both forms of Theorem~\ref{thm:main} have been formalized in Lean~4; Section~\ref{sec:formal} says what this covers and where the formal proof differs from the text. The constants $C$ and $n_0$ could be extracted from the proof, but $n_0$ would be enormous, since we use freely that a power of $\log n$ such as $(\log n)^{100}$ is smaller than a small power of $n$.

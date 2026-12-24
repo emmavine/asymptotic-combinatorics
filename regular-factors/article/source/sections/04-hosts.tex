@@ -1,0 +1,140 @@
+\section{Counting factors of a regular host}\label{sec:hosts}
+
+In this section $G$ is a $g$-regular graph on $n$ vertices with $q(G)\ge\tau n$, where $\tau\in(0,1)$ is fixed. Testing $Q$ on a coordinate vector gives $g\ge q(G)\ge\tau n$; in particular $n/g=O(1)$. The implied constants in Lemmas~\ref{lem:cov} and~\ref{lem:universal} depend only on $\tau$, $\ell_0$ and $r_0$.
+
+\subsection{Covariances}
+Put $P=gQ^{-1}$. For an edge $e=xy$ of $G$ let $Z_e=(\Lambda g)^{1/2}(Y_x+Y_y)$, with $Y$ as in Theorem~\ref{thm:IM}.
+
+\begin{lemma}\label{lem:cov}
+For distinct vertices $x,y$ we have $P_{xx}=1+O(1/g)$ and $P_{xy}=O(1/g)$, and $\sum_yP_{xy}=\frac12$ for every $x$. For edges $e,e'$ of $G$,
+\begin{equation}\label{eq:covZ}
+\Cov(Z_e,Z_{e'})=\sum_{x\in e,\,y\in e'}P_{xy}=\abs{e\cap e'}+O(1/g).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From $(gI+A)Q^{-1}=Q^{-1}(gI+A)=I$ we get $gQ^{-1}=I-AQ^{-1}$ and $AQ^{-1}=g^{-1}(A-AQ^{-1}A)$, hence
+\[
+P=I-\tfrac1gA+\tfrac1gAQ^{-1}A .
+\]
+The columns of $A$ have Euclidean norm $g^{1/2}$ and $\norm{Q^{-1}}=1/q(G)$, so the entries of $AQ^{-1}A$ are at most $g/q(G)\le1/\tau$ in absolute value. This gives the first two estimates. Since $Q\bone=2g\bone$, we have $P\bone=\frac12\bone$. Finally $\Cov(Z_e,Z_{e'})=\Lambda g\sum_{x\in e,y\in e'}(\Lambda Q)^{-1}_{xy}$, which is~\eqref{eq:covZ}.
+\end{proof}
+
+\subsection{The sum of cumulants is universal}
+
+\begin{lemma}\label{lem:universal}
+Let $\ell_0\ge3$ and $r_0\ge1$ be fixed. There are an integer $M$ and real polynomials $a_1,\dots,a_M$, depending only on $\ell_0$ and $r_0$, such that, for every $G$ as above and every $\lambda\in(0,1)$ with $\Lambda g\ge1$,
+\begin{equation}\label{eq:sdef}
+S(G)=n\,s(g,\lambda)+O\Bigl(\frac1{\Lambda g}\Bigr),\qquad s(g,\lambda)=\sum_{m=1}^Ma_m(\Lambda)\,(\Lambda g)^{-m}.
+\end{equation}
+\end{lemma}
+
+Steps~2 and~3 of the proof follow~\cite[Section~2]{IM}. The expression of the cumulants as a sum over connected pairings is their Theorem~2.2. The count of Step~3, in which at least $c-1$ covariances of order $1/n$ compensate the choice of the $c$ components, is that of their Lemma~2.3 and Theorem~2.4. We give complete arguments, so that Lemma~\ref{lem:universal} is unconditional, and because we need to know which tuples contribute to the leading order when the host is $g$-regular. What we add is the value of the leading term (Step~4), the fact that it does not depend on $G$, and the calibration of the next subsection.
+
+\begin{proof}
+\emph{Step 1: the coefficients.} We have $c_\ell(\lambda)=\mathrm i^\ell\kappa_\ell(\lambda)/\ell!$, where $\kappa_\ell(\lambda)$ is the $\ell$-th cumulant of a Bernoulli variable of mean $\lambda$. Since $\kappa_1=\lambda$ and $\kappa_{\ell+1}(\lambda)=\lambda(1-\lambda)\kappa_\ell'(\lambda)$, we can write $\kappa_\ell=\Lambda p_\ell(\lambda)$ for $\ell\ge2$, with a polynomial $p_\ell$. Exchanging the two values of the variable gives $p_\ell(1-\lambda)=(-1)^\ell p_\ell(\lambda)$ for $\ell\ge2$. Therefore
+\[
+f(Y)=\sum_{\ell=3}^{\ell_0}\sum_{e\in E(G)}\frac{\mathrm i^\ell p_\ell(\lambda)}{\ell!}\,g^{-1}(\Lambda g)^{1-\ell/2}\,Z_e^\ell .
+\]
+
+\emph{Step 2: Wick's formula.} Let $\ell_1,\dots,\ell_r\in\{3,\dots,\ell_0\}$, and take $r$ groups of points, the $i$-th one with $\ell_i$ points. Let $\Pi(\ell_1,\dots,\ell_r)$ be the set of pairings $\pi$ of all the points which are \emph{connected}: the graph on $\{1,\dots,r\}$ in which $i$ and $j$ are adjacent when a pair of $\pi$ joins the groups $i$ and $j$ is connected. For $\pi\in\Pi(\ell_1,\dots,\ell_r)$ put
+\[
+T_\pi(G)=\sum_{(e_1,\dots,e_r)\in E(G)^r}\ \prod_{\{a,b\}\in\pi}\Cov\bigl(Z_{e_{i(a)}},Z_{e_{i(b)}}\bigr),
+\]
+where $i(a)$ is the group of the point $a$. By Wick's formula $\E\prod_iZ_{e_i}^{\ell_i}$ is the sum over all pairings of the products of covariances. Splitting each pairing into its connected parts, and comparing with the relation between moments and joint cumulants, we see that the joint cumulant of $Z_{e_1}^{\ell_1},\dots,Z_{e_r}^{\ell_r}$ is the sum over the connected pairings only. By multilinearity,
+\begin{equation}\label{eq:kappar}
+\kappa_r(f(Y))=\sum_{\ell_1,\dots,\ell_r=3}^{\ell_0}\ \prod_{i=1}^r\frac{\mathrm i^{\ell_i}p_{\ell_i}(\lambda)}{\ell_i!}\,(\Lambda g)^{-m}g^{-r}\sum_{\pi\in\Pi(\ell_1,\dots,\ell_r)}T_\pi(G),
+\qquad m=\sum_{i=1}^r\Bigl(\frac{\ell_i}2-1\Bigr).
+\end{equation}
+There is no pairing unless $\sum\ell_i$ is even. In that case $m$ is an integer, and $m\ge r/2>0$ since $\ell_i\ge3$; so $m\ge1$. We shall prove that for every connected pairing $\pi$ of $r$ groups there is a real number $t_\pi$, depending only on $\pi$, with
+\begin{equation}\label{eq:Tpi}
+T_\pi(G)=t_\pi\,n\,g^r+O(g^r).
+\end{equation}
+
+\emph{Step 3: only forests matter.} Consider the $r$-tuples $(e_1,\dots,e_r)$ of edges whose union has $v$ vertices and $c$ connected components. There are $O(n^cg^{v-c})$ of them: choose one vertex in each component, then add the other vertices one by one, each as a neighbour of a previous one. As $\pi$ is connected, at least $c-1$ of its pairs join groups whose edges lie in different components; the corresponding covariances are $O(1/g)$ by~\eqref{eq:covZ}, and all the others are $O(1)$. So these tuples contribute $O(n^cg^{v-c-(c-1)})=O(n\,g^{v-c})$ to $T_\pi(G)$. If they satisfy one of the following conditions, the contribution is $O(n\,g^{r-1})=O(g^r)$:
+\begin{itemize}
+\item $v-c\le r-1$, that is, the edges $e_1,\dots,e_r$ are not distinct or their union contains a cycle;
+\item more than $c-1$ pairs of $\pi$ join groups lying in different components;
+\item some pair of $\pi$ joins two groups whose edges are disjoint but lie in the same component.
+\end{itemize}
+Indeed, in the last two cases there is an additional factor $O(1/g)$. In all the remaining cases $e_1,\dots,e_r$ are the distinct edges of a forest with $c$ components, exactly $c-1$ pairs of $\pi$ join different components, so that they form a tree on the set of components, and every other pair joins two equal or two adjacent edges.
+
+\emph{Step 4: the contribution of a forest.} Up to isomorphism there are finitely many forests $F$ with $r$ edges numbered from $1$ to $r$ and without isolated vertices. Fix one for which $\pi$ has the properties just described, and consider the tuples $(e_1,\dots,e_r)$ which form a copy of $F$. They correspond, up to the finite number of automorphisms of $F$ which fix every edge, to the injective maps $\varphi:V(F)\to V(G)$ which send edges to edges. By~\eqref{eq:covZ} the pairs of $\pi$ inside a component contribute a constant factor, equal to $2$ to the number of pairs inside a group, up to a factor $1+O(1/g)$. For the $c-1$ other pairs we expand each covariance as a sum of four entries of $P$. We are left with a bounded number of sums of the form
+\[
+V=\sum_\varphi\prod_{t=1}^{c-1}P_{\varphi(x_t)\varphi(y_t)},
+\]
+where the pairs $\{x_t,y_t\}$ of vertices of $F$ join the components of $F$ into a tree. We claim that
+\begin{equation}\label{eq:V}
+V=\bigl(-\tfrac12\bigr)^{c-1}n\,g^r+O(n\,g^{r-1}),\qquad \sum_\varphi\prod_{t=1}^{c-1}\bigl\lvert P_{\varphi(x_t)\varphi(y_t)}\bigr\rvert=O(n\,g^r).
+\end{equation}
+The second estimate follows from the count of Step~3, as the number of maps is $O(n^cg^{r})$ (here $v-c=r$) and each factor is $O(1/g)$, because $\varphi$ is injective. It shows that the relative errors $1+O(1/g)$ above change the result by $O(n\,g^{r-1})$ only.
+
+We prove the first estimate by induction on $c$. For $c=1$, $V$ is the number of maps $\varphi$, which is $n(g^r+O(g^{r-1}))$: choose the image of one vertex, then extend along the edges of the tree, with $g-O(1)$ choices each time. Let $c\ge2$, let $T$ be a component which is a leaf of the tree of components, with $t$ edges, and let $\{x,y\}$ be the pair which attaches it, $x\in T$, $y\notin T$. Fix the restriction $\varphi'$ of $\varphi$ to $V(F)\setminus V(T)$, let $U$ be its image, of size $O(1)$, and let $w=\varphi'(y)$. For every $z\notin U$ the number of admissible embeddings of $T$ avoiding $U$ and sending $x$ to $z$ is $g^t+O(g^{t-1})$. By Lemma~\ref{lem:cov}, $\sum_z\abs{P_{zw}}=O(1)$ and
+\[
+\sum_{z\notin U}P_{zw}=\frac12-P_{ww}-\sum_{z\in U\setminus\{w\}}P_{zw}=-\frac12+O(1/g).
+\]
+Hence the sum over the embeddings of $T$ equals $-\frac12g^t+O(g^{t-1})$, uniformly in $\varphi'$. We multiply by the product of the other factors $P$ and sum over $\varphi'$. The main term is given by the induction hypothesis for $F$ without $T$, and the error is controlled by the second estimate in~\eqref{eq:V} for the same forest. This proves~\eqref{eq:V}, and~\eqref{eq:Tpi} follows by summing over the finitely many forests $F$ and choices of endpoints.
+
+\emph{Step 5: conclusion.} Insert~\eqref{eq:Tpi} in~\eqref{eq:kappar} and in the definition of $S(G)$. The error terms give $O((\Lambda g)^{-m})=O((\Lambda g)^{-1})$. The main terms give $n$ times a finite sum of terms $\mathrm i^{\sum\ell_i}\,b\prod_ip_{\ell_i}(\lambda)\,(\Lambda g)^{-m}$ with real constants $b$. Here $\sum\ell_i$ is even. So the coefficient is real, and $\prod_ip_{\ell_i}(\lambda)$ is invariant under $\lambda\mapsto1-\lambda$, that is, it is a polynomial in $\Lambda$.
+\end{proof}
+
+\subsection{Calibration on a complete graph}
+Fix $\sigma\in(0,1)$ and let $\sigma'=\sigma/2$. From now on $\ell_0$ and $r_0$ are the integers attached to $\sigma'$ in Theorem~\ref{thm:IM}, and $s(g,\lambda)$ is the corresponding function of Lemma~\ref{lem:universal}. Let
+\begin{equation}\label{eq:Edef}
+D(g,d)=\log\binom gd-gH(\lambda)+\tfrac12\log(2\pi\Lambda g).
+\end{equation}
+
+\begin{lemma}[conditional on {\cite[Theorem~1.2]{IM}}]\label{lem:calibration}
+As $g\to\infty$, uniformly over all integers $d$ with $g^\sigma\le d\le g-g^\sigma$,
+\[
+s(g,d/g)=D(g,d)-\frac1{4g}+o(1/g).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: even degrees.} Let $d$ be an even integer with $g^{\sigma'}\le d\le g-g^{\sigma'}$, and apply Theorem~\ref{thm:IM} to $K_{g+1}$, that is, with $n=g+1$. The hypotheses~\eqref{eq:IMhyp} hold for large $g$, with $\tau=\frac12$: $\Lambda\ge\frac12\min(d,g-d)/g\ge\frac12g^{\sigma'-1}$, $q(K_{g+1})=g-1$ and $h(K_{g+1})\ge n/2$. The eigenvalues of $Q$ are $2g$ and, with multiplicity $g$, $g-1$; so $\det(Q/g)=2(1-1/g)^g=2\e^{-1}(1+o(1))$. Since $(2\pi)^{n/2}\det(\Lambda Q)^{1/2}=(2\pi\Lambda g)^{n/2}\det(Q/g)^{1/2}$, formula~\eqref{eq:IM} gives
+\[
+\log\N(K_{g+1},d)=\tfrac12\log2+\tfrac12+\tfrac{gn}2H(\lambda)-\tfrac n2\log(2\pi\Lambda g)+S(K_{g+1})+o(1).
+\]
+On the other hand, by Theorem~\ref{thm:regular} and~\eqref{eq:logW}, $\log\N(K_{g+1},d)=\log\gamma+n\log\binom gd-\frac{gn}2H(\lambda)+o(1)$, where $\log\gamma=\frac12\log2+\frac14$. Comparing, we get $S(K_{g+1})=nD(g,d)-\frac14+o(1)$. By Lemma~\ref{lem:universal}, and since $\Lambda g\to\infty$, it follows that $n\,s(g,\lambda)=nD(g,d)-\frac14+o(1)$ with $n=g+1$. Therefore
+\begin{equation}\label{eq:even}
+g\Bigl(s(g,d/g)-D(g,d)+\frac1{4g}\Bigr)\to0
+\end{equation}
+as $g\to\infty$, uniformly over the even integers $d\in[g^{\sigma'},g-g^{\sigma'}]$.
+
+\emph{Step 2: the form of $D$.} Let $\log j!=j\log j-j+\frac12\log(2\pi j)+\sum_{i=1}^J\beta_ij^{1-2i}+O(j^{-2J-1})$ be Stirling's expansion. Inserting it in~\eqref{eq:Edef}, all the terms before the sum cancel. As $\min(d,g-d)\ge d(g-d)/g=\Lambda g$, we obtain
+\[
+D(g,d)=\sum_{i=1}^J\beta_i\,(\Lambda g)^{1-2i}\bigl(\Lambda^{2i-1}-\lambda^{2i-1}-(1-\lambda)^{2i-1}\bigr)+O\bigl((\Lambda g)^{-2J-1}\bigr).
+\]
+The brackets are symmetric in $\lambda$ and $1-\lambda$, hence polynomials in $\Lambda$. Since $\Lambda g\ge\frac12g^{\sigma'}$, we can fix $J$ so that the error is $o(1/g)$. Also $\frac1{4g}=\frac\Lambda4(\Lambda g)^{-1}$. Together with~\eqref{eq:sdef} this shows that, uniformly over all integers $d\in[g^{\sigma'},g-g^{\sigma'}]$,
+\begin{equation}\label{eq:delta}
+g\Bigl(s(g,d/g)-D(g,d)+\frac1{4g}\Bigr)=\Delta(g,\Lambda)+o(1),\qquad \Delta(g,\Lambda)=\sum_{m=1}^{M'}\sum_{j\le m}b_{m,j}\,\Lambda^{-j}g^{1-m},
+\end{equation}
+where the double sum is finite and the real numbers $b_{m,j}$ depend only on $\sigma$; the integers $j$ may be negative. By Step~1, $\Delta(g,\Lambda)\to0$ along the even $d$.
+
+\emph{Step 3: all degrees.} Fix $\lambda_*\in(0,1)$ and let $d$ be even with $d/g\to\lambda_*$. In the limit $\sum_{j\le1}b_{1,j}(\lambda_*(1-\lambda_*))^{-j}=0$. This holds for every $\lambda_*$, so $b_{1,j}=0$ for all $j$. For $\alpha\in(\sigma',1)$ let now $d$ be an even integer with $d\sim g^\alpha$. Then $\Lambda\sim g^{\alpha-1}$ and
+\[
+\Lambda^{-j}g^{1-m}\sim g^{u_{m,j}(\alpha)},\qquad u_{m,j}(\alpha)=(1-\alpha)j+1-m .
+\]
+The affine functions $u_{m,j}$ are pairwise distinct, so for all but finitely many $\alpha$ their values at $\alpha$ are distinct. For such $\alpha$ the sum $\Delta$ is equivalent to its term of largest exponent among those with $b_{m,j}\ne0$, and since $\Delta\to0$ this exponent is negative. Hence $u_{m,j}(\alpha)<0$ for all $m,j$ with $b_{m,j}\ne0$ and all but finitely many $\alpha\in(\sigma',1)$; by continuity $u_{m,j}(\sigma')\le0$. Moreover $u_{m,j}(1)=1-m<0$, because $m\ge2$. As $u_{m,j}$ is affine, it is negative on $(\sigma',1]$, so there is $\omega>0$ with $u_{m,j}\le-\omega$ on $[\sigma,1]$ for these finitely many pairs.
+
+Let finally $d$ be any integer with $g^\sigma\le d\le g/2$, and write $d=g^\alpha$ with $\alpha\in[\sigma,1]$. Then $\frac12g^{\alpha-1}\le\Lambda\le g^{\alpha-1}$, so every term of $\Delta$ is $O(g^{-\omega})$ and $\Delta(g,\Lambda)\to0$ uniformly. The case $d>g/2$ is the same, since $\Lambda$ does not change when $d$ is replaced by $g-d$. With~\eqref{eq:delta} this proves the lemma.
+\end{proof}
+
+\begin{remark}
+The first coefficient can be computed directly and compared with Lemma~\ref{lem:calibration}. Only the terms $r=1$, $\ell_1=4$ and $r=2$, $\ell_1=\ell_2=3$ contribute to $(\Lambda g)^{-1}$; they give $\frac14(1-6\Lambda)$ and $-\frac13(1-4\Lambda)$, so that $a_1=-\frac1{12}(1+2\Lambda)$. This agrees with $D(g,d)-\frac1{4g}=\frac1{12g}\bigl(1-\frac1\Lambda\bigr)-\frac1{4g}+O((\Lambda g)^{-3})$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:host}}
+Let $G$ and $d$ be as in the theorem. Then $\min(d,g-d)\ge n^\sigma$ and $g\le n$, so $\Lambda\ge\frac12n^{\sigma-1}\ge\frac12n^{\sigma'-1}$ and $\Lambda^{-1}\log^2n\le2n^{1-\sigma}\log^2n\le\tau n\le h(G)$ for $n$ large. Thus Theorem~\ref{thm:IM} applies with the exponent $\sigma'$. Moreover $g\ge\tau n\to\infty$, $g^\sigma\le n^\sigma\le d\le g-g^\sigma$ and $\Lambda g\to\infty$, so by Lemmas~\ref{lem:universal} and~\ref{lem:calibration}, and since $n/g=O(1)$, $S(G)=nD(g,d)-\frac n{4g}+o(1)$. Inserting this in~\eqref{eq:IM},
+\begin{align*}
+\log\N(G,d)&=\log2+\tfrac{gn}2H(\lambda)-\tfrac n2\log(2\pi\Lambda g)-\tfrac12\log\det(Q/g)+nD(g,d)-\tfrac n{4g}+o(1)\\
+&=\log2-\tfrac n{4g}-\tfrac12\log\det(Q/g)+n\log\tbinom gd-\tfrac{gn}2H(\lambda)+o(1),
+\end{align*}
+which is~\eqref{eq:host}, by~\eqref{eq:logW}.
+
+Suppose now that $\rho(G)\le\eta_nn$ with $\eta_n\to0$. Let $g=\mu_1,\mu_2,\dots,\mu_n$ be the eigenvalues of $A$, with $\mu_1$ belonging to $\bone$, and put $x_i=\mu_i/g$. Then $\max_{i\ge2}\abs{x_i}\le\rho(G)/g\to0$. From $\operatorname{tr}A=0$ and $\operatorname{tr}A^2=ng$ we get $\sum_{i\ge2}x_i=-1$ and $\sum_{i\ge2}x_i^2=\frac ng-1$. Hence
+\[
+\log\det(Q/g)=\log2+\sum_{i\ge2}\Bigl(x_i-\frac{x_i^2}2+O(\abs{x_i}^3)\Bigr)=\log2-\frac12-\frac n{2g}+O\Bigl(\frac{\rho(G)}g\cdot\frac ng\Bigr),
+\]
+and the error is $o(1)$. The first fraction in~\eqref{eq:host} is therefore $(1+o(1))\,2^{1/2}\e^{1/4}$.\qed

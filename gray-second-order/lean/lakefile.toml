@@ -1,0 +1,44 @@
+name = "graySecondOrder"
+version = "1.0.0"
+description = "Counting cyclic Gray codes with a vanishing additive error"
+keywords = ["math", "combinatorics", "hypercube", "Hamiltonian cycle", "Gray code", "perfect matching", "entropy"]
+license = "Apache-2.0"
+defaultTargets = ["GrayFine"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.unnecessarySimpa = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The statements with Mathlib only (`GrayFine/Statement.lean`) and the proof.
+[[lean_lib]]
+name = "GrayFine"
+
+# Libraries of earlier work on which the proof builds: the hypercube and its Hamilton cycles, perfect matchings, the
+# joining of layers (`Gray`), and finite probability (`RS`).
+[[lean_lib]]
+name = "Gray"
+
+[[lean_lib]]
+name = "RS"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
