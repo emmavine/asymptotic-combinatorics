@@ -23,6 +23,7 @@ classification:
 sources:
   - title: "Pairwise compatible Euler tours up to an additive constant"
     authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25580117"
     type: "original-proof"
     relationship: "other"
     location: "compatible-euler-tours/article/compatible-euler-tours.pdf in this repository"
