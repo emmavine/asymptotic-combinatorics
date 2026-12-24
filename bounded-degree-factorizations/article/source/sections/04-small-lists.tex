@@ -1,0 +1,181 @@
+\section{Lists of factors of small total degree, and regular graphs}\label{sec:small}
+
+This section proves Propositions~\ref{prop:smalllists} and~\ref{prop:regular}. The tool is an estimate for the probability that a union of independent uniform perfect matchings, each taken inside a prescribed set of half-edges (a \emph{cell}), is a simple graph (Proposition~\ref{st:V.3}). It is proved by switchings and uses no earlier result. Applied to one cell, and then to one cell per factor, it counts the $s$-regular graphs and the lists of factors of total degree $s$ for $s\le N^{1/10}$ (Corollary~\ref{st:V.4}); it is also the main input of Section~\ref{sec:blocks}. For $b\le s\le D-b$ the number of $s$-regular graphs is deduced from Theorem~\ref{thm:local} with $a=2$ by double counting (Proposition~\ref{st:VI.1}).
+
+For an even integer $M\ge0$, $(M-1)!!=(M-1)(M-3)\cdots1$ is the number of perfect matchings of a set of $M$ elements, with $(-1)!!=1$; for odd $M$ we put $(M-1)!!=0$. We write $(x)_2=x(x-1)$. By Lemma~\ref{lem:cl-dfact},
+\begin{equation}\label{eq:sm-dfact}
+ (M-1)!!=\sqrt2\,\Bigl(\frac M\e\Bigr)^{M/2}\bigl(1+O(1/M)\bigr)\qquad(M\ge2\text{ even}).
+\end{equation}
+
+\subsection{Matchings in cells}\label{ss:sm-cells}
+
+\emph{Setting.} Let $1\le s\le N^{1/10}$. Let $\Gamma$ be a finite set of \emph{cells} and let $n_{v\gamma}\ge0$ ($v\in[N]$, $\gamma\in\Gamma$) be integers such that
+\[
+ \sum_{\gamma\in\Gamma}n_{v\gamma}=s\quad(v\in[N]),\qquad M_\gamma:=\sum_{v\in[N]}n_{v\gamma}\ \text{is even},\qquad M_\gamma\ge M_*\ \text{whenever }M_\gamma>0,
+\]
+where $M_*\ge N/(2s)$. The vertex $v$ carries $n_{v\gamma}$ distinguishable \emph{half-edges} in the cell $\gamma$. In each cell we choose a uniformly random perfect matching of its $M_\gamma$ half-edges, independently for different cells, and each matched pair $\{h,h'\}$ gives an edge between the vertices of $h$ and $h'$. The result is a multigraph on $[N]$ which may have loops and multiple edges. All families of matchings have the same probability; $\PP$ refers to this random choice. We write $X(h)$ for the vertex of a half-edge $h$; for a pair $p$ of half-edges, $p$ also denotes the event that the two half-edges of $p$ are matched with each other. In this subsection $C$ denotes an absolute constant, not necessarily the same at each occurrence, and $N\ge N_0$ for an absolute $N_0$. Since $M_*\ge N/(2s)\ge N^{9/10}/2$ and $28s^2\le28N^{1/5}$, we may assume $M_*\ge28s^2$.
+
+\emph{Bad events.} A \emph{precise loop} is a set $\{h,h'\}$ of two distinct half-edges of the same vertex in the same cell; its event is that $h$ and $h'$ are matched. A \emph{precise double edge} consists of two distinct vertices $X,Y$ and an unordered pair of disjoint pairs $\{h_1,h'_1\}$, $\{h_2,h'_2\}$ of half-edges, with $h_1,h_2$ at $X$, $h'_1,h'_2$ at $Y$, and $h_t,h'_t$ in a common cell ($t=1,2$); its event is that both pairs are matched. The multigraph is simple if and only if none of these events occurs. We list the precise loops first and then the precise double edges, each in an arbitrary order, and denote the corresponding events by $\mathcal B_1,\mathcal B_2,\dots$. Let $E_0$ be the sure event and $E_i=E_{i-1}\cap\mathcal B_i^c$. An event is \emph{admissible} if it is one of the $E_i$. As long as $\mathcal B_i$ is a precise loop (the \emph{loop phase}), $E_i$ forbids only precise loops; afterwards (the \emph{double phase}), $E_i$ forbids all precise loops and some precise double edges.
+
+\begin{lemma}\label{st:V.1}
+Let $E$ be admissible and let $p_1,\dots,p_\ell$, $\ell\le3$, be pairwise disjoint pairs of half-edges, $p_t$ consisting of two half-edges of the cell $\gamma_t$. Then
+\[
+ \PP(p_1\cap\dots\cap p_\ell\cap E)\le\prod_{t=1}^\ell\frac1{M_{\gamma_t}-14s^2}\;\PP(E).
+\]
+\end{lemma}
+
+\begin{proof}
+By induction on $\ell$ it suffices to show that $(M_\gamma-14s^2)\,\PP(p_1\cap\dots\cap p_\ell\cap E)\le\PP(p_1\cap\dots\cap p_{\ell-1}\cap E)$ for $\gamma=\gamma_\ell$. As all families of matchings are equally likely, we may compare numbers of families. Write $p_\ell=\{x,y\}$, $X=X(x)$, $Y=X(y)$. Take a family in $p_1\cap\dots\cap p_\ell\cap E$, and let $\mathcal N(Z)$ be the set of neighbours of a vertex $Z$ in its multigraph. Choose an oriented matched pair $(u,v)$ of the cell $\gamma$ such that $u,v$ belong to none of the $p_t$, and such that $U=X(u)$ and $V=X(v)$ lie outside $\{X,Y\}\cup\mathcal N(X)\cup\mathcal N(Y)$. Since the $p_t$ are matched, the matched pairs meeting them are the $p_t$ themselves, which excludes $2\ell$ oriented pairs. The set $\{X,Y\}\cup\mathcal N(X)\cup\mathcal N(Y)$ has at most $2+2s$ vertices, carrying at most $(2+2s)s$ half-edges, which excludes at most $2(2+2s)s$ oriented pairs. As $2\ell+2(2+2s)s\le14s^2$, at least $M_\gamma-14s^2$ of the $M_\gamma$ oriented matched pairs of $\gamma$ are allowed. Replace the pairs $xy$, $uv$ by $xu$, $yv$; all four half-edges lie in $\gamma$, so this is again a family of perfect matchings.
+
+The new family contains $p_1,\dots,p_{\ell-1}$ and not $p_\ell$; we check that it lies in $E$. Its only new pairs are $xu$ and $yv$, and neither is a loop, as $U\ne X$ and $V\ne Y$. In the loop phase $E$ forbids only loops, so the new family is in $E$. In the double phase we may assume $X\ne Y$: otherwise $\{x,y\}$ is a precise loop, which $E$ forbids, and the left side of the inequality vanishes. A double edge of the new family containing $xu$ would need a second pair between $X$ and $U$: it cannot be an old pair, as $U\notin\mathcal N(X)$, and it cannot be $yv$, which would force $Y=X$ or $U=Y$. The same holds for $yv$. Hence every double edge of the new family consists of old pairs, which were present in the old family; so it is not forbidden by $E$. Conversely, in the new family $u$ and $v$ are the partners of $x$ and $y$; so the new family determines the old one and $(u,v)$. This proves the inequality.
+\end{proof}
+
+\begin{lemma}\label{st:V.2}
+Let $i\ge1$, $E=E_{i-1}$, and let $\mathcal B_i$ consist of $\ell\in\{1,2\}$ pairs, lying in the cells $\gamma_1$ (and $\gamma_2$). Then
+\[
+ \PP(\mathcal B_i\cap E)\ge\Bigl(1-\frac{Cs^2}{M_*}\Bigr)\prod_{t=1}^\ell\frac1{M_{\gamma_t}}\;\PP(E).
+\]
+\end{lemma}
+
+\begin{proof}
+In both cases we define, on a subset of $E\cap\mathcal B_i^c$ called \emph{success}, a switching that produces a family in $\mathcal B_i\cap E$, such that the produced family together with $\ell$ oriented matched pairs, one in each cell $\gamma_t$, determines the original family. This gives $\PP(E\cap\mathcal B_i^c\cap\text{success})\le\prod_tM_{\gamma_t}\,\PP(\mathcal B_i\cap E)$. We then show $\PP(E\cap\text{failure})\le Cs^2M_*^{-1}\PP(E)$. Since $\PP(\mathcal B_i\cap E)\le 2M_*^{-1}\PP(E)$ by Lemma~\ref{st:V.1}, we get
+\[
+ \PP(E)=\PP(\mathcal B_i\cap E)+\PP(E\cap\mathcal B_i^c\cap\text{success})+\PP(E\cap\text{failure})\le\frac2{M_*}\PP(E)+\prod_tM_{\gamma_t}\,\PP(\mathcal B_i\cap E)+\frac{Cs^2}{M_*}\PP(E),
+\]
+which is the claim. Below, Lemma~\ref{st:V.1} is applied to $E$, with at most three pairs; failure probabilities are bounded through $\PP(\,\cdot\,\cap E\cap\mathcal B_i^c)\le\PP(\,\cdot\,\cap E)$, and $M_\gamma-14s^2\ge M_\gamma/2$.
+
+\emph{Case $\ell=1$}: $\mathcal B_i$ is a precise loop $\{x,y\}$ at $X$, in the cell $\gamma$, and we are in the loop phase. For a family in $E\cap\mathcal B_i^c$, let $\tilde x,\tilde y$ be the partners of $x,y$ (so $\tilde x\ne y$). Replace $x\tilde x$, $y\tilde y$ by $xy$, $\tilde x\tilde y$. \emph{Failure} means that $\tilde x\tilde y$ is a loop. Otherwise the new family lies in $\mathcal B_i\cap E$: its new pairs are $xy$, whose event is $\mathcal B_i$ and is not forbidden by $E_{i-1}$, and $\tilde x\tilde y$, which is not a loop, while $E$ forbids only loops. The new family and the oriented pair $(\tilde x,\tilde y)$ of $\gamma$ determine the old family. Failure means that $\tilde x,\tilde y$ are two half-edges $h\ne h'$ of a common vertex $W$ in $\gamma$, different from $x,y$; by Lemma~\ref{st:V.1},
+\[
+ \PP(E\cap\text{failure})\le\sum_W\sum_{h\ne h'}\PP(xh\cap yh'\cap E)\le\sum_W\frac{4n_{W\gamma}^2}{M_\gamma^2}\PP(E)\le\frac{4s}{M_\gamma}\PP(E),
+\]
+since $\sum_Wn_{W\gamma}^2\le s\sum_Wn_{W\gamma}=sM_\gamma$.
+
+\emph{Case $\ell=2$}: $\mathcal B_i$ is a precise double edge $x_1y_1$, $x_2y_2$ between $X\ne Y$ ($x_t$ at $X$, $y_t$ at $Y$), in the cells $\gamma_1,\gamma_2$, and we are in the double phase, so $E$ forbids all loops. For a family in $E\cap\mathcal B_i^c$ let $\tilde x_t,\tilde y_t$ be the partners of $x_t,y_t$, and write $\tilde X_t=X(\tilde x_t)$, $\tilde Y_t=X(\tilde y_t)$. Replace the four pairs $x_t\tilde x_t$, $y_t\tilde y_t$ ($t=1,2$) by $x_1y_1$, $x_2y_2$, $\tilde x_1\tilde y_1$, $\tilde x_2\tilde y_2$. \emph{Failure} is the union of the following cases:
+\begin{enumerate}
+\item[(a)] the eight half-edges $x_t,y_t,\tilde x_t,\tilde y_t$ are not distinct, that is, one of the pairs $x_1y_1$, $x_2y_2$, $x_1y_2$, $x_2y_1$ is matched ($x_1x_2$ and $y_1y_2$ are loops, which $E$ forbids);
+\item[(b)] $\tilde x_t\tilde y_t$ is a loop for some $t$;
+\item[(c)] $\tilde x_t\tilde y_t$ is parallel to an old pair other than the four removed ones, for some $t$;
+\item[(d)] $\tilde x_1\tilde y_1$ and $\tilde x_2\tilde y_2$ are parallel;
+\item[(e)] $\tilde X_t=Y$ or $\tilde Y_t=X$, for some $t$ (note that $\tilde X_t\ne X$ and $\tilde Y_t\ne Y$, since $E$ forbids the loops $x_t\tilde x_t$, $y_t\tilde y_t$);
+\item[(f)] an old pair disjoint from $\{x_1,x_2,y_1,y_2\}$ joins $X$ and $Y$.
+\end{enumerate}
+Outside failure the new family lies in $\mathcal B_i\cap E$. It has no loop: $X\ne Y$, and (b). Outside (a), the old pairs still present are disjoint from $\{x_1,x_2,y_1,y_2\}$. So a double edge containing $x_1y_1$ (or $x_2y_2$) has as second pair either the other of these two pairs, which gives $\mathcal B_i$ itself, or an old pair joining $X$ and $Y$, excluded by (f), or some $\tilde x_t\tilde y_t$, excluded by (e). A double edge containing $\tilde x_t\tilde y_t$ and neither $x_1y_1$ nor $x_2y_2$ is excluded by (c) and (d). Hence every double edge of the new family other than $\mathcal B_i$ consists of old pairs and is not forbidden by $E$, while $\mathcal B_i$ is not forbidden by $E_{i-1}$. The new family and the oriented pairs $(\tilde x_1,\tilde y_1)$ in $\gamma_1$ and $(\tilde x_2,\tilde y_2)$ in $\gamma_2$ determine the old family.
+
+Failure probabilities, each to be multiplied by $\PP(E)$: (a) at most $4\cdot2/M_*$, by Lemma~\ref{st:V.1} with one pair. (b) At most $8s/M_*$, as in the case $\ell=1$. (c) Sum over $\tilde x_1,\tilde y_1$ in $\gamma_1$ (at most $M_{\gamma_1}^2$ choices) and over a pair $hh'$ with $h$ at $\tilde X_1$, $h'$ at $\tilde Y_1$ (at most $s^2$ choices), disjoint from the removed pairs; Lemma~\ref{st:V.1} with three pairs gives $M_{\gamma_1}^2s^2\cdot8/(M_{\gamma_1}^2M_*)$; similarly for $t=2$. (d) Sum over $\tilde x_1,\tilde y_1$ and over $\tilde x_2$ among the at most $2s$ half-edges of $\tilde X_1$ and $\tilde Y_1$: at most $M_{\gamma_1}^2\cdot2s\cdot8/(M_{\gamma_1}^2M_{\gamma_2})\le16s/M_*$. (e) $\tilde X_1=Y$ means that $x_1$ is matched with one of the at most $s$ half-edges of $Y$ in $\gamma_1$: at most $2s/M_*$; the three other cases are the same. (f) At most $s^2\cdot2/M_*$. The total is at most $Cs^2/M_*$.
+\end{proof}
+
+\begin{proposition}\label{st:V.3}
+In the setting above,
+\begin{equation}\label{eq:s11}
+ \PP(\text{simple})=\exp\Bigl(-\sum_\gamma\frac{\sum_v(n_{v\gamma})_2}{2M_\gamma}-\frac14\sum_{\gamma,\gamma'}\frac{\bigl(\sum_vn_{v\gamma}(n_{v\gamma'}-\ind_{\gamma=\gamma'})\bigr)^2}{M_\gamma M_{\gamma'}}+O\Bigl(\frac{s^9}N\Bigr)\Bigr),
+\end{equation}
+where the sums run over the nonempty cells and the constant in $O(\cdot)$ is absolute. Since $s\le N^{1/10}$, the error term is $O(N^{-1/10})$.
+\end{proposition}
+
+\begin{proof}
+Let $S_1$ and $S_2$ be the two sums in \eqref{eq:s11}, with their signs removed. By Lemmas~\ref{st:V.1} and~\ref{st:V.2}, if $\PP(E_{i-1})>0$, then
+\[
+ q_i:=\PP(\mathcal B_i\mid E_{i-1})=\Bigl(1+O\Bigl(\frac{s^2}{M_*}\Bigr)\Bigr)\prod_{t}\frac1{M_{\gamma_t}},
+\]
+the product being over the cells of the pairs of $\mathcal B_i$. In particular $q_i\le2/M_*<1$, so $\PP(E_i)=(1-q_i)\PP(E_{i-1})>0$ by induction, and $\PP(\text{simple})=\prod_i(1-q_i)$.
+
+The precise loops contribute $\sum_\gamma\sum_v\binom{n_{v\gamma}}2M_\gamma^{-1}=S_1$ to $\sum_i\prod_tM_{\gamma_t}^{-1}$, and
+\[
+ S_1\le\frac1{2M_*}\sum_v\Bigl(\sum_\gamma n_{v\gamma}\Bigr)^2=\frac{Ns^2}{2M_*}\le s^3.
+\]
+For the precise double edges, consider the ordered data consisting of two vertices $X\ne Y$ and two ordered pairs $(h_1,h'_1)$, $(h_2,h'_2)$ of half-edges, with $h_1\ne h_2$ at $X$, $h'_1\ne h'_2$ at $Y$, and $h_t,h'_t$ in a common cell. Each precise double edge corresponds to exactly four such data (exchange $X$ and $Y$, exchange the two pairs). With $\gamma,\gamma'$ the cells of the two pairs, there are $n_{X\gamma}(n_{X\gamma'}-\ind_{\gamma=\gamma'})\,n_{Y\gamma}(n_{Y\gamma'}-\ind_{\gamma=\gamma'})$ data for given $\gamma,\gamma',X,Y$. Hence the double edges contribute
+\[
+ \frac14\sum_{\gamma,\gamma'}\sum_{X\ne Y}\frac{n_{X\gamma}(n_{X\gamma'}-\ind_{\gamma=\gamma'})\,n_{Y\gamma}(n_{Y\gamma'}-\ind_{\gamma=\gamma'})}{M_\gamma M_{\gamma'}}=S_2+O\Bigl(\frac{s^6}N\Bigr),
+\]
+because restoring the diagonal $X=Y$ costs at most $\frac14\sum_v\bigl(\sum_\gamma n_{v\gamma}^2\bigr)^2/M_*^2\le Ns^4/M_*^2\le4s^6/N$. Moreover $S_2\le\frac14\bigl(\sum_{\gamma,\gamma'}\sum_vn_{v\gamma}n_{v\gamma'}\bigr)^2/M_*^2=(Ns^2)^2/(4M_*^2)\le s^6$. Therefore, using $-\log(1-q)=q+O(q^2)$ for $q\le\frac12$ and $\sum_iq_i^2\le(2/M_*)\sum_iq_i$,
+\[
+ -\log\PP(\text{simple})=\sum_iq_i+O\Bigl(\sum_iq_i^2\Bigr)=(S_1+S_2)\Bigl(1+O\Bigl(\frac{s^2}{M_*}\Bigr)\Bigr)+O\Bigl(\frac{s^6}N\Bigr).
+\]
+Finally $(S_1+S_2)s^2/M_*\le2s^6\cdot s^2\cdot2s/N=4s^9/N$.
+\end{proof}
+
+\subsection{Regular graphs and lists of factors of small total degree}\label{ss:sm-small}
+
+\begin{corollary}\label{st:V.4}
+Uniformly for $1\le s\le N^{1/10}$ with $Ns$ even, and for lists $(a_1,\dots,a_m)$ of positive integers with $a_1+\dots+a_m=s$ and every $Na_i$ even,
+\begin{equation}\label{eq:s12}
+ \Nr_s=(1+o(1))\frac{(Ns-1)!!}{(s!)^N}\,\e^{-(s^2-1)/4},\qquad\sum_HT(H)=(1+o(1))\frac{\prod_i(Na_i-1)!!}{(\prod_ia_i!)^N}\,\e^{-(s^2-m)/4},
+\end{equation}
+where $H$ runs over the $s$-regular graphs on $[N]$ and $T(H)$ is the number of ordered partitions of $E(H)$ into spanning subgraphs $H_1,\dots,H_m$ with $H_i$ $a_i$-regular. Moreover
+\begin{equation}\label{eq:sm-12b}
+ \Nr_s=(1+o(1))\,B(D,s),\qquad\sum_HT(H)=(1+o(1))\,\Nr_s\,T_0,\qquad T_0=c^{\,m-1}\frac{W(s)}{\prod_{i=1}^mW(a_i)}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+\emph{Regular graphs.} Take one cell containing $s$ half-edges of each vertex: $n_v=s$, $M=Ns\ge N/(2s)$. Each simple $s$-regular graph arises from exactly $(s!)^N$ perfect matchings (one bijection, at each vertex, between its half-edges and its edges), so $\Nr_s(s!)^N=(Ns-1)!!\,\PP(\text{simple})$. In \eqref{eq:s11} the first sum is $N(s)_2/(2Ns)=\frac{s-1}2$ and the second is $\frac14(Ns(s-1))^2/(Ns)^2=\frac{(s-1)^2}4$; their sum is $\frac{s^2-1}4$, and the error term is $O(s^9/N)=o(1)$.
+
+\emph{Lists.} Take $m$ cells, the vertex $v$ having $a_i$ half-edges in the cell $i$; so $M_i=Na_i\ge N/(2s)$. A family of matchings whose union is simple is the same as a list $(H_1,\dots,H_m)$ of pairwise edge-disjoint spanning subgraphs with $H_i$ $a_i$-regular ($H_i$ being given by the matching of the cell $i$), and each such list arises from exactly $(\prod_ia_i!)^N$ families. The number of these lists is $\sum_HT(H)$, grouping them by their union $H$. So $\sum_HT(H)\,(\prod_ia_i!)^N=\prod_i(Na_i-1)!!\,\PP(\text{simple})$. In \eqref{eq:s11} the first sum is $\sum_i\frac{a_i-1}2=\frac{s-m}2$, and the second is
+\[
+ \frac14\sum_{i,l}\frac{(Na_i(a_l-\ind_{i=l}))^2}{N^2a_ia_l}=\frac14\Bigl(\sum_{i\ne l}a_ia_l+\sum_i(a_i-1)^2\Bigr)=\frac{s^2-2s+m}4;
+\]
+the total is $\frac{s^2-m}4$. This proves \eqref{eq:s12}.
+
+\emph{The quotient.} By \eqref{eq:sm-dfact}, since $\sum_iNa_i=Ns$ and $m\le s$,
+\[
+ \frac{\prod_i(Na_i-1)!!}{(Ns-1)!!}=2^{(m-1)/2}\,\frac{\prod_i(Na_i/\e)^{Na_i/2}}{(Ns/\e)^{Ns/2}}\bigl(1+O(s/N)\bigr)=2^{(m-1)/2}\,\frac{\prod_ia_i^{Na_i/2}}{s^{Ns/2}}\bigl(1+O(s/N)\bigr).
+\]
+Dividing the two formulas of \eqref{eq:s12} therefore gives
+\[
+ \frac{\sum_HT(H)}{\Nr_s}=(1+o(1))\bigl(\sqrt2\,\e^{1/4}\bigr)^{m-1}\Bigl(\frac{s!}{s^{s/2}}\Bigr)^N\prod_i\Bigl(\frac{a_i^{a_i/2}}{a_i!}\Bigr)^N=(1+o(1))\,T_0 .
+\]
+
+\emph{Comparison with $B(D,s)$.} By \eqref{eq:Bja}, $B(D,s)=c\binom Ds^N[(s/D)^s(1-s/D)^{D-s}]^{N/2}$, so
+\[
+ \log B(D,s)=\log c+N\log(D)_s-N\log s!+\frac N2\Bigl[s\log\frac sD+(D-s)\log\Bigl(1-\frac sD\Bigr)\Bigr],
+\]
+with $(D)_s=D(D-1)\cdots(D-s+1)$. Insert $\log(D)_s=s\log D-\frac{s(s-1)}{2D}+O(\frac{s^3}{D^2})$, $(D-s)\log(1-\frac sD)=-s+\frac{s^2}{2D}+O(\frac{s^3}{D^2})$, $\log D=\log N-\frac1N+O(N^{-2})$ and $N/D=1+O(1/N)$:
+\[
+ \log B(D,s)=\log c+\frac{Ns}2\log N-\frac s2-\frac{s(s-1)}2-N\log s!+\frac{Ns}2\log s-\frac{Ns}2+\frac{s^2}4+O\Bigl(\frac{s^3}N\Bigr).
+\]
+By \eqref{eq:sm-dfact}, the logarithm of the first right side of \eqref{eq:s12} is
+\[
+ \frac12\log2+\frac{Ns}2\log N+\frac{Ns}2\log s-\frac{Ns}2-\frac{s^2-1}4-N\log s!+O\Bigl(\frac1N\Bigr).
+\]
+As $\log c=\frac12\log2+\frac14$, the difference of the two expressions is $\frac14-\frac s2-\frac{s(s-1)}2+\frac{s^2}4+\frac{s^2-1}4+O(\frac{s^3}N)=O(\frac{s^3}N)=o(1)$.
+\end{proof}
+
+\subsection{Regular graphs of larger degree}\label{ss:sm-large}
+
+\begin{proposition}\label{st:VI.1}
+Uniformly for $b\le s\le D-b$ with $Ns$ even, $\Nr_s=(1+o(1))\,B(D,s)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Double counting.} Let $1\le a\le j\le D$ with $Nj$ and $Na$ even. The pairs $(G,F)$, where $G$ is $j$-regular and $F$ is an $a$-factor of $G$, are in bijection with the pairs $(G',F)$, where $G'=G\setminus F$ is $(j-a)$-regular and $F$ is an $a$-factor of the complement $K_N\setminus G'$ (the inverse map is $(G',F)\mapsto(G'\cup F,F)$). The complement of a $(j-a)$-regular graph is $(D-j+a)$-regular, and complementation maps $\mu_{j-a}$ to $\mu_{D-j+a}$. Counting the pairs in both ways,
+\[
+ \Nr_j\,\E_{\mu_j}Z_a=\Nr_{j-a}\,\E_{\mu_{D-j+a}}Z_a .
+\]
+Since $Z_a=B(\cdot,a)\,\e^{u(a)/N}X_{\cdot,a}$, whenever $\E_{\mu_j}X_{j,a}>0$ this gives
+\begin{equation}\label{eq:sm-ratio}
+ \frac{\Nr_j}{\Nr_{j-a}}=\frac{B(D-j+a,a)}{B(j,a)}\cdot\frac{\E_{\mu_{D-j+a}}X_{D-j+a,a}}{\E_{\mu_j}X_{j,a}} .
+\end{equation}
+
+\emph{Steps of two.} Take $a=2$; then $Na$ is even. The degrees $j$ used below have the parity of $s$, so $Nj$ is even, and so is $N(D-j+2)$, because $ND$ is even. Theorem~\ref{thm:local}, applied with $\Delta=2$ (the statement to be proved does not involve $\Delta$), gives $|\E_{\mu_j}X_{j,2}-1|\le\E_{\mu_j}|X_{j,2}-1|\le Cj^{-1-\omega}\le\frac12$ for $b\le j\le D$ with $Nj$ even and $N\ge N_0$, with an absolute $C$.
+
+\emph{Telescoping.} Let $s_0\in\{b+2,b+3\}$ have the parity of $s$; then $Ns_0$ is even and $s_0\le4b$. If $s\le4b$, Corollary~\ref{st:V.4} gives the claim; otherwise $s>s_0$, and we apply \eqref{eq:sm-ratio} with $a=2$ for $j=s_0+2,s_0+4,\dots,s$. These $j$ satisfy $j\ge b$ and $D-j+2\ge b$ (as $s\le D-b$), so the bounds of the previous step apply at the degrees $j$ and $D-j+2$. As $B(j,2)=cW(j)/(W(2)W(j-2))$,
+\[
+ \prod_j\frac{B(D-j+2,2)}{B(j,2)}=\prod_j\frac{W(D-j+2)\,W(j-2)}{W(D-j)\,W(j)}=\frac{W(D-s_0)\,W(s_0)}{W(D-s)\,W(s)} .
+\]
+The degrees $j$ are distinct, and so are the degrees $D-j+2$; hence the product of the quotients of expectations is $\exp\bigl(O(\sum_{i\ge b}i^{-1-\omega})\bigr)=1+O(b^{-\omega})$. By Corollary~\ref{st:V.4}, $\Nr_{s_0}=(1+o(1))B(D,s_0)=(1+o(1))cW(D)/(W(s_0)W(D-s_0))$. Multiplying,
+\[
+ \Nr_s=\Nr_{s_0}\prod_j\frac{\Nr_j}{\Nr_{j-2}}=(1+o(1))\,\frac{c\,W(D)}{W(s)\,W(D-s)}=(1+o(1))\,B(D,s).\qedhere
+\]
+\end{proof}
+
+There is no circularity: the proof of Theorem~\ref{thm:local} in Sections~\ref{sec:local-setup}--\ref{sec:local-proof} concerns the law $\mu_j$ and the numbers $Z_a(G)$ for a fixed host graph $G$, and does not use the numbers $\Nr_s$.
+
+\subsection{Proofs of Propositions~\ref{prop:smalllists} and~\ref{prop:regular}}\label{ss:sm-proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:smalllists}]
+The number of lists of edge-disjoint spanning subgraphs of $K_N$ of degrees $a_1,\dots,a_m$ is $\sum_HT(H)$. Since every $Na_i$ is even, so is $Ns$, and \eqref{eq:sm-12b} gives $\sum_HT(H)=(1+o(1))\Nr_sT_0=(1+o(1))B(D,s)\,c^{m-1}W(s)/\prod_iW(a_i)$, uniformly.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:regular}]
+For $1\le s\le4b$ this is Corollary~\ref{st:V.4}, and for $b\le s\le D-b$ it is Proposition~\ref{st:VI.1}. Let $D-4b\le s\le D-1$. Complementation is a bijection between the $s$-regular and the $(D-s)$-regular graphs on $[N]$, so $\Nr_s=\Nr_{D-s}$; moreover $B(D,s)=cW(D)/(W(s)W(D-s))=B(D,D-s)$, $1\le D-s\le4b$, and $N(D-s)$ is even because $ND$ and $Ns$ are. Corollary~\ref{st:V.4} at $D-s$ gives the claim. For $N$ large the three ranges cover $1\le s\le D-1$, and each estimate is uniform.
+\end{proof}

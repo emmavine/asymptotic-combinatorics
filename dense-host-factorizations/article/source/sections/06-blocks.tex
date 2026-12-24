@@ -1,0 +1,25 @@
+\section{The small blocks in the host}\label{sec:blocks}
+
+Fix $\kappa>0$ with $\kappa<\min(1/200,\delta/(2\cdot10^6))$, let $b=\lceil N^\kappa\rceil$ and $f_b=\Col/P_b$. Then $2b\le 2\lfloor N^{1/200}\rfloor$ and $2b\le 2N^{(\delta/2)/10^6}$ for large $N$.
+
+\begin{proposition}\label{prop:blocks}
+Uniformly for $H\in\Hcl_N(c_0/2,\delta/2)$ and $F$ a uniform $b$-factor of $H$,
+\begin{equation}\label{eq:B1}
+ \E f_b(F)=1+o(1),\qquad\E f_b(F)^2=1+o(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$K_N$ belongs to the class. By Proposition~\ref{prop:counts}, for $X=C_b,N_b,S_b$ the ratio $X(H)/X(K_N)$ is the \emph{same} quantity
+\[
+ p^{nb}\exp\Bigl(\frac b{2p}-\frac{b^2}{4p}+\frac{b^2}4+o(1)\Bigr),\qquad p=\deg H/N.
+\]
+(Subtract the values at $p=1-1/N$.) Hence $\E f_b=C_b(H)/(P_bN_b(H))$ and $\E f_b^2=S_b(H)/(P_b^2N_b(H))$ are $1+o(1)$ times their values on $K_N$. These are $1+o(1)$ by Lemma~\ref{lem:OF41}.
+\end{proof}
+Consequently $C_b(H)=(1+o(1))P_bN_b(H)$ and $S_b(H)=(1+o(1))P_b^2N_b(H)$.
+
+\begin{proposition}\label{prop:two}
+Let $G\in\Hcl_N(c_0,\delta)$ and let $F_1,F_2$ be the unions of the first $b$ and of the next $b$ matchings in a uniform ordered $2b$-tuple of disjoint perfect matchings of $G$. Then $\E f_b(F_1)f_b(F_2)=1+o(1)$.
+\end{proposition}
+\begin{proof}
+The expectation equals $(P_b^2C_{2b}(G))^{-1}\sum_{F_1}\Col(F_1)^2S_b(G\setminus F_1)$, the sum over $b$-factors $F_1$ of $G$. The graph $G\setminus F_1$ is $(g-b)$-regular and belongs to $\Hcl_N(c_0/2,\delta/2)$. Let $N_b'$ be the value of $N_b$ at degree $g-b$; by Proposition~\ref{prop:counts} it depends only on the degree up to $1+o(1)$. So $S_b(G\setminus F_1)=(1+o(1))P_b^2N_b'$, and $\sum_{F_1}\Col(F_1)^2=S_b(G)=(1+o(1))P_b^2N_b$. Also $C_{2b}(G)=\sum_{F_1}\Col(F_1)C_b(G\setminus F_1)=(1+o(1))P_b^2N_bN_b'$.
+\end{proof}

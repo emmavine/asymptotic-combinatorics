@@ -1,0 +1,26 @@
+\section{The number of perfect matchings: proof of part (ii)}\label{sec:matchings}
+
+This is the case $\Pp(x)=x$ ($k=1$, $d_0=1$) of Section~\ref{sec:counting}, where every configuration is a perfect matching: $Z(G)=g^nI_*$. For $||x|-1|\le r_0$ and $s=x^{-2}$, the identity \eqref{eq:ident} reads
+\[
+ \E_\eta\prod_v(x+\eta_v)=x^N\det(I+sR)^{-1/2}\,\Xi(s),\qquad\Xi(s)=\E_{\Sigma_s}\prod_v\bigl(1+U(\eta_v)\bigr),
+\]
+where (this is the identity of Divoux and Wang \cite{DW}, as in Section~\ref{sec:counting}) $\Sigma_s=(I+sR)^{-1}sR$ and $U(y)=(1+y)\e^{-y+y^2/2}-1=\frac{y^3}3-\frac{y^4}4+\cdots$.
+
+\emph{Evaluation of $\Xi$.} By \eqref{eq:star}, the sets of $t\ge\lceil4/\delta\rceil$ vertices contribute $O(N^{-3/2})$; for $3\le t<\lceil4/\delta\rceil$, $\mu_t=O(1/N)$ and the contribution is $O(N^tN^{-3t/2})$. So $\Xi=1+S_1+S_2+O(N^{-3/2})$, $S_1,S_2$ being the sums over one and two vertices. Let $\sigma_v^2=(\Sigma_s)_{vv}$ and $c_{vu}=(\Sigma_s)_{vu}=O(1/N)$. Since $R_{vv}=-1/N$, $(R^2)_{vv}=q/N$ and $(R^l)_{vv}=O(N^{-1-\delta})$ for $l\ge3$, we have $\sigma_v^2=-\frac sN(1+sq)+O(N^{-1-\delta})$. By Wick's formula $\E U(\eta_v)=-\frac34\sigma_v^4+O(\sigma_v^6)$, so
+\[
+ S_1=-\frac{3s^2(1+sq)^2}{4N}+o(1/N).
+\]
+For $v\ne u$, $\E U(\eta_v)U(\eta_u)=\sigma_v^2\sigma_u^2c_{vu}+\frac23c_{vu}^3+O(N^{-4})$, and $S_2$ is half the sum over ordered pairs. In the first term $\sum_{u\ne v}c_{vu}=-\sigma_v^2$ (row sums vanish) and the $\sigma_u^2$ are constant up to $O(N^{-1-\delta})$, so its total is $o(1/N)$. In the second, $c_{vu}=sR_{vu}-s^2(R^2)_{vu}+O(N^{-1-\delta})$ and $\sum_{v,u}|(R^2)_{vu}|\le N\|R^2\|_{\mathrm F}=O(N^{1-\delta})$, so $\sum c_{vu}^3=s^3\sum_{v\ne u}R_{vu}^3+o(1/N)$. As $R_{vu}$ is $q/N$ on edges and $-1/N$ on non-edges, $\sum_{v\ne u}R_{vu}^3=q(q-1)/N+O(N^{-2})$. Hence $S_2=\frac{s^3q(q-1)}{3N}+o(1/N)$. Since $s=1+O(r_0)$,
+\[
+ \log\Xi(s)=-\frac{3(1+q)^2}{4N}+\frac{q(q-1)}{3N}+o(1/N).
+\]
+
+\emph{The integral in $x$.} By part (vi) of the proof of Proposition~\ref{prop:gauss}, $||x|-1|>r_0$ is negligible. Under the weight proportional to $x^N\e^{-Nx^2/2}$, $T=x^2$ has the Gamma law of shape $(N+1)/2$ and rate $N/2$, so $\E T-1=1/N$ and $\E(T-1)^2=2/N+O(N^{-2})$. The logarithm of $\det(I+sR)^{-1/2}$, $s=1/T$, is
+\[
+ \phi(T)=\frac1{2T}+\frac q{4T^2}+\mathcal T(1/T),\qquad\mathcal T(s)=\sum_{l\ge3}\frac{(-s)^l\tr R^l}{2l},
+\]
+and $\mathcal T$ and its derivatives are $O(N^{-\delta})$. So $\E\e^{\phi(T)}=\e^{\phi(1)}\bigl(1+(\phi'+\phi''+\phi'^2)(1)/N+o(1/N)\bigr)$ with $\phi'+\phi''+\phi'^2=(3+6q+q^2)/4+o(1)$. Now $g^nI_0=\pmk(g/N)^n$, and
+\[
+ \frac{3+6q+q^2}4-\frac{3(1+q)^2}4+\frac{q(q-1)}3=-\frac{q^2+2q}6 .
+\]
+This is (ii).\qed

@@ -1,0 +1,80 @@
+\section{Introduction}
+
+\subsection{The theorem}
+All graphs are simple and labelled on $[N]=\{1,\dots,N\}$, and $N=2n$ is even. For a graph $G$ let $Z(G)$ be the number of its perfect matchings and $\Col(G)$ the number of \emph{ordered} partitions of its edge set into perfect matchings, that is, of proper edge colourings with numbered colours $1,\dots,g$ when $G$ is $g$-regular. (The number of one-factorizations without an order is $\Col(G)/g!$.)
+
+\emph{The hosts.} Let $\mathbf J$ be the all-ones $N\times N$ matrix and $\Pi=\mathbf J/N$. Fix constants $c_0>0$ and $0<\delta<1/10$. The class $\Hcl=\Hcl_N(c_0,\delta)$ consists of the $g$-regular graphs $G$ on $[N]$, with adjacency matrix $A$, such that
+\begin{equation}\label{eq:host}
+ g\ge c_0N\qquad\text{and}\qquad\|R\|\le N^{-\delta},\qquad R=\frac Ag-\Pi,
+\end{equation}
+where $\|\cdot\|$ is the operator norm (unless stated otherwise all matrix norms below are operator norms). Since $G$ is regular, $\|R\|=\lambda/g$, where $\lambda$ is the largest absolute value of an eigenvalue of $A$ on the orthogonal complement of the constant vectors.
+
+\emph{Reference quantities.} Let $z_j$ be the average of $Z(H)$ over all $j$-regular graphs $H$ on $[N]$, and $P_j=\prod_{i\le j}z_i$. Put
+\[
+ \pmk=(N-1)!!,\qquad q=\frac Ng-1,\qquad c=\sqrt2\,\e^{1/4},\qquad W(g)=\Bigl(\frac{g!}{g^{g/2}}\Bigr)^{N},
+\]
+and, with $M_*=(\mathbf J-I)/(N-1)-A/g$,
+\begin{equation}\label{eq:gamma}
+ \gamma_*=\sum_{l\ge3}\frac{\tr M_*^l}{2l}-\frac{q^2}{4N}.
+\end{equation}
+The series converges for large $N$, and $\gamma_*=O(N^{-\delta})$.
+
+\begin{maintheorem}\label{thm:main}
+Fix $c_0>0$ and $\delta\in(0,1/10)$. As $N\to\infty$ through even integers, uniformly over $G\in\Hcl_N(c_0,\delta)$, $g$ denoting the degree of $G$:
+\begin{enumerate}
+\item[(i)] \quad$\displaystyle\Col(G)=(1+o(1))\,P_g\Bigl(\frac{Z(G)}{z_g}\Bigr)^{g-1}$;
+\item[(ii)] \quad$\displaystyle Z(G)=\pmk\Bigl(\frac gN\Bigr)^{n}\exp\Bigl(\frac12+\frac q4+\sum_{l\ge3}\frac{(-1)^l\tr R^l}{2l}-\frac{q^2+2q}{6N}+o(N^{-1})\Bigr)$;
+\item[(iii)] \quad$\displaystyle\Col(G)=(1+o(1))\,c^{\,g-1}\,W(g)\,\exp\Bigl(-\frac g{6N}+(g-1)\gamma_*\Bigr)$.
+\end{enumerate}
+\end{maintheorem}
+
+All three parts, and Corollary~\ref{cor:union} below, have been formally verified in Lean~4 (Section~\ref{ss:lean}).
+
+Order of the constants: $c_0$ and $\delta$ are fixed first; for every $\eps>0$ there is $N_0=N_0(c_0,\delta,\eps)$ such that each relative error is at most $\eps$ for all even $N\ge N_0$ and all $G\in\Hcl_N(c_0,\delta)$. The degree $g$ may vary with $N$ in any way allowed by \eqref{eq:host}. No explicit value of $N_0$ is obtained. In particular every $G\in\Hcl$ has a one-factorization when $N$ is large.
+
+For $G=K_N$ one has $g=N-1$, $M_*=0$, $q=1/(N-1)$, so $(g-1)\gamma_*=o(1)$, and (iii) becomes $2^{n-1}\e^{n/2-2/3}\bigl((d!)^2/d^d\bigr)^n(1+o(1))$ with $d=N-1$, which is the formula of \cite[Theorem~A]{OF}.
+
+The proof also gives the following.
+
+\begin{maincorollary}\label{cor:union}
+Let $G$ run over $\Hcl_N(c_0,\delta)$ and let $\kappa>0$ be small enough in terms of $\delta$ (Section~\ref{sec:blocks}), $b=\lceil N^\kappa\rceil$. In a uniformly random ordered one-factorization of $G$ let $G_J$ be the union of the colours in a set $J$. Then the Kullback--Leibler divergence of the law of $G_J$ from the uniform law on the $|J|$-regular spanning subgraphs of $G$ tends to $0$, uniformly over $G$ and over all $J$ with $b\le|J|\le g-b$.
+\end{maincorollary}
+
+\subsection{Typical regular graphs}
+For almost every regular graph the factor $(Z(G)/z_g)^{g-1}$ disappears, and much smaller degrees are allowed.
+
+\begin{maintheorem}\label{thm:typical}
+Let $b=\lfloor N^{1/200}\rfloor$. For every $\eps>0$ there is $N_0$ such that for every even $N\ge N_0$ and every $g$ with $b\le g\le N-1-b$, all but a proportion at most $\eps$ of the $g$-regular graphs $G$ on $[N]$ satisfy $|\Col(G)/P_g-1|\le\eps$.
+\end{maintheorem}
+
+This theorem assumes nothing about an individual graph beyond its being typical, but it says nothing about a given graph. It has a short proof from results on the complete graph (Section~\ref{sec:typical}), and it has been formally verified in Lean~4, as has Theorem~\ref{thm:main}. For $g=o(N)$ the value $P_g$ is left as a product of mean numbers of perfect matchings. 
+
+\emph{Part of this statement is known.} For $g\to\infty$ with $g\le N^{1/10}$, Portier \cite[Theorem~1.2]{Portier} proved that the union of $g$ uniformly random disjoint perfect matchings, whose law gives to $G$ a probability proportional to $\Col(G)$, is within $o(1)$ in total variation of a uniform $g$-regular graph. This says that $\Col(G)$ is concentrated about its mean over the $g$-regular graphs, and that mean is $(1+o(1))P_g$ (Section~\ref{sec:typical}). So for $b\le g\le N^{1/10}$ Theorem~\ref{thm:typical} follows from \cite{Portier}; what it adds, as far as we know, is the range $N^{1/10}<g\le N-1-b$. Related conjectures on unions of random regular graphs are studied by Isaev, McKay, Southwell and Zhukovskii \cite{IMSZ} and by Hollom, Lichev, Mond, Portier and Wang \cite{HLMPW}, who also conjecture a contiguity statement \cite[Conjecture~1.6]{HLMPW}. Theorem~\ref{thm:typical} does not control the mean of $\Col$ for large $g$, and we do not claim to prove any of these conjectures.
+
+\subsection{Examples}\label{ss:examples}
+\emph{The complete graph.} Here $\|R\|=1/(N-1)$.
+
+\emph{Complements of graphs of small degree.} Let $F$ be any $s$-regular graph on $[N]$ with $s\le N^{1-\delta}/3$, and $G$ its complement, $g=N-1-s$. On the orthogonal complement of the constants $A=-I-A_F$, so $\|R\|\le(s+1)/g$. For large $N$ we have $g\ge N/2$ and $(s+1)/g\le N^{-\delta}$. So $G\in\Hcl_N(1/2,\delta)$; no property of $F$ besides its degree is used.
+
+\emph{A construction from Paley graphs.} A Paley graph has $q_0\equiv1\pmod 4$ vertices, $q_0$ a prime power; its order is \emph{odd}, so it has no perfect matching and is not covered. Its lexicographic product with an edge, $G=\mathrm{Paley}(q_0)[K_2]$ (replace each vertex by two adjacent vertices, and each edge by the four edges between the two pairs), has $N=2q_0$ and degree $g=q_0=N/2$. Its adjacency matrix is $A_{\mathrm P}\otimes\mathbf J_2+I\otimes(\mathbf J_2-I_2)$. The eigenvalues of $A_{\mathrm P}$ other than $(q_0-1)/2$ are $(-1\pm\sqrt{q_0})/2$, so the nontrivial eigenvalues of $A$ are $\pm\sqrt{q_0}$ and $-1$. Hence $\|R\|=q_0^{-1/2}=(2/N)^{1/2}\le N^{-\delta}$ for large $N$.
+
+\emph{Random regular graphs.} Let $G$ be uniform among the $g$-regular graphs on $[N]$, $c_0N\le g\le N-1$. By \cite[Lemma~5.3]{OF} (Lemma~\ref{lem:OF53} below) with $\tau=N^{2/3}$, $\|A-\frac g{N-1}(\mathbf J-I)\|\le N^{2/3}$ outside an event of probability $\e^{-cN^{4/3}}$. On the complement of that event $\|R\|\le N^{2/3}/g+O(1/N)=O(N^{-1/3})$. Hence, with probability $1-o(1)$, $G\in\Hcl_N(c_0,\delta)$.
+
+\emph{Excluded.} A bipartite $g$-regular graph has the eigenvalue $-g$, so $\|R\|=1$; a disconnected one has the eigenvalue $g$ twice, so again $\|R\|=1$. Neither bipartite hosts nor graphs close to them are covered. The theorem says nothing about degrees $g=o(N)$, or about $(N,g,\lambda)$-graphs for which $\lambda/g$ is not a negative power of $N$.
+
+\subsection{Related work}
+For a $g$-regular host with $g\ge(1/2+N^{-1/C})N$, Ferber, Jain and Sudakov \cite{FJS} proved that the number of one-factorizations is at least $((1-N^{-1/C})g/\e^2)^{gN/2}$, matching the upper bound $((1+o(1))g/\e^2)^{gN/2}$. The latter follows, as explained in \cite[Section~1]{FJS}, from the bound on the number of perfect matchings of a regular graph due to Kahn and Lov\'asz (unpublished) and to Alon and Friedland \cite{AF}, together with an argument of Linial and Luria \cite{LL}. Ferber and Jain \cite{FJ} gave a lower bound of the form $((1-\eps)g/(2\e^2))^{gN/2}$ for pseudorandom graphs with $\lambda\le g^{0.9}$. Hou and Zhang \cite{HZ} obtained the leading exponential order for resolutions of several classes of regular hypergraphs. These results have relative errors which are exponential in $gN$, and several of them apply to hosts not covered here.
+
+Precise formulas for hosts which are not complete are not new. Mineev \cite{Mineev} announces, for the bipartite complement of any $d$-regular bipartite graph on $n+n$ vertices with $1\le d\le\lceil n^{0.55}\rceil$, that the number of its ordered decompositions into perfect matchings is determined by $n$ and $d$ up to a factor $1+o(1)$; the rate $1+O(n^{-1/4})$ is stated in the paper of the accompanying repository \cite[Corollary~5.7 and Section~10]{MineevPaper}. Those hosts are bipartite and almost complete; ours are not bipartite, have any linear degree, and the formula depends on the host through $\gamma_*$. (We have not checked these proofs.) Isaev and McKay \cite[Theorem~1.2]{IM} enumerate, with great precision, the factors of prescribed degrees of dense expanding hosts which are far from bipartite; this counts \emph{one} factor of degree at least a power of $N$, not a factorization into matchings, and we do not use it. For a single structure in a doubly stochastic matrix, determinantal formulas are due to McCullagh \cite{McC} and Divoux and Wang \cite{DW}. For typical sparse regular graphs see the discussion after Theorem~\ref{thm:typical}.
+
+\emph{A numerical prediction of the reference value.} Hasheminezhad and McKay \cite{HM} proposed an explicit approximation $R'$ for the number of factorizations of $K_N$ into regular factors of prescribed degrees, and compared it numerically with the number $F(N,g)$ of sequences of $g$ disjoint perfect matchings. Their Figure~1 ($N=12,14$) shows $F/R'$ close to the curve $\e^{-x/6}$, $x=g/(N-2)$. A short computation shows that $R'$ (one factor of degree $N-1-g$ and $g$ matchings), divided by the asymptotic number of $g$-regular graphs \cite{LW}, is to leading order $c^{\,g-1}W(g)$, and $x$ is essentially $g/N$. So the main term $c^{\,g-1}W(g)\,\e^{-g/(6N)}$ of $P_g$ (the value of (iii) with $\gamma_*$ omitted), for the average over all $g$-regular graphs, including the factor $\e^{-g/(6N)}$, was predicted numerically there for linear $g$. It is not stated there as a theorem, and their Conjecture~1.2 assumes $g=o(N)$. What is new here is the proof and the dependence on the host. (By Theorem~\ref{thm:typical} a typical $g$-regular graph has $\Col(G)=(1+o(1))P_g$.)
+
+To our knowledge no asymptotic formula with relative error $o(1)$ was known for the number of one-factorizations of a dense non-bipartite host other than the complete graph. Our search was limited and is no proof of novelty.
+
+\subsection{Origin of some ingredients}
+The Gaussian representation with the factor $(1+w)\e^{-w+w^2/2}$ rests on an identity of Divoux and Wang \cite{DW}, and the forest (tree) formula for the cluster expansion, due to Abdesselam and Rivasseau \cite{AR}, is used as in \cite[Appendix~A]{Mira}; both were already used in \cite{OF}. The proof of Lemma~\ref{lem:capacity} is the capacity method of Gurvits \cite{Gurvits}, and Lemma~\ref{lem:bregman} is a theorem of Kahn and Lov\'asz and of Alon and Friedland \cite{AF}.
+
+\subsection{What the proof rests on, and what has been checked}\label{ss:status}
+This article continues \cite{OF}. The results imported from it are restated in Section~\ref{sec:imported}, which also records which of them have been verified in Lean~4 (three statements) and which are proved on paper only (all others). Among the results of the present article, \textbf{Theorem~\ref{thm:main} (all three parts), Corollary~\ref{cor:union} and Theorem~\ref{thm:typical} have been verified in Lean~4, without any unproved hypothesis}. The numerical computations and the figures they give are not verified. The Lean proof of Theorem~\ref{thm:main} does not follow the text everywhere; Section~\ref{ss:departures} lists the differences. The formal development has been audited by a separate AI agent, not by a human expert, and no independent expert has read this text.
+
+The overall plan of the upper bound follows \cite{OF}, which in turn follows ideas of Mira \cite{Mira}: comparison of early and late colours after a symmetrisation, and the use of two early blocks.

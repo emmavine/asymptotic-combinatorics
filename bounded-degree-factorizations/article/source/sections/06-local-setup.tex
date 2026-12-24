@@ -1,0 +1,568 @@
+\section{Set-up for the local estimate}\label{sec:local-setup}
+
+Sections~\ref{sec:local-setup}--\ref{sec:local-proof} prove Theorem~\ref{thm:local}. This section gives an overview of the proof (\S\ref{ssec:loc-overview}) and establishes three tools which involve no saddle point analysis: an exact integral formula for the normalised number of $a$-factors of a $j$-regular graph (\S\ref{ssec:loc-integral}), an exponential concentration bound for normalised pattern counts under $\mu_j$ (\S\ref{ssec:loc-patterns}), and a deterministic rule which removes from a $j$-regular graph a small set of vertices carrying its dense spots (\S\ref{ssec:loc-cleaning}). Only classical facts from Appendix~\ref{sec:classical} are used.
+
+Throughout Sections~\ref{sec:local-setup}--\ref{sec:local-proof}, $\Delta\ge1$ is fixed, and the following constants, which depend neither on $N$ nor on $\Delta$, are fixed once and for all in this order (the constants $\epsilon<\omega$ of Theorem~\ref{thm:local} are among them): $0<\rho<\frac1{500}$; $\tau=\rho^2/10^7$; $0<\zeta<\tau/2$; $L_0$ with $\tau(L_0+1)>2000$; the finite family $\Jf$ of patterns of Section~\ref{sec:coefficients}; $m_0=32+\max_{F\in\Jf}m(F)$ $(=32+L_0$, see Section~\ref{sec:coefficients}$)$, where $m(F)$ is the number of adjacency links of $F$ (Definition~\ref{def:loc-pattern}); $0<\alpha<1/(1000(m_0+1))$; $0<\omega<\min(\alpha/20,1/4)$; $0<\epsilon<\min(\zeta/4,\omega/4)$; and $\lambda=j^{1+\epsilon}$. In this section only $\rho$, $\tau$, $m_0$, $\alpha$ and $\omega$ enter.
+
+\subsection{Overview of the proof of Theorem~\ref{thm:local}}\label{ssec:loc-overview}
+
+Fix $j$ and $a$ with $b\le j\le D$, $1\le a\le\Delta$ and $Na$ even, let $G$ be a $j$-regular graph on $[N]$, and $X=X_{j,a}(G)=Z_a(G)/(B(j,a)\e^{u(a)/N})$. The proof follows the plan of Section~\ref{sec:idea}, in six steps.
+\begin{enumerate}
+\item \emph{Exact formula} (\S\ref{ssec:loc-integral}): $cX\e^{u(a)/N}=\Lm^{\otimes N}[\prod_{uv\in G}(1+\xi_u\xi_v/j)]$ for an explicit complex measure $\Lm$ of mass $1$ and mean $0$; a Gaussian integral in a real variable $x$ leaves $\psi(x)^N\Wh(1;\Lm_x)$, whose interaction matrix is $\Bm=A/j-\ind\ind^\T/N$.
+\item \emph{Cleaning} (\S\ref{ssec:loc-cleaning}): a deterministic rule removes a set $S$ of fewer than $Nj^{-60\rho}$ vertices so that $\|\Bm_C\|_\op\le j^{-\rho}$ on the kept set $C=[N]\setminus S$; it fails with probability at most $\exp(-Nj^{1-70\rho})$.
+\item \emph{Pattern counts} (\S\ref{ssec:loc-patterns}): $\E_{\mu_j}\exp(\Gamma j^{1+\omega}\Dev)=O(1)$, where $\Dev$ measures the deviation of finitely many normalised pattern counts from their typical values (Corollary~\ref{st:II.10}).
+\item \emph{Zero-free disc} (Section~\ref{sec:zerofree}): $t\mapsto\Wh_C(t;\Lm_x)$ has no zero for $|t|\le j^\tau$, so $\log\Wc_C(1,x)$ equals, up to $O(N^{-5})$, the truncation $\Sp_C(x)$ at order $L_0$ of its expansion in powers of $t$ \eqref{eq:s39}.
+\item \emph{Coefficients} (Section~\ref{sec:coefficients}): the first derivatives of $\Sp=\Sp_{[N]}$ at $x=0$ are computed in terms of pattern counts; the terms of order $1/j$ cancel, and those of order $1/N$ give $\log(2I_0/c)=u(a)/N+O(\Dev+j^{-3/2})$ \eqref{eq:s43}, where $I_0$ is the contribution of the central point, defined in \S\ref{ssec:coef-central}.
+\item \emph{Assembly} (Section~\ref{sec:local-proof}): the $x$-integral concentrates near $x=0$ and $x=-2\sqrt a$; the edges at $S$ are reinserted, and the outcomes of the cleaning are combined with \eqref{eq:s15} and \eqref{eq:s22}.
+\end{enumerate}
+
+\emph{Notation in Sections~\ref{sec:local-setup}--\ref{sec:local-proof}.} Unless stated otherwise, the following letters have these meanings throughout these sections (for instance, $t$ is also a threshold in the proof of Lemma~\ref{st:II.8}(b), and $\nu_v$, $\nu_k$ denote measures in \S\ref{ssec:zf-boundary} and eigenvalues in \S\ref{ss:lp-boundary}).
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.73\textwidth}}
+$S$, $n_S=|S|$ & set of removed vertices, and its size (\S\ref{ssec:loc-cleaning})\\
+$C=[N]\setminus S$ & kept set; generic constants are also written $C$, $C'$, $C_1,\dots$, but never where a set is meant ($|C|$, $\Bm_C$, $v\in C$)\\
+$t$ & complex interpolation parameter of $\Wc_C(t,x)$ and $\Wh_C(t;\cdot)$ only\\
+$\Sp_C(x)$, $\Sp_r$ & local polynomial and the derivatives $\Sp_r=\Sp^{(r)}(0)$ of $\Sp=\Sp_{[N]}$ (Section~\ref{sec:coefficients})\\
+$\Lm$, $\Lm_x$, $\psi$ & local measure on the circle, its tilt by $x$, and the normalising function (\S\ref{ssec:loc-integral})\\
+$\Bm_C$, $\Wc_C$, $\Wh_C$ & interaction matrix, collective integrand and its normalised form\\
+$T_F$, $t_F$, $\Dev$ & normalised pattern counts, their typical values, and $\Dev=\sum_{F\in\Jf}|T_F-t_F|$\\
+$\mu_j$, $\nu$ & uniform law on $j$-regular graphs, and its tilt (\S\ref{ssec:loc-patterns})\\
+\end{tabular}
+\end{center}
+The letters $\delta$, $K$ and $M$ have several local meanings; each is defined where it is used. $\Xi$ denotes only the functional of Section~\ref{sec:zerofree}.
+
+\subsection{An exact integral representation}\label{ssec:loc-integral}
+
+In this subsection $G$ is a $j$-regular graph on $[N]$ with adjacency matrix $A$, $1\le a\le\Delta$, $Na$ is even and $j\ge4\Delta$ (which holds when $j\ge b$ and $N\ge N_0(\Delta)$). Put
+\[
+ p=\frac aj\le\frac14,\qquad q=1-p,\qquad \sigma=\sqrt{jpq}=\sqrt{aq},\qquad \theta_0=\PP(\Bin(j,p)=a)=\binom jap^aq^{j-a},
+\]
+\[
+ \xi(z)=\sigma\,\frac{z-1}{q+pz},
+\]
+and, for a function $f$ continuous on $\xi(\{|z|=1\})$,
+\begin{equation}\label{eq:loc-L}
+ \Lm[f]=\frac1{2\pi i\,\theta_0}\oint_{|z|=1}(q+pz)^jz^{-a}f(\xi(z))\frac{\dif z}z
+ =\frac1{2\pi\theta_0}\int_0^{2\pi}(q+p\e^{i\phi})^j\e^{-ia\phi}f\big(\xi(\e^{i\phi})\big)\dif\phi .
+\end{equation}
+Since $|q+pz|\ge q-p>0$ on the unit circle, $\xi$ is continuous there. We regard $\Lm$ as the complex measure on the circle with density $(q+p\e^{i\phi})^j\e^{-ia\phi}/(2\pi\theta_0)$ with respect to $\dif\phi$, pushed forward by $\xi$, and write $\|\Lm\|$ for its total variation. For variables $z_v$ indexed by $v\in[N]$ we write $\xi_v=\xi(z_v)$, and $\Lm^{\otimes N}$ is the product measure.
+
+More generally, let $C\subset[N]$, let $r_v=j-\deg_{G[C]}(v)$ for $v\in C$ (the number of neighbours of $v$ outside $C$), and let $h_v$ be integers with $0\le h_v\le j-r_v$. Put $\theta_v=\PP(\Bin(j-r_v,p)=h_v)$ and define $\Lm_v$ as $\Lm$, with $(q+pz)^{j-r_v}z^{-h_v}$ in place of $(q+pz)^jz^{-a}$ and $\theta_v$ in place of $\theta_0$; the parameter $p=a/j$ and the function $\xi$ are unchanged. For $C=[N]$ and $h_v=a$ we recover $\Lm_v=\Lm$.
+
+\begin{lemma}\label{st:XIV.1}
+\textup{(a)} We have
+\begin{equation}\label{eq:s25}
+ \frac{cZ_a(G)}{B(j,a)}=\Lm^{\otimes N}\Big[\prod_{uv\in G}\Big(1+\frac{\xi_u\xi_v}j\Big)\Big].
+\end{equation}
+\textup{(b)} In the general setting above,
+\[
+ \bigotimes_{v\in C}\Lm_v\Big[\prod_{uv\in G[C]}\Big(1+\frac{\xi_u\xi_v}j\Big)\Big]
+ =\frac1{\prod_{v\in C}\theta_v}\,\Big[\prod_{v\in C}z_v^{h_v}\Big]\prod_{uv\in G[C]}(q+pz_uz_v),
+\]
+where $[\cdot]$ denotes the coefficient of a monomial. The right-hand side is the probability that, when each edge of $G[C]$ is kept independently with probability $p$, every $v\in C$ lies in exactly $h_v$ kept edges, divided by $\prod_{v\in C}\theta_v$.
+\end{lemma}
+
+\begin{proof}
+For complex $z,w$, since $\sigma^2/j=pq$,
+\begin{equation}\label{eq:loc-key}
+ (q+pz)(q+pw)\Big(1+\frac{\xi(z)\xi(w)}j\Big)=(q+pz)(q+pw)+pq(z-1)(w-1)=q+pzw,
+\end{equation}
+the last equality by expanding both sides and using $p+q=1$. In (b), every $v\in C$ lies in $j-r_v$ edges of $G[C]$, so by \eqref{eq:loc-key}
+\[
+ \prod_{v\in C}(q+pz_v)^{j-r_v}\prod_{uv\in G[C]}\Big(1+\frac{\xi_u\xi_v}j\Big)=\prod_{uv\in G[C]}(q+pz_uz_v).
+\]
+The right-hand side is a polynomial, and for a Laurent polynomial $g$ in one variable, $\frac1{2\pi i}\oint_{|z|=1}g(z)z^{-h}\frac{\dif z}z$ is the coefficient of $z^h$ in $g$. Integrating in each variable in turn gives the identity of (b). When the product $\prod_{uv\in G[C]}(q+pz_uz_v)$ is expanded, each edge contributes $q$ if it is not kept and $pz_uz_v$ if it is kept; so the coefficient of $\prod_vz_v^{h_v}$ is the stated probability.
+
+For (a) take $C=[N]$, $r_v=0$, $h_v=a$. Every $a$-factor of $G$ has $Na/2$ of the $Nj/2$ edges, so the coefficient of $\prod_vz_v^a$ in $\prod_{uv\in G}(q+pz_uz_v)$ is $Z_a(G)p^{Na/2}q^{N(j-a)/2}$, while $\theta_0^N=\binom ja^Np^{Na}q^{N(j-a)}$. On the other hand, by the definitions of $B(j,a)$ and $W$,
+\[
+ \frac{B(j,a)}c=\Big(\frac{j!}{a!\,(j-a)!}\cdot\frac{a^{a/2}(j-a)^{(j-a)/2}}{j^{j/2}}\Big)^N=\Big(\binom jap^{a/2}q^{(j-a)/2}\Big)^N .
+\]
+Hence the right-hand side of \eqref{eq:s25} equals $Z_a(G)\big(\binom jap^{a/2}q^{(j-a)/2}\big)^{-N}=cZ_a(G)/B(j,a)$.
+\end{proof}
+
+\begin{lemma}\label{st:XIV.2}
+For $0\le m\le j$, $\Lm[\xi^m]=j^{m/2}\,\E[Y_1\cdots Y_m]$, where $Y_1,\dots,Y_m$ are $m$ draws without replacement from an urn containing $a$ balls labelled $\sqrt{q/p}$ and $j-a$ balls labelled $-\sqrt{p/q}$. Consequently $\Lm[1]=1$, $\Lm[\xi]=0$, and the moments $m_k=\Lm[\xi^k]$ satisfy
+\begin{equation}\label{eq:s26}
+\begin{gathered}
+ m_2=-\frac j{j-1},\qquad m_3=\frac2{\sqrt a}\cdot\frac{q-p}{\sqrt q}\cdot\frac{j^2}{(j-1)(j-2)}=\frac2{\sqrt a}+O\Big(\frac1j\Big),\\
+ m_4=\frac{3j^4-6j^4/(aq)+18j^3}{j(j-1)(j-2)(j-3)}=3-\frac6a+O\Big(\frac1j\Big),
+\end{gathered}
+\end{equation}
+the constants in the $O(\cdot)$ depending only on $\Delta$.
+\end{lemma}
+
+\begin{proof}
+Since $(q+pz)^j\xi(z)^m=\sigma^m(z-1)^m(q+pz)^{j-m}$ is a polynomial, $\Lm[\xi^m]=\theta_0^{-1}\sigma^m\,[z^a](q+pz)^{j-m}(z-1)^m$. Substitute $z=(q/p)w$: then $q+pz=q(1+w)$ and $z-1=\sqrt{q/p}\,\big(\sqrt{q/p}\,w-\sqrt{p/q}\big)$, so that
+\[
+ [z^a](q+pz)^{j-m}(z-1)^m=\Big(\frac pq\Big)^aq^{j-m}\Big(\frac qp\Big)^{m/2}[w^a]\,(1+w)^{j-m}\big(\sqrt{q/p}\,w-\sqrt{p/q}\big)^m .
+\]
+Expand the last product of $j$ factors: each of the first $m$ factors contributes $\sqrt{q/p}\,w$ or $-\sqrt{p/q}$, each of the other $j-m$ contributes $w$ or $1$. The coefficient of $w^a$ is therefore the sum, over the sets $T\subset[j]$ of size $a$ (the factors contributing $w$), of $\prod_{i\le m}y_i(T)$, where $y_i(T)=\sqrt{q/p}$ if $i\in T$ and $y_i(T)=-\sqrt{p/q}$ otherwise; this sum is $\binom ja\E[Y_1\cdots Y_m]$. With $\theta_0=\binom jap^aq^{j-a}$ and $\sigma^m=(jpq)^{m/2}$, all factors cancel except $j^{m/2}$.
+
+Let $P_k=a(q/p)^{k/2}+(j-a)(-1)^k(p/q)^{k/2}$ be the power sums of the urn. Using $a=jp$ and $p+q=1$,
+\[
+ P_1=0,\qquad P_2=j,\qquad P_3=\frac{j(q-p)}{\sqrt{pq}},\qquad P_4=j\Big(\frac1{pq}-3\Big).
+\]
+The sum of $y_{i_1}\cdots y_{i_m}$ over the ordered $m$-tuples of distinct balls equals $(j)_m\E[Y_1\cdots Y_m]$; by inclusion--exclusion it is $P_1^2-P_2=-j$ for $m=2$, $P_1^3-3P_1P_2+2P_3=2P_3$ for $m=3$, and $P_1^4-6P_1^2P_2+3P_2^2+8P_1P_3-6P_4=3j^2-6P_4$ for $m=4$. Dividing by $(j)_m$, multiplying by $j^{m/2}$ and using $\sqrt{pq}=\sqrt{aq/j}$ gives the exact formulas in \eqref{eq:s26}. The expansions follow from $p=a/j\le\Delta/j$ and $\frac1{aq}-\frac1a=\frac1{jq}$.
+\end{proof}
+
+\begin{lemma}\label{st:XIV.3}
+\textup{(a)} On $|z|=1$: $\frac12\le q-p\le|q+pz|\le1$ and $|\xi(z)|\le4\sigma\le4\sqrt a$.
+
+\textup{(b)} $\theta_0\ge c_1(\Delta)>0$ and $\|\Lm\|\le1/\theta_0\le C(\Delta)$.
+
+\textup{(c)} There is $c_0=c_0(\Delta)>0$ such that, for complex $x$ with $|x|\le c_0$, the function $\psi(x)=\Lm[\e^{x\xi}]$ satisfies $|\psi(x)-1|\le\frac12$, and the tilted measure $\Lm_x=\e^{x\xi}\Lm/\psi(x)$ (that is, $\Lm_x[f]=\Lm[\e^{x\xi}f]/\psi(x)$) has mass $1$, total variation at most $C(\Delta)$, support in $\{|\xi|\le4\sqrt a\}$, and mean $\Lm_x[\xi]=\psi'(x)/\psi(x)=O(|x|)$, of modulus at most $1$. For every $\kappa>0$,
+\[
+ \int\e^{\kappa|\xi-\Lm_x[\xi]|^2}\,|\dif\Lm_x|\le\e^{\kappa(4\sqrt\Delta+1)^2}C(\Delta).
+\]
+In particular $\Lm_x$ satisfies the hypothesis \eqref{eq:s29} of Section~\ref{sec:zerofree} with constants depending only on $\Delta$, and its support and its mean are bounded by $j^{2\tau}$ in modulus when $N\ge N_0(\Delta)$.
+
+\textup{(d)} For real $x$ with $|x|\le c_0$, $\psi(x)\in[\frac12,\frac32]$ and all the moments $\Lm_x[\xi^k]$ are real.
+\end{lemma}
+
+\begin{proof}
+(a) $|q+pz|\ge q-p=1-2p\ge\frac12$, $|q+pz|\le q+p=1$, $|z-1|\le2$ and $\sigma\le\sqrt a$.
+
+(b) Write $\theta_0=\frac{(j)_a}{j^a}\cdot\frac{a^a}{a!}\cdot q^{j-a}$. Here $(j)_a/j^a\ge(1-\Delta/j)^\Delta\ge(3/4)^\Delta$, $a^a/a!\ge1$, and $q^{j-a}\ge q^j\ge\e^{-j(p+p^2)}=\e^{-a-a^2/j}\ge\e^{-2\Delta}$, by $\log(1-p)\ge-p-p^2$ for $0\le p\le\frac12$. The total variation of $\Lm$ is $\frac1{2\pi\theta_0}\int_0^{2\pi}|q+p\e^{i\phi}|^j\dif\phi\le1/\theta_0$ by (a).
+
+(c) As $\Lm[1]=1$, $|\psi(x)-1|=|\Lm[\e^{x\xi}-1]|\le\|\Lm\|\,4\sqrt a|x|\e^{4\sqrt a|x|}$, which is at most $\frac12$ when $c_0$ is small. Then $\Lm_x$ has mass $\Lm[\e^{x\xi}]/\psi(x)=1$, $\|\Lm_x\|\le2\|\Lm\|\e^{4\sqrt\Delta c_0}$, and its support is that of $\Lm$. The function $\psi$ is entire, with $\psi'(x)=\Lm[\xi\e^{x\xi}]$, $\psi'(0)=\Lm[\xi]=0$ and $|\psi''|\le16\Delta\|\Lm\|\e^{4\sqrt\Delta c_0}$ on $|x|\le c_0$; hence $|\Lm_x[\xi]|=|\psi'(x)/\psi(x)|\le C|x|$, which is at most $1$ after decreasing $c_0$. The exponential moment follows from $|\xi-\Lm_x[\xi]|\le4\sqrt\Delta+1$ on the support. Finally $4\sqrt\Delta+1\le j^{2\tau}$ for $j\ge b$ and $N\ge N_0(\Delta)$.
+
+(d) The density of $\Lm$ at $\e^{-i\phi}$ is the complex conjugate of its density at $\e^{i\phi}$, and $\xi(\bar z)=\overline{\xi(z)}$. Hence $\Lm[g(\xi)]$ is real whenever $g(\bar w)=\overline{g(w)}$, as for $g(w)=w^k\e^{xw}$ with $x$ real. With $|\psi(x)-1|\le\frac12$ this gives $\psi(x)\in[\frac12,\frac32]$.
+\end{proof}
+
+\medskip\noindent\emph{Convention on $c_0$.} Lemma~\ref{st:XIV.3} remains true when $c_0$ is replaced by any smaller positive number. Section~\ref{sec:coefficients} takes for its radius $x_0$ half of the value of $c_0$ given by Lemma~\ref{st:XIV.3}; afterwards $c_0$ is decreased a bounded number of times, each time by an amount depending only on $\Delta$: to $c_0\le x_0$ and in Proposition~\ref{st:XVI.2} (Section~\ref{sec:coefficients}), and so that $c_0\le\frac12$ and Lemma~\ref{st:XVII.1}(b) holds (Section~\ref{sec:local-proof}). Every statement of Sections~\ref{sec:local-setup}--\ref{sec:coefficients} involving $c_0$ remains true for every smaller positive value of $c_0$ (with thresholds $N_0$ depending on it). Hence all of them hold with the final value, which depends only on $\Delta$ and is still denoted by $c_0$.
+
+\medskip\noindent\emph{The collective variable.}
+Let $C\subset[N]$, and let $(\Lm_v)_{v\in C}$ be measures as above (the argument below only uses that they are complex measures of finite total variation carried by $\{|\xi|\le4\sqrt a\}$). For $t,x\in\C$ put
+\begin{equation}\label{eq:s27}
+ \Wc_C(t,x;\Lm_v)=\bigotimes_{v\in C}\Lm_v\Big[\exp\Big(x\sum_{v\in C}\xi_v-\frac t{2N}\Big(\sum_{v\in C}\xi_v\Big)^2\Big)\prod_{uv\in G[C]}\Big(1+\frac{t\xi_u\xi_v}j\Big)\Big],
+\end{equation}
+with $N$, and not $|C|$, in the denominator. When all $\Lm_v$ equal $\Lm$ we write $\Wc_C(t,x)$, and $\Wc(t,x)$ when moreover $C=[N]$. Let
+\[
+ \Bm_C=\frac{A_{C,C}}j-\frac{\ind_C\ind_C^\T}N ,
+\]
+and, for complex measures $P_v$ ($v\in C$) of mass $1$ carried by a bounded set, put
+\[
+ \Wh_C(t;P_v)=\bigotimes_{v\in C}P_v\Big[\e^{t\xi^\T\Bm_C\xi/2}\prod_{uv\in G[C]}(1+y_{uv})\e^{-y_{uv}}\Big],\qquad y_{uv}=\frac{t\xi_u\xi_v}j,
+\]
+where $\xi=(\xi_v)_{v\in C}$; we write $\Wh_C(t;P)$ when all $P_v$ equal $P$, and drop the index when $C=[N]$.
+
+\begin{lemma}\label{st:XIV.4}
+In this setting,
+\begin{equation}\label{eq:s28}
+ \bigotimes_{v\in C}\Lm_v\Big[\prod_{uv\in G[C]}\Big(1+\frac{\xi_u\xi_v}j\Big)\Big]=\sqrt{\frac N{2\pi}}\int_\R\e^{-Nx^2/2}\,\Wc_C(1,x;\Lm_v)\dif x .
+\end{equation}
+Moreover, if $\psi_v(x)=\Lm_v[\e^{x\xi}]\ne0$ and $\Lm_{v,x}=\e^{x\xi}\Lm_v/\psi_v(x)$, then
+\[
+ \Wc_C(t,x;\Lm_v)=\prod_{v\in C}\psi_v(x)\cdot\Wh_C(t;\Lm_{v,x}).
+\]
+In particular $\Wc_C(t,x)=\psi(x)^{|C|}\,\Wh_C(t;\Lm_x)$ for $|x|\le c_0$.
+\end{lemma}
+
+\begin{proof}
+For $s\in\C$, $\sqrt{N/(2\pi)}\int_\R\e^{-Nx^2/2+xs}\dif x=\e^{s^2/(2N)}$: both sides are entire functions of $s$ (Lemma~\ref{st:XX.10}) which agree for real $s$ by completing the square, hence everywhere (Lemma~\ref{st:XX.11}). Apply this with $s=\sum_{v\in C}\xi_v$ inside the product measure, after writing $\prod(1+\xi_u\xi_v/j)=\e^{-s^2/(2N)}\prod(1+\xi_u\xi_v/j)\cdot\e^{s^2/(2N)}$. The exchange of the $x$-integral and the product measure is allowed (Lemma~\ref{st:XX.10}), because the measures have finite total variation and are carried by $|\xi_v|\le4\sqrt a$, so that the integrand is bounded by a constant times $\e^{-Nx^2/2+4\sqrt aN|x|}$. This gives \eqref{eq:s28}. For the factorisation, write $\prod(1+y_{uv})=\e^{\sum y_{uv}}\prod(1+y_{uv})\e^{-y_{uv}}$ and note that, $A$ being symmetric with zero diagonal,
+\[
+ \sum_{uv\in G[C]}y_{uv}-\frac t{2N}\Big(\sum_{v\in C}\xi_v\Big)^2=\frac t2\,\xi^\T\Big(\frac{A_{C,C}}j-\frac{\ind_C\ind_C^\T}N\Big)\xi=\frac t2\,\xi^\T\Bm_C\xi ;
+\]
+finally $\e^{x\xi_v}\Lm_v=\psi_v(x)\Lm_{v,x}$. The last assertion uses Lemma~\ref{st:XIV.3}(c).
+\end{proof}
+
+The point of \eqref{eq:s28} is that the coefficient of $t$ in the exponent of $\Wh_C$ is the quadratic form of $\Bm_C$, which is small in norm once the dense spots are removed (\S\ref{ssec:loc-cleaning}), whereas $A_{C,C}/j$ has norm close to $1$; the direction $\ind_C$ is carried by the separate real variable $x$, and $x=0$ carries the central contribution.
+
+\subsection{Pattern counts under tilted regular laws}\label{ssec:loc-patterns}
+
+In this subsection $N^{1/201}\le j\le D$ (a range which contains $b\le j\le D$ for $N\ge N_0$), $Nj$ is even, and $G$ is a $j$-regular graph on $[N]$ with adjacency matrix $A$. The edge density of $G$ is
+\[
+ \pi=\frac jD .
+\]
+
+\begin{definition}\label{def:loc-pattern}
+A \emph{pattern} $F$ is a connected multigraph on a finite vertex set $V(F)$ of size $v$, whose links are of two kinds, $m=m(F)$ \emph{adjacency links} and $l$ \emph{constant links}; loops and repeated links are allowed. Put $e=m+l$ (so $e\ge v-1$), and $z=1$ if $e=v-1$, $z=0$ if $e\ge v$. The normalised count of $F$ in $G$ is
+\begin{equation}\label{eq:s11a}
+ T_F(G)=\frac1{j^mN^{l+z}}\sum_{\phi}\ \prod_{xy}A_{\phi(x)\phi(y)},
+\end{equation}
+where $\phi$ runs over the injective maps $V(F)\to[N]$ and the product over the adjacency links $xy$ of $F$, with multiplicity. If $F$ has an adjacency loop, then $T_F=0$, and we put $t_F=0$. Otherwise let $H=H(F)$ be the simple graph on $V(F)$ whose edges are the pairs joined by at least one adjacency link, let $u=|E(H)|\le m$, and let $\iota$ be the number of unordered pairs of distinct edges of $H$ sharing a vertex. The typical value of $T_F$ is
+\begin{equation}\label{eq:s11b}
+ t_F=\frac{(N)_v\,\pi^u}{j^mN^{l+z}}\Big(1-\iota\Big(\frac1j-\frac1D\Big)\Big).
+\end{equation}
+A pattern is \emph{admissible} if it has an adjacency loop, or if $u+l+z\ge v$.
+\end{definition}
+
+Since $A_{xy}^2=A_{xy}$, the product in \eqref{eq:s11a} is the indicator that $\phi$ maps every edge of $H$ to an edge of $G$. If $F$ is admissible without adjacency loop and $e+z=v$, then $u\ge v-l-z=m$, so $u=m$: \emph{distinct adjacency links join distinct pairs.}
+
+\medskip\noindent\emph{Tilted laws.} Fix a finite family $\mathcal F$ of admissible patterns with $m(F)\le m_0-32$ for all $F\in\mathcal F$, and $\Gamma>0$. For real numbers $(\varkappa_F)_{F\in\mathcal F}$ with $|\varkappa_F|\le\Gamma$ and $0\le s\le j^{1+\omega}$, let
+\[
+ V=\sum_{F\in\mathcal F}\varkappa_FT_F,\qquad \nu(G)=\nu_s(G)=\frac{\e^{sV(G)}\mu_j(G)}{\E_{\mu_j}\e^{sV}} .
+\]
+Each $T_F$ is invariant under relabelling of the vertices, hence so is $\nu$. In this subsection the constants $C$ and the thresholds $N_0$ depend only on $\mathcal F$, $\Gamma$, $m_0$, $\alpha$, $\omega$ and on the size of the fixed graphs involved, never on $N$, $j$, $s$ or the $\varkappa_F$.
+
+\medskip\noindent\emph{The sparser of $G$ and its complement.} Put $k=\min(j,D-j)$, $\pi_*=k/D\le\frac12$, $q_*=1-\pi_*$ and $J_0=\ind\ind^\T-I$. Let $A_*=A$ if $j\le D/2$, and $A_*=J_0-A$ (the adjacency matrix of the complement of $G$, which is $k$-regular) if $j>D/2$. Let $Y=A_*-\pi_*J_0$. For a pair $f$ of distinct vertices, $Y_f=\ind_f-\pi_*$, where $\ind_f$ indicates that $f$ is an edge of $A_*$; thus $|Y_f|\le1$. When $k\ge1$, for a fixed graph $H'$ on vertices of $[N]$ with $h$ edges, put
+\[
+ M(H')=\pi_*^{-h}\,\E_\nu\prod_{f\in E(H')}Y_f .
+\]
+By invariance $M(H')$ depends only on the isomorphism class of $H'$.
+
+\medskip\noindent\emph{Switchings.} A \emph{switching} on four distinct vertices $x,y,x',y'$ of a graph in which $xy,x'y'$ are edges and $xy',x'y$ are not replaces the edges $xy,x'y'$ by $xy',x'y$. It maps $j$-regular graphs to $j$-regular graphs, and the complement of a switching is a switching (in the complement, $xy',x'y$ are replaced by $xy,x'y'$). In particular a switching of $A_*$ is a switching of $G$, read backwards if $j>D/2$. If $G'$ is the image of $G$ we write $\delta V=V(G')-V(G)$ and $\delta T_F=T_F(G')-T_F(G)$. Finally, for $k\ge1$ let
+\[
+ \mathcal E=k^{-2+\omega}+N^{-1-\alpha/2}+j^\omega N^{-1}\ind_{\{j=k<N^{1-\alpha}\}} .
+\]
+
+\begin{lemma}\label{st:II.6}
+Let $F$ be an admissible pattern without adjacency loop, and $N\ge N_0$.
+
+\textup{(a)} For every $j$-regular $G$, $0\le T_F(G)\le Nj^{-(e-v+1)}N^{-z}\le N/j+1$; moreover $0\le t_F\le2^u$. Hence $|V|\le C(N/j+1)$.
+
+\textup{(b)} If $G'$ is obtained from $G$ by a switching, then $|\delta T_F|\le16m\,j^{-1}j^{-(e-v+1)}N^{-z}$. Thus $|\delta T_F|\le Cj^{-2}$ if $e=v$, $|\delta T_F|\le Cj^{-3}$ if $e\ge v+1$, and $|\delta T_F|\le C/(jN)$ if $e=v-1$. Consequently $|\delta V|\le Cj^{-2}$, $s|\delta V|\le Cj^{-1+\omega}$, and $\frac12\le\nu(G')/\nu(G)=\e^{s\delta V}\le2$.
+\end{lemma}
+
+\begin{proof}
+(a) Choose a spanning tree of the connected multigraph $F$ and root it. Bound the sum over injective $\phi$ by the sum over all maps, chosen along the tree. The root has $N$ images. A vertex joined to its parent by an adjacency link of the tree has at most $j$ images for which the factor $A$ of that link is nonzero, since $G$ is $j$-regular, and this link carries the weight $1/j$; a vertex joined to its parent by a constant link has at most $N$ images, and the link carries the weight $1/N$. Each of the $e-v+1$ links outside the tree contributes at most $1/j$ (as $A\le1$ and $1/N\le1/j$). Hence $T_F\le Nj^{-(e-v+1)}N^{-z}$, which equals $1$ if $e=v-1$ and is at most $N/j$ if $e\ge v$. For $t_F$: as $j\ge N^{1/201}$, $1-\iota(1/j-1/D)\in(0,1]$ for $N\ge N_0$, and $(N)_v\pi^u\le N^v(2j/N)^u$; so $0\le t_F\le2^uN^{v-u-l-z}j^{u-m}\le2^u$, because $u+l+z\ge v$ and $u\le m$.
+
+(b) A switching changes $A$ on four pairs only, so only the maps $\phi$ sending some adjacency link onto one of them contribute to $\delta T_F$, and for each such $\phi$ the difference of the two products is at most their sum. Fix such a link $\ell=ab$ (it is not a loop), one of the four pairs and an orientation ($8m$ choices), and a spanning tree containing $\ell$ (every link which is not a loop lies in some spanning tree), rooted at $a$. The images of $a$ and $b$ are now fixed, $\ell$ carries the weight $1/j$, the other links of the tree cost at most $1$ each as in (a) (in $G$ and in $G'$, both $j$-regular), and the links outside the tree at most $1/j$ each. Summing over the $8m$ choices and over $G,G'$ gives $16m\,j^{-1}j^{-(e-v+1)}N^{-z}$. Finally $|\delta V|\le\Gamma\sum_F|\delta T_F|\le Cj^{-2}$, so $s|\delta V|\le Cj^{-1+\omega}\le\log2$ for $N\ge N_0$, since $j\ge N^{1/201}$; and $\nu(G')/\nu(G)=\e^{s\delta V}$ by definition of $\nu$.
+\end{proof}
+
+\begin{lemma}\label{st:II.7}
+\textup{(a)} Let $\nu'$ be a probability law on the $j$-regular graphs on $[N]$, and $\kappa\ge1$, such that $\nu'(G)\le\kappa\,\nu'(G')$ whenever $G'$ is obtained from $G$ by a switching. Assume $N\ge32$ and $1\le k\le N/8$. Then for every set $F_0$ of at most $Nk/32$ pairs of vertices,
+\[
+ \PP_{\nu'}(F_0\subset A_*)\le\Big(\frac{2\kappa k}N\Big)^{|F_0|},
+\]
+where $F_0\subset A_*$ means that every pair of $F_0$ is an edge of $A_*$.
+
+\textup{(b)} For every fixed graph $H'$ with $h$ edges and $N\ge N_0(h)$,
+\begin{equation}\label{eq:s17}
+ \PP_\nu(H'\subset A_*)\le8^h\pi_*^h .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(a) Induction on $|F_0|$; there is nothing to prove if $F_0=\varnothing$. Let $xy\in F_0$, let $\mathcal S_1$ be the event $\{F_0\subset A_*\}$ and $\mathcal T_1$ the event $\{F_0\setminus\{xy\}\subset A_*,\ xy\notin A_*\}$. Let $G\in\mathcal S_1$. Among the $Nk$ ordered pairs $(x',y')$ with $x'y'\in A_*$, at most $4k$ have an element in $\{x,y\}$, at most $k^2$ have $xy'\in A_*$ (choose $y'$ adjacent to $x$, then $x'$ adjacent to $y'$), at most $k^2$ have $x'y\in A_*$, and at most $2|F_0|$ have $x'y'\in F_0$. Since $k\le N/8$, $N\ge32$ and $|F_0|\le Nk/32$, at least $Nk-Nk/8-Nk/4-Nk/16\ge Nk/2$ ordered pairs remain. For each of them the switching of $A_*$ on $x,y,x',y'$, which is a switching of $G$, produces a graph in $\mathcal T_1$, because it removes only $xy$ and $x'y'\notin F_0$. Conversely the image and $(x',y')$ determine $G$, and in the image $y'$ is adjacent to $x$ and $x'$ to $y$ (in $A_*$); so a given image arises from at most $k^2$ pairs $(G,(x',y'))$. Hence
+\[
+ \frac{Nk}2\,\nu'(\mathcal S_1)\le\sum_{(G,(x',y'))}\nu'(G)\le\kappa\sum_{(G,(x',y'))}\nu'(G')\le\kappa k^2\,\nu'(\mathcal T_1),
+\]
+that is, $\PP_{\nu'}(F_0\subset A_*)\le\frac{2\kappa k}N\PP_{\nu'}(F_0\setminus\{xy\}\subset A_*)$, and the induction hypothesis applies.
+
+(b) By Lemma~\ref{st:II.6}(b), $\nu$ satisfies the hypothesis of (a) with $\kappa=2$. If $k=0$ then $A_*=0$ and the probability vanishes for $h\ge1$ (the case $h=0$ is trivial). If $k>N/8$ then $\pi_*>1/8$ and the right-hand side is at least $1$. If $1\le k\le N/8$ and $N\ge32h$, (a) gives the bound $(4k/N)^h\le(4\pi_*)^h$.
+\end{proof}
+
+The law $\nu$ is not required to be invariant in Lemma~\ref{st:II.7}, and (b) holds for any fixed number of edges. Expanding $\prod_{f\in E(H')}(\ind_f-\pi_*)$ and applying \eqref{eq:s17} to each sub-product gives, for $k\ge1$,
+\begin{equation}\label{eq:loc-Mbound}
+ |M(H')|\le\sum_{T\subset E(H')}\pi_*^{-|T|}\,8^{|T|}\pi_*^{|T|}=9^{h}\qquad(N\ge N_0(h)).
+\end{equation}
+
+\begin{lemma}\label{st:II.8}
+Let $1\le j\le D$, and let $\mathbb G(N,\pi)$ denote the binomial random graph on $[N]$ with edge probability $\pi=j/D$.
+
+\textup{(a)} $\PP_{\mathbb G(N,\pi)}(G\text{ is }j\text{-regular})\ge N^{-N-2}$, and $\mu_j$ is the law of $\mathbb G(N,\pi)$ conditioned on being $j$-regular.
+
+\textup{(b)} For $N\ge N_0$,
+\begin{equation}\label{eq:s19}
+ \PP_\nu\big(\|A-\pi J_0\|_\op>N^{0.65}\big)\le\exp(-N^{1.3}/10).
+\end{equation}
+The same bound holds for $\|Y\|_\op$, since $Y=\pm(A-\pi J_0)$.
+\end{lemma}
+
+\begin{proof}
+For $j=D$, $\mathbb G(N,1)$ is $K_N$ and $A=J_0$, so both claims are trivial; let $j<D$.
+
+(a) The number of edges of $\mathbb G(N,\pi)$ has the binomial law with parameters $\binom N2$ and $\pi$, whose mean $\binom N2\pi=Nj/2$ is an integer; by Lemma~\ref{st:XX.4} it equals $Nj/2$ with probability at least $1/(\binom N2+1)\ge N^{-2}$. Given this, the graph is uniform among the graphs with $Nj/2$ edges, hence uniform on the $j$-regular graphs, which is the second claim. Let $g(\mathbf y)$ be the number of graphs on $[N]$ with degree sequence $\mathbf y=(y_1,\dots,y_N)$; we show that the constant sequence $(j,\dots,j)$ maximises $g$ among the sequences with sum $Nj$. Let $y_1\ge y_2+2$. Fix the status of all pairs other than $\{1,w\},\{2,w\}$ ($w\ge3$), and for every $w\ge3$ the number of its neighbours in $\{1,2\}$. Let $c'$ be the number of $w$ adjacent to both $1$ and $2$, $\varepsilon'=1$ if $12$ is an edge and $0$ otherwise, and $X'$ the set of $w$ with exactly one neighbour in $\{1,2\}$, $x=|X'|$. The degrees of the vertices $w\ge3$ are now determined, and the completions in which $1$ and $2$ have degrees $y_1,y_2$ correspond to the subsets of $X'$ of size $i=y_1-c'-\varepsilon'$ (the vertices joined to $1$), where $x-i=y_2-c'-\varepsilon'$; there are $\binom xi$ of them. Since $i\ge x-i+2$, we have $\binom x{i-1}\ge\binom xi$, and $\binom x{i-1}$ is the number of completions with degrees $y_1-1,y_2+1$ for the same data. Summing over the data, $g(\mathbf y)\le g(\mathbf y')$ with $\mathbf y'=(y_1-1,y_2+1,y_3,\dots,y_N)$. Each such step decreases $\sum_iy_i^2$, and the only sequence with sum $Nj$ whose terms differ pairwise by at most $1$ is the constant one. Hence $g(j,\dots,j)\ge g(\mathbf y)$ for every sequence with sum $Nj$; as there are at most $N^N$ such sequences (with terms in $\{0,\dots,N-1\}$), the graph is $j$-regular with conditional probability at least $N^{-N}$.
+
+(b) \emph{Independent model.} For unit vectors $x,y$, $x^\T(A-\pi J_0)y=\sum_{i<i'}(A_{ii'}-\pi)(x_iy_{i'}+x_{i'}y_i)$ is, under $\mathbb G(N,\pi)$, a sum of independent centred variables with ranges of lengths $c_{ii'}=|x_iy_{i'}+x_{i'}y_i|$, where $\sum c_{ii'}^2\le2\sum_{i\ne i'}x_i^2y_{i'}^2\le2$. By Lemma~\ref{st:XX.1}, $\PP(|x^\T(A-\pi J_0)y|\ge t)\le2\e^{-t^2}$. With the set $\mathcal N$ of Lemma~\ref{st:XX.3} ($|\mathcal N|\le9^N$ and $\|M'\|_\op\le2\max_{x,y\in\mathcal N}|x^\T M'y|$ for every real $N\times N$ matrix $M'$), we get $\PP_{\mathbb G(N,\pi)}(\|A-\pi J_0\|_\op>N^{0.65})\le2\cdot81^N\e^{-N^{1.3}/4}$.
+
+\emph{Conditioning and tilting.} By (a), $\mu_j(\mathcal A)\le N^{N+2}\,\PP_{\mathbb G(N,\pi)}(\mathcal A)$ for every event $\mathcal A$. By Lemma~\ref{st:II.6}(a), $|sV|\le Cj^{1+\omega}(N/j+1)\le2CN^{1+\omega}$, so $\nu(\mathcal A)\le\e^{4CN^{1+\omega}}\mu_j(\mathcal A)$. Altogether the probability in \eqref{eq:s19} is at most $2\cdot81^NN^{N+2}\e^{4CN^{1+\omega}}\e^{-N^{1.3}/4}\le\e^{-N^{1.3}/10}$ for $N\ge N_0$, since $\omega<1/4$. Finally $Y=A-\pi J_0$ if $j\le D/2$, and $Y=J_0-A-(1-\pi)J_0=-(A-\pi J_0)$ if $j>D/2$.
+\end{proof}
+
+\begin{lemma}\label{st:II.9}
+Assume $k\ge1$. Let $x,y,x',y'$ be distinct vertices, $E_0$ a set of $r$ pairs containing $xy$ and $x'y'$, and $\mathcal K$ the event that $E_0\subset A_*$ and that $xy',x'y$ are not edges of $A_*$ (so that the switching of $A_*$ on $x,y,x',y'$ is defined); let $G'$ be the image of $G$ on $\mathcal K$. Then
+\begin{equation}\label{eq:s18}
+ \E_\nu\big[\ind_{\mathcal K}\,s|\delta V|\big]\le C_r\,\pi_*^r\,\mathcal E,
+\end{equation}
+for every fixed $r$ if $k<N^{1-\alpha}$, and for $r\le m_0$ if $k\ge N^{1-\alpha}$.
+\end{lemma}
+
+\begin{proof}
+Since $|\delta V|\le\Gamma\sum_F|\delta T_F|$, it suffices to bound $\E_\nu[\ind_{\mathcal K}s|\delta T_F|]$ for each $F\in\mathcal F$ without adjacency loop. If $e\ge v+1$, then $s|\delta T_F|\le j^{1+\omega}Cj^{-3}\le Ck^{-2+\omega}$ by Lemma~\ref{st:II.6}(b) and $k\le j$, while $\PP_\nu(\mathcal K)\le\PP_\nu(E_0\subset A_*)\le8^r\pi_*^r$ by \eqref{eq:s17}. It remains to treat the patterns with $e+z=v$, for which $u=m$. Let $Q=\{xy,x'y',xy',x'y\}$ be the four pairs of the switching. The three ranges below cover all $k\ge1$.
+
+\emph{Range 1: $j=k<N^{1-\alpha}$.} Then $A_*=A$ and $\pi_*=\pi$. If $z=1$, $s|\delta T_F|\le Cj^\omega/N$ by Lemma~\ref{st:II.6}(b), and \eqref{eq:s17} gives \eqref{eq:s18}. Let $e=v$. We show $\E_\nu[\ind_{\mathcal K}|\delta T_F|]\le C\pi^r(j^{-3}+(Nj)^{-1})$, which gives \eqref{eq:s18} after multiplication by $s\le j^{1+\omega}$. Call \emph{named} the vertices $x,y,x',y'$ and the elements of the pairs of $E_0$ (at most $4+2r$ vertices). On $\mathcal K$, as in the proof of Lemma~\ref{st:II.6}(b),
+\[
+ |\delta T_F|\le\frac2{j^mN^l}\sum_{\ell,P}\ \sum_{\phi:\,(\phi(a),\phi(b))=P}\ \prod_{\ell'}A_{\phi(\ell')},
+\]
+where $\ell=ab$ runs over the adjacency links, $P$ over the eight orientations of the pairs of $Q$, $\phi$ over the injective maps, and the product over the adjacency links $\ell'\ne\ell$ with at least one endpoint mapped to a non-named vertex (the \emph{kept} links). Indeed we bounded the other factors by $1$, and the kept links are not mapped into $Q$, so their factors are the same in $G$ and $G'$. Classify the maps $\phi$ by the set $T$ of vertices of $F$ other than $a,b$ mapped to named vertices, and by $\phi|_T$; there are boundedly many classes, and a class with $|T|=n_0$ contains at most $N^{v-2-n_0}$ maps. Let $f$ be the number of edges of $H$ with both endpoints in $T\cup\{a,b\}$; $f\ge1$ because of $ab$. The images of the $u-f$ kept links are distinct pairs (as $u=m$ and $\phi$ is injective), and they differ from the pairs of $E_0$, which have both elements named. Hence \eqref{eq:s17}, applied to the graph formed by $E_0$ and these images, gives $\E_\nu[\ind_{\{E_0\subset A\}}\prod_{\ell'}A_{\phi(\ell')}]\le C\pi^{r+u-f}$, and the class contributes, after division by $\pi^r$ and with $\pi\le2j/N$,
+\[
+ O\Big(\frac{N^{v-2-n_0}(j/N)^{u-f}}{j^mN^l}\Big)=O\Big(N^{v-u-l}j^{u-m}\cdot N^{-2-n_0}\Big(\frac Nj\Big)^f\Big)=O\Big(N^{-2-n_0}\Big(\frac Nj\Big)^f\Big),
+\]
+because $u+l\ge v$ and $u\le m$. The multigraph $F$ is connected with $e=v$, so its cycle space has dimension $e-v+1=1$. The graph formed by the edges of $H$ inside $T\cup\{a,b\}$ is a subgraph of the simple graph underlying $F$, so its cycle space has dimension at most $1$, and $f\le(n_0+2)-1+1=n_0+2$; if $n_0=0$, then $f=1$. Hence the classes with $n_0=0$ contribute $O(1/(Nj))$, and those with $n_0\ge1$ contribute $O(N^{-2-n_0}(N/j)^{n_0+2})=O(j^{-n_0-2})=O(j^{-3})$.
+
+\emph{Range 2: $k=D-j<N^{1-\alpha}$.} Then $j\ge N/3$ and $A=J_0-A_*$. We show that $|\delta T_F|\le C(k+1)N^{-3}$ whenever the switching is defined. Then $s|\delta T_F|\le C(k+1)N^{-2+\omega}\le2CN^{-1-\alpha+\omega}\le2CN^{-1-\alpha/2}$, and \eqref{eq:s17} gives \eqref{eq:s18} for every fixed $r$. Order the adjacency links and telescope the product:
+\[
+ \delta T_F=\frac1{j^mN^{l+z}}\sum_\ell\ \sum_{\phi:\,\phi(\ell)\in Q}\big(A'_{\phi(\ell)}-A_{\phi(\ell)}\big)\prod_{\ell'<\ell}A'_{\phi(\ell')}\prod_{\ell'>\ell}A_{\phi(\ell')},
+\]
+where $A'$ is the adjacency matrix of $G'$. The maps $\phi$ sending two distinct adjacency links into $Q$ send at least three vertices of $F$ into $\{x,y,x',y'\}$ (distinct links join distinct pairs), so they number $O(N^{v-3})$, with terms bounded by $1$. For the other maps the mixed product equals $\prod_{\ell'\ne\ell}A_{\phi(\ell')}$. Hence, up to $O(N^{v-3})$, the double sum equals $\sum_\ell\sum_P(A'_P-A_P)\Omega_\ell(P)$, where $P=(w,w')$ runs over the eight orientations of the pairs of $Q$ and
+\[
+ \Omega_\ell(w,w')=\sum_{\phi:\,\phi(a)=w,\ \phi(b)=w'}\ \prod_{\ell'\ne\ell}A_{\phi(\ell')}.
+\]
+Expand $\prod_{\ell'\ne\ell}(1-A_{*,\phi(\ell')})$. The term $1$ gives $(N-2)_{v-2}$, independent of $(w,w')$. Every other term contains a factor $A_{*,\phi(\ell')}$; the link $\ell'$ has an endpoint outside $\{a,b\}$, since $\ell'\ne\ell$ and distinct links join distinct pairs, and placing the other vertices first and this endpoint last among the at most $k$ neighbours in $A_*$ of the image of the other endpoint bounds the term by $kN^{v-3}$. Since $\sum_P(A'_P-A_P)=2(-1-1+1+1)=0$, the main terms cancel, and $|\delta T_F|\le C(k+1)N^{v-3}/(j^mN^{l+z})\le C(k+1)N^{-3}$, because $j\ge N/3$ and $m+l+z=e+z=v$.
+
+\emph{Range 3: $k\ge N^{1-\alpha}$.} Bound $\ind_{\{E_0\subset A_*\}}\le1$. Let $\mathcal K'\supset\mathcal K$ be the event that the switching on $x,y,x',y'$ is defined. By invariance of $\nu$ and of the $T_F$, $\E_\nu[\ind_{\mathcal K'}|\delta T_F|]$ does not depend on the ordered quadruple $(x,y,x',y')$ of distinct vertices; it is therefore equal to its average over a uniform such quadruple. The telescoping of Range 2 gives
+\[
+ |\delta T_F|\le\frac1{j^mN^{l+z}}\Big(\sum_{\ell,P}\big|\Omega_\ell(P)-N^{v-2}\pi^{m-1}\big|+CN^{v-3}\Big),
+\]
+since $\sum_P(A'_P-A_P)=0$ allows us to subtract the constant $N^{v-2}\pi^{m-1}$ from every $\Omega_\ell(P)$. For a uniform quadruple, each of the eight oriented pairs $P$ is uniform among the ordered pairs of distinct vertices. We show that \emph{on the event of \eqref{eq:s19}},
+\begin{equation}\label{eq:loc-range3}
+ \frac1{N^2}\sum_{w\ne w'}\big|\Omega_\ell(w,w')-N^{v-2}\pi^{m-1}\big|\le CN^{v-2.35}.
+\end{equation}
+Let $\varsigma(w,w')$ be the sign of $\Omega_\ell(w,w')-N^{v-2}\pi^{m-1}$, and $\varsigma(w,w)=0$. The sum in \eqref{eq:loc-range3} equals $\sum_\phi\varsigma(\phi(a),\phi(b))\prod_{\ell'\ne\ell}A_{\phi(\ell')}-N^{v-2}\pi^{m-1}\sum_{w,w'}\varsigma(w,w')$. Replacing the injective maps $\phi$ by all maps $V(F)\to[N]$ changes the first sum by $O(N^{v-1})$. Then replace the factors $A_{\phi(\ell')}$, $\ell'=cd\ne\ell$, one at a time by $\pi$. When the images of all vertices other than $c,d$ are fixed, no remaining factor involves both $c$ and $d$ (distinct links join distinct pairs, and $\{c,d\}\ne\{a,b\}$), so the remaining factors, including $\varsigma$, split as $g_1(\phi(c))g_2(\phi(d))$ with $|g_1|,|g_2|\le1$; and $|g_1^\T(A-\pi\ind\ind^\T)g_2|\le(N^{0.65}+1)N$ on the event of \eqref{eq:s19}, since $A-\pi\ind\ind^\T=(A-\pi J_0)-\pi I$. Summing over the images of the other $v-2$ vertices, each replacement costs $O(N^{v-0.35})$. After the $m-1$ replacements, the first sum has become $\pi^{m-1}N^{v-2}\sum_{w,w'}\varsigma(w,w')$, which cancels the second. This proves \eqref{eq:loc-range3}. Hence, on the event of \eqref{eq:s19}, the average of $|\delta T_F|$ over the quadruples is at most $C(N^{v-2.35}+N^{v-3})/(j^mN^{l+z})\le CN^{-2.35+\alpha m}$, because $j\ge k\ge N^{1-\alpha}$ and $m+l+z=v$. Off this event, $|\delta T_F|\le Cj^{-2}$ by Lemma~\ref{st:II.6}(b), and the event has probability at most $\e^{-N^{1.3}/10}$ by Lemma~\ref{st:II.8}. Therefore
+\[
+ \E_\nu\big[\ind_{\mathcal K}s|\delta T_F|\big]\le CN^{1+\omega}\big(N^{-2.35+\alpha m}+\e^{-N^{1.3}/10}\big).
+\]
+Since $\pi_*\ge N^{1-\alpha}/D\ge N^{-\alpha}$, we have $1\le N^{\alpha r}\pi_*^r$, and the right-hand side is at most $C\pi_*^rN^{-1.35+\omega+\alpha(m+r)}\le C\pi_*^rN^{-1-\alpha/2}$, because $m,r\le m_0$ and $\alpha(2m_0+1)+\omega\le0.35$ (indeed $\alpha(2m_0+1)<0.002$ and $\omega<\alpha/20$).
+\end{proof}
+
+We now turn to the centred moments $M(H')$, assuming $k\ge1$.
+
+\begin{lemma}\label{st:II.1}
+For every law on $j$-regular graphs invariant under relabelling of the vertices, in particular for $\nu$: $\E Y_f=0$ and $\E Y_f^2=\pi_*q_*$ for every pair $f$; $\E[Y_fY_{f'}]=-\pi_*q_*/(N-2)$ if the distinct pairs $f,f'$ share a vertex; and $\E[Y_fY_{f'}]=2\pi_*q_*/((N-2)(N-3))$ if they are disjoint. Hence $M(H')=0$ if $H'$ has one edge, and $|M(H')|\le C/k$ if $H'$ has two edges.
+\end{lemma}
+
+\begin{proof}
+By invariance $\E\ind_f$ is the same for all pairs; as $A_*$ has $Nk/2$ edges, $\E\ind_f=k/(N-1)=\pi_*$, and $\E Y_f^2=\pi_*-\pi_*^2$. Let $c_{\rm inc}$ and $c_{\rm dis}$ be the two covariances, which do not depend on the pairs by invariance. The rows of $Y$ have sum $k-\pi_*(N-1)=0$, so $0=\E[Y_{xy}\sum_{w\ne x}Y_{xw}]=\pi_*q_*+(N-2)c_{\rm inc}$. The sum of $Y_{f'}$ over all pairs $f'$ also vanishes, so $0=\E[Y_f\sum_{f'}Y_{f'}]=\pi_*q_*+2(N-2)c_{\rm inc}+\binom{N-2}2c_{\rm dis}$. For two adjacent edges, $|M|\le\pi_*^{-2}\pi_*q_*/(N-2)\le D/(k(N-2))\le2/k$; for two disjoint edges, $|M|\le\pi_*^{-2}\cdot2\pi_*q_*/((N-2)(N-3))\le C/(kN)$.
+\end{proof}
+
+\begin{lemma}\label{st:II.2}
+Let $H'$ be a graph with $h\ge1$ edges, $xy\in E(H')$, $x',y'$ two vertices outside $V(H')$, and $H^+=(H'\setminus\{xy\})\cup\{xy',y'x',x'y\}$ (the edge $xy$ replaced by a path of length three through two new vertices). Then
+\begin{equation}\label{eq:s20}
+ M(H')=-\frac{\pi_*}{q_*}M(H^+)+\sum_i\beta_iM(H_i)+O(\mathcal E),
+\end{equation}
+where the sum has eight terms, $\beta_i\in\{\pm1,\pm(q_*-\pi_*)/q_*,\pm\pi_*/q_*\}$ (so $|\beta_i|\le1$), and each $H_i$ is a \emph{leaf graph} (a graph with a vertex of degree one) with $h$, $h+1$ or $h+2$ edges. The error term uses \eqref{eq:s18} with $r\le h+1$; if $k\ge N^{1-\alpha}$ we assume $h\le m_0-1$, so that \eqref{eq:s18} applies.
+\end{lemma}
+
+\begin{proof}
+Let $x_1,x_2,x_3,x_4$ be the entries of $Y$ on the pairs $xy,x'y',xy',x'y$, and $\ind_i=\pi_*+x_i$ the corresponding indicators. The switching on $x,y,x',y'$ is a bijection from the graphs whose $A_*$ has the configuration $(1,1,0,0)$ on these four pairs to those with the configuration $(0,0,1,1)$, and it leaves all other pairs unchanged. Let $f_0=\prod_{f\in E(H')\setminus\{xy\}}Y_f$, which does not involve the four pairs because $x',y'\notin V(H')$. With $\delta V$ the change of $V$ under the switching (Lemma~\ref{st:II.6}), the bijection gives exactly
+\[
+ \E_\nu\Big[f_0\big(\ind_1\ind_2(1-\ind_3)(1-\ind_4)-\ind_3\ind_4(1-\ind_1)(1-\ind_2)\big)\Big]=\E_\nu\big[f_0\,\ind_1\ind_2(1-\ind_3)(1-\ind_4)\,(1-\e^{s\delta V})\big].
+\]
+Since $s|\delta V|\le1$, $|1-\e^{s\delta V}|\le2s|\delta V|$. Bound $|f_0|\le\prod_{f\in E(H')\setminus\{xy\}}(\ind_f+\pi_*)$ and expand: for each $T\subset E(H')\setminus\{xy\}$, \eqref{eq:s18} with $E_0=T\cup\{xy,x'y'\}$ (so $r=|T|+2\le h+1$) bounds the contribution by $C\pi_*^{h-1-|T|}\pi_*^{|T|+2}\mathcal E$. So the right-hand side is $O(\pi_*^{h+1}\mathcal E)$. On the left, the polynomial identity
+\begin{multline*}
+ \ind_1\ind_2(1-\ind_3)(1-\ind_4)-\ind_3\ind_4(1-\ind_1)(1-\ind_2)\\
+ =\pi_*q_*(x_1+x_2-x_3-x_4)+(q_*-\pi_*)(x_1x_2-x_3x_4)+(x_1+x_2)x_3x_4-x_1x_2(x_3+x_4)
+\end{multline*}
+is checked by expanding both sides in the $x_i$. The monomial $\pi_*q_*x_1$ gives $\pi_*q_*\cdot\pi_*^hM(H')$, and $x_2x_3x_4$ gives $\pi_*^{h+2}M(H^+)$. Each of the other eight monomials, multiplied by $f_0$, gives $\pi_*^{h'}M(H_i)$ for a graph $H_i$ with $h'\in\{h,h+1,h+2\}$ edges having a leaf: the monomials containing $x_2$ but not $x_3x_4$ have a leaf at $x'$ or $y'$, those containing $x_3$ but not $x_2$ a leaf at $y'$, and those containing $x_4$ but not $x_2$ a leaf at $x'$. Dividing by $\pi_*^{h+1}q_*$, with $q_*\ge\frac12$, gives \eqref{eq:s20} and the stated values of $\beta_i$.
+\end{proof}
+
+\begin{lemma}\label{st:II.3}
+If a graph $H'$ with $h\ge2$ edges has a leaf $w$ with neighbour $x$, then
+\[
+ |M(H')|\le\frac CN\max|M(H'')|+\frac Ck\big(\max|M(H''_1)|+\max|M(H''_2)|\big),
+\]
+where the maxima run over boundedly many graphs: graphs $H''$ with $h$ edges and fewer vertices than $H'$, and graphs $H''_1$, $H''_2$ with $h-1$ and $h-2$ edges respectively (and $M(\varnothing)=1$).
+\end{lemma}
+
+\begin{proof}
+By invariance, $M(H')$ does not change if $w$ is replaced by any of the $N-|V(H')|+1$ vertices outside $V(H')\setminus\{w\}$; average over them. As the rows of $Y$ have sum zero, the sum of $Y_{xw'}$ over these vertices $w'$ equals $-\sum_{z'}Y_{xz'}$, over $z'\in V(H')\setminus\{x,w\}$. If $xz'\notin E(H')$, the term is $\pm M$ of a graph with $h$ edges on $V(H')\setminus\{w\}$, with the factor $1/(N-|V(H')|+1)$. If $xz'\in E(H')$, use $Y_{xz'}^2=(1-2\pi_*)Y_{xz'}+\pi_*q_*$ (which follows from $\ind^2=\ind$): this gives moments of graphs with $h-1$ and $h-2$ edges, with factors $\pi_*^{-1}(1-2\pi_*)$ and $\pi_*^{-1}q_*$ in the normalisation of $M$, times $1/(N-|V(H')|+1)$; and $\pi_*^{-1}/(N-O(1))\le C/k$.
+\end{proof}
+
+\begin{lemma}\label{st:II.4}
+For every graph $H'$ with $3\le h\le m_0-25$ edges, $M(H')=O(k^{-2}+\mathcal E)$. If $k<N^{1-\alpha}$, the condition $h\le m_0-25$ is not needed.
+\end{lemma}
+
+\begin{proof}
+If $k<N^{1-\alpha}$, \eqref{eq:s17} and \eqref{eq:s18} hold for any fixed number of edges and prescribed pairs, so all the size conditions below are void; they only matter when $k\ge N^{1-\alpha}$, and their bookkeeping is summarised in Table~\ref{tab:loc-prescriptions}.
+
+\emph{Step 0.} By \eqref{eq:loc-Mbound}, $|M(H'')|\le9^{h''}$ for every graph with $h''$ edges. Hence, by Lemmas~\ref{st:II.1} and~\ref{st:II.3}, $|M(L)|\le C/k$ for every leaf graph $L$ with at least two edges.
+
+\emph{Step 1: $M(H'')=O(1/k+\mathcal E)$ for every graph $H''$ with $3\le h''$ edges, where $h''\le m_0-13$ if $k\ge N^{1-\alpha}$.} If $k<N^{1-\alpha}$, apply Lemma~\ref{st:II.2} $n_1=\lceil3/\alpha\rceil+1$ times in succession, each time to an edge of the path just inserted. This gives $M(H'')=(-\pi_*/q_*)^{n_1}M(H^{+n_1})+\sum(\text{leaf terms})+O(n_1\mathcal E)$, where $H^{+n_1}$ has $h''+2n_1$ edges and the leaf terms are boundedly many moments of leaf graphs with at least $h''$ edges, with coefficients of modulus at most $1$. Here $\pi_*/q_*\le3N^{-\alpha}$, so $(\pi_*/q_*)^{n_1}\le CN^{-3}\le Ck^{-2}$; together with Step 0 this gives the claim. If $k\ge N^{1-\alpha}$, apply Lemma~\ref{st:II.2} six times to the same path. The $i$-th application concerns a graph with $h''+2i-2\le h''+10$ edges and uses \eqref{eq:s18} with $r\le h''+11\le m_0$; it produces leaf graphs with at most $h''+12$ edges, which are $O(1/k)$ by Step 0. The final graph $H^{+6}$ has $h''+12$ edges and contains a path $x=w_0,w_1,\dots,w_{12},w_{13}=y$ whose twelve interior vertices do not belong to $V(H'')$. By invariance, $\pi_*^{h''+12}M(H^{+6})$ is the $\nu$-expectation of $\prod_{f\in E(H'')\setminus\{xy\}}Y_f$ times the average of the path product $Y_{w_0w_1}\cdots Y_{w_{12}w_{13}}$ over a uniform injection $(w_1,\dots,w_{12})$ into the set of $N-|V(H'')|$ vertices outside $V(H'')$. Such an injection is obtained exactly by choosing a uniform partition of this set into twelve parts $V_1,\dots,V_{12}$ of sizes differing by at most one and then $w_i$ uniform in $V_i$, independently: the resulting law is invariant under the permutations of the set and carried by the injections. For a fixed partition, the average of the path product over the $w_i$ is $(\prod_i|V_i|)^{-1}(YP_1YP_2\cdots P_{12}Y)_{xy}$, with $P_i$ the diagonal projection on $V_i$, which has modulus at most $CN^{-12}\|Y\|_\op^{13}$ (each part has at least $(N-|V(H'')|)/12-1\ge N/13$ elements for $N$ large, as $|V(H'')|\le2m_0$); the other factors have modulus at most $1$. On the event of \eqref{eq:s19}, $\|Y\|_\op\le N^{0.65}$, and outside that event the path average has modulus at most $1$, since $|Y_f|\le1$; so $\pi_*^{h''+12}|M(H^{+6})|\le CN^{-12+8.45}+\e^{-N^{1.3}/10}$; with $\pi_*\ge N^{-\alpha}$ and $\alpha(h''+12)\le\alpha m_0<10^{-3}$, $|M(H^{+6})|\le CN^{-3.55+10^{-3}}\le CN^{-3}$. This proves the claim.
+
+\emph{Step 2: $M(L)=O(k^{-2}+\mathcal E/k)$ for every leaf graph $L$ with $3\le|E(L)|$ edges, where $|E(L)|\le m_0-13$ if $k\ge N^{1-\alpha}$.} In Lemma~\ref{st:II.3} for $L$, the graphs $H''$, $H''_1$ have at least two edges and at most $|E(L)|$ edges, so their moments are $O(1/k+\mathcal E)$ by Step 0 (leaf graphs), Lemma~\ref{st:II.1} (two edges) or Step 1 (the others); the graphs $H''_2$ have at least one edge, and their moments are $0$ or $O(1/k+\mathcal E)$. Hence $|M(L)|\le\frac CN(\frac1k+\mathcal E)+\frac Ck(\frac1k+\mathcal E)$, which is the claim since $k\le N$.
+
+\emph{Step 3.} Let $3\le h\le m_0-25$. Repeat Step 1 for $H'$. The leaf graphs it produces have between $h$ and $h+12$ edges (between $h$ and $h+2n_1$ if $k<N^{1-\alpha}$), so they are $O(k^{-2}+\mathcal E/k)$ by Step 2, as $h+12\le m_0-13$. The remaining term is $O(N^{-3})\le O(k^{-2})$, and the errors are $O(\mathcal E)$. Hence $M(H')=O(k^{-2}+\mathcal E)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Use (range $k\ge N^{1-\alpha}$) & graph & edges & $r$ in \eqref{eq:s18}\\
+\midrule
+Step 3 on $H'$, $i$-th application of Lemma~\ref{st:II.2} ($i\le6$) & $H^{+(i-1)}$ & $\le h+10$ & $\le h+11$\\
+leaf graphs produced in Step 3 & $H_i$ & $\le h+12$ & --\\
+Step 2 on these leaf graphs (Lemma~\ref{st:II.3}) & $H'',H''_1,H''_2$ & $\le h+12$ & --\\
+Step 1 on these graphs ($h''\le h+12$), $i$-th application & $H''^{+(i-1)}$ & $\le h+22$ & $\le h+23$\\
+final terms of Step 1, bounded by \eqref{eq:s19} & $H''^{+6}$ & $\le h+24$ & --\\
+Step 0, i.e.\ \eqref{eq:loc-Mbound}, on all graphs above & -- & $\le h+24$ & --\\
+\bottomrule
+\end{tabular}
+\caption{Sizes in the proof of Lemma~\ref{st:II.4} when $k\ge N^{1-\alpha}$. Each use of \eqref{eq:s18} also imposes that the two pairs $xy'$, $x'y$ are absent, the constraint $r\le m_0$ of Lemma~\ref{st:II.9} bears only on the number $r$ of prescribed edges, not on these absent pairs. With $h\le m_0-25$, all values of $r$ are at most $m_0-2\le m_0$, and all exponents $\alpha\cdot(\text{edges})$ are at most $\alpha m_0<10^{-3}$. Bound \eqref{eq:s17} holds for any fixed number of edges.}
+\label{tab:loc-prescriptions}
+\end{table}
+
+\begin{lemma}\label{st:II.5}
+For every simple graph $H$ with $u\le m_0-32$ edges, $\iota$ of its pairs of edges sharing a vertex, placed on fixed vertices of $[N]$,
+\[
+ \PP_\nu(H\subset A)=\pi^u\Big(1-\iota\Big(\frac1j-\frac1D\Big)+O(j^{-1-2\omega})\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+If $j=D$, then $G=K_N$, $\pi=1$ and $1/j-1/D=0$, so the formula is exact. Let $k\ge1$.
+
+\emph{Case $j\le D/2$.} Then $A_*=A$, $\pi_*=\pi$, and $\prod_{f\in E(H)}(\pi+Y_f)=\sum_{H''\subset H}\pi^{u-|E(H'')|}\prod_{f\in E(H'')}Y_f$. The term $H''=\varnothing$ gives $\pi^u$, and the terms with one edge vanish in expectation. By Lemma~\ref{st:II.1}, a pair of edges sharing a vertex gives $\pi^{u-2}(-\pi q_*/(N-2))$, that is, relative to $\pi^u$, $-q_*/(\pi(N-2))=-(D-j)/(j(N-2))=-(\frac1j-\frac1D)\frac D{N-2}=-(\frac1j-\frac1D)+O(\frac1{jN})$; a disjoint pair gives relatively $2q_*/(\pi(N-2)(N-3))=O(1/(jN))$. The terms with $|E(H'')|\ge3$ give relatively $M(H'')=O(k^{-2}+\mathcal E)$ by Lemma~\ref{st:II.4} (here $|E(H'')|\le m_0-32$).
+
+\emph{Case $j>D/2$.} Then $\ind_f(A)=1-\ind_f(A_*)=1-\pi_*-Y_f=\pi-Y_f$, as $1-\pi_*=1-(D-j)/D=\pi$. The same expansion, with signs $(-1)^{|E(H'')|}$, gives relatively, for a pair of edges sharing a vertex, $-\pi_*q_*/(\pi^2(N-2))=-\pi_*/(\pi(N-2))=-(D-j)/(j(N-2))$, the same value as before; for a disjoint pair $O(\pi_*/(\pi N^2))=O(N^{-2})$; and for $|E(H'')|=h''\ge3$, $(\pi_*/\pi)^{h''}M(H'')=(k/j)^{h''}O(k^{-2}+\mathcal E)$.
+
+\emph{The error terms.} We have $1/(jN)\le j^{-2}$ and $(k/j)^{h''}k^{-2}\le k/j^3\le j^{-2}$. Moreover $(k/j)^3\mathcal E\le Cj^{-1-2\omega}$: indeed $(k/j)^3k^{-2+\omega}\le j^{-2+\omega}\le j^{-1-2\omega}$ (as $3\omega\le1$); $N^{-1-\alpha/2}\le j^{-1-\alpha/2}\le j^{-1-2\omega}$ (as $4\omega\le\alpha$); and if $j=k<N^{1-\alpha}$, then $N\ge j^{1/(1-\alpha)}\ge j^{1+\alpha}$, so $j^\omega/N\le j^{-1-\alpha+\omega}\le j^{-1-2\omega}$ (as $3\omega\le\alpha$). In the case $j\le D/2$ the factor $(k/j)^3$ equals $1$, and the same three bounds apply.
+\end{proof}
+
+\begin{corollary}\label{st:II.10}
+Let $\mathcal F$ be a finite family of admissible patterns with $m(F)\le m_0-32$ for all $F\in\mathcal F$, and $\Gamma>0$. There are $C$ and $N_0$, depending only on $\mathcal F$, $\Gamma$, $m_0$, $\alpha$ and $\omega$, such that for $N\ge N_0$, uniformly for $N^{1/201}\le j\le D$ with $Nj$ even, $0\le s\le j^{1+\omega}$ and real coefficients $|\varkappa_F|\le\Gamma$,
+\begin{equation}\label{eq:s16}
+ |\E_\nu T_F-t_F|\le Cj^{-1-2\omega}\qquad(F\in\mathcal F),
+\end{equation}
+and
+\begin{equation}\label{eq:s15}
+ \E_{\mu_j}\exp\Big(\Gamma j^{1+\omega}\sum_{F\in\mathcal F}|T_F-t_F|\Big)\le C .
+\end{equation}
+In particular, for the family $\Jf$ (whose members are admissible, see Section~\ref{sec:coefficients}), $\E_{\mu_j}\exp(\Gamma j^{1+\omega}\Dev)=O_\Gamma(1)$ for every fixed $\Gamma>0$.
+\end{corollary}
+
+\begin{proof}
+If $F$ has an adjacency loop, $T_F=t_F=0$. Otherwise, by invariance of $\nu$ and since the product in \eqref{eq:s11a} is the indicator that $\phi(H)\subset G$,
+\[
+ \E_\nu T_F=\frac{(N)_v}{j^mN^{l+z}}\,\PP_\nu(H\subset A),
+\]
+with $H=H(F)$ placed on any fixed $v$ vertices. Lemma~\ref{st:II.5} applies, since $u\le m\le m_0-32$, and gives
+\[
+ |\E_\nu T_F-t_F|\le\frac{(N)_v\pi^u}{j^mN^{l+z}}\,Cj^{-1-2\omega}\le C2^uN^{v-u-l-z}j^{u-m}j^{-1-2\omega}\le Cj^{-1-2\omega},
+\]
+using $\pi\le2j/N$, $u+l+z\ge v$ and $u\le m$. This is \eqref{eq:s16}.
+
+For \eqref{eq:s15}, note that $\e^{\sum_F|y_F|}\le\prod_F(\e^{y_F}+\e^{-y_F})=\sum_\varepsilon\e^{\sum_F\varepsilon_Fy_F}$, the sum running over the $2^{|\mathcal F|}$ sign vectors $\varepsilon\in\{\pm1\}^{\mathcal F}$. Fix $\varepsilon$ and put $\Psi(s)=\log\E_{\mu_j}\exp\big(s\sum_F\Gamma\varepsilon_F(T_F-t_F)\big)$. Then $\Psi(0)=0$ and $\Psi'(s)=\E_{\nu_s}\big[\sum_F\Gamma\varepsilon_F(T_F-t_F)\big]$, where $\nu_s$ is the tilted law with $\varkappa_F=\Gamma\varepsilon_F$. By \eqref{eq:s16}, $|\Psi'(s)|\le C|\mathcal F|\Gamma j^{-1-2\omega}$ for $0\le s\le j^{1+\omega}$, so $\Psi(j^{1+\omega})\le Cj^{-\omega}\le C$. Summing over $\varepsilon$ gives \eqref{eq:s15} with the constant $2^{|\mathcal F|}\e^{C}$.
+\end{proof}
+
+\subsection{Cleaning}\label{ssec:loc-cleaning}
+
+The analysis of Sections~\ref{sec:zerofree}--\ref{sec:local-proof} needs a small operator norm of the interaction matrix. As moments of $X$ of order $\lambda=j^{1+\epsilon}$ are needed, it does not suffice that a large norm is unlikely: we remove the dense spots and pay for their size.
+
+In this subsection $0<\rho<\frac1{500}$, $N\ge N_0(\rho)$, $N^{1/201}\le j\le D$, $Nj$ is even, and $G\sim\mu_j$ has adjacency matrix $A$. Let
+\[
+ \Bm=\frac Aj-\frac{\ind\ind^\T}N,\qquad M=Nj^{-60\rho},
+\]
+so that $\Bm_C=\Bm_{C,C}$ for $C\subset[N]$, as in \S\ref{ssec:loc-integral}. For $U,V\subset[N]$ put $\Bm(U,V)=\sum_{u\in U,\,v\in V}\Bm_{uv}$ and $e(U,V)=\sum_{u\in U,\,v\in V}A_{uv}$ (a sum over ordered pairs), and let $e(S)$ be the number of edges of $G$ with both ends in $S$. For $S\subset[N]$ we write $n_S=|S|$, $C=[N]\setminus S$, and $r_v=|N_G(v)\cap S|$ for $v\in C$.
+
+\begin{proposition}\label{st:XV}
+There are a deterministic rule which assigns to every $j$-regular graph $G$ a set $S\subset[N]$ and a verdict, ``failure'' or ``no failure'', and the event $\Bad$ of failure, such that
+\[
+ \PP_{\mu_j}(\Bad)\le\exp(-Nj^{1-70\rho}),
+\]
+and such that, for $G\notin\Bad$, $n_S=|S|<M$ and $C=[N]\setminus S$ satisfies
+\begin{equation}\label{eq:s21}
+ \|\Bm_C\|_\op\le j^{-\rho},\qquad r_v\le j^{1-6\rho}\quad(v\in C).
+\end{equation}
+Moreover, with $W=\{v\in C:r_v\ge j^{1-12\rho}\}$, $R=\sum_{v\in W}r_v$ and $L_S={n_S}j^{1-6\rho}+R$,
+\begin{equation}\label{eq:s22}
+ \E_{\mu_j}\big[\ind_{\{G\notin\Bad,\ n_S>0\}}\,\e^{L_S}\big]\le\e^{-j^{1-7\rho}},
+\end{equation}
+and, for every $G\notin\Bad$,
+\begin{equation}\label{eq:s24}
+ \sum_{v\in C}\Big(\frac{r_v}j\Big)^2\le {n_S}j^{-12\rho}+Rj^{-1-6\rho}.
+\end{equation}
+\end{proposition}
+
+The rule is the algorithm below; Proposition~\ref{st:XV} is proved at the end of the subsection.
+
+\begin{lemma}\label{st:XV.1}
+Let $C\subset[N]$ and $\theta>0$. If $|\Bm(U,V)|\le\theta\sqrt{|U||V|}$ for all $U,V\subset C$, then $\|\Bm_C\|_\op\le4\theta(1+\log N)$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\R^C$ with $x\ge0$ and $|x|\le1$, with coordinates sorted as $x_1\ge\dots\ge x_n$ ($n=|C|$), and $x_{n+1}=0$. Then
+\begin{multline*}
+ \int_0^\infty\sqrt{|\{i:x_i\ge\tau\}|}\,\dif\tau=\sum_i(x_i-x_{i+1})\sqrt i=\sum_ix_i\big(\sqrt i-\sqrt{i-1}\big)\\
+ \le\Big(\sum_{i\le n}\big(\sqrt i-\sqrt{i-1}\big)^2\Big)^{1/2}\le\Big(\sum_{i\le N}\frac1i\Big)^{1/2}\le(1+\log N)^{1/2},
+\end{multline*}
+by the Cauchy--Schwarz inequality and $(\sqrt i-\sqrt{i-1})^2=(\sqrt i+\sqrt{i-1})^{-2}\le1/i$. For unit vectors $x,y\in\R^C$ write $x=x^+-x^-$, $y=y^+-y^-$ with nonnegative parts, and $x^+=\int_0^\infty\ind_{U_\tau}\dif\tau$ with $U_\tau=\{i:x^+_i\ge\tau\}$, and similarly $y^+=\int_0^\infty\ind_{V_{\tau'}}\dif\tau'$. Then
+\[
+ |(x^+)^\T\Bm_Cy^+|=\Big|\int_0^\infty\!\!\int_0^\infty\Bm(U_\tau,V_{\tau'})\,\dif\tau\dif\tau'\Big|\le\theta\int_0^\infty\sqrt{|U_\tau|}\,\dif\tau\int_0^\infty\sqrt{|V_{\tau'}|}\,\dif\tau'\le\theta(1+\log N).
+\]
+The four terms of $x^\T\Bm_Cy$ give the claim.
+\end{proof}
+
+\begin{lemma}\label{st:XV.2}
+If $j\le N/8$ and $F_0$ is a set of at most $Nj/32$ pairs of vertices, then $\PP_{\mu_j}(F_0\subset G)\le(2j/N)^{|F_0|}$.
+\end{lemma}
+
+\begin{proof}
+As $j\le N/8<D/2$, we have $A_*=A$ and $k=j$. The law $\mu_j$ is uniform, so it satisfies the hypothesis of Lemma~\ref{st:II.7}(a) with $\kappa=1$, which gives the claim.
+\end{proof}
+
+\medskip\noindent\emph{The algorithm.} Start with $S=\varnothing$. While $n_S<M$, do the following.
+\begin{enumerate}
+\item[(i)] If some $v\in C$ has $r_v>j^{1-6\rho}$, add the smallest such $v$ to $S$.
+\item[(ii)] Otherwise, if $\|\Bm_C\|_\op>j^{-\rho}$, let $(U,V)$ be the first pair, in a fixed order, of subsets of $C$ with
+\begin{equation}\label{eq:s23}
+ |\Bm(U,V)|>j^{-2\rho}\sqrt{|U||V|} ;
+\end{equation}
+such a pair exists by Lemma~\ref{st:XV.1}, because $4j^{-2\rho}(1+\log N)<j^{-\rho}$ for $j\ge N^{1/201}$ and $N\ge N_0$. Let $s=|U\cup V|$. If $s\ge M$, stop with a \emph{failure of type 1}; otherwise add $U\cup V$ to $S$.
+\item[(iii)] Otherwise stop.
+\end{enumerate}
+If $n_S\ge M$ after an addition, stop with a \emph{failure of type 2}. Every addition increases $n_S$, so the algorithm stops.
+
+\begin{lemma}\label{st:XV.3}
+\textup{(a)} If \eqref{eq:s23} holds for $(U,V)$, then $\min(|U|,|V|)\ge j^{-4\rho}\max(|U|,|V|)/4$ and $\sqrt{|U||V|}\ge j^{-2\rho}s/4$, where $s=|U\cup V|$.
+
+\textup{(b)} If moreover $s<M$, then $\Bm(U,V)>0$ and $e(U\cup V)\ge sj^{1-5\rho}$.
+
+\textup{(c)} At every stage of the algorithm with $S\ne\varnothing$, $e(S)\ge {n_S}j^{1-6\rho}$; at a failure of type 2, $M\le n_S<2M$.
+
+\textup{(d)} If there is no failure, the algorithm stops with $n_S<M$ and \eqref{eq:s21}, and \eqref{eq:s24} holds.
+\end{lemma}
+
+\begin{proof}
+(a) The sums of the absolute values of the entries of a row or a column of $\Bm$ are at most $\frac jj+\frac NN=2$, so $|\Bm(U,V)|\le2\min(|U|,|V|)$. With \eqref{eq:s23}, $2\min>j^{-2\rho}\sqrt{\min\cdot\max}$, that is, $\min>j^{-4\rho}\max/4$. Then $\sqrt{|U||V|}\ge j^{-2\rho}\max/2\ge j^{-2\rho}s/4$, since $s\le2\max$.
+
+(b) We have $|U||V|/N\le s^2/N<sM/N=sj^{-60\rho}$, while $j^{-2\rho}\sqrt{|U||V|}\ge sj^{-4\rho}/4>sj^{-60\rho}$. As $\Bm(U,V)=e(U,V)/j-|U||V|/N\ge-|U||V|/N$, \eqref{eq:s23} forces $\Bm(U,V)>0$, and then $e(U,V)/j\ge\Bm(U,V)>sj^{-4\rho}/4$. Each edge of $G$ inside $U\cup V$ is counted at most twice in $e(U,V)$, so $e(U\cup V)\ge e(U,V)/2\ge sj^{1-4\rho}/8\ge sj^{1-5\rho}$ for $N\ge N_0$.
+
+(c) An addition of type (i) brings more than $j^{1-6\rho}$ edges between the new vertex and the old $S$. An addition of type (ii) is disjoint from $S$ and brings at least $sj^{1-5\rho}\ge sj^{1-6\rho}$ edges inside the new part, by (b). Induction gives $e(S)\ge {n_S}j^{1-6\rho}$. Before the last addition $n_S<M$, and an addition has fewer than $M$ vertices (one vertex in (i), $s<M$ in (ii)); hence $n_S<2M$ at a failure of type 2.
+
+(d) Without failure the algorithm stops in (iii), with $n_S<M$; then neither (i) nor (ii) applies, which is \eqref{eq:s21}. For \eqref{eq:s24}: for $v\in C\setminus W$, $(r_v/j)^2\le r_vj^{1-12\rho}/j^2=r_vj^{-1-12\rho}$, and $\sum_{v\in C}r_v\le {n_S}j$ (each vertex of $S$ has $j$ neighbours); for $v\in W$, $(r_v/j)^2\le r_vj^{-1-6\rho}$ by \eqref{eq:s21}.
+\end{proof}
+
+\begin{lemma}\label{st:XV.4}
+For $N\ge N_0$,
+\[
+ \PP_{\mu_j}\Big(\exists\,U,V\subset[N]:\ |U\cup V|\ge M,\ |\Bm(U,V)|>j^{-2\rho}\sqrt{|U||V|}\Big)\le\exp(-Nj^{1-69\rho}).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $U,V$ with $s=|U\cup V|\ge M$. Under $\mathbb G(N,\pi)$, $\pi=j/(N-1)$, the variable $e(U,V)=\sum_{\{u,v\}}c_{uv}A_{uv}$ is a sum over unordered pairs of independent terms, with $c_{uv}=\ind_{\{u\in U,v\in V\}}+\ind_{\{v\in U,u\in V\}}\in\{0,1,2\}$. Its mean $\pi(|U||V|-|U\cap V|)$ differs from $j|U||V|/N$ by at most $|U||V|\frac j{N(N-1)}+\pi s\le\frac{2js}{N-1}\le\frac{3js}N$, and its variance is at most $4\pi|U||V|\le4\pi s^2\le8js$. By Lemma~\ref{st:XV.3}(a), the event for $(U,V)$ forces $|e(U,V)-j|U||V|/N|=j|\Bm(U,V)|>j^{1-4\rho}s/4$, hence $|e(U,V)-\E e(U,V)|\ge j^{1-4\rho}s/4-3js/N\ge\lambda_0:=j^{1-4\rho}s/8$, as $24j^{4\rho}\le N$. By Lemma~\ref{st:XX.2} (with summands bounded by $2$ and variance bound $8js$), this has probability at most
+\[
+ 2\exp\Big(-\frac{\lambda_0^2}{16js+4\lambda_0/3}\Big)\le2\exp\big(-c_2\,sj^{1-8\rho}\big)\le2\exp\big(-c_2Nj^{1-68\rho}\big)
+\]
+for an absolute constant $c_2>0$. There are at most $4^N$ pairs $(U,V)$, and by Lemma~\ref{st:II.8}(a), $\mu_j(\cdot)\le N^{N+2}\PP_{\mathbb G(N,\pi)}(\cdot)$. The total is at most $4^NN^{N+2}\cdot2\e^{-c_2Nj^{1-68\rho}}\le\e^{-Nj^{1-69\rho}}$ for $N\ge N_0$, since $j^{1-68\rho}\ge N^{1/402}$.
+\end{proof}
+
+\begin{lemma}\label{st:XV.5}
+If $j>N/8$, there is no failure of type 2, and $n_S=0$ for $G\notin\Bad$. If $j\le N/8$, failures of type 2 have probability at most $\exp(-Nj^{1-67\rho})$, and \eqref{eq:s22} holds.
+\end{lemma}
+
+\begin{proof}
+\emph{Case $j>N/8$.} For $0<n_S<2M$ we have $e(S)\le n_S^2/2<{n_S}j^{1-6\rho}$, because $n_S<2M\le16j^{1-60\rho}$ and $j^{54\rho}>8$. By Lemma~\ref{st:XV.3}(c), no stage with $S\ne\varnothing$ can occur. Since $r_v=0$ for all $v$ when $S=\varnothing$, the first step is either a failure of type 1 or the stop (iii) with $S=\varnothing$. In particular \eqref{eq:s22} holds trivially.
+
+\emph{Case $j\le N/8$.} Fix $n_S\le2M$, a set $S$ with $|S|=n_S$, a set $W'\subset[N]\setminus S$ with $|W'|=w$, and an integer $R'$ with $wj^{1-12\rho}\le R'\le {n_S}j$ ($R'=0$ if $W'=\varnothing$); let $m'=\lceil {n_S}j^{1-6\rho}\rceil$. The event $\{e(S)\ge m',\ e(S,W')\ge R'\}$ requires that $G$ contains one of at most $\binom{n_S^2}{m'}\binom{{n_S}w}{R'}$ sets of $m'+R'$ pairs. Since $m'+R'\le {n_S}j^{1-6\rho}+1+{n_S}j\le4Nj^{1-60\rho}+1\le Nj/32$, Lemma~\ref{st:XV.2} and $\binom n{k'}\le(\e n/k')^{k'}$ bound its probability by
+\[
+ \binom{n_S^2}{m'}\binom{{n_S}w}{R'}\Big(\frac{2j}N\Big)^{m'+R'}\le\Big(\frac{2\e {n_S}j^{6\rho}}N\Big)^{m'}\Big(\frac{2\e {n_S}j^{12\rho}}N\Big)^{R'}\le\big(4\e j^{-54\rho}\big)^{m'}\big(4\e j^{-48\rho}\big)^{R'},
+\]
+using $n_S^2/m'\le {n_S}j^{-1+6\rho}$, ${n_S}w/R'\le {n_S}j^{-1+12\rho}$ and $n_S\le2Nj^{-60\rho}$. The choices of $S$ and $W'$ cost at most $N^{n_S+w}$, and, as $\log N\le201\log j$, $n_S\log N\le201m'\log j/j^{1-6\rho}$ and $w\log N\le201R'\log j/j^{1-12\rho}$. Hence, for $N\ge N_0$, the sum over $S$ and $W'$ of these probabilities is at most $\exp(-40\rho(m'+R')\log j)$.
+
+\emph{Type 2.} By Lemma~\ref{st:XV.3}(c), a failure of type 2 requires a set $S$ with $M\le n_S<2M$ and $e(S)\ge m'$; take $W'=\varnothing$. As $m'\ge Mj^{1-6\rho}=Nj^{1-66\rho}$, the probability is at most $2M\e^{-40\rho Nj^{1-66\rho}\log j}\le\e^{-Nj^{1-67\rho}}$.
+
+\emph{Bound \eqref{eq:s22}.} If $G\notin\Bad$ and $n_S>0$, then $n_S<M$, $e(S)\ge m'$ by Lemma~\ref{st:XV.3}(c), and $e(S,W)=R$ with $wj^{1-12\rho}\le R\le {n_S}j$, where $w=|W|$; moreover $L_S\le m'+R$. Splitting according to the values of $n_S$, $w$ and $R$ (at most $N^4$ triples) and of $S$ and $W$,
+\[
+ \E_{\mu_j}\big[\ind_{\{G\notin\Bad,\ n_S>0\}}\e^{L_S}\big]\le\sum_{n_S,w,R'}\e^{m'+R'}\e^{-40\rho(m'+R')\log j}\le N^4\e^{-30\rho j^{1-6\rho}\log j}\le\e^{-j^{1-7\rho}},
+\]
+because $m'\ge j^{1-6\rho}$ for $n_S\ge1$ and $40\rho\log j-1\ge30\rho\log j$ for $N\ge N_0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{st:XV}]
+The rule is the algorithm, and $\Bad$ is the event that it stops with a failure. A failure of type 1 produces a pair $(U,V)$ as in Lemma~\ref{st:XV.4}. By Lemmas~\ref{st:XV.4} and~\ref{st:XV.5}, $\PP_{\mu_j}(\Bad)\le\e^{-Nj^{1-69\rho}}+\e^{-Nj^{1-67\rho}}\le\e^{-Nj^{1-70\rho}}$ for $N\ge N_0$. The properties $n_S<M$, \eqref{eq:s21} and \eqref{eq:s24} are Lemma~\ref{st:XV.3}(d), and \eqref{eq:s22} is Lemma~\ref{st:XV.5}.
+\end{proof}

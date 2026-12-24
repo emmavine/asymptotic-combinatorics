@@ -1,0 +1,102 @@
+\section{Notation and results used from the complete graph case}\label{sec:imported}
+
+\subsection{Notation}
+Throughout, $N=2n$, $d=N-1$, $\pmk=(N-1)!!$, and $\mu_j$ is the uniform law on all $j$-regular graphs on $[N]$, with expectation $\E_j$, so that $z_j=\E_jZ$. For $H$ $j$-regular with adjacency matrix $A_H$ let
+\[
+ p=\frac jd,\qquad V_H=A_H-p(\mathbf J-I),\qquad B_H=\frac{V_H}{pN}.
+\]
+The row sums of $B_H$ vanish. For graphs $F,H$, $\inj(F,H)$ is the number of injective maps of $V(F)$ into $V(H)$ sending edges to edges, and $\homm(F,B)=\sum_\varphi\prod_{uv\in E(F)}B_{\varphi u\,\varphi v}$ (sum over all maps, $F$ a multigraph). For a fixed graph $F$ we write $v(F)$, $e(F)$, $\iota(F)$ for its numbers of vertices, edges and pairs of adjacent edges. For an edge set $M$ a perfect matching, $A_M$ is its adjacency matrix. The fixed numbers $c_0,\delta$ are those of \eqref{eq:host}; constants $C,c$ (the latter, in exponents, not the constant of Theorem~\ref{thm:main}) may depend on them and on the fixed graphs named. All statements are for $N$ large.
+
+\subsection{Imported statements}
+The following statements are those of \cite{OF}, quoted with their numbers there (version of record \href{https://doi.org/10.5281/zenodo.25580271}{doi:10.5281/zenodo.25580271}). In \cite{OF} one has $b=\lfloor N^{1/200}\rfloor$, $\mathcal N_j$ is the number of $j$-regular graphs on $[N]$, $f_k=\Col/P_k$, and $Y_H=NB_H$.
+
+\begin{lemma}[{\cite[Proposition~4.1]{OF}}; verified in Lean]\label{lem:OF41}
+Uniformly along $k\to\infty$ with $k\le 2\lfloor N^{1/200}\rfloor$, $\E_{\mu_k}(f_k-1)^2=o(1)$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Theorem~A]{OF} with \cite[(12.5)]{OF}}; verified in Lean]\label{lem:OFprod}
+With $d=2n-1$, $\displaystyle P_d=(1+o(1))\,2^{n-1}\e^{n/2-2/3}\Bigl(\frac{d!^{\,2}}{d^{d}}\Bigr)^{n}$, and $\Col(K_N)=(1+o(1))\,P_d$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~4.3]{OF}}]\label{lem:OF43}
+Let $x$ be a $k\times k$ matrix with nonnegative entries and $c=\|x\|_{\mathrm F}/k$, where $\|x\|_{\mathrm F}$ is the Frobenius norm, and let $\mathbf J_k$ be the all-ones matrix. Then $\per x\le\per(c\mathbf J_k)=k!\,c^k$, and $x$ can be joined to $c\mathbf J_k$ by a path along which $\|x\|_{\mathrm F}$ is constant and $\per x$ does not decrease.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~5.3]{OF}}]\label{lem:OF53}
+For $1\le j\le d$ and $\tau>0$, $\mu_j(\|V_G\|>\tau)\le 2\cdot 9^N N^{N+2}\e^{-\tau^2/4}$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~6.1]{OF}}]\label{lem:OF61}
+Let $F$ be a fixed graph with $e$ edges and $\iota$ pairs of adjacent edges. Uniformly for $1\le j\le d$, with $p=j/d$,
+\[
+ \mu_j(F\subset G)=p^{e}\Bigl\{1-\iota\Bigl(\frac1j-\frac1d\Bigr)+O(j^{-2})\Bigr\}.
+\]
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~6.2]{OF}}]\label{lem:OF62}
+Let $c>0$ and $K$ be fixed. Uniformly for $j\ge b/2$, $\mu_j(\|B_G\|>c\,j^{-1/3})=O(N^{-K})$, and for the union $\mathcal F_j$ of $j$ random colours of a fixed one-factorization of $K_N$ in place of $G$ the same bound holds, uniformly in the factorization.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~7.5]{OF}}]\label{lem:OF75}
+For a $j$-regular $H$ let $\Wp_H(t)=\E_M\prod_{e\in M}(1+tNB_{H,e})$, $M$ a uniform perfect matching of $K_N$. For fixed $i$, $[t^i]\log\Wp_H(t)$ is a fixed finite linear combination of quantities $\homm(F,B_H)$, where $F$ has $i$ edges and each of its components has minimum degree at least two. The scalar in front of a term with $\chi$ components is $O_i(N^{1-\chi})$ and does not depend on $H$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~7.6]{OF}}]\label{lem:OF76}
+Let $L$ be fixed and $\Lambda_H=\sum_{i=1}^L[t^i]\log\Wp_H(t)$. There are finitely many simple graphs $F_i$, $i\in\mathcal I$, not depending on $N$ or $j$, each with a cycle, such that for every $j$-regular graph $H$, $1\le j\le d$, $\Lambda_H=c_0'+\sum_{i\in\mathcal I}c_i\inj(F_i,H)$, where $c_0'$ and the $c_i$ depend only on $N$ and $j$. If $F_i$ has $v$ vertices, $e$ edges and $\chi$ components (isolated vertices included), then $|c_i|\le CN^{1-\chi}j^{-e}$ and $v+1\le e+\chi$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Proposition~8.1]{OF}}]\label{lem:OF81}
+Let $F$ be a simple graph with $v$ vertices, $e$ edges, $\chi$ components and $v+1\le e+\chi$, and let $|c|\le C_0N^{1-\chi}j^{-e}$. Then $\Var_{\mu_j}(c\,\inj(F,G))\le Cj^{-3}$ for $1\le j\le d-1$. Consequently $\Var_{\mu_j}\Lambda_G\le Cj^{-3}$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~9.3]{OF}}]\label{lem:OF93}
+Let $F$ be a simple graph as in Proposition~8.1 of \cite{OF} and $2j<n$. Let $\mathrm{new}(G',M)$ be the number of embeddings of $F$ into $G'\cup M$ which use an edge of $M$, and $\E_M$ the mean over the perfect matchings of the complement of $G'$. Then $\E_{j-1}\E_M\,\mathrm{new}^4\le Cj^{4(e-1)}N^{4(\chi-1)}$.
+\end{lemma}
+
+Lemma~\ref{lem:OF91} is used only for Theorem~\ref{thm:typical}.
+
+\begin{lemma}[{\cite[Proposition~9.1]{OF}}, summed form; verified in Lean]\label{lem:OF91}
+With $b=\lfloor N^{1/200}\rfloor$, $\displaystyle\sum_{b\le j\le d-b}\E_{\mu_j}\Bigl|\frac Z{z_j}-1\Bigr|\to0$.
+\end{lemma}
+
+In \cite{OF} the constant $L$ is a specific large number; the proofs of Lemmas~\ref{lem:OF76} and~\ref{lem:OF81} apply to every fixed $L$, and we take it larger. We also use the following arguments, not only statements, of \cite{OF}: the statements of Lemmas~\ref{lem:OF62}, with $j\ge N^\kappa/2$ in place of $j\ge b/2$ (the same proof, by Markov's inequality applied to $\E\tr V^{2s}\le CNj^s$ with $s$ large), and of \cite[Lemma~13.1]{OF}, reproved in Section~\ref{sec:explicit} on a wider range. Lemmas~\ref{lem:OF53}--\ref{lem:OF93} depend inside \cite{OF} on Proposition~5.1, Lemmas~5.2, 5.4--5.6, 7.1--7.4, 8.2 and~9.2 of that paper.
+
+\subsection{Verification status}\label{ss:lean}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}}
+\toprule
+statement & status\\
+\midrule
+Lemma~\ref{lem:OF41} & verified in Lean~4 in the development accompanying \cite{OF}\\
+Lemma~\ref{lem:OFprod} & verified in Lean~4 (obtained inside the proof of the main theorem there)\\
+Lemmas~\ref{lem:OF43}--\ref{lem:OF93} and their dependencies & proved on paper in \cite{OF}\\
+Lemma~\ref{lem:OF91} & verified in Lean~4 in the development accompanying \cite{OF}\\
+Theorem~\ref{thm:typical} & verified in Lean~4 (separate development, built on that of \cite{OF})\\
+Theorem~\ref{thm:main}(i), (ii), (iii), Corollary~\ref{cor:union} & verified in Lean~4 (same separate development)\\
+lemmas and propositions of the present article & see Section~\ref{ss:departures}\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\sloppy In Lean, Lemma~\ref{lem:OF41} is \leanname{SmallBlocks.stepSmallBlock} applied to \leanname{GaussEstimate.stepGauss}; Lemma~\ref{lem:OFprod} is the statement \leanname{ProductAsymptotic}, derived by \leanname{RegularGraphs.productAsymptotic_of_dlt} and used, without being exported as a theorem, in \leanname{main_of_normTail_concentration}; Lemma~\ref{lem:OF91} is \leanname{MeanBound.concentration}, and $\Col(K_N)\sim P_d$ follows from \leanname{ProductAsymptotic} and the formal main theorem. The development is in the folder \texttt{one-factorizations/lean} of \url{https://github.com/emmavine/asymptotic-combinatorics} (commit \texttt{8610a22}, Lean and Mathlib 4.36.0). We read these statements in the sources; the $91$ modules of that folder which are needed here were recompiled, not the whole project. Some of the statements listed as paper-only have formal analogues with stronger hypotheses or weaker error terms; we use the paper versions. Theorem~\ref{thm:typical} is the theorem \leanname{DenseHost.typical_col}. It uses no unproved hypothesis and only the three standard axioms of Lean. Theorem~\ref{thm:main} is the theorem \leanname{DenseHost.Templates.mainStatement}, again without unproved hypothesis and with the three standard axioms only; in particular it does not rest on the statements listed above as proved on paper. Its statement, \leanname{DenseHost.MainStatement} in the file \texttt{Statement.lean}, uses the Mathlib library only and is the statement of Theorem~\ref{thm:main}, with the same hypotheses, constants and normalisations; part~(ii) is stated there as a bound $\eps/N$ on the difference of the logarithms, together with $Z(G)>0$. Corollary~\ref{cor:union} is the theorem \leanname{DenseHost.corollaryB}, with the same status; its statement \leanname{CorollaryB}, in the file \texttt{CorollaryB.lean}, is that of the text, with $\kappa\le\kappa_0(\delta)$ (the proof takes $\kappa_0=\delta/10^7$), and it asserts in addition that the law of $G_J$ is carried by the $|J|$-regular spanning subgraphs. A frozen copy of this development has since been compiled completely from scratch. The Lean development of these results will be published in the same repository, in the folder \texttt{dense-host-factorizations/lean}.\par}
+
+\subsection{The formal proof of Theorem~\ref{thm:main} and the text}\label{ss:departures}
+A formal proof of a theorem does not certify every step written below. The following have formal counterparts with the same content: Lemmas~\ref{lem:zero} and~\ref{lem:shape}, Proposition~\ref{prop:counts}, Propositions~\ref{prop:blocks}, \ref{prop:motifs} and~\ref{prop:M}, and Lemma~\ref{lem:dense} (used for part~(iii) only). Several of them are proved by other arguments there. For instance, in Proposition~\ref{prop:counts} the Lean proof does not treat the cases F and U separately: it counts the perfect matchings of the blow-up of $H$ in which each vertex has $k$ copies, which is the number needed for $N_k$ and, at $k=1$, gives $C_k$ after raising to the power $k$; and it computes the probability of simplicity from a generating function of the double links instead of conditioning on them one at a time. Two of these counterparts differ slightly in their statements: in Lemma~\ref{lem:zero} the Lean hypothesis is $\|A_H/j-\Pi\|\le3j^{-\rho}$ and the order $L$ is only shown to exist, and Proposition~\ref{prop:blocks} is stated in Lean for the fixed value $\kappa=\delta/10^7$. The main differences are as follows.
+\begin{itemize}
+\item Lemma~\ref{lem:factors} is verified only with the weaker lower bound $\exp(-CN^{8/5})$, obtained from Hall's theorem without Lemma~\ref{lem:capacity}; the regimes of Section~\ref{sec:motifs} are then separated at another exponent.
+\item Lemmas~\ref{lem:small}, \ref{lem:codeg} and~\ref{lem:large} are replaced by a single count of closed alternating walks with distinct edges, in which vertices may be repeated.
+\item Of Proposition~\ref{prop:conc} only part~(ii) is verified, with the error $C(j^{-1-\omega}+N^{-2})$ for some $\omega>0$, and by another proof; parts~(i) and~(iii) are not verified.
+\item In the lower bound of Section~\ref{sec:entropy} the text couples the graphs of the random process with uniform factors; the Lean proof instead bounds, degree by degree, the excess $\sum_H\max(0,\text{process}(H)-\text{uniform}(H))$ of the law of the process over the uniform law.
+\item Part~(ii) is proved as in Section~\ref{sec:matchings} but without the integral in $x$: $Z(G)$ is expanded as a finite series in hafnians, weights equal to $1+j^2/N$ to leading order relate it to the value of the series at $x=1$, and the derivatives which appear are estimated by Cauchy's formula.
+\item Lemma~\ref{lem:dense} is proved in another way. The formal counterpart of Lemma~\ref{lem:shape} and the estimates of the mean subgraph counts show that $\E_j\Lambda_G$ is, up to $o(1/N)$, a polynomial of degree at most $2$ in $(N-1)/j$, uniformly for $j\ge c_0N$. The expansion is already known formally for $j\ge(N-1)/2$, from the development of \cite{OF}; three separated points determine the polynomial, so the expansion holds for all $j\ge c_0N$ (interpolation from the dense range).
+\end{itemize}
+\emph{Corollary~\ref{cor:union}} is verified as in Section~\ref{sec:entropy}: it follows from the inequalities of the formal proof of the upper bound, which give that the maximal relative entropy $\mathsf D$ tends to $0$.
+The paper proofs given here are unchanged by this and have their own status.
+
+\par
+
+\subsection{Classical tools}
+Tutte's theorem on perfect matchings \cite{Tutte}; Hoeffding's inequality \cite{Hoeffding}; preservation of real stability under products, differentiation and specialisation at real values, and Newton's inequalities \cite{Wagner}; Wick's formula and Stirling's formula. We also use the variational inequality: for laws $P,Q$ on a finite set and a function $h$,
+\begin{equation}\label{eq:dv}
+ \E_Ph\le\KL(P\,\|\,Q)+\log\E_Q\e^{h},
+\end{equation}
+which is Jensen's inequality applied to $\log\E_P[\e^{h}\,\dif Q/\dif P]$.

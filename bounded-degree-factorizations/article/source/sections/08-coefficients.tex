@@ -1,0 +1,470 @@
+\section{The local polynomial and its coefficients}\label{sec:coefficients}
+
+\providecommand{\cum}{\operatorname{cum}}
+
+This section evaluates the contribution of the central point $x=0$ to the integral \eqref{eq:s28}. In \S\ref{ssec:coef-poly} we define the local polynomial $\Sp _C(x)$, the truncation at order $L_0$ in $t$ of $\log\Wc_C(t,x)$, and show that it approximates $\log\Wc_C(1,x)$ up to $O(N^{-5})$ when $C$ is the kept set of a successful cleaning (Lemma~\ref{st:XVII.2}); this is where the zero-free disc of Section~\ref{sec:zerofree} is used. In \S\ref{ssec:coef-forms} the derivatives $\Sp _r=\Sp ^{(r)}(0)$ of $\Sp =\Sp _{[N]}$ are written as finite combinations of normalised pattern counts, and in \S\ref{ssec:coef-values} they are computed for $r\le4$ (Proposition~\ref{prop:coef-40}): all terms of order $1/j$ cancel in $\Sp _0$ and $\Sp _2/N$, and the terms of order $1/N$ are given by the explicit constants \eqref{eq:s40a}. In \S\ref{ssec:coef-central} the central integral $I_0$ is evaluated (Proposition~\ref{st:XVI.2}); this produces the constant $u(a)=-\frac14+\frac1{12a}$. The section ends with an independent check of the constants on the complete graph, which is not part of the proof. We use Lemmas~\ref{st:XIV.2}--\ref{st:XIV.4}, the definitions and bounds of \S\ref{ssec:loc-patterns}, the results of Section~\ref{sec:zerofree} (only in Lemma~\ref{st:XVII.2}), and classical facts from Appendix~\ref{sec:classical}. Except for Lemma~\ref{st:XVII.2} and its corollary, all statements hold for every $j$-regular graph, without any condition on the norm of $\Bm$.
+
+\medskip\noindent\emph{Standing assumptions.} Throughout this section $\Delta\ge1$ is fixed, $1\le a\le\Delta$, $b\le j\le D$, $N\ge N_0$, and $G$ is a $j$-regular graph on $[N]$ with adjacency matrix $A$; for $N\ge N_0(\Delta)$ this gives $j\ge4\Delta$ and $j\ge N^{1/201}$, so that the results of Section~\ref{sec:local-setup} apply. The constants $\rho$, $\tau$, $L_0$ are those of Section~\ref{sec:local-setup}. Constants $C,C_2,C_5,C_{\rm loc}$ and thresholds $N_0$ depend only on $\Delta$ and on these constants, never on $N$, $j$, $a$, $G$ or $x$; $C_F$ denotes a constant depending only on a form $F$ and on $\Delta$. The letters $A_0$, $C_0$, $C_1$ are reserved for the explicit constants \eqref{eq:s40a}. We write $m_q=\Lm[\xi^q]$ for $q\ge1$ (the letter $m_0$ is reserved for the constant of Section~\ref{sec:local-setup}; the moment of order $0$ is $\Lm[1]=1$), so that $m_1=0$ and, by \eqref{eq:s26},
+\begin{equation}\label{eq:coef-moments}
+ 1+m_2=-\frac1{j-1},\qquad m_3=\frac2{\sqrt a}+O\Big(\frac1j\Big),\qquad m_3^2=\frac4a+O\Big(\frac1j\Big),\qquad m_4=3-\frac6a+O\Big(\frac1j\Big).
+\end{equation}
+
+\medskip\noindent\emph{Radii.} Let $x_0=x_0(\Delta)>0$ be such that the conclusions of Lemma~\ref{st:XIV.3}(c),(d) hold for $|x|\le2x_0$ (half of the value of $c_0$ given by that lemma will do; see the convention on $c_0$ after Lemma~\ref{st:XIV.3}). For $|x|\le2x_0$ we put $m_q(x)=\Lm_x[\xi^q]$; these functions are analytic on $|x|<2x_0$, satisfy $|m_q(x)|\le\|\Lm_x\|(4\sqrt\Delta)^q\le C(4\sqrt\Delta)^q$, are real for real $x$, and $m_q(0)=m_q$. The half-width $c_0$ of the central window is the constant of Lemma~\ref{st:XIV.3}, decreased so that $0<c_0\le x_0$; it is decreased once more, by an amount depending only on $\Delta$, in the proof of Proposition~\ref{st:XVI.2}, and once more in Section~\ref{sec:local-proof}. (The statements of Section~\ref{sec:local-setup} and of this section remain true when $c_0$ is decreased.)
+
+\subsection{The local polynomial}\label{ssec:coef-poly}
+
+Let $C\subset[N]$ and $|x|\le2x_0$. The function $t\mapsto\Wh_C(t;\Lm_x)$ is entire (it is the integral, against a product of finitely many complex measures of finite total variation carried by $|\xi|\le4\sqrt a$, of an entire function of $t$; Lemma~\ref{st:XX.10}(c)), and it equals $1$ at $t=0$ because $\Lm_x$ has mass $1$. Hence $\log\Wh_C(t;\Lm_x)$ is a well-defined power series in $t$; we write $[t^n]$ for the coefficient of $t^n$. Put
+\begin{equation}\label{eq:coef-SC}
+ \Sp _C(x)=|C|\log\psi(x)+\sum_{n=1}^{L_0}[t^n]\log\Wh_C(t;\Lm_x),\qquad \Sp (x)=\Sp _{[N]}(x),\qquad \Sp _r=\Sp ^{(r)}(0),
+\end{equation}
+with the principal branch of $\log\psi(x)$ (recall $|\psi(x)-1|\le\frac12$). By Lemma~\ref{st:XIV.4}, $\Wc_C(t,x)=\psi(x)^{|C|}\Wh_C(t;\Lm_x)$, so $\Sp _C(x)$ is the truncation at order $L_0$ in $t$, evaluated at $t=1$, of $\log\Wc_C(t,x)$. Each coefficient $[t^n]\log\Wh_C(t;\Lm_x)$ is a polynomial, with coefficients depending on $G[C]$, in finitely many moments $m_q(x)$ (expand the exponential and the product in \eqref{eq:s27} and take the logarithm of the resulting power series). Therefore $\Sp _C$ is analytic on $|x|<2x_0$, continuous on $|x|\le2x_0$, and real for real $x$. The polynomial $S$ is defined for every $G$, whatever the norm of $\Bm$.
+
+\begin{lemma}\label{st:XVII.2}
+Let $C\subset[N]$ satisfy \eqref{eq:s21} and $|[N]\setminus C|\le Nj^{-60\rho}$ \textup{(}this holds for the kept set of the cleaning when $G\notin\Bad$, Proposition~\ref{st:XV}\textup{)}. For complex $x$ with $|x|\le c_0$, the function $t\mapsto\Wh_C(t;\Lm_x)$ has no zero in the disc $|t|\le j^\tau$; let $F_x$ be its logarithm on this disc with $F_x(0)=0$, and put $\log\Wc_C(1,x)=|C|\log\psi(x)+F_x(1)$. Then
+\begin{equation}\label{eq:s39}
+ \log\Wc_C(1,x)=\Sp _C(x)+O(N^{-5}).
+\end{equation}
+For real $x$ with $|x|\le c_0$, $\Sp _C(x)$ is real and $\Wc_C(1,x)=\e^{\Sp _C(x)}\big(1+O(N^{-5})\big)$; in particular $\Wc_C(1,x)>0$.
+\end{lemma}
+
+\begin{proof}
+Fix $x$ with $|x|\le c_0$, and take $P_v=\Lm_x$ for all $v\in C$. By Lemma~\ref{st:XIV.3}(c) these measures satisfy \eqref{eq:s29} with constants depending only on $\Delta$, and their supports and their common mean $\Lm_x[\xi]$ are bounded by $j^{2\tau}$ in modulus; moreover $|\Lm_x[\xi]|\le1$. Together with \eqref{eq:s21}, $|[N]\setminus C|\le Nj^{-60\rho}$ and $N\le j^{201}$, these are the hypotheses of Section~\ref{sec:zerofree} (the standing assumptions \eqref{eq:zf-standing}, with $S=[N]\setminus C$, and a site family). For $|t|\le j^\tau$, Proposition~\ref{st:I.11} gives the representation \eqref{eq:s30}, which in the notation of Section~\ref{sec:zerofree} reads
+\[
+ \Wh_C(t;\Lm_x)=\det(I-\Omega V)^{-1/2}\,\e^{\mathbf m^\T\Sigma\mathbf m/2}\,\Xi(h),\qquad \Omega=t\Bm_C,\quad \Sigma=(I-\Omega V)^{-1}\Omega,\quad h=\Sigma\mathbf m ,
+\]
+where $V$ is the diagonal matrix of the variances of the $P_v$ and $\mathbf m=\Lm_x[\xi]\,\ind_C$. By the bound stated after \eqref{eq:zf-OmegaSigma} and by \eqref{eq:s31}, $\|\Omega V\|_\op\le Cj^{\tau-\rho}\le\frac12$ and $\|\Sigma\|_\op\le Cj^{\tau-\rho}$. Each factor is analytic in $t$ and has no zero on $|t|\le j^\tau$. For the determinant this follows from $\|\Omega V\|_\op\le\frac12$, and $\log\det(I-\Omega V)=\tr\log(I-\Omega V)$ has modulus at most $|C|\sum_{k\ge1}\|\Omega V\|_\op^k/k\le CN$. Next, $|\mathbf m^\T\Sigma\mathbf m|\le|C|\,\|\Sigma\|_\op\le CN$. Finally, part (c) of Lemma~\ref{st:VII.0} gives $\|h\|_\infty\le j^{-5\rho}\le j^{-\rho/2}$, so that Corollary~\ref{st:I.14} and Lemma~\ref{st:I.9} apply: $\Xi(h)\ne0$, and $\log\Xi(h)$ has an analytic branch in $t$ of modulus at most a constant times $|C|$. The sum of the three logarithms is an analytic logarithm of $\Wh_C(t;\Lm_x)$ on the disc, of modulus at most $CN$. Hence $\Wh_C(\cdot\,;\Lm_x)$ has no zero there, and $F_x$, which differs from this sum by the constant $2\pi ik$ equal to its value at $0$, is analytic on the disc with $|F_x|\le2CN$ (Lemma~\ref{st:XX.11}(d)).
+
+The Taylor coefficients of $F_x$ at $0$ are the coefficients $[t^n]\log\Wh_C(t;\Lm_x)$ of the formal logarithm, and $F_x(0)=0$. By Cauchy's inequalities on the circle $|t|=j^\tau$ (Lemma~\ref{st:XX.11}(a)), $|[t^n]\log\Wh_C(t;\Lm_x)|\le2CNj^{-\tau n}$. Since $j^{-\tau}\le\frac12$ for $N\ge N_0$, $N\le j^{201}$ and $\tau(L_0+1)>2000$,
+\[
+ \Big|F_x(1)-\sum_{n=1}^{L_0}[t^n]\log\Wh_C(t;\Lm_x)\Big|\le\sum_{n>L_0}2CNj^{-\tau n}\le4CNj^{-\tau(L_0+1)}\le4Cj^{201-2000}\le N^{-5},
+\]
+the last step because $j\ge N^{1/201}$ and $1799/201>5$, for $N\ge N_0$. Adding $|C|\log\psi(x)$ gives \eqref{eq:s39}.
+
+Let $x$ be real. Then $\psi(x)\in[\frac12,\frac32]$ and the moments of $\Lm_x$ are real (Lemma~\ref{st:XIV.3}(d)); the coefficients $[t^n]\log\Wh_C(t;\Lm_x)$ are polynomials with real coefficients in these moments and in the entries of $\Bm_C$, so $\Sp _C(x)$ is real. The integrand in \eqref{eq:s27} at $t=1$ is a function $g(\xi)$ with $g(\bar\xi)=\overline{g(\xi)}$, so $\Wc_C(1,x)$ is real by the argument of Lemma~\ref{st:XIV.3}(d). By \eqref{eq:s39}, $\Wc_C(1,x)=\e^{\Sp _C(x)}\e^{\delta}$ with $|\delta|\le N^{-5}$; as $\e^\delta$ is then real, $\e^\delta=1+O(N^{-5})>0$.
+\end{proof}
+
+The difference $\log\Wc_C(1,x)-\Sp _C(x)=\sum_{n>L_0}[t^n]\log\Wh_C(t;\Lm_x)$ is a uniform limit of analytic functions of $x$ on $|x|<c_0$, bounded by $N^{-5}$; by Lemma~\ref{st:XX.11}(a),(b) its derivatives of any fixed order are $O(N^{-5})$ on $|x|\le c_0/2$.
+
+\subsection{Forms}\label{ssec:coef-forms}
+
+\emph{Two expansions.} For a formal variable $t$ put
+\begin{equation}\label{eq:s41}
+ F_t(\xi)=\prod_{i<l}\Big(1+\frac{tA_{il}}j\,\xi_i\xi_l\Big)\prod_{i<l}\e^{-t\xi_i\xi_l/N}\prod_i\e^{-t\xi_i^2/(2N)} .
+\end{equation}
+Since $(\sum_i\xi_i)^2=2\sum_{i<l}\xi_i\xi_l+\sum_i\xi_i^2$, the identity in the proof of Lemma~\ref{st:XIV.4} gives $\e^{t\xi^\T\Bm\xi/2}\prod_{uv\in G}(1+y_{uv})\e^{-y_{uv}}=F_t(\xi)$. Hence $\Wh(t;\Lm_x)=\Lm_x^{\otimes N}[F_t]$ and $\psi(x)^N\Wh(t;\Lm_x)=\Lm^{\otimes N}[\e^{x\sum_i\xi_i}F_t]$, so that
+\begin{equation}\label{eq:coef-S}
+ \Sp (x)=N\log\psi(x)+\sum_{n=1}^{L_0}[t^n]\log\Lm_x^{\otimes N}[F_t]=\sum_{n=0}^{L_0}[t^n]\log\Lm^{\otimes N}\Big[\e^{x\sum_i\xi_i}F_t\Big].
+\end{equation}
+To keep track of supports we give each factor of \eqref{eq:s41} its own variable in place of $t$: an \emph{adjacency variable} $\chi^{\rm a}_{il}$ for each edge $il$ of $G$, a \emph{constant variable} $\chi^{\rm c}_{il}$ for each pair $i<l$, and a \emph{loop variable} $\chi^\circ_i$ for each vertex $i$. Let $F(\chi)$ be \eqref{eq:s41} after this substitution, and let $x_1,\dots,x_N$ be \emph{mark variables}. The functions
+\[
+ \Phi(x_1,\dots,x_N;\chi)=\log\Lm^{\otimes N}\Big[\e^{\sum_ix_i\xi_i}F(\chi)\Big],\qquad \Phi_x(\chi)=\log\Lm_x^{\otimes N}[F(\chi)]\quad(|x|\le2x_0)
+\]
+are analytic near the origin, as logarithms of entire functions equal to $1$ there (Lemma~\ref{st:XX.10}(c)). We call their Taylor expansions the \emph{marked expansion} and the \emph{link expansion}, and write $[M]\Phi$ for the coefficient of a monomial $M$. The link variables of $M$, counted with multiplicity, are its \emph{links} (adjacency links, constant links, loops), and its mark variables are its \emph{marks}. Setting all link variables equal to $t$ and all $x_i$ equal to $x$ in \eqref{eq:coef-S}, and using that the $r$-th derivative at $0$ of $x\mapsto f(x,\dots,x)$ is $r!$ times the sum of the Taylor coefficients of $f$ of total degree $r$, we get
+\begin{equation}\label{eq:coef-Sr}
+ \Sp _r=r!\sum_M[M]\Phi\qquad\text{and}\qquad \Sp (x)=N\log\psi(x)+\sum_{M'}[M']\Phi_x ,
+\end{equation}
+where $M$ runs over the monomials with $r$ marks and at most $L_0$ links, and $M'$ over the monomials in the link variables with between $1$ and $L_0$ links. Since $\e^{x\xi}\Lm=\psi(x)\Lm_x$, we have $\Phi(x,\dots,x;\chi)=N\log\psi(x)+\Phi_x(\chi)$; comparing Taylor coefficients, for every monomial $M'\ne1$ in the link variables and every $r\ge0$,
+\begin{equation}\label{eq:coef-rel}
+ \frac{\dif^r}{\dif x^r}[M']\Phi_x\Big|_{x=0}=r!\sum_{|\beta|=r}[M'x^\beta]\Phi ,
+\end{equation}
+where $x^\beta=\prod_ix_i^{\beta_i}$.
+
+\medskip\noindent\emph{Supports and forms.} The \emph{support} of a monomial is the multigraph whose vertices are the vertices touched by its variables ($x_i$ and $\chi^\circ_i$ touch $i$; $\chi^{\rm a}_{il}$ and $\chi^{\rm c}_{il}$ touch $i$ and $l$) and whose links are its links. A \emph{form} is an isomorphism class of a connected pattern in the sense of Definition~\ref{def:loc-pattern}, all of whose loops are constant links, together with a number of marks at each vertex. A monomial with connected support has a form, and for a form $F$ we use the notation $v,e=m+l,u,\iota,z$ of Definition~\ref{def:loc-pattern}; $r$ is its number of marks, and $T_F$, $t_F$ are those of the underlying pattern. The \emph{surplus} of a form or monomial is $2e+r-2v$.
+
+\begin{lemma}\label{lem:coef-forms}
+\textup{(a)} In both expansions, only monomials with connected support have a non-zero coefficient.
+
+\textup{(b)} For every form $F$ there is a number $\gamma_F$, a polynomial with rational coefficients depending only on $F$ in the moments $m_2,\dots,m_{2e+r}$, such that the monomials of form $F$ satisfy $r!\sum_M[M]\Phi=\gamma_FN^zT_F$. For every form $F$ without marks there is a function $\gamma_F(x)$, a polynomial of the same kind in the moments $m_q(x)$, $q\le2e$, such that $\sum_M[M]\Phi_x=\gamma_F(x)N^zT_F$; it is analytic on $|x|<2x_0$, bounded by $C_F$ on $|x|\le2x_0$, and real for real $x$. Consequently, with finite sums,
+\[
+ \Sp _r=\sum_{F:\ r\text{ marks},\ e\le L_0}\gamma_FN^zT_F,\qquad \Sp (x)=N\log\psi(x)+\sum_{F:\ \text{no mark},\ 1\le e\le L_0}\gamma_F(x)N^zT_F .
+\]
+\end{lemma}
+
+\begin{proof}
+(a) The coefficient of $M$ does not change if all variables not occurring in $M$ are set to $0$. If the support of $M$ is the union of two non-empty parts $V_1,V_2$ with no common vertex and no link between them, the integrand then becomes the product of a function of $(\xi_v)_{v\in V_1}$ and a function of $(\xi_v)_{v\in V_2}$ (the other vertices carry the constant $1$ and integrate to $1$). The expectation under the product measure factorises (Lemma~\ref{st:XX.10}(a)), so its logarithm is the sum of a series in the variables touching $V_1$ and a series in those touching $V_2$, without mixed monomials.
+
+(b) After setting the other variables to $0$, the coefficient of a monomial $M$ of form $F$ is obtained by expanding $\prod_{v}\e^{x_v\xi_v}$ and the factors of \eqref{eq:s41} attached to the support, integrating vertex by vertex, and taking the logarithm. Each adjacency link carries the weight $1/j$, each constant link $-1/N$, each loop $-1/(2N)$, and the exponentials contribute factorials. Hence $[M]\Phi=j^{-m}N^{-l}\kappa_F$, where $\kappa_F$ depends only on $F$ and is a polynomial with rational coefficients in the moments of $\Lm$ of order at most $2e+r$, the total number of powers of $\xi$ carried by $M$. The graph $G$ enters only through the existence of the adjacency variables. The monomials of form $F$ correspond to the injective maps $\phi:V(F)\to[N]$ sending every adjacency link of $F$ onto an edge of $G$, each monomial to $|\mathrm{Aut}(F)|$ maps. Summing gives $\frac{r!\kappa_F}{|\mathrm{Aut}(F)|}j^{-m}N^{-l}\sum_\phi\prod A_{\phi(a)\phi(b)}=\gamma_FN^zT_F$ with $\gamma_F=r!\kappa_F/|\mathrm{Aut}(F)|$, by \eqref{eq:s11a}. The same computation under $\Lm_x$ gives $\gamma_F(x)$, with the stated properties by the bounds on $m_q(x)$ and Lemma~\ref{st:XIV.3}(d). A connected support with $e$ links has at most $e+1$ vertices, so there are finitely many forms with at most $L_0$ links and $r$ marks; the formulas for $\Sp _r$ and $\Sp (x)$ follow from \eqref{eq:coef-Sr} and (a).
+\end{proof}
+
+\medskip\noindent\emph{Factors.} Let $E(x_1,\dots,x_N;\chi)=\Lm^{\otimes N}[\e^{\sum_ix_i\xi_i}F(\chi)]$. Expanding $\log E=\sum_{k\ge1}\frac{(-1)^{k-1}}k(E-1)^k$,
+\begin{equation}\label{eq:coef-factors}
+ [M]\Phi=\sum_{k\ge1}\frac{(-1)^{k-1}}k\sum_{M=M_1\cdots M_k}\ \prod_{i=1}^k[M_i]E ,
+\end{equation}
+where the inner sum runs over the ordered factorisations of $M$ into non-constant monomials, the \emph{factors}. For each factor, $[M_i]E$ is a product of weights and factorials times $\prod_v\Lm[\xi^{q_v(M_i)}]$, where $q_v(M_i)$ is the number of powers of $\xi_v$ carried by $M_i$: one for each link of $M_i$ with an end at $v$ that is not a loop, two for each loop at $v$, one for each mark at $v$. A vertex $v$ \emph{lies in} $M_i$ if $q_v(M_i)\ge1$, and $f_v$ is the number of factors in which $v$ lies.
+
+\begin{lemma}\label{lem:coef-rules}
+Let $M$ be a monomial of the marked expansion with connected support, $v$ vertices, $e$ links and $r$ marks.
+
+\textup{(R1)} In every non-zero term of \eqref{eq:coef-factors}, every vertex of a factor carries at least two powers of $\xi$ in that factor, and $2e+r-2v\ge2\sum_v(f_v-1)\ge0$. In particular $[M]\Phi=0$ if the surplus is negative, and if the surplus is $0$ or $1$, every non-zero term has a single factor $M_1=M$.
+
+\textup{(R2)} If an adjacency variable occurs in $M$ with power at least $2$, then $[M]\Phi=0$ unless the surplus is at least $4$.
+
+\textup{(R3)} If $r\le2$, $e\ge v$ and $[M]\Phi\ne0$, then $u+l\ge v$.
+\end{lemma}
+
+\begin{proof}
+(R1) A factor with $q_v(M_i)=1$ contains $\Lm[\xi]=m_1=0$. The $2e+r$ powers of $\xi$ carried by $M$ are distributed among the factors, and a vertex lying in $f_v$ factors uses at least $2f_v$ of them; hence $2e+r\ge2\sum_vf_v$. If the surplus is at most $1$, then $f_v=1$ for every $v$. Several factors would then have pairwise disjoint sets of vertices, and since every link lies in one factor, the support would be disconnected.
+
+(R2) $F(\chi)$ is affine in each adjacency variable, so a factor contains each adjacency variable at most once. If $\chi^{\rm a}_{il}$ occurs at least twice in $M$, it occurs in two factors, both containing $i$ and $l$; thus $f_i,f_l\ge2$ and the surplus is at least $4$ by (R1).
+
+(R3) Merge the repeated occurrences of each adjacency link; the resulting connected multigraph $H'$ on the $v$ vertices has $u+l$ links. If $H'$ contains a cycle (a loop and a double link count as cycles), then $u+l\ge v$. Otherwise $H'$ is a tree, $u+l=v-1<e$, and some adjacency link occurs at least twice in $M$, hence in two distinct factors of a non-zero term. The links of a factor form a subforest of $H'$ (a factor contains each adjacency at most once, and $H'$ has no multiple links). A leaf of the forest of a factor carries one power of $\xi$ from the links of that factor, so by (R1) it carries a mark in that factor; a non-empty forest has at least two leaves. Two factors containing a link therefore use at least four marks, which contradicts $r\le2$.
+\end{proof}
+
+\medskip\noindent\emph{The family $\Jf$.} Let $\Jf$ be the family of all admissible patterns (Definition~\ref{def:loc-pattern}) without adjacency loop and with at most $L_0$ links, up to isomorphism; it is finite, $\max_{F\in\Jf}m(F)=L_0$ (a path of $L_0$ adjacency links is admissible), and
+\[
+ \Dev=\sum_{F\in\Jf}|T_F-t_F| .
+\]
+Every pattern whose count is replaced by its typical value below belongs to $\Jf$. For the forms with $r\le2$ and $\gamma_F\ne0$ this is (R3) when $e\ge v$; when $e=v-1$ the support is a tree, its links are distinct, and $u+l+z=(v-1)+1=v$. The only other patterns used, in the proof of Proposition~\ref{st:VIII.3}, are checked to be admissible there. In particular Corollary~\ref{st:II.10} applies to $\Jf$: $\E_{\mu_j}\exp(\Gamma j^{1+\omega}\Dev)=O_\Gamma(1)$ for every fixed $\Gamma>0$.
+
+\begin{lemma}\label{st:VIII.1}
+\textup{(a)} Let $F$ be a connected pattern. For every $j$-regular $G$, $0\le N^zT_F\le Nj^{-(e-v+1)}$. If moreover a vertex $a\in V(F)$ and a set $U\subset[N]$ with $|U|=s$ are given, the part of the sum \eqref{eq:s11a} over the maps $\phi$ with $\phi(a)\in U$, multiplied by $N^z$, is at most $sj^{-(e-v+1)}$.
+
+\textup{(b)} If $F$ is admissible without adjacency loop, then $0\le t_F\le2^uN^{-\delta_1}j^{-\delta_2}$, where $\delta_1=u+l+z-v\ge0$, $\delta_2=m-u\ge0$ and $\delta_1+\delta_2=e+z-v$. In particular $t_F\le2^uj^{-(e+z-v)}$.
+\end{lemma}
+
+\begin{proof}
+(a) This is the argument of Lemma~\ref{st:II.6}(a), which does not use admissibility: choose a spanning tree of $F$, rooted at $a$ in the second case; the root has $N$ (or $s$) images, each link of the tree costs at most $1$ and each of the $e-v+1$ other links at most $1/j$. (b) The proof of Lemma~\ref{st:II.6}(a) gives $t_F\le2^uN^{v-u-l-z}j^{u-m}$; use $j\le N$.
+\end{proof}
+
+For a form with $\gamma_F(x)$ bounded, part (a) gives in particular: the monomials of form $F$ whose support meets a set $U$ of $s$ vertices contribute at most $C_Fvs\,j^{-(e-v+1)}$.
+
+\begin{lemma}\label{lem:coef-trees}
+Let $\widetilde\Bm=\Bm+N^{-1}I$, that is, $\widetilde\Bm_{il}=A_{il}/j-1/N$ for $i\ne l$ and $\widetilde\Bm_{ii}=0$. For every tree $T$ with $v\ge2$ vertices,
+\[
+ \Big|\sum_{\phi}\ \prod_{ab\in E(T)}\widetilde\Bm_{\phi(a)\phi(b)}-N^{2-v}\Big|\le v^22^v\,\frac Nj ,
+\]
+the sum running over the injective maps $\phi:V(T)\to[N]$.
+\end{lemma}
+
+\begin{proof}
+The matrix $\widetilde\Bm$ is symmetric with zero diagonal, $\widetilde\Bm\ind=N^{-1}\ind$ (row sums $j/j-(N-1)/N$), $\sum_l|\widetilde\Bm_{il}|\le2$ and $|\widetilde\Bm_{il}|\le1/j$. Over all maps $\phi$, summing out a leaf gives the factor $\sum_y\widetilde\Bm_{\phi(\mathrm{parent}),y}=1/N$; by induction the sum over all maps equals $N\cdot N^{-(v-1)}=N^{2-v}$. A non-injective map satisfies $\phi(a)=\phi(b)$ for some $a\ne b$. For fixed $a,b$, the sum of $\prod|\widetilde\Bm_{\phi(\cdot)\phi(\cdot)}|$ over these maps is a sum over all maps of the quotient multigraph $T/\{a=b\}$, which is connected with $v-1$ vertices and $v-1$ links. If $ab\in E(T)$ the quotient has a loop and the sum vanishes; otherwise a spanning tree of the quotient gives the bound $N\,2^{v-2}/j$. Summing over the at most $v^2/2$ pairs gives the claim.
+\end{proof}
+
+\subsection{The coefficients}\label{ssec:coef-values}
+
+\begin{proposition}\label{prop:coef-40}
+For every $j$-regular graph $G$ on $[N]$,
+\begin{equation}\label{eq:s40}
+\begin{aligned}
+ \Sp _0&=\frac14+\frac{A_0+A_1/a}N+O\big(\Dev+j^{-2}\big), & \Sp _1&=\frac{B_1}{\sqrt a}+O\big(\Dev+j^{-1}\big),\\
+ \frac{\Sp _2}N&=-1+\frac{C_0+C_1/a}N+O\big(\Dev+j^{-2}\big), & \frac{\Sp _3}N&=\frac2{\sqrt a}+O\big(j^{-1}\big),\qquad \frac{\Sp _4}N=-\frac6a+O\big(j^{-1}\big),
+\end{aligned}
+\end{equation}
+with
+\begin{equation}\label{eq:s40a}
+ A_0=-\frac14,\qquad A_1=\frac23,\qquad B_1=0,\qquad C_0=0,\qquad C_1=-2 .
+\end{equation}
+The constants in the $O(\cdot)$ depend only on $\Delta$. In particular the errors for $\Sp _0$ and $\Sp _2/N$ are $O(\Dev+j^{-3/2})$.
+\end{proposition}
+
+The proposition follows from Propositions~\ref{st:XIX.3} ($\Sp _0$), \ref{st:VIII.3} ($\Sp _1$), \ref{st:XIX.4} ($\Sp _2$) and \ref{st:VIII.4} ($\Sp _3,\Sp _4$) below. Table~\ref{tab:coef-forms} lists the families of forms and their contributions. Where indicated, the third column uses the substituted model of Lemmas~\ref{st:XIX.1} and~\ref{st:XIX.2}, with one variable $\chi_{il}$ per pair and the loop variables $\chi^\circ_i$.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}l c >{\raggedright\arraybackslash}p{4.3cm} l l@{}}
+\toprule
+family & surplus & forms with non-zero coefficient & contribution & where\\
+\midrule
+$\Sp _0$, $e=v$ & $0$ & cycles: loop, double link, length $d\ge3$ & $\frac14-\frac1{4N}+O(\Dev+j^{-2})$ & Prop.~\ref{st:XIX.3}\\
+$\Sp _0$, $e=v+1$ & $2$ & $(\chi^\circ_i)^2$, $\chi_{il}^3$, $\chi_{il}^2\chi^\circ_i$, $\chi_{ic}^2\chi_{cl}^2$ (substituted model) & $\frac1N\big(\frac2{3a}+O(\frac1j)\big)+O(\Dev)$ & Prop.~\ref{st:XIX.3}\\
+$\Sp _0$, $e\ge v+2$ & $\ge4$ & --- & $O(\Dev+j^{-2})$ & Prop.~\ref{st:VIII.2}\\
+$\Sp _1$, $e=v$ & $1$ & marked cycles, tadpoles & $O(\Dev+j^{-1})$ & Prop.~\ref{st:VIII.3}\\
+$\Sp _1$, $e\ge v+1$ & $\ge3$ & --- & $O(\Dev+j^{-1})$ & Prop.~\ref{st:VIII.3}\\
+$\Sp _2$, $e=v-1$ & $0$ & vertex with two marks; paths marked at both ends & $N\big(-1+O(\Dev+j^{-2})\big)$ & Prop.~\ref{st:XIX.4}\\
+$\Sp _2$, $e=v$ & $2$ & $\chi^\circ_i$, $\chi_{il}^2$ (substituted model, under $\Lm_x$) & $-\frac2a+O(\Dev+j^{-1})$ & Prop.~\ref{st:XIX.4}\\
+$\Sp _2$, $e\ge v+1$ & $\ge4$ & --- & $O(Nj^{-2})$ & Prop.~\ref{st:XIX.4}\\
+$\Sp _3$, $\Sp _4$ & --- & no link; all others & $Nm_3$, $N(m_4-3m_2^2)$; $O(N/j)$ & Prop.~\ref{st:VIII.4}\\
+\bottomrule
+\end{tabular}
+\caption{The forms contributing to $\Sp _0,\dots,\Sp _4$.}\label{tab:coef-forms}
+\end{table}
+
+\begin{proposition}\label{st:VIII.2}
+The forms with $r=0$ and $e\ge v+2$ contribute $O(\Dev+j^{-2})$ to $\Sp _0$.
+\end{proposition}
+
+\begin{proof}
+There are finitely many such forms with at most $L_0$ links. Each has $\gamma_F$ bounded, and its pattern is admissible by (R3), hence belongs to $\Jf$. So $\gamma_FT_F=\gamma_Ft_F+O(|T_F-t_F|)$, and $t_F\le2^uj^{-2}$ by Lemma~\ref{st:VIII.1}(b).
+\end{proof}
+
+\medskip\noindent\emph{The substituted model.} Let
+\[
+ F^{\rm sub}(\chi)=\prod_{i<l}\Big(1+\chi^{\rm a}_{il}\frac{\xi_i\xi_l}N\Big)\e^{-\chi^{\rm c}_{il}\xi_i\xi_l/N}\prod_i\e^{-\chi^\circ_i\xi_i^2/(2N)},
+\]
+with an adjacency variable on every pair; this is $F(\chi)$ with every $A_{il}/j$ replaced by $1/N$. The \emph{contribution} of a form in this model is defined as in Lemma~\ref{lem:coef-forms}(b), from the marked expansion of $\log\Lm^{\otimes N}[\e^{\sum_ix_i\xi_i}F^{\rm sub}(\chi)]$. When the two variables of a pair are merged, the factor of that pair becomes $(1+y)\e^{-y}$, with
+\begin{equation}\label{eq:s40b}
+ (1+y)\e^{-y}=1-\frac{y^2}2+\frac{y^3}3+O(y^4).
+\end{equation}
+
+\begin{lemma}\label{st:XIX.1}
+Let $\mathcal F$ be a set of forms with $r\le2$, $v\le e\le L_0$, surplus at most $2$ and $\gamma_F\ne0$. For $F\in\mathcal F$ we have $m=u$ and $N^zt_F=(N)_vN^{-e}(1+\eta_F)$ with $|\eta_F|\le C_F/j$. Consequently
+\[
+ \sum_{F\in\mathcal F}\gamma_FN^zT_F=\sum_{F\in\mathcal F}\gamma_F(N)_vN^{-e}+O\Big(\Dev+\frac1j\sum_{F\in\mathcal F}|\gamma_F|(N)_vN^{-e}\Big),
+\]
+and $\sum_{F\in\mathcal F}\gamma_F(N)_vN^{-e}$ is the total contribution of the forms of $\mathcal F$ in the substituted model.
+\end{lemma}
+
+\begin{proof}
+By (R2), no adjacency link is repeated, so $m=u$; and $z=0$ as $e\ge v$. By \eqref{eq:s11b}, with $\pi/j=1/D$,
+\[
+ t_F=\frac{(N)_v\pi^u}{j^uN^l}\Big(1-\iota\Big(\frac1j-\frac1D\Big)\Big)=(N)_vN^{-e}\Big(\frac ND\Big)^u\Big(1-\iota\Big(\frac1j-\frac1D\Big)\Big),
+\]
+and $(N/D)^u=1+O(1/N)$, $\iota\le C_F$. The patterns of $\mathcal F$ lie in $\Jf$ by (R3), so $|T_F-t_F|\le\Dev$; this gives the displayed formula. In the substituted model the coefficient of a monomial of form $F$ is $\kappa_FN^{-m}N^{-l}$, with the same $\kappa_F$ as in the proof of Lemma~\ref{lem:coef-forms}(b), since the local computation is the same with the weight $1/N$ in place of $1/j$. Every injective map $V(F)\to[N]$ now gives a monomial, so the contribution of $F$ is $\gamma_F(N)_vN^{-e}$.
+\end{proof}
+
+In the substituted model, (R1) and (R2) hold with the same proofs; so the forms with $r\le2$, $e\ge v$ and surplus at most $2$ that have a non-zero coefficient have no repeated adjacency link, in either model.
+
+\begin{lemma}\label{st:XIX.2}
+In $F^{\rm sub}$ set $\chi^{\rm a}_{il}=\chi^{\rm c}_{il}=\chi_{il}$ for every pair; then, with $y_{il}=\xi_i\xi_l/N$,
+\[
+ F^{\rm sub}=\prod_{i<l}(1+\chi_{il}y_{il})\e^{-\chi_{il}y_{il}}\prod_i\e^{-\chi^\circ_i\xi_i^2/(2N)} .
+\]
+For every $|x|\le2x_0$, every monomial in which some $\chi_{il}$ occurs with power exactly $1$ has coefficient $0$ in $\log\Lm_x^{\otimes N}[F^{\rm sub}]$. Hence a monomial with non-zero coefficient and connected support on $v$ vertices has at least $2(v-1)$ pair links. The monomials with $e=v$ and non-zero coefficient are the $\chi^\circ_i$ and the $\chi_{il}^2$. Those with $e=v+1$ are the $(\chi^\circ_i)^2$, $\chi_{il}^3$, $\chi_{il}^2\chi^\circ_i$ and $\chi_{ic}^2\chi_{cl}^2$ \textup{(}$i,c,l$ distinct\textup{)}.
+\end{lemma}
+
+\begin{proof}
+$\partial_\chi[(1+\chi y)\e^{-\chi y}]=-\chi y^2\e^{-\chi y}$ vanishes at $\chi=0$, identically in the other variables. So $\partial_{\chi_{il}}\Lm_x^{\otimes N}[F^{\rm sub}]$ and $\partial_{\chi_{il}}\log\Lm_x^{\otimes N}[F^{\rm sub}]$ vanish at $\chi_{il}=0$ identically in the other variables, which is the first claim. A connected support on $v$ vertices contains at least $v-1$ pairs, each with power at least $2$. If $e=v$, then $2(v-1)\le v$, so $v\le2$. If $e=v+1$, then $v\le3$: for $v=1$ only $(\chi^\circ_i)^2$; for $v=2$, $\chi_{il}^3$ or $\chi_{il}^2\chi^\circ_i$; for $v=3$, two pairs with power $2$ sharing a vertex (a triangle would need $6$ links).
+\end{proof}
+
+Merging $\chi^{\rm a}_{il}$ and $\chi^{\rm c}_{il}$ adds up the coefficients of monomials with the same vertices, the same number of links and the same marks. So by Lemma~\ref{st:XIX.1}, the total contribution of a family of surplus-$2$ forms in the original model is, up to the error of Lemma~\ref{st:XIX.1}, the sum of the coefficients of the corresponding monomials of Lemma~\ref{st:XIX.2}.
+
+\medskip\noindent\emph{Local values.} At $x=0$, under $\Lm$, with $\E$ the expectation under $\Lm^{\otimes N}$ and the coefficients of $\log\E[F^{\rm sub}]$ computed from \eqref{eq:s40b} and $\log(1+X)=X-X^2/2+\dots$:
+\begin{equation}\label{eq:coef-local}
+\begin{aligned}
+ &(\chi^\circ_i)^2:\ \frac{m_4}{8N^2}-\frac12\Big(\frac{m_2}{2N}\Big)^2=\frac{m_4-m_2^2}{8N^2},\qquad
+ \chi_{il}^3:\ \frac13\E[y_{il}^3]=\frac{m_3^2}{3N^3},\\
+ &\chi_{il}^2\chi^\circ_i:\ \E\Big[\frac{y_{il}^2}2\cdot\frac{\xi_i^2}{2N}\Big]-\E\Big[\frac{y_{il}^2}2\Big]\E\Big[\frac{\xi_i^2}{2N}\Big]=\frac{m_2(m_4-m_2^2)}{4N^3},\\
+ &\chi_{ic}^2\chi_{cl}^2:\ \frac14\big(\E[y_{ic}^2y_{cl}^2]-\E[y_{ic}^2]\E[y_{cl}^2]\big)=\frac{m_2^2(m_4-m_2^2)}{4N^4}.
+\end{aligned}
+\end{equation}
+For the last two, $\log\E[F^{\rm sub}]$ restricted to the variables of the support is $\log(1+X)$, where $X$ has no term of degree $1$ in any pair variable $\chi_{il}$; the coefficient of $\chi^2\chi'$ (or $\chi^2\chi'^2$) is the coefficient in $X$ minus the product of the coefficients of $\chi^2$ and $\chi'$ (or $\chi'^2$). Under $\Lm_x$, for $|x|\le2x_0$, the same computation gives the coefficients $-m_2(x)/(2N)$ of $\chi^\circ_i$ and $-\frac12\E_x[y_{il}^2]=-m_2(x)^2/(2N^2)$ of $\chi_{il}^2$.
+
+\begin{proposition}\label{st:XIX.3}
+$\Sp _0=\frac14+\frac1N\big(-\frac14+\frac2{3a}\big)+O(\Dev+j^{-2})$; that is, $A_0=-\frac14$ and $A_1=\frac23$.
+\end{proposition}
+
+\begin{proof}
+Here $r=0$. The term without link is $N\log\psi(0)=0$, and forms with $e\le v-1$ vanish by (R1).
+
+\emph{Forms with $e=v$} (surplus $0$). By (R1) each non-zero term has a single factor in which every vertex carries exactly two powers, so the support is a connected $2$-regular multigraph: a loop, a double link, or a cycle of length $d\ge3$. We compute exactly in the original model. A loop gives $N\cdot\Lm[-\xi^2/(2N)]=-m_2/2$. On a pair $\{i,l\}$, the monomials $\chi^{\rm a}_{il}\chi^{\rm c}_{il}$ and $(\chi^{\rm c}_{il})^2$ have the coefficients $-\frac{A_{il}}{jN}m_2^2$ and $\frac1{2N^2}m_2^2$; there is no $(\chi^{\rm a}_{il})^2$ by (R2). Since $\sum_{i<l}A_{il}=Nj/2$, the double links give
+\[
+ m_2^2\sum_{i<l}\Big(\frac1{2N^2}-\frac{A_{il}}{jN}\Big)=m_2^2\Big(\frac{N-1}{4N}-\frac12\Big)=m_2^2\Big(-\frac14-\frac1{4N}\Big).
+\]
+A cycle of length $d\ge3$ is a monomial in which every variable has power $1$; its coefficient is the product of the link weights times $m_2^d$. Each cycle corresponds to $2d$ injective sequences $(i_1,\dots,i_d)$, and summing over the two types of each link gives the weight $\widetilde\Bm_{il}$ of Lemma~\ref{lem:coef-trees}. The cycles of length $d$ therefore contribute
+\[
+ \frac{m_2^d}{2d}\sum_{(i_1,\dots,i_d)}\prod_{k=1}^d\widetilde\Bm_{i_ki_{k+1}}=\frac{m_2^d}{2d}\sum_{\mathbf x\in\{0,1\}^d}\Big(\prod_{k=1}^d(-1)^{1-x_k}\Big)T_{F_{\mathbf x}}\qquad(i_{d+1}=i_1),
+\]
+where $F_{\mathbf x}$ is the $d$-cycle whose $k$-th link is an adjacency link if $x_k=1$ and a constant link if $x_k=0$. These patterns are admissible ($u+l=d=v$). Replacing each $T_{F_{\mathbf x}}$ by $t_{F_{\mathbf x}}$ costs $O(\Dev)$. By \eqref{eq:s11b}, with $|\mathbf x|=u$,
+\[
+ t_{F_{\mathbf x}}=\frac{(N)_d}{N^d}\Big(1+\frac1D\Big)^{|\mathbf x|}\Big(1-\iota(\mathbf x)\Big(\frac1j-\frac1D\Big)\Big),\qquad \iota(\mathbf x)=\sum_{k=1}^dx_kx_{k+1}\quad(x_{d+1}=x_1),
+\]
+because two adjacency links of a cycle of length $d\ge3$ share a vertex exactly when they are consecutive. On $\{0,1\}^d$, $(1+\frac1D)^{|\mathbf x|}=\sum_{k=0}^d e_k(\mathbf x)D^{-k}$ with $e_k$ the elementary symmetric polynomials, so $t_{F_{\mathbf x}}$ is a polynomial in $\mathbf x$; reducing with $x_k^2=x_k$, it is multilinear. The alternating sum $\sum_{\mathbf x}\prod_k(-1)^{1-x_k}P(\mathbf x)$ kills every multilinear monomial that misses some $x_k$ (sum over $x_k$ first) and equals the coefficient of $x_1\cdots x_d$. This coefficient comes from $e_dD^{-d}$ and from the products $e_k(\mathbf x)x_kx_{k+1}$ with $k\ge d-2$:
+\begin{equation}\label{eq:coef-altsum}
+ \frac{(N)_d}{N^d}\Big[D^{-d}-d\Big(\frac1j-\frac1D\Big)\big(D^{-(d-2)}+2D^{-(d-1)}+D^{-d}\big)\Big]=O\Big(\frac1{Nj}\Big)\qquad(d\ge3).
+\end{equation}
+As $d\le L_0$, the cycles contribute $O(\Dev+1/(Nj))=O(\Dev+j^{-2})$. With $m_2=-1-\eps$, $\eps=\frac1{j-1}$,
+\[
+ -\frac{m_2}2-\frac{m_2^2}4=\frac{(1+\eps)(1-\eps)}4=\frac14-\frac{\eps^2}4,\qquad -\frac{m_2^2}{4N}=-\frac1{4N}+O\Big(\frac1{jN}\Big).
+\]
+So the forms with $e=v$ give $\frac14-\frac1{4N}+O(\Dev+j^{-2})$: the terms of order $1/j$ of the loop and of the double links cancel exactly.
+
+\emph{Forms with $e=v+1$} (surplus $2$). By Lemma~\ref{st:XIX.1} (with $(N)_vN^{-e}\le1/N$), their total is that of the substituted model up to $O(\Dev+1/(jN))$. By Lemma~\ref{st:XIX.2} and \eqref{eq:coef-local}, counting the supports ($N$ loops; $\binom N2$ pairs; $N(N-1)$ ordered pairs (vertex of the loop, other vertex); $N\binom{N-1}2$ choices of a centre and an unordered pair), this total is
+\begin{align*}
+ &\frac{N(m_4-m_2^2)}{8N^2}+\binom N2\frac{m_3^2}{3N^3}+N(N-1)\frac{m_2(m_4-m_2^2)}{4N^3}+N\binom{N-1}2\frac{m_2^2(m_4-m_2^2)}{4N^4}\\
+ &\qquad=\frac1N\Big[\frac{(1+m_2)^2}8(m_4-m_2^2)+\frac{m_3^2}6\Big]+O\Big(\frac1{N^2}\Big).
+\end{align*}
+By \eqref{eq:coef-moments}, $(1+m_2)^2=O(j^{-2})$, $m_4-m_2^2=O(1)$ and $m_3^2=\frac4a+O(\frac1j)$, so this is $\frac1N\big(\frac2{3a}+O(\frac1j)\big)$.
+
+\emph{Forms with $e\ge v+2$}: $O(\Dev+j^{-2})$ by Proposition~\ref{st:VIII.2}. Adding up, and using $\frac1{jN}+\frac1{N^2}\le\frac2{j^2}$, gives the claim.
+\end{proof}
+
+\begin{proposition}\label{st:VIII.3}
+$\Sp _1=O(\Dev+j^{-1})$; that is, $B_1=0$.
+\end{proposition}
+
+\begin{proof}
+The term without link is $N(\log\psi)'(0)=N\Lm[\xi]=0$. For $r=1$ the surplus $2e+1-2v$ is non-negative only if $e\ge v$.
+
+\emph{Forms with $e\ge v+1$.} Their patterns lie in $\Jf$ by (R3), so $\gamma_FT_F=\gamma_Ft_F+O(\Dev)$, and $t_F\le2^uj^{-1}$ by Lemma~\ref{st:VIII.1}(b).
+
+\emph{Forms with $e=v$} (surplus $1$). By (R1) and (R2) there is a single factor and no repeated adjacency link; one vertex carries three powers of $\xi$ and every other vertex two (the marked vertex in case (A) below, the vertex where the path meets the cycle in case (B)). In the support (a loop counting $2$ in the degree) the degrees add up to $2v$. Either (A) the support is a cycle (loop, double link or cycle of length $d\ge3$) with the mark at one of its vertices; or (B) it is a \emph{tadpole}: a cycle with a pendant path of length at least $1$, whose end vertex $v_0$ (a leaf) carries the mark.
+
+\emph{Case (A), $d\ge3$.} As in the proof of Proposition~\ref{st:XIX.3} (each marked cycle now corresponds to two injective sequences starting at the marked vertex), the contribution is
+\[
+ \frac{m_3m_2^{d-1}}2\sum_{\mathbf x\in\{0,1\}^d}\Big(\prod_{k=1}^d(-1)^{1-x_k}\Big)T_{F_{\mathbf x}}=O\Big(\Dev+\frac1{Nj}\Big)
+\]
+by \eqref{eq:coef-altsum}.
+
+\emph{Case (A), $d\le2$.} A loop with a mark at its vertex has the coefficient $-m_3/(2N)$, so the loops give $-m_3/2$. A double link on $\{i,l\}$ with a mark at $i$ has the coefficient $m_2m_3\big(\frac1{2N^2}-\frac{A_{il}}{jN}\big)$; summing over the pairs and the two possible marked ends gives $2m_2m_3\big(-\frac14-\frac1{4N}\big)$. The total is
+\[
+ -\frac{m_3}2(1+m_2)-\frac{m_2m_3}{2N}=\frac{m_3}{2(j-1)}+O\Big(\frac1N\Big)=O\Big(\frac1j\Big),
+\]
+since $1+m_2=-\frac1{j-1}$ and $m_3=O(1)$.
+
+\emph{Case (B).} A tadpole monomial is determined by the monomial $M'$ obtained by deleting the leaf $v_0$, its mark and its link, together with the neighbour $v_1\in V(M')$ of $v_0$, the vertex $v_0\notin V(M')$ and the type of the deleted link. Its coefficient is $c(M',v_1)\,m_2\,w$, where $w\in\{A_{v_1v_0}/j,\,-1/N\}$ is the weight of the deleted link, $m_2=\Lm[\xi_{v_0}^2]$ comes from the leaf, and $c(M',v_1)$, the coefficient of $M'$ with one extra power of $\xi$ at $v_1$, does not depend on $v_0$ or on the type. Summing over the types and over $v_0\notin V(M')$ gives, as $\widetilde\Bm\ind=N^{-1}\ind$,
+\[
+ c(M',v_1)\,m_2\sum_{v_0\notin V(M')}\widetilde\Bm_{v_1v_0}=c(M',v_1)\,m_2\Big(\frac1N-\sum_{y\in V(M')\setminus\{v_1\}}\widetilde\Bm_{v_1y}\Big).
+\]
+We sum over the finitely many shapes of $(M',v_1)$ and over their placements. The support of $M'$ is connected and unicyclic, with $e'=v'$. By Lemma~\ref{st:VIII.1}(a) the term $\frac1N$ gives $\frac{|m_2|}N\cdot C\,Nj^{-1}=O(1/j)$. For the second term fix a shape and a vertex $y\neq v_1$ of it. Summing $c(M',v_1)\widetilde\Bm_{v_1y}$ over the placements gives a bounded multiple of $T_{F''_{\rm a}}-T_{F''_{\rm c}}$, where $F''_{\rm a}$ (resp.\ $F''_{\rm c}$) is the pattern of $M'$ with an adjacency (resp.\ constant) link added between $v_1$ and $y$. These patterns have $v''=v'$ vertices and $e''=v'+1\le L_0$ links. The pattern of $M'$ has no repeated adjacency link (if $c(M',v_1)\ne0$, the tadpole has a nonzero coefficient and (R2) applies to it; otherwise the term vanishes), so $u'+l'=e'=v'$; the added link either adds a new adjacency pair or a constant link, or repeats an adjacency pair, so $u''+l''\ge v''$ in all cases. Thus $F''_{\rm a},F''_{\rm c}\in\Jf$, and $T_{F''}=t_{F''}+O(\Dev)=O(\Dev+1/j)$ by Lemma~\ref{st:VIII.1}(b) (here $e''+z''-v''=1$). Hence case (B) contributes $O(\Dev+1/j)$, and the proposition follows.
+\end{proof}
+
+\begin{proposition}\label{st:XIX.4}
+$\frac{\Sp _2}N=-1-\frac2{aN}+O(\Dev+j^{-2})$; that is, $C_0=0$ and $C_1=-2$.
+\end{proposition}
+
+\begin{proof}
+Here $r=2$ and the surplus is $2e+2-2v$.
+
+\emph{Trees} ($e=v-1$, surplus $0$). By (R1) there is a single factor in which each vertex carries exactly two powers; a leaf carries one power from its link, hence a mark. So the support is a single vertex with two marks, or a path of length $d\ge1$ with one mark at each end. The vertices give $N(\log\psi)''(0)=Nm_2$. A path $(i_0,\dots,i_d)$ marked at both ends is a monomial with all powers $1$ and coefficient $m_2^{d+1}$ times the link weights; the factor $2!$ in \eqref{eq:coef-Sr} and the two orientations of each path combine into a sum over injective sequences. Summing over the types of the links, the paths of length $d$ contribute $m_2^{d+1}\sum_{(i_0,\dots,i_d)}\prod_{k=1}^d\widetilde\Bm_{i_{k-1}i_k}$ to $\Sp _2$. For $d=1$, $\sum_{i\ne l}\widetilde\Bm_{il}=N\cdot\frac1N=1$. For $d=2$, using $\sum_l\widetilde\Bm_{il}=\frac1N$ and $\sum_{l}\widetilde\Bm_{il}^2=\frac1j-\frac2N+\frac{N-1}{N^2}$,
+\[
+ \frac1N\sum_{(i_0,i_1,i_2)}\widetilde\Bm_{i_0i_1}\widetilde\Bm_{i_1i_2}=\frac1{N^2}-\Big(\frac1j-\frac2N+\frac{N-1}{N^2}\Big)=-\frac1j+\frac1N+\frac2{N^2},
+\]
+exactly. For $3\le d\le L_0$, $\frac1N\sum_{(i_0,\dots,i_d)}\prod_k\widetilde\Bm_{i_{k-1}i_k}=\sum_{\mathbf x\in\{0,1\}^d}\prod_k(-1)^{1-x_k}\,T_{F_{\mathbf x}}$, where $F_{\mathbf x}$ is now the typed path ($z=1$, $u+l+z=v$, admissible). By \eqref{eq:s11b}, $t_{F_{\mathbf x}}=\frac{(N)_{d+1}}{N^{d+1}}(1+\frac1D)^{|\mathbf x|}\big(1-\iota(\mathbf x)(\frac1j-\frac1D)\big)$ with $\iota(\mathbf x)=\sum_{k<d}x_kx_{k+1}$. The alternating sum is computed as in \eqref{eq:coef-altsum}, with $d-1$ in place of $d$ in front of the bracket, and is $O(1/(Nj))$; so these paths contribute $O(\Dev+1/(Nj))$ to $\Sp _2/N$. With $m_2=-1-\eps$, $\eps=\frac1{j-1}$, the trees give to $\Sp _2/N$
+\[
+ m_2+\frac{m_2^2}N+m_2^3\Big(-\frac1j+\frac1N+\frac2{N^2}\Big)+O\Big(\Dev+\frac1{Nj}\Big)
+ =-1-\eps+\frac1j+O\Big(\Dev+\frac1{j^2}\Big)=-1+O\big(\Dev+j^{-2}\big),
+\]
+using $\frac{m_2^2(1+m_2)}N=O(\frac1{jN})$, $-\frac{m_2^3}j=\frac1j+O(\frac1{j^2})$ and $\eps-\frac1j=\frac1{j(j-1)}$.
+
+\emph{Forms with $e=v$} (surplus $2$). By Lemma~\ref{st:XIX.1} (with $(N)_vN^{-e}\le1$), their total in $\Sp _2$ is that of the substituted model up to $O(\Dev+1/j)$. By \eqref{eq:coef-rel} applied in the substituted model, this total is the second derivative at $x=0$ of the sum of the coefficients of the monomials with $e=v$ of $\log\Lm_x^{\otimes N}[F^{\rm sub}]$; marks do not change $v$ or $e$. By Lemma~\ref{st:XIX.2} and the local values under $\Lm_x$, this sum is
+\[
+ N\Big(-\frac{m_2(x)}{2N}\Big)+\binom N2\Big(-\frac{m_2(x)^2}{2N^2}\Big)=-\frac{m_2(x)}2-\frac{N-1}{4N}\,m_2(x)^2 .
+\]
+With $\ell=\log\psi$ we have $m_2(x)=\psi''(x)/\psi(x)=\ell''+\ell'^2$, and since $\ell'(0)=0$: $m_2(0)=m_2$, $m_2'(0)=\ell'''(0)=m_3$, $m_2''(0)=\ell''''(0)+2\ell''(0)^2=(m_4-3m_2^2)+2m_2^2=m_4-m_2^2$. The second derivative at $0$ is therefore
+\[
+ -\frac{m_4-m_2^2}2-\frac{N-1}{2N}\big(m_3^2+m_2(m_4-m_2^2)\big)=-\frac{(1+m_2)(m_4-m_2^2)}2-\frac{m_3^2}2+O\Big(\frac1N\Big)=-\frac2a+O\Big(\frac1j\Big),
+\]
+by \eqref{eq:coef-moments}. After division by $N$ these forms give $-\frac2{aN}+O(\Dev+j^{-2})$.
+
+\emph{Forms with $e\ge v+1$}: by Lemma~\ref{st:VIII.1}(a) each is $O(Nj^{-2})$, hence $O(j^{-2})$ in $\Sp _2/N$.
+\end{proof}
+
+\begin{proposition}\label{st:VIII.4}
+$\frac{\Sp _3}N=m_3+O(j^{-1})=\frac2{\sqrt a}+O(j^{-1})$ and $\frac{\Sp _4}N=m_4-3m_2^2+O(j^{-1})=-\frac6a+O(j^{-1})$.
+\end{proposition}
+
+\begin{proof}
+We use the link expansion: by Lemma~\ref{lem:coef-forms}(b), $\Sp ^{(r)}(0)=N(\log\psi)^{(r)}(0)+\sum_F\gamma_F^{(r)}(0)N^zT_F$, the sum over the forms without marks with $1\le e\le L_0$. Each $\gamma_F$ is analytic and bounded on $|x|\le2x_0$, so $|\gamma_F^{(r)}(0)|\le C_F$ by Cauchy's inequalities. The forms with $e\ge v$ contribute $O(N/j)$ by Lemma~\ref{st:VIII.1}(a). Let now the support be a tree $T$ with $v\ge2$ vertices. Its links are distinct, and each variable occurs with power $1$; the coefficient of such a monomial in $\Phi_x$ is the joint cumulant, under $\Lm_x^{\otimes N}$, of the terms linear in the variables. These terms are $w_k\xi_{a_k}\xi_{b_k}$ with $w_k\in\{A_{a_kb_k}/j,\,-1/N\}$, so the coefficient is
+\[
+ \prod_kw_k\cdot\cum_x\big(\xi_{a_1}\xi_{b_1},\dots,\xi_{a_e}\xi_{b_e}\big),
+\]
+where the joint cumulant $\cum_x$ is defined by the usual formula from the joint moments under $\Lm_x^{\otimes N}$ and depends only on the shape $T$. Summing over the types of the links replaces $\prod_kw_k$ by $\prod_k\widetilde\Bm_{a_kb_k}$, and summing over the placements gives $\frac{\cum_x(T)}{|\mathrm{Aut}(T)|}\sum_\phi\prod_{ab\in E(T)}\widetilde\Bm_{\phi(a)\phi(b)}$. By Lemma~\ref{lem:coef-trees} this sum is $N^{2-v}+O(N/j)=O(1+N/j)$, and the $r$-th derivative of $\cum_x(T)$ at $0$ is bounded. So the trees contribute $O(1+N/j)=O(N/j)$. Finally $(\log\psi)^{(r)}(0)$ is the $r$-th cumulant of $\Lm$: $m_3$ for $r=3$ and $m_4-3m_2^2$ for $r=4$, since $m_1=0$. Conclude with \eqref{eq:coef-moments} and $m_2^2=1+O(1/j)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:coef-40}]
+Combine Propositions~\ref{st:XIX.3}, \ref{st:VIII.3}, \ref{st:XIX.4} and \ref{st:VIII.4}.
+\end{proof}
+
+\begin{remark}\label{rem:coef-indep}
+The constants \eqref{eq:s40a} do not depend on the ratio $j/N$. In the computations above $j$ enters in three ways only: through $m_2,m_3,m_4$, whose deviations from their limits are $O(1/j)$; through the exact identities $\sum_{i<l}A_{il}=Nj/2$ and $\sum_lA_{il}=j$; and through the factors $(1+\frac1D)^u(1-\iota(\frac1j-\frac1D))$ of $t_F$. The parts of order $1/N$ of these factors are either killed by the alternating sums (cycles and paths) or multiplied by forms whose contribution is already of order $1/N$ (the forms with $e=v+1$ in $\Sp _0$ and $e=v$ in $\Sp _2/N$), where they cost $O(1/(jN))$. No other input enters the constants.
+\end{remark}
+
+\begin{proposition}\label{st:VIII.5}
+For every $C\subset[N]$, with $s=N-|C|$, and every complex $x$ with $|x|\le x_0$,
+\begin{equation}\label{eq:s42}
+ |\Sp _C(x)-\Sp (x)|\le C_{\rm loc}\,s\,\big(j^{-1}+|x|^2\big).
+\end{equation}
+If moreover $C$ satisfies the hypotheses of Lemma~\ref{st:XVII.2} and $|x|\le c_0$, then $\log\Wc_C(1,x)=\Sp (x)+O\big(s(j^{-1}+|x|^2)\big)+O(N^{-5})$.
+\end{proposition}
+
+\begin{proof}
+Setting to $0$ the variables that touch $[N]\setminus C$ turns $F(\chi)$ into the integrand of $\Wh_C(\,\cdot\,;\Lm_x)$ written with the same variables (with $N$ in the denominators, as in \eqref{eq:s27}), and the vertices outside $C$ integrate to $1$. Hence a monomial whose support lies in $C$ has the same coefficient in $\log\Wh_C$ as in $\Phi_x$. Therefore $f=\Sp _C-\Sp $ equals $-s\log\psi(x)$ minus the sum of the coefficients of the monomials with $1\le e\le L_0$ whose support meets $[N]\setminus C$. On $|x|\le2x_0$, $|\log\psi|\le1$, and by Lemma~\ref{st:VIII.1}(a) and the remark after it each form contributes at most $C_Fs$, since $e\ge v-1$; so $|f|\le C_2s$ there, with $C_2$ depending only on $\Delta$. At $x=0$, by \eqref{eq:coef-rel}, $f(0)$ and $f'(0)$ are sums of coefficients of the marked expansion with $r=0$ and $r=1$ marks and support meeting $[N]\setminus C$, plus $-s\log\psi(0)=0$ and $-s(\log\psi)'(0)=0$. By (R1) these monomials have $e\ge v$, so $|f(0)|+|f'(0)|\le C_3s/j$. By Cauchy's inequalities on discs of radius $x_0$, $|f''|\le2C_2s/x_0^2$ on $|x|\le x_0$, and Taylor's formula (Lemma~\ref{st:XX.11}(e)) gives $|f(x)-f(0)-xf'(0)|\le C_2s|x|^2/x_0^2$. This proves \eqref{eq:s42}. The last assertion follows from \eqref{eq:s39}.
+\end{proof}
+
+\subsection{The central point}\label{ssec:coef-central}
+
+Let
+\[
+ \varphi(x)=-\frac{Nx^2}2+\Sp (x),\qquad I_0=\sqrt{\frac N{2\pi}}\int_{-c_0}^{c_0}\e^{\varphi(x)}\dif x .
+\]
+Both are real for real $x$, and $I_0>0$. In this subsection $G$ is any $j$-regular graph on $[N]$.
+
+\begin{lemma}\label{st:XVI.1}
+For every $G$: $S$ is analytic on $|x|<2x_0$, real on the real axis, and $|\Sp (x)|\le C_4N$ for $|x|\le2x_0$; moreover $|\Sp (0)|+|\Sp '(0)|\le C_4N/j$ and $\Sp ''(0)=-N+O(N/j)$.
+\end{lemma}
+
+\begin{proof}
+Analyticity and reality were noted after \eqref{eq:coef-SC}. By Lemma~\ref{lem:coef-forms}(b), $\Sp (x)=N\log\psi(x)+\sum_F\gamma_F(x)N^zT_F$ is a finite sum, with $|N\log\psi|\le N$, $|\gamma_F(x)|\le C_F$ and $N^zT_F\le N$ (Lemma~\ref{st:VIII.1}(a), $e\ge v-1$). The forms contributing to $\Sp _0$ and $\Sp _1$ in the marked expansion have $e\ge v$ by (R1), hence contribute $O(N/j)$, and $\log\psi(0)=(\log\psi)'(0)=0$. For $\Sp _2$, the term without link is $Nm_2=-N-\frac N{j-1}$; the forms with $e\ge v$ contribute $O(N/j)$, and in the link expansion the trees contribute $O(1+N/j)$, as in the proof of Proposition~\ref{st:VIII.4}. Since $N/j\ge1$, $\Sp _2=-N+O(N/j)$.
+\end{proof}
+
+\begin{proposition}\label{st:XVI.2}
+Decreasing $c_0$ if necessary, depending only on $\Delta$, we have for every $j$-regular $G$
+\begin{equation}\label{eq:s43}
+ \log\frac{2I_0}c=\frac{u(a)}N+O\big(\Dev+j^{-3/2}\big),\qquad u(a)=-\frac14+\frac1{12a}.
+\end{equation}
+More precisely, with $E_0$ the expectation with respect to the density $\pi^{-1/2}\e^{-w^2}$ on $\R$ and $c_a=C_0+C_1/a$,
+\begin{equation}\label{eq:s44}
+ \log\frac{2I_0}c=\frac1N\Big[A_0+\frac{A_1}a+E_0\Big(\frac{c_aw^2}2-\frac{6w^4}{24a}+\frac12\Big(\frac{2w^3}{6\sqrt a}\Big)^2\Big)\Big]+O\big(\Dev+j^{-3/2}\big),
+\end{equation}
+and the constants \eqref{eq:s40a} turn the bracket into $-\frac14+\frac1a\big(\frac23-\frac12-\frac3{16}+\frac5{48}\big)=u(a)$. (Terms containing $B_1$ would add $\frac12E_0\big((\frac{B_1}{\sqrt a}w)^2+2\frac{B_1}{\sqrt a}w\cdot\frac{2w^3}{6\sqrt a}\big)$ inside the bracket; they are absent since $B_1=0$.)
+\end{proposition}
+
+\begin{proof}
+\emph{Preliminaries.} (i) By Lemma~\ref{st:XVI.1} and Cauchy's inequalities, $|\Sp '''|,|\Sp ^{(5)}|\le C_5N$ on $|x|\le x_0$. Hence $\varphi''(x)=-N+\Sp ''(0)+O(N|x|)=-2N+O(N/j+N|x|)$, which lies in $[-3N,-N]$ for $|x|\le c_0$ once $c_0$ is small enough (depending on $C_5$, hence on $\Delta$) and $N\ge N_0$. (ii) By Lemma~\ref{st:II.6}(a), $0\le T_F\le N/j+1$ and $0\le t_F\le2^u$ for $F\in\Jf$, so $\Dev\le C_6N/j$ deterministically. (iii) By Proposition~\ref{prop:coef-40}, $\Sp _1=O(\Dev+1/j)$; with (ii), $\frac{\Sp _1^2}N\le C\frac{\Dev^2+j^{-2}}N\le C\big(\frac{\Dev}j+\frac1{j^2N}\big)=O(\Dev+j^{-3})$. (iv) Since $\varphi''\le-N$ and $\varphi''\ge-3N$ on $[-c_0,c_0]$, for $|x|\le c_0$
+\[
+ \Sp _0+\Sp _1x-\frac{3Nx^2}2\le\varphi(x)\le \Sp _0+\Sp _1x-\frac{Nx^2}2 .
+\]
+On the half-window of length $N^{-1/2}$ on the side where $\Sp _1x\ge0$ we get $\varphi\ge \Sp _0-\frac32$; hence $I_0\ge(2\pi)^{-1/2}\e^{\Sp _0-3/2}$. Recall $\log\frac2c=\frac12\log2-\frac14$.
+
+\emph{Case $|\Sp _1|>\sqrt N$.} Then $\Dev\ge c_1\sqrt N$ by the second line of \eqref{eq:s40}, for $N\ge N_0$. By (iv), $\varphi\le \Sp _0+\Sp _1^2/(2N)$ on $[-c_0,c_0]$, so $\log I_0\le \Sp _0+\frac{\Sp _1^2}{2N}+\frac12\log N$; and $\log I_0\ge \Sp _0-C$. With (iii) and $|\Sp _0-\frac14|\le C(1+\Dev)$,
+\[
+ \Big|\log\frac{2I_0}c-\frac{u(a)}N\Big|\le C(1+\Dev)+\frac12\log N\le C'\Dev .
+\]
+
+\emph{Case $|\Sp _1|\le\sqrt N$. The tail.} For $N^{-9/20}\le|x|\le c_0$ we have $|\Sp _1x|\le\sqrt N|x|\le Nx^2/4$ (for $N\ge N_0$), so $\varphi(x)\le \Sp _0-Nx^2/4\le \Sp _0-N^{1/10}/4$. With the lower bound in (iv), the tail is a relative error $O(\sqrt N\e^{-N^{1/10}/4})=O(\e^{-N^{1/20}})$.
+
+\emph{The window.} For $|x|\le N^{-9/20}$ put $w=\sqrt Nx$, so $|w|\le N^{1/20}$. By Taylor's formula and (i),
+\[
+ \varphi=\Sp _0+\beta w-gw^2+Q_3+Q_4+O\big(|w|^5N^{-3/2}\big),
+\]
+where
+\[
+ \beta=\frac{\Sp _1}{\sqrt N},\qquad g=\frac{N-\Sp _2}{2N},\qquad Q_3=\frac{\Sp _3}{6N}\frac{w^3}{\sqrt N},\qquad Q_4=\frac{\Sp _4}{24N}\frac{w^4}N ,
+\]
+with $|\beta|\le1$, $g=1+O(1/j)$ (Lemma~\ref{st:XVI.1}), $Q_3=O(|w|^3N^{-1/2})$ and $Q_4=O(w^4N^{-1})$. Since the exponent $Q_3+Q_4+O(|w|^5N^{-3/2})$ is $O(N^{-7/20})$ on the window,
+\[
+ \e^{\varphi-\Sp _0-\beta w+gw^2}=1+Q_3+Q_4+\tfrac12Q_3^2+O\big((1+|w|)^9N^{-3/2}\big).
+\]
+We integrate against $\e^{\beta w-gw^2}$, keeping the linear term exactly: $\int_\R\e^{\beta w-gw^2}\dif w=\sqrt{\pi/g}\,\e^{\beta^2/(4g)}$, and the normalised density is Gaussian with mean $\beta/(2g)$ and variance $1/(2g)$. Its mass outside the window, even with a polynomial weight of degree at most $9$, is $O(\e^{-N^{1/10}/4})$, so the integrals may be extended to $\R$. Its moments satisfy $\E w^3=O(|\beta|)$, $\E w^4=\frac3{4g^2}+O(|\beta|)$, $\E w^6=\frac{15}{8g^3}+O(|\beta|)$ and $\E(1+|w|)^9=O(1)$. As $\dif x=N^{-1/2}\dif w$, $I_0=(2\pi)^{-1/2}\int\e^\varphi\dif w$, and $|\beta|/\sqrt N=|\Sp _1|/N$, we obtain
+\begin{equation}\label{eq:coef-laplace}
+ \log I_0=\Sp _0-\tfrac12\log2-\tfrac12\log g+\frac{\Sp _1^2}{4gN}+\frac1N\Big[\frac{15}{16}\Big(\frac{\Sp _3}{6N}\Big)^2+\frac34\cdot\frac{\Sp _4}{24N}\Big]\Big(1+O\Big(\frac1j\Big)\Big)+O\Big(\frac{|\Sp _1|}N\Big)+O(N^{-3/2}).
+\end{equation}
+
+\emph{Values.} Since $1+\Sp _2/N=O(1/j)$ by Lemma~\ref{st:XVI.1}, $-\frac12\log g=\frac14\big(1+\frac{\Sp _2}N\big)+O(j^{-2})=\frac{c_a}{4N}+O(\Dev+j^{-2})$ by \eqref{eq:s40}; and $\frac{c_a}4=E_0\big(\frac{c_aw^2}2\big)$, as $E_0w^2=\frac12$. By (iii), $\frac{\Sp _1^2}{4gN}$ and $\frac{|\Sp _1|}N$ are $O(\Dev+j^{-2})$. By \eqref{eq:s40}, $\frac{\Sp _3}{6N}=\frac1{3\sqrt a}+O(\frac1j)$ and $\frac{\Sp _4}{24N}=-\frac1{4a}+O(\frac1j)$; with $E_0w^4=\frac34$ and $E_0w^6=\frac{15}8$, the bracket in \eqref{eq:coef-laplace} equals $E_0\big(-\frac{6w^4}{24a}+\frac12(\frac{2w^3}{6\sqrt a})^2\big)+O(\frac1j)$, that is,
+\[
+ \frac{15}{16}\cdot\frac1{9a}+\frac34\Big(-\frac1{4a}\Big)=\frac5{48a}-\frac3{16a}.
+\]
+Inserting $\Sp _0=\frac14+\frac{A_0+A_1/a}N+O(\Dev+j^{-2})$ and $\log\frac{2I_0}c=\log I_0+\frac12\log2-\frac14$ gives \eqref{eq:s44}; the errors $O(\frac1{jN})$, $O(\frac1{N^2})$ and $O(N^{-3/2})$ are $O(j^{-3/2})$ as $j\le N$. With \eqref{eq:s40a} the bracket is
+\[
+ -\frac14+\frac1a\Big(\frac23-\frac12+\frac5{48}-\frac3{16}\Big)=-\frac14+\frac1a\cdot\frac{32-24+5-9}{48}=-\frac14+\frac1{12a}=u(a),
+\]
+which is \eqref{eq:s43}.
+\end{proof}
+
+The proof uses only the deterministic bound $\Dev\le C_6N/j$. The quantity $\Dev$ itself is not bounded deterministically: for a disjoint union of cliques of size $j+1$ the count of a cycle is of order $N/j$. This is why two cases are needed.
+
+\begin{proposition}\label{st:XVI.3}
+Let $C'>0$ be fixed. For every $j$-regular $G$ and every real $0\le s\le Nj^{-60\rho}$,
+\[
+ \sqrt{\frac N{2\pi}}\int_{-c_0}^{c_0}\e^{\varphi(x)+C's(j^{-1}+\sqrt a|x|+x^2)}\dif x\le I_0\exp\big(O(sj^{-12\rho})+O(N^{-5})\big),
+\]
+the constants in the $O(\cdot)$ depending on $\Delta$, $\rho$ and $C'$. Moreover $I_0\ge(2\pi)^{-1/2}\e^{\varphi(0)-3/2}\ge\exp\big(-O(N/j+1)\big)$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is (iv) in the proof of Proposition~\ref{st:XVI.2}, with $\varphi(0)=\Sp _0\ge-C_4N/j$ (Lemma~\ref{st:XVI.1}). On $|x|\le j^{-12\rho}$ the added exponent is at most $C's(j^{-1}+\sqrt\Delta j^{-12\rho}+j^{-24\rho})=O(sj^{-12\rho})$, and the integrand of $I_0$ is positive; this part is at most $I_0\e^{O(sj^{-12\rho})}$. On $j^{-12\rho}<|x|\le c_0$, for $N\ge N_0$: $C'sx^2\le Nx^2/8$ since $s\le Nj^{-60\rho}$; $C's\sqrt a|x|\le C'\sqrt\Delta Nj^{-60\rho}|x|\le Nx^2/8$ since $|x|\ge j^{-12\rho}$; $|\varphi'(0)x|=|\Sp _1x|\le C_4N|x|/j\le Nx^2/8$; and $C's/j\le C'Nj^{-1-60\rho}$. Since $\varphi''\le-N$, $\varphi(x)\le\varphi(0)+\varphi'(0)x-Nx^2/2$, so the exponent is at most
+\[
+ \varphi(0)-\frac{Nx^2}8+C'Nj^{-1-60\rho}\le\varphi(0)-\frac{Nj^{-24\rho}}{16}.
+\]
+This part of the integral is at most $2c_0\sqrt N\e^{\varphi(0)-Nj^{-24\rho}/16}\le CN^{1/2}\e^{-N^{1-24\rho}/16}I_0\le N^{-5}I_0$ by the lower bound, as $Nj^{-24\rho}\ge N^{1-24\rho}$.
+\end{proof}
+
+\begin{remark}[An independent check of the constants]\label{rem:coef-KN}
+For $G=K_N$, so that $j=D=N-1$, the values \eqref{eq:s40a} and \eqref{eq:s43} can be recovered without forms. This is a consistency check and is not used in the proof. For $K_N$ we have $\pi=1$ and $T_F=t_F$ for every pattern, so $\Dev=0$. Both $\prod_{u<v}(1+\xi_u\xi_v/j)=\exp\big(\sum_{k\ge1}(-1)^{k+1}\frac{p_k^2-p_{2k}}{2kj^k}\big)$ and $\e^{-p_1^2/(2N)}$ are functions of the power sums $p_k=\sum_v\xi_v^k$. Under $\Lm_x^{\otimes N}$ write $p_k=Nm_k(x)+Y_k$, where $Y_k$ is a sum of $N$ independent centred terms. In the exponent the terms with $k\ge4$ are $O(N^{-2})$, and $Y_1,Y_2$ enter through $a_1Y_1+a_2Y_2+\frac{Y_1^2}{2Nj}-\frac{Y_2^2}{4j^2}$, with $a_1=m_1(x)/j$ and $a_2=-(1+Nm_2(x)/j)/(2j)$. Expanding the logarithm of the expectation in cumulants, formally in powers of $1/N$, only the deterministic part and the cumulants of order at most $2$ of $Y_1,Y_2$ contribute at relative order $1/N$. Expanding $\Sp (x)=N\log\psi(x)+\log\Lm_x^{\otimes N}[\cdots]$ to order $x^4$, with $m_2,m_3,m_4$ kept as symbols, one finds
+\begin{gather*}
+ \Sp _0=-\frac{m_2}2-\frac{m_2^2}4+\frac1N\Big[\frac{(1+m_2)^2(m_4-m_2^2)}8-\frac{m_2^2}4+\frac{m_3^2}6\Big],\\
+ \frac{\Sp _2}N=m_2+\frac{m_2^3+3m_2^2-m_2m_4-m_4-m_3^2}{2N},
+\end{gather*}
+up to $O(N^{-2})$. These are exactly the polynomials given by the forms at $j=N-1$ (Propositions~\ref{st:XIX.3} and~\ref{st:XIX.4}). The term $m_3^2/6$ of the four surplus-$2$ forms appears here as $N^2m_3^2/(6j^3)$, from the term $k=3$; the term $(1+m_2)^2(m_4-m_2^2)/8$ appears as $\frac N2a_2^2\Var_{\Lm}(\xi^2)$, the square of the linear coefficient of $p_2$. With $m_2=-j/(j-1)$, $m_3^2=4/a$ and $m_4=3-6/a$ this gives $\Sp _0=\frac14+\frac1N\big(-\frac14+\frac2{3a}\big)$, $\Sp _1=O(1/N)$, $\frac{\Sp _2}N=-1-\frac2{aN}$, $\frac{\Sp _3}N\to\frac2{\sqrt a}$, $\frac{\Sp _4}N\to-\frac6a$, and the computation of Proposition~\ref{st:XVI.2} then gives $\log\frac{2I_0}c=\frac{u(a)}N$. Two limitations: the expansion is formal ($\Lm_x$ is a complex measure, and the remainders are not controlled); and at $j=D$ the terms in $1/j$ and in $1/N$ cannot be told apart. So this checks the sums of the constants, not their independence of $j$, which is the content of Propositions~\ref{st:XIX.3}, \ref{st:XIX.4} and Remark~\ref{rem:coef-indep}.
+\end{remark}

@@ -1,0 +1,230 @@
+\section{The four ingredients and the proof of Theorem~\ref{thm:main}}\label{sec:reduction}
+
+This section fixes the notation, states the four results on which the proof rests, and deduces Theorem~\ref{thm:main} from them; Section~\ref{ss:large} adapts the argument to Theorem~\ref{thm:large}. The four results are proved in Sections~\ref{sec:small}--\ref{sec:local-proof}.
+
+\subsection{Notation}\label{ss:notation}
+Throughout, $\Delta\ge1$ is fixed, $N\to\infty$, $D=N-1$ and $b=\lfloor N^{1/200}\rfloor$. A $j$-regular simple graph on $[N]$ exists if and only if $0\le j\le D$ and $Nj$ is even (circulant graphs, with the diameters added when $j$ is odd); for such $j$, $\mu_j$ is the uniform law on these graphs and $\Nr_j$ their number. For a graph $G$, $Z_a(G)$ is the number of $a$-factors of $G$; if $G$ is $j$-regular, then $Z_a(G)=Z_{j-a}(G)$. We put
+\begin{equation}\label{eq:Bja}
+ B(j,a)=c\,\frac{W(j)}{W(a)W(j-a)}=c\binom ja^{N}\Bigl[\Bigl(\frac aj\Bigr)^{a}\Bigl(1-\frac aj\Bigr)^{j-a}\Bigr]^{N/2},\qquad X_{j,a}(G)=\frac{Z_a(G)}{B(j,a)\,\e^{u(a)/N}},
+\end{equation}
+with $W$, $c$, $u$ as in~\eqref{eq:Phi}. Expectations under $\mu_j$ are written $\E_{\mu_j}$.
+
+Fix an admissible list $\dd=(d_1,\dots,d_r)$, the \emph{colours} being the elements of $[r]$. For $E\subset[r]$ put $s_E=\sum_{i\in E}d_i$ and
+\[
+ \Phi_{s_E}(E)=c^{\,|E|-1}\,\frac{W(s_E)}{\prod_{i\in E}W(d_i)},
+\]
+so that $\Phi(\dd)=\Phi_D([r])$. For an $s_E$-regular graph $H$, let $T_E(H)$ be the number of lists $(H_i)_{i\in E}$ of edge-disjoint spanning subgraphs of $H$ with union $H$ and $H_i$ $d_i$-regular, and $f_E(H)=T_E(H)/\Phi_{s_E}(E)$. For a factorization $(G_1,\dots,G_r)$ and $J\subset[r]$ we write $G_J=\bigcup_{i\in J}G_i$; it is $s_J$-regular.
+
+\begin{lemma}[telescoping]\label{lem:telescope}
+Let $E\subset J\subset[r]$ and let $J\setminus E=\{i_1,\dots,i_m\}$. Put $j_0=s_J$ and $j_t=j_{t-1}-d_{i_t}$, so that $j_m=s_E$. Then
+\[
+ \prod_{t=1}^mB(j_{t-1},d_{i_t})\cdot\Phi_{s_E}(E)=\Phi_{s_J}(J),\qquad B(D,s_J)\,\Phi_{s_J}(J)\,\Phi_{D-s_J}([r]\setminus J)=\Phi(\dd).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $B(j_{t-1},d_{i_t})=cW(j_{t-1})/(W(d_{i_t})W(j_t))$, the product telescopes to
+\[
+ \prod_{t=1}^mB(j_{t-1},d_{i_t})=\frac{c^mW(s_J)}{W(s_E)\prod_{t}W(d_{i_t})},
+\]
+and multiplying by $\Phi_{s_E}(E)$ gives $c^{m+|E|-1}W(s_J)/\prod_{i\in J}W(d_i)=\Phi_{s_J}(J)$. For the second identity the powers of $c$ add up to $1+(|J|-1)+(r-|J|-1)=r-1$, and the factors $W(s_J)$, $W(D-s_J)$ cancel.
+\end{proof}
+
+\subsection{The four ingredients}\label{ss:ingredients}
+The constants $0<\epsilon<\omega<\frac14$ of the next theorem are absolute; they are fixed in Section~\ref{sec:local-setup}. Write $\lambda=\lambda(j)=j^{1+\epsilon}$.
+
+\begin{theorem}[local estimate]\label{thm:local}
+There are $C$ and $N_0$, depending only on $\Delta$, such that for $N\ge N_0$, all $b\le j\le D$ and all $1\le a\le\Delta$ with $Nj$ and $Na$ even, the variable $X=X_{j,a}$ satisfies
+\begin{equation}\label{eq:s2}
+ \E_{\mu_j}|X-1|\le C\,j^{-1-\omega},\qquad \E_{\mu_j}X^{\lambda}\le1+C\lambda\,j^{-1-\omega}.
+\end{equation}
+In particular $\frac1\lambda\log\E_{\mu_j}X^\lambda\le Cj^{-1-\omega}$.
+\end{theorem}
+
+For $N$ large, $a\le\Delta\le j/2$ in this range. Theorem~\ref{thm:local} is proved in Section~\ref{ss:proof-local}, after the preparations of Sections~\ref{sec:local-setup}--\ref{sec:coefficients}.
+
+\begin{proposition}[number of regular graphs]\label{prop:regular}
+Uniformly for $1\le s\le D-1$ with $Ns$ even, $\Nr_s=(1+o(1))\,B(D,s)$.
+\end{proposition}
+
+\begin{proposition}[lists of small total degree]\label{prop:smalllists}
+Uniformly over $s\le N^{1/10}$ and lists $(a_1,\dots,a_m)$ of positive integers with $a_1+\dots+a_m=s$ and every $Na_i$ even, the number of lists of edge-disjoint spanning subgraphs of $K_N$ of degrees $a_1,\dots,a_m$ is
+\[
+ \sum_HT(H)=(1+o(1))\,B(D,s)\,c^{\,m-1}\frac{W(s)}{\prod_iW(a_i)},
+\]
+the sum being over the $s$-regular graphs $H$ on $[N]$ and $T(H)$ being the number of ordered partitions of $E(H)$ into factors of degrees $a_1,\dots,a_m$.
+\end{proposition}
+
+For a set $E$ of colours with $s_E\le4b$ this says that the number of lists of edge-disjoint factors of the colours of $E$ is $(1+o(1))B(D,s_E)\Phi_{s_E}(E)$, and that $\E_{\mu_{s_E}}f_E=1+o(1)$ (by Proposition~\ref{prop:regular}).
+
+\begin{proposition}[blocks of one degree]\label{prop:blocks}
+Call a \emph{block} a set of $k$ colours of a common degree $\sigma$, of total degree $s=k\sigma$.
+\begin{enumerate}
+\item Uniformly for blocks with $b\le s\le4b$: $\E_{\mu_s}f^2=1+o(1)$ and $\E_{\mu_s}|f-1|=o(1)$, where $f=f_E$ for the block $E$.
+\item Let $E_1,E_2$ be disjoint blocks with $s_{E_1},s_{E_2}\ge b$ and $s_{E_1}+s_{E_2}\le4b$, and let $\Qlaw$ be the uniform law on lists of edge-disjoint factors of the colours of $E_1\cup E_2$ in $K_N$. Then $\E_\Qlaw\bigl(f_{E_1}(G_{E_1})f_{E_2}(G_{E_2})\bigr)=1+o(1)$, uniformly.
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{prop:smalllists} and Proposition~\ref{prop:regular} are proved in Section~\ref{sec:small} (the latter uses Theorem~\ref{thm:local} with $a=2$), and Proposition~\ref{prop:blocks} in Section~\ref{sec:blocks}, where more precise statements are given.
+
+\subsection{Choice of the blocks}\label{ss:choice}
+For $\sigma\le\Delta$ let $n_\sigma$ be the number of colours of degree $\sigma$, and let $s^*$ maximise $\sigma n_\sigma$. Since $\sum_\sigma\sigma n_\sigma=D$ and at most $\Delta$ values of $\sigma$ occur, $s^*n_{s^*}\ge D/\Delta$, so $n_{s^*}\ge D/\Delta^2$. Put $k=\lceil b/s^*\rceil$ and $\beta=ks^*\in[b,b+\Delta)$. For $N$ large, $3k\le3b+3\le n_{s^*}$, $2\beta\le4b$ and $D-4b>b$. From now on a \emph{block} is a set of $k$ colours of degree $s^*$; its total degree is $\beta$, and $N\beta$ is even. Let
+\[
+ \mathcal I=\bigl\{I\subset[r]:\ I\text{ and }[r]\setminus I\text{ each contain at least }k\text{ colours of degree }s^*\bigr\}.
+\]
+For $I\in\mathcal I$ we have $b\le\beta\le s_I\le D-\beta$.
+
+The following facts are used repeatedly. Below, a \emph{removal sequence} from $J$ to $E$ ($E\subset J$, both in $\mathcal I$ or $E$ a block) means that the colours of $J\setminus E$ are removed one at a time from $G_J$, in a fixed order; the current unions are $G_{J'}$ with $E\subset J'\subset J$, of degrees $j=s_{J'}$, and a step removes a colour of degree $d$ from a graph of degree $j$.
+\begin{enumerate}
+\item[(F1)] In a removal sequence the current degrees $j$ are pairwise distinct, and in all sequences used below they satisfy $j\ge b$ and $D-j\ge b$; hence
+\begin{equation}\label{eq:s4}
+ \sum_j j^{-1-\omega}+\sum_jj^{-1-\epsilon}\le 2\sum_{j\ge b}j^{-1-\epsilon}=O(b^{-\epsilon})=o(1),
+\end{equation}
+and the same holds for the degrees $D-j$. At each step $j-d\ge\beta>\Delta\ge d$, so the demand $a=\min(d,j-d)$ equals $d\le\Delta$, and Theorem~\ref{thm:local} applies to $X_{j,d}$ and to $X_{D-j+d,d}$.
+\item[(F2)] The colours of at most three blocks carry $\frac1N\sum|u(d_i)|\le 3k/(4N)=o(1)$. Write $R_0=\Phi(\dd)\exp\bigl(\frac1N\sum_{i=1}^ru(d_i)\bigr)$.
+\end{enumerate}
+
+\subsection{The lower bound}\label{ss:lower}
+
+\begin{proposition}\label{st:XII.1}
+$R(\dd)\ge(1-o(1))R_0$.
+\end{proposition}
+
+\begin{proof}
+Fix two disjoint blocks $E_1$, $E_2$ and order the colours of $[r]\setminus(E_1\cup E_2)$ as $i_1,\dots,i_m$. Consider the following random process.
+\begin{enumerate}
+\item[(0)] Choose a uniformly random list of edge-disjoint factors of the colours of $E_1$ in $K_N$. By Proposition~\ref{prop:smalllists}, the number of such lists is $n_0=(1+o(1))B(D,\beta)\Phi_\beta(E_1)$. Let $G_0=K_N\setminus G_{E_1}$; it is $j_0$-regular, $j_0=D-\beta$.
+\item[(1)] For $t=1,\dots,m$, choose a uniformly random $d_{i_t}$-factor $F_t$ of $G_{t-1}$ and put $G_t=G_{t-1}\setminus F_t$, of degree $j_t=j_{t-1}-d_{i_t}$. If $Z_{d_{i_t}}(G_{t-1})=0$ the process fails.
+\item[(2)] The final graph $G_m$ is $\beta$-regular.
+\end{enumerate}
+Let $Y=n_0\prod_{t=1}^mZ_{d_{i_t}}(G_{t-1})\cdot T_{E_2}(G_m)$, and $Y=0$ on failure. Each trajectory has probability $1/(n_0\prod_tZ_{d_{i_t}}(G_{t-1}))$, so $\E Y$ is the number of trajectories weighted by $T_{E_2}(G_m)$, that is, $\E Y=R(\dd)$.
+
+\emph{Typical value of $Y$.} Write $X_t=X_{j_{t-1},d_{i_t}}(G_{t-1})$. By Lemma~\ref{lem:telescope} (with $J=[r]\setminus E_1$, $E=E_2$, then the second identity) and (F2),
+\[
+ \frac Y{R_0}=(1+o(1))\prod_{t=1}^mX_t\cdot f_{E_2}(G_m),
+\]
+the factor $1+o(1)$ being deterministic.
+
+\emph{Coupling.} Let $\nu^{(t)}$ be the uniform law on pairs $(G,F)$, $G$ a $j_{t-1}$-regular graph and $F$ a $d_{i_t}$-factor of $G$. Its marginal in $G$ has density $X/\E_{\mu_{j_{t-1}}}X$ with respect to $\mu_{j_{t-1}}$, where $X=X_{j_{t-1},d_{i_t}}$; since $\frac12\E|X/m-1|\le\E|X-1|/m$ and $m=\E X\ge1-\E|X-1|$, its total variation distance to $\mu_{j_{t-1}}$ is at most $\E|X-1|/(1-\E|X-1|)=O(j_{t-1}^{-1-\omega})$ by Theorem~\ref{thm:local}. The pairs $(G,F)$ are in bijection with the pairs $(G\setminus F,F)$ where $F$ is a $d_{i_t}$-factor of the complement of $G\setminus F$, which is $(D-j_t)$-regular. Hence the marginal of $G\setminus F$ has density proportional to $Z_{d_{i_t}}(K_N\setminus(G\setminus F))$ with respect to $\mu_{j_t}$; as the complement of a $\mu_{j_t}$-graph has law $\mu_{D-j_t}$, Theorem~\ref{thm:local} at degree $D-j_t\ge b$ with demand $d_{i_t}$ bounds its distance to $\mu_{j_t}$ by $O((D-j_t)^{-1-\omega})$. Finally the law of $G_{E_1}$ has density $f_{E_1}/\E_{\mu_\beta}f_{E_1}$ with respect to $\mu_\beta$; by Proposition~\ref{prop:blocks}(1), the law of $G_0$ (its complement) is at distance $\frac12\E_{\mu_\beta}|f_{E_1}/\E f_{E_1}-1|=o(1)$ from $\mu_{j_0}$.
+
+We now build, on one probability space, the process and reference graphs $R_t\sim\mu_{j_t}$, $0\le t\le m$. Couple $R_0$ maximally with $G_0$ (Lemma~\ref{st:XX.7}). For $t=1,\dots,m$: given everything so far, take $\hat G$ with the $G$-marginal of $\nu^{(t)}$, maximally coupled with $R_{t-1}$; take $F$ uniform among the $d_{i_t}$-factors of $\hat G$, with fresh randomness, so that $(\hat G,F)\sim\nu^{(t)}$; and take $R_t\sim\mu_{j_t}$ maximally coupled with $\hat G\setminus F$. If $G_{t-1}=R_{t-1}=\hat G$, the process uses $F_t=F$; this respects the law of the process, since conditionally on the past $F$ is uniform among the $d_{i_t}$-factors of $G_{t-1}$. After the first disagreement the process continues independently. By the distances above and (F1), the probability of a disagreement at some step is at most $o(1)+\sum_tO(j_{t-1}^{-1-\omega}+(D-j_t)^{-1-\omega})=o(1)$.
+
+On the event of agreement, $G_{t-1}=R_{t-1}$ for all $t$ and $G_m=R_m\sim\mu_\beta$. Since $\E\sum_t|X_{j_{t-1},d_{i_t}}(R_{t-1})-1|=\sum_t\E_{\mu_{j_{t-1}}}|X-1|=o(1)$ by Theorem~\ref{thm:local} and (F1), and $\E_{\mu_\beta}|f_{E_2}-1|=o(1)$ by Proposition~\ref{prop:blocks}(1), we get $\sum_t|X_t-1|\to0$ and $f_{E_2}(G_m)\to1$ in probability. If $\sum_t|x_t-1|\le\delta\le\frac12$ then $|\log\prod_tx_t|\le2\delta$; hence $Y/R_0\to1$ in probability, and $R(\dd)/R_0=\E[Y/R_0]\ge\E\min(Y/R_0,1)\to1$.
+\end{proof}
+
+In particular $R(\dd)>0$. Let $\U$ be the uniform law on factorizations of type $\dd$, and put
+\[
+ v=\log\frac{R(\dd)}{R_0}\ \ (\ge-o(1)),\qquad D_I=\KL\bigl(\mathcal L_\U(G_I)\,\Vert\,\mu_{s_I}\bigr),\qquad M=\max_{I\in\mathcal I}D_I .
+\]
+Since complementation maps $\mu_{s}$ to $\mu_{D-s}$ and $G_I$ to $G_{[r]\setminus I}$, $D_I=D_{[r]\setminus I}$.
+
+\subsection{The upper bound}\label{ss:upper}
+
+\begin{lemma}\label{st:XII.2}
+Let $P\ll Q$ be probability laws on a finite set and $g\ge0$ with $g>0$ $P$-almost surely. Then $\E_P\log g\le\KL(P\Vert Q)+\log\E_Qg$. Consequently, if $J\in\mathcal I$ has degree $j=s_J$ and $1\le d\le\Delta$ is the degree of a colour of $J$, then
+\begin{equation}\label{eq:s6}
+ \E_\U\log X_{j,d}(G_J)\le\frac{D_J}{\lambda(j)}+Cj^{-1-\omega}\le\frac{M}{\lambda(j)}+Cj^{-1-\omega}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Jensen's inequality under $P$, $\E_P\log(g\,\dif Q/\dif P)\le\log\E_P(g\,\dif Q/\dif P)\le\log\E_Qg$, which is the first claim. Apply it with $P=\mathcal L_\U(G_J)$, $Q=\mu_j$ and $g=X_{j,d}^\lambda$ (positive under $\U$, since $G_J$ contains a $d$-factor), and use Theorem~\ref{thm:local}: $\lambda\E_\U\log X\le D_J+\log(1+C\lambda j^{-1-\omega})$. Theorem~\ref{thm:local} applies because $b\le\beta\le j\le D$ and $d\le\Delta$ (for $N$ large, $d\le j/2$, so the demand is $d$).
+\end{proof}
+
+\begin{proposition}\label{st:XII.3}
+For $I\in\mathcal I$ and blocks $E_1\subset I$, $E_2\subset[r]\setminus I$,
+\begin{equation}\label{eq:s7}
+ v+D_I\le\E_\U\bigl(\log f_{E_1}(G_{E_1})+\log f_{E_2}(G_{E_2})\bigr)+o(1)(1+M),
+\end{equation}
+uniformly in the list, $I$, $E_1$ and $E_2$.
+\end{proposition}
+
+\begin{proof}
+We use the chain rule for the entropy $\Ent(\U)=\log R(\dd)$, revealing in this order: $G_I$; the colours of $I\setminus E_1$ one at a time (current unions $G_J$ with $E_1\subset J\subset I$); the list of factors of $E_1$ inside $G_{E_1}$; then, inside $G_{[r]\setminus I}=K_N\setminus G_I$, the colours of $([r]\setminus I)\setminus E_2$ one at a time (current unions $G_{J'}$, $E_2\subset J'\subset[r]\setminus I$); and the list of factors of $E_2$ inside $G_{E_2}$. All the current unions belong to $\mathcal I$: $J\supset E_1$ and $[r]\setminus J\supset E_2$, and symmetrically for $J'$.
+
+First, $\Ent(G_I)=\log\Nr_{s_I}-D_I$, since $\mu_{s_I}$ is uniform. Next, a conditional entropy is at most the expected logarithm of the number of possible values. Revealing a colour of degree $d$ inside a current union $G_J$ of degree $j$ has at most $Z_d(G_J)$ possible values, and $\log Z_d=\log B(j,d)+u(d)/N+\log X_{j,d}$. Revealing the list of $E_1$ inside $G_{E_1}$ has $T_{E_1}(G_{E_1})=\Phi_\beta(E_1)f_{E_1}(G_{E_1})$ possible values; similarly for $E_2$. Adding up, using Lemma~\ref{lem:telescope} on each side and then its second identity, Proposition~\ref{prop:regular} ($b\le s_I\le D-b$), (F2), and Lemma~\ref{st:XII.2} with (F1) for the terms $\E_\U\log X$ (whose sum is at most $M\sum_jj^{-1-\epsilon}+C\sum_jj^{-1-\omega}=o(1)M+o(1)$), we obtain
+\[
+ \log R(\dd)\le\log R_0-D_I+\E_\U\bigl(\log f_{E_1}+\log f_{E_2}\bigr)+o(1)(1+M). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{st:XII.4}
+For two disjoint blocks $E_1,E_2$,
+\begin{equation}\label{eq:s8}
+ \E_\U\bigl(\log f_{E_1}(G_{E_1})+\log f_{E_2}(G_{E_2})\bigr)\le\frac M2+o(1)(1+M).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $E_3$ be a third block, disjoint from $E_1\cup E_2$ (possible since $n_{s^*}\ge3k$). Let $\mathcal L$ be the list of factors of the colours of $E_1\cup E_2$ under $\U$, $\Qlaw$ the uniform law on all lists of edge-disjoint factors of these colours in $K_N$, and $K=\KL(\mathcal L_\U(\mathcal L)\,\Vert\,\Qlaw)$. Reveal $\mathcal L$, then the colours of $[r]\setminus(E_1\cup E_2\cup E_3)$ one at a time inside $K_N\setminus G_{E_1\cup E_2}$, and finally the list of $E_3$ inside $G_{E_3}$. The current unions $G_J$ satisfy $J\supset E_3$ and $[r]\setminus J\supset E_1\cup E_2$, so $J\in\mathcal I$, and their degrees go from $D-2\beta$ down to $\beta$. The entropy of $\mathcal L$ is $\log(\#\text{lists})-K$, and $\#\text{lists}=(1+o(1))B(D,2\beta)\Phi_{2\beta}(E_1\cup E_2)$ by Proposition~\ref{prop:smalllists} ($2\beta\le4b$). As in the proof of Proposition~\ref{st:XII.3},
+\[
+ v+K\le\E_\U\log f_{E_3}(G_{E_3})+o(1)(1+M).
+\]
+Now $E_3\in\mathcal I$ (its complement contains $E_1$), and by Lemma~\ref{st:XII.2} with $g=f_{E_3}^2$ and Proposition~\ref{prop:blocks}(1),
+\[
+ \E_\U\log f_{E_3}=\tfrac12\E_\U\log f_{E_3}^2\le\tfrac12\bigl(D_{E_3}+\log\E_{\mu_\beta}f_{E_3}^2\bigr)\le\tfrac M2+o(1).
+\]
+Finally, by Lemma~\ref{st:XII.2} with $P=\mathcal L_\U(\mathcal L)$, $Q=\Qlaw$ and $g=f_{E_1}f_{E_2}$ (a function of $\mathcal L$), and Proposition~\ref{prop:blocks}(2),
+\[
+ \E_\U\bigl(\log f_{E_1}+\log f_{E_2}\bigr)\le K+\log\E_\Qlaw(f_{E_1}f_{E_2})=K+o(1)\le\frac M2-v+o(1)(1+M),
+\]
+and $-v\le o(1)$ by Proposition~\ref{st:XII.1}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $I\in\mathcal I$ attain the maximum $M$ (the family $\mathcal I$ is finite and nonempty), and choose blocks $E_1\subset I$ and $E_2\subset[r]\setminus I$, which exist by the definition of $\mathcal I$. Propositions~\ref{st:XII.3} and~\ref{st:XII.4} give $v+M\le\frac M2+o(1)(1+M)$, that is, $\frac M2(1-o(1))\le-v+o(1)\le o(1)$. Hence $M=o(1)$, then $v\le o(1)$; with Proposition~\ref{st:XII.1}, $v=o(1)$, which is~\eqref{eq:s1}. All error terms depend only on $\Delta$ and $N$, not on the list, nor on $I$, $E_1$, $E_2$, $E_3$.
+\end{proof}
+
+\begin{remark}
+The maximum is taken over $\mathcal I$ only, because the block estimate is used for blocks of a single degree, and an arbitrary set of colours need not contain one on each side; all the current unions used above stay in $\mathcal I$. The proof also shows that for every $I\in\mathcal I$ the law of $G_I$ under $\U$ is at relative entropy $o(1)$ from $\mu_{s_I}$.
+\end{remark}
+
+\subsection{One or two factors of large degree: proof of Theorem~\ref{thm:large}}\label{ss:large}
+
+If no degree exceeds $\Delta$, this is Theorem~\ref{thm:main}. Otherwise the colours of degree larger than $\Delta$, one or two of them, are called \emph{large}; their degrees are at least $N^{1/200}$, hence at least $b$. The other colours are \emph{small}, and $s$ denotes their total degree. As $|u|\le\frac14$, the large colours contribute $O(1/N)$ to the term $\frac1N\sum_iu(d_i)$ of \eqref{eq:s1}.
+
+\emph{One large colour.} Since $R(\dd)$ and $\Phi(\dd)$ do not depend on the order of the list, we may assume that $d_1,\dots,d_{r-1}\le\Delta$ and $d_r\ge N^{1/200}$, so that $d_r\ge b$, colour $r$ being the large colour, and $s=D-d_r$. The proof is that of Theorem~\ref{thm:main}, with the large colour in the place of the block $E_1$: it is kept until the end, its factor is the graph left over, and it costs nothing, because $T_{\{r\}}=1=\Phi_{d_r}(\{r\})$. For this reason a single block suffices, and Proposition~\ref{prop:blocks}(2) is not used.
+
+\emph{Few small colours.} Let $s\le N^{1/10}$. If $r=1$, then $R(\dd)=\Phi(\dd)=1$. Otherwise a factorization of type $\dd$ is the same as a list of edge-disjoint factors of degrees $d_1,\dots,d_{r-1}$ in $K_N$, the large factor being the complement of their union. By Proposition~\ref{prop:smalllists}, and since $B(D,s)=cW(D)/(W(s)W(d_r))$,
+\[
+ R(\dd)=(1+o(1))\,B(D,s)\,c^{\,r-2}\frac{W(s)}{\prod_{i<r}W(d_i)}=(1+o(1))\,c^{\,r-1}\frac{W(D)}{\prod_{i\le r}W(d_i)}=(1+o(1))\,\Phi(\dd).
+\]
+As $r-1\le s\le N^{1/10}$, $\frac1N\sum_i|u(d_i)|\le r/(4N)=o(1)$, and \eqref{eq:s1} holds.
+
+\emph{Many small colours.} Let $s>N^{1/10}$. Define $n_\sigma$, $s^*$, $k$ and $\beta$ as in Section~\ref{ss:choice}, using the small colours only: $s^*$ maximises $\sigma n_\sigma$, so that $s^*n_{s^*}\ge s/\Delta$ and $n_{s^*}\ge N^{1/10}/\Delta^2\ge k$ for $N$ large. A \emph{block} is again a set of $k$ small colours of degree $s^*$, of total degree $\beta\in[b,b+\Delta)$. Let
+\[
+ \mathcal I_\star=\bigl\{I\subset[r]:\ r\in I\text{ and }[r]\setminus I\text{ contains a block}\bigr\},
+\]
+a finite nonempty family. For $I\in\mathcal I_\star$ we have $s_I\ge d_r\ge b$ and $D-s_I\ge\beta\ge b$. The removal sequences used below remove small colours only, and are of two kinds: from $G_J$ down to $G_{\{r\}}$, where $r\in J$; or from $G_{J'}$ down to $G_E$, where $E\subset J'$ is a block. In both, the current degrees are pairwise distinct; a colour of degree $d\le\Delta$ is removed from a graph of degree $j\ge\min(d_r,\beta)+d\ge b$, so Theorem~\ref{thm:local} applies to $X_{j,d}$, and \eqref{eq:s4} holds for these degrees $j$. Instead of (F2) we use: the colours of one block and the large colour carry $\frac1N\sum|u(d_i)|\le(k+1)/(4N)=o(1)$. As before, $R_0=\Phi(\dd)\exp\bigl(\frac1N\sum_iu(d_i)\bigr)$.
+
+\emph{Lower bound.} Fix a block $E_1$ and run the process of the proof of Proposition~\ref{st:XII.1} with $\{r\}$ in the place of $E_2$: step~(0) chooses a uniform list of edge-disjoint factors of the colours of $E_1$ in $K_N$; step~(1) removes the small colours outside $E_1$ one at a time from $G_0=K_N\setminus G_{E_1}$; the final graph $G_m$ is $d_r$-regular and is taken as the large factor. Put $Y=n_0\prod_{t=1}^mZ_{d_{i_t}}(G_{t-1})$, and $Y=0$ on failure; as before, $\E Y=R(\dd)$. Lemma~\ref{lem:telescope}, with $J=[r]\setminus E_1$ and $E=\{r\}$ and then its second identity, gives $Y/R_0=(1+o(1))\prod_tX_t$, deterministically. The current degrees satisfy $j_{t-1}\ge d_r+d_{i_t}\ge b$, and $D-j_t\ge\beta\ge b$, since the complement of $G_t$ contains $G_{E_1}$. So the coupling of the proof of Proposition~\ref{st:XII.1} applies word for word, the factor $f_{E_2}(G_m)$ being absent; only Proposition~\ref{prop:blocks}(1) for $E_1$ is used. Hence $Y/R_0\to1$ in probability, and $R(\dd)\ge(1-o(1))R_0$.
+
+\emph{Upper bound.} Define $\U$, $v$ and $D_I$ as before, and $M_\star=\max_{I\in\mathcal I_\star}D_I$. Since $D_J=D_{[r]\setminus J}$, we have $D_J\le M_\star$ whenever $J\in\mathcal I_\star$ or $[r]\setminus J\in\mathcal I_\star$; for such $J$, of degree $j=s_J$, and a small colour of $J$ of degree $d$, the bound~\eqref{eq:s6} holds with $M_\star$ in the place of $M$, with the same proof, because $j\ge\min(d_r,\beta)\ge b$.
+
+Let $I\in\mathcal I_\star$ and let $E_2\subset[r]\setminus I$ be a block. Apply the chain rule as in the proof of Proposition~\ref{st:XII.3}, with $\{r\}$ in the place of $E_1$: reveal $G_I$; then the small colours of $I$ one at a time, the current unions being $G_J$ with $\{r\}\subset J\subset I$, which are in $\mathcal I_\star$ since $[r]\setminus J\supset E_2$; the graph left over is $G_{\{r\}}$, which is then determined; then, inside $K_N\setminus G_I$, the colours of $([r]\setminus I)\setminus E_2$ one at a time, the current unions being $G_{J'}$ with $E_2\subset J'\subset[r]\setminus I$; here $[r]\setminus J'$ contains $r$ and its complement $J'$ contains the block $E_2$, so that $[r]\setminus J'\in\mathcal I_\star$; and finally the list of $E_2$ inside $G_{E_2}$. The accounting is that of Proposition~\ref{st:XII.3}: Lemma~\ref{lem:telescope} with $(J,E)=(I,\{r\})$ and $([r]\setminus I,E_2)$, its second identity, Proposition~\ref{prop:regular}, the bound on the terms $u$ above, and~\eqref{eq:s6} for the terms $\E_\U\log X$. It gives
+\[
+ v+D_I\le\E_\U\log f_{E_2}(G_{E_2})+o(1)(1+M_\star).
+\]
+By Lemma~\ref{st:XII.2} with $P=\mathcal L_\U(G_{E_2})$, $Q=\mu_\beta$ and $g=f_{E_2}^2$, and by Proposition~\ref{prop:blocks}(1),
+\[
+ \E_\U\log f_{E_2}(G_{E_2})\le\tfrac12\bigl(D_{E_2}+\log\E_{\mu_\beta}f_{E_2}^2\bigr)\le\tfrac12M_\star+o(1),
+\]
+because $D_{E_2}=D_{[r]\setminus E_2}$ and $[r]\setminus E_2\in\mathcal I_\star$. Taking for $I$ a set that attains $M_\star$, we get $v+M_\star\le\frac12M_\star+o(1)(1+M_\star)$. Hence $M_\star=o(1)$ and $v\le o(1)$; with the lower bound, $v=o(1)$, which is~\eqref{eq:s1}. All error terms depend only on $\Delta$ and $N$.
+
+\emph{Two large colours.} Let $L\ne P$ be the large colours, so that $d_L,d_P\ge b$. If $r=2$, then $R(\dd)=\Nr_{d_P}=(1+o(1))B(D,d_P)=(1+o(1))\Phi(\dd)$ by Proposition~\ref{prop:regular}, and \eqref{eq:s1} holds. Let $r\ge3$. Each large colour now takes the place of a block, and no block is needed. Let
+\[
+ \mathcal I_2=\{I\subset[r]:\ L\in I,\ P\notin I\},
+\]
+a finite nonempty family; $J\in\mathcal I_2$ if and only if $[r]\setminus J$ contains $P$ and not $L$, and for $I\in\mathcal I_2$ we have $s_I\ge d_L\ge b$ and $D-s_I\ge d_P\ge b$. The removal sequences used below remove small colours only: from $G_J$ down to $G_{\{L\}}$, where $J\in\mathcal I_2$, or from $G_{J'}$ down to $G_{\{P\}}$, where $[r]\setminus J'\in\mathcal I_2$. In both, the current degrees are pairwise distinct, and a colour of degree $d\le\Delta$ is removed from a graph of degree $j$ with $j\ge\min(d_L,d_P)+d\ge b$ and $D-j\ge\min(d_L,d_P)\ge b$; so Theorem~\ref{thm:local} applies to $X_{j,d}$ and to $X_{D-j+d,d}$, and \eqref{eq:s4} holds for these degrees.
+
+\emph{Lower bound.} Run the process of the proof of Proposition~\ref{st:XII.1} with $\{P\}$ in the place of $E_1$ and $\{L\}$ in the place of $E_2$: step~(0) chooses a uniform $d_P$-factor $F_P$ of $K_N$, among $n_0=\Nr_{d_P}=(1+o(1))B(D,D-d_P)$ (Proposition~\ref{prop:regular}, and $B(D,a)=B(D,D-a)$); step~(1) removes the small colours one at a time from $G_0=K_N\setminus F_P$; the final graph $G_m$ is $d_L$-regular and is taken as factor~$L$. Put $Y=n_0\prod_{t=1}^mZ_{d_{i_t}}(G_{t-1})$, and $Y=0$ on failure; as before, $\E Y=R(\dd)$. Lemma~\ref{lem:telescope}, with $J=[r]\setminus\{P\}$ and $E=\{L\}$ and then its second identity, gives $Y/R_0=(1+o(1))\prod_tX_t$, deterministically, since $\Phi_{d_L}(\{L\})=\Phi_{d_P}(\{P\})=1$. Now $G_0$ has exactly the law $\mu_{D-d_P}$, so the coupling of the proof of Proposition~\ref{st:XII.1} applies word for word, with no initial error and no factor $f_{E_2}(G_m)$; Propositions~\ref{prop:smalllists} and~\ref{prop:blocks} are not used. Hence $Y/R_0\to1$ in probability, and $R(\dd)\ge(1-o(1))R_0$.
+
+\emph{Upper bound.} Let $M_2=\max_{I\in\mathcal I_2}D_I$. As before, $D_J\le M_2$ whenever $J\in\mathcal I_2$ or $[r]\setminus J\in\mathcal I_2$, and for such $J$ and a small colour of $J$ of degree $d$, \eqref{eq:s6} holds with $M_2$ in the place of $M$, because $s_J\ge b$. Let $I\in\mathcal I_2$. Apply the chain rule, revealing: $G_I$; then the small colours of $I$ one at a time, the current unions being $G_J$ with $L\in J\subset I$, hence $J\in\mathcal I_2$; the graph left over, $G_{\{L\}}$, is then determined; then, inside $K_N\setminus G_I$, the small colours of $[r]\setminus I$ one at a time, the current unions being $G_{J'}$ with $P\in J'\subset[r]\setminus I$, hence $[r]\setminus J'\in\mathcal I_2$; the graph left over, $G_{\{P\}}$, is then determined. The accounting is that of Proposition~\ref{st:XII.3}, with Lemma~\ref{lem:telescope} for $(J,E)=(I,\{L\})$ and $([r]\setminus I,\{P\})$, its second identity, Proposition~\ref{prop:regular} ($b\le s_I\le D-b$), and~\eqref{eq:s6} for the terms $\E_\U\log X$; there is no term of a block. It gives
+\[
+ v+D_I\le o(1)(1+M_2).
+\]
+Taking for $I$ a set that attains $M_2$, we get $M_2(1-o(1))\le-v+o(1)\le o(1)$. Hence $M_2=o(1)$ and $v\le o(1)$; with the lower bound, $v=o(1)$. All error terms depend only on $\Delta$ and $N$.
+
+\begin{remark}
+The proof does not cover an exceptional degree $d$ with $\Delta<d<b$. The removal would then end at degrees below $b$, where Theorem~\ref{thm:local} is not available, and the colour of degree $d$ cannot be put into a block of a single degree. To close this gap it would be enough to have Proposition~\ref{prop:blocks} for blocks containing colours of two different degrees, or Theorem~\ref{thm:local} for demands $a$ up to $b$; we do not know whether either is necessary. Three or more degrees at least $N^{1/200}$ are out of reach of the method: for three factors, \eqref{eq:s1} amounts to $\E_{\mu_j}Z_a\sim B(j,a)$ with $a$ and $j-a$ both at least $N^{1/200}$, whatever the order of the factors (see the paragraph on three factors in Section~\ref{ss:HM}), and Theorem~\ref{thm:local} does not reach such demands.
+\end{remark}

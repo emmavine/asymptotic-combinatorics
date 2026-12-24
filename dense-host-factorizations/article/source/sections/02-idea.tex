@@ -1,0 +1,18 @@
+\section{The idea of the proof}\label{sec:idea}
+
+Build a one-factorization of the host $G$ by removing perfect matchings one at a time, $G=G_g\supset G_{g-1}\supset\cdots$, where $G_j$ is $j$-regular. The number of choices at degree $j$ is $Z(G_j)$. If $G_j$ behaved like a uniform $j$-factor of $G$, and if $Z$ were concentrated near a value $r_j$, then $\Col(G)$ would be close to $\prod_j r_j$.
+
+\emph{What the reference value is.} For a $j$-regular graph $H$ with a small spectral norm, $\log Z(H)$ is, up to $O(N^{-4})$, a constant plus a combination $\Lambda_H$ of finitely many counts of subgraphs with a cycle. In a \emph{typical} $j$-factor $F$ of $G$ these counts are those of a typical $j$-regular graph on $[N]$, corrected by the counts in $G$ itself:
+\[
+ \frac{\inj(C,F)}{j^{e(C)}}\approx\frac{\inj(C,G)}{g^{e(C)}}\Bigl(1-\iota(C)\Bigl(\frac1j-\frac1g\Bigr)\Bigr),
+\]
+where $\iota(C)$ is the number of pairs of adjacent edges. The correction coming from $G$ is, to the relevant precision, \emph{the same for all degrees $j$}: it equals $\gamma=\log(Z(G)/z_g)$. So $r_j=z_j\e^{\gamma}$, hence $\Col(G)\approx\prod_{b<j\le g}r_j\cdot P_b\approx P_g\,\e^{(g-1)\gamma}$. This is part (i).
+
+\emph{Making it rigorous.} Four ingredients are needed.
+\begin{enumerate}
+\item[(B)] \emph{Small blocks.} For $b=\lceil N^\kappa\rceil$, a uniform $b$-factor $F$ of $G$ has $\Col(F)/P_b\to1$ in mean square. The same holds for two disjoint blocks. We reduce this to $K_N$: the number of ordered $k$-tuples of disjoint matchings, of $k$-factors, and of pairs of one-factorizations of the same $k$-factor, are all changed by the \emph{same} factor when $K_N$ is replaced by a dense host (Section~\ref{sec:counting}). Each of the three is a Gaussian integral followed by the computation of the probability that a random configuration is simple.
+\item[(D)] \emph{Subgraph counts in a random $j$-factor.} The approximation displayed above holds with an error $o(1/j)$ and with exponentially small tails, for every $b\le j\le g$, even after exponential tilting (Section~\ref{sec:motifs}). This is proved by switching along alternating paths inside $G$, and is the main new work together with (B).
+\item[(M)] \emph{Mean deviation.} Under the uniform law on $j$-factors, $\E|Z/r_j-1|$ is summable over $j\ge b$ (Section~\ref{sec:deviation}). The concentration of $Z$ for uniform regular graphs on $[N]$, proved in \cite{OF} from $N^{1/200}$ on, supplies the reference values.
+\item[(E)] \emph{Entropy.} The lower bound follows from (B) and (M) along the random construction. For the upper bound, let $D_j$ be the relative entropy of the union of $j$ colours of a random one-factorization of $G$ from a uniform $j$-factor, and $\mathsf D=\max D_j$, $v=\log(\Col(G)/R_*)$, where $R_*$ is the predicted value. Writing $\log\Col(G)$, the entropy of a uniform one-factorization, in two orders of revelation gives two inequalities, roughly $v+\mathsf D\le\mathsf T$ and $v+\mathsf T\le\mathsf D/2$ up to $o(1+\mathsf D)$, where $\mathsf T$ is the relative entropy of the first two blocks. Together with $v\ge-o(1)$ they force $\mathsf D=o(1)$ and $v=o(1)$ (Section~\ref{sec:entropy}).
+\end{enumerate}
+Part (ii) is obtained by evaluating the Gaussian integral for $k=1$ to relative precision $o(1/N)$: the error matters because in (i) it is multiplied by $g$. Part (iii) is then a computation from (i), (ii) and the product $P_{N-1}$ evaluated in \cite{OF}.

@@ -1,0 +1,47 @@
+\section{The explicit formula: proof of part (iii)}\label{sec:explicit}
+
+\subsection{$Z(G)$ in terms of $\gamma_*$}
+We have $M_*=-R-(I-\Pi)/(N-1)$, and the two terms commute. Then $\tr M_*^3=-\tr R^3-3\tr R^2/(N-1)+o(1/N)$, the corrections for $l\ge4$ are $o(1/N)$ in total, and $\tr R^2=q$. Hence $\sum_{l\ge3}\tr M_*^l/(2l)=\mathcal T(1)-q/(2N)+o(1/N)$. Let
+\[
+ B(j)=c\,\frac{W(j)}{W(j-1)},
+\]
+with $W(0)=1$. By Stirling's formula, for $g\ge c_0N$,
+\[
+ \log B(g)=\log c+n\log g-n+\frac{1+q}4+\frac{(1+q)^2}{12N}+O(N^{-2}).
+\]
+Comparing with (ii), and using $\log\pmk=n\log N-n+\frac12\log2-\frac1{12N}+O(N^{-2})$, one finds
+\begin{equation}\label{eq:ZB}
+ Z(G)=B(g)\exp\Bigl(-\frac1{6N}+\gamma_*+o(1/N)\Bigr).
+\end{equation}
+
+\subsection{The dense reference values}
+\cite[Lemma~13.1]{OF} states: for $n\le j\le d$, with $p=j/d$ and $\kappa_j=(1-p)/p$, uniformly, $\log z_j=\log(\pmk p^n)+\frac{\kappa_j}4+\frac{5\kappa_j+\kappa_j^2}{12N}+o(N^{-1})$. We need it for $j\ge c_0N$; the proof is the same, and we give it.
+
+\begin{lemma}\label{lem:dense}
+The formula of \cite[Lemma~13.1]{OF} holds uniformly for $c_0N\le j\le d$.
+\end{lemma}
+\begin{proof}
+Write $\kappa'=d/j-1$ (bounded). By Proposition~\ref{prop:conc}(iii), $\log z_j=\log(\pmk p^n)+\E_j\Lambda_G+O(N^{-3})$; all expectations are under $\mu_j$, $B=B_G$. Let $\ell_k=[z^k]\log R_B(z)$. We claim that, up to order $L$,
+\begin{equation}\label{eq:rook}
+ \sum_{k\le L}z^k\,\E\ell_k=\frac{\kappa'z^2}4+\frac1N\Bigl(-\frac{\kappa'z^2}4+\frac{\kappa'(\kappa'-1)z^3}3-\frac{\kappa'^2z^4}2\Bigr)+o(1/N).
+\end{equation}
+By M\"obius inversion and the exponential formula, $\ell_k$ is a sum over connected quotient multigraphs with $k$ edges (proof of Lemma~\ref{lem:OF75}). The partitions into pairs give cycles, of total $(-1)^k\tr B^k/(2k)$. Each row of $NB$ has $j$ entries $\kappa'$ and $d-j$ entries $-1$, so $\tr B^2=(1-1/N)\kappa'$ exactly. For $k\ge3$ the sum over distinct vertices of a cycle has expectation $o(1/N)$: expand $\prod(A_e/p-1)$ and use Lemma~\ref{lem:OF61}; the terms of order zero and one, which involve at most two edges, are annihilated by the centring, and the remainder is $O(N^{-2})$. Every other term has at most $k-1$ distinct vertex labels, and only those with exactly $k-1$ matter at order $1/N$. To leading order the edge variables are then independent (Lemma~\ref{lem:OF61}), so each edge occurs at least twice; connectedness on $k-1$ vertices needs $k-2$ distinct edges, so $k\le4$. For $k=3$, the triple edge: $4$ partitions, multiplier $4$, contribution $\frac{4\cdot4}{2^33!}\sum_{x,y}B_{xy}^3=\frac{\kappa'(\kappa'-1)}{3N}+O(N^{-2})$. For $k=4$, the path of two doubled edges: from the $4$-cycle, by identifying one of the two pairs of opposite vertices, $2\cdot\frac18\cdot\frac{\kappa'^2}N$; from the partitions into blocks of sizes $4,2,2$ (there are $3\cdot2^4$, with multiplier $-6$), $-\frac34\sum_x(\sum_yB_{xy}^2)^2=-\frac{3\kappa'^2}{4N}+O(N^{-2})$. This proves \eqref{eq:rook}.
+
+By the identity $\Wp_G(t)=\E_X\exp\ell(t/X)$, $\ell=\sum\ell_kz^k$ (proof of Lemma~\ref{lem:zero}), and $\E X^{-a}=1+a^2/N+O(N^{-2})$, we get coefficientwise
+\[
+ \log\Wp_G(t)=\ell(t)+\frac1N\bigl\{(t\partial_t)^2\ell+(t\partial_t\ell)^2\bigr\}(t)+O(N^{-2}).
+\]
+The $\ell_k$ are bounded and $\ell_2$ is deterministic. For $k\ge3$, $\E\ell_k^2\to0$: the terms of $\ell_k$ with at most $k-1$ labels are $O(1/N)$ surely, and the square of the sum over $k$-cycles has vanishing expectation by Lemma~\ref{lem:OF61}, applied to two disjoint copies, pairs sharing a vertex being a proportion $O(1/N)$. So the expectation of the braces is $\kappa't^2+\kappa'^2t^4/4+o(1)$. Adding \eqref{eq:rook} and putting $t=1$ gives $\E\Lambda_G=\frac{\kappa'}4+\frac{5\kappa'+\kappa'^2}{12N}+o(1/N)$.
+\end{proof}
+
+By Stirling's formula the right side equals $\log B(j)-\frac1{6N}+o(1/N)$. So
+\begin{equation}\label{eq:zB}
+ z_j=B(j)\exp\Bigl(-\frac1{6N}+o(1/N)\Bigr)\qquad\text{uniformly for }c_0N\le j\le d.
+\end{equation}
+
+\subsection{Conclusion}
+By \eqref{eq:ZB} and \eqref{eq:zB}, $\gamma=\log(Z(G)/z_g)=\gamma_*+o(1/N)$, so (i) gives $\Col(G)=(1+o(1))P_g\e^{(g-1)\gamma_*}$. Lemma~\ref{lem:OFprod} reads $P_d=(1+o(1))\,c^{d-1}W(d)\,\e^{-d/(6N)}$, because $c^{N-2}=2^{n-1}\e^{n/2-1/2}$, $W(d)=(d!^2/d^d)^n$ and $d/(6N)\to1/6$. Dividing by $\prod_{g<j\le d}z_j$, evaluated by \eqref{eq:zB} (the errors add up to $o(1)$), gives
+\[
+ P_g=(1+o(1))\,c^{g-1}W(g)\,\e^{-g/(6N)} .
+\]
+This proves (iii).\qed

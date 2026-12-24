@@ -1,0 +1,120 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem and the result}
+Let $N\ge2$ and $D=N-1$. A \emph{$d$-factor} of a graph is a spanning subgraph in which every vertex has degree $d$. Given positive integers $d_1,\dots,d_r$ with
+\begin{equation}\label{eq:admissible}
+ d_1+\dots+d_r=D,\qquad Nd_i \text{ even for every } i,
+\end{equation}
+let $R(\dd)$, $\dd=(d_1,\dots,d_r)$, be the number of partitions of the edge set of the complete graph $K_N$ into $r$ spanning subgraphs $G_1,\dots,G_r$ such that $G_i$ is $d_i$-regular. The vertices are labelled and the factors are numbered: $(G_1,\dots,G_r)$ is an ordered list. A list satisfying \eqref{eq:admissible} is called \emph{admissible}; the parity condition is empty if $N$ is even and says that all degrees are even if $N$ is odd. If $n_s$ factors have degree $s$, the number of factorizations in which the factors are not numbered is $R(\dd)/\prod_sn_s!$.
+
+Put
+\begin{equation}\label{eq:Phi}
+ W(s)=\Bigl(\frac{s!}{s^{s/2}}\Bigr)^{N},\qquad c=\sqrt2\,\e^{1/4},\qquad \Phi(\dd)=c^{\,r-1}\,\frac{W(D)}{\prod_{i=1}^rW(d_i)},\qquad u(s)=-\frac14+\frac1{12s}.
+\end{equation}
+The quantity $\Phi(\dd)$ is the approximation proposed by Hasheminezhad and McKay \cite{HM}; with $\lambda_i=d_i/D$ it equals $\bigl(\prod_i\lambda_i^{\lambda_i}\bigr)^{\binom N2}\binom{D}{d_1,\dots,d_r}^{N}\e^{(r-1)/4}2^{(r-1)/2}$.
+
+\begin{maintheorem}\label{thm:main}
+Fix $\Delta\ge1$. As $N\to\infty$, uniformly over all admissible lists $\dd=(d_1,\dots,d_r)$ with $\max_id_i\le\Delta$,
+\begin{equation}\label{eq:s1}
+ R(\dd)=\Phi(\dd)\exp\Bigl(\frac1N\sum_{i=1}^r u(d_i)+o(1)\Bigr).
+\end{equation}
+The term $o(1)$ depends only on $\Delta$ and $N$.
+\end{maintheorem}
+
+Since $u(s)\in[-\frac14,-\frac16]$ for every $s\ge1$, the correction satisfies
+\[
+ -\frac r{4N}\le\frac1N\sum_{i=1}^ru(d_i)\le-\frac r{6N},\qquad r\ge\frac{N-1}{\Delta}.
+\]
+In the range of Theorem~\ref{thm:main} the number of factors is linear in $N$, and the correction factor is bounded away from $1$. If, for each $s\le\Delta$, the number of factors of degree $s$ is $(\alpha_s+o(1))N$, then $R(\dd)/\Phi(\dd)\to\exp\bigl(\sum_s\alpha_su(s)\bigr)$.
+
+The same proof applies when one or two factors have large degree; the large factors are then kept until the end and never counted inside a graph (Section~\ref{ss:large}).
+
+\begin{maintheorem}\label{thm:large}
+Fix $\Delta\ge1$. As $N\to\infty$, \eqref{eq:s1} holds uniformly over all admissible lists $\dd=(d_1,\dots,d_r)$ in which at most two degrees exceed $\Delta$, and these are at least $N^{1/200}$. The term $o(1)$ depends only on $\Delta$ and $N$.
+\end{maintheorem}
+
+Theorem~\ref{thm:large} contains Theorem~\ref{thm:main} (no degree exceeds $\Delta$). Here $r$ may take any value between $1$ and about $N$, and each large factor contributes only $u(d_i)/N=O(1/N)$ to the correction. Among the lists in which at most two degrees exceed $\Delta$, Theorem~\ref{thm:large} leaves open those with a degree $d$ such that $\Delta<d<N^{1/200}$; lists with three or more degrees larger than $\Delta$ are not covered (see the remark at the end of Section~\ref{ss:large}). Since the term $o(1)$ of Theorem~\ref{thm:main} tends to $0$ for each fixed $\Delta$, a diagonal argument shows that Theorem~\ref{thm:main} holds uniformly over the lists of maximum degree at most $\Delta_N$, for some sequence $\Delta_N\to\infty$ which we do not make explicit; when a single degree exceeds $\Delta$, the open range is therefore $\Delta_N<d<N^{1/200}$. The exponent $1/200$ comes from the local estimate (Section~\ref{ss:ingredients}) and has not been optimised.
+
+Both statements are asymptotic: no rate of convergence and no explicit range of $N$ is claimed. Neither has been verified in Lean.
+
+\subsection{The two cases proved before}
+Two special cases were proved in our earlier articles, and Theorem~\ref{thm:main} recovers both, constants included.
+
+\emph{Degree one.} Let $N=2n$ and $d_1=\dots=d_D=1$. Then $R(1,\dots,1)$ is the number of one-factorizations of $K_{2n}$ with numbered matchings. Since $W(1)=1$, $W(D)=(D!^2/D^D)^n$, $c^{D-1}=2^{n-1}\e^{(n-1)/2}$ and $\frac1N\sum_iu(1)=-\frac{2n-1}{12n}$, Theorem~\ref{thm:main} gives
+\begin{equation}\label{eq:intro-of}
+ R(1,\dots,1)=(1+o(1))\,2^{\,n-1}\e^{n/2-2/3}\Bigl(\frac{D!^2}{D^D}\Bigr)^{n},
+\end{equation}
+which is \OF{Theorem~A}. The two main terms differ exactly by the factor $\e^{1/(12n)}$.
+
+\emph{Degree two.} Let $N=2n+1$ and $d_1=\dots=d_n=2$. Then $R(2,\dots,2)$ is the number of $2$-factorizations of $K_{2n+1}$ with numbered factors. Here $W(2)=1$, $\Phi=c^{\,n-1}\bigl((2n)!/(2n)^n\bigr)^N$ and $\frac1N\sum_iu(2)=-\frac{5}{48}+O(\frac1n)$. Stirling's formula $\log m!=m\log m-m+\frac12\log(2\pi m)+\frac1{12m}+O(m^{-3})$, applied to $(2n)!$ and $n!$, turns Theorem~\ref{thm:main} into
+\begin{equation}\label{eq:intro-tf}
+ R(2,\dots,2)=(1+o(1))\,\e^{-35/48}\,2^{n}\Bigl(\frac{N}{\pi}\Bigr)^{n/2}\e^{-3n/4}\,\bigl((2n)!\bigr)^{n}\Bigl(\frac{n!}{n^n}\Bigr)^{N},
+\end{equation}
+which is the second form of \TF{Theorem~A}. Indeed, writing $A=\log\Phi$ and $B$ for the logarithm of the right side of \eqref{eq:intro-tf} without the factor $\e^{-35/48}$, one finds $A-B=\frac n2\log\frac{2n}{2n+1}-\frac38+o(1)=-\frac58+o(1)$, and $-\frac58-\frac5{48}=-\frac{35}{48}$. (Numerically the difference of the two logarithms is about $\frac{7}{96n}$.)
+
+Both earlier theorems have been verified in Lean~4 (\OF{Section~14}, \TF{Section~12}); they are not used in the proof of Theorem~\ref{thm:main}.
+
+For $d\ge3$ fixed, $d\mid N-1$ and $Nd$ even, Theorem~\ref{thm:main} gives $R(d,\dots,d)=\Phi\,\exp\bigl(u(d)/d+o(1)\bigr)$; we know of no earlier result in this case.
+
+\subsection{Relation with the conjecture of Hasheminezhad and McKay}\label{ss:HM}
+In our notation, Conjecture~1.2 of \cite{HM} reads as follows: if $\dd$ is admissible and $r=o(N)$, then $R(\dd)\sim\Phi(\dd)$, with no condition on the degrees. (In \cite{HM} there are $k+1$ factors $d_0,\dots,d_k$ and the hypothesis is $k=o(n)$, $n$ being the number of vertices.)
+
+Theorem~\ref{thm:main} proves no case of this conjecture: if all degrees are at most $\Delta$, then $r\ge(N-1)/\Delta$, and the two statements concern disjoint ranges. Theorem~\ref{thm:large} does, and so does the local estimate of Section~\ref{sec:reduction} (Corollary~\ref{cor:three} below). Since $u(s)\in[-\frac14,-\frac16]$ for every $s\ge1$, we have $-\frac r{4N}\le\frac1N\sum_iu(d_i)\le-\frac r{6N}$ for every list; and if at most two degrees exceed $\Delta$ and $r\le N/(2\Delta)$, these degrees add up to at least $N-1-\Delta r\ge N/2-1$, so that the largest of them is at least $N/4-1\ge N^{1/200}$ for $N$ large. Hence:
+
+\begin{maincorollary}\label{cor:HM}
+Fix $\Delta\ge1$ and a sequence $\varepsilon_N\to0$. Uniformly over the admissible lists with $r\le\varepsilon_NN$ in which at most two degrees exceed $\Delta$ and, if two do, the smaller of them is at least $N^{1/200}$,
+\[
+ R(\dd)=(1+o(1))\,\Phi(\dd).
+\]
+Thus Conjecture~1.2 of \cite{HM} holds for these lists. Its hypothesis is sharp for them: along any sequence of lists covered by Theorem~\ref{thm:main} or Theorem~\ref{thm:large}, $R(\dd)/\Phi(\dd)\to1$ if and only if $r/N\to0$.
+\end{maincorollary}
+
+\emph{Cases proved before.} To our knowledge, the conjecture was known in the following cases, the first four being due to, or collected in, \cite{HM} (we write the list as $d_0,d_1,\dots,d_k$ as in \cite{HM}, with $s=d_1+\dots+d_k$):
+\begin{enumerate}
+\item[(a)] two factors, that is, regular graphs, for all degrees \cite{MW,MWdense,LW};
+\item[(b)] $s^3=o(N)$ and $\sum_{1\le i\le j<t\le k}d_id_jd_t^2=o(N)$ \cite[Theorem~3.6]{HM};
+\item[(c)] $d_1=\dots=d_k=1$ and $k=o(N^{5/6})$, from a theorem of McLeod \cite{McLeod}, as explained in \cite[Section~3]{HM};
+\item[(d)] $\min\{d_1,N-1-d_1\}\ge cN/\log N$ for a constant $c>\frac23$, and $d_2+\dots+d_k=O(N^{\varepsilon})$ for a sufficiently small $\varepsilon>0$ \cite[Theorem~3.7]{HM};
+\item[(e)] three factors, two of them of degree $\omega(N/\log N)$, by Isaev, McKay, Southwell and Zhukovskii \cite[Theorem~1.7]{ISMZ};
+\item[(f)] any fixed number of factors, of arbitrary degrees, in our article \cite{RF}, whose proof is conditional on a theorem of a preprint of Isaev and McKay \cite[Theorem~1.2]{IM}, which we have not checked.
+\end{enumerate}
+Let $\sigma$ be the total degree of the factors of degree at most $\Delta$ in a list of Corollary~\ref{cor:HM}. As far as we know, the following lists are new.
+\begin{itemize}
+\item \emph{One factor of degree larger than $\Delta$.} For a bounded number of factors these lists are contained in case~(b). When the number of factors tends to infinity they are new as soon as $\sigma$ is not $o(N^{1/3})$, except for perfect matchings with $k=o(N^{5/6})$ (case~(c)). For example: $k$ perfect matchings and one factor, with $N^{5/6}\le k=o(N)$; or $k$ factors of degree~$2$ and one factor, with $N^{1/3}\le k=o(N)$. Case~(b) needs $\sigma=o(N^{1/3})$ for factors of bounded degree, and cases~(d)--(f) need a second factor of large degree or a bounded number of factors.
+\item \emph{Two factors of degrees $d\ge d'$ larger than $\Delta$, and at least two other factors.} These lists are new as soon as $\sigma+d'$ is not $o(N^{1/3})$, except possibly when $d'\ge N/\log^2N$ and $\sigma=O(N^{\varepsilon})$, where case~(d) may apply. Indeed, in case~(b) the total degree of all factors but one is at least $\sigma+d'$; case~(c) allows a single factor of degree larger than~$1$, so McLeod's theorem does not apply; case~(d) needs two factors of degree at least $(c-o(1))N/\log N$; case~(e) concerns three factors; and case~(f) is conditional. For example, with $N$ even and $d=N-1-\sigma-d'$: two perfect matchings and $d'\approx\sqrt N$, a bounded number of factors, where only the conditional case~(f) was available; $k\to\infty$ perfect matchings, however slowly, and $d'\approx\sqrt N$; or $k$ perfect matchings with $N^{1/3}\le k=o(N)$ and $N^{1/200}\le d'\le N/\log^2N$.
+\end{itemize}
+Theorem~\ref{thm:large} also gives the correction factor when $r$ is linear in $N$.
+
+\emph{Three factors.} An admissible list $(a,j-a,D-j)$ corresponds to the pairs $(G,F)$, where $G$ is a $j$-regular graph on $[N]$ (the union of the first two factors) and $F$ is an $a$-factor of $G$; hence $R(a,j-a,D-j)=\Nr_j\,\E_{\mu_j}Z_a$.
+
+\begin{maincorollary}\label{cor:three}
+Fix $\Delta\ge1$. Uniformly over $1\le a\le\Delta$ and $a<j\le D$ with $Na$ and $Nj$ even, $\E_{\mu_j}Z_a=(1+o(1))\,B(j,a)$. Consequently, uniformly over the admissible lists $(a,j-a,D-j)$ with $a\le\Delta$, $R(a,j-a,D-j)=(1+o(1))\,\Phi(a,j-a,D-j)$.
+\end{maincorollary}
+
+Indeed, for $j\ge b$ Theorem~\ref{thm:local} gives $\E_{\mu_j}Z_a=B(j,a)\e^{u(a)/N}(1+O(j^{-1-\omega}))$. For $j<b$, Proposition~\ref{prop:smalllists} applied to the list $(a,j-a)$ counts the pairs $(G,F)$, and with Proposition~\ref{prop:regular} it gives $\E_{\mu_j}Z_a=(1+o(1))B(j,a)$. Finally $\Nr_j=(1+o(1))B(D,j)$ for $j<D$ (Proposition~\ref{prop:regular}) and $B(D,j)B(j,a)=\Phi(a,j-a,D-j)$ (Lemma~\ref{lem:telescope}). The first statement is Conjecture~1.6 of \cite{ISMZ} for bounded $d_1$ (Section~\ref{ss:earlier}). The second is a case of Conjecture~1.2 with three factors, two of which may have large degree; it is contained in Theorem~\ref{thm:large} only when $j-a$ and $D-j$ are both at least $N^{1/200}$. It is covered by case~(f), but only conditionally, and by cases~(b) and~(d) only in part: for instance $a=1$, $j=1+\lfloor N^{1/2}\rfloor$ is in neither. As the correction $\frac1N\sum_iu(d_i)$ is $O(1/N)$ here, \eqref{eq:s1} also holds for these lists.
+
+\emph{Further consequences.}
+\begin{itemize}
+\item For bounded degrees, the approximation $\Phi$ is wrong by the factor $\exp(\frac1N\sum_iu(d_i)+o(1))\le\exp(-\frac1{6\Delta}+o(1))$; so the hypothesis $r=o(N)$ of the conjecture cannot be dropped. This consequence was already contained in the case of degree one \OF{Theorem~A}, where $R/\Phi\to\e^{-1/6}$, and in the case of degree two \TF{Theorem~A}. Theorem~\ref{thm:main} gives slightly more: if all degrees equal a fixed $d$, then $r=(N-1)/d$ and $R/\Phi\to\e^{u(d)/d}<1$; since $r\le\varepsilon N$ as soon as $d\ge1/\varepsilon$, the hypothesis cannot even be weakened to $r\le\varepsilon N$, for any fixed $\varepsilon>0$.
+\item The correction has a simple form: a sum of one term $u(d_i)/N$ per factor. Since $\frac1N\sum_iu(d_i)=O(r/N)$, the formula~\eqref{eq:s1}, if it held for all admissible lists, would contain Conjecture~1.2. We do not know whether it does; when $r$ is not $o(N)$, it is open, as far as we know, for every family of lists outside the ranges of Theorems~\ref{thm:main} and~\ref{thm:large}, for instance as soon as three factors have unbounded degree.
+\item \emph{Partial one-factorizations.} Let $N$ be even and, for $1\le k\le N-2$, let $F(N,k)=R(N-1-k,1,\dots,1)$ be the number of sequences of $k$ edge-disjoint perfect matchings of $K_N$ (the complement of their union is the last factor). Hasheminezhad and McKay plot $F(N,k)/\Phi$ for $N=12$ and $N=14$ against $x=k/(N-2)$, together with the curve $\e^{-x/6}$, and write that experiment suggests that this ratio converges, for fixed $x$, to a continuous function $f(x)$, the value $f(0)=1$ corresponding to Conjecture~1.2 \cite[Section~3 and Figure~1]{HM}; at $x=1$ they quote the ratios $0.844$ and $0.845$ for $N=16,18$, while $\e^{-1/6}\approx0.846$. Theorems~\ref{thm:main} and~\ref{thm:large} prove this, with $f(x)=\e^{-x/6}$ for every $x\in[0,1]$. Indeed, as $u(1)=-\frac16$ and $|u|\le\frac14$, Theorem~\ref{thm:large} with $\Delta=1$ gives
+\[
+ \frac{F(N,k)}{\Phi}=\exp\Bigl(-\frac k{6N}+o(1)\Bigr)\qquad\text{uniformly for }1\le k\le N-1-N^{1/200},
+\]
+which covers every fixed $x<1$, and the case $x=1$, that is $k=N-2$, is that of one-factorizations (Theorem~\ref{thm:main}, or \OF{Theorem~A}).
+\end{itemize}
+
+\subsection{Earlier work}\label{ss:earlier}
+For two factors, $R(d_0,d_1)$ is the number of $d_0$-regular graphs on $N$ vertices, whose asymptotic value is known for all degrees, by work of McKay and Wormald \cite{MW,MWdense} and of Liebenau and Wormald \cite{LW}. For more factors, the results we know of assume that all but a few factors are very small, or that there are few factors: Hasheminezhad and McKay \cite{HM} proved the formula $R\sim\Phi$ when the factors other than one are few and of small degree, and when two factors are large and the others small; for perfect matchings together with one large factor they quote an earlier result of McLeod \cite{McLeod}; Isaev, McKay, Southwell and Zhukovskii \cite{ISMZ} conjecture that the edge-disjoint union of two random regular graphs is asymptotically distributed as a random regular graph, a statement related to the remark at the end of Section~\ref{sec:reduction}, and prove it when the degrees are sufficiently dense or sparse; Portier \cite[Theorems~1.2 and~1.3]{Por} proved that, for $N$ even and $d\to\infty$ with $d\le N^{1/10}$, a uniform $d$-regular graph is close in total variation to the union of $d$ uniform edge-disjoint perfect matchings, and deduced their conjecture \cite[Conjecture~1.1]{ISMZ} for two degrees whose sum tends to infinity and is at most $N^{1/10}$. Isaev et al.\ also conjecture an asymptotic formula for the expected number of $d_1$-factors of a random $(d_1+d_2)$-regular graph \cite[Conjecture~1.6]{ISMZ}, which in our notation reads $\E_{\mu_j}Z_a\sim B(j,a)$ with $a=d_1$, $j=d_1+d_2$; they prove it when $d_1,d_2=\omega(N/\log N)$ \cite[Theorem~1.7]{ISMZ}, a range that excludes bounded $d_1$, and note that earlier results confirm it in the ranges of their Theorem~1.3(i) and~(iii). For bounded $d_1$ and all $d_2$, this conjecture follows from Theorem~\ref{thm:local} and Proposition~\ref{prop:smalllists} (Corollary~\ref{cor:three} and the paragraph after it); Theorem~\ref{thm:local} gives in addition the correction $\e^{u(a)/N}$, which is invisible at precision $o(1)$, a bound in $L^1$ and exponential moments, which the proof needs. The number of factors of a random regular graph of fixed degree was studied by Robalewska \cite{Rob} for $2$-factors and by Adler and Haber \cite{AH} for $k$-factors, the latter using the formula of Hasheminezhad and McKay for the mean. Cumulant expansions for counting factors of dense graphs are developed by Isaev and McKay \cite{IM}. They also give an expansion of the number of $d$-regular graphs in powers of $1/n$ \cite[Theorem~1.5]{IM}, proved for $\min\{d,n-1-d\}\ge n^\sigma$ and observed numerically for constant $d$; for constant $d$, the term of $p_2$ and the leading part of the term of $p_3$ give $u(d)/n=(-\frac14+\frac1{12d})/n$, and the next terms they list are $O(n^{-2})$. For $j=D$, Theorem~\ref{thm:local} states that the number of $a$-regular graphs on $[N]$ is $B(D,a)\e^{u(a)/N}(1+O(N^{-1-\omega}))$ for fixed $a$, where $B(D,a)$ is exactly their leading term; this is the same term of the expansion for constant degree. We claim no novelty for it: Isaev and McKay report that an expansion of a different form found by de~Panafieu \cite{dP} for constant degree agrees with theirs \cite[Section~5]{IM}. Their computation is an independent check of the function $u$. To our knowledge, for factors of bounded degree no asymptotic formula was known when their number is linear in $N$, apart from one-factorizations \cite{OF} and $2$-factorizations \cite{TF}, and no case of Conjecture~1.2 with a number of factors of order at least $N^{5/6}$ was known. This statement rests on a search of arXiv and of the works citing the main references, which cannot be exhaustive.
+
+The bipartite analogue of one-factorizations is the enumeration of Latin rectangles and squares: Leckey, Liebenau and Wormald \cite{LLW} proved the asymptotic formula for Latin rectangles with $k=o(n/\log^2n)$ rows, and proofs for Latin squares were announced in December 2026 by Mineev \cite{Mineev} and by Mira \cite{Mira}.
+
+\subsection{Method, and what comes from the earlier articles}
+The proof follows the method of \cite{OF,TF}: the factors are removed one at a time, the number of choices at each step is compared with an explicit function through relative entropy, and the last steps are compensated by two small blocks of factors revealed at the start. As explained in \OF{Section~2.6}, the overall plan of the upper bound follows ideas of Mira \cite{Mira}. Section~\ref{sec:idea} describes the argument in one page.
+
+Two things change when the degrees are mixed. First, the comparison of \TF{Section~9}, which uses that all colours play the same role, is no longer available; we replace it by an estimate of the number $Z_a(G)$ of $a$-factors of a uniformly random $j$-regular graph~$G$, uniform in $b\le j\le D$ and $1\le a\le\Delta$, with relative error $O(j^{-1-\omega})$ in $L^1$ and with exponential moments of order $j^{1+\epsilon}$ (Theorem~\ref{thm:local}). Its proof occupies Sections~\ref{sec:local-setup}--\ref{sec:local-proof}: an exact contour-integral representation of $Z_a$, the removal of a small dense part of the graph, concentration of the counts of small patterns through switchings, a zero-free disc and a cluster expansion, and the explicit evaluation of the first coefficients, in which all terms of order $1/j$ cancel and the terms of order $1/N$ produce $u(a)$. Several tools come from \cite{OF}: the realisation of a complex covariance by a real Gaussian vector, the forest interpolation and the estimate of the tree terms (Section~\ref{sec:zerofree}) are those of \OF{Section~7}, which credits the Gaussian representation and the forest interpolation to Mira \cite[Appendix~A]{Mira} and the Gaussian identity to Divoux and Wang \cite{DW}; the replacement of an edge by a path of three edges (Section~\ref{sec:local-setup}) is the switching argument of \OF{Section~5}. What is specific to this paper is their use for $a$-factors under tilted laws on regular graphs: the contour integral, the cleaning, the switchings with prescribed edges and the computation of the coefficients that produce $u(a)$. Second, the final blocks are built from factors of a single degree, which always exist in sufficient number. Theorem~\ref{thm:large} needs one block when one factor is large and none when two are, each large factor taking the place of a block.
+
+The proof is self-contained apart from classical facts, which are stated exactly in Appendix~\ref{sec:classical}, with a proof when they are used in a less standard form (textbook facts, such as the inequalities of Hoeffding and Bernstein, the maximal coupling, the foundations of Lebesgue integration and Cauchy's integral formula, are used without proof; Stirling's formula is used only to compare Theorem~\ref{thm:main} with the earlier case of degree two, the proof itself needing only the weak form proved in Lemma~\ref{lem:cl-dfact}). One lemma of \cite{OF} is used, a Hadamard-type inequality for the permanent \OF{Lemma~4.3}; we rely on its proof on paper, which we reproduce (Lemma~\ref{st:XI.2}), and not on the formal verification of \cite{OF}, which concerns its main theorem. The results of the literature quoted above are not used. Section~\ref{sec:numerics} compares Theorem~\ref{thm:main} with exact counts for small $N$; these checks concern conventions and constants, not the rate of convergence.
+
+\subsection{Organisation}
+Section~\ref{sec:idea} explains the idea. Section~\ref{sec:reduction} fixes the notation, states the four ingredients and deduces Theorems~\ref{thm:main} and~\ref{thm:large} from them. Section~\ref{sec:small} counts lists of factors of small total degree and regular graphs; Section~\ref{sec:blocks} proves the second-moment estimate for blocks. Sections~\ref{sec:local-setup}--\ref{sec:local-proof} prove the local estimate. Section~\ref{sec:numerics} contains the numerical checks, for both theorems, and Appendix~\ref{sec:classical} the classical facts.

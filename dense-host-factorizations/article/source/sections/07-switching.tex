@@ -1,0 +1,81 @@
+\section{Existence of factors and alternating switchings}\label{sec:switching}
+
+Throughout Sections~\ref{sec:switching} and~\ref{sec:motifs}, $G\in\Hcl_N(c_0,\delta)$ is the host, $A_*$ its adjacency matrix, $g$ its degree and $R=A_*/g-\Pi$.
+
+\subsection{Existence}
+\begin{lemma}\label{lem:tutte}
+$G$ has a perfect matching.
+\end{lemma}
+\begin{proof}
+Put $\eps_N=N^{-\delta}$. By the norm bound, $|e(X,Y)-g|X||Y|/N|\le g\eps_N(|X||Y|)^{1/2}$ (ordered pairs), so $e(X,Y)>0$ if $|X|,|Y|>\eps_NN$. Let $S\subset[N]$; we count the components of $G-S$. If $|S|\ge N/2$ there are at most $N-|S|\le|S|$ of them. Let $|S|<N/2$. If all components had at most $N/8$ vertices, some union $X$ of components would have size in $[N/8,N/4]$, the rest having size $\ge N/4$, with no edge between them: impossible. So the largest component has more than $N/8$ vertices and the others together at most $\eps_NN$. If $C$ is such a small component, each of its vertices has at least $g-|C|+1$ neighbours in $S$; hence $|S|\ge g-\eps_NN$, and $C$ sends at least $|C|(g-|C|+1)\ge g$ edges to $S$. As $S$ receives at most $g|S|$ edges, there are at most $|S|$ small components, so at most $|S|+1$ components. The number of odd ones is $\equiv N-|S|\equiv|S|\pmod 2$, hence at most $|S|$. (For $S=\varnothing$ there is no small component, as it would need $0\ge g-\eps_NN$.) Apply Tutte's theorem \cite{Tutte}.
+\end{proof}
+
+\begin{lemma}\label{lem:capacity}
+Let $H$ be a $\Delta$-regular bipartite graph on $m+m$ vertices and $0\le a\le\Delta$. The number of its $a$-factors is at least $\binom\Delta a^m(\Delta+1)^{-m}$.
+\end{lemma}
+\begin{proof}
+This is an application of the capacity method of Gurvits \cite{Gurvits}; we give the argument.
+Let $P(y)=\prod_xe_a(y_{N(x)})$, the product over the left vertices of elementary symmetric polynomials. The coefficient of $\prod_iy_i^a$ is the number sought. By the arithmetic--geometric mean inequality applied to the $\binom\Delta a$ monomials of each factor, $\inf_{y>0}P(y)/\prod y_i^a=\binom\Delta a^m$. The polynomial $P$ is real stable. As a polynomial in $y_1$, the other variables being positive, it has nonnegative coefficients $p_h$, degree $\le\Delta$, and real roots, so $(p_h)$ is log-concave without internal zeros. Hence there is $t>0$ with $p_at^a=\max_hp_ht^h$ (or $p_a=0$ and $\inf_tP/t^a=0$), and $p_a\ge(\Delta+1)^{-1}\inf_{t>0}P(t,y')/t^a$. The coefficient $p_a(y')$ is again real stable with nonnegative coefficients and degree $\le\Delta$ in each variable \cite{Wagner}. Iterate over the $m$ variables.
+\end{proof}
+
+\begin{lemma}\label{lem:factors}
+For every $0\le j\le g$ with $Nj$ even, $G$ has a $j$-factor; and if each edge of $G$ is kept independently with probability $p=j/g$, the probability that all degrees equal $j$ is at least $\exp(-CN\log N)$.
+\end{lemma}
+\begin{proof}
+The cases $j=0,g$ are trivial. Let first $g=2\Delta$, $j=2a$. Orient $G$ along Eulerian circuits; this gives a $\Delta$-regular bipartite graph (out-copies, in-copies), whose $a$-factors give, injectively, $j$-factors of $G$. Each has probability $p^{Na}(1-p)^{N(\Delta-a)}$, so by Lemma~\ref{lem:capacity} the probability is at least $[\binom\Delta ap^a(1-p)^{\Delta-a}]^N(\Delta+1)^{-N}\ge(\Delta+1)^{-2N}$, $a$ being the mode of the binomial law.
+
+Other parities. If $g$ is odd, remove a perfect matching $M_1$ (Lemma~\ref{lem:tutte}), and impose it in the factor if $j$ is odd. If $g$ is even and $j$ odd, remove $M_1$ and then $M_2$, impose $M_1$ and exclude $M_2$. (Removing a matching changes the adjacency matrix by norm $1$, so Lemma~\ref{lem:tutte} still applies.) There remain a graph $G'$ of even degree $g'$ and an even demand $j'$ with $|g-g'|\le2$, $|j-j'|\le1$. Fixing the states of the edges of $M_1\cup M_2$ costs at most $g^{O(N)}$. On $G'$ the computation above holds with $p'=j'/g'$. On the event that all degrees of $G'$ equal $j'$ the number of edges is $p'|E(G')|$, so passing from $p'$ to $p$ multiplies its probability by exactly $\exp(-|E(G')|\,\mathrm{kl}(p'\|p))$, the binary relative entropy; and $\mathrm{kl}(p'\|p)\le(p'-p)^2/(p(1-p))=O(1/g)$. This factor is $\e^{-O(N)}$.
+\end{proof}
+
+\subsection{Switching along alternating paths}
+Let $G=A\sqcup B$ with $A$ $k$-regular, $1\le k\le g/2$, and $B$ $l$-regular, $l=g-k$. Let $P=A/k$, $Q=B/l$ (symmetric doubly stochastic matrices), $\pi=k/g$, $\piq=1-\pi\ge\frac12$. Let $E$ be a set of boundedly many edges of $A$, and $x\ne y$ with $xy\in G\setminus E$.
+
+Let $T=2t+1$. A \emph{removal sequence} is $x=z_0,z_1,\dots,z_T=y$ with steps alternately in $B,A,\dots,B$ (word $QPQ\cdots Q$); an \emph{addition sequence} has steps in $A,B,\dots,A$. It is \emph{valid} if the $z_i$ are distinct and no step is an edge of $E$. The \emph{weight} of a sequence is the product of the entries of $P,Q$ along its steps; $U_-$ and $U_+$ are $N$ times the total weight of the valid removal and addition sequences. If $xy\in A$, exchanging the two colours on the cycle formed by a valid removal sequence and $xy$ gives a $k$-regular $A'\supset E$ with $xy\notin A'$, in which the same sequence is a valid addition sequence; this is a bijection between these two kinds of pairs.
+
+Two facts: (i) a product of doubly stochastic matrices containing a factor $Q$ has all entries $\le1/l$; (ii) for a repetition $z_i=z_{i+s}$ the total weight of the sequences is $\sum_z\mathrm{Pre}_{xz}(M_s)_{zz}\mathrm{Suf}_{zy}$, where $M_s$ is the product of the $s$ repeated steps and $\mathrm{Pre},\mathrm{Suf}$ those before and after. It vanishes if $s=1$ (no loops), $s=2$ ($A,B$ disjoint) or $s=T$ ($x\ne y$).
+
+\begin{lemma}\label{lem:presence}
+Let $\PP$ be a law on the $k$-factors $A$ of $G$ whose ratio of probabilities before and after any switching of length $T+1$ ($T$ fixed, large in terms of $c_0$) is bounded. Then $\PP(F\subset A)\le(Ck/N)^{|F|}$ for every bounded set $F$ of edges of $G$.
+\end{lemma}
+\begin{proof}
+This is clear if $k\ge c_0N/10$. Otherwise $Q-\Pi=(gR+k\Pi-A)/l$ with $\|k\Pi-A\|\le k\le g/10$, so $\|Q-\Pi\|\le1/4$. Now $QP\cdots Q-\Pi$ is the product of the centred matrices, $\|(Q-\Pi)\mathbf e_x\|\le l^{-1/2}$ at both ends, and there are $t-1$ inner factors $Q$. So $N|(QP\cdots Q)_{xy}-1/N|\le Nl^{-1}4^{-(t-1)}\le\frac18$ for $t$ large. Remove the invalid sequences. A repetition with $3\le s<T$: $M_s$ contains a $Q$, and there remains a nonempty prefix or suffix, which contains $Q$ since the word begins and ends with $Q$; by (i), (ii), $N$ times the weight is $O(1/N)$. An edge $uv\in E$ used at some step: that step is a $P$, between two $Q$'s, so $N$ times the weight is $N\,\mathrm{Pre}_{xu}k^{-1}\mathrm{Suf}_{vy}=O(1/(Nk))$. Hence, taking $E=F\setminus\{e\}$, $e=xy\in F$: $U_-\ge\frac12$ when $F\subset A$. Also $U_+\le N/l\le C$. There are $U_-l^{t+1}k^t/N$ removal sequences and $U_+k^{t+1}l^t/N$ addition sequences, so double counting gives
+\[
+ \PP(F\subset A)\frac{l^{t+1}k^t}{2N}\le C\,\PP(E\subset A,\,e\notin A)\,\frac{k^{t+1}l^t}{N}.
+\]
+Hence $\PP(F\subset A)\le C'(k/N)\,\PP(E\subset A)$; iterate.
+\end{proof}
+
+Let $d_E=\deg_E(x)+\deg_E(y)$.
+
+\begin{lemma}\label{lem:small}
+Let $\alpha<\delta/10$, $k<N^{1-\alpha}$ and $t\ge6/\alpha$. Then $U_-=1+O(1/N)$, and if $xy\in B$
+\[
+ U_+=1-\frac{d_E}k+O\Bigl(\frac1N+\frac{\deg_E(x)\deg_E(y)}{k^2}+\frac{(A^2)_{xy}}{k^2}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Here $\|Q-\Pi\|\le CN^{-\alpha}$, so every alternating product with at least $t$ factors $Q$ has entries $1/N+O(N^{-5})$. For $U_-$ the unrestricted total is $1+O(N^{-4})$ and the invalid sequences weigh $O(1/N)$, as in the previous proof.
+
+For $U_+$ (word $PQ\cdots P$) the unrestricted total is $1+O(N^{-4})$. Repetitions $3\le s\le T-1$: $M_s$ contains a $Q$, so $N$ times the weight is at most $C(\mathrm{Pre}\,\mathrm{Suf})_{xy}$, which is $O(1/N)$ if $\mathrm{Pre}$ or $\mathrm{Suf}$ contains a $Q$. Otherwise both have length at most $1$. If $T-s=1$ then $\mathrm{Pre\,Suf}=P$ and $P_{xy}=0$ as $xy\in B$. If $T-s=2$ with one step on each side, $(P^2)_{xy}=(A^2)_{xy}/k^2$; the other splittings leave $PQ$ or $QP$ on one side. An edge of $E$ at an inner step weighs $O(1/(Nk))$. An edge of $E$ at the first step: $z_1=v$ with $xv\in E$; $N$ times the weight is $k^{-1}N(Q\cdots P)_{vy}=k^{-1}(1+O(N^{-4}))$, in total $\deg_E(x)/k\cdot(1+O(N^{-4}))$; similarly at the last step. Both at once weigh $O(\deg_E(x)\deg_E(y)/k^2)$. The Bonferroni inequalities for these three families of events (first step, last step, the rest) give the formula.
+\end{proof}
+
+\begin{lemma}\label{lem:codeg}
+Under the assumption of Lemma~\ref{lem:presence},
+\[
+ \E\Bigl[\ind_{\{E\subset A\}}\frac{(A^2)_{xy}}{k^2}\Bigr]\le C\pi^{|E|}\Bigl(\frac1N+\frac{\ind_{\{|E|\ge2\}}}{k^2}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+$(A^2)_{xy}=\sum_w\ind_{\{xw,wy\in A\}}$. For $w$ off the vertices of $E\cup\{x,y\}$ Lemma~\ref{lem:presence} gives $C\pi^{|E|}(k/N)^2$, and the sum over $w$ divided by $k^2$ is $O(\pi^{|E|}/N)$. For the boundedly many other $w$: if $xw,wy\in E$ (then $|E|\ge2$) the term is at most $C\pi^{|E|}/k^2$; if one of them is in $E$, $C\pi^{|E|}(k/N)/k^2$; if none, $C\pi^{|E|}(k/N)^2/k^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+Fix an odd $T>100/\delta$, let $\alpha\le\delta/(10^4T)$, $k\ge N^{1-\alpha}$, and suppose $\|P-\Pi\|,\|Q-\Pi\|\le\eps_1:=N^{-\delta/2}$. Let $C_T=\sum_{s=3}^{T-2}(T+1-s)$. Then, for $xy\in A$ in the first formula and $xy\in B$ in the second,
+\[
+ U_-=1-\frac{C_T}N+\mathcal E_-,\qquad U_+=1-\frac{C_T}N-\frac{d_E}k+\mathcal E_+,
+\]
+where $|\mathcal E_\pm|\le\mathsf e(x,y)$ for a function $\mathsf e$, depending on $A$ but not on $E$ (for $|E|$ bounded), whose average over the pairs $x\ne y$ is $O(N^{-1-\delta/3})$ for every $A$ satisfying the assumption.
+\end{lemma}
+\begin{proof}
+The unrestricted total is $1+O(N\eps_1^T)=1+O(N^{-40})$. \emph{One repetition}, $3\le s\le T-2$: $(M_s-\Pi)_{zz}=\mathbf e_z^{\T}\prod(X_i-\Pi)\mathbf e_z$, $X_i\in\{P,Q\}$, with at least one factor between the first and the last; since $\|X\mathbf e_z\|\le k^{-1/2}$, $|(M_s)_{zz}-1/N|\le\eps_1/k$. So $N$ times the weight is $K_{xy}(1+O(N\eps_1/k))$, where $K=\mathrm{Pre\cdot Suf}$ is a product of at least two of $P,Q$, not depending on $E$. The average of $K_{xy}$ over $x\ne y$ is at most $1/(N-1)$; and $K-\Pi=\prod(X_i-\Pi)$ has Frobenius norm at most $(N/k)^{1/2}\eps_1$, so the average of $|K_{xy}-1/N|$ is $O(N^{-1+\alpha/2-\delta/2})$. Hence each repetition weighs $1/N$ up to an error of average $O(N^{-1-\delta/3})$; there are $T+1-s$ positions at distance $s$. \emph{$s=T-1$}: $z_0=z_{T-1}$ forces the last step to be the edge $xy$, which has the wrong colour; likewise $z_1=z_T$. \emph{An edge of $E$ at an inner step}: two positions are fixed, $T-3$ vertices are free and each step weighs at most $1/k$, so $N$ times the weight is $O(N^{-2+\alpha T})$. \emph{An edge of $E$ at the first or last step} (addition only, since removal sequences begin and end in $B$): the exact computation of Lemma~\ref{lem:small} gives $\frac{d_E}k(1+O(N^{-40}))$. \emph{Two of these events at once}: two independent equations between the $z_i$, or an impossibility; at most $T-3$ vertices remain free: $O(N^{-2+\alpha T})$. The two Bonferroni inequalities conclude.
+\end{proof}

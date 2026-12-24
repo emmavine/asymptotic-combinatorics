@@ -1,0 +1,152 @@
+\section{Classical facts}\label{sec:classical}
+
+We state the classical facts used in the proof in the exact form in which they are used. Textbook facts are stated without proof: the inequalities of Hoeffding and Bernstein (Lemmas~\ref{st:XX.1} and~\ref{st:XX.2}), nets of the sphere (Lemma~\ref{st:XX.3}), the number of trees with given degrees (Lemma~\ref{st:XX.6}), the maximal coupling (Lemma~\ref{st:XX.7}), the elementary identities of entropy (Lemma~\ref{st:XX.9}), and Lemmas~\ref{st:XX.10}--\ref{st:XX.12} (the foundations of Lebesgue integration, Cauchy's integral formula and Stirling's formula). The other facts are given with a short proof, because they are used in a form which is less standard; the consequences of Cauchy's formula listed in Lemma~\ref{st:XX.11} are derived from it as indicated. Stirling's formula is used only in the introduction; the asymptotic formula for double factorials used in Sections~\ref{sec:small} and~\ref{sec:blocks} is proved in Lemma~\ref{lem:cl-dfact} without it.
+
+\begin{lemma}[Hoeffding's inequality]\label{st:XX.1}
+Let $X_1,\dots,X_n$ be independent real random variables with $X_i\in[a_i,a_i+c_i]$ almost surely, and $S=\sum_i(X_i-\E X_i)$. Then for $t\ge0$,
+\[
+ \PP(|S|\ge t)\le2\exp\Bigl(-\frac{2t^2}{\sum_ic_i^2}\Bigr).
+\]
+\end{lemma}
+
+
+Lemma~\ref{st:XX.1} is used in Sections~\ref{sec:blocks} and~\ref{sec:local-setup}.
+
+\begin{lemma}[Bernstein's inequality]\label{st:XX.2}
+Let $Y_1,\dots,Y_n$ be independent centred real random variables with $|Y_i|\le M$, and let $V\ge\sum_i\E Y_i^2$, $V>0$. Then for $t\ge0$,
+\[
+ \PP\Bigl(\Bigl|\sum_iY_i\Bigr|\ge t\Bigr)\le2\exp\Bigl(-\frac{t^2}{2V+2Mt/3}\Bigr).
+\]
+\end{lemma}
+
+
+Lemma~\ref{st:XX.2} is used in Section~\ref{sec:local-setup}.
+
+\begin{lemma}[nets]\label{st:XX.3}
+The unit sphere $\mathbb S$ of $\R^N$ contains a set $\mathcal N$ of at most $9^N$ points such that every point of $\mathbb S$ is at distance at most $\frac14$ from $\mathcal N$. For every real $N\times N$ matrix $A$, $\|A\|_\op\le2\max_{x,y\in\mathcal N}|x^\T Ay|$.
+\end{lemma}
+
+
+\begin{lemma}[mode of the binomial law]\label{st:XX.4}
+If $B$ has the binomial law with parameters $n$ and $p\in(0,1)$ and $m=np$ is an integer, then $\PP(B=m)\ge\frac1{n+1}$.
+\end{lemma}
+
+\begin{proof}
+For $0\le k<n$, $\frac{\PP(B=k+1)}{\PP(B=k)}=\frac{(n-k)p}{(k+1)(1-p)}\ge1$ if and only if $k\le(n+1)p-1=m-(1-p)$, that is, $k\le m-1$ for integer $k$. So $\PP(B=k)$ increases up to $k=m$ and then decreases: $m$ is a mode, and the largest of the $n+1$ probabilities is at least $\frac1{n+1}$.
+\end{proof}
+
+Lemmas~\ref{st:XX.3} and~\ref{st:XX.4} are used in Section~\ref{sec:local-setup}.
+
+\begin{lemma}[Gaussian vectors]\label{st:XX.5}
+Let $\Sigma$ be a real symmetric positive semidefinite $n\times n$ matrix and $X=\Sigma^{1/2}Z$, where $Z$ consists of $n$ independent standard Gaussian variables; we write $X\sim N(0,\Sigma)$.
+\begin{enumerate}
+\item[(a)] $\E\e^{\xi^\T X}=\e^{\xi^\T\Sigma\xi/2}$ for every $\xi\in\C^n$.
+\item[(b)] (Isserlis' formula.) For sites $a(h)\in[n]$, $h\in H$, $H$ a finite set,
+\[
+ \E\prod_{h\in H}X_{a(h)}=\sum_\pi\prod_{\{h,h'\}\in\pi}\Sigma_{a(h)a(h')},
+\]
+the sum running over the perfect matchings $\pi$ of $H$ (it is $0$ if $|H|$ is odd). In particular $\E g^M=(M-1)!!$ for a standard Gaussian $g$.
+\item[(c)] If $\Sigma$ is positive definite, $X$ has the density $(2\pi)^{-n/2}(\det\Sigma)^{-1/2}\e^{-x^\T\Sigma^{-1}x/2}$. For a real symmetric positive definite $A$, $\int_{\R^n}\e^{-x^\T Ax/2}\dif x=(2\pi)^{n/2}(\det A)^{-1/2}$.
+\item[(d)] For a standard Gaussian $g$ and real $\mu<1$, $\E\e^{\mu g^2/2}=(1-\mu)^{-1/2}$.
+\item[(e)] (Cameron--Martin.) Let $\Sigma$ be positive definite, $c\in\R^n$, and $F$ measurable with $\E|F(X+\Sigma c)|<\infty$. Then $\E F(X+\Sigma c)=\E\bigl[F(X)\e^{c^\T X-c^\T\Sigma c/2}\bigr]$. If $F$ is an entire function on $\C^n$ with $|F(w)|\le C_F\e^{\kappa|w|^2}$ and $4\kappa\|\Sigma\|_\op<1$, the identity holds for every $c\in\C^n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(d), and (a) for $n=1$ and real $\xi$: completing the square, $\int\e^{-x^2/2+\xi x}\frac{\dif x}{\sqrt{2\pi}}=\e^{\xi^2/2}\int\e^{-(x-\xi)^2/2}\frac{\dif x}{\sqrt{2\pi}}=\e^{\xi^2/2}$, by the translation invariance of Lebesgue measure and $\int\e^{-x^2/2}\dif x=\sqrt{2\pi}$ (polar coordinates in $\R^2$); similarly $\int\e^{-(1-\mu)x^2/2}\dif x=\sqrt{2\pi/(1-\mu)}$ by a change of scale, which is (d). (a) for real $\xi$: $\xi^\T X=(\Sigma^{1/2}\xi)^\T Z$, and independence gives $\prod_k\e^{(\Sigma^{1/2}\xi)_k^2/2}=\e^{\xi^\T\Sigma\xi/2}$. (a) for complex $\xi$: $|\e^{\xi^\T X}|=\e^{(\Re\xi)^\T X}$ is integrable, uniformly for $\xi$ in compact sets, so $\xi\mapsto\E\e^{\xi^\T X}$ is entire (Lemma~\ref{st:XX.10}(c)), like $\e^{\xi^\T\Sigma\xi/2}$; the two functions agree on $\R^n$, hence everywhere (Lemma~\ref{st:XX.11}(c)).
+
+(b) The vector $(X_{a(h)})_{h\in H}$ is Gaussian with covariance $(\Sigma_{a(h)a(h')})$. By (a) with $\xi=(t_h)_{h\in H}$ real, and differentiation under the expectation (justified by domination by $\e^{|t||X|}$), $\E\prod_hX_{a(h)}$ is the mixed derivative $\partial_{t_H}=\prod_{h\in H}\partial_{t_h}$ at $t=0$ of $\exp\bigl(\frac12\sum_{h,h'}t_ht_{h'}\Sigma_{a(h)a(h')}\bigr)$. In the expansion of the exponential, only the term of degree $|H|$ in $t$ contributes, namely $\frac1{(|H|/2)!}(\frac12\sum_{h,h'}t_ht_{h'}\Sigma_{a(h)a(h')})^{|H|/2}$ when $|H|$ is even; its mixed derivative counts each perfect matching of $H$ exactly $(|H|/2)!\,2^{|H|/2}$ times. For $\E g^M$ take $n=1$ and all sites equal: there are $(M-1)!!$ perfect matchings.
+
+(c) The linear change of variables $x=\Sigma^{1/2}z$, of Jacobian $\det\Sigma^{1/2}$, in the product density of $Z$; the second formula follows by diagonalising $A$ in an orthonormal basis.
+
+(e) With $\varphi$ the density of (c), $\E F(X+\Sigma c)=\int F(y)\varphi(y-\Sigma c)\dif y$ and $\varphi(y-\Sigma c)=\varphi(y)\e^{c^\T y-c^\T\Sigma c/2}$. For complex $c$, both sides are entire functions of $c$ (Lemma~\ref{st:XX.10}(c)): the left integrand is bounded by $C_F\e^{2\kappa|X|^2}\e^{2\kappa\|\Sigma\|_\op^2|c|^2}$, the right one by $C_F\e^{\kappa|X|^2+|c||X|}\e^{\|\Sigma\|_\op|c|^2/2}$, and these bounds are integrable uniformly for $c$ in compact sets because $|X|^2\le\|\Sigma\|_\op|Z|^2$ and $4\kappa\|\Sigma\|_\op<1$. They agree on $\R^n$, hence on $\C^n$ (Lemma~\ref{st:XX.11}(c)).
+\end{proof}
+
+Lemma~\ref{st:XX.5} is used in Sections~\ref{sec:blocks}, \ref{sec:zerofree} and~\ref{sec:local-proof}.
+
+\begin{lemma}[trees with given degrees]\label{st:XX.6}
+For $v\ge2$ and integers $d_1,\dots,d_v\ge1$ with $\sum_id_i=2v-2$, the number of trees on $[v]$ in which the vertex $i$ has degree $d_i$ for every $i$ is $\frac{(v-2)!}{\prod_i(d_i-1)!}$.
+\end{lemma}
+
+
+Lemma~\ref{st:XX.6} is used in Section~\ref{sec:zerofree}.
+
+\begin{lemma}[maximal coupling]\label{st:XX.7}
+For two probability laws $P,Q$ on a finite set $\Omega$ there is a pair $(X,Y)$ of random variables with laws $P$ and $Q$ such that $\PP(X\ne Y)=\TV(P,Q)=\frac12\sum_\omega|P(\omega)-Q(\omega)|$.
+\end{lemma}
+
+
+Lemma~\ref{st:XX.7} is used in Section~\ref{sec:reduction}.
+
+\begin{lemma}[Poisson laws and Stirling numbers]\label{st:XX.8}
+Let $P=(P_v)_{v\in V}$, $V$ finite, have independent Poisson coordinates with means $\vartheta_v\ge0$, and let $h:\mathbb N^V\to\R$ satisfy $|h(l)|\le A\e^{B\sum_vl_v}$ for some constants $A,B$. Then for every $u\in V$,
+\[
+ \E[P_uh(P)]=\vartheta_u\,\E h(P+\mathbf e_u),\qquad\frac{\partial}{\partial\vartheta_u}\E h(P)=\E\bigl[h(P+\mathbf e_u)-h(P)\bigr],
+\]
+where $\mathbf e_u$ is the unit vector at $u$ (the derivative is one-sided if $\vartheta_u=0$). For every integer $n\ge0$, $x^n=\sum_kS(n,k)(x)_k$ as polynomials, where $(x)_k=x(x-1)\cdots(x-k+1)$ and $S(n,k)\ge0$ is the number of partitions of $[n]$ into $k$ blocks.
+\end{lemma}
+
+\begin{proof}
+Let $p_k(\vartheta)=\e^{-\vartheta}\vartheta^k/k!$ for $k\ge0$ and $p_{-1}=0$, so that $\E h(P)=\sum_{l\in\mathbb N^V}h(l)\prod_vp_{l_v}(\vartheta_v)$. Since $\sum_k\e^{Bk}p_k(\vartheta)=\e^{\vartheta(\e^B-1)}$, this series converges absolutely, and so does the series of its termwise derivatives in $\vartheta_u$, uniformly for $\vartheta$ in compact sets; hence termwise differentiation is allowed. Now $kp_k=\vartheta p_{k-1}$ and $\frac{\dif}{\dif\vartheta}p_k=p_{k-1}-p_k$. The first identity gives $\E[P_uh(P)]=\vartheta_u\sum_lh(l+\mathbf e_u)\prod_vp_{l_v}(\vartheta_v)$, after the change of index $l_u\mapsto l_u+1$; the second gives, by the same change of index, $\frac{\partial}{\partial\vartheta_u}\E h(P)=\sum_l\bigl(h(l+\mathbf e_u)-h(l)\bigr)\prod_vp_{l_v}(\vartheta_v)$. For $x\in\mathbb N$, the maps $[n]\to[x]$ are classified by the partition of $[n]$ into their nonempty fibres; for a given partition into $k$ blocks there are $(x)_k$ of them. Hence the identity holds for all $x\in\mathbb N$, and therefore as an identity of polynomials.
+\end{proof}
+
+Lemma~\ref{st:XX.8} is used in Section~\ref{sec:local-proof}.
+
+\begin{lemma}[entropy]\label{st:XX.9}
+For random variables with finitely many values, $\Ent(X,Y)=\Ent(X)+\Ent(Y\mid X)$, and $\Ent(Y\mid X)\le\E\log|\mathrm{supp}(Y\mid X)|$, where $\mathrm{supp}(Y\mid X)$ is the support of the conditional law of $Y$ given $X$. If $\mu$ is the uniform law on a finite set $\Omega$ and $P$ is a law on $\Omega$, then $\Ent(P)=\log|\Omega|-\KL(P\Vert\mu)$.
+\end{lemma}
+The inequality $\E_P\log g\le\KL(P\Vert Q)+\log\E_Qg$ is proved in Lemma~\ref{st:XII.2}.
+
+
+Lemma~\ref{st:XX.9} is used in Section~\ref{sec:reduction}.
+
+\begin{lemma}[integration]\label{st:XX.10}
+The following standard facts of Lebesgue integration are used without proof.
+\begin{enumerate}
+\item[(a)] (Fubini--Tonelli.) For $\sigma$-finite measures, the integral of a measurable function which is nonnegative, or integrable for the product measure, can be computed by iterated integrals in either order.
+\item[(b)] (Dominated convergence.) If $f_k\to f$ almost everywhere and $|f_k|\le g$ with $g$ integrable, then $\int f_k\to\int f$.
+\item[(c)] (Holomorphy under the integral sign.) Let $U\subset\C^d$ be open. If $\theta\mapsto f(\theta,\omega)$ is holomorphic on $U$ for every $\omega$, $f(\theta,\cdot)$ is measurable, and $|f(\theta,\omega)|\le g(\omega)$ with $g$ integrable, uniformly for $\theta$ in each compact subset of $U$, then $\theta\mapsto\int f(\theta,\omega)\,\dif\sigma(\omega)$ is holomorphic on $U$, and its derivatives are obtained by differentiating under the integral sign. (This follows from (b) and Lemma~\ref{st:XX.11}(a).)
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[complex analysis]\label{st:XX.11}
+Cauchy's integral formula is used without proof. The following consequences are used.
+\begin{enumerate}
+\item[(a)] (Cauchy's inequalities.) If $f$ is holomorphic in a neighbourhood of the closed polydisc $\prod_l\{|z_l-z_l^0|\le r_l\}$ and $|f|\le M$ on its distinguished boundary $\prod_l\{|z_l-z_l^0|=r_l\}$, then $|\partial^\alpha f(z^0)|\le\alpha!\,M\,r^{-\alpha}$ for every multi-index $\alpha$. This follows from the iterated Cauchy formula by bounding the integrand.
+\item[(b)] (Uniform limits.) A limit, uniform on compact sets, of holomorphic functions is holomorphic (pass to the limit in Cauchy's formula).
+\item[(c)] (Analytic continuation.) A function holomorphic on a connected open set $U\subset\C^d$ which vanishes on a nonempty open subset of $U$, or on a nonempty relatively open subset of $U\cap\R^d$, vanishes identically. Indeed, the set of points where all derivatives vanish is open (power series expansion), closed (continuity) and nonempty; in the real case, at an interior real point all complex derivatives can be computed along real directions, since $\partial_{z_l}=\partial_{x_l}$ for holomorphic functions.
+\item[(d)] (Logarithms.) If $f$ is holomorphic without zeros on a disc, or on a convex open set $D$, there is a holomorphic $g$ on $D$ with $\e^g=f$: take $g(z)=\log f(z_0)+\int_{[z_0,z]}f'/f$ (a primitive exists on a convex set by the Cauchy--Goursat theorem); then $(f\e^{-g})'=0$.
+\item[(e)] (Taylor's formula.) Taylor's formula with integral remainder holds for real functions of class $C^k$ on an interval and for holomorphic functions along a segment.
+\end{enumerate}
+\end{lemma}
+
+Lemmas~\ref{st:XX.10} and~\ref{st:XX.11} are used in Sections~\ref{sec:blocks}--\ref{sec:local-proof}.
+
+\begin{lemma}[Stirling's formula]\label{st:XX.12}
+$\log m!=m\log m-m+\frac12\log(2\pi m)+\frac1{12m}+O(m^{-3})$ as $m\to\infty$.
+\end{lemma}
+
+This standard formula is used without proof, and only in the introduction, to compare Theorem~\ref{thm:main} for degree $2$ with \TF{Theorem~A}. The proof of Theorem~\ref{thm:main} uses instead the following elementary estimate, in which the value of the constant $\sqrt{2\pi}$ plays no role.
+
+\begin{lemma}[double factorials]\label{lem:cl-dfact}
+There are a constant $\kappa_0>0$ and numbers $\theta_m\in[0,1]$ such that, for every integer $m\ge1$,
+\[
+ m!=\kappa_0\sqrt m\,\Bigl(\frac m\e\Bigr)^m\e^{\theta_m/(12m)}.
+\]
+Consequently, for every even $M\ge2$,
+\[
+ (M-1)!!=\sqrt2\,\Bigl(\frac M\e\Bigr)^{M/2}\e^{\eta_M/M},\qquad \eta_M\in\bigl[-\tfrac16,\tfrac1{12}\bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a_m=\log m!-(m+\frac12)\log m+m$. Then $a_m-a_{m+1}=(m+\frac12)\log(1+\frac1m)-1$. With $t=1/(2m+1)$ we have $1+\frac1m=\frac{1+t}{1-t}$ and $m+\frac12=\frac1{2t}$, so
+\[
+ a_m-a_{m+1}=\frac1{2t}\log\frac{1+t}{1-t}-1=\sum_{j\ge1}\frac{t^{2j}}{2j+1}\in\Bigl[0,\frac{t^2}{3(1-t^2)}\Bigr]=\Bigl[0,\frac1{12m(m+1)}\Bigr].
+\]
+Since $\frac1{12m(m+1)}=\frac1{12m}-\frac1{12(m+1)}$, the sequence $(a_m)$ is nonincreasing and $(a_m-\frac1{12m})$ is nondecreasing; both converge to a common limit $a$, and $a\le a_m\le a+\frac1{12m}$. This is the first claim, with $\kappa_0=\e^a$. For $M=2n$, $(M-1)!!=(2n)!/(2^nn!)$, the denominator being the product of the even numbers up to $2n$. By the first claim,
+\[
+ \frac{(2n)!}{2^nn!}=\frac{\kappa_0\sqrt{2n}\,(2n/\e)^{2n}}{2^n\kappa_0\sqrt n\,(n/\e)^n}\,\e^{\theta_{2n}/(24n)-\theta_n/(12n)}=\sqrt2\,\Bigl(\frac{2n}\e\Bigr)^n\e^{\theta_{2n}/(24n)-\theta_n/(12n)},
+\]
+and $\theta_{2n}/(24n)-\theta_n/(12n)\in[-\frac1{12n},\frac1{24n}]=[-\frac1{6M},\frac1{12M}]$.
+\end{proof}

@@ -1,0 +1,57 @@
+\section{Assembly: proof of part (i)}\label{sec:entropy}
+
+Let
+\[
+ R_*=P_b\prod_{b<j\le g}r_j=P_g\,\e^{(g-b)\gamma}.
+\]
+Since $b\gamma\to0$ and $\gamma\to0$, $R_*=(1+o(1))P_g(Z(G)/z_g)^{g-1}$; we must show $\Col(G)=(1+o(1))R_*$. Let $X_j(H)=Z(H)/r_j$.
+
+\emph{The beginning of the process.} If $H$ is $G$ minus $i\le2b$ disjoint perfect matchings, then $Z(H)=r_{g-i}(1+O(\eps_{g-i}+i/N))$: the norm is $O(N^{-\delta})$, $\inj(C,H)$ differs from $I_C$ by $O(iNg^{v-2})$, so $\Delta(H)=O(i/N)$; apply Lemma~\ref{lem:ratio}. Since $b^2/N\to0$,
+\begin{equation}\label{eq:init}
+ C_b(G)=(1+o(1))\prod_{g-b<l\le g}r_l,\qquad C_{2b}(G)=(1+o(1))\prod_{g-2b<l\le g}r_l.
+\end{equation}
+
+\subsection{Lower bound}
+Let $\Qlaw$ be the law of the process which starts from $G_g=G$ and removes a uniform perfect matching at each step, down to degree $b$. Then $\Col(G)/R_*=\E_{\Qlaw}\bigl[f_b(G_b)\prod_{b<j\le g}X_j(G_j)\bigr]$, a failed process contributing $0$.
+\begin{itemize}
+\item By \eqref{eq:init} the first $b$ matchings have density $1+o(1)$ with respect to a uniform $b$-tuple of disjoint matchings. So $\prod_{j>g-b}X_j\to1$, and, their union having density proportional to $f_b$ with respect to $\nu_b$, \eqref{eq:B1} shows that the law of $G_{g-b}$ is within $o(1)$ in total variation of $\nu_{g-b}$.
+\item Starting from $H\sim\nu_j$ and removing a uniform matching $M$ of $H$ gives a law of $H\setminus M$ within $(e_j+e_{g-j+1})/2$ of $\nu_{j-1}$: the law of $(H,M)$ has density $z^*_j/Z(H)$ with respect to the uniform law on pairs, which gives $e_j/2$; and the second marginal of the uniform law on pairs has density proportional to $Z(G\setminus H')$, where $G\setminus H'\sim\nu_{g-j+1}$, which gives $e_{g-j+1}/2$.
+\item Hence, by successive maximal couplings and Proposition~\ref{prop:M}, we can construct $H_j\sim\nu_j$ with $\PP(\exists j\in[b,g-b]:G_j\ne H_j)=o(1)$.
+\item By Proposition~\ref{prop:M} and \eqref{eq:M1}, $\sum_{b<j\le g-b}\E\min(1,|X_j(H_j)-1|)\to0$; and $f_b(G_b)\to1$ in probability by \eqref{eq:B1}.
+\end{itemize}
+So the nonnegative integrand tends to $1$ in probability, and $\Col(G)\ge(1-o(1))R_*$. In particular $G$ has a one-factorization.
+
+\subsection{Upper bound}
+Let $\U$ be the uniform law on ordered one-factorizations of $G$, $G_J$ the union of the colours in $J$ and $D_j=\KL(\mathrm{law}_{\U}(G_J)\,\|\,\nu_j)$, which by symmetry of the colours depends only on $j=|J|$. Let $\mathsf D=\max_{b\le j\le g-b}D_j$ and $v=\log(\Col(G)/R_*)\ge-o(1)$. In what follows $o(1)(1+\mathsf D)$ denotes a quantity bounded by $\eps_N(1+\mathsf D)$, $\eps_N\to0$.
+
+\emph{($\alpha$) One colour.} For $b<j\le g-b$, $|J|=j$ and $\lambda=j^{1+\omega}$,
+\begin{equation}\label{eq:alpha}
+ \E_{\U}\log X_j(G_J)\le\eps_j+\frac{D_j+C}{\lambda}+O(N^{-8}).
+\end{equation}
+On $\mathcal G=\{\|A_{G_J}/j-\Pi\|\le2j^{-\rho}\}$ Lemma~\ref{lem:ratio} gives $\log X_j\le\eps_j+C\Delta$, and by \eqref{eq:dv} and Proposition~\ref{prop:motifs}, $C\,\E_{\U}\Delta\le(D_j+\log\E_{\nu_j}\e^{C\lambda\Delta})/\lambda\le(D_j+C')/\lambda$. Off $\mathcal G$, $\log X_j\le CN\log N$, and $\U(\mathcal G^c)=O(N^{-10})$ by Lemma~\ref{lem:colours}. Summing \eqref{eq:alpha} over $j$ gives $o(1)(1+\mathsf D)$.
+
+\emph{($\beta$) Blocks.} By \eqref{eq:dv} with $h=2\log f_b$ and \eqref{eq:B1}, for $|J|=b$: $\E_{\U}\log f_b(G_J)\le(D_b+\log\E_{\nu_b}f_b^2)/2\le\mathsf D/2+o(1)$. Let $\mathsf T$ be the relative entropy of the law under $\U$ of the first $2b$ matchings from the uniform law on $2b$-tuples of disjoint matchings, and $F_1,F_2$ the two blocks. By symmetry, \eqref{eq:dv} and Proposition~\ref{prop:two},
+\[
+ 2\,\E_{\U}\log f_b(G_J)=\E_{\U}\log f_b(F_1)f_b(F_2)\le\mathsf T+o(1).
+\]
+
+\emph{($\gamma$) First reading.} Let $b\le j\le g-b$, $|J|=j$. With $H(\cdot)$ the entropy under $\U$,
+\[
+ \log\Col(G)=H(\U)\le H(G_J)+H(\text{colours of }J\mid G_J)+H(\text{other colours}\mid G_J),
+\]
+and $H(G_J)=\log|\Sf_j|-D_j$. Reveal the colours of $J$ one at a time until $b$ remain: each step costs at most $\E\log Z(\text{current graph})$, the rest at most $\E\log\Col$. Do the same with the other $g-j$ colours. A current graph of degree $l$ has the law of $G_I$, $|I|=l$. Hence
+\[
+ \log\Col(G)\le\log|\Sf_j|-D_j+\sum_{b<l\le j}\E\log Z(G_{(l)})+\sum_{b<l\le g-j}\E\log Z(G_{(l)})+2\log P_b+2\,\E\log f_b .
+\]
+From $|\Sf_l|z^*_l=|\Sf_{l-1}|z^*_{g-l+1}$ and Proposition~\ref{prop:M}, $|\Sf_j|=(1+o(1))|\Sf_b|\prod_{b<l\le j}r_{g-l+1}/r_l$. Since $|\Sf_b|P_b=(1+o(1))C_b(G)$ (Section~\ref{sec:blocks}) and by \eqref{eq:init}, the main terms add up to $\log R_*+o(1)$. With \eqref{eq:alpha},
+\begin{equation}\label{eq:g}
+ v+D_j\le2\,\E_{\U}\log f_b+o(1)(1+\mathsf D)\le\mathsf T+o(1)(1+\mathsf D).
+\end{equation}
+
+\emph{($\delta$) Second reading.} Reveal first the first $2b$ matchings (entropy at most $\log C_{2b}(G)-\mathsf T$), then the remaining colours one at a time until $b$ remain. By \eqref{eq:init} the main terms are again $\log R_*$, so
+\begin{equation}\label{eq:d}
+ v+\mathsf T\le\E_{\U}\log f_b+o(1)(1+\mathsf D)\le\mathsf D/2+o(1)(1+\mathsf D).
+\end{equation}
+
+\emph{Conclusion.} Take $j$ with $D_j=\mathsf D$ in \eqref{eq:g} and add \eqref{eq:d}: $2v+\mathsf D\le\mathsf D/2+o(1)(1+\mathsf D)$. Since $v\ge-o(1)$, we get $\mathsf D=o(1)$, and then $v\le o(1)$. This proves Theorem~\ref{thm:main}(i), and $\mathsf D=o(1)$ is Corollary~\ref{cor:union}.\qed
+The conclusion of Corollary~\ref{cor:union} holds in fact for every fixed $\kappa>0$, since increasing $\kappa$ only narrows the range of $|J|$.

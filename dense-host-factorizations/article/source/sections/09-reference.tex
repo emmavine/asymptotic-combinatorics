@@ -1,0 +1,81 @@
+\section{Norms, concentration on the complete graph, and reference values}\label{sec:reference}
+
+\subsection{Choice of constants}\label{ss:constants}
+In order: $\delta$; $\kappa$ as in Section~\ref{sec:blocks}; $\ell=\lceil2/\kappa\rceil+2$; $\rho=\delta/(4\ell)$; $L\ge2\ell$ satisfying the condition of Lemma~\ref{lem:zero} for this $\rho$ (then also for $\rho=1/3$); the family $\Cf$ of connected simple graphs with a cycle and at most $L$ edges; and $\omega$ given by Proposition~\ref{prop:motifs} for $\Cf$. From now on $\Sf_j$ is the set of $j$-factors of the host $G$, $\nu_j$ the uniform law on it, and $\Delta$ is as in Section~\ref{sec:motifs}. By Proposition~\ref{prop:motifs}, for $j\ge b$,
+\begin{equation}\label{eq:D}
+ \E_{\nu_j}\Delta\le Cj^{-1-\omega},\qquad\nu_j(\Delta>1/j)\le C\e^{-j^{\omega}}.
+\end{equation}
+
+\subsection{Norms}
+\begin{lemma}\label{lem:norm}
+For $j\ge b$ and $H\in\Sf_j$ with $\Delta(H)\le1/j$: $\|A_H/j-\Pi\|\le j^{-\rho}$.
+\end{lemma}
+\begin{proof}
+$\|A_H/j-\Pi\|^{2\ell}\le\tr(A_H/j)^{2\ell}-1=\sum_\sigma\inj(Q_\sigma,H)\,j^{-2\ell}-1$, the sum over the quotients $Q_\sigma$ of the cycle $C_{2\ell}$ given by closed walks. Trees have at most $\ell$ edges and give at most $Nj^{-\ell}\le1/j$. A quotient with a cycle, other than $C_{2\ell}$, gives $T_Qj^{e(Q)-2\ell}$; if $e(Q)<2\ell$ this is $O(1/j)$ since $t^*_Q$ is bounded; if $e(Q)=2\ell$ then $v(Q)<e(Q)$, $t^*_Q=O(1/N)$ and again $T_Q=O(1/j)$. Finally $I_C=N^{v}(g/N)^{e}(1+O(N^{-\delta}))$ (replace the edges of $A_*$ by $\frac gN\mathbf J$ one at a time), so $|T_{C_{2\ell}}-1|\le\Delta+|t^*_{C_{2\ell}}-1|=O(1/j+N^{-\delta})$. The total is $O(j^{-\delta})=O(j^{-4\rho\ell})$.
+\end{proof}
+
+\begin{lemma}\label{lem:colours}
+Let $H_j$ be the union of $j\ge b$ colours chosen at random from a \emph{fixed} ordered one-factorization of $G$. For every $K$, $\PP(\|A_{H_j}/j-\Pi\|>2j^{-\rho})=O(N^{-K})$, uniformly in the factorization.
+\end{lemma}
+\begin{proof}
+This is the argument of Lemma~\ref{lem:OF62}. Let $\Pi_c$ be the colour classes and $\xi_c$ independent Bernoulli of parameter $j/g$. In $\E\tr(\sum(\xi_c-j/g)\Pi_c)^{2s}$ a word of colours contributes only if each letter occurs twice at least, and then at most $N(j/g)^{\sigma}$, $\sigma$ the number of distinct letters; the total is at most $C_sNj^s$. Conditioning on exactly $j$ colours costs at most $g+1$. Markov's inequality gives $\PP(\|A_{H_j}-\frac jgA_*\|>j^{2/3})=O(N^2j^{-s/3})$, and $\|A_*/g-\Pi\|\le N^{-\delta}$.
+\end{proof}
+
+\subsection{Concentration on the complete graph from degree $N^\kappa$}
+The next proposition is \cite[Proposition~9.1]{OF} with the threshold $N^{1/200}$ lowered to $N^\kappa$. There the statement reads: uniformly for $b\le j\le d$, $\E_{\mu_j}|Z/z_j-1|\le C(j^{-3/2}+N^{-2})$, and for $2j\ge n$, $\E_{\mu_j}(Z/z_j-1)^2\le CN^{-3}$ and $\log z_j=\log(\pmk p^n)+\E_{\mu_j}\Lambda_G+O(N^{-3})$. We repeat the proof with the changes. Here $p=j/d$, $b=\lceil N^\kappa\rceil$, $\bar\Lambda_j=\E_j\Lambda_G$.
+
+\begin{proposition}\label{prop:conc}
+Uniformly for $b\le j\le d$:
+\begin{enumerate}
+\item[(i)] $\E_j|Z/z_j-1|\le C(j^{-3/2}+N^{-2})$;
+\item[(ii)] $|\log z_j-\log(\pmk p^n)-\bar\Lambda_j|\le C(j^{-3/2}+N^{-2})$;
+\item[(iii)] for every fixed $c_1>0$ and $j\ge c_1N$: $\E_j(Z/z_j-1)^2\le CN^{-3}$ and $\log z_j=\log(\pmk p^n)+\bar\Lambda_j+O(N^{-3})$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $j=d$ everything is trivial. Put $\zeta=Z/z_j$.
+
+\emph{Dense degrees, $j\ge c_1N$.} Here $|B_{uv}|\le C/N$, so $\Lambda_G$ is bounded on all $j$-regular graphs (Lemma~\ref{lem:OF75}: each component of $F$ has at least as many edges as vertices). Let $D=\Lambda_G-\bar\Lambda_j$ and $\Upsilon=Z/(\pmk p^n\e^{\bar\Lambda_j})$. By Lemma~\ref{lem:OF53}, $\|V_G\|\le j^{2/3}/2$, hence $\|B_G\|\le j^{-1/3}/2$, outside an event of probability $\e^{-cN^{4/3}}$; on it Lemma~\ref{lem:zero} gives $\Upsilon=\e^{D+O(N^{-4})}$. Always $\Upsilon\le\e^{CN}$. Since $\E_jD=0$ and $\E_jD^2=O(N^{-3})$ (Lemma~\ref{lem:OF81}), $\E_j\Upsilon=1+O(N^{-3})$ and $\E_j(\Upsilon-1)^2=O(N^{-3})$. As $\zeta=\Upsilon/\E_j\Upsilon$, this is (iii). Taking $c_1=1/4$ gives (i) and (ii) for $j\ge N/4$.
+
+\emph{Sparse degrees, $b\le j<N/4$.} Let $\alpha_j=z_j/(\pmk p^n\e^{\bar\Lambda_j})$ and call $G$ good if $\|B_G\|\le j^{-1/3}$. On good graphs $\log\zeta=D-\log\alpha_j+O(N^{-4})$. Since $\E_j\zeta=1$ we have $\E_j|\zeta-1|=2\E_j(1-\zeta)^+$, whence
+\[
+ \E_j|\zeta-1|\le2\bigl((\Var_{\mu_j}\Lambda_G)^{1/2}+\max(\log\alpha_j,0)+CN^{-4}+\mu_j(\text{not good})\bigr).
+\]
+By Lemmas~\ref{lem:OF81} and~\ref{lem:OF62} it suffices to bound $\log\alpha_j$ from above. Call $G$ \emph{exceptional} if $\|B_G\|>2j^{-1/3}$ or $|D|>1$, and let $\nu=\E_j[Z\ind_{\mathrm{exc}}]/z_j$. On the other graphs $Z\le\pmk p^n\e^{\bar\Lambda_j+CN^{-4}}(1+D+D^2)$, and the last factor is positive for all $D$; averaging, $(1-\nu)z_j\le\pmk p^n\e^{\bar\Lambda_j+CN^{-4}}(1+\Var\Lambda_G)$. So $\log\alpha_j\le CN^{-4}+\Var\Lambda_G+2\nu$ if $\nu\le\frac12$.
+
+\emph{Bound for $\nu$.} The map $(G,M)\mapsto(G'=G\setminus M,M)$ is a bijection, and with $r(G')$ the proportion of perfect matchings $M$ of the complement $\bar G'$ for which $G'\cup M$ is exceptional,
+\[
+ \nu=\frac{\E_{j-1}[Z(\bar G')\,r(G')]}{\E_{j-1}Z(\bar G')}\le\Bigl(\frac{\E_{N-j}Z^2}{z_{N-j}^2}\Bigr)^{1/2}(\E_{j-1}r^2)^{1/2}\le(2\,\E_{j-1}r)^{1/2},
+\]
+by (iii) at the degree $N-j>3N/4$. Write $Y_H=NB_H$, so that $Y_G=(1-\frac1j)Y_{G'}-\frac{\mathbf J-I}j+\frac{A_M}{p}$, $pN\ge j$. Thus if $\|B_{G'}\|\le(j-1)^{-1/3}$ then $\|B_G\|\le(1-\frac1j)(j-1)^{-1/3}+\frac2j\le2j^{-1/3}$. With the graphs $F_i$ and the coefficients $c_i$ of degree $j$ of Lemma~\ref{lem:OF76}, $\inj(F_i,G)=\inj(F_i,G')+\mathrm{new}_i$, so $D=D'(G')+\varsigma+\sum c_i\,\mathrm{new}_i$, where $D'=\sum c_i(\inj(F_i,G')-\E_{j-1}\inj(F_i,\cdot))$ and $\varsigma=\sum c_i(\E_{j-1}-\E_j)\inj(F_i,\cdot)$. By Lemma~\ref{lem:OF61}, $\E_l\inj(F,\cdot)=(N)_v(l/d)^e(1+O(1/l))$, so $\varsigma=O(1/j)$. Hence
+\[
+ r(G')\le\ind_{\{\|B_{G'}\|>(j-1)^{-1/3}\}}+9D'^2+\sum_i(3|\mathcal I|c_i)^4\,\E_M\,\mathrm{new}_i^4 .
+\]
+Now $\E_{j-1}D'^2\le Cj^{-3}$ (Lemma~\ref{lem:OF81} at degree $j-1$), and $c_i^4\,\E_{j-1}\E_M\mathrm{new}_i^4\le Cj^{-4}$ (Lemma~\ref{lem:OF93}, where $2j<n$). With Lemma~\ref{lem:OF62}, $\E_{j-1}r\le C(N^{-4}+j^{-3})$, so $\nu\le C(j^{-3/2}+N^{-2})$. This proves (i).
+
+(ii) On the event $\{$good, $|D|\le1$, $|\zeta-1|\le\frac12\}$, of probability $1-o(1)$, $|\log\alpha_j|\le|D|+2|\zeta-1|+CN^{-4}$. Average over this event.
+\end{proof}
+
+\subsection{Reference values}
+By Lemma~\ref{lem:shape}, $\Lambda_H=NQ_N(1/j,h(H))$. Put $\Lambda^*_j=NQ_N(1/j,t^*(j)/N)$ and $\Lambda^K_j=NQ_N(1/j,t^K(j)/N)$, where $t^K$ is $t^*$ computed for the host $K_N$.
+
+\begin{lemma}\label{lem:ref}
+On $\Sf_j$, $\Lambda_H=\Lambda^*_j+O(\Delta(H))$. Let $y_j=\pmk p_j^ne^{\Lambda^K_j}/z_j$, $p_j=j/d$. For $b\le j\le d$, $|\log y_j|\le C(j^{-3/2}+N^{-2})$; hence $\sum_{b\le j\le d}|\log y_j|\to0$, and $|\log y_j|=O(N^{-3/2})$ if $j\ge c_0N/2$.
+\end{lemma}
+\begin{proof}
+The first claim is clear since $Q_N$ is a bounded polynomial and $h_C=T_C/N$. By Proposition~\ref{prop:conc}(ii) it suffices that $\bar\Lambda_j-\Lambda^K_j=O(j^{-3/2})$, and this is at most $C\sum_{C\in\Cf}\E_j|T_C-t^K_C|$. Lemma~\ref{lem:OF81} gives $\Var_{\mu_j}T_C\le Cj^{-3}$ ($j<d$), and Lemma~\ref{lem:OF61} gives $\E_jT_C=\frac{(N)_v}{d^e}(1-\iota(\frac1j-\frac1d)+O(j^{-2}))=t^K_C+O(j^{-2})$, as $v\le e$. For $j=d$, $T_C=t^K_C$.
+\end{proof}
+
+\begin{lemma}\label{lem:ratio}
+Let $\gamma=\log(Z(G)/z_g)$ and $r_j=z_je^{\gamma}$. Then $\gamma=O(N^{-\delta})$, and there are $\eps_j$ with $\eps_j\to0$ uniformly and $\sum_{b\le j\le g}\eps_j\to0$ such that for all $b\le j\le g$ and $H\in\Sf_j$ with $\|A_H/j-\Pi\|\le3j^{-\rho}$,
+\[
+ \Bigl|\log\frac{Z(H)}{r_j}\Bigr|\le\eps_j+C\Delta(H).
+\]
+\end{lemma}
+\begin{proof}
+Let $\Theta(j)=\Lambda^*_j-\Lambda^K_j=N\Phi(1/j)$, $\Phi(x)=Q_N(x,t^*(x)/N)-Q_N(x,t^K(x)/N)$. Since $|I_C/g^e-(N)_v/d^e|=O(N^{-\delta})$ and $t^*,t^K$ are bounded and affine in $x=1/j$, one finds $t^*-t^K=O(N^{-\delta})$, its derivative likewise, and $\Phi'(x)=O(N^{-1-\delta})$. Hence $\Theta(g)=O(N^{-\delta})$ and $|\Theta(j)-\Theta(g)|\le CN^{-\delta}/j$. At $j=g$, $t^*_C=T_C(G)$, so Lemma~\ref{lem:zero} gives $\gamma=\Theta(g)+\log y_g+O(N^{-4})$. For $H$ as in the statement, $\|B_H\|\le4j^{-\rho}$ and Lemma~\ref{lem:zero} gives
+\[
+ \log\frac{Z(H)}{r_j}=\log y_j+(\Lambda_H-\Lambda^*_j)+(\Theta(j)-\Theta(g))-\log y_g+O(N^{-4}).
+\]
+Take $\eps_j=|\log y_j|+|\log y_g|+CN^{-\delta}/j+CN^{-4}$ and use Lemma~\ref{lem:ref}; note $g|\log y_g|=O(N^{-1/2})$.
+\end{proof}

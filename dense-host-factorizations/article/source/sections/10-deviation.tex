@@ -1,0 +1,40 @@
+\section{The mean deviation of the number of perfect matchings}\label{sec:deviation}
+
+\begin{lemma}[Kahn--Lov\'asz, unpublished; Alon--Friedland \cite{AF}]\label{lem:bregman}
+Every $j$-regular graph $H$ on $N=2n$ vertices has $Z(H)\le(j!)^{n/j}$.
+\end{lemma}
+\begin{proof}
+A pair of perfect matchings determines injectively a permutation $s$ supported on $A_H$ (orient each cycle of the union of length $\ge4$ by following the first matching from its smallest vertex), so $Z(H)^2\le\per A_H$. It remains to prove $\per A_H\le(j!)^{N/j}$ (Br\'egman's inequality; here is the entropy proof of Radhakrishnan \cite{Rad}). Let $s$ be uniform among these permutations. For an ordering $\tau$ of the rows, by the chain rule $\log\per A_H=H(s)=\sum_iH(s(i)\mid s(i'),\ i'\text{ before }i\text{ in }\tau)\le\sum_i\E\log R_i$, where $R_i$ is the number of ones of row $i$ in columns not yet used. Average over a uniform $\tau$: for fixed $s$, the $j$ columns of row $i$ are used by $j$ rows, including row $i$, and $R_i$ is the number of these rows not preceding $i$, which is uniform on $\{1,\dots,j\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:M}
+Let $z^*_j=\E_{\nu_j}Z$ and $e_j=\E_{\nu_j}|Z/z^*_j-1|$. Then $\sum_{b\le j\le g}\bigl(e_j+|z^*_j/r_j-1|\bigr)\to0$.
+\end{proposition}
+\begin{proof}
+For $j=g$, $\Sf_g=\{G\}$ and there is nothing to prove. Call $H\in\Sf_j$ \emph{exceptional} if $\|A_H/j-\Pi\|>3j^{-\rho}$ or $\Delta(H)>c_2$, where $c_2>0$ is a small constant. By Lemma~\ref{lem:norm} and \eqref{eq:D}, $\nu_j(\mathrm{exc})\le C\e^{-j^\omega}$. On the other factors Lemma~\ref{lem:ratio} gives $|Z/r_j-1|\le C(\eps_j+\Delta)$. Hence
+\begin{equation}\label{eq:M1}
+\begin{gathered}
+ \E_{\nu_j}[\ind_{\mathrm{ne}}Z]=r_j\bigl(1+O(\eps_j+j^{-1-\omega}+\e^{-j^\omega})\bigr),\\
+ \E_{\nu_j}\bigl[\ind_{\mathrm{ne}}|Z/r_j-1|\bigr]=O(\eps_j+j^{-1-\omega}),
+\end{gathered}
+\end{equation}
+where ne means non-exceptional. Let $\mathsf n_j=\E_{\nu_j}[\ind_{\mathrm{exc}}Z]/z^*_j$. Then $z^*_j(1-\mathsf n_j)=\E[\ind_{\mathrm{ne}}Z]$ and
+\[
+ e_j\le\Bigl|\frac{r_j}{z^*_j}-1\Bigr|+\frac{r_j}{z^*_j}\E\Bigl[\ind_{\mathrm{ne}}\Bigl|\frac Z{r_j}-1\Bigr|\Bigr]+\mathsf n_j+\nu_j(\mathrm{exc}),
+\]
+so it suffices to show that $\sum\mathsf n_j\to0$.
+
+\emph{Degrees $j>g/2$.} Here $\Lambda^K_j=O(1)$, so $r_j\ge N^{-C}(j/\e)^n$, while $Z\le(j!)^{n/j}\le N^C(j/\e)^n$. Hence $Z/r_j\le N^C$. As $z^*_j\ge r_j/2$ by \eqref{eq:M1}, $\mathsf n_j\le N^C\e^{-j^\omega}$.
+
+\emph{Degrees $b\le j\le g/2$.} The map $(H,M)\mapsto(H'=H\setminus M,M)$ gives $|\Sf_j|z^*_j=\sum_{H'\in\Sf_{j-1}}Z(G\setminus H')$ and
+\[
+ \mathsf n_j=\frac{\E_{\nu_{j-1}}[Z(G\setminus H')\,r(H')]}{\E_{\nu_{j-1}}Z(G\setminus H')},
+\]
+where $r(H')$ is the proportion of perfect matchings $M$ of $G\setminus H'$ with $H'\cup M$ exceptional. Call $H'$ good if $\|A_{H'}/(j-1)-\Pi\|\le(j-1)^{-\rho}$; then $\nu_{j-1}(\text{bad})\le C\e^{-(j-1)^\omega}$. For good $H'$ the graph $G\setminus H'$ has degree $h=g-j+1\ge g/2$ and $\|A_{G\setminus H'}/h-\Pi\|=O(N^{-\rho})$, so it lies in $\Hcl_N(c_0/2,\rho/2)$. By Proposition~\ref{prop:counts} with $k=1$, $Z(G\setminus H')=\pmk(h/N)^n\e^{O(1)}$, from above and below. For arbitrary $H'$, $Z\le(h!)^{n/h}\le N^C\pmk(h/N)^n$. Therefore $\mathsf n_j\le C\,\E[\ind_{\mathrm{good}}r(H')]+N^C\nu_{j-1}(\text{bad})$.
+
+For good $H'$, $\|A_{H'\cup M}/j-\Pi\|\le(j-1)^{-\rho}+2/j\le3j^{-\rho}$. Also $T_C(H'\cup M)=T_C(H')(1-1/j)^{e}+\mathrm{new}_C/j^{e}$, where $\mathrm{new}_C$ counts the injections of $C$ into $H'\cup M$ using $M$, and $t^*_C(j)-t^*_C(j-1)=O(j^{-2})$; hence
+\[
+ \Delta(H'\cup M)\le 2\,\Delta(H')+\frac Cj+\sum_{C\in\Cf}\frac{\mathrm{new}_C}{j^{e(C)}} .
+\]
+So $H'\cup M$ can be exceptional only if $\Delta(H')>c_2/4$ (probability $\e^{-cj^\omega}$) or some $\mathrm{new}_C/j^{e}$ exceeds a constant. It suffices that $\E[\ind_{\mathrm{good}}\E_M\mathrm{new}_C^4]\le Cj^{4(e-1)}$. Expand in four injections, with union $\mathsf U$; let $S_M$ be its edges taken in $M$ and $S_o$ the others. By Lemma~\ref{lem:presence} applied to the host $G\setminus H'$ with $k=1$, $\PP(S_M\subset M\mid H')\le(C/N)^{|S_M|}$; by the same lemma on $G$, $\nu_{j-1}(S_o\subset H')\le(Cj/N)^{|S_o|}$. Every component of $\mathsf U$ has at least as many edges as vertices, and $|S_o|\le4(e-1)$ since each copy has an edge in $M$. So the sum is at most $C\,N^{v(\mathsf U)-|\mathsf U|}j^{|S_o|}\le Cj^{4(e-1)}$. Markov's inequality gives $\E[\ind_{\mathrm{good}}r]\le Cj^{-4}$, hence $\mathsf n_j\le C'j^{-4}$ for large $N$.
+\end{proof}

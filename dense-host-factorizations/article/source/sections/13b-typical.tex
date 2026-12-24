@@ -1,0 +1,51 @@
+\section{Typical regular graphs: proof of Theorem~\ref{thm:typical}}\label{sec:typical}
+
+This section does not use Sections~\ref{sec:poly}--\ref{sec:explicit}; its only inputs are Lemmas~\ref{lem:OF41}, \ref{lem:OFprod} and~\ref{lem:OF91}. Here $b=\lfloor N^{1/200}\rfloor$, $d=N-1$, $\mathcal R_j$ is the set of $j$-regular graphs on $[N]$, $\mu_j$ the uniform law on it, $G^c$ the complement of $G$, $f_j(G)=\Col(G)/P_j$ and $e_j=\E_{\mu_j}|Z/z_j-1|$.
+
+\subsection{An exact identity}
+Count the pairs $(H,M)$ with $H\in\mathcal R_j$ and $M$ a perfect matching of $H$. Their number is $|\mathcal R_j|z_j$. The map $(H,M)\mapsto(H'=H\setminus M,M)$ sends them bijectively to the pairs with $H'\in\mathcal R_{j-1}$ and $M$ a perfect matching of the complement of $H'$. Since complementation maps $\mathcal R_{j-1}$ onto $\mathcal R_{N-j}$, we get $|\mathcal R_j|z_j=|\mathcal R_{j-1}|z_{N-j}$. By induction on $g$, starting from $|\mathcal R_0|=1$,
+\[
+ |\mathcal R_g|\,P_g\,P_{d-g}=P_d\qquad(0\le g\le d).
+\]
+A one-factorization of $K_N$ is the same as a choice of the union $G\in\mathcal R_g$ of its first $g$ colours, a one-factorization of $G$ and one of $G^c$. So $\sum_{G\in\mathcal R_g}\Col(G)\Col(G^c)=\Col(K_N)$, and therefore
+\begin{equation}\label{eq:pair}
+ \E_{\mu_g}\bigl[f_g(G)\,f_{d-g}(G^c)\bigr]=\frac{\Col(K_N)}{P_d}=1+o(1),
+\end{equation}
+by Lemma~\ref{lem:OFprod}.
+
+\subsection{A lower bound for each factor}
+Define functions $h_j$ on $\mathcal R_j$, $j\ge b$, by $h_b(G)=\min(1,f_b(G))$ and, for $j>b$,
+\[
+ h_j(G)=w_j(G)\,\frac1{Z(G)}\sum_Mh_{j-1}(G\setminus M),\qquad w_j(G)=\max\Bigl(0,\,1-\Bigl|\frac{Z(G)}{z_j}-1\Bigr|\Bigr),
+\]
+the sum over the perfect matchings $M$ of $G$, with $h_j(G)=0$ if $Z(G)=0$. Then $0\le h_j\le1$. Also $h_j\le f_j$: by induction, since $w_j\le Z/z_j$, $\Col(G)=\sum_M\Col(G\setminus M)$ and $P_j=P_{j-1}z_j$.
+
+\begin{lemma}\label{lem:back}
+$\E_{\mu_j}h_j=1-o(1)$ uniformly for $b\le j\le d-b$.
+\end{lemma}
+\begin{proof}
+Let $b<j\le d-b$, and let $T_j(H')$ be the probability of obtaining $H'$ by removing from $G\sim\mu_j$ a uniform perfect matching of $G$ (nothing is obtained if $Z(G)=0$). Since $1-w_j\le|Z/z_j-1|$ and $0\le h_{j-1}\le1$,
+\[
+ \E_{\mu_j}h_j\ge\sum_{H'}T_j(H')\,h_{j-1}(H')-e_j .
+\]
+Let $\tau$ be the law of $H\setminus M$ for a uniform pair $(H,M)$ as above. Then $\sum_{H'}|T_j(H')-\tau(H')|\le e_j$: compare the two laws pair by pair, a pair having probability $1/(|\mathcal R_j|Z(H))$ in the first and $1/(|\mathcal R_j|z_j)$ in the second. By the bijection above, $\tau(H')=\mu_{j-1}(H')\,Z(H'^c)/z_{N-j}$, so $\sum_{H'}|\tau(H')-\mu_{j-1}(H')|=e_{N-j}$. Hence
+\[
+ \E_{\mu_j}h_j\ge\E_{\mu_{j-1}}h_{j-1}-2e_j-e_{N-j}.
+\]
+Sum from $b+1$ to $j$. All indices $i$ and $N-i$ which occur lie in $[b,d-b]$, so
+\[
+ \E_{\mu_j}h_j\ge\E_{\mu_b}\min(1,f_b)-3\sum_{b\le i\le d-b}e_i .
+\]
+The last sum tends to $0$ (Lemma~\ref{lem:OF91}), and $\E_{\mu_b}\min(1,f_b)\ge1-\E_{\mu_b}|f_b-1|=1-o(1)$ by Lemma~\ref{lem:OF41}.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:typical}]
+Let $b\le g\le d-b$ and $G\sim\mu_g$, so that $G^c\sim\mu_{d-g}$. Put $f=f_g(G)$, $f'=f_{d-g}(G^c)$, $h=h_g(G)$, $h'=h_{d-g}(G^c)$. Then $0\le h\le\min(1,f)$, $0\le h'\le\min(1,f')$, and by Lemma~\ref{lem:back} there is $\eta_N\to0$, not depending on $g$, with $\E h,\E h'\ge1-\eta_N$ and, by \eqref{eq:pair}, $\E ff'\le1+\eta_N$. Since $(1-h)(1-h')\ge0$, $\E hh'\ge1-2\eta_N$; hence the nonnegative variable $ff'-hh'$ has expectation at most $3\eta_N$. Let $0<\eps\le1$. If $f<1-\eps$ then $1-h>\eps$, an event of probability at most $\eta_N/\eps$. If $f>1+\eps$ then $ff'-hh'\ge(f-h)h'\ge\eps h'$, so either $h'<1/2$, of probability at most $2\eta_N$, or $ff'-hh'\ge\eps/2$, of probability at most $6\eta_N/\eps$. Therefore $\PP(|f-1|>\eps)\le9\eta_N/\eps$.
+\end{proof}
+
+\subsection{The mean for small degrees}
+We justify a fact used in the introduction: if $g=o(N^{1/3})$ then $\E_{\mu_g}\Col=(1+o(1))P_g$. This is the computation in the proof of \cite[Lemma~3.3]{OF}. By \cite[Lemma~3.1]{OF}, the number of perfect matchings of the complement of an $i$-regular graph on $[N]$ is $\pmk\exp(-i/2+O(i^2/N))$, uniformly for such $i$. Choosing $g$ disjoint matchings one at a time, their number of ordered choices is $C_g=\pmk^g\exp(-g(g-1)/4+O(g^3/N))$. By the identity of the first subsection, $|\mathcal R_g|P_g=P_d/P_{d-g}=\prod_{i=1}^{g}z_{N-i}$, and $z_{N-i}$ is the mean number of perfect matchings in the complement of an $(i-1)$-regular graph; so $|\mathcal R_g|P_g$ has the same expression. Hence $\E_{\mu_g}\Col=C_g/|\mathcal R_g|=(1+o(1))P_g$. Together with \cite[Theorem~1.2]{Portier} this gives Theorem~\ref{thm:typical} for $g\le N^{1/10}$.
+
+\subsection{Agreement with Theorem~\ref{thm:main}}
+Let $c_0N\le g\le N-1-b$. A uniform $g$-regular graph lies in $\Hcl_N(c_0,\delta)$ with probability $1-o(1)$ (Section~\ref{ss:examples}), and by Proposition~\ref{prop:conc}(iii), $\E_{\mu_g}(Z/z_g-1)^2\le CN^{-3}$, so that $(g-1)(Z/z_g-1)\to0$ in probability. Hence the factor $(Z(G)/z_g)^{g-1}$ of Theorem~\ref{thm:main}(i) is $1+o(1)$ for typical $G$, and Theorem~\ref{thm:main}(i) gives $\Col(G)=(1+o(1))P_g$, as Theorem~\ref{thm:typical} does. The two arguments use results of \cite{OF} but are otherwise different. In this range Theorem~\ref{thm:main}(iii) and Section~\ref{sec:explicit} give in addition the explicit value $P_g=(1+o(1))\,c^{\,g-1}W(g)\,\e^{-g/(6N)}$; this value of $P_g$ is obtained within the proof of part~(iii) and is not stated separately in Lean, and for $g=o(N)$ we give none.

@@ -1,0 +1,47 @@
+\section{Numerical checks}\label{sec:numerics}
+
+The following computations test formula (iii) at small sizes. They are no evidence for the asymptotic statement beyond that, and were run by the authoring tools, not independently. The scripts and their raw outputs are in the folder \texttt{scripts} distributed with this article. Let $\mathrm{err}=\log\Col(G)-\log F(G)$, where $F(G)$ is the main term of (iii) and $\gamma_*$ is computed from eigenvalues in floating point. Counts are exact for small cases and otherwise estimated by unbiased sequential importance sampling (the last four degrees counted exactly); standard errors are statistical. On $18$ hosts with $(N,g)=(12,6),(12,8),(14,7)$ the estimator agreed with the exact count within $1.5$ standard errors.
+
+\emph{Complete graph} (exact values from \cite{OEIS}):
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$N$&4&6&8&10&12&14\\
+\midrule
+err&$+0.162$&$-0.245$&$+0.118$&$-0.0348$&$-0.0062$&$-0.0081$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Variation between hosts.} A regression of $\log\Col$ on $(g-1)\gamma_*$, with one intercept per $(N,g)$, $14\le N\le24$, over $33$ random, circulant and doubled Paley hosts, gives the slope $1.01$ (bootstrap 95\% interval $[0.75,1.09]$); the predicted value is $1$.
+
+The same regression on $(g-1)\log Z(G)$, over the same $33$ hosts, gives the slope $0.937$, with 95\% interval $[0.924,0.995]$. \emph{This interval does not contain the value $1$ predicted by part~(i): at these sizes the data deviate from it.} The deviation is not due to nearly bipartite hosts, which are not among the $33$ (adding them lowers the slope to $0.877$ $[0.845,0.916]$). About half of it comes from one host, the random circulant with $(N,g)=(20,10)$, which has the largest norm $\|R\|$ in the sample ($0.585$). Keeping only the $32$ hosts with $\|R\|\le0.55$ gives $0.968$ $[0.906,1.005]$; this threshold was chosen after seeing the data, and over the $24$ random hosts alone the slope is $0.957$ $[0.911,1.007]$. As to size, the two regressions differ by $g-1$ times the error in part~(ii), and the largest value of $(g-1)|\mathrm{error}|$ in a group with $g=N/2$ lies between $0.066$ and $0.17$, whereas the deviation of the slope amounts to about $0.05$ over the range of the group $(20,10)$. So the deviation is of the order of the finite size terms observed. The theorem gives no rate for its $o(1)$, so these data can neither confirm that the deviation disappears as $N$ grows nor rule it out.
+
+\emph{Nearly bipartite hosts.} Including $12$ ``nearly bipartite'' hosts, obtained from a bipartite graph by a fixed fraction of switchings, in the regression on $(g-1)\gamma_*$ gives $1.09$ $[1.04,1.11]$. These hosts carry most of the leverage and leave the hypothesis as $N\to\infty$; the discrepancy may be a finite size effect, which these data cannot decide. For $g\approx3N/4$ the predicted variation is comparable with the noise.
+
+\emph{The exponent $g-1$.} Fitting $\log\Col=\mathrm{const}+k\log Z$ over $24$ random hosts with $g=N/2$:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$N$&10&12&14&16&18&20\\
+\midrule
+$g-1$&4&5&6&7&8&9\\
+fitted $k$&4.29&4.69&5.78&6.77&7.72&8.76\\
+\bottomrule
+\end{tabular}
+\end{center}
+Among $k\in\{g-2,g-1,g\}$, $g-1$ gives the smallest residual at every $N$. For these random hosts the fitted value stays about $0.25$ below $g-1$ for $12\le N\le20$ (it is above $g-1$ at $N=10$); the figure does not apply to other families. The mean of $\mathrm{err}$ over these hosts is between $+0.001$ and $+0.019$, and its root mean square decreases from $0.138$ ($N=10$) to about $0.009$ ($N=18,20$, where noise matters).
+
+\emph{Part (ii)}, with exact $Z$: over the non-bipartite hosts with $g\approx N/2$, the maximum of $|\mathrm{error}|$ is $0.028$, $0.017$, $0.011$, $0.009$, $0.0066$, $0.0064$ for $N=14,16,\dots,24$.
+
+\emph{An intermediate estimate converges slowly.} Step~(v) of the proof of Proposition~\ref{prop:gauss}, in the case P with $k=3$, concerns $P(x)=\per x$ for $3\times3$ matrices $x$. At the point $w$ with all entries $k^{-1/2}$ it says that $\mathsf r=\E_\eta\prod_vP(w+\eta_v)/P(w)^N$ satisfies $\tilde{\mathsf r}=\mathsf r\,\e^{-k/(2p)}\to1$, $p=g/N$. For $p=1/2$ and random regular hosts, we have the following.
+\begin{itemize}
+\item \emph{Computed} from a formal first-order expansion (not a proof): $\log\tilde{\mathsf r}=-c_N/N+O(N^{-2})$, where $c_N$, evaluated on the host used, is $19.5$, $18.4$, $17.7$, $17.2$ for $N=24,30,36,42$, and $c_N\to c\approx14.6$.
+\item \emph{Measured} by Monte-Carlo, with exact hafnians: $\tilde{\mathsf r}=0.6405(58)$, $0.6932(72)$, $0.7192(76)$, $0.7502(93)$ for the same $N$ (standard errors on the last digits).
+\item \emph{Fitted} on $N=24,30,36$ only: the next term, $\log\tilde{\mathsf r}\approx-c_N/N+213/N^2$. This gives $0.7500$ at $N=42$, a prediction for a size not used in the fit, but by a formula which is partly fitted. The first-order term alone gives $0.665$.
+\end{itemize}
+As a simple check with the limit $1$ and the constant $c=14.6$, the remaining difference $\log\tilde{\mathsf r}+c/N$, multiplied by $N^2$, is $94$, $108$, $98$ for $N=24,30,36$. So the data are compatible with the limit $1$, but this step of the proof is still off by a quarter at $N=42$, although the final formula is far more accurate at smaller sizes: the small errors in the tables above say nothing about the individual steps. The scripts are in \texttt{scripts/field}.
+
+\emph{A bipartite control}, excluded by the hypothesis: $\mathrm{err}=0.72,0.88,1.05,1.23,1.41,1.60$ for $N=14,\dots,24$. It grows, as it should not be small.
+
+\emph{Limits.} All data on $\Col$ and $Z$ have $N\le24$ and $g\ge N/2$: neither a small ratio $g/N$ nor large $N$ is tested, $N_0$ is not explicit, and beyond the smallest sizes the values of $\Col$ are statistical estimates.

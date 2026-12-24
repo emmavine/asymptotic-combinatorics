@@ -1,0 +1,118 @@
+\section{Subgraph counts in a random factor}\label{sec:motifs}
+
+Let $\Cf$ be a fixed finite family of connected simple graphs each containing a cycle, and $\nu_j$ the uniform law on the $j$-factors $F_j$ of the host $G$. For $F\in\Cf$ let $I_F=\inj(F,G)$,
+\[
+ T_F(H)=\frac{\inj(F,H)}{j^{e(F)}},\qquad t^*_F(j)=\frac{I_F}{g^{e(F)}}\Bigl(1-\iota(F)\Bigl(\frac1j-\frac1g\Bigr)\Bigr),\qquad\Delta(H)=\sum_{F\in\Cf}|T_F(H)-t^*_F(j)|
+\]
+for a $j$-factor $H$ of $G$.
+
+\begin{proposition}\label{prop:motifs}
+There is $\omega>0$ such that for every $K$ there are $j_0=j_0(K)$ and $C_K$ with $\E_{\nu_j}\exp\bigl(Kj^{1+\omega}\Delta\bigr)\le C_K$ for all $j_0\le j\le g$ with $Nj$ even.
+\end{proposition}
+
+The proof occupies the section.
+
+\subsection{Reduction and parameters}
+For $j=g$, $\Delta=0$. Otherwise let $k=\min(j,g-j)\ge1$ and let $A$ be whichever of $H$, $G\setminus H$ has degree $k$; then $\nu_j$ corresponds to the uniform law on the $k$-factors $A$. For signs $c_F\in\{\pm1\}$ put $V=\sum_Fc_FT_F(H)$ and let $\PP_s\propto\e^{sV}$, $0\le s\le j^{1+\omega}$.
+
+Let $m_0$ bound $e(F)$ on $\Cf$; let $T>100/\delta$ be odd, and large enough in terms of $c_0$ for Lemma~\ref{lem:presence}; $\alpha=\delta/(10^4(T+m_0+1))$; $\omega=\alpha/50$; $T'$ odd with $(T'-1)/2\ge6/\alpha$, also large enough for Lemma~\ref{lem:presence}. There are three regimes: (a) $k=j<N^{1-\alpha}$ ($H=A$); (b) $k=g-j<N^{1-\alpha}$ ($H=G\setminus A$); (c) $k\ge N^{1-\alpha}$. We use length $T'$ in (a), (b) and $T$ in (c).
+
+\emph{Variation of $V$ under a switching} $H\to H'$ along a cycle $\mathcal O$ of bounded length. The graph $H\cup H'$ has degrees at most $j+C$. A modified injection uses an edge of $\mathcal O$; extending it along a spanning tree of $F$ through that edge shows $|\inj(F,H')-\inj(F,H)|\le Cj^{v-2}$, so $|\Delta T_F|\le Cj^{v-2-e}\le Cj^{-2}$, and $\le Cj^{-3}$ if $e(F)\ge v(F)+1$. So $s|\Delta V|\le Cj^{-1+\omega}=o(1)$: the ratios of weights are bounded, and Lemmas~\ref{lem:presence} and~\ref{lem:codeg} apply to $\PP_s$.
+
+In what follows $F$ is a labelled graph with $f\le m_0$ vertices and $h\le m_0$ edges (a member of $\Cf$ or a spanning subgraph of one). A \emph{placement} $\varphi$ is an injection of $V(F)$ into $[N]$; it is \emph{admissible} if $\varphi F\subset G$. Let $\av X=(N)_f^{-1}\sum_{\varphi\text{ admissible}}X(\varphi)$, an average over \emph{all} injections in which the others count $0$. We write $F,E$ for $\varphi F,\varphi E$.
+
+\subsection{The switching identity}
+Let $\varphi$ be admissible, $e\in F$, $E=F\setminus\{e\}$, $xy=\varphi e$, and let $\mathsf w=l^{-(t+1)}k^{-t}$ be the weight of a removal sequence (that of an addition sequence is $\mathsf wl/k$; here $T$ stands for the length in use and $T=2t+1$). Then
+\begin{equation}\label{eq:switchid}
+ \Bigl|\E_s[\ind_{\{F\subset A\}}U_-]-\frac{\pi}{\piq}\,\E_s[\ind_{\{E\subset A,\,e\notin A\}}U_+]\Bigr|\le\Def_\varphi:=2s\,\E_s\Bigl[\ind_{\{F\subset A\}}\sum_{\gamma\text{ valid removal}}N\mathsf w\,|\Delta V(\gamma)|\Bigr],
+\end{equation}
+because both terms on the left are sums of $N\mathsf w$ over the same pairs, weighted by the probability before and after the switching, and $|1-\e^{s\Delta V}|\le2s|\Delta V|$.
+
+\subsection{The defect}
+\begin{lemma}\label{lem:defa}
+In regime (a), $\av\,\pi^{-h}\Def\le C(j^{-2+\omega}+j^{\omega}/N)$.
+\end{lemma}
+\begin{proof}
+Members $M\in\Cf$ with $e(M)\ge v(M)+1$ contribute $s\cdot Cj^{-3}$, by $U_-\le C$ and Lemma~\ref{lem:presence}: this is $j^{-2+\omega}$. Let $M\in\Cf$ be unicyclic, $v=v(M)=e(M)$. Injections using two edges of $\mathcal O$ fix at least three vertices; there are at most $Cj^{v-3}$ (spanning tree through both), again giving $j^{-2+\omega}$. The others use one edge $a\in\mathcal O$ and have their other edges in $H=A$. So it suffices to bound, for each position $a$ on the cycle and each oriented edge $\mathsf f\in M$,
+\[
+ X=\frac1{(N)_f}\sum_\varphi\sum_zN\mathsf w\sum_{\psi:\,\psi\mathsf f=a}\PP_s\bigl(\varphi F\cup P_A(z)\cup\psi(M-\mathsf f)\subset A\bigr),
+\]
+where $z=(z_1,\dots,z_{T'-1})$ are the inner vertices of a simple path, $P_A(z)$ is the set of its $t$ edges in $A$, and $\psi$ runs over injections of $M$ sending $\mathsf f$ onto $a$. By Lemma~\ref{lem:presence} the probability is at most $(Ck/N)^{|\mathsf U|}$, $\mathsf U$ the union, and $N\mathsf w\le C(Nk)^{-t}$. Split into boundedly many cases according to which names coincide.
+\emph{The placement}: $(N)_f$ choices, compensating the normalisation, and $h$ edges whose factor $(k/N)^h$ is absorbed by $\pi^{-h}$.
+\emph{The path}: its edges in $A$ are $z_1z_2,z_3z_4,\dots$, disjoint and covering all inner vertices. Such a pair with two new vertices contributes $N^2\cdot k/N=Nk$; with one new vertex, $N\cdot k/N=k$; with none, at most $1$. Divided by $Nk$, each factor is $\le1$.
+\emph{The motif}: let $W_0$ be the set of vertices of $M$ sent by $\psi$ to vertices already named, $r=|W_0|\ge2$ (it contains the ends of $\mathsf f$). The edges of $M$ with an end outside $W_0$ are new and distinct; let $\mu$ be their number. The factor is at most $N^{v-r}(k/N)^\mu$. Since $M$ is unicyclic, at most $r$ edges lie inside $W_0$, so $\mu\ge v-r$ and the factor is at most $k^{v-r}\le k^{v-3}$ if $r\ge3$. If $r=2$, only $\mathsf f$ joins the two vertices ($M$ is simple), so $\mu=v-1$ and the factor is $k^{v-1}/N$.
+Hence $\pi^{-h}X\le C(k^{v-1}/N+k^{v-3})$. Multiplying by $sj^{-v}$, with $j=k$, gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:defb}
+In regime (b), $\av\,\pi^{-h}\Def\le CN^{-1+\omega}$.
+\end{lemma}
+\begin{proof}
+Here $j\ge g/2$, $|\Delta V|\le Cj^{-2}$, $U_-\le C$; use Lemma~\ref{lem:presence}.
+\end{proof}
+
+\emph{A good event, regime (c).} Keep each edge of $G$ in $A$ independently with probability $\pi$ and let $Y=A-\pi A_*$. For a unit vector $x$ Hoeffding's inequality gives $\PP(|x^{\T}Yx|>\tau)\le2\e^{-\tau^2}$; with a $\frac14$-net of $9^N$ points and $\tau=N^{0.65}/2$, $\PP(\|Y\|>N^{0.65})\le\e^{-cN^{1.3}}$. Conditioning on being a $k$-factor costs $\e^{O(N\log N)}$ (Lemma~\ref{lem:factors}) and the tilt $\e^{2s\max|V|}=\e^{O(N^{1+\omega})}$ (as $|V|\le CN/j$). So $\PP_s(\|Y\|>N^{0.65})\le\e^{-cN^{1.3}/2}$. Off that event, $P-\Pi=Y/k+R$ has norm at most $2N^{-\delta}$ and $Q-\Pi=(g/l)R-(k/l)(P-\Pi)$ at most $4N^{-\delta}$. So the assumption of Lemma~\ref{lem:large} holds, and $\|A_H-(j/N)\mathbf J\|\le4jN^{-\delta}$ ($H=A$ or $G\setminus A$).
+
+\begin{lemma}\label{lem:rooted}
+Let $M$ be a simple graph with $v$ vertices, $\mathsf f=ab\in M$, $A_H$ the adjacency matrix of a graph, $p=j/N$, and $\mathsf H(u,u')=\sum\prod_{cd\in M-\mathsf f}(A_H)_{z_cz_d}$, the sum over $z\in[N]^{V(M)}$ with $z_a=u$, $z_b=u'$. Then
+\[
+ \sum_{u,u'}\bigl|\mathsf H(u,u')-N^{v-2}p^{e(M)-1}\bigr|\le(e(M)-1)\,N^{v-1}\,\|A_H-p\mathbf J\|.
+\]
+\end{lemma}
+\begin{proof}
+With $\sigma(u,u')$ the sign of the difference, the sum is $\sum_z\sigma(z_a,z_b)\bigl[\prod_{M-\mathsf f}(A_H)-p^{e(M)-1}\bigr]$. Replace the edges one at a time. In the term where $cd$ carries $A_H-p\mathbf J$, fix all $z$ except $z_c,z_d$: it has the form $\sum\alpha(z_c)(A_H-p\mathbf J)_{z_cz_d}\beta(z_d)$ with $|\alpha|,|\beta|\le1$, because no other edge of $M-\mathsf f$ joins $c,d$ and $\{a,b\}\ne\{c,d\}$, so that $\sigma$ depends on at most one of $z_c,z_d$. It is at most $N\|A_H-p\mathbf J\|$ in absolute value.
+\end{proof}
+
+\begin{lemma}\label{lem:defc}
+In regime (c), $\av\,\pi^{-h}\Def\le CN^{-1-\delta/2}$.
+\end{lemma}
+\begin{proof}
+Off the good event, $\Def_\varphi$ receives at most $2sC\,\PP_s(\text{bad})$, which is negligible. Work on the good event. For unicyclic $M$ and oriented $\mathsf f$ let $R_{\mathsf f}(u,u')$ be the number of injections with $\mathsf f\mapsto(u,u')$ and $M-\mathsf f\subset H$; $|R_{\mathsf f}-\mathsf H_{\mathsf f}|\le CN^{v-3}$ for $u\ne u'$. Let $D(u,u')=\sum_{\mathsf f}|R_{\mathsf f}(u,u')-N^{v-2}p^{v-1}|$. By Lemma~\ref{lem:rooted} the average of $D$ over $u\ne u'$ is at most $C(N^{v-3}jN^{-\delta}+N^{v-3})$. The edges of $\mathcal O$ are alternately added to $H$ and removed ($\epsilon_a=\pm1$, $\sum\epsilon_a=0$) and
+\[
+ \inj(M,H')-\inj(M,H)=\sum_{a\in\mathcal O}\epsilon_a\sum_{\mathsf f}R_{\mathsf f}(a)+O(j^{v-3}).
+\]
+The constant $N^{v-2}p^{v-1}$ cancels, so $|\Delta T_M|\le j^{-v}\sum_{a\in\mathcal O}D(a)+Cj^{-3}$. Drop the indicators of $F$ and of validity. For a step $m$ of the path, summing over $x,y$ and all sequences, and using that the rows and columns of $P,Q$ have sum $1$,
+\[
+ \sum_{x,y}\sum_z\mathsf w\,D(z_{m-1},z_m)=\sum_{u,u'}(X_m)_{uu'}D(u,u')\le\frac1k\sum_{u,u'}D(u,u'),\qquad X_m\in\{P,Q\}.
+\]
+For the closing edge $a=xy$, $\sum_zN\mathsf w\le N(QP\cdots Q)_{xy}\le C$. Hence $\av_\varphi\sum_\gamma N\mathsf w\sum_{a\in\mathcal O}D(a)\le C(N/k)\cdot(\text{average of }D)$. Since $j\ge k\ge N^{1-\alpha}$,
+\[
+ \av\sum_\gamma N\mathsf w\,|\Delta V|\le CN^{\alpha}j^{-v}N^{v-3}(jN^{-\delta}+1)+Cj^{-3}\le CN^{-2-\delta+\alpha m_0}+CN^{-3+3\alpha},
+\]
+the motifs with $e(M)\ge v+1$ being part of the term $Cj^{-3}$. Multiply by $2s\le2N^{1+\omega}$ and $\pi^{-h}\le CN^{\alpha m_0}$.
+\end{proof}
+
+\subsection{Inclusion probabilities and conclusion}
+Let $p_F(\varphi)=\pi^{-h}\PP_s(\varphi F\subset A)$. It vanishes if $\varphi$ is not admissible and is bounded otherwise; $p_\varnothing=1$.
+
+\begin{lemma}\label{lem:inclusion}
+For admissible $\varphi$, $p_F(\varphi)=1-\iota(F)\bigl(\frac1k-\frac1g\bigr)+r_F(\varphi)$, where $\av|r_F|$ is at most {\rm(a)} $C(j^{-2+\omega}+j^\omega/N)$; {\rm(b)} $C(N^{-1+\omega}+\ind_{\{h\ge3\}}k^{-2})$; {\rm(c)} $CN^{-1-\delta/4}$.
+\end{lemma}
+\begin{proof}
+Induction on $h$; for $h=0$, $r=0$. Let $e\in F$, $E=F\setminus\{e\}$, and write $U_-=D_0+\mathcal E_-$, $U_+=D_0-d_E/k+\mathcal E_+$, with $D_0=1$ in (a), (b) (Lemma~\ref{lem:small}) and $D_0=1-C_T/N$ in (c) (Lemma~\ref{lem:large}). Insert this in \eqref{eq:switchid}, use $\PP(E\subset A,e\notin A)=\PP(E\subset A)-\PP(F\subset A)$, and divide by $\pi^h$:
+\[
+ D_0\,p_F=\frac{p_E-\pi p_F}{\piq}\Bigl(D_0-\frac{d_E}k\Bigr)+\mathrm{err},
+\]
+\[
+ |\mathrm{err}|\le\frac{\pi^{-(h-1)}}{\piq}\E_s\bigl[\ind_{\{E\subset A,e\notin A\}}|\mathcal E_+|\bigr]+\pi^{-h}\E_s\bigl[\ind_{\{F\subset A\}}|\mathcal E_-|\bigr]+\pi^{-h}\Def .
+\]
+\emph{Average of the error.} In (a), (b) the term with $\mathcal E_-$ is $O(1/N)$, and the term with $\mathcal E_+$ is $O(1/N+\ind_{\{h\ge3\}}k^{-2})$ by Lemmas~\ref{lem:presence} and~\ref{lem:codeg} (with $|E|=h-1$; the product $\deg_E(x)\deg_E(y)$ is nonzero only if $|E|\ge2$). Add Lemma~\ref{lem:defa} or~\ref{lem:defb}. In (c), on the good event $\ind_{\{E\subset A\}}|\mathcal E_\pm|\le\mathsf e(x,y)$, of average $O(N^{-1-\delta/3})$; off it $\mathcal E_\pm$ is bounded and the probability negligible. With $\pi^{-h}\le CN^{\alpha m_0}$ and Lemma~\ref{lem:defc} the average is $O(N^{-1-\delta/4})$.
+
+\emph{Solving.} Since $\pi/k=1/g$,
+\[
+ p_F=p_E\,\frac{D_0-d_E/k}{D_0-d_E/g}+\frac{\piq\,\mathrm{err}}{D_0-d_E/g}.
+\]
+The coefficient is bounded; it equals $1$ if $d_E=0$, and $1-d_E(\frac1k-\frac1g)+O(1/(Nk))$ otherwise. An admissible $\varphi$ for $F$ is admissible for $E$, and $\iota(F)=\iota(E)+d_E$. A product of two corrections occurs only if $h\ge3$ and is $O(k^{-2})$; and $O(1/(Nk))$ is within each of the three bounds (in (c) it is $O(N^{-2+\alpha})$). This closes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:motifs}]
+In regimes (a), (c) with $H=A$, Lemma~\ref{lem:inclusion} estimates $(j/g)^{-h}\PP_s(\varphi F\subset H)$. If $H=G\setminus A$ ($k=g-j$), then $\PP_s(\varphi F\subset H)=\sum_{J\subset F}(-\pi)^{|J|}p_J$ over the spanning subgraphs $J$. The main terms give $\sum_J(-\pi)^{|J|}(1-\iota(J)(\frac1k-\frac1g))=\piq^{h}-(\frac1k-\frac1g)\,\iota(F)\,\pi^2\piq^{h-2}$. As $\piq=j/g$ and $(\pi/\piq)^2(\frac1k-\frac1g)=\frac1j-\frac1g$, we get
+\[
+ (j/g)^{-h}\PP_s(\varphi F\subset H)=1-\iota(F)\Bigl(\frac1j-\frac1g\Bigr)+O\Bigl(\sum_{J\ne\varnothing}\pi^{|J|}|r_J|\Bigr).
+\]
+In (b), $\pi\le CN^{-\alpha}$, so $\pi|r_J|$ has average $O(N^{-1-\alpha+\omega})$ (the term $k^{-2}$ occurs only for $|J|\ge3$, and $\pi^3k^{-2}=O(N^{-2})$). In all regimes therefore
+\[
+ \av\Bigl|(j/g)^{-h}\PP_s(\varphi F\subset H)-1+\iota(F)\Bigl(\frac1j-\frac1g\Bigr)\Bigr|\le Cj^{-1-2\omega}:
+\]
+in (a), $N\ge j^{1+\alpha}$; in (b), $j\le N$; in (c), $2\omega\le\delta/4$. Now for $F\in\Cf$, $\E_sT_F=j^{-h}\sum_\varphi\PP_s(\varphi F\subset H)=\frac{(N)_v}{g^h}\av\bigl[(j/g)^{-h}\PP_s(\varphi F\subset H)\bigr]$, $(N)_v\av1=I_F$, and $(N)_v/g^h=O(1)$ since $v\le h$. So $|\E_sT_F-t^*_F(j)|\le Cj^{-1-2\omega}$, uniformly in $s$ and in the signs. Since $\frac{\dif}{\dif s}\log\E_{\nu_j}\e^{s\sum c_F(T_F-t^*_F)}=\E_s\sum c_F(T_F-t^*_F)$, integrating and summing over the signs gives $\E_{\nu_j}\e^{s\Delta}=O(1)$ for $s\le j^{1+\omega}$. Replace $\omega$ by $\omega/2$; then $Kj^{1+\omega/2}\le j^{1+\omega}$ for $j\ge j_0(K)=K^{2/\omega}$.
+\end{proof}

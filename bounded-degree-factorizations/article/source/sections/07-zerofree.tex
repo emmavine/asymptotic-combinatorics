@@ -1,0 +1,577 @@
+\section{A zero-free disc after separating the constant direction}\label{sec:zerofree}
+
+This section supplies the analytic input of the proof of Theorem~\ref{thm:local} that concerns the kept graph $G[C]$ produced by the cleaning. We study the homogeneous integrand $\Wh_C(t;P_v)$ of Lemma~\ref{st:XIV.4} for general site measures $P_v$. We show that it is a Gaussian integral with a small complex covariance, times explicit factors (identity \eqref{eq:s30}); that the remaining factor is a hard-core polymer gas without zero in the disc $|t|\le j^\tau$; and that its logarithm is an absolutely convergent sum of local terms (Theorem~\ref{thm:zf-disc}). In \S\ref{ssec:zf-boundary} we compare $\Wh_C(1;P_v)$ with $\Wh_C(1;P)$ when the measures $P_v$ differ from a common measure $P$ near the boundary of $C$ (Proposition~\ref{st:VII.4}).
+
+Two facts make the interaction weak. After the constant direction has been separated by the real integral \eqref{eq:s28}, the interaction matrix $\Bm_C=A_{C,C}/j-\ind_C\ind_C^\T/N$ has small norm by \eqref{eq:s21}; and the edge factors $(1+y)\e^{-y}$ differ from $1$ only at second order in $y$. The Gaussian tools (a forest interpolation formula for complex symmetric covariances, and a cluster expansion) are proved here in full. We use only classical facts from Section~\ref{sec:classical}: Gaussian calculus (Lemma~\ref{st:XX.5}), the number of trees with prescribed degrees (Lemma~\ref{st:XX.6}), and basic integration theory and complex analysis (Lemmas~\ref{st:XX.10} and~\ref{st:XX.11}).
+
+\subsection{Setting and statements}\label{ssec:zf-setting}
+
+\emph{Standing assumptions.} Throughout this section $G$ is a $j$-regular graph on $[N]$ with adjacency matrix $A$, where $N^{1/201}\le j\le D$; thus $N\le j^{201}$. We are given $S\subset[N]$; we put $C=[N]\setminus S$, $r_v=|N_G(v)\cap S|$ for $v\in C$, and $\Bm_C=A_{C,C}/j-\ind_C\ind_C^\T/N$, and we assume
+\begin{equation}\label{eq:zf-standing}
+ \|\Bm_C\|_\op\le j^{-\rho},\qquad r_v\le j^{1-6\rho}\quad(v\in C),\qquad |S|\le Nj^{-60\rho}.
+\end{equation}
+The first two conditions are \eqref{eq:s21}; all three hold when the cleaning of Proposition~\ref{st:XV} does not fail. Here $0<\rho<\frac1{500}$ and $\tau=\rho^2/10^7$ are the global constants, and we put
+\[
+ k_0=\lceil 500/\rho\rceil,\qquad\text{so that}\qquad \tau k_0\le\rho/10^4,\qquad (\rho-\tau)k_0\ge499.9 .
+\]
+The letter $t$ denotes a complex parameter (the interaction strength); the size of $S$ is written $|S|$ or $n_S$.
+
+\emph{Norms and constants.} For $w\in\C^n$, $|w|$ is the Euclidean norm; for $h\in\C^C$ we also use $\|h\|_1$, $\|h\|_2=|h|$ and $\|h\|_\infty$. For a matrix $M$, $\|M\|=\|M\|_\op$ is the operator norm, $\|M\|_{\infty\to\infty}=\max_u\sum_v|M_{uv}|$ and $\|M\|_{1\to1}=\max_v\sum_u|M_{uv}|$; $|M|$ is the matrix of the moduli of the entries, $M\circ M'$ the entrywise product, and inequalities between real matrices are entrywise. Every row of an $n\times n$ matrix has absolute sum at most $\sqrt n\,\|M\|$. All statements hold for $N\ge N_0$ (hence $j\ge j_0$). Unless said otherwise, the constants $C$ (which may change from line to line) and $N_0$ depend only on $\rho$ and on the constants $c_\star,C_\star$ of \eqref{eq:s29}; in \S\ref{ssec:zf-boundary} they may also depend on $\Delta$, $L_0$ and the constants of \eqref{eq:s35}.
+
+\emph{Site families.} A \emph{site family} is a family $(P_v)_{v\in C}$ of complex Borel measures on $\C$ with $P_v[1]=1$, carried by $\{|\xi|\le j^{2\tau}\}$, whose means $m_v=P_v[\xi]$ satisfy $|m_v|\le j^{2\tau}$, and such that
+\begin{equation}\label{eq:s29}
+ \int\e^{c_\star|\xi-m_v|^2}\,|\dif P_v|(\xi)\le C_\star\qquad(v\in C),
+\end{equation}
+for constants $0<c_\star\le1\le C_\star$ independent of $N$; $|\dif P_v|$ is the total variation measure. We write $m=(m_v)_{v\in C}$, $V_v=P_v[(\xi-m_v)^2]$ (the algebraic variance) and $V=\operatorname{diag}(V_v)$. By \eqref{eq:s29}, $\int|\dif P_v|\le C_\star$ and, as $y\le\e^{y}$,
+\[
+ |V_v|\le\int|\xi-m_v|^2\,|\dif P_v|\le C_\star/c_\star=:K_0 .
+\]
+For instance, if $1\le a\le\Delta$ and $|x|\le c_0$, the constant family $P_v=\Lm_x$ is a site family, with $c_\star=1$ and $C_\star$ depending only on $\Delta$, by Lemma~\ref{st:XIV.3}(c).
+
+\emph{The objects.} For $t\in\C$ with $|t|\le j^\tau$ put
+\begin{equation}\label{eq:zf-OmegaSigma}
+ \Omega=t\Bm_C,\qquad \Sigma=(I-\Omega V)^{-1}\Omega ;
+\end{equation}
+since $\|\Omega V\|\le K_0j^{\tau-\rho}\le\frac12$, $I-\Omega V$ is invertible and $\Sigma=\sum_{k\ge1}(\Omega V)^{k-1}\Omega$. The matrix $\Sigma$ is symmetric, because $(I-\Omega V)^{-1}\Omega=\Omega(I-V\Omega)^{-1}$. For $uv\in G[C]$ put $y_{uv}=t\xi_u\xi_v/j$ and $R_{uv}=(1+y_{uv})\e^{-y_{uv}}-1$, and for $v\in C$ and $w\in\C$ put
+\[
+ U_v(w,\xi)=\exp\big((\xi-m_v)w-V_vw^2/2\big).
+\]
+Recall (\S\ref{ssec:loc-integral}, before Lemma~\ref{st:XIV.4}) that
+\[
+ \Wh_C(t;P_v)=\bigotimes_{v\in C}P_v\Big[\e^{t\xi^\T\Bm_C\xi/2}\prod_{uv\in G[C]}(1+R_{uv})\Big];
+\]
+we use the same formula for complex measures $P_v$ of finite total variation and any mass, carried by $\{|\xi|\le j^{2\tau}\}$. For $h\in\C^C$ let
+\begin{equation}\label{eq:zf-Xi}
+ \Xi(h)=\E_\Sigma\bigotimes_{v\in C}P_v\Big[\prod_{v\in C}U_v(w_v+h_v,\xi_v)\prod_{uv\in G[C]}(1+R_{uv})\Big],
+\end{equation}
+where $\E_\Sigma$ is the holomorphic Gaussian expectation with covariance $\Sigma$ in the variables $w=(w_v)_{v\in C}$, defined in \S\ref{ssec:zf-gauss} (Definition~\ref{def:zf-EQ}). $\Xi$ also depends on $t$ and on the family $(P_v)$.
+
+\begin{proposition}[Gaussian representation]\label{st:I.11}
+Let $(P_v)$ be a site family and $|t|\le j^\tau$. Then $\Xi(h)$ is well defined for every $h\in\C^C$, analytic in $(t,h)$ for $|t|<j^\tau$, and
+\begin{equation}\label{eq:s30}
+ \Wh_C(t;P_v)=\det(I-\Omega V)^{-1/2}\,\exp\big(m^\T\Sigma m/2\big)\,\Xi(\Sigma m),
+\end{equation}
+where $\det(I-\Omega V)^{-1/2}=\exp\big(\frac12\sum_{k\ge1}\frac1k\tr(\Omega V)^k\big)$; this branch equals $1$ at $t=0$.
+\end{proposition}
+
+The proof is given in \S\ref{ssec:zf-square}. The covariance $\Sigma$ is small and has small row sums:
+
+\begin{lemma}[norms of $\Sigma$]\label{st:VII.0}
+Let $(P_v)$ be a site family.
+\begin{enumerate}
+\item[(a)] For $|t|\le j^\tau$, with $\delta=2j^{\tau-\rho}$ and $\alpha_R=\e j^{-2+10\tau}$,
+\begin{equation}\label{eq:s31}
+ \|\Sigma\|\le\delta,\qquad \|\Sigma\|_{\infty\to\infty}\le j^{\rho/1000},\qquad |R_{uv}|\le\alpha_R\quad\text{if }|\xi_u|,|\xi_v|\le j^{2\tau}.
+\end{equation}
+More precisely, the matrix $\Sigma^*$ with entries $\Sigma^*_{uv}=\sup_{|t|\le j^\tau}|\Sigma_{uv}|$ satisfies $\|\Sigma^*\|_{\infty\to\infty}\le j^{\rho/1000}$.
+\item[(b)] For $|t|\le1$, $\|\Sigma\|_{\infty\to\infty}=\|\Sigma\|_{1\to1}\le C_\Sigma$ and
+\begin{equation}\label{eq:s32}
+ |\Sigma_{uv}|\le C_\Sigma K_{uv},\qquad K=\frac{\ind_C\ind_C^\T}N+\sum_{k=1}^{k_0}\Big(\frac{A_{C,C}}j+\frac{\ind_C\ind_C^\T}N\Big)^k,
+\end{equation}
+where $C_\Sigma=(2+2K_0)^{k_0+2}$. The matrix $K$ is symmetric and nonnegative, $\|K\|_{\infty\to\infty}\le2^{k_0+1}$, and $K_{uv}\le2^{k_0+1}/j$ for all $u,v$. In particular the matrix of the $\sup_{|t|\le1}|\Sigma_{uv}|$ has row sums at most $2^{k_0+1}C_\Sigma$.
+\item[(c)] $\|\Bm_C\ind_C\|_1\le2|S|$ and $\|\Bm_C\ind_C\|_\infty\le j^{-6\rho}+|S|/N$. For $|t|\le1$, $\|\Sigma\ind_C\|_1\le C|S|$ and $\|\Sigma\ind_C\|_\infty\le C$. If $m_v=m$ for all $v\in C$, with $|m|\le M_0$, then $\|\Sigma m\|_\infty\le j^{-5\rho}$ for $|t|\le j^\tau$ and $N\ge N_0(\rho,K_0,M_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The row sums of $A_{C,C}$ are $j-r_v\le j$ and $|C|\le N$, so $\|\Bm_C\|_{\infty\to\infty}\le2$, and $|\Bm_C|\le A_{C,C}/j+\ind_C\ind_C^\T/N$. Split $\Sigma=\Sigma_\le+\Sigma_>$, where $\Sigma_\le=\sum_{k\le k_0}(\Omega V)^{k-1}\Omega$.
+
+(a) As $\|\Omega V\|\le\frac12$, $\|\Sigma\|\le2\|\Omega\|\le2j^{\tau-\rho}$ and $\|\Sigma_>\|\le2(K_0j^{\tau-\rho})^{k_0}j^{\tau-\rho}\le j^{-499}$, uniformly in $|t|\le j^\tau$; so every entry of $\Sigma_>$ is at most $j^{-499}$, and, as $N\le j^{201}$, every row of $|\Sigma_>|$ has sum at most $j^{-298}$. Next, entrywise and uniformly in $|t|\le j^\tau$, $|\Sigma_\le|\le\sum_{k\le k_0}j^{\tau k}K_0^{k-1}|\Bm_C|^k$, a matrix with row sums at most $\sum_{k\le k_0}(2j^\tau)^k\max(1,K_0)^{k-1}\le Cj^{\tau k_0}\le Cj^{\rho/10^4}$. This gives the bounds on $\|\Sigma^*\|_{\infty\to\infty}$ and $\|\Sigma\|_{\infty\to\infty}$. On the supports, $|y_{uv}|\le j^{5\tau-1}\le1$, and $(1+y)\e^{-y}-1=\sum_{l\ge2}\kappa_ly^l$ with $\kappa_l=(-1)^l(1-l)/l!$, $|\kappa_l|\le1/(l-2)!$, so $|R_{uv}|\le\e|y_{uv}|^2\le\alpha_R$.
+
+(b) For $|t|\le1$, $|(\Omega V)^{k-1}\Omega|\le K_0^{k-1}(A_{C,C}/j+\ind_C\ind_C^\T/N)^k$, while every entry of $\Sigma_>$ is at most $\|\Sigma_>\|\le2(K_0j^{-\rho})^{k_0}j^{-\rho}\le j^{-499}\le N^{-2}$. This gives \eqref{eq:s32}, as $\max(1,K_0)^{k_0}+1\le C_\Sigma$; the bound is uniform in $|t|\le1$. The row sums of $|\Sigma|$ are at most $\sum_{k\le k_0}2^k\max(1,K_0)^{k-1}+j^{-298}\le C_\Sigma$, and $\Sigma$ is symmetric. The entries of $A_{C,C}/j+\ind_C\ind_C^\T/N$ are at most $2/j$ and its row sums at most $2$, so the entries of its $k$-th power are at most $2^k/j$; summing over $k\le k_0$ and adding $1/N$ gives $K_{uv}\le2^{k_0+1}/j$, and similarly $\|K\|_{\infty\to\infty}\le1+\sum_{k\le k_0}2^k\le2^{k_0+1}$.
+
+(c) For $v\in C$, $(\Bm_C\ind_C)_v=(j-r_v)/j-|C|/N=-r_v/j+|S|/N$. As $\sum_{v\in C}r_v\le j|S|$, $\|\Bm_C\ind_C\|_1\le2|S|$, and \eqref{eq:zf-standing} gives the bound on $\|\Bm_C\ind_C\|_\infty$. For $|t|\le1$, $(I-\Omega V)^{-1}=\sum_{k\ge0}(\Omega V)^k$ has $\|\cdot\|_{1\to1}$ and $\|\cdot\|_{\infty\to\infty}$ at most $\sum_{k\le k_0}(2K_0)^k+2\sqrt N(K_0j^{-\rho})^{k_0+1}\le C$, and $\Sigma\ind_C=(I-\Omega V)^{-1}t\Bm_C\ind_C$. For the last statement, by \eqref{eq:zf-standing}, $\|\Omega\ind_C\|_\infty\le j^\tau(j^{-6\rho}+j^{-60\rho})\le2j^{\tau-6\rho}$, and $\|\Omega V\|_{\infty\to\infty}\le2K_0j^\tau$. Hence $\|\Sigma_\le m\ind_C\|_\infty\le M_0\sum_{k\le k_0}(2K_0j^\tau)^{k-1}2j^{\tau-6\rho}\le Cj^{\tau k_0-6\rho}\le Cj^{-6\rho+\rho/10^4}$, and $\|\Sigma_>m\ind_C\|_\infty\le M_0j^{-298}$. Both are small compared with $j^{-5\rho}$.
+\end{proof}
+
+The main result of this part is the following. The cluster sums and the bound \eqref{eq:zf-clusterbound} are described in Proposition~\ref{st:I.13}.
+
+\begin{theorem}[zero-free disc]\label{thm:zf-disc}
+Let $(P_v)$ be a site family.
+\begin{enumerate}
+\item[(a)] For $|t|\le j^\tau$ and $\|h\|_\infty\le j^{-\rho/2}$, $\Xi(h)\ne0$. There is a logarithm $\log\Xi(h)$, continuous, analytic in $h$ on $\|h\|_\infty<j^{-\rho/2}$ for each such $t$, and analytic in $(t,h)$ for $|t|<j^\tau$, $\|h\|_\infty<j^{-\rho/2}$, which vanishes at $(t,h)=(0,0)$ and satisfies $|\log\Xi(h)|\le|C|/10$. It is the absolutely convergent cluster sum of Proposition~\ref{st:I.13}, whose terms depend on $h$ only through the coordinates $h_v$ with $v$ in their supports, and which satisfies \eqref{eq:zf-clusterbound}.
+\item[(b)] The same holds for $|t|\le1$ and $\|h\|_\infty\le c_1$ (analyticity in $h$ on $\|h\|_\infty<c_1$ for each such $t$), where $c_1\in(0,\frac14]$ is the constant of Corollary~\ref{st:I.14}.
+\item[(c)] If $P_v=P$ for all $v\in C$ and the mean $m$ of $P$ satisfies $|m|\le M_0$, then $\Wh_C(t;P)\ne0$ for $|t|\le j^\tau$, and the logarithm of $\Wh_C(t;P)$ which vanishes at $t=0$ is analytic for $|t|<j^\tau$ and bounded there by $C(M_0)N$.
+\end{enumerate}
+\end{theorem}
+
+In (a) nothing is assumed about the means $m_v$. This is why the identity \eqref{eq:s30} separates the factor $\Xi(\Sigma m)$, and why in \S\ref{ssec:zf-boundary} the factor $\Xi(0)$ is compared first. The proof of Theorem~\ref{thm:zf-disc} is completed in \S\ref{ssec:zf-cluster}.
+
+\subsection{Holomorphic Gaussian expectations}\label{ssec:zf-gauss}
+
+Let $I$ be a finite set and $Q$ a complex symmetric $I\times I$ matrix; $Q$ need not be Hermitian. For a polynomial $f$ in the variables $w=(w_u)_{u\in I}$, $\E_Qf$ is defined by \emph{Wick's formula}: for a finite set $H$ and a map $a:H\to I$,
+\begin{equation}\label{eq:zf-wick}
+ \E_Q\prod_{e\in H}w_{a(e)}=\sum_{\pi}\prod_{\{e,e'\}\in\pi}Q_{a(e)a(e')},
+\end{equation}
+the sum over the perfect matchings $\pi$ of $H$ (it is $0$ if $|H|$ is odd), extended linearly. We call the elements of $H$ \emph{half-edges}; a pair of $\pi$ whose two half-edges sit at the same site $u$ carries $Q_{uu}$.
+
+\begin{lemma}[real realisation]\label{st:I.1}
+Let $\delta>0$ and $\|Q\|\le\delta$. The real symmetric matrix
+\[
+ K_Q=\delta I_{2|I|}+\frac12\begin{pmatrix}\Re Q&\Im Q\\ \Im Q&-\Re Q\end{pmatrix}
+\]
+has its spectrum in $[\delta/2,3\delta/2]$. Let $(X,Y)$ be a centred real Gaussian vector on $\R^I\times\R^I$ with covariance $K_Q$, and $\eta=X+\mathrm iY$. Then $\E[\eta_u\eta_v]=Q_{uv}$, $\E f(\eta)=\E_Qf$ for every polynomial $f$, and $\E\e^{\zeta^\T\eta}=\e^{\zeta^\T Q\zeta/2}$ for $\zeta\in\C^I$. The density of $(X,Y)$ is at most $3^{|I|}$ times the density of $2|I|$ independent centred real Gaussian variables of variance $3\delta/2$.
+\end{lemma}
+
+We call $\eta$ a \emph{realisation of $Q$ with parameter $\delta$}, and the law of $2|I|$ independent centred Gaussians of variance $3\delta/2$ the \emph{reference law} $\PP_\delta$ (expectation $\E_\delta$).
+
+\begin{proof}
+Write $Q=Q_1+\mathrm iQ_2$ with $Q_1,Q_2$ real symmetric. For $v=x+\mathrm iy\in\C^I$, $Q\bar v=(Q_1x+Q_2y)+\mathrm i(Q_2x-Q_1y)$; so the real matrix $\begin{pmatrix}Q_1&Q_2\\Q_2&-Q_1\end{pmatrix}$ represents the $\R$-linear map $v\mapsto Q\bar v$ of $\C^I\simeq\R^{2|I|}$, and its norm is at most $\|Q\|\le\delta$. This gives the spectrum of $K_Q$. Next $\E[\eta\eta^\T]=\E XX^\T-\E YY^\T+\mathrm i(\E XY^\T+\E YX^\T)=Q_1+\mathrm iQ_2$. For $\zeta\in\C^I$, $\zeta^\T\eta=(\zeta,\mathrm i\zeta)\cdot(X,Y)$, and Lemma~\ref{st:XX.5}(a) gives $\E\e^{\zeta^\T\eta}=\exp\big(\frac12(\zeta,\mathrm i\zeta)^\T K_Q(\zeta,\mathrm i\zeta)\big)=\e^{\zeta^\T Q\zeta/2}$. Isserlis' formula (Lemma~\ref{st:XX.5}(b)) for the linear forms $\eta_u$ of $(X,Y)$ gives \eqref{eq:zf-wick} for $\eta$. Finally, by Lemma~\ref{st:XX.5}(c), the density of $(X,Y)$ at $z\in\R^{2|I|}$ is $(2\pi)^{-|I|}(\det K_Q)^{-1/2}\e^{-z^\T K_Q^{-1}z/2}\le(2\pi)^{-|I|}(\delta/2)^{-|I|}\e^{-|z|^2/(3\delta)}=3^{|I|}(3\pi\delta)^{-|I|}\e^{-|z|^2/(3\delta)}$.
+\end{proof}
+
+Under $\PP_\delta$, each $|\eta_u|^2$ is a sum of two squares of centred Gaussians of variance $3\delta/2$, so that, by Lemma~\ref{st:XX.5}(d),
+\begin{equation}\label{eq:zf-refmoment}
+ \E_\delta\e^{\gamma|\eta|^2}=(1-3\gamma\delta)^{-|I|}\qquad(0\le3\gamma\delta<1).
+\end{equation}
+
+\begin{lemma}[entire functions of Gaussian growth]\label{lem:zf-entire}
+\textup{(a)} Let $f$ be entire on $\C^n$ with $|f(w)|\le C_f\e^{\gamma|w|^2}$, and $f=\sum_\alpha c_\alpha w^\alpha$ its Taylor series. Then $\sum_\alpha|c_\alpha||w^\alpha|\le2^{n/2}C_f\e^{2\e\gamma|w|^2}$. If $n=1$, then $|f^{(r)}(w)|\le r!\,\e^{2\gamma}C_f\,\e^{2\gamma|w|^2}$ for $r\ge0$.
+
+\textup{(b)} Let moreover $\|Q\|\le\delta$, $12\e\gamma\delta<1$, and let $\eta$ be a realisation of $Q$ with a parameter $\delta'\in[\|Q\|,\delta]$. Then $f(\eta)$ is integrable and $\E f(\eta)=\lim_{k\to\infty}\E_Qf_{\le k}$, where $f_{\le k}=\sum_{|\alpha|\le k}c_\alpha w^\alpha$.
+
+\textup{(c)} Let $\Theta\subset\C^p$ be open, $Q(\theta)$ holomorphic on $\Theta$ with $\|Q(\theta)\|\le\delta$, and $f(w;\theta)$ holomorphic on $\C^n\times\Theta$ with $|f(w;\theta)|\le C_{\Theta'}\e^{\gamma|w|^2}$ for $\theta$ in each compact $\Theta'\subset\Theta$, where $12\e\gamma\delta<1$. Then $\theta\mapsto\E f(\eta_\theta;\theta)$, $\eta_\theta$ a realisation of $Q(\theta)$, is holomorphic on $\Theta$.
+\end{lemma}
+
+\begin{definition}\label{def:zf-EQ}
+In the situation of Lemma~\ref{lem:zf-entire}(b) we put $\E_Qf=\E f(\eta)$. By (b) this does not depend on the realisation, and it agrees with \eqref{eq:zf-wick} for polynomials.
+\end{definition}
+
+\begin{proof}[Proof of Lemma~\ref{lem:zf-entire}]
+(a) Cauchy's inequality (Lemma~\ref{st:XX.11}(a)) on the polydisc of radii $\varrho_l$ gives $|c_\alpha|\le C_f\e^{\gamma\sum_l\varrho_l^2}\prod_l\varrho_l^{-\alpha_l}$. Taking $\varrho_l=(\alpha_l/2\gamma)^{1/2}$ when $\alpha_l\ge1$, and letting $\varrho_l\to0$ when $\alpha_l=0$, we get $|c_\alpha|\le C_f\prod_{l:\alpha_l\ge1}(2\e\gamma/\alpha_l)^{\alpha_l/2}\le C_f\prod_l(2\e\gamma)^{\alpha_l/2}/\sqrt{\alpha_l!}$, since $k^k\ge k!$. By the Cauchy--Schwarz inequality, for $x\ge0$, $\sum_kx^k/\sqrt{k!}\le(\sum_k2^kx^{2k}/k!)^{1/2}(\sum_k2^{-k})^{1/2}=\sqrt2\,\e^{x^2}$. Hence $\sum_\alpha|c_\alpha||w^\alpha|\le C_f\prod_l\sqrt2\,\e^{2\e\gamma|w_l|^2}$. For $n=1$, Cauchy's inequality on the circle of radius $1$ around $w$ gives $|f^{(r)}(w)|\le r!\,C_f\e^{\gamma(|w|+1)^2}\le r!\,C_f\e^{2\gamma}\e^{2\gamma|w|^2}$.
+
+(b) By (a), $|f_{\le k}|$ and $|f|$ are at most $2^{n/2}C_f\e^{2\e\gamma|w|^2}$, and $f_{\le k}\to f$ pointwise. By Lemma~\ref{st:I.1} and \eqref{eq:zf-refmoment}, $\E\e^{2\e\gamma|\eta|^2}\le3^n\E_{\delta'}\e^{2\e\gamma|\eta|^2}<\infty$, since $6\e\gamma\delta'<1$. Dominated convergence (Lemma~\ref{st:XX.10}(b)) and Lemma~\ref{st:I.1} give $\E f(\eta)=\lim_k\E f_{\le k}(\eta)=\lim_k\E_Qf_{\le k}$.
+
+(c) For each $k$, $\E_{Q(\theta)}f_{\le k}(\cdot;\theta)$ is holomorphic: by \eqref{eq:zf-wick} it is a polynomial in the entries of $Q(\theta)$ and in the Taylor coefficients $c_\alpha(\theta)$, which are holomorphic in $\theta$ by Cauchy's integral formula. On a compact $\Theta'$, the proof of (a) bounds $|c_\alpha(\theta)|$ by $C_{\Theta'}\prod_l(2\e\gamma)^{\alpha_l/2}/\sqrt{\alpha_l!}$, uniformly in $\theta$. Using realisations with parameter $\delta$ and Lemma~\ref{st:I.1},
+\[
+ \big|\E f(\eta_\theta;\theta)-\E_{Q(\theta)}f_{\le k}(\cdot;\theta)\big|\le3^n\,\E_\delta\Big[\sum_{|\alpha|>k}C_{\Theta'}\prod_l\frac{(2\e\gamma)^{\alpha_l/2}|\eta_l|^{\alpha_l}}{\sqrt{\alpha_l!}}\Big],
+\]
+which tends to $0$ by dominated convergence, uniformly on $\Theta'$. A locally uniform limit of holomorphic functions is holomorphic (Lemma~\ref{st:XX.11}(b)).
+\end{proof}
+
+\subsection{Cumulants, trees and forests}\label{ssec:zf-forest}
+
+For complex random variables $X_u$ ($u\in I$) with finite moments, or for polynomials $X_u$ under $\E_Q$, the joint cumulants $\kappa(X_u:u\in B)$, $B\subset I$, are defined recursively by
+\begin{equation}\label{eq:zf-cumulants}
+ \E\prod_{u\in B}X_u=\sum_{\varpi}\prod_{B'\in\varpi}\kappa(X_u:u\in B'),
+\end{equation}
+the sum over the partitions $\varpi$ of $B$. By induction on $|B|$, $\kappa(X_u:u\in B)$ is multilinear in the $X_u$: the left side of \eqref{eq:zf-cumulants} is multilinear, and so is each term with $\varpi\ne\{B\}$, since every $u$ lies in exactly one block.
+
+\begin{lemma}[cumulants of monomials]\label{st:I.2}
+Let $n_u\ge0$ for $u\in I$, and let $H$ be a set of half-edges with $n_u$ half-edges at each site $u$. Under $\E_Q$, $\kappa(w_u^{n_u}:u\in I)$ is the sum of $\prod_{\{e,e'\}\in\pi}Q_{a(e)a(e')}$ over the perfect matchings $\pi$ of $H$ that are \emph{connected on $I$}, that is, such that the multigraph $G_\pi$ on $I$ formed by the pairs of $\pi$ joining distinct sites is connected.
+\end{lemma}
+
+\begin{proof}
+Let $c(B)$ be the sum over the matchings of the half-edges at the sites of $B$ that are connected on $B$. Every perfect matching of the half-edges at the sites of $B$ decomposes uniquely, along the connected components of $G_\pi$, into matchings connected on the blocks of a partition of $B$. By \eqref{eq:zf-wick}, $\E_Q\prod_{u\in B}w_u^{n_u}=\sum_\varpi\prod_{B'\in\varpi}c(B')$. This is the recursion \eqref{eq:zf-cumulants}, which determines the cumulants; hence $\kappa=c$.
+\end{proof}
+
+For a tree $T$ on $I$ and $\mathbf u=(u_f)_{f\in E(T)}\in[0,1]^{E(T)}$, let $\Theta^{T,\mathbf u}_{vv}=1$ and, for $v\ne w$, let $\Theta^{T,\mathbf u}_{vw}$ be the minimum of the $u_f$ over the edges $f$ of the path of $T$ from $v$ to $w$. For a forest $\varphi$ on $I$, define $\Theta^{\varphi,\mathbf u}$ in the same way inside each component of $\varphi$, and $\Theta^{\varphi,\mathbf u}_{vw}=0$ when $v,w$ lie in different components. Trees and forests are on labelled vertex sets; $\deg_T v$ is the degree of $v$ in $T$.
+
+\begin{lemma}[tree formula for polynomials]\label{st:I.3}
+For polynomials $g_v$ of one variable ($v\in I$), under $\E_Q$,
+\begin{equation}\label{eq:zf-tree}
+ \kappa\big(g_v(w_v):v\in I\big)=\sum_{T}\int_{[0,1]^{E(T)}}\prod_{vw\in E(T)}Q_{vw}\ \E_{Q\circ\Theta^{T,\mathbf u}}\Big[\prod_{v\in I}g_v^{(\deg_Tv)}(w_v)\Big]\dif\mathbf u ,
+\end{equation}
+the sum over the trees $T$ on $I$. For $|I|=1$ the only tree has no edge, and the formula reads $\E_Qg_v$.
+\end{lemma}
+
+\begin{proof}
+Both sides are multilinear in $(g_v)$, so it suffices to take $g_v(w)=w^{n_v}$. Let $H$ be as in Lemma~\ref{st:I.2}, let $\pi$ be a perfect matching of $H$ connected on $I$, and let $P(\pi)\subset\pi$ be the set of its pairs joining distinct sites. Give each $e\in P(\pi)$ a priority $U_e$, the $U_e$ being independent and uniform on $[0,1]$. Almost surely they are distinct, and the connected multigraph $G_\pi$ has a unique spanning tree $\hat T\subset P(\pi)$ of maximal total priority. \emph{Cycle property}: a spanning tree $\hat T\subset P(\pi)$ is this maximal tree if and only if every $e\in P(\pi)\setminus\hat T$, with ends at the sites $v\ne w$, satisfies $U_e<\min\{U_f:f\text{ on the path of }\hat T\text{ from }v\text{ to }w\}$. Indeed, if some $e$ violates this, exchanging $e$ with the edge of smallest priority of the cycle that $e$ closes in $\hat T$ increases the total priority. Conversely, assume the condition and let $\hat T'\ne\hat T$ be the maximal tree; choose $e\in\hat T'\setminus\hat T$. By the condition, $e$ has the smallest priority on the cycle it closes in $\hat T$; removing $e$ from $\hat T'$ disconnects $\hat T'$, and some edge $f\ne e$ of this cycle reconnects it; $f\notin\hat T'$, and $\hat T'-e+f$ has a larger total priority, a contradiction. Conditioning on the priorities $\mathbf u$ of the pairs of $\hat T$, we obtain
+\[
+ 1=\sum_{\hat T}\int_{[0,1]^{\hat T}}\prod_{e\in P(\pi)\setminus\hat T}\Theta^{\hat T,\mathbf u}_e\,\dif\mathbf u ,
+\]
+the sum over the spanning trees $\hat T\subset P(\pi)$ of $G_\pi$, where $\Theta^{\hat T,\mathbf u}_e$ is computed between the sites of the two half-edges of $e$. Multiply $\prod_{\{e,e'\}\in\pi}Q_{a(e)a(e')}$ by this sum; with $\Theta=1$ on the pairs inside one site,
+\[
+ \prod_{\pi}Q=\sum_{\hat T}\int\prod_{e\in\hat T}Q_e\prod_{e\in\pi\setminus\hat T}(Q\circ\Theta^{\hat T,\mathbf u})_e\,\dif\mathbf u .
+\]
+Sum over $\pi$. The pairs $(\hat T,\pi)$, with $\pi$ connected on $I$ and $\hat T\subset P(\pi)$ a spanning tree of $G_\pi$, are in bijection with the data: a tree $T$ on $I$ (the projection of $\hat T$); for each edge $vw$ of $T$, a half-edge at $v$ and a half-edge at $w$, all these half-edges being distinct; and an arbitrary perfect matching $\pi'$ of the remaining half-edges ($\pi=\hat T\cup\pi'$ is automatically connected on $I$). By \eqref{eq:zf-wick}, the sum over $\pi'$ is $\E_{Q\circ\Theta^{T,\mathbf u}}\prod_vw_v^{n_v-\deg_Tv}$, and the number of choices of the half-edges of the tree at $v$ is $(n_v)_{\deg_Tv}$. As $(n_v)_kw^{n_v-k}=(w^{n_v})^{(k)}$, Lemma~\ref{st:I.2} gives \eqref{eq:zf-tree}.
+\end{proof}
+
+\begin{lemma}[contraction]\label{st:I.4}
+For a forest $\varphi$ on $I$ and $\mathbf u\in[0,1]^{E(\varphi)}$, $\Theta^{\varphi,\mathbf u}=\int_0^1E^{(\vartheta)}\dif\vartheta$, where $E^{(\vartheta)}_{vw}=1$ if $v$ and $w$ are joined by a path of edges $f$ of $\varphi$ with $u_f\ge\vartheta$ (in particular $E^{(\vartheta)}_{vv}=1$), and $E^{(\vartheta)}_{vw}=0$ otherwise. Consequently $\|Q\circ\Theta^{\varphi,\mathbf u}\|\le\|Q\|$, and the same holds for every principal submatrix.
+\end{lemma}
+
+\begin{proof}
+Paths in a forest are unique, and $\min_fu_f=\int_0^1\ind[u_f\ge\vartheta\ \forall f]\dif\vartheta$. After a permutation, $E^{(\vartheta)}$ is block diagonal with blocks filled with $1$; so $Q\circ E^{(\vartheta)}$ is the direct sum of principal submatrices of $Q$, of norm at most $\|Q\|$, and an average of matrices of norm at most $\|Q\|$ has norm at most $\|Q\|$.
+\end{proof}
+
+\begin{lemma}[tree formula for entire functions]\label{st:I.5}
+Let $g_v$ ($v\in I$) be entire functions of one variable with $|g_v(w)|\le C_g\e^{\gamma|w|^2}$, let $\|Q\|\le\delta$ with $24\e\gamma\delta<1$, and let $\eta$ be a realisation of $Q$ with parameter $\delta$. Then \eqref{eq:zf-tree} holds for $\kappa(g_v(\eta_v):v\in I)$, the expectations on the right being those of Definition~\ref{def:zf-EQ}.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:zf-entire}(a), $g_v^{(r)}$ is entire with $|g_v^{(r)}(w)|\le r!\,\e^{2\gamma}C_g\e^{2\gamma|w|^2}$, and the derivatives of the Taylor truncations $g_{v,\le k}$ are the Taylor truncations of $g_v^{(r)}$; hence $|g_{v,\le k}^{(r)}(w)|\le\sqrt2\,r!\,\e^{2\gamma}C_g\e^{4\e\gamma|w|^2}$ for all $k$ and $r\le|I|$. The right side of \eqref{eq:zf-tree} only involves the expectations under $Q\circ\Theta^{T,\mathbf u}$, of norm at most $\delta$ by Lemma~\ref{st:I.4}, of products of such functions at distinct sites, whose growth exponent is $4\e\gamma$ and $12\e\gamma\delta<1$. By Lemma~\ref{st:I.1} and \eqref{eq:zf-refmoment}, these products are dominated, uniformly in $k$ and $\mathbf u$, by an integrable function under realisations with parameter $\delta$. Apply Lemma~\ref{st:I.3} to the $g_{v,\le k}$ and let $k\to\infty$: the moments of products of the $g_{v,\le k}(\eta_v)$ converge to those of the $g_v(\eta_v)$ (dominated convergence), hence so do the cumulants; on the right we use dominated convergence in $\eta$ and then in $\mathbf u$ (Lemma~\ref{st:XX.10}(b)), together with Lemma~\ref{lem:zf-entire}(b).
+\end{proof}
+
+\begin{corollary}[forest formula]\label{st:I.6}
+Under the hypotheses of Lemma~\ref{st:I.5}, for every finite $A\subset I$ and entire functions $f_v$ ($v\in A$) of the same growth,
+\begin{equation}\label{eq:zf-forest}
+ \E_Q\prod_{v\in A}f_v(w_v)=\sum_{\varphi}\int_{[0,1]^{E(\varphi)}}\prod_{vw\in E(\varphi)}Q_{vw}\ \E_{Q\circ\Theta^{\varphi,\mathbf u}}\Big[\prod_{v\in A}f_v^{(\deg_\varphi v)}(w_v)\Big]\dif\mathbf u ,
+\end{equation}
+the sum over the forests $\varphi$ on $A$.
+\end{corollary}
+
+\begin{proof}
+Write $\E\prod_{v\in A}f_v(\eta_v)=\sum_\varpi\prod_{B\in\varpi}\kappa(f_v(\eta_v):v\in B)$ by \eqref{eq:zf-cumulants}, and apply Lemma~\ref{st:I.5} to each block. If $\varphi$ is the forest formed by the trees of the blocks, $Q\circ\Theta^{\varphi,\mathbf u}$ is block diagonal along the blocks; so is its real realisation $K_{Q\circ\Theta}$, whose blocks are independent, and the expectation of the product factorises over the blocks. The pairs (partition of $A$, tree on each block) are exactly the forests on $A$.
+\end{proof}
+
+\subsection{Completing the square}\label{ssec:zf-square}
+
+\begin{lemma}[holomorphic completion of the square]\label{st:I.10}
+Let $n\ge1$, $K_1>0$ and $\delta_0>0$ with $\delta_0K_1\le\frac1{100}$, and let
+\[
+ \mathcal D=\big\{(Q,M,\mu):\ Q\in\mathrm{Sym}_n(\C),\ \|Q\|<\delta_0,\ M\ \text{diagonal},\ |M_{vv}|<K_1,\ \mu\in\C^n\big\}.
+\]
+Let $F$ be entire on $\C^n$ with $|F(w)|\le C_F\e^{\gamma_F|w|^2}$, where $100\e(\gamma_F+K_1+1)\delta_0<1$. Then on $\mathcal D$, with $\Sigma_Q=(I-QM)^{-1}Q$,
+\begin{equation}\label{eq:zf-square}
+ \E_Q\big[\e^{w^\T Mw/2+w^\T\mu}F(w)\big]=\det(I-QM)^{-1/2}\,\e^{\mu^\T\Sigma_Q\mu/2}\,\E_{\Sigma_Q}\big[F(w+\Sigma_Q\mu)\big],
+\end{equation}
+where $\det(I-QM)^{-1/2}=\exp\big(\frac12\sum_{k\ge1}\frac1k\tr(QM)^k\big)$.
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Both sides are defined and holomorphic on $\mathcal D$.} On the left, the function $w\mapsto\e^{w^\T Mw/2+w^\T\mu}F(w)$ is bounded by $C_F\e^{|\mu|^2}\e^{(K_1/2+\gamma_F+1)|w|^2}$, uniformly on compact subsets of $\mathcal D$, and $12\e(K_1/2+\gamma_F+1)\delta_0<1$; Lemma~\ref{lem:zf-entire}(c) applies. On the right, $\|QM\|\le\frac1{100}$, so $\Sigma_Q=\sum_{k\ge0}(QM)^kQ$ and the determinant factor are holomorphic, and $\|\Sigma_Q\|\le\frac{100}{99}\delta_0$; the function $w\mapsto F(w+\Sigma_Q\mu)$ is bounded by $C_F\e^{2\gamma_F|\Sigma_Q\mu|^2}\e^{2\gamma_F|w|^2}$, and $12\e\cdot2\gamma_F\cdot\frac{100}{99}\delta_0<1$; Lemma~\ref{lem:zf-entire}(c) applies again.
+
+(ii) \emph{Equality for real positive definite $Q$ and real $M,\mu$.} Then the real Gaussian vector $N(0,Q)$ satisfies Wick's formula (Lemma~\ref{st:XX.5}(b)). If $|f(w)|\le C\e^{\gamma|w|^2}$ with $4\e\gamma\|Q\|<1$, the Taylor truncations of $f$ are dominated by $2^{n/2}C\e^{2\e\gamma|w|^2}$, which is integrable under $N(0,Q)$; so the expectation of $f$ under $N(0,Q)$ equals $\lim_k\E_Qf_{\le k}=\E_Qf$ by Lemma~\ref{lem:zf-entire}(b). This applies to both sides of \eqref{eq:zf-square}. Now $Q^{-1}-M=Q^{-1/2}(I-Q^{1/2}MQ^{1/2})Q^{-1/2}$ is positive definite, with inverse $\Sigma_Q$, and $Q^{-1}-M\ge(\delta_0^{-1}-K_1)I$; since $\gamma_F<\frac12(\delta_0^{-1}-K_1)$, all integrals below converge absolutely. Completing the square, $-\frac12w^\T\Sigma_Q^{-1}w+w^\T\mu=-\frac12(w-\Sigma_Q\mu)^\T\Sigma_Q^{-1}(w-\Sigma_Q\mu)+\frac12\mu^\T\Sigma_Q\mu$, and translating $w=w'+\Sigma_Q\mu$, Lemma~\ref{st:XX.5}(c) gives
+\begin{multline*}
+ \int_{\R^n}\frac{\e^{-w^\T Q^{-1}w/2+w^\T Mw/2+w^\T\mu}}{(2\pi)^{n/2}(\det Q)^{1/2}}F(w)\dif w\\
+ =\Big(\frac{\det\Sigma_Q}{\det Q}\Big)^{1/2}\e^{\mu^\T\Sigma_Q\mu/2}\int_{\R^n}\frac{\e^{-w'^\T\Sigma_Q^{-1}w'/2}}{(2\pi)^{n/2}(\det\Sigma_Q)^{1/2}}F(w'+\Sigma_Q\mu)\dif w'.
+\end{multline*}
+Here $\det\Sigma_Q/\det Q=\det(I-QM)^{-1}$, and $\det(I-QM)=\det(I-Q^{1/2}MQ^{1/2})>0$; for real $QM$ of norm at most $\frac1{100}$ the series defines the positive square root.
+
+(iii) \emph{Continuation.} $\mathcal D$ is connected (a product of convex sets), and the set of (ii) contains a nonempty open subset of the real form $\mathrm{Sym}_n(\R)\times\R^n\times\R^n$ of the parameter space (a neighbourhood of $(\frac{\delta_0}2I,0,0)$). A holomorphic function on a connected open set which vanishes on such a set vanishes identically (Lemma~\ref{st:XX.11}(c)).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{st:I.11}]
+Let $\eta$ be a realisation of $\Omega$ with parameter $\delta_0=2j^{\tau-\rho}\ge\|\Omega\|$.
+
+(a) For fixed $\xi\in\C^C$, $\e^{\xi^\T\Omega\xi/2}=\E\e^{\xi^\T\eta}$ by Lemma~\ref{st:I.1}.
+
+(b) The measures $P_v$ have total variation at most $C_\star$ and are carried by $\{|\xi|\le j^{2\tau}\}$, and $|1+R_{uv}|\le2$ there by \eqref{eq:s31}. Hence $|\e^{\xi^\T\eta}\prod(1+R_{uv})|\le2^{|E(G[C])|}\e^{j^{2\tau}\sum_v|\eta_v|}$, which is integrable for the product of $\bigotimes_v|\dif P_v|$ and the law of $\eta$; by Fubini, $\Wh_C(t;P_v)=\E\big[\bigotimes_vP_v[\e^{\xi^\T\eta}\prod(1+R_{uv})]\big]$.
+
+(c) Pointwise, $\e^{\xi^\T\eta}=\e^{\eta^\T m}\e^{\eta^\T V\eta/2}\prod_vU_v(\eta_v,\xi_v)$. Hence $\Wh_C(t;P_v)=\E\big[\e^{\eta^\T V\eta/2+\eta^\T m}F(\eta)\big]$ with
+\[
+ F(w)=\bigotimes_{v\in C}P_v\Big[\prod_{v\in C}U_v(w_v,\xi_v)\prod_{uv\in G[C]}(1+R_{uv})\Big].
+\]
+$F$ is entire (Lemma~\ref{st:XX.10}(c)), and as $|U_v(w,\xi)|\le\e^{2j^{2\tau}|w|+K_0|w|^2/2}$ on the supports and $2j^{2\tau}|w_v|\le j^{4\tau}+|w_v|^2$, $|F(w)|\le C_F\e^{(K_0+1)|w|^2}$ with $C_F=C_\star^{|C|}2^{|E(G[C])|}\e^{|C|j^{4\tau}}$. The last expectation is $\E_\Omega[\e^{w^\T Vw/2+w^\T m}F(w)]$ in the sense of Definition~\ref{def:zf-EQ}.
+
+(d) Apply Lemma~\ref{st:I.10} with $n=|C|$, $Q=\Omega$, $M=V$, $\mu=m$, $K_1=K_0+1$, $\gamma_F=K_0+1$ and $\delta_0=2j^{\tau-\rho}$; its conditions hold for $j\ge j_0$, since $\|\Omega\|\le j^{\tau-\rho}<\delta_0$. We get \eqref{eq:s30}, with $\Xi(h)=\E_\Sigma[F(w+h)]$; this is the meaning of \eqref{eq:zf-Xi}. For every $h$, $|F(w+h)|\le C_F\e^{2(K_0+1)|h|^2}\e^{2(K_0+1)|w|^2}$ and $24\e(K_0+1)\delta<1$, so $\Xi(h)$ is well defined, and analytic in $(t,h)$ for $|t|<j^\tau$ by Lemma~\ref{lem:zf-entire}(c) ($\Sigma$ and $R_{uv}$ are holomorphic in $t$, and the bounds are locally uniform).
+\end{proof}
+
+\begin{remark}\label{rem:zf-general}
+The proof uses about the measures $P_v$ only that they have finite total variation and are carried by $\{|\xi|\le j^{2\tau}\}$, and about the numbers $m_v,V_v$ only that $|m_v|\le j^{2\tau}$ and $|V_v|\le K_0$: the identity in (c) holds for arbitrary $m_v,V_v$. So \eqref{eq:s30} remains true if the $P_v$ are replaced by complex measures $P'_v$ with these properties while $m$, $V$, $\Omega$, $\Sigma$ and $U_v$ are kept; then $\Xi$ is defined by \eqref{eq:zf-Xi} with the $P'_v$.
+\end{remark}
+
+\subsection{The polymer gas}\label{ssec:zf-polymers}
+
+\emph{Derivative bounds.} For $v\in C$ put $1+g_v(w)=P_v[U_v(w,\cdot)]$.
+
+\begin{lemma}\label{lem:zf-derivatives}
+There is $C_d\ge K_0+1$, depending only on $c_\star,C_\star$, such that for every site family, $v\in C$, $z\in\C$ and $r\ge0$,
+\begin{equation}\label{eq:zf-derivatives}
+ \int|\partial_w^rU_v(z,\xi)|\,|\dif P_v|(\xi)\le C_d^{r+1}\sqrt{r!}\,\e^{C_d|z|^2},\qquad |g_v^{(r)}(z)|\le C_d^{r+1}\sqrt{r!}\,|z|^{(3-r)_+}\e^{C_d|z|^2}.
+\end{equation}
+In particular $g_v$ has a zero of order at least $3$ at $0$.
+\end{lemma}
+
+\begin{proof}
+For $|\zeta|\le\varrho$, $|U_v(\zeta,\xi)|\le\exp(|\xi-m_v||\zeta|+K_0|\zeta|^2/2)\le\exp(c_\star|\xi-m_v|^2+\gamma_0|\zeta|^2)$ with $\gamma_0=1/(4c_\star)+K_0/2$. Cauchy's inequality on the circle of radius $\sqrt{r+1}$ around $z$, \eqref{eq:s29} and $|\zeta|^2\le2|z|^2+2(r+1)$ give $\int|\partial^r_wU_v(z,\xi)||\dif P_v|\le r!(r+1)^{-r/2}C_\star\e^{2\gamma_0(r+1)}\e^{2\gamma_0|z|^2}$, and $r!(r+1)^{-r/2}\le\sqrt{r!}$ because $r!\le(r+1)^r$. Next, $P_v[\e^{(\xi-m_v)w}]=1+V_vw^2/2+O(w^3)$ (mass $1$, mean $m_v$, variance $V_v$), so $1+g_v(w)=\e^{-V_vw^2/2}P_v[\e^{(\xi-m_v)w}]=1+O(w^3)$. For $r\ge1$, $g_v^{(r)}(z)=P_v[\partial_w^rU_v(z,\cdot)]$ obeys the first bound; for $r\le2$ and $|z|\le1$, Taylor's formula gives $|g_v^{(r)}(z)|\le|z|^{3-r}\max_{|\zeta|\le1}|g_v^{(3)}(\zeta)|$; for $|z|\ge1$, $|z|^{(3-r)_+}\ge1$, and $|g_v(z)|\le1+C_\star\e^{2\gamma_0}\e^{2\gamma_0|z|^2}$. All this gives \eqref{eq:zf-derivatives} for a suitable $C_d$.
+\end{proof}
+
+\emph{Insertions.} In \S\ref{ssec:zf-boundary} we need a slightly more general gas. Let $J\subset C$ and $z\in\C^J$. For $v\in J$ let $\nu_v$ be a complex measure of finite total variation carried by $\{|\xi|\le j^{2\tau}\}$, and $K_v(w,\xi)$ a continuous function on $\C\times\{|\xi|\le j^{2\tau}\}$, entire in $w$, such that, for some constants $C_{\mathrm{ins}}\ge1$ and $C_K<\infty$ (the latter may depend on $N$ and on all the data),
+\begin{equation}\label{eq:zf-insertion}
+ \int|\partial_w^rK_v(w,\xi)|\,|\dif\nu_v|(\xi)\le C_{\mathrm{ins}}^{r+1}\sqrt{r!}\,\e^{C_{\mathrm{ins}}|w|^2}\quad(r\ge0,\ w\in\C),\qquad |K_v(w,\xi)|\le C_K\e^{C_{\mathrm{ins}}|w|^2}.
+\end{equation}
+For $v\in C$ let $\kappa_v(w,\dif\xi)=U_v(w,\xi)P_v(\dif\xi)$ if $v\notin J$, and $\kappa_v(w,\dif\xi)=U_v(w,\xi)P_v(\dif\xi)+z_vK_v(w,\xi)\nu_v(\dif\xi)$ if $v\in J$, and put
+\begin{equation}\label{eq:zf-Xiz}
+ \Xi_z(h)=\E_\Sigma\int\prod_{v\in C}\kappa_v(w_v+h_v,\dif\xi_v)\prod_{uv\in G[C]}(1+R_{uv}),
+\end{equation}
+meaning, as in \eqref{eq:zf-Xi}, $\E_\Sigma$ applied to the entire function of $w$ obtained after integration in $\xi$. It is affine in each $z_v$, and $\Xi_z=\Xi$ if $J=\varnothing$ or $z=0$. We put $k_v(w)=\int K_v(w,\xi)\,\nu_v(\dif\xi)$ for $v\in J$.
+
+\emph{Decorations and weights.} For $F\subset E(G[C])$ let $\bar F$ be the set of the endpoints of the edges of $F$. A \emph{decoration} of a nonempty set $B\subset C$ is a quadruple $(F,\varphi,A_1,A_2)$, where $F\subset E(G[B])$, $\varphi$ is a forest on $B$ such that the graph $(B,F\cup\varphi)$ is connected, $A_1\subset J\cap(B\setminus\bar F)$ and $A_2\subset J\cap\bar F$; put $A_0=B\setminus(\bar F\cup A_1)$. The weight of $B$ is
+\begin{multline}\label{eq:zf-weight}
+ w(B)=\sum_{(F,\varphi,A_1,A_2)}z^{A_1\cup A_2}\int_{[0,1]^{E(\varphi)}}\prod_{vw\in E(\varphi)}\Sigma_{vw}\int\prod_{v\in\bar F\setminus A_2}P_v(\dif\xi_v)\prod_{v\in A_2}\nu_v(\dif\xi_v)\\
+ \times\prod_{e\in F}R_e\ \E_{\Sigma\circ\Theta^{\varphi,\mathbf u}}\Big[\prod_{v\in B}f_v^{(\deg_\varphi v)}(w_v)\Big]\dif\mathbf u ,
+\end{multline}
+where $z^A=\prod_{v\in A}z_v$, the Gaussian expectation acts on $(w_v)_{v\in B}$ with the covariance $(\Sigma\circ\Theta^{\varphi,\mathbf u})_{B\times B}$, and
+\[
+ f_v(w)=\begin{cases}U_v(w+h_v,\xi_v),&v\in\bar F\setminus A_2,\\ K_v(w+h_v,\xi_v),&v\in A_2,\\ g_v(w+h_v),&v\in A_0,\\ k_v(w+h_v),&v\in A_1.\end{cases}
+\]
+For $J=\varnothing$ only $A_1=A_2=\varnothing$ occurs; then $A_0=B\setminus\bar F$, and $w(\{v\})=\E_{\Sigma_{vv}}g_v(w_v+h_v)$.
+
+\begin{lemma}[polymer representation]\label{st:I.7}
+Let $|t|\le j^\tau$, $\|h\|_\infty\le1$, and $J$, $z$, $(\nu_v,K_v)_{v\in J}$ as above. Then
+\begin{equation}\label{eq:zf-gas}
+ \Xi_z(h)=\sum_{\{B_1,\dots,B_k\}}\prod_{i=1}^kw(B_i),
+\end{equation}
+the sum over all families ($k\ge0$) of pairwise disjoint nonempty subsets of $C$, with no other constraint. The weight $w(B)$ depends on $h$ and $z$ only through $h_v,z_v$ with $v\in B$, and it is analytic in $(t,h,z)$ for $|t|<j^\tau$.
+\end{lemma}
+
+\begin{proof}
+Expand $\prod_{uv\in G[C]}(1+R_{uv})=\sum_{F\subset E(G[C])}\prod_{e\in F}R_e$, and, at each $v\in J\cap\bar F$, expand $\kappa_v$ into its two terms, the second one being chosen on a set $A_2$. Fix $F$ and $A_2$. For $v\notin\bar F$ the variable $\xi_v$ appears only in $\kappa_v$, and $\int\kappa_v(w,\dif\xi)$ equals $1+g_v(w)$ if $v\notin J$ and $1+g_v(w)+z_vk_v(w)$ if $v\in J$ (we integrate these variables first, by Fubini). Expand the product of these factors over $v\notin\bar F$ by choosing at each site the term $1$, $g_v$ or $z_vk_v$, and let $A_0$, $A_1$ be the sets of sites where $g_v$, respectively $z_vk_v$, is chosen. For fixed $(\xi_v)_{v\in\bar F}$ we obtain $\E_\Sigma\prod_{v\in A}f_v(w_v)$ with $A=\bar F\cup A_0\cup A_1$, which only involves $(\Sigma)_{A\times A}$. Since $\|h\|_\infty\le1$, each $f_v$ is entire with $|f_v(w)|\le C(N)\e^{2C_{\mathrm{ins}}'|w|^2}$, $C'_{\mathrm{ins}}=\max(C_{\mathrm{ins}},C_d)$, uniformly on the supports, and $24\e\cdot2C'_{\mathrm{ins}}\delta<1$ for $j\ge j_0$; so Corollary~\ref{st:I.6} applies on $A$ with $Q=\Sigma_{A\times A}$. Then integrate the $\xi_v$, $v\in\bar F$, against $\prod P_v\prod\nu_v\prod_{e\in F}R_e$; Fubini applies because all integrands are bounded on the supports, uniformly in $\mathbf u$. Finally group the result according to the connected components $B$ of the graph $(A,F\cup\varphi)$. By definition $\Theta^{\varphi,\mathbf u}$ vanishes between different components of $\varphi$, hence between different $B$'s; the real realisation of a block diagonal covariance has independent blocks, so the Gaussian expectation factorises over the $B$'s, and so do the factors $R_e$, the measures, the integral over $\mathbf u$ and the factors $z_v$. On each $B$ we obtain the summand of \eqref{eq:zf-weight} given by the restriction of $(F,\varphi,A_1,A_2)$, which is a decoration of $B$. Conversely, a family of disjoint nonempty sets with one decoration on each determines $F$, $A_2$, $A_0$, $A_1$ and $\varphi$ uniquely (as unions), and the sites outside the family carry the term $1$. This proves \eqref{eq:zf-gas}. The locality is clear from \eqref{eq:zf-weight}, and the analyticity follows from Lemma~\ref{lem:zf-entire}(c) and dominated convergence in $(\xi,\mathbf u)$.
+\end{proof}
+
+\begin{lemma}[the bound \eqref{eq:s33}]\label{st:I.8}
+There are constants $C_1\ge1$, depending only on $c_\star,C_\star$, and $C'_1\ge C_1$, depending only on $c_\star,C_\star,C_{\mathrm{ins}}$, with the following property. Let $\mathcal T$ be a set of values of $t$ with $|t|\le j^\tau$, let $\Sigma^{\mathcal T}_{vw}=\sup_{t\in\mathcal T}|\Sigma_{vw}|$, and let $\tilde u\in(0,1)$, $\Lambda>0$, $\bar h\in[0,1]$ satisfy
+\[
+ \sqrt\delta+\bar h\le\tilde u,\qquad \|\Sigma^{\mathcal T}\|_{\infty\to\infty}+j\alpha_R\tilde u^{-6}\le\Lambda .
+\]
+Consider the weights of Lemma~\ref{st:I.7} for $t\in\mathcal T$, $\|h\|_\infty\le\bar h$ and $|z_v|\le\tilde u^3$. Then, for $N\ge N_0(c_\star,C_\star,C_{\mathrm{ins}})$ (the threshold is fixed in the Gaussian moment step of the proof), there are numbers $|w(B)|_{\mathrm{maj}}\ge\sup|w(B)|$, the supremum being over these parameters, such that for every $x\in C$
+\begin{equation}\label{eq:zf-maj}
+ \sum_{B\ni x}|w(B)|_{\mathrm{maj}}\,\e^{5|B|}\le\sum_{n\ge1}(C'_1\tilde u)^n\Lambda^{n-1}\e^{nj\alpha_R\tilde u^{-6}},
+\end{equation}
+and $C'_1$ may be replaced by $C_1$ if $J=\varnothing$. In particular, for $J=\varnothing$, $|t|\le j^\tau$ and $\|h\|_\infty\le j^{-\rho/2}$, and $N\ge N_0$,
+\begin{equation}\label{eq:s33}
+ \sup_{x\in C}\sum_{B\ni x}|w(B)|_{\mathrm{maj}}\,\e^{5|B|}\le\frac1{10}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $B\ni x$ with $|B|=n$ and a decoration; write $f=|F|$ and $r_v=\deg_\varphi v$. Bound the summand of \eqref{eq:zf-weight} by taking moduli inside: $|R_e|\le\alpha_R$ by \eqref{eq:s31}, $|\Sigma_{vw}|\le\Sigma^{\mathcal T}_{vw}$, $|z_v|\le\tilde u^3\le1$, and, by Lemma~\ref{st:I.1} applied to $(\Sigma\circ\Theta^{\varphi,\mathbf u})_{B\times B}$, whose norm is at most $\delta$ by Lemmas~\ref{st:I.4} and~\ref{st:VII.0}, the Gaussian expectation of the modulus of the product is at most $3^n$ times its expectation under $\PP_\delta$, under which the $\eta_v$ are independent. After Fubini, the summand is at most
+\[
+ 3^n\alpha_R^{f}\prod_{vw\in E(\varphi)}\Sigma^{\mathcal T}_{vw}\ \prod_{v\in B}\E_\delta[\Phi_v(\eta_v)],
+\]
+where, with $C_2=\max(C_d,C_{\mathrm{ins}})$ ($C_2=C_d$ if $J=\varnothing$) and $\zeta_v=\eta_v+h_v$, by Lemma~\ref{lem:zf-derivatives} and \eqref{eq:zf-insertion}:
+$\Phi_v=C_2^{r_v+1}\sqrt{r_v!}\,\e^{C_2|\zeta_v|^2}$ if $v\in\bar F$ (after integrating $\xi_v$ against $|\dif P_v|$ or $|\dif\nu_v|$); $\Phi_v=C_2^{r_v+1}\sqrt{r_v!}\,|\zeta_v|^{(3-r_v)_+}\e^{C_2|\zeta_v|^2}$ if $v\in A_0$; $\Phi_v=\tilde u^3C_2^{r_v+1}\sqrt{r_v!}\,\e^{C_2|\zeta_v|^2}$ if $v\in A_1$.
+
+\emph{Gaussian moments.} Under $\PP_\delta$, for $0\le k\le3$ and $|h_v|\le\bar h\le1$, $|\zeta_v|^k\le4(|\eta_v|^k+|h_v|^k)$ and $\e^{C_2|\zeta_v|^2}\le\e^{2C_2}\e^{2C_2|\eta_v|^2}$; by the Cauchy--Schwarz inequality and \eqref{eq:zf-refmoment}, $\E_\delta|\eta_v|^k\e^{2C_2|\eta_v|^2}\le(\E_\delta|\eta_v|^{2k})^{1/2}(\E_\delta\e^{4C_2|\eta_v|^2})^{1/2}\le C\delta^{k/2}$ for $\delta\le1/(24C_2)$. Hence $\E_\delta|\zeta_v|^k\e^{C_2|\zeta_v|^2}\le C_3(\sqrt\delta+|h_v|)^k\le C_3\tilde u^k$, with $C_3$ depending only on $C_2$.
+
+\emph{Gain.} The sites of $A_0$ give the factors $\tilde u^{(3-r_v)_+}$, and those of $A_1$ give $\tilde u^3\le\tilde u^{(3-r_v)_+}$. As $|\bar F|\le2f$, $|A_0\cup A_1|\ge n-2f$, and $\sum_vr_v=2|E(\varphi)|\le2(n-1)$; therefore $\sum_{v\in A_0\cup A_1}(3-r_v)_+\ge3(n-2f)-2(n-1)\ge n-6f$, and, as $\tilde u<1$, the product of these factors is at most $\tilde u^{(n-6f)_+}\le\tilde u^n\tilde u^{-6f}$. Since $\sum_v(r_v+1)\le3n$, the summand is at most
+\[
+ (3C_2^3C_3)^n\,\tilde u^n\prod_{v\in B}\sqrt{\deg_\varphi(v)!}\prod_{vw\in E(\varphi)}\Sigma^{\mathcal T}_{vw}\ (\alpha_R\tilde u^{-6})^{f}.
+\]
+For fixed $(F,\varphi)$ there are at most $2^n$ choices of $(A_1,A_2)$, and only one if $J=\varnothing$. We let $|w(B)|_{\mathrm{maj}}$ be the sum over the decorations of these bounds.
+
+\emph{Sum over $(F,\varphi)$.} Since $(B,F\cup\varphi)$ is connected and $\varphi$ is a forest, $\varphi$ can be completed by edges of $F$ into a spanning tree $T$ of $B$ (by a fixed rule). Map $(F,\varphi)$ to $(T,\varphi,F')$ with $F'=F\setminus(E(T)\setminus E(\varphi))$; this map is injective, since $F=(E(T)\setminus E(\varphi))\cup F'$, and $F'$ is an arbitrary subset of $E(G[B])$ (it may contain edges of $\varphi$). An edge $vw$ of $T$ carries the factor $\Sigma^{\mathcal T}_{vw}$ if it lies in $\varphi$, and the factor $\alpha_R\tilde u^{-6}A_{vw}$ if it lies in $E(T)\setminus E(\varphi)\subset F$ (which requires $vw\in G$). For a fixed $T$ we bound the sum over the admissible $\varphi$ by the sum over all $\varphi\subset E(T)$, and the binomial identity
+\[
+ \sum_{\varphi\subset E(T)}\prod_{e\in\varphi}\Sigma^{\mathcal T}_e\prod_{e\in E(T)\setminus\varphi}\alpha_R\tilde u^{-6}A_e=\prod_{vw\in E(T)}\omega(v,w),\qquad\omega(v,w):=\Sigma^{\mathcal T}_{vw}+\alpha_R\tilde u^{-6}A_{vw},
+\]
+gives the product below. Also $\prod\sqrt{\deg_\varphi(v)!}\le\prod\sqrt{\deg_T(v)!}$, and the sum over $F'$ of $(\alpha_R\tilde u^{-6})^{|F'|}$ is $(1+\alpha_R\tilde u^{-6})^{|E(G[B])|}\le\e^{nj\alpha_R\tilde u^{-6}/2}$. Hence
+\[
+ |w(B)|_{\mathrm{maj}}\le(6C_2^3C_3)^n\tilde u^n\e^{nj\alpha_R\tilde u^{-6}/2}\sum_{T}\prod_{v\in B}\sqrt{\deg_T(v)!}\prod_{vw\in E(T)}\omega(v,w),
+\]
+the sum over the trees $T$ on $B$. Each pair $(B,T)$ with $x\in B$, $|B|=n$, arises from exactly $(n-1)!$ pairs $(T_0,\iota)$, where $T_0$ is a tree on $[n]$ and $\iota:[n]\to B$ a bijection with $\iota(1)=x$. Dropping the injectivity of $\iota$, and summing the images of the vertices of $T_0$ from the leaves towards the root $1$, each edge costs at most $\max_v\sum_w\omega(v,w)\le\Lambda$. By Lemma~\ref{st:XX.6}, for $n\ge2$,
+\[
+ \sum_{T_0}\prod_{i=1}^n\sqrt{\deg_{T_0}(i)!}=\sum_{\substack{d_1,\dots,d_n\ge1\\ \sum d_i=2n-2}}\frac{(n-2)!}{\prod_i(d_i-1)!}\prod_i\sqrt{d_i!}\le(n-2)!\,C_4^n,\qquad C_4=\sum_{r\ge0}\frac{\sqrt{(r+1)!}}{r!}<\infty ,
+\]
+and for $n=1$ the sum is $1$. Altogether
+\[
+ \sum_{B\ni x,|B|=n}|w(B)|_{\mathrm{maj}}\e^{5|B|}\le(6\e^5C_2^3C_3C_4)^n\tilde u^n\Lambda^{n-1}\e^{nj\alpha_R\tilde u^{-6}},
+\]
+which is \eqref{eq:zf-maj} with $C'_1=6\e^5C_2^3C_3C_4$ (and $C_1$ the value for $C_2=C_d$).
+
+For \eqref{eq:s33} take $\mathcal T=\{|t|\le j^\tau\}$, $\bar h=j^{-\rho/2}$, $\tilde u=3j^{-\rho/3}$ (so that $\sqrt\delta+\bar h\le\tilde u$, as $\tau<\rho/3$) and $\Lambda=2j^{\rho/1000}$: by Lemma~\ref{st:VII.0}(a), $\|\Sigma^{\mathcal T}\|_{\infty\to\infty}\le j^{\rho/1000}$, and $j\alpha_R\tilde u^{-6}=\e3^{-6}j^{-1+10\tau+2\rho}\le1$. Then $C_1\tilde u\Lambda\e\le6\e C_1j^{-\rho/3+\rho/1000}\le\frac12$ for $j\ge j_0$, and the right side of \eqref{eq:zf-maj} is at most $C_1\tilde u\e\sum_{n\ge1}2^{-(n-1)}=6\e C_1j^{-\rho/3}\le\frac1{10}$.
+\end{proof}
+
+\subsection{Hard-core gases and the cluster expansion}\label{ssec:zf-cluster}
+
+In this subsection $C$ is any finite set and $w(B)\in\C$, for $\varnothing\ne B\subset C$, are arbitrary weights. For $C'\subset C$ let
+\[
+ \Xi(C')=\sum_{\{B_1,\dots,B_k\}}\prod_{i=1}^kw(B_i),
+\]
+the sum over the families ($k\ge0$) of pairwise disjoint nonempty subsets of $C'$; thus $\Xi(\varnothing)=1$, and \eqref{eq:zf-gas} says that $\Xi_z(h)=\Xi(C)$ for the weights \eqref{eq:zf-weight}.
+
+\begin{lemma}[no zero]\label{st:I.9}
+Assume that $\sum_{B\ni x}|w(B)|\,2^{|B|}\le\frac1{10}$ for every $x\in C$. Then $\Xi(C')\ne0$ for every $C'\subset C$, and for $a\in C'$
+\[
+ \Big|\frac{\Xi(C')}{\Xi(C'\setminus\{a\})}-1\Big|\le\frac1{20},\qquad\Big|\frac{\Xi(C'\setminus\{a\})}{\Xi(C')}\Big|\le2 .
+\]
+If the weights depend analytically on parameters in an open set and the hypothesis holds there, then for an enumeration $x_1,\dots,x_{|C|}$ of $C$ and $C_k=\{x_1,\dots,x_k\}$, the function $\sum_{k}\mathrm{Log}\big(\Xi(C_k)/\Xi(C_{k-1})\big)$ (principal branch) is an analytic logarithm of $\Xi(C)$ of modulus at most $|C|/10$.
+\end{lemma}
+
+\begin{proof}
+Induction on $|C'|$; $\Xi(\varnothing)=1$. The families either avoid $a$ or contain exactly one set $B\ni a$, so
+\[
+ \Xi(C')=\Xi(C'\setminus\{a\})+\sum_{a\in B\subset C'}w(B)\,\Xi(C'\setminus B).
+\]
+Removing the points of $B\setminus\{a\}$ one at a time from $C'\setminus\{a\}$ and using the induction hypothesis, $|\Xi(C'\setminus B)|\le2^{|B|-1}|\Xi(C'\setminus\{a\})|$. Hence $|\Xi(C')/\Xi(C'\setminus\{a\})-1|\le\sum_{B\ni a}|w(B)|2^{|B|-1}\le\frac1{20}$, so $\Xi(C')\ne0$ and $|\Xi(C'\setminus\{a\})/\Xi(C')|\le\frac{20}{19}\le2$. Each ratio $\Xi(C_k)/\Xi(C_{k-1})$ is analytic with values in the disc of centre $1$ and radius $\frac1{20}$, where $|\mathrm{Log}(1+y)|\le2|y|$.
+\end{proof}
+
+For a list $(B_1,\dots,B_k)$ of nonempty subsets of $C$, let $\mathcal G(B_1,\dots,B_k)$ be the graph on $[k]$ in which $i\ne i'$ are adjacent if $B_i\cap B_{i'}\ne\varnothing$. For a connected graph $\mathcal G$ let $\varphi(\mathcal G)=\sum_\Gamma(-1)^{|E(\Gamma)|}$, the sum over the connected spanning subgraphs $\Gamma$ of $\mathcal G$, and let $\varphi^{\mathrm T}(B_1,\dots,B_k)=\varphi(\mathcal G(B_1,\dots,B_k))$ if this graph is connected and $0$ otherwise.
+
+\begin{lemma}[tree bound]\label{st:I.12}
+For every connected finite graph $\mathcal G$, $|\varphi(\mathcal G)|$ is at most the number of spanning trees of $\mathcal G$.
+\end{lemma}
+
+\begin{proof}
+Fix a strict total order on $E(\mathcal G)$. Every connected spanning subgraph $\Gamma$ has a unique spanning tree $T(\Gamma)$ which is minimal for the lexicographic comparison of weights (all edge weights being distinct, this is the minimal spanning tree). For a spanning tree $T$ of $\mathcal G$ let $P(T)$ be the set of edges $e\in E(\mathcal G)\setminus E(T)$ which are larger than every edge of the path of $T$ joining the ends of $e$. By the cycle property (proved as in Lemma~\ref{st:I.3}, with the order reversed), $T(\Gamma)=T$ if and only if $E(T)\subset E(\Gamma)\subset E(T)\cup P(T)$. Hence, with $k$ the number of vertices, $\sum_{\Gamma:T(\Gamma)=T}(-1)^{|E(\Gamma)|}=(-1)^{k-1}\sum_{S'\subset P(T)}(-1)^{|S'|}=(-1)^{k-1}\ind[P(T)=\varnothing]$.
+\end{proof}
+
+\begin{proposition}[cluster expansion]\label{st:I.13}
+Let the weights $w(B)$ depend analytically on parameters $\theta$ in a connected open set $\Theta$, and let $|w(B)|_{\mathrm{maj}}\ge\sup_\Theta|w(B)|$ be numbers such that
+\[
+ \sup_{x\in C}\sum_{B\ni x}|w(B)|_{\mathrm{maj}}\,\e^{5|B|}\le\frac1{10}.
+\]
+Then $\Xi(C)\ne0$ on $\Theta$, and
+\begin{equation}\label{eq:zf-cluster}
+ \log\Xi(C)=\sum_{k\ge1}\frac1{k!}\sum_{(B_1,\dots,B_k)}\varphi^{\mathrm T}(B_1,\dots,B_k)\prod_{i=1}^kw(B_i),
+\end{equation}
+the sum over lists of nonempty subsets of $C$, is an analytic logarithm of $\Xi(C)$ on $\Theta$; the series converges absolutely and uniformly on $\Theta$, and for every $x\in C$
+\begin{equation}\label{eq:zf-clusterbound}
+ \sum_{k\ge1}\frac1{k!}\sum_{(B_1,\dots,B_k):\,x\in\bigcup_iB_i}\big|\varphi^{\mathrm T}(B_1,\dots,B_k)\big|\prod_{i=1}^k|w(B_i)|_{\mathrm{maj}}\ \e^{2|\bigcup_iB_i|}\le\frac1{10}.
+\end{equation}
+The support of the term of $(B_1,\dots,B_k)$ is $\bigcup_iB_i$; if each $w(B)$ depends only on parameters attached to the points of $B$, this term depends only on the parameters attached to its support. This logarithm coincides with the one of Lemma~\ref{st:I.9}, and in particular $|\log\Xi(C)|\le|C|/10$.
+\end{proposition}
+
+\begin{proof}
+(i) \emph{The bound.} Put $a(B)=|w(B)|_{\mathrm{maj}}\e^{2|B|}$; then $\sum_{B\ni y}a(B)\e^{|B|}=\sum_{B\ni y}|w(B)|_{\mathrm{maj}}\e^{3|B|}\le\frac1{10}$ for all $y$ (the proof below uses only this). By Lemma~\ref{st:I.12} and $\e^{2|\bigcup B_i|}\le\prod_i\e^{2|B_i|}$, the left side of \eqref{eq:zf-clusterbound} is at most $\sum_k\frac1{k!}\sum_{T}\sum\prod_{i=1}^ka(B_i)$, where $T$ runs over the trees on $[k]$ and the last sum over the lists with $x\in\bigcup_iB_i$ such that $B_i\cap B_{i'}\ne\varnothing$ for every edge $ii'$ of $T$. Bounding $\ind[x\in\bigcup B_i]\le\sum_i\ind[x\in B_i]$ and using the symmetry in the labels, this is at most $\sum_{B_0\ni x}a(B_0)\mathcal S(B_0)$, where
+\[
+ \mathcal S(B_0)=\sum_{k\ge0}\frac1{k!}\sum_{T}\sum_{B_1,\dots,B_k}\prod_{i=1}^ka(B_i),
+\]
+$T$ running over the trees on $\{0,1,\dots,k\}$ and the $B_i$ being required to meet the set of their neighbour along every edge of $T$. Let $\mathcal S_n$ be the same sum restricted to the trees of depth at most $n$ from $0$. A tree rooted at $0$ is an unordered set of trees rooted at the children of $0$; by the exponential formula for labelled structures,
+\[
+ \mathcal S_{n+1}(B_0)=\exp\Big(\sum_{B:\,B\cap B_0\ne\varnothing}a(B)\,\mathcal S_n(B)\Big),\qquad\mathcal S_0=1 .
+\]
+By induction $\mathcal S_n(B)\le\e^{|B|}$: indeed $\mathcal S_{n+1}(B_0)\le\exp\big(\sum_{y\in B_0}\sum_{B\ni y}a(B)\e^{|B|}\big)\le\e^{|B_0|}$. By monotone convergence $\mathcal S(B)\le\e^{|B|}$, and the left side of \eqref{eq:zf-clusterbound} is at most $\sum_{B_0\ni x}|w(B_0)|_{\mathrm{maj}}\e^{3|B_0|}\le\frac1{10}$. Summing over $x\in C$ gives the absolute convergence of \eqref{eq:zf-cluster}, uniformly on $\Theta$; hence its sum is analytic on $\Theta$.
+
+(ii) \emph{The identity.} With $f_{ii'}=-\ind[B_i\cap B_{i'}\ne\varnothing]$, a family of pairwise disjoint nonempty sets consists of distinct sets, so $\Xi(C)=\sum_k\frac1{k!}\sum_{(B_1,\dots,B_k)}\prod_{i<i'}(1+f_{ii'})\prod_iw(B_i)$. Expanding the product over graphs on $[k]$ and applying the exponential formula to their connected components, \eqref{eq:zf-cluster} holds as an identity of formal power series in the finitely many variables $w(B)$, since $\sum_\Gamma\prod_{ii'\in\Gamma}f_{ii'}$ over the connected graphs $\Gamma$ on $[k]$ equals $\varphi^{\mathrm T}(B_1,\dots,B_k)$. Now fix $\theta$ and replace $w$ by $\lambda w$, $\lambda\in\C$. For $|\lambda|<\e^2$, $\sum_{B\ni y}|\lambda w(B)|_{\mathrm{maj}}\e^{3|B|}\le\e^2\sum_{B\ni y}|w(B)|_{\mathrm{maj}}\e^{-2|B|}\e^{5|B|}\le\frac1{10}$, so by (i) the right side $\mathcal K(\lambda)$ of \eqref{eq:zf-cluster} is an analytic function of $\lambda$ on $|\lambda|<\e^2$, whose Taylor series at $0$ is obtained from the formal identity: $\e^{\mathcal K(\lambda)}=\Xi_\lambda(C)$ near $\lambda=0$, where $\Xi_\lambda$ is the polynomial obtained from the weights $\lambda w$. By analytic continuation the equality holds for $|\lambda|<\e^2$, and at $\lambda=1$ it gives $\Xi(C)=\e^{\mathcal K(1)}\ne0$. Finally, the logarithm of Lemma~\ref{st:I.9} for the weights $\lambda w$ (the hypothesis of Lemma~\ref{st:I.9} holds for $0\le\lambda\le1$) and $\mathcal K(\lambda)$ are continuous in $\lambda\in[0,1]$, both vanish at $\lambda=0$, and they differ by an element of $2\pi\mathrm i\mathbb Z$; so they coincide at $\lambda=1$.
+\end{proof}
+
+\begin{corollary}\label{st:I.14}
+Let $(P_v)$ be a site family, and let $C'_1$ be the constant of Lemma~\ref{st:I.8} for $C_{\mathrm{ins}}=2C_d$. Fix $c_1\in(0,\frac14]$, depending only on $\rho,c_\star,C_\star$, such that $4\e C'_1c_1\Lambda_1\le\frac1{20}$, where $\Lambda_1=2^{k_0+1}C_\Sigma+1$.
+\begin{enumerate}
+\item[(i)] For $J=\varnothing$, $|t|\le j^\tau$ and $\|h\|_\infty\le j^{-\rho/2}$, the weights of Lemma~\ref{st:I.7} satisfy the hypothesis of Proposition~\ref{st:I.13}, both with $\Theta=\{|t|<j^\tau,\ \|h\|_\infty<j^{-\rho/2}\}$ and, for each fixed $t$ with $|t|\le j^\tau$, with $\Theta=\{\|h\|_\infty<j^{-\rho/2}\}$.
+\item[(ii)] For each fixed $t$ with $|t|\le1$, the same holds with $\Theta=\{\|h\|_\infty<c_1\}$, for $J=\varnothing$, and also for insertions satisfying \eqref{eq:zf-insertion} with $C_{\mathrm{ins}}\le2C_d$, with $\Theta=\{\|h\|_\infty<c_1,\ |z_v|<8c_1^3\ (v\in J)\}$.
+\end{enumerate}
+In all these cases $\log\Xi_z(h)$ is given by \eqref{eq:zf-cluster}, each term depending on $h,z$ only through the coordinates in its support, with the bound \eqref{eq:zf-clusterbound}.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{st:I.7} the weights depend on $h,z$ only through the coordinates in $B$, and analytically. (i) is \eqref{eq:s33}. For (ii) apply Lemma~\ref{st:I.8} with $\mathcal T=\{|t|\le1\}$, $\bar h=c_1$, $\tilde u=2c_1$ and $\Lambda=\Lambda_1$: for $j\ge j_0$, $\sqrt\delta+c_1\le2c_1$ and $j\alpha_R\tilde u^{-6}\le1$, and $\|\Sigma^{\mathcal T}\|_{\infty\to\infty}\le2^{k_0+1}C_\Sigma$ by Lemma~\ref{st:VII.0}(b); $C'_1$ (which is at least $C_1$, and is nondecreasing in $C_{\mathrm{ins}}$ in the proof of Lemma~\ref{st:I.8}) serves in both cases. The right side of \eqref{eq:zf-maj} is at most $\sum_{n\ge1}(2\e C'_1c_1)^n\Lambda_1^{n-1}\le4\e C'_1c_1\le\frac1{10}$, because $2\e C'_1c_1\Lambda_1\le\frac12$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zf-disc}]
+(a) and (b) follow from Corollary~\ref{st:I.14}, Proposition~\ref{st:I.13} and Lemma~\ref{st:I.7} (with $J=\varnothing$); the bound $|\log\Xi(h)|\le|C|/10$ is obtained by summing \eqref{eq:zf-clusterbound} over $x\in C$. At $t=0$ and $h=0$ we have $\Sigma=0$ and $R_{uv}=0$; every decoration of a set $B$ with $|B|\ge2$ contains an edge of $F$ or of $\varphi$, so $w(B)=0$, and $w(\{v\})=g_v(0)=0$. Hence all the terms of \eqref{eq:zf-cluster} vanish there.
+
+(c) By Lemma~\ref{st:VII.0}(c), $\|\Sigma m\|_\infty\le j^{-5\rho}\le j^{-\rho/2}$ for $|t|\le j^\tau$, so by (a) $\Xi(\Sigma m)\ne0$ and $L_\Xi(t)=\log\Xi(\Sigma m)$ is analytic in $|t|<j^\tau$, vanishes at $t=0$, and $|L_\Xi|\le N/10$. By \eqref{eq:s30}, $\Wh_C(t;P)=\exp(L(t))$ with
+\[
+ L(t)=\frac12\sum_{k\ge1}\frac1k\tr(\Omega V)^k+\frac{m^2}2\ind_C^\T\Sigma\ind_C+L_\Xi(t).
+\]
+Here $|\tr(\Omega V)^k|\le|C|\,\|\Omega V\|^k$ and $\|\Omega V\|\le K_0j^{\tau-\rho}\le\frac12$, so the first term is at most $|C|\,\|\Omega V\|\le N$; the second is at most $\frac12M_0^2|C|\,\|\Sigma\|\le N$. Thus $L$ is analytic on $|t|<j^\tau$, $L(0)=0$ and $|L|\le CN$; the same bounds show that $\Wh_C(t;P)\ne0$ for $|t|\le j^\tau$. Two analytic logarithms on a disc that agree at one point coincide, so $L$ is the logarithm of the statement.
+\end{proof}
+
+\subsection{Perturbations on the boundary}\label{ssec:zf-boundary}
+
+In this subsection $t=1$: $\Omega=\Bm_C$, and $\Sigma$, $\Xi$, $\Xi_z$ are taken at $t=1$ unless a dependence on $t$ is indicated. $K$ is the matrix of \eqref{eq:s32}, and $L_0$ is the global truncation order, with $\tau(L_0+1)>2000$. A \emph{reference measure} is a complex measure $P$ such that the constant family $P_v=P$ is a site family and the mean $m$ of $P$ satisfies $|m|\le M_0$, where $M_0$ is a fixed constant; we write $V_0$ for its variance and $U_0(w,\xi)=\exp((\xi-m)w-V_0w^2/2)$. The constants $C$ may depend on $M_0$.
+
+\begin{lemma}[perturbations without recentring]\label{st:VII.1}
+Let $P$ be a reference measure, and for $v\in C$ let $P'_v=\beta_vP+\nu_v$, where $|\beta_v|\le1$ and $\nu_v$ is a complex measure carried by $\{|\xi|\le j^{2\tau}\}$ with $d_v:=\int\e^{c_\star|\xi|^2}|\dif\nu_v|(\xi)<\infty$. Then
+\begin{equation}\label{eq:s34}
+ |\Wh_C(1;P'_v)|\le|\Wh_C(1;P)|\,\exp\Big(C\sum_{v\in C}d_v\Big).
+\end{equation}
+The masses of the $P'_v$ need not be $1$, and $\nu_v$ may be complex.
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Multilinearity.} Let $J_+=\{v:d_v>0\}$; $\nu_v=0$ for $v\notin J_+$. Since $\Wh_C(1;\cdot)$ is multilinear in the measures,
+\[
+ \Wh_C(1;P'_v)=\sum_{J\subset J_+}\prod_{v\notin J}\beta_v\prod_{v\in J}d_v\ \Wh_C\big(1;\,P\text{ on }C\setminus J,\ \nu_v/d_v\text{ on }J\big),
+\]
+and the last factor is the coefficient of $z^J=\prod_{v\in J}z_v$ in the polynomial $\Psi_J(z)=\Wh_C(1;\,P+z_v\nu_v/d_v\text{ on }J,\ P\text{ elsewhere})$, which is affine in each $z_v$.
+
+(ii) \emph{Representation.} By Remark~\ref{rem:zf-general}, applied with the parameters $m\ind_C$, $V_0I$ of $P$ at every site, $\Psi_J(z)=\det(I-\Bm_CV_0)^{-1/2}\e^{m^2\ind_C^\T\Sigma\ind_C/2}\,\Xi_z(m\Sigma\ind_C)$, where $\Xi_z$ is \eqref{eq:zf-Xiz} for the constant family $P$ with the insertions $K_v=U_0$ and $\nu_v/d_v$ ($v\in J$). These satisfy \eqref{eq:zf-insertion} with a constant $C_{\mathrm{ins}}$ depending only on $c_\star,C_\star,M_0$: for $|\zeta|\le|w|+\sqrt{r+1}$, $|U_0(\zeta,\xi)|\le\exp(c_\star|\xi|^2+(1/(4c_\star)+1+K_0/2)|\zeta|^2+M_0^2/4)$, and Cauchy's inequality is used as in Lemma~\ref{lem:zf-derivatives}, now with $\int\e^{c_\star|\xi|^2}|\dif\nu_v|/d_v=1$; also $|U_0(w,\xi)|\le\e^{j^{4\tau}}\e^{(K_0+1)|w|^2}$ on the supports. Moreover $\Psi_J(0)=\Wh_C(1;P)$, which is not $0$ by Theorem~\ref{thm:zf-disc}(c).
+
+(iii) \emph{The gas with insertions.} Let $C'_1$ be the constant of Lemma~\ref{st:I.8} for this $C_{\mathrm{ins}}$, and fix $\tilde u_1\in(0,\frac14]$ with $4\e C'_1\tilde u_1\Lambda_1\le\frac1{20}$ ($\Lambda_1$ as in Corollary~\ref{st:I.14}); put $c_2=\tilde u_1^3$. By Lemma~\ref{st:VII.0}(c), $\|m\Sigma\ind_C\|_\infty\le j^{-5\rho}$, and $\sqrt\delta+j^{-5\rho}\le\tilde u_1$ for $j\ge j_0$. Lemma~\ref{st:I.8} with $\mathcal T=\{1\}$, $\bar h=j^{-5\rho}$, $\tilde u=\tilde u_1$, $\Lambda=\Lambda_1$ (as in the proof of Corollary~\ref{st:I.14}) and Lemma~\ref{st:I.7} show that the weights of $\Xi_z(m\Sigma\ind_C)$ satisfy the hypothesis of Proposition~\ref{st:I.13} on $\Theta=\{|z_v|<c_2\ (v\in J)\}$.
+
+(iv) \emph{Comparison.} For $z\in\Theta$, Proposition~\ref{st:I.13} gives $\log\Xi_z$ and $\log\Xi_0$ as cluster sums. The weights of the sets $B$ disjoint from $J$ do not involve $z$, so the terms whose support does not meet $J$ are the same in both sums; by \eqref{eq:zf-clusterbound}, applied at each $x\in J$, the terms whose support meets $J$ have total modulus at most $|J|/10$ in each sum. Hence $|\Xi_z|\le|\Xi_0|\e^{|J|/5}$, that is $|\Psi_J(z)|\le|\Wh_C(1;P)|\e^{|J|/5}$ on $\Theta$. Cauchy's inequality on the polydisc of radius $c_2/2$ bounds the coefficient of $z^J$ by $(2/c_2)^{|J|}\e^{|J|/5}|\Wh_C(1;P)|$.
+
+(v) \emph{Summation.} By (i) and (iv), $|\Wh_C(1;P'_v)|\le|\Wh_C(1;P)|\prod_{v\in J_+}(1+2\e^{1/5}d_v/c_2)\le|\Wh_C(1;P)|\exp\big(2\e^{1/5}c_2^{-1}\sum_vd_v\big)$.
+\end{proof}
+
+\emph{Comparison after recentring.} For small demands we need a finer, quadratic, cost. Fix $1\le a\le\Delta$. We say that a site family $(P_v)$, a reference measure $P$ (with parameters $m,V_0,U_0$) and numbers $d_v\ge0$ ($v\in C$) satisfy \eqref{eq:s35} if all these measures are carried by $\{|\xi|\le C_5\sqrt a\}$, $|m_v|\le C_5\sqrt a$, and
+\begin{equation}\label{eq:s35}
+\begin{gathered}
+ |m_v-m|\le\frac{C_5d_v}{\sqrt a},\qquad d_v\le C_5a,\qquad\sum_{v\in C}d_v\le C_5a|S|,\qquad|V_v-V_0|\le C_5d_v,\\
+ \big|P_v[\xi^l\partial_w^rU_v(0,\xi)]-P[\xi^l\partial_w^rU_0(0,\xi)]\big|\le C_5a^{l/2}d_v\qquad(0\le l\le L_0,\ 0\le r\le2L_0+1),
+\end{gathered}
+\end{equation}
+for all $v\in C$, where $C_5$ is a constant.
+
+\begin{proposition}[comparison at the boundary]\label{st:VII.4}
+Assume \eqref{eq:s35}, and let $d=(d_v)_{v\in C}$ and $K'=K+K^2$. Then
+\begin{equation}\label{eq:s36}
+ \log\frac{|\Wh_C(1;P_v)|}{|\Wh_C(1;P)|}\le C\Big(\frac{a^3|S|}j+\sqrt a\,|S|\,|m|+\frac{d^\T K'd}a\Big)+O(N^{-4}).
+\end{equation}
+The left side may be $-\infty$. The matrix $K'$ is symmetric and nonnegative, $\|K'\|\le\|K'\|_{\infty\to\infty}\le C$, and $K'_{uv}\le C/j$ for all $u,v$.
+\end{proposition}
+
+The properties of $K'$ follow from Lemma~\ref{st:VII.0}(b): $(K^2)_{uv}\le\max_wK_{uw}\cdot\sum_wK_{wv}$. They are used to average over the choices of the endpoints at the boundary rather than to bound each choice separately (Section~\ref{sec:local-proof}). The proof of Proposition~\ref{st:VII.4} rests on the next two lemmas.
+
+\begin{lemma}[the factor without shift]\label{st:VII.2}
+Assume \eqref{eq:s35}. For $|t|<j^\tau$ let $F_\bullet(t)=\frac12\sum_{k\ge1}\frac1k\tr(t\Bm_CV)^k+\log\Xi_\bullet(0)$ for the family $(P_v)$, where $\log\Xi_\bullet(0)$ is the logarithm of Theorem~\ref{thm:zf-disc}(a) (a function of $t$), and let $F_P(t)$ be defined in the same way for the constant family $P$. Then
+\[
+ |F_\bullet(1)-F_P(1)|\le C\Big(\frac{a^2}j\sum_{v\in C}d_v+N^{-5}\Big).
+\]
+Moreover, for every site family carried by $\{|\xi|\le C_5\sqrt a\}$ (in particular for $(P_v)$ and for $P$), at $t=1$ and for every $v\in C$,
+\begin{equation}\label{eq:s37}
+ \big|\partial_{h_v}\log\Xi(h)\big|_{h=0}\big|\le C\frac{a^2}j .
+\end{equation}
+\end{lemma}
+
+Since $a\le\Delta$, the powers of $a$ in this lemma and in Proposition~\ref{st:VII.4} could be absorbed into $C$; we keep them to show where they arise. In the proof we only use that the local quantities are bounded by constants depending on $\Delta$.
+
+\begin{proof}
+(i) \emph{Reduction to a fixed order.} For $|t|<j^\tau$, $F=F_\bullet$ or $F_P$ is analytic, $F(0)=0$ and $|F(t)|\le N+N/10\le2N$, by Theorem~\ref{thm:zf-disc}(a) and $|\tr(t\Bm_CV)^k|\le|C|(K_0j^{\tau-\rho})^k$. Cauchy's inequalities give $|[t^k]F|\le2Nj^{-\tau k}$, so
+\[
+ \Big|F(1)-\sum_{k\le L_0}[t^k]F\Big|\le4Nj^{-\tau(L_0+1)}\le4j^{201-2000}\le N^{-5},
+\]
+because $N\le j^{201}$. Similarly, $G_v(t)=\partial_{h_v}\log\Xi(h)|_{h=0}$ is analytic in $|t|<j^\tau$, and $|G_v(t)|\le Nj^{\rho/2}/10$ by Cauchy's inequality in $h_v$ on circles of radius close to $j^{-\rho/2}$ (Theorem~\ref{thm:zf-disc}(a)); its Taylor series at $t=0$ truncated at order $L_0$ approximates $G_v(1)$ within $N^{-5}$. It therefore suffices to show, for $1\le k\le L_0$,
+\begin{equation}\label{eq:zf-coef}
+ \big|[t^k]F_\bullet-[t^k]F_P\big|\le C\sum_{v\in C}\frac{d_v}j,\qquad\big|[t^k]G_v\big|\le\frac Cj .
+\end{equation}
+
+(ii) \emph{Formal expansion.} All functions involved are analytic near $t=0$, so their Taylor coefficients are obtained by formal expansion. We use \emph{link variables}: for every unordered pair $\{u,w\}\subset C$ ($u=w$ allowed) a variable $x_{uw}$, standing for $t(\Bm_C)_{uw}$; and for every edge $uw\in G[C]$ and every $l\ge2$ a variable $y^{(l)}_{uw}$, standing for $\kappa_l(t/j)^l$, so that $R_{uw}=\sum_{l\ge2}y^{(l)}_{uw}\xi_u^l\xi_w^l$ ($\kappa_l$ as in the proof of Lemma~\ref{st:VII.0}). The variables $y^{(l)}$ with $l>L_0$ do not contribute to the coefficients of order at most $L_0$ in $t$ and are set to $0$; thus there are finitely many variables, and all the functions below are analytic in them near $0$ (Lemma~\ref{lem:zf-entire}(c)), the actual functions of $t$ being obtained by substituting $x_{uw}=t(\Bm_C)_{uw}$ and $y^{(l)}_{uw}=\kappa_l(t/j)^l$. Then $\Sigma_{uw}$ is the sum over the walks $u=w_0,w_1,\dots,w_k=w$ ($k\ge1$) in $C$ of $\prod_{i<k}x_{w_iw_{i+1}}\prod_{0<i<k}V_{w_i}$, and $\frac12\sum_k\frac1k\tr(\Omega V)^k$ is the sum over the closed walks $(w_0,\dots,w_k=w_0)$ of $\frac1{2k}\prod_{i<k}x_{w_iw_{i+1}}\prod_{i=1}^kV_{w_i}$. Let $\varepsilon$ be a further variable and consider $Z=\Xi(\varepsilon\mathbf e_v)$, $\mathbf e_v$ the unit vector at $v$; then $\log\Xi(0)$ is $\log Z$ at $\varepsilon=0$, and $G_v$ is the coefficient of $\varepsilon$ in $\log Z$. Expand $\prod(1+R_{uw})$ in the variables $y$; expand $U_u(w_u+\varepsilon\delta_{uv},\xi_u)$ by Taylor's formula at $w_u=0$; apply Wick's formula \eqref{eq:zf-wick} to the powers of the $w_u$ (Lemma~\ref{lem:zf-entire}(b)), expand each $\Sigma_{uw}$ into walks, and integrate the $\xi_u$. Then $Z$ is a formal power series in the variables $x,y,\varepsilon$, whose coefficients are finite sums of products of rational constants, of factors $V_w$ (one for each interior visit of a walk at $w$), and of \emph{local factors}
+\[
+ \phi_u(l,r)=P_u\big[\xi^l\partial_w^rU_u(0,\xi)\big],
+\]
+one at each vertex $u$, where $l$ is the sum of the orders of the variables $y$ at $u$ and $r$ is the number of ends of walks at $u$, plus the power of $\varepsilon$ if $u=v$.
+
+(iii) \emph{Connected supports.} The \emph{support graph} of a monomial is the multigraph on $C$ with one edge $uw$ for each factor $x_{uw}$ (a loop if $u=w$) and $l$ parallel edges $uw$ for each factor $y^{(l)}_{uw}$. Suppose that all variables are set to $0$ except those carried by two sets $E_1,E_2$ of pairs with disjoint vertex sets $W_1,W_2$, and $\varepsilon$. Then $\Sigma$ is block diagonal (a walk cannot leave $W_i$), and every vertex $u\notin W_1\cup W_2$ carries the factor $P_u[U_u(0,\cdot)]=1$, or $P_v[U_v(\varepsilon,\cdot)]=1+g_v(\varepsilon)=1+O(\varepsilon^3)$ if $u=v$. Hence $Z$ factorises as $Z_1Z_2$ (times $1+O(\varepsilon^3)$), and $\log Z$ restricted to these variables has no monomial containing variables of both $E_1$ and $E_2$, and no monomial linear in $\varepsilon$ unless $v\in W_1\cup W_2$. Since the coefficient of a monomial of $\log Z$ depends only on the restriction of $Z$ to the variables occurring in it, every monomial of $\log Z$ with nonzero coefficient has a connected support graph, which contains $v$ if the monomial is linear in $\varepsilon$. The closed walks of the determinant term have connected support graphs as well.
+
+(iv) \emph{Degrees.} In every monomial of $Z$, and in every closed walk, each vertex of the support graph has degree at least $2$ (loops counted twice, parallel edges with multiplicity), and so does $v$ in the monomials linear in $\varepsilon$. Indeed, an interior visit of a walk contributes $2$ to the degree, and a variable $y^{(l)}$ contributes $l\ge2$ at both ends. A vertex $u$ which is neither visited in the interior of a walk nor an end of a variable $y$ has $l=0$ and local factor $\phi_u(0,r)=P_u[\partial^r_wU_u(0,\cdot)]$; since $\partial_wU_u(0,\xi)=\xi-m_u$ and $\partial^2_wU_u(0,\xi)=(\xi-m_u)^2-V_u$ have integral $0$, the term vanishes unless $r=0$ or $r\ge3$. If $r=0$ and $u$ is not marked by $\varepsilon$, $u$ is not in the support; otherwise $u$ is the end of at least $3$ walks, or, if $u=v$ is marked, of at least $2$. These vanishing identities hold for every site family, so we discard the vanishing terms once and for all. Degrees add when monomials are multiplied, and the coefficient of a monomial of $\log Z$ is a finite combination of products of coefficients of monomials of $Z$ whose product is the given monomial. So every monomial of $F$ or of $G_v$ with nonzero coefficient has a connected support graph in which every vertex has degree at least $2$, and which contains $v$ in the case of $G_v$.
+
+(v) \emph{Summation.} A monomial of order $k$ in $t$ has exactly $k$ edges in its support graph. If $k\le L_0$ and the support graph is connected with all degrees at least $2$, it has $n\le k$ vertices; up to the names of the vertices there are at most $C(L_0)$ such shapes, and the orders $l\le L_0$, $r\le2L_0+1$ occur in the local factors. The coefficient of each monomial is a combination, with at most $C(L_0)$ terms and coefficients bounded by $C(L_0)$, of products of at most $C(L_0)$ factors $V_w$ and local factors; by \eqref{eq:s35} and Lemma~\ref{lem:zf-derivatives}, $|\phi_u(l,r)|\le(C_5\sqrt a)^lC_d^{r+1}\sqrt{r!}\le C$, and $|V_w|\le K_0$. At $t=1$ the variables take the values $|x_{uw}|=|(\Bm_C)_{uw}|\le A_{uw}/j+1/N$ and $|y^{(l)}_{uw}|\le j^{-l}$, the latter only for $uw\in G$. Fix a shape, one of its vertices and a spanning tree of the shape; place the chosen vertex at a given $u\in C$ and sum over the images of the other vertices along the tree, from the root outwards, dropping injectivity. An edge of the tree costs at most $\max_{u'}\sum_w(A_{u'w}/j+1/N)\le2$ if it comes from a variable $x$, and at most $\max_{u'}\sum_wA_{u'w}/j\le1$ if it is one of the parallel edges of a variable $y$; every edge outside the tree costs at most $2/j$. As $k\ge n$, there is at least one edge outside the tree. Hence the sum, over the monomials of order $k\le L_0$ whose support contains a given vertex $u$, of the modulus of the coefficient times the modulus of the value, is at most $C/j$ (and at most $Ca^2/j$ since $a\ge1$). For $G_v$ take $u=v$: this is the second bound in \eqref{eq:zf-coef}. For $F_\bullet-F_P$, the monomials and the rational constants are the same for the two families, and only the local factors and the factors $V_w$ differ. Telescoping vertex by vertex, $|\prod_i\alpha_i-\prod_i\beta_i|\le\sum_i|\alpha_i-\beta_i|\prod_{i'\ne i}\max(|\alpha_{i'}|,|\beta_{i'}|)$, and at a vertex $u$ the factors of the two families differ by at most $C_5a^{L_0/2}d_u$, by \eqref{eq:s35}. Summing first over the monomials whose support contains $u$ and then over $u$ gives the first bound in \eqref{eq:zf-coef}.
+\end{proof}
+
+\begin{lemma}[the Gaussian shift]\label{st:VII.3}
+Let $(P_v)$ be a site family carried by $\{|\xi|\le C_5\sqrt a\}$. At $t=1$, for every $h\in\C^C$,
+\begin{equation}\label{eq:s38}
+ \log|\Xi(h)|-\log|\Xi(0)|\le C\Big(\frac{a^2}j\|h\|_1+\|h\|_2^2\Big).
+\end{equation}
+If moreover $\|h\|_\infty\le c_1/2$, then $\big|\log|\Xi(h)|-\log|\Xi(0)|\big|$ obeys the same bound.
+\end{lemma}
+
+\begin{proof}
+\emph{Small shift.} By Corollary~\ref{st:I.14}(ii) with $J=\varnothing$, on $\{\|h\|_\infty<c_1\}$ we have $\log\Xi(h)=\sum_X\Phi_X(h)$, where $\Phi_X$ is the sum of the terms of \eqref{eq:zf-cluster} with support $X$; $\Phi_X$ depends only on $(h_u)_{u\in X}$, and $|\Phi_X|\le|\Phi_X|_{\mathrm{maj}}$, the sum of the corresponding majorants, with $\sum_{X\ni x}|\Phi_X|_{\mathrm{maj}}\e^{2|X|}\le\frac1{10}$ by \eqref{eq:zf-clusterbound}. Let $\|h\|_\infty\le c_1/2$ and $u,w\in C$. Cauchy's inequality on the polydisc of radius $c_1/3$ around $h$ in the coordinates $h_u,h_w$ gives $|\partial_u\partial_w\Phi_X(h)|\le18c_1^{-2}|\Phi_X|_{\mathrm{maj}}$, and $\partial_u\partial_w\Phi_X=0$ unless $u,w\in X$. Hence the Hessian $H(h)$ of $\log\Xi$ satisfies
+\[
+ \sum_{w}|H_{uw}(h)|\le18c_1^{-2}\sum_{X\ni u}|X|\,|\Phi_X|_{\mathrm{maj}}\le18c_1^{-2}\sum_{X\ni u}\e^{2|X|}|\Phi_X|_{\mathrm{maj}}\le2c_1^{-2}.
+\]
+Taylor's formula along the segment $[0,h]$, \eqref{eq:s37}, and $|h^\T Hh|\le\max_u\sum_w|H_{uw}|\cdot\|h\|_2^2$ for symmetric $H$ (as $|h_uh_w|\le(|h_u|^2+|h_w|^2)/2$) give
+\[
+ |\log\Xi(h)-\log\Xi(0)|\le C\frac{a^2}j\|h\|_1+c_1^{-2}\|h\|_2^2 .
+\]
+Since $|\Xi|=\e^{\Re\log\Xi}$, this proves the statement for $\|h\|_\infty\le c_1/2$.
+
+\emph{Large shift.} Let $h$ be arbitrary, $J=\{v:|h_v|>c_1/2\}$, and $h'$ equal to $h$ off $J$ and to $0$ on $J$; we may assume $\Xi(h)\ne0$. For $v\in J$ put $\nu_v=P_v$ and $K_v(w,\xi)=U_v(w+h_v,\xi)\e^{-2C_d|h_v|^2}$. By \eqref{eq:zf-derivatives} and $|w+h_v|^2\le2|w|^2+2|h_v|^2$, these satisfy \eqref{eq:zf-insertion} with $C_{\mathrm{ins}}=2C_d$ (and some finite $C_K$). In \eqref{eq:zf-Xiz} with the shift $h'$, $\Xi_0(h')=\Xi(h')$, and the coefficient of $z^J$ is $\Xi(h)\prod_{v\in J}\e^{-2C_d|h_v|^2}$. By Corollary~\ref{st:I.14}(ii) and the argument of step (iv) of the proof of Lemma~\ref{st:VII.1}, $|\Xi_z(h')|\le|\Xi(h')|\e^{|J|/5}$ for $|z_v|<8c_1^3$, and Cauchy's inequality on the polydisc of radius $4c_1^3$ gives
+\[
+ |\Xi(h)|\le|\Xi(h')|\prod_{v\in J}\Big(\frac{\e^{1/5}}{4c_1^3}\e^{2C_d|h_v|^2}\Big)\le|\Xi(h')|\exp\Big(C\sum_{v\in J}|h_v|^2\Big),
+\]
+since $1\le4c_1^{-2}|h_v|^2$ on $J$. The small shift applied to $h'$, with $\|h'\|_1\le\|h\|_1$ and $\|h'\|_2\le\|h\|_2$, gives \eqref{eq:s38}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{st:VII.4}]
+Write $\Sigma_\bullet,\Sigma_P$ for the matrices $\Sigma$ at $t=1$ of the two families, $m_\bullet=(m_v)_{v\in C}$, $h_\bullet=\Sigma_\bullet m_\bullet$ and $h_P=m\Sigma_P\ind_C$. By Proposition~\ref{st:I.11} for both families, and since $\Xi_\bullet(0)\ne0\ne\Xi_P(0)$ (Theorem~\ref{thm:zf-disc}(a)),
+\begin{multline*}
+ \log\frac{|\Wh_C(1;P_v)|}{|\Wh_C(1;P)|}=\Re\big(F_\bullet(1)-F_P(1)\big)+\frac12\Re\big(m_\bullet^\T\Sigma_\bullet m_\bullet-m^2\ind_C^\T\Sigma_P\ind_C\big)\\
+ +\Big[\log\frac{|\Xi_\bullet(h_\bullet)|}{|\Xi_\bullet(0)|}\Big]-\Big[\log\frac{|\Xi_P(h_P)|}{|\Xi_P(0)|}\Big],
+\end{multline*}
+with $F_\bullet,F_P$ as in Lemma~\ref{st:VII.2}. Write $m_\bullet=m\ind_C+\chi$; by \eqref{eq:s35}, $|\chi_v|\le C_5d_v/\sqrt a$ and $\|\chi\|_1\le C\sqrt a\,|S|$.
+
+(1) By Lemma~\ref{st:VII.2} and $\sum_vd_v\le C_5a|S|$, $|F_\bullet(1)-F_P(1)|\le C(a^3|S|/j+N^{-5})$.
+
+(2) By Lemma~\ref{st:VII.0}(b),(c) for both families: $|\ind_C^\T\Sigma\ind_C|\le\|\Sigma\ind_C\|_1\le C|S|$; $|\ind_C^\T\Sigma_\bullet\chi|\le\|\Sigma_\bullet\ind_C\|_\infty\|\chi\|_1\le C\sqrt a\,|S|$ ($\Sigma_\bullet$ is symmetric); and $|\chi^\T\Sigma_\bullet\chi|\le C_\Sigma\sum_{u,w}K_{uw}|\chi_u||\chi_w|\le C\,d^\T Kd/a$. So the second term is at most $C(|m|^2|S|+|m|\sqrt a\,|S|+d^\T Kd/a)$.
+
+(3) By Lemma~\ref{st:VII.3} for $(P_v)$: $\|h_\bullet\|_1\le|m|\,\|\Sigma_\bullet\ind_C\|_1+\|\Sigma_\bullet\|_{1\to1}\|\chi\|_1\le C(|S|+\sqrt a\,|S|)$, so $\frac{a^2}j\|h_\bullet\|_1\le Ca^3|S|/j$; and $\|h_\bullet\|_2^2\le2m^2\|\Sigma_\bullet\ind_C\|_\infty\|\Sigma_\bullet\ind_C\|_1+2\|\Sigma_\bullet\chi\|_2^2$, where $\|\Sigma_\bullet\chi\|_2^2\le C_\Sigma^2\sum_u\big(\sum_wK_{uw}|\chi_w|\big)^2=C_\Sigma^2|\chi|^\T K^2|\chi|\le C\,d^\T K^2d/a$. So the third term is at most $C(a^3|S|/j+|m|^2|S|+d^\T K^2d/a)$.
+
+(4) For $P$, $\|h_P\|_\infty\le j^{-5\rho}\le c_1/2$ by Lemma~\ref{st:VII.0}(c), and Lemma~\ref{st:VII.3} in absolute value bounds minus the last term by $C(\frac{a^2}j\|h_P\|_1+\|h_P\|_2^2)\le C(a^2|S|/j+|m|^2|S|)$, as $\|h_P\|_1\le|m|\,\|\Sigma_P\ind_C\|_1$ and $\|h_P\|_2^2\le m^2\|\Sigma_P\ind_C\|_\infty\|\Sigma_P\ind_C\|_1$.
+
+Adding (1)--(4) and using $|m|^2|S|\le M_0\sqrt a\,|S|\,|m|$ gives \eqref{eq:s36}, with the error $O(N^{-5})$.
+\end{proof}

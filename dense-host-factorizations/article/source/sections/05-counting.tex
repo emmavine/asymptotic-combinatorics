@@ -1,0 +1,141 @@
+\section{Three counts in a dense host}\label{sec:counting}
+
+For $H\in\Hcl$ (of degree $g$, $p=g/N$ in this section only) let $C_k(H)$ be the number of ordered $k$-tuples of disjoint perfect matchings of $H$, $N_k(H)$ the number of its $k$-factors, $S_k(H)=\sum_{F}\Col(F)^2$ over its $k$-factors $F$, and $I_k=\E(\per X)^N$, $X$ a $k\times k$ matrix of independent standard Gaussians.
+
+\begin{proposition}\label{prop:counts}
+Uniformly for $H\in\Hcl_N(c_0,\delta)$ and $1\le k\le 2N^{\delta/10^6}$,
+\begin{align*}
+ C_k&=\pmk^{k}p^{nk}\exp\Bigl(\frac k4+\frac k{2p}-\frac{k^2}{4p}+o(1)\Bigr),\\
+ N_k&=\frac{(Nk-1)!!}{k!^{N}}p^{nk}\exp\Bigl(\frac14+\frac1{4p}-\frac{(k-1)^2}{4p}+o(1)\Bigr),\\
+ S_k&=I_k\,p^{nk}\exp\Bigl(\frac k{2p}-\frac{k^2}{4p}+o(1)\Bigr)\qquad(k\to\infty).
+\end{align*}
+\end{proposition}
+The rest of the section proves this.
+
+\subsection{Three Gaussian integrals}
+Let $\Pp$ be a homogeneous polynomial of degree $k$ in $d_0$ variables, a sum of monomials $x^{n(\sigma)}$ over a set of \emph{states} $\sigma$:
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+case & $d_0$ & $\Pp(x)$ & cells & $\lambda_c=\E n_c$\\
+\midrule
+F & $k$ & $\prod_{i\le k}x_i$ & the colours $i$ & $1$\\
+U & $1$ & $x^k$ & one cell & $k$\\
+P & $k^2$ & $\per x$ & pairs $(i,l)$ & $1/k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here and below $\E n_c$ refers to a uniform state. Let $w_c=\lambda_c^{1/2}$, so $\|w\|^2=k$ and all monomials are equal at $w$. Let $b_{cc'}=\E[n_c(n_{c'}-\ind_{c=c'})]$, $L_{cc'}=b_{cc'}/(\lambda_c\lambda_{c'})^{1/2}$, $B_1=\tr L$, $B_2=\tr L^2$. Then $\nabla\log\Pp(w)=w$, $V(w):=\nabla^2\log\Pp(w)=L-ww^{\T}$ and $Lw=(k-1)w$, so $\tr V(w)=B_1-k$, $\tr V(w)^2=B_2-k^2+2k$. In case F, $L=\mathbf J-I$, $B_1=0$, $B_2=k(k-1)$; in case U, $B_1=k-1$, $B_2=(k-1)^2$; in case P, $L_{(il)(i'l')}=1/(k-1)$ if $i\ne i'$, $l\ne l'$, and $0$ otherwise, so $B_1=0$, $B_2=k^2$.
+
+Let $R=A_H/g-\Pi$, let $X\sim\mathcal N(0,I_{d_0}/N)$ be real, and independently let $\eta_v\in\CC^{d_0}$ ($v\in[N]$) be holomorphic Gaussian with $\E\eta_{vc}\eta_{uc'}=R_{vu}\delta_{cc'}$. Put
+\[
+ I_*=\E\prod_{v\in[N]}\Pp(X+\eta_v),\qquad I_0=\E\,\Pp(X)^N.
+\]
+The total covariance is $\delta_{cc'}(1/N+R_{vu})=\delta_{cc'}(A_H)_{vu}/g$. Hence, by Wick's formula, $g^{Nk/2}I_*$ counts the choices of a state $\sigma_v$ at each vertex together with, for each cell $c$, a perfect matching of the half-edges of cell $c$ ($n_c(\sigma_v)$ of them at $v$) along edges of $H$. We call this a \emph{configuration}, and write $\Wt(\sigma)\ge0$ for the contribution of $\sigma=(\sigma_v)$ to $I_*$.
+
+\begin{proposition}\label{prop:gauss}
+$I_*=(1+o(1))\,\mathsf K\,I_0$ with $\mathsf K=\exp\Bigl(\dfrac{k-B_1}2+\dfrac{(p^{-1}-1)(B_2-k^2+2k)}4\Bigr)$, uniformly for $k\le 2N^{\delta/10^6}$ (in case P we assume $k\ge3$, as we may since there $k\to\infty$).
+\end{proposition}
+\begin{proof}
+Put $r_0=N^{-\delta/32}$.
+
+\emph{(i) Local bounds.} Let $x\ge0$, $\|x-w\|\le r_0$. Then every $x_c\ge 1/(2\sqrt k)$, and the part of degree $l$ in $y$ of $\Pp(x+y)/\Pp(x)$ has modulus at most $(2k^{3/2}\|y\|)^l/l!$ (expand each monomial and average). So with $\mathsf m=\nabla\log\Pp(x)$, $V=\nabla^2\log\Pp(x)$: $\|\mathsf m\|+\|V\|\le Ck^{C}$, $\|V-V(w)\|\le Ck^{C}r_0$, the third derivatives of $\log\Pp$ are $O(k^C)$, and
+\[
+ U(y):=\frac{\Pp(x+y)}{\Pp(x)}\e^{-\mathsf m\cdot y-y^{\T}Vy/2}-1\quad\text{satisfies}\quad|U(y)|\le Ck^{C}\|y\|^3\e^{Ck^C\|y\|^2}
+\]
+(Taylor's formula for $\|y\|\le k^{-3}/4$, a direct bound otherwise).
+
+\emph{(ii) An identity} (in the form of Divoux and Wang \cite{DW}). Since $R\ind=0$, the linear form $\sum_v\mathsf m\cdot\eta_v$ has covariance zero with everything. Inserting $\e^{-\sum\mathsf m\cdot\eta_v}$ and absorbing the quadratic part,
+\begin{equation}\label{eq:ident}
+ \E_\eta\prod_v\Pp(x+\eta_v)=\Pp(x)^N\det(I-R\otimes V)^{-1/2}\,\E_\Sigma\prod_v\bigl(1+U(\eta_v)\bigr),\quad\Sigma=(I-R\otimes V)^{-1}(R\otimes I_{d_0}).
+\end{equation}
+
+\emph{(iii) The last expectation is $1+o(1)$.} For a set $J$ of $t$ vertices, $\|\Sigma_{JJ}\|\le\mu_t:=C\min(N^{-\delta},k^Ct/N)$. The first bound is the geometric series. For the second write $\Sigma=\sum_{l\ge1}R^l\otimes V^{l-1}$. We have $|R_{vu}|=O(1/N)$, and for $l\ge2$, $|(R^l)_{vu}|\le\|Re_v\|\,\|R\|^{l-2}\|Re_u\|\le C\|R\|^{l-2}/N$. So each block $(v,u)$ has norm $O(k^C/N)$. The matrix $\Sigma$ is real symmetric, so on $J$ the field is realised as $X_1+\mathrm iX_2$ with $(X_1,X_2)$ real of covariance $\mathsf C=\frac12\mathrm{diag}(2\mu_t+\Sigma_{JJ},2\mu_t-\Sigma_{JJ})$, $\|\mathsf C\|\le\frac32\mu_t$. Write $(X_1,X_2)=\mathsf C^{1/2}\mathsf Z$ with $\mathsf Z$ standard Gaussian in dimension $2td_0$. Then \emph{pointwise} $Q:=\sum_{v\in J}\|\eta_v\|^2\le\frac32\mu_t\|\mathsf Z\|^2$. (No comparison of densities is made; it would cost $3^{td_0}$ with $d_0=k^2$.) Hence
+\[
+ \prod_{v\in J}|U(\eta_v)|\le(Ck^C)^t\prod_{v\in J}\|\eta_v\|^3\,\e^{Ck^CQ}\le(Ck^C)^t(Q/t)^{3t/2}\e^{Ck^CQ}.
+\]
+For $\chi=\|\mathsf Z\|^2$, of the chi-square law with $2td_0$ degrees of freedom, and $\theta<1/4$, $\E\chi^a\e^{\theta\chi}=(1-2\theta)^{-td_0-a}2^a\Gamma(td_0+a)/\Gamma(td_0)$. With $a=3t/2$ and $\theta=Ck^C\mu_t$ one has $\theta d_0\to0$, so the first factor is at most $\e^{t}$ and the rest at most $(Ctd_0)^{3t/2}$. As $d_0\le k^2$,
+\begin{equation}\label{eq:star}
+ \Bigl|\E_\Sigma\prod_{v\in J}U(\eta_v)\Bigr|\le(Ck^C\mu_t^{3/2})^t.
+\end{equation}
+Since $\min(a,b)^{3/2}\le a^{1/2}b$, we get $\mu_t^{3/2}\le Ck^CN^{-\delta/2}t/N$, and the sum of \eqref{eq:star} over the $\binom Nt\le(\e N/t)^t$ sets is at most $(Ck^CN^{-\delta/2})^t$. Expanding $\prod(1+U)$ gives the claim.
+
+\emph{(iv) The determinant.} $-\frac12\log\det(I-R\otimes V)=\sum_{l\ge1}\tr R^l\,\tr V^l/(2l)$, where $\tr R=-1$, $\tr R^2=p^{-1}-1$ and $|\tr R^l|\le\|R\|^{l-2}\tr R^2$. The terms with $l\ge3$ are $O(k^CN^{-\delta})$, and $V=V(w)+O(k^Cr_0)$. The result is $\log\mathsf K+o(1)$.
+
+\emph{(v) Signs.} Call $x\in\R^{d_0}$ \emph{good} if $\||x|-w\|\le r_0$ and, in case P, its signs have the form $\alpha_i\beta_l$. A change of signs of this form (any change in cases F, U) multiplies $\prod_v\Pp$ by a sign raised to the even power $N$ and preserves the law of $\eta$. So by (ii)--(iv), uniformly on good $x$, $\E_\eta\prod_v\Pp(x+\eta_v)=(1+o(1))\,\mathsf K\,\Pp(|x|)^N$.
+
+\emph{(vi) The other $x$ are negligible.} For $y\ge0$ let $f(y)=\log(\Pp(y)/\Pp(w))-(\|y\|^2-k)/2$. First, if $\|y-w\|>r'$ with $r'\le r_0$ then $f(y)\le-r'^2/8$. In cases F and U, $\log t\le t-1$ gives $f(y)\le-\|y-w\|^2/2$. In case P (with $k\ge3$), Lemma~\ref{lem:OF43} gives a path from $y$ to the constant matrix $c\mathbf J_k$ of the same Frobenius norm along which $f$ does not decrease; $f(c\mathbf J_k)=k(\log u-(u^2-1)/2)\le-\|c\mathbf J_k-w\|^2/2$ with $u=c\sqrt k$, and $f$ increases from $c\mathbf J_k$ to $w$ along constant matrices. This path from $y$ to $w$ crosses the sphere of radius $r'$ about $w$, and near $w$ the Hessian of $f$ is $L-ww^{\T}-I$, whose eigenvalues are $-2$ and $-(k-2)/(k-1)\le-1/2$; with the bound on third derivatives from (i), $f\le-r'^2/8$ on that sphere since $k^Cr_0\to0$. Second, in all three cases $\Pp(y)/\Pp(w)\le(\|y\|/\sqrt k)^k$ (by Lemma~\ref{lem:OF43} in case P).
+
+A realisation as in (iii) with all $N$ vertices gives $\sum_v\|\eta_v\|^2\le\frac32N^{-\delta}\|\mathsf Z\|^2$, $\mathsf Z\in\R^{2Nd_0}$, whence
+\[
+ \E\exp\Bigl(\tau\sum_v\|\eta_v\|\Bigr)\le\exp\bigl(CN(\tau d_0^{1/2}N^{-\delta/2}+\tau^2N^{-\delta})\bigr).
+\]
+\emph{Case $\||x|-w\|>r_0$.} With $\zeta=N^{-\delta/5}$ we have $|\Pp(x+\eta)|\le\Pp(|x|+\zeta\ind)\,\e^{k\|\eta\|/\zeta}$, and the $\eta$ cost $\exp(O(k^2N^{1-3\delta/10}))$ in total. If $\|x\|\le4\sqrt k$, then $|x|+\zeta\ind$ is still at distance $\ge r_0/2$ from $w$, and the shift costs $\exp(O(Nk^C\zeta))$; the gain $\e^{-Nr_0^2/32}$, with $Nr_0^2=N^{1-\delta/16}$, dominates both. If $\|x\|>4\sqrt k$, the second bound on $\Pp$ gives $N\log\frac{\Pp(|x|+\zeta\ind)}{\Pp(w)}-\frac{N(\|x\|^2-k)}2\le-N\|x\|^2/4$.
+
+\emph{Case $\||x|-w\|\le r_0$, wrong signs (P only).} There is a $2\times2$ submatrix of signs with product $-1$. In the expansion of $\per x$, pairing the permutations which use one diagonal of it with those using the other, and noting that all products $\prod|x_{i\pi(i)}|$ are equal up to $1+o(1)$, gives $|\per x|\le(1-k^{-2})\per|x|$. With $u=2k^{3/2}\|\eta\|$, $|\Pp(x+\eta)|\le\Pp(|x|)(1-k^{-2}+\e^{u}-1)\le\Pp(|x|)(1-k^{-2})\e^{2u}$. The gain $\e^{-N/k^2}$ dominates the cost $\exp(Ck^CN^{1-\delta/2})$.
+
+Finally, integrating over the ball of radius $1/N$ about $w$ gives $I_0\ge\Pp(w)^N\e^{-Nk/2}\e^{-Ck^2\log N}$. Hence the contribution of all $x$ which are not good is at most $\e^{-N^{1-\delta/10}}I_0$. The same applies with $R=0$, which localises $I_0$; this and (v) give the proposition, as $|\log\mathsf K|=O(k)$.
+\end{proof}
+
+\subsection{Typical states}
+Let $\beta=N^{-\delta/100}$ and $M_c=\sum_vn_{vc}$, $n_{vc}=n_c(\sigma_v)$. We say that $\sigma$ is \emph{typical} if for all $c,c',v$
+\[
+ \Bigl|\frac{M_c}N-\lambda_c\Bigr|\le\beta,\quad\Bigl|\frac1N\sum_vn_{vc}(n_{vc'}-\ind_{c=c'})-b_{cc'}\Bigr|\le\beta,\quad\Bigl|\sum_u(A_H)_{vu}n_{uc}-g\lambda_c\Bigr|\le N\beta.
+\]
+
+\begin{lemma}\label{lem:typical}
+The total weight $\Wt$ of the atypical $\sigma$ is at most $\e^{-N^{1-\delta/10}}\,CI_*$.
+\end{lemma}
+\begin{proof}
+In cases F and U the counts are constant and all $\sigma$ are typical. In case P, under independent uniform states Hoeffding's inequality and a union bound give a failure probability at most $\e^{-cN\beta^2}$. Let $\mathsf B$ be the set of atypical $\sigma$. On $\||x|-w\|\le r_0$ each monomial of $|x|+|\eta_v|$ is at most its value at $w$ times $\e^{k^{3/2}(r_0+\|\eta_v\|)}$. Together with (vi) above this gives
+\[
+ \Wt(\mathsf B)\le\PP_{\mathrm{unif}}(\mathsf B)\,\Pp(w)^N\e^{-Nk/2}\e^{CNk^{3/2}r_0}+\e^{-N^{1-\delta/10}}I_0 .
+\]
+Here $N\beta^2=N^{1-\delta/50}$ dominates $Nk^{3/2}r_0$, and $\Pp(w)^N\e^{-Nk/2}\le I_0\e^{Ck^2\log N}$. So the first term is $\le\e^{-N^{1-\delta/40}}I_0$, and the second is the larger bound. Finally $I_*\ge\mathsf KI_0/2$.
+\end{proof}
+
+\subsection{Simplicity}\label{ss:simple}
+Fix a typical $\sigma$ with $\Wt(\sigma)>0$. A \emph{place} is a half-edge; cell $c$ has $M_c$ places, $n_{vc}$ of them at $v$, and a vertex carries $k$ places in all. Let $K_c$ join two places of cell $c$ whose vertices are adjacent in $H$. The configurations counted by $\Wt(\sigma)$ are the \emph{families} $(\mathfrak M_c)_c$ of perfect matchings $\mathfrak M_c$ of $K_c$; an edge of some $\mathfrak M_c$ is a \emph{link}. A \emph{double link} is a pair of potential links, on disjoint places, joining the same two vertices. A family with no double link is \emph{simple}.
+
+We have $\deg_{K_c}a=\sum_u(A_H)_{v(a)u}n_{uc}=pM_c(1+O(k\beta))$, and with $\mathsf E$ the incidence matrix of places and vertices, $K_c-p\mathbf J=\mathsf E(A_H-p\mathbf J)\mathsf E^{\T}$, $\|\mathsf E\|^2\le k$, so $\|K_c-p\mathbf J\|\le kgN^{-\delta}$. Also $M_c\ge N/(2k)$. Put $\eps_0=N^{-\delta/200}$, which majorizes $k\beta$, $k^2N^{-\delta}$ and $k^3/N$.
+
+\begin{lemma}\label{lem:paths}
+Let $\mathsf M$ be a fixed-point-free involution of the places of cell $c$, $M=M_c$, $r\in\{4,5\}$, and $a,b$ places. The number of $(u_1,\dots,u_{r-1})$ with $a\sim u_1$, $\mathsf Mu_1\sim u_2$, \dots, $\mathsf Mu_{r-1}\sim b$ ($\sim$ in $K_c$) is $M^{r-1}p^r(1+O(\eps_0))$.
+\end{lemma}
+\begin{proof}
+It is $\mathbf e_a^{\T}K\mathsf MK\cdots\mathsf MK\mathbf e_b$, with $r$ factors $K=K_c$. Write $K=p\mathbf J+\Delta$ and replace the $r-2$ inner factors $K$ by $p\mathbf J$ one at a time; each error is at most $\|K\mathbf e_a\|\,\|K\mathbf e_b\|(2M)^{r-3}\|\Delta\|=O(\eps_0M^{r-1})$. Since $\mathsf M$ fixes $\mathbf J$ on both sides, the remaining term is $p^{r-2}M^{r-3}\deg a\,\deg b$.
+\end{proof}
+
+\begin{lemma}\label{lem:link}
+Let $\mathcal Z$ be a set of double links, $I$ a set of at most two links, and suppose that the set $\mathfrak F$ of families avoiding all members of $\mathcal Z$ and containing $I$ is nonempty; take $\mathfrak F$ with the uniform law. Let $x,y$ be places of cell $c$, not used by $I$, on adjacent vertices, $M=M_c$. Then
+\begin{enumerate}
+\item[(a)] $\PP(xy\text{ is a link})\le(1+O(\eps_0))/(pM)$;
+\item[(b)] if $|I|\le1$ and $xy$ forms no double link of $\mathcal Z$ with the link of $I$, then $\PP(xy\text{ is a link})\ge(1-O(\eps_0))/(pM)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\omega\in\mathfrak F$ contain $xy$. Choose $u_1,\dots,u_4$ with partners $u_i'=\mathfrak M_cu_i$ such that $xu_1,u_1'u_2,u_2'u_3,u_3'u_4,u_4'y$ are in $K_c$: by Lemma~\ref{lem:paths} there are $M^4p^5(1+O(\eps_0))$ choices. Discard those for which (E1) the eight places $u_i,u_i'$ are not on eight distinct vertices, different from those of $x,y$; (E2) some $u_i$ lies in a link of $I$; (E3) one of the five new pairs joins two vertices already joined by a link of $\omega$. (E1) costs $O(kM^3)$: a coincidence forces one place attached to some $u_i$ onto a vertex determined by the other choices (the two places of a link are on different vertices). (E2) costs $O(M^3)$. (E3) costs $O(k^2M^3)$: a vertex has at most $k$ links, leading to at most $k$ vertices with at most $k$ places each. So $M^4p^5(1-O(\eps_0))$ choices remain. For each, $\omega'=\omega-\{xy,u_iu_i'\}+\{xu_1,u_1'u_2,u_2'u_3,u_3'u_4,u_4'y\}$ is in $\mathfrak F$ and does not contain $xy$: by (E1) and (E3) the new links are in no double link, and removing links creates none. Conversely, given $\omega'$, $u_1$ and $u_4'$ are the partners of $x,y$; the places $w_1=u_1',w_2=u_2',w_3=u_3'$ determine $u_2,u_3,u_4$ as their successive partners in $\omega'$; and the old links require $u_1\sim w_1$, $\mathfrak M'w_1\sim w_2$, $\mathfrak M'w_2\sim w_3$, $\mathfrak M'w_3\sim u_4'$, where $\mathfrak M'$ is the matching of cell $c$ in $\omega'$. By Lemma~\ref{lem:paths} there are at most $M^3p^4(1+O(\eps_0))$ choices. Double counting gives $\PP(xy)M^4p^5(1-O(\eps_0))\le M^3p^4(1+O(\eps_0))$.
+
+(b) Let $\mathfrak F'$ be the set of $\omega'\in\mathfrak F$ not containing $xy$ in which the partners $x',y'$ of $x,y$ are such that the vertices of $x,y,x',y'$ are distinct and no link outside $I$ joins those of $x$ and $y$. Its probability is $1-O(k^2/\min M)$: by (a), a given partner vertex for $x'$ or $y'$ has probability $O(k/M)$; the event that $x',y'$ share a vertex has probability $O(k/\min M)$ (condition on the link at $x$ and apply (a) with two imposed links); a link between the vertices of $x$ and $y$ is one of at most $k^2$ pairs of places, each of probability $O(1/\min M)$. From $\omega'\in\mathfrak F'$ keep the $(w_1,w_2,w_3)$ as above, $M^3p^4(1+O(\eps_0))$ of them by Lemma~\ref{lem:paths}, such that the eight places $u$ are on distinct vertices, different from those of $x,y$; no $w_i$ or partner lies in $I$; and none of the four restored pairs $u_iu_i'$ joins vertices joined by a link of $\omega'$. These exclusions cost $O(k^2M^2)$. Then $\omega=\omega'-\{xu_1,\dots,u_4'y\}+\{xy,u_iu_i'\}$ is in $\mathfrak F$: the restored links are parallel to none, and $xy$ can be parallel only to the link of $I$, which by hypothesis does not give a member of $\mathcal Z$. Each $\omega$ containing $xy$ arises from at most $M^4p^5(1+O(\eps_0))$ such data. This gives (b).
+\end{proof}
+
+\begin{lemma}\label{lem:simple}
+$\PP(\text{a uniform family is simple})=\exp(-B_2/(4p)+o(1))$, uniformly for typical $\sigma$.
+\end{lemma}
+\begin{proof}
+Number the potential double links $d_1,d_2,\dots$ and let $d_r=\{\ell_1,\ell_2\}$ with $\ell_1$ in cell $c$, $\ell_2$ in cell $c'$. Then $\PP(\text{none})=\prod_r(1-\pi_r)$, where, with $\mathcal Z=\{d_1,\dots,d_{r-1}\}$, $\pi_r=\PP(\ell_1\mid\mathcal Z\text{ avoided})\,\PP(\ell_2\mid\mathcal Z\text{ avoided},\ell_1)$. By Lemma~\ref{lem:link}, without imposed link and then with $\ell_1$ imposed (note $d_r\notin\mathcal Z$), $\pi_r=(1+O(\eps_0))/(p^2M_cM_{c'})$ uniformly in $r$; positivity of the partial products follows by induction. Since $\pi_r=O(k^2/N^2)$ and $k^C\eps_0\to0$,
+\[
+ \log\PP(\text{none})=-(1+O(\eps_0))\,\Sigma+o(1),\qquad\Sigma=\sum_r\frac1{p^2M_cM_{c'}}.
+\]
+Over an edge $vu$ of $H$ and cells $c,c'$ there are $b_{v,cc'}b_{u,cc'}$ ordered pairs $(\ell_1,\ell_2)$, where $b_{v,cc'}=n_{vc}(n_{vc'}-\ind_{c=c'})$; summing over ordered $(v,u)$ and $(c,c')$ counts each double link four times:
+\[
+ \Sigma=\frac14\sum_{c,c'}\frac{\sum_{v,u}(A_H)_{vu}\,b_{v,cc'}b_{u,cc'}}{p^2M_cM_{c'}}.
+\]
+Replacing $A_H$ by $p\mathbf J$ changes each of the at most $k^4$ terms by $O(k^6N^{-\delta})$. The main term is $\frac1{4p}\sum_{c,c'}(\sum_vb_{v,cc'})^2/(M_cM_{c'})=B_2/(4p)+O(k^C\beta)$ by typicality. Since $B_2\le k^2$ the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:counts}]
+The number of simple configurations is $g^{Nk/2}\sum_\sigma\Wt(\sigma)\PP(\text{simple}\mid\sigma)$, which by Lemmas~\ref{lem:typical} and~\ref{lem:simple} equals $g^{Nk/2}I_*\exp(-B_2/(4p)+o(1))$. In case F this number is $C_k$ and $I_0=\pmk^kN^{-nk}$. In case U it is $k!^NN_k$ (the $k$ half-edges at a vertex are labelled) and $I_0=(Nk-1)!!\,N^{-nk}$. In case P it is $S_k$ (cell $(i,l)$ holds the edges of colour $i$ in the first factorization and $l$ in the second) and $I_0=N^{-nk}I_k$. Insert Proposition~\ref{prop:gauss}.
+\end{proof}
+
+As a check, for $H=K_N$ ($p=1-1/N$) these give $C_k=\pmk^k\e^{-k(k-1)/4+o(1)}$ and $N_k=\frac{(Nk-1)!!}{k!^N}\e^{-(k^2-1)/4+o(1)}$, the values of \cite[Lemma~3.3]{OF}.

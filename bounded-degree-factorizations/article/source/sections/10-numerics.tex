@@ -1,0 +1,134 @@
+\section{Numerical checks}\label{sec:numerics}
+
+We compare Theorems~\ref{thm:main} and~\ref{thm:large} with exact values of $R(\dd)$ for small $N$. For an admissible list $\dd$ put
+\begin{equation}\label{eq:nu-delta}
+ \varepsilon_{\mathrm{num}}(\dd)=\log\frac{R(\dd)}{\Phi(\dd)\exp\bigl(\frac1N\sum_iu(d_i)\bigr)}=\log\frac{R(\dd)}{\Phi(\dd)}-\frac1N\sum_{i=1}^ru(d_i),
+\end{equation}
+so that Theorem~\ref{thm:main} states that $\varepsilon_{\mathrm{num}}(\dd)\to0$, uniformly over the lists with $d_i\le\Delta$, and Theorem~\ref{thm:large} that the same holds over the lists in which at most two degrees exceed $\Delta$, these being at least $N^{1/200}$. Since $R(\dd)$ does not depend on the order of the colours, a list is written as a multiset; for instance $1^3,2$ denotes $(1,1,1,2)$.
+
+\emph{How the values were obtained.} The exact values were computed by elimination of the vertices one at a time: when a vertex is eliminated, the colours of its edges to the remaining vertices are chosen, and the state of the computation is the multiset, over the remaining vertices, of the vectors giving the number of edges of each colour already received; this multiset is reduced modulo the permutations of the colours of equal degree. An implementation in exact integer arithmetic was checked against brute-force enumeration for $N\le7$; a second implementation in extended-precision floating point, in which all terms are positive so that no cancellation occurs, agrees with it on all common cases (for instance $R(2^5)=1\,418\,392\,210\,929\,750\,000$ for $N=11$). The row $(2,8)$ at $N=11$ uses $R(2,8)=3\,026\,655$, the number of $2$-factors of $K_{11}$, given in \TF{Section~1.2} with $R(2^5)$. The rows $(1^3,2)$ at $N=6$ and $(3,4)$ at $N=8$ were obtained with an independent program, which removes the factors one at a time and counts the $d$-factors of a graph exactly by dynamic programming; on the lists computed by both methods the values of $\varepsilon_{\mathrm{num}}$ agree to within $10^{-4}$.
+
+All the exact values of Tables~\ref{tab:nu-exact} and~\ref{tab:nu-large} were recomputed with a third program, \texttt{count\_\allowbreak factorizations}, which uses the same elimination of vertices in exact $128$-bit integer arithmetic, with two refinements: the colours of equal degree are put in a canonical order by an invariant signature, and the vertex eliminated at each step is the one whose residual demand is the most concentrated. Each value takes less than a minute on a personal computer with eight threads (the longest, $R(1,4^3)$ at $N=14$, takes $55$ seconds). It reproduces every value of these two tables obtained by the other implementations, in particular $R(2^5)$ and $R(2,8)$ at $N=11$ quoted above. The values of Table~\ref{tab:nu-large}, except $1^6,7$, $1^5,8$ and $1^2,2^2,7$ at $N=14$, were also computed by a separate implementation in Python, which agrees with brute-force enumeration on eight lists with $N\le8$. The values of Table~\ref{tab:nu-two} were computed with \texttt{count\_\allowbreak factorizations} only (at most $4$ minutes each). These programs, the program used for Table~\ref{tab:nu-est}, and their outputs are distributed with the article, in the directory \texttt{program}.
+
+For larger lists the same factor-counting program gives an unbiased estimator: let $G_0=K_N$, choose a uniformly random $d_i$-factor $F_i$ of $G_{i-1}$ and put $G_i=G_{i-1}\setminus F_i$, for $i=1,\dots,r-1$; then $Y=\prod_{i=1}^{r-1}Z_{d_i}(G_{i-1})$ satisfies $\E Y=R(\dd)$, because a list $(F_1,\dots,F_r)$ is produced with probability $\prod_{i<r}Z_{d_i}(G_{i-1})^{-1}$ (the last factor is forced). The mean of $Y$ over independent runs estimates $R(\dd)$, and the standard error of its logarithm is estimated by the delta method (the empirical standard deviation of $Y$ divided by the square root of the number of runs and by the empirical mean). On the fifteen lists for which both an estimate and an exact value are available (including $(2,8)$ at $N=11$ and $(1,2^5)$ at $N=12$, estimated with $2000$ runs each), the difference is always less than two standard errors, or less than $10^{-4}$; the largest ratio, $1.7$, occurs for $(3^3)$ at $N=10$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rlrrrr}
+\hline
+$N$ & $\dd$ & $\frac1N\sum_iu(d_i)$ & $\log(R/\Phi)$ & $\varepsilon_{\mathrm{num}}$ & $N\varepsilon_{\mathrm{num}}$\\
+\hline
+5 & $2^2$ & $-0.0833$ & $-0.1390$ & $-0.0557$ & $-0.278$\\
+6 & $1^5$ & $-0.1389$ & $-0.3904$ & $-0.2515$ & $-1.509$\\
+6 & $1^3,2$ & $-0.1181$ & $-0.1993$ & $-0.0813$ & $-0.488$\\
+6 & $1,2^2$ & $-0.0972$ & $-0.0727$ & $+0.0245$ & $+0.147$\\
+7 & $2^3$ & $-0.0893$ & $-0.0777$ & $+0.0116$ & $+0.081$\\
+8 & $1^7$ & $-0.1458$ & $-0.0314$ & $+0.1145$ & $+0.916$\\
+8 & $1^3,2^2$ & $-0.1146$ & $-0.1059$ & $+0.0087$ & $+0.070$\\
+8 & $1^3,4$ & $-0.0911$ & $-0.0667$ & $+0.0245$ & $+0.196$\\
+8 & $1,2^3$ & $-0.0990$ & $-0.1045$ & $-0.0055$ & $-0.044$\\
+8 & $1,3^2$ & $-0.0764$ & $-0.0720$ & $+0.0044$ & $+0.035$\\
+8 & $2^2,3$ & $-0.0799$ & $-0.0762$ & $+0.0037$ & $+0.030$\\
+8 & $3,4$ & $-0.0564$ & $-0.0472$ & $+0.0092$ & $+0.074$\\
+9 & $2^4$ & $-0.0926$ & $-0.0973$ & $-0.0047$ & $-0.043$\\
+9 & $2^2,4$ & $-0.0718$ & $-0.0666$ & $+0.0052$ & $+0.046$\\
+9 & $2,6$ & $-0.0494$ & $-0.0329$ & $+0.0165$ & $+0.149$\\
+9 & $4^2$ & $-0.0509$ & $-0.0401$ & $+0.0108$ & $+0.097$\\
+10 & $1^5,2^2$ & $-0.1250$ & $-0.1381$ & $-0.0131$ & $-0.131$\\
+10 & $1^3,2^3$ & $-0.1125$ & $-0.1187$ & $-0.0062$ & $-0.062$\\
+10 & $1^3,3^2$ & $-0.0944$ & $-0.0952$ & $-0.0008$ & $-0.008$\\
+10 & $1,2^4$ & $-0.1000$ & $-0.1028$ & $-0.0028$ & $-0.028$\\
+10 & $1,2,3^2$ & $-0.0819$ & $-0.0793$ & $+0.0026$ & $+0.026$\\
+10 & $1,4^2$ & $-0.0625$ & $-0.0538$ & $+0.0087$ & $+0.087$\\
+10 & $2^3,3$ & $-0.0847$ & $-0.0842$ & $+0.0005$ & $+0.005$\\
+10 & $2,3,4$ & $-0.0660$ & $-0.0595$ & $+0.0065$ & $+0.065$\\
+10 & $3^3$ & $-0.0667$ & $-0.0608$ & $+0.0058$ & $+0.058$\\
+11 & $2^5$ & $-0.0947$ & $-0.0966$ & $-0.0019$ & $-0.021$\\
+11 & $2^3,4$ & $-0.0777$ & $-0.0746$ & $+0.0030$ & $+0.033$\\
+11 & $2^2,6$ & $-0.0593$ & $-0.0499$ & $+0.0094$ & $+0.104$\\
+11 & $2,4^2$ & $-0.0606$ & $-0.0533$ & $+0.0073$ & $+0.081$\\
+11 & $2,8$ & $-0.0407$ & $-0.0248$ & $+0.0160$ & $+0.176$\\
+12 & $1^2,3^3$ & $-0.0833$ & $-0.0810$ & $+0.0023$ & $+0.028$\\
+12 & $1,2^5$ & $-0.1007$ & $-0.1031$ & $-0.0024$ & $-0.029$\\
+12 & $1,2,4^2$ & $-0.0694$ & $-0.0640$ & $+0.0055$ & $+0.066$\\
+12 & $2^4,3$ & $-0.0880$ & $-0.0881$ & $-0.0001$ & $-0.001$\\
+12 & $2,3^3$ & $-0.0729$ & $-0.0698$ & $+0.0031$ & $+0.038$\\
+12 & $3,4^2$ & $-0.0567$ & $-0.0495$ & $+0.0072$ & $+0.087$\\
+13 & $2^2,4^2$ & $-0.0673$ & $-0.0626$ & $+0.0047$ & $+0.061$\\
+13 & $4^3$ & $-0.0529$ & $-0.0454$ & $+0.0075$ & $+0.098$\\
+14 & $1,4^3$ & $-0.0610$ & $-0.0550$ & $+0.0060$ & $+0.084$\\
+\hline
+\end{tabular}
+\caption{Exact values. The quantity $\varepsilon_{\mathrm{num}}$ is defined in \eqref{eq:nu-delta}; the entries are rounded.}\label{tab:nu-exact}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rlrrrrr}
+\hline
+$N$ & $\dd$ & runs & $\frac1N\sum_iu(d_i)$ & $\log(R/\Phi)$ & $\varepsilon_{\mathrm{num}}$ & standard error\\
+\hline
+12 & $1^5,2^3$ & 2000 & $-0.1215$ & $-0.1277$ & $-0.0062$ & $0.0019$\\
+12 & $1^7,4$ & 1000 & $-0.1163$ & $-0.1174$ & $-0.0010$ & $0.0015$\\
+13 & $2^6$ & 1000 & $-0.0962$ & $-0.0966$ & $-0.0005$ & $0.0027$\\
+14 & $1,2^6$ & 1500 & $-0.1012$ & $-0.1011$ & $+0.0001$ & $0.0024$\\
+14 & $1^7,2^3$ & 1500 & $-0.1280$ & $-0.1327$ & $-0.0047$ & $0.0025$\\
+\hline
+\end{tabular}
+\caption{Estimates, for lists whose exact value was not computed. The columns $\log(R/\Phi)$ and $\varepsilon_{\mathrm{num}}$ are estimates; the last column is the estimated standard error of the estimate of $\log R$, hence also of $\varepsilon_{\mathrm{num}}$.}\label{tab:nu-est}
+\end{table}
+
+\emph{What the tables show.} (i) For $N\ge10$ the exact values give $|\varepsilon_{\mathrm{num}}|\le0.016$, and the estimates $|\varepsilon_{\mathrm{num}}|\le0.007$, while the correction $\frac1N\sum_iu(d_i)$ lies between $-0.13$ and $-0.04$. So the correction accounts for most of $\log(R/\Phi)$, for lists with up to three distinct degrees, with degrees occurring in comparable numbers or with one rare degree, and for odd and even $N$; this supports the constant $c^{\,r-1}$ in $\Phi$ and the function $u$. (ii) For lists with one rare degree, $\varepsilon_{\mathrm{num}}$ is small: $(2^k,3)$ gives $+0.0037$, $+0.0005$, $-0.0001$ at $N=8,10,12$; $(2^k,4)$ gives $+0.0052$, $+0.0030$ at $N=9,11$; $(1,2^k)$ gives $+0.0245$, $-0.0055$, $-0.0028$, $-0.0024$ at $N=6,8,10,12$, and the estimate $+0.0001\pm0.0024$ at $N=14$. (iii) For $N\ge8$ the largest value of $|\varepsilon_{\mathrm{num}}|$ is that of $(1^7)$ at $N=8$ (see (iv)). For $N\ge9$ the largest values occur for lists with a degree which is a sizeable fraction of $N$, as $(2,6)$ at $N=9$ and $(2,8)$ at $N=11$, or with many perfect matchings, as $(1^5,2^2)$ at $N=10$, whose value exceeds that of $(2^2,6)$ at $N=11$. This is compatible with error terms of order $\Delta^{O(1)}/N$, but at these sizes $N\varepsilon_{\mathrm{num}}$ does not decrease visibly. (iv) For the lists of perfect matchings, $\varepsilon_{\mathrm{num}}(1^5)=-0.25$ at $N=6$ and $\varepsilon_{\mathrm{num}}(1^7)=+0.11$ at $N=8$: here $N$ is too small for the asymptotic formula to be accurate.
+
+\emph{One large factor.} Table~\ref{tab:nu-large} gives exact values for lists in which one degree is larger than the others, the situation of Theorem~\ref{thm:large}; Table~\ref{tab:nu-exact} already contains a few such lists ($1^3,4$ at $N=8$, $2,6$ at $N=9$, $2^2,6$ and $2,8$ at $N=11$). The first lines are numbers of partial one-factorizations $F(N,k)$, in the notation of Section~\ref{sec:intro}. The values were computed with the method described above, applied to the small colours only (the large factor is the complement of their union), by the two programs described above.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rlrrrr}
+\hline
+$N$ & $\dd$ & $\frac1N\sum_iu(d_i)$ & $\log(R/\Phi)$ & $\varepsilon_{\mathrm{num}}$ & $N\varepsilon_{\mathrm{num}}$\\
+\hline
+10 & $1^4,5$ & $-0.0900$ & $-0.0875$ & $+0.0025$ & $+0.025$\\
+10 & $1^3,6$ & $-0.0736$ & $-0.0639$ & $+0.0098$ & $+0.098$\\
+10 & $1^2,7$ & $-0.0571$ & $-0.0414$ & $+0.0157$ & $+0.157$\\
+12 & $1^5,6$ & $-0.0891$ & $-0.0832$ & $+0.0059$ & $+0.071$\\
+12 & $1^4,7$ & $-0.0754$ & $-0.0662$ & $+0.0092$ & $+0.110$\\
+12 & $1^3,8$ & $-0.0616$ & $-0.0494$ & $+0.0123$ & $+0.147$\\
+12 & $1^2,2^2,5$ & $-0.0819$ & $-0.0780$ & $+0.0040$ & $+0.048$\\
+12 & $1,2,3,5$ & $-0.0692$ & $-0.0634$ & $+0.0059$ & $+0.070$\\
+12 & $2^2,7$ & $-0.0546$ & $-0.0445$ & $+0.0101$ & $+0.121$\\
+12 & $1,2,8$ & $-0.0512$ & $-0.0387$ & $+0.0126$ & $+0.151$\\
+13 & $2^3,6$ & $-0.0662$ & $-0.0603$ & $+0.0059$ & $+0.077$\\
+13 & $2,4,6$ & $-0.0518$ & $-0.0432$ & $+0.0087$ & $+0.113$\\
+13 & $2^2,8$ & $-0.0505$ & $-0.0402$ & $+0.0103$ & $+0.134$\\
+14 & $1^6,7$ & $-0.0884$ & $-0.0836$ & $+0.0049$ & $+0.068$\\
+14 & $1^5,8$ & $-0.0766$ & $-0.0694$ & $+0.0073$ & $+0.102$\\
+14 & $1^4,9$ & $-0.0648$ & $-0.0552$ & $+0.0096$ & $+0.134$\\
+14 & $1^2,2^2,7$ & $-0.0706$ & $-0.0644$ & $+0.0062$ & $+0.086$\\
+\hline
+\end{tabular}
+\caption{Exact values for lists with one large degree. The quantity $\varepsilon_{\mathrm{num}}$ is defined in \eqref{eq:nu-delta}; the entries are rounded.}\label{tab:nu-large}
+\end{table}
+
+In Table~\ref{tab:nu-large}, $0<\varepsilon_{\mathrm{num}}\le0.016$, while the correction $\frac1N\sum_iu(d_i)$ lies between $-0.09$ and $-0.05$. For a fixed $N$, $\varepsilon_{\mathrm{num}}$ increases with the large degree, and $N\varepsilon_{\mathrm{num}}$ lies between $0.02$ and $0.16$ throughout, which is consistent with an error of order $1/N$; no rate is claimed. The term $u(d_r)/N$ of the large factor, which is $O(1/N)$ and could be dropped from Theorem~\ref{thm:large}, improves the agreement at these sizes: for $1^5,6$ at $N=12$, $\log(F(12,5)/\Phi)=-0.0832$, while $-k/(6N)=-0.0694$ and $\frac1N\sum_iu(d_i)=-0.0891$.
+
+\emph{Two large factors.} Table~\ref{tab:nu-two} gives exact values for lists with two degrees larger than the others, the second situation of Theorem~\ref{thm:large}. Here $|\varepsilon_{\mathrm{num}}|\le0.0065$, while the correction lies between $-0.11$ and $-0.06$. At these sizes $\varepsilon_{\mathrm{num}}$ does not decrease: from $1^3,4^2$ at $N=12$ to $1^3,5^2$ at $N=14$ it goes from $0.0048$ to $0.0064$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rlrrrr}
+\hline
+$N$ & $\dd$ & $\frac1N\sum_iu(d_i)$ & $\log(R/\Phi)$ & $\varepsilon_{\mathrm{num}}$ & $N\varepsilon_{\mathrm{num}}$\\
+\hline
+12 & $1^3,4^2$ & $-0.0799$ & $-0.0751$ & $+0.0048$ & $+0.058$\\
+12 & $1^5,3^2$ & $-0.1065$ & $-0.1072$ & $-0.0007$ & $-0.009$\\
+12 & $1^3,3,5$ & $-0.0796$ & $-0.0744$ & $+0.0052$ & $+0.062$\\
+14 & $1^3,5^2$ & $-0.0690$ & $-0.0627$ & $+0.0064$ & $+0.089$\\
+14 & $1^3,4,6$ & $-0.0689$ & $-0.0625$ & $+0.0065$ & $+0.091$\\
+14 & $1^4,4,5$ & $-0.0807$ & $-0.0763$ & $+0.0043$ & $+0.060$\\
+\hline
+\end{tabular}
+\caption{Exact values for lists with two large degrees; the entries are rounded.}\label{tab:nu-two}
+\end{table}
+
+\emph{Limits.} These checks concern $N\le14$ and maximal degree at most $9$. At these sizes $b=\lfloor N^{1/200}\rfloor=1$ (indeed $b=1$ for all $N<2^{200}$), so the constructions of the proof, which use blocks of total degree between $b$ and $4b$ and the range $b\le j\le D$ of Theorem~\ref{thm:local}, give no information there. The tables therefore test the statements of Theorems~\ref{thm:main} and~\ref{thm:large}, that is, the conventions (ordered colours, the definition of $\Phi$) and the constants $c$ and $u$; they test neither the proof, nor the rate of convergence, which the theorems do not quantify, nor the uniformity in the list of degrees. No counterexample to the predicted behaviour was found.

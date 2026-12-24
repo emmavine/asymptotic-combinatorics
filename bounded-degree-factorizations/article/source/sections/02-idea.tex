@@ -1,0 +1,29 @@
+\section{The idea of the proof}\label{sec:idea}
+
+\emph{Removing factors one at a time.} Build a factorization by choosing the factors in turn. If the factors of degrees $d_{t+1},d_{t+2},\dots$ have been removed, the remaining edges form a $j$-regular graph $G$, and the next factor is one of the $Z_{d}(G)$ $d$-factors of $G$. If $G$ were a uniformly random $j$-regular graph and $Z_d(G)$ were close to the explicit quantity
+\[
+ B(j,d)\,\e^{u(d)/N},\qquad B(j,d)=c\,\frac{W(j)}{W(d)W(j-d)},
+\]
+the product of these quantities over all steps would telescope to $\Phi(\dd)\exp(\frac1N\sum_iu(d_i))$. This is the source of the formula. For $d\le\Delta$ and $b\le j\le D$, the expected number of $d$-factors of a uniformly random $j$-regular graph is $B(j,d)\e^{u(d)/N}(1+O(j^{-1-\omega}))$ (a consequence of Theorem~\ref{thm:local} below); the factor $\e^{u(d)/N}$ is a correction of relative order $1/N$, which matters because there are $r\asymp N$ steps.
+
+\emph{Two difficulties.} Under the uniform measure $\U$ on factorizations, the union of the factors not yet removed is not a uniform regular graph; and when its degree $j$ is small, $Z_d(G)$ fluctuates. We stop the removal at degree $b=\lfloor N^{1/200}\rfloor$ and treat the last factors as a block.
+
+\emph{The local estimate.} The main new ingredient is a quantitative estimate for $X_{j,a}=Z_a(G)/(B(j,a)\e^{u(a)/N})$, $G$ uniform $j$-regular, $1\le a\le\Delta$: for $b\le j\le D$,
+\[
+ \E|X_{j,a}-1|=O(j^{-1-\omega}),\qquad \E X_{j,a}^{\lambda}\le1+O(\lambda j^{-1-\omega}),\quad \lambda=j^{1+\epsilon}
+\]
+(Theorem~\ref{thm:local}). Both bounds are summable over the distinct degrees $j\ge b$ met along the removal, since $\sum_{j\ge b}j^{-1-\epsilon}=O(b^{-\epsilon})$.
+
+\emph{Lower bound.} Remove the factors by a random greedy process, each new factor uniform among the factors of the current graph, and weight each trajectory by the product of the numbers of choices. The expected weight is exactly $R(\dd)$. The first bound of the local estimate allows us to couple the process with uniform regular graphs at every step, up to total variation $o(1)$, so that the weight is $(1+o(1))\Phi(\dd)\e^{\sum u(d_i)/N}$ with probability $1-o(1)$.
+
+\emph{Upper bound.} Apply the chain rule for the entropy $\log R(\dd)$ of $\U$, revealing the factors one at a time. The conditional entropy of a step is at most $\E_\U\log Z_d(G)$, where $G$ has the law of the current union under $\U$. Jensen's inequality gives
+\[
+ \E_\U\log X\le\frac{1}{\lambda}\Bigl(\KL\bigl(\mathcal L_\U(G)\,\Vert\,\mu_j\bigr)+\log\E_{\mu_j}X^{\lambda}\Bigr),
+\]
+and the large exponent $\lambda=j^{1+\epsilon}$ makes the divergence term negligible after summation. The divergence $M$ of the union of a well-chosen set of factors from the uniform regular graph appears on both sides: once with a minus sign, from the entropy of that union; once with weight $\frac12$, through a second-moment estimate for the number of ways to split a small regular graph into factors of one degree, applied to a third block. The result is $v+M\le\frac M2+o(1)(1+M)$ for $v=\log(R/R_0)$, hence $M=o(1)$ and $v=o(1)$.
+
+\emph{Proof of the local estimate.} An exact contour-integral representation writes $cZ_a(G)/B(j,a)$ as the integral of $\prod_{uv\in G}(1+\xi_u\xi_v/j)$ against a product of explicit complex measures, one per vertex; the measures already account for the local corrections. A Gaussian integral separates the constant direction $\sum_v\xi_v$, and what remains is a weak interaction governed by the matrix $A/j-\ind\ind^\T/N$, small in norm once a small dense part of the graph has been removed. A forest formula and a cluster expansion show that the integrand has no zero in a disc of radius a power of $j$ in the interaction parameter, and that its logarithm is a polynomial whose coefficients are weighted counts of small patterns in $G$. Switchings show that these counts are concentrated, with exponential moments of order $j^{1+\omega}$. The leading coefficients are computed explicitly: all terms of order $1/j$ cancel, and the terms of order $1/N$ give $u(a)=-\frac14+\frac1{12a}$. The final integral over the constant direction has two equal contributions, at $0$ and at the opposite point, which produce the factor $2$ contained in $c$.
+
+\emph{Why bounded degrees.} All demands $a$ are then small compared with every degree $j\ge b$ that occurs, so that a single analytic regime suffices; and some degree $s^*$ is carried by at least $(N-1)/\Delta^2$ factors, from which the three final blocks are built with factors of a single degree.
+
+\emph{One or two large factors.} A factor of degree at least $N^{1/200}$ is never removed: it is the graph left over at the end of the removal on its side, and it costs nothing in the accounting. Its place in the argument above is that of the block on the same side. With one large factor a single block, on the other side, suffices; with two large factors, one on each side, no block is needed (Section~\ref{ss:large}). If a degree lies between $\Delta$ and $N^{1/200}$, neither argument applies.

@@ -1,0 +1,66 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+% ---------------------------------------------------------------- general
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\Qlaw}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\Ent}{H}
+
+% ---------------------------------------------------------------- objects of the paper
+\newcommand{\dd}{\mathbf{d}}          % list of degrees
+\newcommand{\Nr}{\mathcal{N}}         % number of regular graphs
+\newcommand{\Lm}{\mathsf{L}}          % local measure on the circle
+\newcommand{\Wc}{\mathsf{W}}          % collective integrand W_C(t,x)
+\newcommand{\Wh}{\mathcal{W}}         % homogeneous integrand W_C(t;P)
+\newcommand{\Bm}{\mathsf{B}}          % matrix B_C = A_{CC}/j - 11^T/N
+\newcommand{\Sp}{\mathsf{S}}          % local polynomial S_C(x) and its derivatives S_r
+\newcommand{\Dev}{\mathcal{D}}        % pattern deviation sum_F |T_F - t_F|
+\newcommand{\Jf}{\mathcal{J}}         % finite family of patterns
+\newcommand{\Bad}{\mathcal{B}}        % failure event of the cleaning
+
+% The two earlier articles (DOIs in one place)
+\newcommand{\OF}[1]{\cite[#1]{OF}}
+\newcommand{\TF}[1]{\cite[#1]{TF}}

@@ -1,6 +1,6 @@
 # Asymptotic combinatorics: Hamilton cycles, Gray codes, factorizations, Euler tours, matchings and random optimization
 
-Research articles by Emma Vine. For all of them but one (see the table), the main theorem,
+Research articles by Emma Vine. For all of them but two (see the table), the main theorem,
 or a part of it, has a Lean 4 formalization that can be checked independently.
 
 | Result | Article | Lean proof | Status |
@@ -12,6 +12,8 @@ or a part of it, has a Lean 4 formalization that can be checked independently.
 | Asymptotic number of 2-factorizations of the complete graph `K_{2n+1}`: with numbered factors, it is equivalent to `e^(-35/48) 2^n ((2n+1)/π)^(n/2) e^(-3n/4) ((2n)!)^n (n!/n^n)^(2n+1)` | [two-factorizations/article](two-factorizations/article), [doi:10.5281/zenodo.25601442](https://doi.org/10.5281/zenodo.25601442) | [two-factorizations/lean](two-factorizations/lean) | Written proof complete, formula checked by the Lean kernel, without any hypothesis. |
 | Asymptotic number of Hamiltonian decompositions of `K_{2n+1}`: with numbered cycles, it is equivalent to `e^(-5/12) ((2n)!)^n (n!/n^n)^(2n+1)` | [hamilton-decompositions/article](hamilton-decompositions/article), [doi:10.5281/zenodo.25601588](https://doi.org/10.5281/zenodo.25601588) | [hamilton-decompositions/lean](hamilton-decompositions/lean) | Written proof complete, formula checked by the Lean kernel, without any hypothesis. |
 | Number of partitions of the edges of `K_n` into a fixed number of regular spanning graphs, uniformly in the degrees (conjecture of Hasheminezhad and McKay, for a fixed number of factors) | [regular-factors/article](regular-factors/article), [doi:10.5281/zenodo.25606659](https://doi.org/10.5281/zenodo.25606659) | None | Written proof, conditional on a theorem of a preprint of Isaev and McKay (arXiv:2508.18731) which was not checked here. Not formalized. |
+| Asymptotic number of partitions of the edges of `K_N` into numbered regular spanning graphs of given degrees, uniformly when all degrees, or all but at most two large ones, are at most a fixed bound | [bounded-degree-factorizations/article](bounded-degree-factorizations/article), [doi:10.5281/zenodo.25616680](https://doi.org/10.5281/zenodo.25616680) | None | Written proof complete. Not formalized; a formalization is in progress. |
+| Asymptotic number of one-factorizations of dense regular graphs whose nontrivial eigenvalues are small, and of almost all regular graphs of given degree | [dense-host-factorizations/article](dense-host-factorizations/article), [doi:10.5281/zenodo.25616601](https://doi.org/10.5281/zenodo.25616601) | [dense-host-factorizations/lean](dense-host-factorizations/lean) | Written proof complete, main theorems checked by the Lean kernel, without any hypothesis. The numerical computations are not verified. |
 | Under explicit conditions of expansion and dispersion, a doubly stochastic matrix `W` is realized by a random Hamilton cycle which uses each arc `xy` with probability exactly `W_xy` | [arc-marginals/article](arc-marginals/article), [doi:10.5281/zenodo.25555561](https://doi.org/10.5281/zenodo.25555561) | [arc-marginals/lean](arc-marginals/lean) | Written proof complete, main theorem checked by the Lean kernel. Its consequences are only partly formalized. |
 | The maximal entropy per tile of the tilings by ribbons of length `n` is `log2(n) + log2(e/pi) + o(1)`, for arbitrary regions and for rectangles (question of Blackburn, Chen and Kargin, 2025) | [ribbon-tilings/article](ribbon-tilings/article), [doi:10.5281/zenodo.25558896](https://doi.org/10.5281/zenodo.25558896) | [ribbon-tilings/lean](ribbon-tilings/lean) | Written proofs complete. The limits and explicit bounds are checked by the Lean kernel; the sharper error term of the appendix is not. |
 | For every simple `d`-regular bipartite graph on `n + n` vertices with independent exponential edge costs of mean one, the least cost `C` of a perfect matching satisfies `dC/n → π²/6` as `d → ∞`, uniformly over the graphs (Conjecture 1 of Frieze and Johansson) | [random-assignment/article](random-assignment/article), [doi:10.5281/zenodo.25561433](https://doi.org/10.5281/zenodo.25561433) | [random-assignment/lean](random-assignment/lean) | Written proof complete; the theorem for exponential costs is checked by the Lean kernel without any hypothesis. The other results of the article are not formalized. |
@@ -54,6 +56,10 @@ bash check.sh        # compiles everything, checks the statement and prints the 
   [doi:10.5281/zenodo.25601588](https://doi.org/10.5281/zenodo.25601588).
 - Emma Vine, *Partitions of the complete graph into a fixed number of regular factors*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25606659](https://doi.org/10.5281/zenodo.25606659).
+- Emma Vine, *Factorizations of the complete graph into regular factors of bounded degree*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25616680](https://doi.org/10.5281/zenodo.25616680).
+- Emma Vine, *One-factorizations of dense pseudorandom regular graphs: an asymptotic formula*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25616601](https://doi.org/10.5281/zenodo.25616601).
 - Emma Vine, *Prescribing the arc marginals of a random Hamilton cycle*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25555561](https://doi.org/10.5281/zenodo.25555561).
 - Emma Vine, *The entropy of long ribbon tilings in rectangles and in arbitrary regions*, preprint, Zenodo, 2026,
@@ -89,5 +95,5 @@ The articles are distributed under the Creative Commons Attribution 4.0 Internat
 [gray-codes/lean/NOTICE](gray-codes/lean/NOTICE), [gray-second-order/lean/NOTICE](gray-second-order/lean/NOTICE) and
 [arc-marginals/lean/NOTICE](arc-marginals/lean/NOTICE). The folders
 `ruskey-linear-extensions/lean` and `compatible-euler-tours/lean` contain a copy of the Lean library of `arc-marginals`.
-`two-factorizations/lean` contains a copy of a part of the library of `one-factorizations`, and `hamilton-decompositions/lean` contains
+`two-factorizations/lean` and `dense-host-factorizations/lean` contain a copy of a part of the library of `one-factorizations`, and `hamilton-decompositions/lean` contains
 copies of parts of both.
