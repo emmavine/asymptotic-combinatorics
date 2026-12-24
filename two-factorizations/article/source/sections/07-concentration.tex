@@ -1,0 +1,66 @@
+\section{Concentration of the number of 2-factors}\label{sec:concentration}
+
+\begin{proposition}\label{prop:conc}
+Uniformly for $b\le j\le n$,
+\begin{equation}\label{eq:conc}
+ \E_{2j}\Bigl|\frac Z{z_{2j}}-1\Bigr|\le C\bigl(j^{-3/2}+N^{-2}\bigr).
+\end{equation}
+Moreover, for $4j\ge n$,
+\begin{equation}\label{eq:densez}
+ \E_{2j}\Bigl(\frac Z{z_{2j}}-1\Bigr)^2\le CN^{-3},\qquad\log z_{2j}=\log(\pmk p^N)+\E_{2j}\Lambda_G+O(N^{-3}),
+\end{equation}
+where $p=j/n$.
+\end{proposition}
+
+By Lemma~\ref{lem:shape} and Proposition~\ref{prop:OF}(6), $\Var_{\mu_{2j}}\Lambda_G\le Cj^{-3}$ for $j<n$ (and it is $0$ for $j=n$). Put $\bar\Lambda_j=\E_{2j}\Lambda_G$ and $\Delta=\Lambda_G-\bar\Lambda_j$.
+
+\subsection{Dense degrees: \texorpdfstring{$4j\ge n$}{4j >= n}}
+Now $p\ge\frac14$, so $|B_{uv}|\le C/N$. Each component of a multigraph in Lemma~\ref{lem:templates} has at least as many edges as vertices, hence $\Lambda_G$ is bounded on \emph{all} $2j$-regular graphs. Let $\Upsilon=Z/(\pmk p^N\e^{\bar\Lambda_j})=W_G(1)\e^{-\bar\Lambda_j}$. Call $G$ good if $\|B_G\|_{\op}\le j^{-1/3}$. For good $G$, Lemma~\ref{lem:zero} gives $\Upsilon=\exp(\Delta+O(N^{-4}))$, so that $|\Upsilon-1-\Delta|\le C(\Delta^2+N^{-4})$ and $|\Upsilon-1|\le C(|\Delta|+N^{-4})$. A graph which is not good has $\|V\|_{\op}>j^{2/3}$, an event of probability at most $\exp(-cN^{4/3})$ by Proposition~\ref{prop:OF}(3), while $\Upsilon\le\e^{CN}$ always, as $Z\le\pmk$. Since $\E_{2j}\Delta=0$ and $\E_{2j}\Delta^2\le CN^{-3}$, we get $\E_{2j}\Upsilon=1+O(N^{-3})$ and $\E_{2j}(\Upsilon-1)^2=O(N^{-3})$. As $Z/z_{2j}=\Upsilon/\E_{2j}\Upsilon$, this proves \eqref{eq:densez}, and \eqref{eq:conc} for $4j\ge n$.
+
+\subsection{Sparse degrees: \texorpdfstring{$b\le j<n/4$}{b <= j < n/4}}
+Let $\alpha_j=z_{2j}/(\pmk p^N\e^{\bar\Lambda_j})$ and $\zeta=Z/z_{2j}$, and call $G$ good if $\|B_G\|_{\op}\le j^{-1/3}$. Since $\E_{2j}\zeta=1$, $\E_{2j}|\zeta-1|=2\E_{2j}(1-\zeta)^+$; on good graphs $\log\zeta=\Delta-\log\alpha_j+O(N^{-4})$, and $(1-\zeta)^+\le\min(1,(-\log\zeta)^+)$. Hence
+\[
+ \E_{2j}|\zeta-1|\le2\bigl((\Var_{\mu_{2j}}\Lambda_G)^{1/2}+\max(\log\alpha_j,0)+CN^{-4}+\mu_{2j}(G\text{ not good})\bigr),
+\]
+and by Lemma~\ref{lem:norm} it remains to prove
+\begin{equation}\label{eq:alpha}
+ \log\alpha_j\le C(j^{-3/2}+N^{-2}).
+\end{equation}
+
+\emph{Exceptional graphs.} Call $G$ exceptional if $\|B_G\|_{\op}>2j^{-1/3}$ or $|\Delta|>1$, and let $\nu=\E_{2j}[Z\ind_{\{G\text{ exceptional}\}}]/z_{2j}$. On the other graphs, by Lemma~\ref{lem:zero},
+\[
+ Z=\pmk p^NW_G(1)\le\pmk p^N\e^{\bar\Lambda_j+CN^{-4}}(1+\Delta+\Delta^2).
+\]
+The last factor is positive for every $\Delta$, so we may average over all graphs: $(1-\nu)z_{2j}\le\pmk p^N\e^{\bar\Lambda_j+CN^{-4}}(1+\Var_{\mu_{2j}}\Lambda_G)$. Hence, when $\nu\le\frac12$, $\log\alpha_j\le\Var_{\mu_{2j}}\Lambda_G+2\nu+CN^{-4}$. Since the variance is at most $Cj^{-3}$, \eqref{eq:alpha} follows once $\nu\le C(j^{-3/2}+N^{-2})$, a bound which in particular gives $\nu\le\frac12$.
+
+\emph{Seeing $G$ through a 2-factor which it contains.} The map $(G,F)\mapsto(G'=G\setminus F,F)$ is a bijection from the pairs ($G$ of degree $2j$, $F$ a $2$-factor of $G$) to the pairs ($G'$ of degree $2j-2$, $F$ a $2$-factor of the complement $\bar G'$). Let $r(G')$ be the proportion of $2$-factors $F$ of $\bar G'$ for which $G'\cup F$ is exceptional. The graph $\bar G'$ is uniform of degree $D=2n-2j+2\ge 3N/4$, and \eqref{eq:densez} applies to the degree $D$. By the Cauchy--Schwarz inequality and $0\le r\le1$,
+\[
+ \nu=\frac{\E_{2j-2}[Z(\bar G')\,r(G')]}{\E_{2j-2}Z(\bar G')}\le\Bigl(\frac{\E_{D}Z^2}{z_D^2}\Bigr)^{1/2}\bigl(\E_{2j-2}r^2\bigr)^{1/2}\le\bigl(2\,\E_{2j-2}r\bigr)^{1/2}.
+\]
+It remains to show $\E_{2j-2}r\le C(N^{-4}+j^{-3})$.
+
+\emph{When is $G=G'\cup F$ exceptional?}
+(i) \emph{Norm.} Let $Y'=Y_{G'}$ and let $\Pi$ be the adjacency matrix of $F$. Then $Y_G=(1-1/j)Y'-(\mathbf J-I)/j+\Pi/p$ with $p=j/n$. Since $\|\Pi\|_{\op}\le2$, if $\|Y'/N\|_{\op}\le(j-1)^{-1/3}$ then $\|Y_G/N\|_{\op}\le(1-1/j)(j-1)^{-1/3}+2/j\le2j^{-1/3}$. So the norm of $G$ can be large only if $G'$ violates $\|Y'/N\|_{\op}\le(j-1)^{-1/3}$, which has probability $O(N^{-4})$ by Lemma~\ref{lem:norm} (applied at $j-1\ge b/2$).
+
+(ii) \emph{Counts.} We have $\inj(F_i,G)=\inj(F_i,G')+\mathrm{new}_i$, where $\mathrm{new}_i$ counts the embeddings of $F_i$ into $G$ which use an edge of $F$. Hence $\Delta=\Delta'(G')+\varsigma+\sum_ic_i\,\mathrm{new}_i$, with the $c_i$ of degree $2j$,
+\[
+ \Delta'(G')=\sum_ic_i\bigl(\inj(F_i,G')-\E_{2j-2}\inj(F_i,\cdot)\bigr),\qquad\varsigma=\sum_ic_i(\E_{2j-2}-\E_{2j})\inj(F_i,\cdot).
+\]
+By Proposition~\ref{prop:OF}(5) the two means of $\inj(F,\cdot)$, for a graph with $v$ vertices and $e$ edges, differ by $O(N^vp^e/j)$; with \eqref{eq:tpl} this gives $\varsigma=O(1/j)$. So $|\Delta|>1$ forces $|\Delta'|>\frac13$ or $|c_i|\,\mathrm{new}_i>1/(3|\mathcal I|)$ for some $i$.
+
+(iii) Consequently, writing $\E_F$ for the mean over the $2$-factors of $\bar G'$,
+\[
+ r(G')\le\ind_{\{\|Y'/N\|_{\op}>(j-1)^{-1/3}\}}+9\Delta'^2+\sum_i(3|\mathcal I|c_i)^4\,\E_F\,\mathrm{new}_i^4 .
+\]
+The $c_i$ of degree $2j$ satisfy the hypothesis of Proposition~\ref{prop:OF}(6) at degree $2j-2$ too, so $\E_{2j-2}\Delta'^2\le Cj^{-3}$. Since $|c_i|\le CN^{1-\chi}j^{-e}$, the next lemma bounds the last terms by $Cj^{-4}$, which completes the proof of Proposition~\ref{prop:conc}.
+
+\begin{lemma}\label{lem:new}
+Let $F_0$ be one of the graphs $F_i$, with $v$ vertices, $e$ edges and $\chi$ components, and $b\le j<n/4$. Then $\E_{2j-2}\E_F\,\mathrm{new}^4\le Cj^{4(e-1)}N^{4(\chi-1)}$.
+\end{lemma}
+\begin{proof}
+Expand $\mathrm{new}^4$ over four embeddings $\varphi_1,\dots,\varphi_4$ and let $F^\cup=\bigcup\varphi_tF_0$. In a nonzero term the set $S=F^\cup\cap F$ meets every $\varphi_tF_0$, and $F^\cup\setminus S\subset G'$. There are boundedly many possible sets $S$, and by Lemma~\ref{lem:matchprob} (for $\bar G'$, of degree at least $3N/4$) and Proposition~\ref{prop:OF}(2),
+\[
+ \E\,\ind_{\{S\subset F,\ F^\cup\setminus S\subset G'\}}\le CN^{-|S|}(j/N)^{|F^\cup|-|S|}=Cj^{|F^\cup\setminus S|}N^{-|F^\cup|},
+\]
+with $|F^\cup\setminus S|\le4(e-1)$. Finally, since $v+1\le e+\chi$, for every bounded set $R$ of edges $\sum_\varphi N^{-|\varphi F_0\setminus R|}\le CN^{\chi-1}$ by \OF{(9.4)} (a counting of embeddings in which the parity of $N$ plays no role). Applying this to one embedding after the other gives $\sum N^{-|F^\cup|}\le CN^{4(\chi-1)}$.
+\end{proof}

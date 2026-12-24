@@ -1,0 +1,99 @@
+\section{Upper bounds for exponential costs}\label{sec:upper}
+
+\subsection{Two lemmas}
+
+\begin{lemma}\label{lem:first}
+Let $s>0$, $k\ge\max(3,2+s/2)$, $\delta>0$ and $\theta=(1+\delta)(\e/2)^s\e^{-(k-2)}$. Suppose that $(k-1)\theta\le1$ and $(k-2)\theta\le\log(1+\delta)$. Then in any schedule with $\rho_1=\theta$ one has $c_1\le c_0(k,s)$.
+\end{lemma}
+
+\begin{proof}
+By Remark~\ref{rem:one} it suffices that $\Psi_1(\theta)\le s\log c_0(k,s)=\Psi_1(1)$. A direct computation gives
+\[
+\Psi_1(\theta)-\Psi_1(1)=-\log(1+\delta)+(k-2)\,g(\theta)-s\,g(\theta/2),
+\]
+and $g(\theta)\le\theta$.
+\end{proof}
+
+From now on $s=1$ and $W=\xi$. For $0<q<1$ put
+\[
+M(q)=\exp\bigl(1-\log2-\log q-g(q)-g(q/2)\bigr).
+\]
+
+\begin{lemma}\label{lem:geom}
+Suppose that a schedule continues geometrically from some term: $\rho_{J+m}=\rho\,q^m$ for $m\ge0$, where $J\ge1$ and $(k-1)\rho\le1$. Then
+\[
+\sum_{i>J}\sqrt{c_i}\le\frac{\sqrt{\rho\,M(q)\,\e^{(k-1)g(q\rho)}}}{1-\sqrt q}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $x\le\rho$, Lemma~\ref{lem:mono}(iii) shows that the supremum over $[qx,x]$ is attained at $qx$, and $\exp\Psi_x(qx)=x\,M(q)\,\e^{(k-1)g(qx)}$. Put $x=\rho q^m$, use $g(qx)\le g(q\rho)$ and sum the geometric series of ratio $\sqrt q$.
+\end{proof}
+
+By Corollary~\ref{cor:infinite}, $u_k\le\bigl(\sum_i\sqrt{c_i}\bigr)^2$ for every infinite schedule. It remains to choose one.
+
+\subsection{Proof of the upper bound of Theorem~\ref{thm:main}}
+
+\emph{The cases $k=3$ and $k=4$.} Take $\rho_1=\frac14$ and then $\rho_{2+m}=\frac1{12}3^{-m}$, so that $(k-1)\rho_1\le\frac34$. By Remark~\ref{rem:one}, $c_1\le\max(\e^{k-2},\exp\Psi_1(\frac14))$ and $c_2=\exp\Psi_{1/4}(\frac1{12})$. By Lemma~\ref{lem:geom} with $q=\frac13$, $\rho=\frac1{12}$, and $N=M(\frac13)\e^{(k-1)g(1/36)}$,
+\[
+u_k\le\Bigl(\sqrt{c_1}+\sqrt{c_2}+\frac{\sqrt{N/12}}{1-\sqrt{1/3}}\Bigr)^2 .
+\]
+Evaluating these closed expressions gives the following upper bounds.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$k$ & $c_1\le$ & $c_2\le$ & $N\le$ & $u_k\le$ & $u_k-\e^{k-2}\le$\\
+\midrule
+3 & $5.8406$ & $0.8416$ & $3.1774$ & $20.7172$ & $17.999$\\
+4 & $7.3891$ & $0.8784$ & $3.2223$ & $23.830$ & $16.45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The margin below $18$ is small for $k=3$ but positive. It can be checked without a program: for $k=3$ the three quantities have the closed forms
+\[
+c_1=\e\,\frac{2^{16}\,3^3}{7^7},\qquad c_2=\e\,\frac{11^{22}}{2^{44}\,3^{14}\,5^5},\qquad N=\e\,\frac{5^{65}\,7^{70}}{2^{138}\,3^{132}} .
+\]
+(Longer, numerically optimised schedules give an excess of about $17.9$ for $k=3$; we do not need this.)
+
+\emph{The case $k\ge5$.} Apply Lemma~\ref{lem:first} with $(1+\delta)\e/2=2$, that is $\theta=2\e^{-(k-2)}$; here $(k-2)\theta\le6\e^{-3}<\log4-1=\log(1+\delta)$ and $(k-1)\theta\le8\e^{-3}<1$, both quantities decreasing with $k$. So $c_1\le\e^{k-2}$. Take $\rho_i=\theta4^{-(i-1)}$. A computation gives $M(\frac14)=2^{28}/(3^3\,7^7\,\e)<4.442$, and $g(\theta/4)\le\theta/4$, so $N=M(\frac14)\e^{(k-1)g(\theta/4)}<4.91$. Lemma~\ref{lem:geom} gives $\sum_{i\ge2}\sqrt{c_i}\le2\sqrt{N\theta}$, hence
+\[
+u_k\le\bigl(\e^{(k-2)/2}+2\sqrt{N\theta}\bigr)^2=\e^{k-2}+4\sqrt{2N}+4N\theta<\e^{k-2}+14.5 .
+\]
+This finishes the proof of the upper bound, for all $k\ge3$.\qed
+
+\subsection{Sharper constants for large \texorpdfstring{$k$}{k}}
+
+\emph{For $k\ge8$.} Take $\delta=0.05$, so $a=(1+\delta)\e/2$, $\theta=a\,\e^{-(k-2)}$ and $\rho_i=\theta4^{-(i-1)}$. At $k=8$ we have $\theta<0.00355$ and $(k-2)\theta<0.022<\log1.05$, and these quantities decrease with $k$. Now $N=M(\frac14)\e^{(k-1)g(\theta/4)}<4.47$, and as above
+\[
+u_k\le\e^{k-2}+4\sqrt{N a}+4N\theta<\e^{k-2}+10.3 .
+\]
+
+\emph{Proof of~\eqref{eq:largek}.} Fix $q$ and $\delta>0$, put $a=(1+\delta)\e/2$ and $\theta=a\,\e^{-(k-2)}$, and take $\rho_i=\theta q^{i-1}$. For large $k$, Lemma~\ref{lem:first} applies and $k\theta\to0$, so Lemma~\ref{lem:geom} gives
+\[
+u_k\le\Bigl(\e^{(k-2)/2}+\frac{\sqrt{\theta\,M(q)}\,(1+o(1))}{1-\sqrt q}\Bigr)^2=\e^{k-2}+\frac{2\sqrt{a\,M(q)}}{1-\sqrt q}+o(1).
+\]
+Letting $\delta\to0$,
+\[
+\limsup_{k\to\infty}\bigl(u_k-\e^{k-2}\bigr)\le\inf_{0<q<1}\frac{\sqrt{2\e\,M(q)}}{1-\sqrt q},
+\]
+and at $q=0.318$ the right-hand side is below $9.7$.\qed
+
+\subsection{Numerical values}
+The few numerical evaluations of this section are checked in interval arithmetic by the program \texttt{check.py} in the folder \texttt{program} accompanying this paper. Table~\ref{tab:values} puts the bounds next to the predictions of the cavity method, which are not theorems; the latter come from the program \texttt{cavity.py}, used in no proof. The values of $\ell_k$ are bounded from below in \texttt{check.py} (the midpoint rule underestimates the integral of the convex function $a$). The upper bounds are those of the proofs above; no attempt has been made to optimise the schedules.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$k$ & $\e^{k-2}$ & $\ell_k\ge$ (proven) & predicted $c_k$ (not proven) & upper bound (proven)\\
+\midrule
+3 & $2.718$ & $2.973$ & $3.126$ \cite{MMR04} & $20.72$\\
+4 & $7.389$ & $7.640$ & $7.703$ \cite{MMR04} & $23.83$\\
+5 & $20.086$ & $20.336$ & $20.35$ (\texttt{cavity.py}) & $34.59$\\
+6 & $54.598$ & $54.848$ & -- & $69.10$\\
+7 & $148.413$ & $148.663$ & -- & $162.92$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Lower bounds are rounded downwards and upper bounds upwards.}\label{tab:values}
+\end{table}

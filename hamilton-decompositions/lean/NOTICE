@@ -1,0 +1,17 @@
+Origin of the code
+==================
+
+OneFactorizations/ and TwoFactorizations/
+
+These files are unmodified copies of parts of the libraries of the same names in the folders one-factorizations/lean
+(85 files) and two-factorizations/lean (67 files) of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0). Only the files needed to compile
+HamiltonDecompositions/ were taken.
+
+Several files of HamiltonDecompositions/ are adaptations to Hamilton cycles of files of these two libraries; their
+header says so.
+
+No code from another formalization is included.

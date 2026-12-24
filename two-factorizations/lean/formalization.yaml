@@ -1,0 +1,89 @@
+version: "v0.4"
+
+project:
+  name: "The number of two-factorizations of the complete graph"
+  description: >-
+    Let N = 2n + 1 and let N_2(N) be the number of 2-factors of the complete graph K_N. This project proves that the number
+    of ordered 2-factorizations of K_N is equivalent to e^(-5/12) (2 N_2(N))^n (n!/n^n)^N, and to an explicit expression,
+    as n tends to infinity. No hypothesis is assumed. The formal statement uses Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05A16", "05C30", "05C80"]
+
+sources:
+  - title: "An asymptotic formula for the number of 2-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25601442"
+    type: "original-proof"
+    relationship: "other"
+    location: "two-factorizations/article/two-factorizations.pdf in this repository"
+    note: >-
+      Its Theorem A is formalized. The formal proof does not follow every argument of the article, and not every lemma of
+      the article is verified.
+  - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25580271"
+    type: "original-proof"
+    relationship: "background"
+    note: >-
+      Source of the method. The part of its formal proof which is used is included (OneFactorizations/, an unmodified copy
+      of files of one-factorizations/lean of this repository); nothing is assumed from it.
+  - title: "Counting and exact uniform generation of labeled Latin squares"
+    authors: ["Mira"]
+    id: "https://hexagonmath.org/pdf/2612.02237v1"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Preprint hexagon:2612.02237v1, 14 December 2026. The overall plan of the upper bound follows its ideas, through the
+      article on one-factorizations.
+  - title: "Asymptotic enumeration by degree sequence of graphs of high degree"
+    authors: ["Brendan D. McKay", "Nicholas C. Wormald"]
+    id: "doi:10.1016/S0195-6698(13)80042-X"
+    type: "paper"
+    relationship: "background"
+    note: "Covers the count of regular graphs in middle degree, proved here."
+  - title: "Factorisation of the complete graph into spanning regular factors"
+    authors: ["Mahdieh Hasheminezhad", "Brendan D. McKay"]
+    id: "doi:10.1016/j.aam.2023.102487"
+    type: "paper"
+    relationship: "background"
+    note: "Studies the problem when the number of factors is small, a range which does not contain this case."
+
+status:
+  scope: >-
+    Theorem A of the article (both equivalents, for ordered factorizations) is formalized, without any hypothesis. Not every
+    lemma of the article is verified; see README.md. No explicit threshold. The sorry of Challenge.lean is the statement to
+    be proved; its proof is reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Neon", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Neon: the written proof on which the article is based. Claude: critical reading and correction of that proof,
+        writing of the article, Lean formalization, preparation of the Lean repository.
+  notes: >-
+    This work relies heavily on AI systems. The written proof on which the article is based was produced with Neon. Claude
+    (Anthropic; the models Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to read it critically and
+    correct it, to write the article, and to formalize the theorem in Lean. The author directed the work.
+
+fidelity:
+  divergences: >-
+    None known between Challenge.lean and Theorem A of the article. The number of unordered factorizations (division by n!)
+    is not a separate formal statement. The proofs differ in several places, listed in README.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules of the proof accepted one at a time by leanchecker. The statement and its
+    definitions were audited by a separate AI agent. The work has not been reviewed by an independent human expert.

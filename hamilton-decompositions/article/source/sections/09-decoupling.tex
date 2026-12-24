@@ -1,0 +1,39 @@
+\section{Decoupling of rows and columns}\label{sec:decoupling}
+
+We prove input~(2) of Section~\ref{sec:block}. Fix a typical profile and $3\le k\le2b$. Let $\tau=(G_c)$ and $\tau'=(G'_c)$ be two independent copies of the model, and for a set $U$ of cells let $\mathcal Z_U$ be the event that all rows of $\tau$ are Hamilton cycles, and all columns of the tuple $\tau_U$ which agrees with $\tau$ on $U$ and with $\tau'$ outside $U$. Then $\PP(\mathcal Z_\emptyset)=\PP(\mathcal E_{\rm row})\PP(\mathcal E_{\rm col})$ and $\PP(\mathcal Z_{\rm all})=\PP(\mathcal E)$.
+
+\subsection{One step}
+Let $\beta\notin U$ be a cell, $2\kappa=|S_\beta|$, and let $2h$ be the number of its half-edges at vertices of degree one in $\beta$. Fix all matchings other than $G_\beta,G'_\beta$. The other cells of the row of $\beta$ then pair the elements of $S_\beta$ by paths, which defines a matching $M_1$ of $S_\beta$ (the two half-edges in $\beta$ of a vertex of degree two being paired through that vertex); likewise the other cells of the column of $\beta$ in $\tau_U$ define $M_2$. (If these rests of lines contain a cycle or miss a vertex, both events below are empty.) Thus a vertex of degree two in $\beta$ contributes a common edge of $M_1$ and $M_2$. The row is Hamiltonian if and only if $G_\beta$ closes $M_1$, and in $\mathcal Z_U$ the column is Hamiltonian if and only if $G'_\beta$ closes $M_2$, while in $\mathcal Z_{U\cup\{\beta\}}$ it is $G_\beta$ which has to close $M_2$. Counting gives
+\[
+ \PP(\mathcal Z_{U\cup\{\beta\}})=\PP(\mathcal Z_U)\;\E\bigl[R(M_1,M_2)\bigm|\mathcal Z_U\bigr],
+\]
+with $R$ as in Section~\ref{sec:matchings}, $k$ replaced by $\kappa$. Let $M_1^\circ,M_2^\circ$ be the restrictions to the $2h$ half-edges of degree one (they are matchings of this set). By \eqref{eq:ones}, $p_\kappa R(M_1,M_2)=p_hR(M_1^\circ,M_2^\circ)$, and by \eqref{eq:acyc}, $\PP(\mathcal A_\beta)=p_\kappa/p_h$. Hence
+\begin{equation}\label{eq:step}
+ \PP(\mathcal A_\beta)\,\PP(\mathcal Z_{U\cup\{\beta\}})=\PP(\mathcal Z_U)\;\E\bigl[R(M_1^\circ,M_2^\circ)\bigm|\mathcal Z_U\bigr].
+\end{equation}
+By induction all $\PP(\mathcal Z_U)$ are positive. It suffices to prove that, uniformly,
+\begin{equation}\label{eq:Rerr}
+ \E\bigl[|R(M_1^\circ,M_2^\circ)-1|\bigm|\mathcal Z_U\bigr]=O(kN^{-1/10}),
+\end{equation}
+since multiplying \eqref{eq:step} over the $k^2$ cells, added one at a time, then gives $\PP(\mathcal A)\PP(\mathcal E)=\PP(\mathcal E_{\rm row})\PP(\mathcal E_{\rm col})(1+O(k^3N^{-1/10}))$.
+
+\subsection{Common edges}
+Let $e=c(M_1^\circ,M_2^\circ)$ and $\ell=\lfloor N^{1/10}\rfloor$. For a half-edge $x$ of degree one in $\beta$, the partner $M_1^\circ x$ is reached by a path of the rest of the row; say that $x$ is \emph{short} if this path has at most $\ell$ edges. The paths are disjoint and a row has $N$ edges, so at most $2N/\ell$ half-edges are not short. Let $\mathsf n$ be the number of short $x$ with $M_1^\circ x=M_2^\circ x$. Then $e\le N/\ell+\mathsf n/2$. For a typical profile $N/(2k)\le h\le\kappa$, so $N/\ell=o(h)$, and $e>h/2$ forces $\mathsf n>h/2$. By Theorem~\ref{thm:H} if $e\le h/2$, and by $R\le2\sqrt h$ otherwise,
+\begin{equation}\label{eq:Rbound}
+ |R-1|\le\frac{C(1+e)}h+3\sqrt h\,\ind_{\{\mathsf n>h/2\}}\le\frac{C(1+N/\ell+\mathsf n)}h+\frac{6\mathsf n}{\sqrt h}.
+\end{equation}
+
+\begin{lemma}\label{lem:explore}
+$\E[\mathsf n\mid\mathcal Z_U]\le C\ell$.
+\end{lemma}
+\begin{proof}
+Condition on all the matchings of $\tau,\tau'$ except those of $\tau$ in the cells of the row of $\beta$ other than $\beta$. Then $M_2$ is fixed. Under $\mathcal Z_U$, the remaining matchings are restricted by: the row is Hamiltonian; and, for those cells $c$ which lie in $U$, the column of $c$ in $\tau_U$ is Hamiltonian, a condition on $G_c$ alone. Fix $x$ and let $y=M_2^\circ x$. Follow the row from $x$: the other half-edge of the row at the vertex of $x$ is a point $z_1$ of some cell $c_1\ne \beta$; reveal its partner $w_1$. If the vertex of $w_1$ has a half-edge in $\beta$, the path ends; otherwise continue with the other half-edge $z_2$ at that vertex, and so on. We have $M_1^\circ x=y$ only if at some step $w_s$ is the fixed point $y^*$, the other half-edge of the row at the vertex of $y$.
+
+Consider step $s\le\ell$ in the cell $c=c_s$, conditionally on what has been revealed. Condition further on the other cells. Then $G_c$ is uniform among the matchings which contain the edges already revealed, close the matching given by the rest of the row and, if $c\in U$, the matching given by the rest of its column. Contracting the revealed edges leaves a uniform matching of $2\kappa'$ points, $\kappa'\ge\kappa_c-\ell$ with $2\kappa_c=|S_c|$, which closes one or two given matchings. In the first case the partner of $z_s$ is uniform among $2\kappa'-2$ points; in the second, by Lemma~\ref{lem:edgeratio} (which bounds every $\delta_{xy}$ by an absolute constant), each point is the partner with probability at most $C/(2\kappa'-2)$. As $\kappa_c\ge N/(2k)$, this is $O(k/N)$. So the probability that $M_1^\circ x=y$ with $x$ short is $O(\ell k/N)$. There are $2h=O(N/k)$ points $x$.
+\end{proof}
+
+Inserting Lemma~\ref{lem:explore} in \eqref{eq:Rbound} gives
+\[
+ \E\bigl[|R-1|\bigm|\mathcal Z_U\bigr]\le\frac{C(1+N/\ell+\ell)}h+\frac{C\ell}{\sqrt h}=O\bigl(kN^{-1/10}+\sqrt k\,N^{-2/5}\bigr),
+\]
+which is \eqref{eq:Rerr}.\qed

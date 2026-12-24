@@ -1,0 +1,90 @@
+\section{The small block}\label{sec:block}
+
+\begin{proposition}\label{prop:block}
+Uniformly along $k\to\infty$ with $k\le 2b$, $\E_{2k}(f_k-1)^2=o(1)$.
+\end{proposition}
+
+By \eqref{eq:ck}, $\E_{2k}f_k=C_k/(\Nr_{2k}P_k)\to1$, so only an upper bound for $\E_{2k}f_k^2$ is needed. It counts pairs of $2$-factorizations of one graph.
+
+\subsection{Profiles and cells}
+Let $(F_i)$ and $(F'_j)$ be two ordered $2$-factorizations of a $2k$-regular graph $G$. The \emph{cells} $F_i\cap F'_j$ partition the edges of $G$. Let $a_{ij}(v)\in\{0,1,2\}$ be the degree of $v$ in the cell $(i,j)$. The matrix $A(v)=(a_{ij}(v))$ has all row and column sums equal to $2$. For a cell $c=(i,j)$ put $M_c=\sum_va_c(v)$ and $n_2(c)=\#\{v:a_c(v)=2\}$.
+
+Fix a \emph{profile} $(A(v))_{v\in[N]}$. Attach to $v$ in cell $c$ a set of $a_c(v)$ labelled half-edges, and choose independent uniform perfect matchings $\nu_c$ of the $M_c$ half-edges of each cell. Let $\mathcal S$ be the event that the result has no loop, no double edge inside a cell and no edge in two cells. Every family of edge-disjoint simple cells with these degrees arises from exactly $\prod_{v,c}a_c(v)!$ choices of matchings. Hence
+\begin{equation}\label{eq:sumsq}
+ \sum_G\Col(G)^2=\sum_{(A(v))}w(A)\,\PP(\mathcal S\mid A),\qquad w(A)=\prod_{v,c}\frac1{a_c(v)!}\prod_c(M_c-1)!!
+\end{equation}
+($w(A)=0$ if some $M_c$ is odd). If $X=(X_{ij})$ has independent standard Gaussian entries and
+\[
+ \Phi(X)=\sum_{A}\prod_c\frac{X_c^{a_c}}{a_c!}=2^{-2k}\per(X\otimes J_2),
+\]
+the sum over the matrices $A$ as above and $J_2$ the $2\times2$ all-ones matrix, then
+\begin{equation}\label{eq:Ik}
+ I_k:=\E\,\Phi(X)^N=\sum_{(A(v))}w(A).
+\end{equation}
+
+\subsection{The probability of simplicity}
+\begin{lemma}\label{lem:cells}
+Let $k\to\infty$, $k\le2b$, and let the profile satisfy, with relative errors $o(k^{-2})$, for every cell and all $i\ne i'$, $l\ne l'$: $M_c=2N/k$, $n_2(c)=\frac{N}{k(2k-1)}$,
+\[
+ \sum_va_{il}a_{il'}(v)=\sum_va_{il}a_{i'l}(v)=\frac{4N}{k(2k-1)},\qquad\sum_va_{il}a_{i'l'}(v)=\frac{8N}{k(2k-1)},
+\]
+and $M_c$ even. Then
+\[
+ \PP(\mathcal S\mid A)=\exp\Bigl(-k^2+\frac k4+\frac1{16}+o(1)\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Write $M$ for the order of the $M_c$. We exclude the bad events in three steps.
+
+\emph{Loops.} In each cell the $n_2(c)$ pairs of half-edges at one vertex form a matching, so by \OF{(3.1)} the cell has no loop with probability $\exp(-n_2/M_c+O(n_2/M_c^2))$; the cells are independent. Since $n_2/M_c=\frac1{2(2k-1)}(1+o(k^{-2}))$, the total is $\exp\{-\frac k4-\frac18+o(1)\}$.
+
+\emph{Edges in two cells.} An \emph{atom} consists of two cells $c,c'$, two vertices $u\ne v$, and a pair of half-edges $h$ of $u,v$ in $c$ and $h'$ in $c'$; it occurs if $h\in\nu_c$ and $h'\in\nu_{c'}$. Exclude the atoms one at a time, and let $\mathcal R$ be the event that there is no loop and that the atoms treated before do not occur. Given all matchings but one, say $\nu_{c'}$, the conditional law of $\nu_{c'}$ given $\mathcal R$ is that of a uniform matching avoiding a graph on the half-edges of $c'$. This graph has degree at most $4k+1$: besides the loop, a half-edge at $u$ can only be forbidden to go to the at most two half-edges of a vertex joined to $u$ in another cell, and $u$ has at most $2k$ neighbours. By \OF{Lemma~3.1}, an edge is then chosen with probability at most $(1+O(k/M))/M_{c'}$, and exactly $(1+O(k/M))/M_{c'}$ if it is not forbidden. The same pair $uv$ is forbidden for $h'$ only if $u,v$ are joined in another cell, through one of at most $4k$ pairs of half-edges, each of probability $O(1/M)$: an event of probability $O(k/M)$. Hence $\PP(h'\in\nu_{c'}\mid\mathcal R)=(1+O(k/M))/M_{c'}$. Condition also on $h'\in\nu_{c'}$. The atom being treated is not yet excluded, so $h$ is forbidden in $\nu_c$ only through a third matching, or through a second edge $uv$ of $\nu_{c'}$. The first case has probability $O(k/M)$ as above; a second edge $uv$ has probability $O(1/M)$, by \OF{Lemma~3.1} applied to the remaining $M_{c'}-2$ half-edges. Hence the atom has conditional probability $(1+O(k/M))/(M_cM_{c'})$. Summing over the atoms gives
+\[
+ \sum_{c<c'}\frac{(\sum_va_ca_{c'})^2-\sum_va_c^2a_{c'}^2}{2M_cM_{c'}}\bigl(1+O(k/M)\bigr)=\sum_{c<c'}\frac{(\sum_va_ca_{c'})^2}{2M_cM_{c'}}+o(1).
+\]
+The $k^2(k-1)$ pairs of cells in a common row or column contribute $k^2(k-1)\cdot\frac{2}{(2k-1)^2}=\frac k2+o(1)$. The $k^2(k-1)^2/2$ other pairs contribute $\frac{4k^2(k-1)^2}{(2k-1)^2}=k^2-k-\frac14+o(1)$. As every atom is small, the probability that none occurs is $\exp\{-(k^2-\frac k2-\frac14)+o(1)\}$.
+
+\emph{Double edges.} Let $\mathcal R_2$ be the event that there is no loop and no edge in two cells, and treat the cells one after the other. Let $X_c$ count the double edges of cell $c$. Given $\mathcal R_2$, $X_{c''}=0$ for the earlier cells, and all other matchings, $\nu_c$ is a uniform matching avoiding a graph $L_c$ of degree at most $4k+1$. There are $2\binom{n_2(c)}2$ possible double edges (two vertices with two half-edges in $c$, joined in one of two ways). By \OF{Lemma~3.1} applied twice, each has probability $(1+O(k/M))M_c^{-2}$ if neither of its edges lies in $L_c$, and at most that otherwise; the latter happens with probability $O(k/M)$ over the other matchings (for an earlier cell, the condition $X_{c''}=0$ changes upper bounds by a factor $1+o(1)$ only). Hence $\E X_c=\lambda_c(1+O(k/M))$ with $\lambda_c=n_2(c)^2/M_c^2=O(k^{-2})$, and $\E X_c(X_c-1)=O(\lambda_c^2)$, since two double edges with a common vertex exclude each other. By Bonferroni's inequalities $\PP(X_c=0)=1-\lambda_c+O(\lambda_c^2+\lambda_ck/M)$. Multiplying over the $k^2$ cells gives $\exp\{-\sum_c\lambda_c+o(1)\}=\exp\{-\frac1{16}+o(1)\}$.
+
+The three steps add up to the exponent $-k^2+\frac k4+\frac1{16}+o(1)$.
+\end{proof}
+
+\subsection{The Gaussian integral}
+\begin{lemma}\label{lem:gauss}
+Uniformly for $3\le k\le2b$,
+\begin{equation}\label{eq:laplace}
+ I_k\sim\Bigl(\frac{(2k)!}{2^{2k}}\Bigr)^{N}\Bigl(\frac{2N}{\e k}\Bigr)^{Nk}2^{k-\frac12}\Bigl(\frac{2k-2}{2k-1}\Bigr)^{-(k-1)^2/2}.
+\end{equation}
+Moreover the profiles which do not satisfy the estimates of Lemma~\ref{lem:cells} with relative errors $O(N^{-1/10})$ carry at most a proportion $\exp(-N^{1/10})$ of $I_k$.
+\end{lemma}
+\begin{proof}
+Put $K=2k$, $G(y)=\log(|\per y|/K!)-(\|y\|^2-K^2)/(2K)$ for a $K\times K$ matrix $y$ (Frobenius norm), and $F(x)=G(x\otimes J_2)$. Substituting $X=\sqrt{2N/k}\,x$ in \eqref{eq:Ik} gives
+\[
+ I_k=\Bigl(\frac{(2k)!}{2^{2k}}\Bigr)^{N}\Bigl(\frac{2N}{\e k}\Bigr)^{Nk}\Bigl(\frac{N}{\pi k}\Bigr)^{k^2/2}\int_{\mathbb R^{k\times k}}\e^{NF(x)}\,\mathrm{sgn}\bigl(\Phi(x)^N\bigr)\dif x .
+\]
+Let $\mathbf J$ denote an all-ones matrix, $\rho=N^{-2/5}$. The arguments in the proof of \OF{Lemma~4.4} give the following for matrices of size $K$. They are written there for $K\le2b$ and a ball of radius $\rho$; for $K\le4b$ and radius $2\rho$ the conditions on the range which they use, namely $NK^{3/2}\rho^3=o(1)$, $\sqrt K\rho=o(1)$, $K^3/N=o(\rho^2)$ and $k^2\log N=o(N\rho^2/k)$, all still hold.
+\begin{enumerate}
+\item[(a)] For $\|y-\mathbf J\|\le2\rho$: $G(y)=\frac12\dif^2G(\mathbf J)[y-\mathbf J]+O(K^{3/2}\|y-\mathbf J\|^3)$, and $-\dif^2G(\mathbf J)$ has eigenvalue $2/K$ on the matrices $(\alpha_i+\beta_j)$ and $(K-2)/(K(K-1))$ on their orthogonal complement.
+\item[(b)] For $y\ge0$ with $\|y-\mathbf J\|>2\rho$: $G(y)\le-\rho^2/(2K)$.
+\item[(c)] If $\||y|-\mathbf J\|\le2\rho$ and the matrix of signs of $y$ is not of the form $(\alpha_i\beta_j)$, then $|\per y|\le(1-(2-o(1))/(K(K-1)))\per|y|$.
+\end{enumerate}
+For $y=x\otimes J_2$ we have $\|y-\mathbf J\|=2\|x-\mathbf J\|$, and the signs of $y$ have the product form exactly if those of $x$ do.
+
+\emph{Negligible regions.} Call $x$ good if $\||x|-\mathbf J\|\le\rho$ and its signs have the product form; there are $2^{2k-1}$ such patterns, and they do not change $\Phi$, because the row and column sums of $A$ are even. If $x$ is not good, then $F(x)\le-\rho^2/(4k)$ by (b) and (c). For $\|x\|\le4k$ volume and normalisation cost $\exp(O(k^2\log N))$, which is beaten by $N\rho^2/(4k)$. For $\|x\|>4k$, \OF{Lemma~4.3} applied to $|x|\otimes J_2$ gives $F(x)\le2k\log c-k(c^2-1)\le-\|x\|^2/(2k)$ with $c=\|x\|/k$, and the Gaussian tail is negligible.
+
+\emph{The good regions.} On $\||x|-\mathbf J\|\le\rho$ we have $\|(x-\mathbf J)\otimes J_2\|=2\|x-\mathbf J\|$, and $(u_i+v_l)\otimes J_2$ is again of the additive form, while a matrix orthogonal to these has its tensor product orthogonal to the additive matrices. So by (a), $-\dif^2F(\mathbf J)$ has eigenvalue $4/k$ on a space of dimension $2k-1$ and $\frac4k\cdot\frac{k-1}{2k-1}$ on its complement of dimension $(k-1)^2$. The Taylor error is $o(1)$ after multiplication by $N$, and the Gaussian mass outside the ball is negligible. With the factor $(N/(\pi k))^{k^2/2}$, one region contributes $2^{-(2k-1)/2}\bigl(\frac{2k-2}{2k-1}\bigr)^{-(k-1)^2/2}$ asymptotically. Multiply by $2^{2k-1}$.
+
+\emph{Typical profiles.} The terms of \eqref{eq:Ik} are nonnegative, and the sum over a set of bad profiles is at most the expectation of the corresponding sum with $|X|$. Where $|x|$ lies in the ball this is $\Phi(|x|)^N$ times the probability of the bad event when the $A(v)$ are independent with weights proportional to $\prod|x_c|^{a_c}/a_c!$. These weights are those of the uniform case up to factors $1+O(\sqrt k\,\rho)$. In the uniform case $A$ is the matrix of block transitions of a random permutation of $[2k]$, whence $\E a_c=2/k$, $\PP(a_c=2)=\frac1{k(2k-1)}$, $\E a_{il}a_{il'}=\frac4{k(2k-1)}$ and $\E a_{il}a_{i'l'}=\frac8{k(2k-1)}$. Chernoff's and Hoeffding's inequalities and a union bound give the claim: with $|X|$ all $2^{k^2}$ choices of signs contribute, against $2^{2k-1}$ in $I_k$, and the Chernoff bound absorbs the factor $2^{(k-1)^2}$; outside the ball the integral is negligible as above.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:block}]
+By \eqref{eq:sumsq} and Lemmas~\ref{lem:cells} and~\ref{lem:gauss} (the exceptional profiles are negligible even compared with $\e^{-k^2}$),
+\[
+ \sum_G\Col(G)^2\le I_k\exp\Bigl(-k^2+\frac k4+\frac1{16}+o(1)\Bigr).
+\]
+Now $\E_{2k}f_k^2=\Nr_{2k}\sum_G\Col(G)^2/(\Nr_{2k}P_k)^2$. Insert \eqref{eq:ck}, \eqref{eq:mk}, \eqref{eq:pmk}, \eqref{eq:laplace} and $(m-1)!!\sim\sqrt2(m/\e)^{m/2}$ for even $m$. All powers of $N$ and the factorials cancel, and
+\[
+ \E_{2k}f_k^2\le(1+o(1))\exp\Bigl(\frac5{16}-\frac k4\Bigr)\Bigl(1-\frac1{2k-1}\Bigr)^{-(k-1)^2/2}.
+\]
+Since $-\frac{(k-1)^2}2\log(1-\frac1{2k-1})=\frac k4-\frac5{16}+O(1/k)$, the right side tends to $1$.
+\end{proof}

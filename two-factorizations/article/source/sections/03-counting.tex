@@ -1,0 +1,82 @@
+\section{Elementary counting}\label{sec:counting}
+
+\subsection{2-factors avoiding a sparse graph}
+\begin{lemma}\label{lem:edge}
+Let $A$ be a graph on $[N]$ of maximum degree at most $l=o(N)$, and let $F$ be a uniform $2$-factor of $K_N$ among those which avoid $A$.
+\begin{enumerate}
+\item If $S$ is a set of a bounded number of edges and $xy\notin S$ is not in $A$, then $\PP(S\cup\{xy\}\subset F)\le\frac2N\bigl(1+O(\frac{l+1}N)\bigr)\PP(S\subset F)$.
+\item For every edge $xy\notin A$, $\PP(xy\in F)=\frac2N\bigl(1+O(\frac{l+1}N)\bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Allowed $2$-factors exist, since the complement of $A$ has a Hamilton cycle by Dirac's theorem.
+
+(1) Let $F\supset S\cup\{xy\}$. Choose an oriented edge $uv$ of $F$ ($2N$ choices) with $u,v$ not ends of an edge of $S\cup\{xy\}$, with $ux,vy\notin A$ and $ux,vy\notin F$. Replacing the edges $xy,uv$ by $xu,yv$ gives an allowed $2$-factor $F'$ which contains $S$ and not $xy$. At most $O(l+1)$ choices are excluded. In $F'$ the vertex $u$ is a neighbour of $x$ and $v$ is a neighbour of $y$, so $F'$ arises at most $4$ times. Hence $(2N-O(l+1))\,\#\{F\supset S\cup\{xy\}\}\le4\,\#\{F'\supset S,\ xy\notin F'\}$.
+
+(2) The upper bound follows from (1). For the lower bound let $F'$ be allowed with $xy\notin F'$, let $u$ be a neighbour of $x$ and $v$ a neighbour of $y$ ($4$ choices). Replacing $xu,yv$ by $xy,uv$ gives an allowed $2$-factor containing $xy$, unless $u=v$, or $uv\in A$, or $uv\in F'$. By (1), applied repeatedly, $k$ prescribed edges lie in $F'$ with probability $O(N^{-k})$. So the expected numbers of pairs $(u,v)$ of the three excluded kinds are at most $N\cdot O(N^{-2})$, $Nl\cdot O(N^{-2})$ and $N^2\cdot O(N^{-3})$. A $2$-factor $F\ni xy$ arises at most $2N$ times (choose the oriented edge $uv$). Hence $4\bigl(1-O(\frac{l+1}N)\bigr)\PP(xy\notin F)\le 2N\,\PP(xy\in F)$, and $\PP(xy\notin F)=1-O(1/N)$.
+\end{proof}
+
+Excluding edges one at a time gives: if $A$ has $m_0$ edges and maximum degree at most $l=o(N)$, a uniform $2$-factor of $K_N$ avoids $A$ with probability
+\begin{equation}\label{eq:avoid}
+ \exp\Bigl(-\frac{2m_0}{N}+O\Bigl(\frac{m_0(l+1)}{N^2}\Bigr)\Bigr).
+\end{equation}
+
+We shall also need an upper bound for sets of edges of any size.
+
+\begin{lemma}\label{lem:allsizes}
+Let $F$ be a uniform $2$-factor of $K_N$. For all large $N$ and every set $S$ of edges, $\PP(S\subset F)\le(6/N)^{|S|}$.
+\end{lemma}
+\begin{proof}
+Let $k=|S|$; we may assume that some $2$-factor contains $S$. If $k\le N/16$ we argue as in Lemma~\ref{lem:edge}(1), with $A$ empty, adding the edges of $S$ one at a time: the oriented edge $uv$ must avoid the at most $2k$ ends and satisfy $ux,vy\notin F$, which excludes at most $8k+16\le N$ of the $2N$ choices. So each edge costs a factor at most $4/N$.
+
+Let $k>N/16$. Orient each cycle of each $2$-factor $F\supset S$ according to a fixed rule; this gives an injective map from these $2$-factors to permutations of $[N]$. The permutation contains each component of $S$ in one of two orientations, and once these are chosen ($\le2^k$ ways) $k$ of its values are prescribed. Hence $\#\{F\supset S\}\le2^k(N-k)!$. By \eqref{eq:pmk} below, $\pmk\ge cN!/\sqrt N$, and $(N-k)!/N!\le(\e/N)^k$. So $\PP(S\subset F)\le c^{-1}\sqrt N(2\e/N)^k\le(6/N)^k$, as $k>N/16$.
+\end{proof}
+
+The number of $2$-factors of $K_N$ is classical: since $\pmk(N)/N!$ is the coefficient of $x^N$ in $\e^{-x/2-x^2/4}(1-x)^{-1/2}$,
+\begin{equation}\label{eq:pmk}
+ \pmk=\frac{N!\,\e^{-3/4}}{\sqrt{\pi N}}\Bigl(1-\frac5{8N}+O(N^{-2})\Bigr).
+\end{equation}
+Indeed $\e^{-x/2-x^2/4}(1-x)^{-1/2}=\e^{-3/4}\bigl\{(1-x)^{-1/2}+(1-x)^{1/2}\bigr\}+(1-x)^{3/2}h(x)$ with $h$ entire. The coefficients of $x^N$ in the two main terms are $\binom{2N}N4^{-N}=(\pi N)^{-1/2}(1-\frac1{8N}+O(N^{-2}))$ and $-\binom{2N}N4^{-N}/(2N-1)$, and that of the last term is $O(N^{-5/2})$.
+
+\subsection{Dense graphs, incidences, small degrees}
+\begin{lemma}\label{lem:nearcomplete}
+Uniformly for $0\le\jc\le N^{1/4}$, with $j=n-\jc$, every $2j$-regular graph $G$ satisfies
+\[
+ Z(G)=\pmk\exp\bigl(-2\jc+O(\jc^{\,2}/N)\bigr),\qquad\text{hence}\qquad\Bigl|\frac{Z(G)}{z_{2j}}-1\Bigr|\le\frac{C\jc^{\,2}}N .
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:avoid} to the complement of $G$, which has degree $2\jc$ and $N\jc$ edges. The mean $z_{2j}$ has the same form.
+\end{proof}
+
+Count pairs (a $2j$-regular graph, a $2$-factor $F$ in it). Removing $F$ leaves a graph $G'$ of degree $2j-2$, and $F$ is a $2$-factor of the complement of $G'$, which has degree $2n-2j+2$. Hence
+\begin{equation}\label{eq:inc}
+ \Nr_{2j}\,z_{2j}=\Nr_{2j-2}\,z_{2n-2j+2},\qquad\text{so}\qquad\Nr_{2k}\,P_k=\prod_{i=1}^kz_{2n-2i+2}.
+\end{equation}
+Let $C_k=\sum_G\Col(G)$, the sum over $2k$-regular graphs; it is the number of ordered $k$-tuples of disjoint $2$-factors of $K_N$.
+
+\begin{lemma}\label{lem:smallcounts}
+Uniformly for $1\le k\le 2b$,
+\begin{equation}\label{eq:ck}
+ C_k=\pmk^{k}\exp\bigl(-k(k-1)+O(k^3/N)\bigr),\qquad\Nr_{2k}P_k=C_k(1+o(1)),
+\end{equation}
+and
+\begin{equation}\label{eq:mk}
+ \Nr_{2k}=\frac{(2Nk-1)!!}{(2k)!^N}\exp\Bigl(-\frac{4k^2-1}{4}+o(1)\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+When $i$ disjoint $2$-factors have been chosen, the next one avoids a $2i$-regular graph with $Ni$ edges; \eqref{eq:avoid} gives $\pmk\exp(-2i+O(i^2/N))$ choices. Multiply over $i<k$. By \eqref{eq:inc} and Lemma~\ref{lem:nearcomplete}, $\Nr_{2k}P_k=\prod_{i=0}^{k-1}\pmk\exp(-2i+O(i^2/N))$. Formula \eqref{eq:mk} is the theorem of McKay and Wormald \cite{MW} for degrees $o(N^{1/2})$.
+\end{proof}
+
+\begin{remark}\label{rem:uniformtuple}
+By the first part of the proof, the random construction gives to each ordered $k$-tuple of disjoint $2$-factors the probability $(1+O(k^3/N))/C_k$, for $k\le 2b$.
+\end{remark}
+
+\subsection{Inclusion in a 2-factor of a very dense graph}
+\begin{lemma}\label{lem:matchprob}
+Let $H$ be a $D$-regular graph on $[N]$ with $D\ge3N/4$, let $S$ be a set of a bounded number of edges, and $N$ large. A uniform $2$-factor of $H$ contains $S$ with probability at most $(8/N)^{|S|}$.
+\end{lemma}
+\begin{proof}
+It suffices to prove $\PP(S\cup\{uv\}\subset F)\le\frac8N\PP(S\subset F)$. Let $S\cup\{uv\}\subset F$. Choose an oriented edge $xy$ of $F$ with $ux,vy\in H$, $ux,vy\notin F$, and $x,y$ not ends of $S\cup\{uv\}$. There are $2D$ oriented edges of $F$ with $ux\in H$, among which at most $2(N-D)$ have $vy\notin H$; so at least $4D-2N-O(1)\ge N/2$ choices are good. Replace $uv,xy$ by $ux,vy$. The new $2$-factor of $H$ contains $S$, and $x,y$ are neighbours of $u,v$ in it, so it arises at most $4$ times.
+\end{proof}

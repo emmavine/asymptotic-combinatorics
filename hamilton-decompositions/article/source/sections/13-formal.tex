@@ -1,0 +1,30 @@
+\section{Formal verification}\label{sec:formal}
+
+\emph{Theorem~\ref{thm:main} is verified in Lean~4, without any hypothesis. Neither Corollary~\ref{cor:ratio} nor each lemma of this article is.}
+
+\begin{sloppypar}
+The formalisation uses Lean~4, version 4.36.0, and the library Mathlib. The sources are at \leanrepository, in the folder \texttt{hamilton-decompositions/lean}. The statement \leanname{HamiltonDecompositions.MainTheorem} is written in a file which imports Mathlib only: a Hamilton cycle is a connected graph on all the vertices in which every vertex has two neighbours, and a decomposition is a family of $n$ such graphs containing every pair of distinct vertices exactly once. The theorem \leanname{HamiltonDecompositions.mainTheorem} proves this statement and takes no argument. The development reuses those of \cite{OF} and \cite{TF}.
+
+The development was audited by an AI agent which had written none of its files, on 23 and 24 December 2026; this is not a review by a human expert. On a fresh copy of the sources, with Mathlib already compiled, the project compiled with no error and no \leanname{sorry}. The command \texttt{\#print axioms} shows only the three standard axioms \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound}. The program \leanname{leanchecker} accepted all the $194$ modules which it was given, namely the $73$ of this project and the $121$ modules of the two earlier developments which the proof uses; Mathlib itself was not replayed. The audit also checked in Lean that the statement is equivalent to the one in which each cycle is the set of edges of a closed walk satisfying Mathlib's \leanname{SimpleGraph.Walk.IsHamiltonianCycle}. These figures refer to the sources as they were at the time of the audit.
+\end{sloppypar}
+
+The arguments of Sections~\ref{sec:decoupling} and~\ref{sec:collisions} are written after those of the formal development, with other constants and error rates, and with one exception: the concentration bound~(a) of Section~\ref{sec:collisions} is proved here with a martingale and Azuma's inequality, and there with factorial moments and Markov's inequality. Elsewhere the formal development has the same architecture, with variants. In particular the final statements about one row (Section~\ref{sec:rows}) and about two matchings (Theorem~\ref{thm:H}) are the same, although their proofs differ. The following are \emph{not} verified in Lean as written here:
+\begin{itemize}
+\item Corollary~\ref{cor:ratio}, and the values of Table~\ref{tab:values} for $N=9$ and $11$;
+\item the constants $6$ and $8$ of Lemmas~\ref{lem:allsizes} and~\ref{lem:edge}(1), where larger ones are obtained;
+\item Lemma~\ref{lem:zero} with its explicit constants: it is proved with $\eta$ and $\ell_0$ whose existence only is asserted;
+\item the expansion in cycles of Lemma~\ref{lem:cluster}: another route is followed, with Wick's formula and cofactors, in which only one of the two fields is interpolated;
+\item the lemmas of Section~\ref{sec:concentration} on cumulants and shapes (Lemmas~\ref{lem:cumulant} and~\ref{lem:templates}): injective sums and factor by factor cumulants are used instead;
+\item the rates of Proposition~\ref{prop:conc}: what is proved is that the errors add up to $o(1)$, with a weaker rate for dense degrees;
+\item the identity \eqref{eq:sumsq}, of which only the inequality $\le$ is proved, and the equivalent of $\PP(\mathcal A)$ in input~(1), replaced by an upper bound and the exact formula for each cell;
+\item Lemma~\ref{lem:acyc}, the uniformity of the contracted matching: it is not stated, and the vertices are contracted one at a time;
+\item the Fourier inversion and the centre of Section~\ref{sec:rows}, and the Markov chain of Section~\ref{sec:matchings} with Lemma~\ref{lem:merge}: variants are used, a majorant function in the second case;
+\item the rate in Section~\ref{sec:decoupling}: the error for each cell is $O(N^{-3/200})$, and the conclusion is obtained without a rate;
+\item in Section~\ref{sec:collisions}, the concentration bound~(a); the constants of the bound~(b); the error of Lemma~\ref{lem:onecell}, which is $O(N^{-3/200})$; and the bound \eqref{eq:lowerE}, proved in the weaker form $N^{-6k^3}$;
+\item Lemma~\ref{lem:coupling} and Proposition~\ref{prop:typical}: the lower bound uses no coupling;
+\item the table of Section~\ref{sec:evaluation}: the same values are obtained from exact probabilities;
+\item the statements taken from \cite{TF} (Section~\ref{ss:borrowed}) are not all verified in the form in which they are written there: they are formalised with the variants of that development.
+\end{itemize}
+This list comes from a comparison of statements, not from a line by line reading. A formal proof of Theorem~\ref{thm:main} would not certify the text, which has to be read on its own.
+
+The formal development also contains a check in the kernel that $K_3$, $K_5$ and $K_7$ have $1$, $12$ and $5760$ ordered Hamiltonian decompositions.

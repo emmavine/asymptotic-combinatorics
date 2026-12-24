@@ -1,0 +1,11 @@
+\section{Formal verification}\label{sec:formal}
+
+The following statement has been proved in Lean~4 (version 4.36.0) with the library Mathlib (version v4.36.0), without any additional hypothesis: for every $k\ge3$, the probability that $\e^{k-2}+\frac14\le n^{k-2}C_{n,k}\le\e^{k-2}+18$ tends to $1$ as $n\to\infty$. The code is available at
+\begin{center}
+\url{https://github.com/emmavine/asymptotic-combinatorics},
+\end{center}
+in the folder \texttt{multi-index-assignment/lean}. In the namespace \texttt{MultiIndex}, the theorem is \texttt{mainStatement18}. The file \texttt{Challenge.lean}, which depends on Mathlib only, contains the definitions and two statements (with the constant $18$, and with an unspecified absolute constant) whose proofs are deliberately left open there, with \texttt{sorry}; the proofs are those of \texttt{Solution.lean}, which imports them from \texttt{MultiIndex/Main.lean}. The costs are distributed according to the product of exponential laws of mean one, and an assignment is given by $k-1$ permutations; the theorem \texttt{isPerfect\_iff} in \texttt{Audit/Sanity.lean} shows that these are exactly the perfect matchings. The proof uses no axiom besides the standard ones of Lean and Mathlib (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\emph{Not verified:} the bound $\ell_k$; the statements about $\E C_{n,k}$ (Corollary~\ref{cor:mean}), including the bound $\e^{k-1}$; the constants $10.3$ and $9.7$; Theorem~\ref{thm:power} on costs behaving like $t^s$; and the numerical values.
+
+The formal proof follows the same strategy but not the same text. The lower bound uses the function $\beta\e^{-\beta x}$ in Section~\ref{sec:lower}. In the upper bound the induction is on the remaining problem rather than on the past steps, the fragments are completed to sets of equal size, and the last steps halve the size down to $n^{1/4}$. The schedules for $k=3,4$ are those of Section~\ref{sec:upper}; for $k\ge5$ they are the same and the constants are estimated slightly differently.

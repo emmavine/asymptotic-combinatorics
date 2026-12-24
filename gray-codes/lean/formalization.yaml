@@ -23,7 +23,7 @@ classification:
 sources:
   - title: "Counting cyclic Gray codes with and without a prescribed spectrum"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25547340"
+    id: "doi:10.5281/zenodo.25601876"
     type: "original-proof"
     relationship: "other"
     location: "gray-codes/article/gray-codes.pdf in this repository"

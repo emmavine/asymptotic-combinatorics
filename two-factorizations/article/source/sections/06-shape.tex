@@ -1,0 +1,80 @@
+\section{Shape of the Taylor coefficients}\label{sec:shape}
+
+\subsection{Number of 2-factors containing a given graph}
+Let $S$ be a set of $k$ edges of $K_N$ of maximum degree at most $2$. Let $p_1$ be the number of its components which are single edges, $p_2$ the number of its other paths, and $p_S=p_1+p_2$. The number of vertices met by $S$ is $k+p_S$.
+
+\begin{lemma}\label{lem:egf}
+With $[x^m]$ denoting a coefficient,
+\[
+ \#\{F\supset S\}=(N-k-p_S)!\,[x^{N-k-p_S}]\,\e^{-\frac x2-\frac{x^2}4}\sum_{i=0}^{p_1}\binom{p_1}i(-1)^{p_1-i}\,(2(i+p_2)-1)!!\,(1-x)^{-(i+p_2)-\frac12}.
+\]
+\end{lemma}
+\begin{proof}
+The cycles of $S$ are complete already. A $2$-factor containing $S$ amounts to a partition into cycles of the free vertices (variable $x$), the single edges (variables $y_i$) and the other paths (variables $z_i$), each path having two orientations. The exponential generating function of cycles is $-\frac12\log(1-x-2\sum y_i-2\sum z_i)$. Exactly the following must be removed from it: a single free vertex ($x/2$), a cycle of two free vertices ($x^2/4$), and a single edge closed on itself ($y_i$). Exponentiate and take the coefficient of $y_1\cdots y_{p_1}z_1\cdots z_{p_2}$ by differentiating once in each of these variables; $i$ counts the derivatives in the $y$'s which fall on the power.
+\end{proof}
+
+\begin{lemma}\label{lem:qN}
+Let $q_N(k,p_1,p_2)=2^{-p_S}N^k\,\PP(S\subset F)$, where $F$ is a uniform $2$-factor of $K_N$. For bounded $k,p_1,p_2$ and every fixed $M$,
+\[
+ \log q_N=\sum_{\nu=1}^{M}N^{-\nu}P_\nu(k,p_1,p_2)+O(N^{-M-1}),
+\]
+where $P_\nu$ is a polynomial of degree at most $\nu+1$ without constant term, and $P_1=\frac12(k^2+p_1+2p_2)$.
+\end{lemma}
+\begin{proof}
+Put $E_i=[x^i]\e^{-x/2-x^2/4}$, which decays faster than geometrically, with $\sum_iE_i=\e^{-3/4}$. Expanding $(1-x)^{-m-1/2}$ in Lemma~\ref{lem:egf} (the factor $(2m-1)!!$ cancels), writing $\delta=p_1-i$, and dividing by the same formula for $S=\varnothing$, one finds
+\[
+ q_N=\prod_{i=1}^k\Bigl(1-\frac{2i-1}{2N}\Bigr)^{-1}\cdot\frac{\sum_{a\ge0}E_a\prod_{r<a}\bigl(1-\frac{k+p_S+r}N\bigr)\sum_{\delta}\binom{p_1}\delta\bigl(-\frac1{2N}\bigr)^{\delta}\prod_{i=1}^{a+\delta}\bigl(1-\frac{2k+2i-1}{2N}\bigr)^{-1}}{\sum_{a\ge0}E_a\prod_{r<a}\bigl(1-\frac rN\bigr)\prod_{i=1}^{a}\bigl(1-\frac{2i-1}{2N}\bigr)^{-1}} .
+\]
+The sums over $a$ stop where the first product vanishes, and the terms grow at most like $2^a|E_a|$, so they may be expanded in $1/N$ term by term. The logarithm of the first product has coefficient $\frac1{\nu2^\nu}\sum_{i\le k}(2i-1)^\nu$ at $N^{-\nu}$, a polynomial in $k$ of degree $\nu+1$. In the quotient, each power of $1/N$ brings at most one degree in $(k,p_1,p_2)$ (the factor $\binom{p_1}\delta$ comes with $N^{-\delta}$), and the quotient equals $1$ when $k=p_1=p_2=0$. So its logarithm has coefficients of degree at most $\nu$. The formula for $P_1$ follows by inspection: the first product gives $k^2/(2N)$, and the terms of order $1/N$ in the quotient give $(p_1+2p_2)/(2N)$.
+\end{proof}
+
+\subsection{Cumulants}
+\begin{lemma}\label{lem:hyper}
+Let $\rho$ and $\chi$ be fixed integers, and let $q_N$ be positive functions of $\kappa\in\mathbb Z_{\ge0}^\rho$ such that, uniformly for bounded $\kappa$,
+\begin{equation}\label{eq:qhyp}
+ \log q_N(\kappa)=\sum_{\nu=1}^{\chi}N^{-\nu}P_\nu(\kappa)+O(N^{-\chi}),
+\end{equation}
+where $P_\nu$ is a polynomial not depending on $N$, of degree at most $\nu+1$ and without constant term. Let $f(U)=q_N\bigl(\sum_{s\in U}\kappa_s\bigr)$ for $U\subset[\chi]$, with bounded $\kappa_s\in\mathbb Z_{\ge0}^\rho$. Then
+\[
+ \sum_{\pi\text{ partition of }[\chi]}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}f(B)=O(N^{1-\chi}).
+\]
+\end{lemma}
+\noindent By Lemma~\ref{lem:qN}, the hypothesis holds with $\rho=3$ and $\kappa=(k,p_1,p_2)$ for the function $q_N$ defined there, where $q_N$ is extended to all triples $(k,p_1,p_2)$ by the formula in the proof of Lemma~\ref{lem:qN}.
+\begin{proof}
+We may assume $\chi\ge2$. Expand each $P_\nu(\sum_{s\in U}\kappa_s)$ into monomials and group them by the set $V\subset U$ of indices $s$ which they involve; a monomial of $P_\nu$ involves at most $\nu+1$ indices. So $\log f(U)=\sum_{\emptyset\ne V\subset U}\psi(V)+O(N^{-\chi})$, where $\psi(V)$ does not depend on $U$ and $\psi(V)=O(N^{-\max(1,|V|-1)})$. Put $t_V=\e^{\psi(V)}-1$. Up to $O(N^{-\chi})$, $\prod_{B\in\pi}f(B)$ is the sum of $\prod_{V\in\mathcal V}t_V$ over the families $\mathcal V$ of sets each contained in a block of $\pi$. In the alternating sum, the M\"obius inversion over partitions keeps exactly the families which form a connected hypergraph on $[\chi]$. Such a family has $\sum_{V\in\mathcal V}(|V|-1)\ge\chi-1$, hence $\prod t_V=O(N^{1-\chi})$.
+\end{proof}
+
+\subsection{The coefficients}
+In this subsection $\homm(F,B)$ is the sum over all maps $\varphi\colon V(F)\to[N]$ of $\prod_{uv\in F}B_{\varphi(u)\varphi(v)}$, for a multigraph $F$.
+
+\begin{lemma}\label{lem:templates}
+For fixed $i$, $[t^i]\log W_H(t)$ is a fixed finite linear combination of quantities $\homm(F,B)$, where $F$ has $i$ edges and each of its components has minimum degree at least two. The scalar in front of a term with $\chi$ components is $O_i(N^{1-\chi})$ and does not depend on $H$.
+\end{lemma}
+\begin{proof}
+By definition and Lemma~\ref{lem:qN},
+\[
+ W_H(t)=\sum_{S}2^{p_S}\,q_N(S)\,t^{|S|}\prod_{e\in S}B_e,
+\]
+the sum over graphs $S$ of maximum degree at most two; their components are paths and cycles. The sum over $S$ is a sum over injective placements of the vertices of a disjoint union of such shapes. Remove injectivity by M\"obius inversion on the partitions $\rho$ of the vertex set (multiplier $\prod_{U\in\rho}(-1)^{|U|-1}(|U|-1)!$, summation over all maps of the quotient). Group the shapes according to the connected components of the quotient, and call such a group, with its identifications, a \emph{cluster} $\gamma$; its quotient is a connected multigraph $F_\gamma$. The weight is then a product over clusters, $a(\gamma)=c_\gamma t^{|\gamma|}\homm(F_\gamma,B)$ with constants $c_\gamma$ independent of $N$, except for $q_N$, which depends on the sum of the parameters $(k,p_1,p_2)$ of all clusters. Thus
+\[
+ W_H(t)=\sum_{\chi\ge0}\frac1{\chi!}\sum_{\gamma_1,\dots,\gamma_\chi}f(\{1,\dots,\chi\})\prod_sa(\gamma_s),
+\]
+where $f(U)=q_N$ at the sum of the parameters of $\gamma_s$, $s\in U$. By the exponential formula (as formal power series in $t$, up to a given order), $\log W_H$ is the same expression with $f$ replaced by its cumulant (the alternating sum of Lemma~\ref{lem:hyper}) and $\chi\ge1$. Apply Lemma~\ref{lem:hyper}. A loop gives zero because $B_{xx}=0$, and a vertex of degree one gives zero because the row sums of $B$ vanish.
+\end{proof}
+
+\subsection{Reduction to subgraph counts}
+Let $L$ be the fixed integer of Lemma~\ref{lem:zero} and $\Lambda_H=\sum_{i=1}^L[t^i]\log W_H(t)$.
+
+\begin{lemma}\label{lem:shape}
+There are finitely many simple graphs $F_i$, $i\in\mathcal I$, not depending on $N$ or $j$, each with a cycle, such that for every $2j$-regular graph $H$
+\[
+ \Lambda_H=c_0+\sum_{i\in\mathcal I}c_i\inj(F_i,H),
+\]
+where $c_0,c_i$ depend only on $N,j$. If $F_i$ has $v$ vertices, $e$ edges and $\chi$ components (isolated vertices included), then
+\begin{equation}\label{eq:tpl}
+ |c_i|\le CN^{1-\chi}j^{-e}\qquad\text{and}\qquad v+1\le e+\chi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the argument of \OF{Lemma~7.6}. In each $\homm(F,B)$ of Lemma~\ref{lem:templates}, $F$ having $\chi_0$ components, write for distinct ends $B_{uv}=\frac{d}{2Nj}(A_H)_{uv}-\frac1N$. Expand, and split according to which vertices of $F$ have equal images. One gets counts $\inj(F',H)$, where $F'$ consists of the edges which received $A_H$, after identification of equal vertices and suppression of repeated edges. If $\mu$ edges received the constant and $m$ edges the matrix $A_H$, the coefficient is $O(N^{1-\chi_0-\mu}j^{-m})$, while $\chi\le\chi_0+\mu$ and $e\le m$; so it is $O(N^{1-\chi}j^{-e})$. If $F'$ is a forest, $\inj(F',H)$ equals $N^\chi(2j)^e$, the same for all $2j$-regular $H$, minus the injective counts of the proper quotients of $F'$, which have fewer vertices, no more components and no more edges. By induction on the number of vertices we may assume that $F'$ has a cycle, the constants going into $c_0$. Then $v-e\le\chi-1$.
+\end{proof}

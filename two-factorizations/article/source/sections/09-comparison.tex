@@ -1,0 +1,29 @@
+\section{Comparison of logarithms}\label{sec:comparison}
+
+Fix an ordered $2$-factorization $\Fac$ of $K_N$ and let $\Fac_j$ be the union of $j$ colours chosen uniformly. A \emph{cyclic word} $w=(w_1,\dots,w_m)$, $m\ge3$, is a sequence of letters; consecutive letters may be equal. Assign distinct colours to the distinct letters and count the sequences of distinct vertices $v_1,\dots,v_m$ with $v_iv_{i+1}$ (indices modulo $m$) of the colour of $w_i$. Let $X_w(\Fac)$ be the average of this count over the assignments.
+
+\begin{proposition}\label{prop:comp}
+There are a finite set $\mathcal W$ of cyclic words in which every letter occurs at least twice, and a constant $C$, such that uniformly in $\Fac$,
+\[
+ \sum_{j>b}^{n}\bigl(\E\log Z(\Fac_j)-\log z_{2j}\bigr)\le o(1)+\frac Cb\sum_{w\in\mathcal W}X_w(\Fac).
+\]
+\end{proposition}
+\begin{proof}
+\emph{Passing to polynomials.} By Lemma~\ref{lem:zero}, a $2j$-regular $H$ with $\|B_H\|_{\op}\le j^{-1/3}$ has $\log(Z(H)/(\pmk p^N))=\Lambda_H+O(N^{-4})$, where $p=j/n$, and $\Lambda_H$ is always bounded by a fixed power of $N$. Let $\mathcal G$ be this norm event. By Jensen's inequality, $\E_{2j}[\log(Z/(\pmk p^N))\mid\mathcal G]\le\log(z_{2j}/(\pmk p^N))-\log\mu_{2j}(\mathcal G)$; with Lemma~\ref{lem:norm} this gives $\log(z_{2j}/(\pmk p^N))\ge\E_{2j}\Lambda_G-O(N^{-4})$. For $\Fac_j$, which has a $2$-factor, $\log(Z(\Fac_j)/(\pmk p^N))=O(N\log N)$ even off $\mathcal G$. Hence by Lemma~\ref{lem:norm}
+\[
+ \E\log Z(\Fac_j)-\log z_{2j}\le\E\Lambda_{\Fac_j}-\E_{2j}\Lambda_G+O(N^{-4})
+ =\sum_{i\in\mathcal I}c_i\bigl(\E\inj(F_i,\Fac_j)-\E_{2j}\inj(F_i,G)\bigr)+O(N^{-4}).
+\]
+
+\emph{The colour computation.} Fix $F=F_i$ with coefficient $c$, $v$ vertices, $e$ edges, $\chi$ components, $\iota$ pairs of adjacent edges and $\iota_0=\binom e2-\iota$ other pairs. By \eqref{eq:tpl}, $c\,(N)_vp^e$ is bounded. For an injective map $\varphi\colon V(F)\to[N]$ let $\varpi$ be the partition of the edges of $F$ by equality of colour of their images, $\sigma$ its number of classes and $m_2$ the number of pairs of edges of equal colour; let $K_\varpi$ count the maps with pattern $\varpi$. Then $\PP(\varphi F\subset\Fac_j)=\theta_\sigma$ with $\theta_i=(j)_i/(n)_i$. For uniform $\varphi$, two adjacent edges have the same colour with probability $\frac1{N-2}$ (one other edge of that colour at the common vertex), and two non-adjacent edges with probability $\frac{N-3}{\binom{N-2}2}=\frac2{N-2}$ (exactly three edges of a $2$-factor, one of them $uv$ itself, meet the ends of an edge $uv$). Writing $\theta_\sigma=\theta_e+m_2(\theta_{e-1}-\theta_e)+\beta_\varpi$, where $\beta_\varpi=0$ if $e-\sigma\le1$, we get
+\[
+ \E\inj(F,\Fac_j)=(N)_v\Bigl[\theta_e+\frac{\iota+2\iota_0}{N-2}(\theta_{e-1}-\theta_e)\Bigr]+\sum_{\varpi:\,e-\sigma\ge2}\beta_\varpi K_\varpi .
+\]
+Here $\theta_e/p^e=1-\binom e2(\frac1j-\frac1n)+O(j^{-2})$, $(\theta_{e-1}-\theta_e)/p^e=n(\frac1j-\frac1n)(1+O(1/j))$, $\frac n{N-2}=\frac12+O(1/n)$ and $\iota+2\iota_0=2\binom e2-\iota$. So the first term, divided by $(N)_vp^e$, is $1-\iota(\frac1{2j}-\frac1{2n})+O(j^{-2})$, which by Proposition~\ref{prop:OF}(5) with $r=2j$ agrees with $\E_{2j}\inj(F,G)/((N)_vp^e)$ up to $O(j^{-2})$. These differences add up to $O(1/b)$ over $j>b$.
+
+\emph{Repeated colours.} Choose a cycle of $F$ and let $w$ be its colour word under $\varpi$. Once the colours of the classes are chosen, the image of this cycle is one of the sequences counted for $w$; the other vertices of its component are reached along a spanning tree with at most two choices each, and each of the other components has at most $N$ positions for a first vertex. Hence $K_\varpi\le2^{v}(n)_\sigma N^{\chi-1}X_w(\Fac)$. Since $\beta_\varpi=O(\theta_\sigma)$ and $(n)_\sigma\theta_\sigma=(j)_\sigma$, the contribution to $c\,\E\inj(F,\Fac_j)$ is at most
+\[
+ CN^{1-\chi}j^{-e}(j)_\sigma N^{\chi-1}X_w\le Cj^{\sigma-e}X_w\le Cj^{-2}X_w,
+\]
+whose sum over $j>b$ is at most $CX_w/b$. If some letter occurs only once in $w$, then the first vertex ($N$ choices), the other colours and at most $2^{m-1}$ choices along the path determine both ends of the remaining edge, hence its colour; so $X_w\le N2^{m-1}/(n-m)=O(1)$ and the term is $O(1/b)$. The other words form a finite set.
+\end{proof}

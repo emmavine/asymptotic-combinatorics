@@ -1,0 +1,36 @@
+name: Check the multi-index assignment theorem
+
+on:
+  push:
+    branches: [main]
+    paths: ["multi-index-assignment/lean/**", ".github/workflows/multi-index-assignment.yml"]
+  pull_request:
+    paths: ["multi-index-assignment/lean/**"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      # Installs Lean in the version of `lean-toolchain` and downloads the compiled files of Mathlib.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "multi-index-assignment/lean"
+      - name: Build, statement and axioms
+        working-directory: multi-index-assignment/lean
+        run: bash check.sh
+      - name: Second check by the kernel
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+        working-directory: multi-index-assignment/lean
+        run: bash scripts/kernel_check.sh

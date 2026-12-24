@@ -1,0 +1,71 @@
+\section{Shape of the coefficients and concentration}\label{sec:concentration}
+
+\subsection{Coefficients}
+For an integer $0\le k<N$ let
+\[
+ q_N(k)=\frac{N^k(N-k-1)!}{(N-1)!}=\prod_{r=1}^k\Bigl(1-\frac rN\Bigr)^{-1}.
+\]
+The following is a case of \TF{Lemma~6.3}; we include the short proof.
+
+\begin{lemma}\label{lem:cumulant}
+Let $\chi\ge1$ be fixed, and let $f(U)=q_N\bigl(\sum_{s\in U}k_s\bigr)$, $U\subset[\chi]$, with bounded integers $k_s\ge0$. Then
+\[
+ \kappa=\sum_{\pi\text{ partition of }[\chi]}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}f(B)=O(N^{1-\chi}).
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\chi\ge2$. For bounded $k$,
+\[
+ \log q_N(k)=\sum_{\nu=1}^{\chi}N^{-\nu}P_\nu(k)+O(N^{-\chi-1}),\qquad P_\nu(k)=\frac1\nu\sum_{r\le k}r^\nu,
+\]
+where $P_\nu$ is a polynomial of degree $\nu+1$ without constant term. Expand $P_\nu(\sum_{s\in U}k_s)$ into monomials and group them by the set $V\subset U$ of the indices which they involve; a monomial of $P_\nu$ involves at most $\nu+1$ indices. So $\log f(U)=\sum_{\emptyset\ne V\subset U}\psi(V)+O(N^{-\chi-1})$, where $\psi(V)$ does not depend on $U$ and $\psi(V)=O(N^{-\max(1,|V|-1)})$. Put $t_V=\e^{\psi(V)}-1$. Up to $O(N^{-\chi-1})$, $\prod_{B\in\pi}f(B)$ is the sum of $\prod_{V\in\mathcal V}t_V$ over the families $\mathcal V$ of sets each contained in a block of $\pi$. In $\kappa$, the M\"obius inversion over partitions keeps exactly the families which form a connected hypergraph on $[\chi]$. Such a family satisfies $\sum_{V\in\mathcal V}(|V|-1)\ge\chi-1$, hence $\prod_{\mathcal V}t_V=O(N^{1-\chi})$.
+\end{proof}
+
+In this subsection $\homm(F,B)$ is the sum over all maps $\varphi\colon V(F)\to[N]$ of $\prod_{uv\in F}B_{\varphi(u)\varphi(v)}$, for a multigraph $F$.
+
+\begin{lemma}\label{lem:templates}
+For fixed $i$, $[t^i]\log W_H(t)$ is a fixed finite linear combination of quantities $\homm(F,B)$, where $F$ has $i$ edges and each of its components has minimum degree at least two. The scalar in front of a term with $\chi$ components is $O_i(N^{1-\chi})$ and does not depend on $H$.
+\end{lemma}
+\begin{proof}
+This is \TF{Lemma~6.4}, with simpler weights. For $i<N$, Lemma~\ref{lem:forest} gives
+\[
+ [t^i]W_H=\sum_{S}2^{P(S)}q_N(i)\prod_{e\in S}B_e,
+\]
+the sum over the linear forests with $i$ edges. The sum over $S$ is a sum over injective placements of a disjoint union of paths; remove injectivity by M\"obius inversion on the partitions of the vertex set, and group the paths according to the connected components of the quotient (\emph{clusters}). The weight is a product over the clusters $\gamma$ of $c_\gamma t^{|\gamma|}\homm(F_\gamma,B)$, with constants $c_\gamma$ independent of $N$, times $q_N$ at the total number of edges. By the exponential formula, $\log W_H$ is given, up to a fixed order, by the same sum with $q_N$ replaced by its joint cumulant over the clusters, which is $O(N^{1-\chi})$ by Lemma~\ref{lem:cumulant}. A loop gives zero since $B_{xx}=0$ and a vertex of degree one gives zero since the row sums of $B$ vanish.
+\end{proof}
+
+Put $\Lambda_H=\sum_{i\le\ell_0}[t^i]\log W_H(t)$.
+
+\begin{lemma}\label{lem:shape}
+There are finitely many simple graphs $F_i$, $i\in\mathcal I$, independent of $N$ and $j$, each with a cycle, such that for every $2j$-regular $H$
+\[
+ \Lambda_H=c_0+\sum_{i\in\mathcal I}c_i\inj(F_i,H),
+\]
+with $c_0,c_i$ depending only on $N,j$; if $F_i$ has $v$ vertices, $e$ edges and $\chi$ components, then $|c_i|\le CN^{1-\chi}j^{-e}$ and $v+1\le e+\chi$.
+\end{lemma}
+\begin{proof}
+\TF{Lemma~6.5}: its proof uses only the conclusion of Lemma~\ref{lem:templates} and the identity $B_{uv}=\frac{d}{2Nj}(A_H)_{uv}-\frac1N$ $(u\ne v)$, $A_H$ the adjacency matrix.
+\end{proof}
+
+\subsection{Concentration}
+\begin{proposition}\label{prop:conc}
+Uniformly for $b\le j\le n$,
+\begin{equation}\label{eq:conc}
+ \E_{2j}\Bigl|\frac Z{z_{2j}}-1\Bigr|\le C\bigl(j^{-3/2}+N^{-2}\bigr),
+\end{equation}
+and, for $4j\ge n$,
+\begin{equation}\label{eq:densez}
+ \E_{2j}\Bigl(\frac Z{z_{2j}}-1\Bigr)^2\le CN^{-3},\qquad\log z_{2j}=\log(\pmk p^N)+\E_{2j}\Lambda_G+O(N^{-3}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The proof of \TF{Proposition~7.1} and of \TF{Lemma~7.2} applies, with Hamilton cycles in place of $2$-factors. We go through its inputs. By Lemma~\ref{lem:shape} and \TF{Proposition~4.1(6)}, $\Var_{\mu_{2j}}\Lambda_G\le Cj^{-3}$.
+
+\emph{Dense degrees, $4j\ge n$.} Here $|B_{uv}|\le C/N$ and every component of a graph in Lemma~\ref{lem:templates} has at least as many edges as vertices, so $\Lambda_G$ is bounded on all $2j$-regular graphs. Put $\Upsilon=Z/(\pmk p^N\e^{\E\Lambda_G})$. On the graphs with $\|B_G\|_{\op}\le j^{-1/3}$, Lemma~\ref{lem:zero} gives $\Upsilon=\exp(\Lambda_G-\E\Lambda_G+O(N^{-4}))$; the other graphs have probability $\exp(-cN^{4/3})$ by \TF{Proposition~4.1(3)}, and $\Upsilon\le\e^{CN}$ always, as $Z\le\pmk$. Hence $\E\Upsilon=1+O(N^{-3})$ and $\E(\Upsilon-1)^2=O(N^{-3})$, which gives \eqref{eq:densez} and \eqref{eq:conc}.
+
+\emph{Sparse degrees, $b\le j<n/4$.} As in \TF{\S7.2}, \eqref{eq:conc} reduces, through Lemmas~\ref{lem:zero} and~\TF{4.2}, to showing that
+\[
+ \nu=\E_{2j}[Z\,\ind_{\{G\text{ exceptional}\}}]/z_{2j}\le C(j^{-3/2}+N^{-2}),
+\]
+where $G$ is exceptional if $\|B_G\|_{\op}>2j^{-1/3}$ or $|\Lambda_G-\E_{2j}\Lambda|>1$. By the bijection before \eqref{eq:inc}, $G=G'\cup F$, where $G'$ has law $\mu_{2j-2}$ biased by $Z$ of its complement, a uniform graph of degree $D=2n-2j+2\ge3N/4$; by \eqref{eq:densez} at degree $D$ and the Cauchy--Schwarz inequality, $\nu\le(2\E_{2j-2}r)^{1/2}$, where $r(G')$ is the proportion of Hamilton cycles $F$ of the complement of $G'$ such that $G'\cup F$ is exceptional. The bound $\E_{2j-2}r\le C(N^{-4}+j^{-3})$ follows as in \TF{\S7.2}: the norm estimate uses only that the adjacency matrix of $F$ has norm $2$; the change of the counts $\inj(F_i,\cdot)$ is estimated by \TF{Proposition~4.1(2), (5), (6)} and by \TF{Lemma~7.2}, whose only property of the random cycle $F$ is that it contains a given bounded set $S$ of edges with probability at most $(8/N)^{|S|}$; this is Lemma~\ref{lem:edge}(1) applied to the complement of $G'$. The remaining step of \TF{Lemma~7.2} is the summation \OF{(9.4)}.
+\end{proof}

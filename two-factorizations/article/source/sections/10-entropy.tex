@@ -1,0 +1,64 @@
+\section{Entropy and the equivalence with the product}\label{sec:entropy}
+
+In this section we prove $\Col(K_N)\sim P_n$. Let $\delta_j=\frac12\E_{2j}|Z/z_{2j}-1|$, the total variation distance between $\mu_{2j}$ and its version biased by $Z/z_{2j}$. By Proposition~\ref{prop:conc}, $\sum_{j\ge b}^n\delta_j=o(1)$.
+
+\subsection{Coupling and typical paths}
+The following is the analogue of \OF{Lemma~10.1}.
+\begin{lemma}\label{lem:coupling}
+Let $1\le k_0<k_1<n$. There are graphs $H_j\sim\mu_{2j}$ $(k_0\le j\le k_1)$ on the same space as a construction $G_{k_1},\dots,G_{k_0}$ started from $G_{k_1}=H_{k_1}$, removing a uniform $2$-factor at each step, such that $\PP(\exists j:H_j\ne G_j)\le\sum_{j=k_0}^{k_1-1}(\delta_{j+1}+\delta_{n-j})$.
+\end{lemma}
+\begin{proof}
+Couple $H_{j+1}$ optimally with $H^*$ of law $\mu_{2j+2}$ biased by $Z$; they differ with probability $\delta_{j+1}$. Remove from $H^*$ a uniform $2$-factor $F$. By the bijection used for \eqref{eq:inc}, $K=H^*\setminus F$ has law $\mu_{2j}$ biased by the number of $2$-factors of its complement, so its distance from $\mu_{2j}$ is $\delta_{n-j}$; couple it optimally with $H_j$. The construction removes $F$ if $G_{j+1}=H^*$ and another uniform $2$-factor of $G_{j+1}$ otherwise (and stops if there is none). Take a union bound.
+\end{proof}
+
+Let $\Qlaw$ be the law of the construction started at $G_n=K_N$.
+
+\begin{proposition}\label{prop:typical}
+Under $\Qlaw$ the construction reaches $G_b$ with probability $1-o(1)$, and in probability $\sum_{j>b}^n|Z(G_j)/z_{2j}-1|\to0$ and $f_b(G_b)\to1$.
+\end{proposition}
+\begin{proof}
+For the first $b$ steps Lemma~\ref{lem:nearcomplete} applies to every graph, with $\jc<b$: these steps do not fail and contribute $O(b^3/N)$. Let $G^{(1)}$ be the union of the first $b$ factors, so $G_{n-b}$ is its complement. By Remark~\ref{rem:uniformtuple} the law of these factors is within $o(1)$ of the uniform law on ordered $b$-tuples of disjoint $2$-factors, under which $G^{(1)}$ has density $f_b/\E_{2b}f_b$ with respect to $\mu_{2b}$. This density tends to $1$ in $L^1$ by Proposition~\ref{prop:block}. So the law of $G_{n-b}$ is within $o(1)$ of $\mu_{2n-2b}$, and Lemma~\ref{lem:coupling} with $k_1=n-b$, $k_0=b$ gives $G_j=H_j$ for $b\le j\le n-b$ with probability $1-o(1)$. Now $\E\sum_{b<j\le n-b}|Z(H_j)/z_{2j}-1|=\sum2\delta_j\to0$, and $f_b(H_b)\to1$ in $L^2$ by Proposition~\ref{prop:block}.
+\end{proof}
+
+\subsection{Two early blocks}
+Let $G^{(1)}$, $G^{(2)}$ be the unions of the first $b$ and of the next $b$ factors.
+
+\begin{proposition}\label{prop:two}
+$\E_{\Qlaw}f_b(G^{(1)})f_b(G^{(2)})=1+o(1)$.
+\end{proposition}
+\begin{proof}
+By Remark~\ref{rem:uniformtuple} all ordered $2b$-tuples of disjoint $2$-factors have asymptotically the same probability under $\Qlaw$, and a uniform such tuple is a pair of independent uniform $b$-tuples conditioned to be disjoint from each other. We use that, for any two $D$-regular graphs $H,H'$ on $[N]$ with $D=2b$ and a uniform permutation $\sigma$,
+\[
+ \PP\bigl(\sigma H'\text{ and }H\text{ have no common edge}\bigr)=(1+o(1))\,\e^{-D^2/2},
+\]
+uniformly. This is the proof of \OF{Lemma~10.3}, which applies to all $N$ and degrees $D=O(N^{1/200})$: there are $(ND/2)^2$ events ``$\sigma e'=e$'', each of conditional probability $\frac2{N(N-1)}(1+O(D^2/N))$. See also \cite[Corollary~3.5]{HM}. Since $f_b$ is invariant under relabelling, we may relabel the second tuple by $\sigma$; the conditioning on disjointness then changes the expectation of $f_b(G^{(1)})f_b(G^{(2)})$ by a factor $1+o(1)$ only. Without it, the expectation is $(\E_{2b}f_b^2/\E_{2b}f_b)^2=1+o(1)$.
+\end{proof}
+
+\subsection{Lower bound}
+Each successful sequence of the first $n-b$ factors has $\Qlaw$-probability $\prod_{j>b}Z(G_j)^{-1}$ and can be completed in $\Col(G_b)$ ways. Hence
+\[
+ \frac{\Col(K_N)}{P_n}=\E_{\Qlaw}\Bigl[f_b(G_b)\prod_{j>b}^n\frac{Z(G_j)}{z_{2j}}\Bigr].
+\]
+The integrand is nonnegative and tends to $1$ in probability (Proposition~\ref{prop:typical}), so $\Col(K_N)\ge(1-o(1))P_n$.
+
+\subsection{Upper bound}
+Let $\U$ be the uniform law on ordered $2$-factorizations of $K_N$; they exist (give the edges $\{x,x+i\}$ modulo $N$ the colour $i$). Let $\Ent$ be the relative entropy of the law of the first $n-b$ factors under $\U$ with respect to their law under $\Qlaw$. It is finite, and
+\begin{equation}\label{eq:kl}
+ \Ent+\log\frac{\Col(K_N)}{P_n}=\E_{\U}\log f_b(G_b)+\sum_{j>b}^n\E_{\U}\log\frac{Z(G_j)}{z_{2j}}.
+\end{equation}
+Moreover, for every $g\ge0$ depending on the first $n-b$ factors, $\E_{\U}\log g\le\Ent+\log\E_{\Qlaw}g$.
+
+\emph{Last block.} Under $\U$ the colours are exchangeable, so $G_b$ has the law of $G^{(1)}$ and of $G^{(2)}$. Proposition~\ref{prop:two} gives $2\E_{\U}\log f_b(G_b)=\E_{\U}\log\bigl(f_b(G^{(1)})f_b(G^{(2)})\bigr)\le\Ent+o(1)$.
+
+\emph{Other terms.} By exchangeability $G_j$ has under $\U$ the law of $\Fac_j$ with $\Fac$ uniform. By Proposition~\ref{prop:comp} the sum in \eqref{eq:kl} is at most $o(1)+\frac Cb\sum_{w\in\mathcal W}\E_{\U}X_w$.
+
+\emph{Short cycles.} We show $\E_{\U}X_w\le\Ent+O_w(1)$. Let $m$ be the length of $w$ and $s$ its number of letters. By exchangeability $\E_{\U}X_w=\E_{\U}Y$, where $Y$ counts the cycles with colour word $w$ when the letters name the first $s$ factors. Apply the variational inequality to $g=\e^Y$: it suffices that $\E_{\Qlaw}\e^Y=O(1)$. Under $\Qlaw$ these $s$ factors have a bounded density with respect to independent uniform $2$-factors (Remark~\ref{rem:uniformtuple}); so we may take them independent. A counted cycle meets at most $M=m^22^{m-1}$ counted cycles (choose a vertex of the first, its position in the second, and follow the colours). Hence $Y\ge M\sigma$ implies that there are $\sigma$ vertex-disjoint counted cycles. There are at most $N^{m\sigma}/\sigma!$ choices of $\sigma$ disjoint cycles, and their edges of one colour must lie in the corresponding factor. By Lemma~\ref{lem:allsizes}, $\PP(Y\ge M\sigma)\le6^{m\sigma}/\sigma!$. Therefore $\E\e^Y=O(1)$.
+
+\emph{Conclusion.} The three bounds give
+\[
+ \Ent+\log\frac{\Col(K_N)}{P_n}\le\frac\Ent2+O\Bigl(\frac\Ent b\Bigr)+o(1).
+\]
+With the lower bound this gives $\Ent=o(1)$, and then
+\begin{equation}\label{eq:pd}
+ \Col(K_N)\sim P_n .
+\end{equation}

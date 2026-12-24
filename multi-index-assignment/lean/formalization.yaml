@@ -1,0 +1,72 @@
+version: "v0.4"
+
+project:
+  name: "The minimum cost of a random multi-index assignment"
+  description: >-
+    Random axial assignment problem with k >= 3 indices: the n^k cells have independent exponential costs of mean one and
+    C is the least cost of an assignment. For every fixed k >= 3, with probability tending to one,
+    e^(k-2) + 1/4 <= n^(k-2) C <= e^(k-2) + 18, with constants independent of k. No hypothesis is assumed. The formal
+    statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60C05", "05C65", "90C27"]
+
+sources:
+  - title: "The minimum cost of a random multi-index assignment"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25601752"
+    type: "original-proof"
+    relationship: "other"
+    location: "multi-index-assignment/article/multi-index-assignment.pdf in this repository"
+    note: >-
+      Partly formalized: the two-sided estimate of Theorem 1 with the constants 1/4 and 18. The formal proof does not follow
+      every argument of the article.
+  - title: "Random multi-index matching problems"
+    authors: ["O. C. Martin", "M. Mezard", "O. Rivoire"]
+    id: "arXiv:cond-mat/0507180"
+    type: "paper"
+    relationship: "background"
+    note: "The problem, the first-moment bound and predictions of the cavity method. No result of this paper is assumed."
+  - title: "Thresholds versus fractional expectation-thresholds"
+    authors: ["Keith Frankston", "Jeff Kahn", "Bhargav Narayanan", "Jinyoung Park"]
+    id: "arXiv:1910.13433"
+    type: "paper"
+    relationship: "background"
+    note: "The fragmentation method. The formal proof is self-contained and does not assume a result of this paper."
+
+status:
+  scope: >-
+    Formalized: for every fixed k >= 3 and exponential costs, e^(k-2) + 1/4 <= n^(k-2) C <= e^(k-2) + 18 with probability
+    tending to one. Not formalized: the sharper lower bound l_k, the constants 10.3 and 9.7, the bounds on the expectation,
+    costs with another law (power laws t^s), the general proposition on schedules and the numerical values. The two sorry of Challenge.lean are the statements to be proved; their proofs are reached through
+    Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Research, article, Lean formalization and preparation of the Lean repository."
+  notes: >-
+    This work relies heavily on AI systems: the models Claude Opus 5.6 and Claude Sonnet 5.6 (Anthropic), used through Claude
+    Code. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states a part of the article: see the field status.scope. Several proofs differ from those of the
+    article: see README.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The statements were audited by a
+    separate AI agent. The work has not been reviewed by a human expert.

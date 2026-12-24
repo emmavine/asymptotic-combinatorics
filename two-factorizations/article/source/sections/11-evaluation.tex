@@ -1,0 +1,87 @@
+\section{Evaluation of the product}\label{sec:evaluation}
+
+\begin{lemma}\label{lem:dense}
+For $n/2\le j\le n$ put $p=j/n$ and $\kappa=(1-p)/p$. Uniformly,
+\begin{equation}\label{eq:dense}
+ \log z_{2j}=\log(\pmk p^N)+\frac{2\kappa+\kappa^2}{6N}+o(1/N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:densez} we have to compute $\E\Lambda_G$, where expectations are under $\mu_{2j}$. Note that $p\ge\frac12$. By Proposition~\ref{prop:OF}(1),(4), for a set $S$ of at least three edges $\E\prod_{e\in S}Y_e=O(N^{-2})$, and for a product of boundedly many factors $Y_e$ in which $u$ edges occur exactly once, $\E\prod Y=O(N^{-\lceil u/2\rceil})$ (for $p>\frac12$ use $p_*=1-p$, $r_*=d(1-p)$).
+
+\emph{Orders one and two.} Write $W_G(t)=\sum_kw_kt^k$, $w_k=\sum_{|S|=k}\PP(S\subset F)\prod_SY_e$. Then $w_1=\frac2{N-1}\sum_eY_e=0$. A path of two edges lies in $F$ with probability $\frac2{(N-1)(N-2)}$ and two disjoint edges with probability $\frac4{(N-1)(N-2)}$, while the sums of $Y_eY_f$ over paths and over disjoint pairs equal $-T/2$ and $T/4$, where $T=\sum_{x\ne y}Y_{xy}^2$. So $w_2=0$. Hence $[t^3]\log W_G=w_3$ and $[t^4]\log W_G=w_4$.
+
+\emph{A change of basis.} For a multigraph $Q$ let $I(Q)=\sum_\varphi\prod_{uv\in Q}Y_{\varphi(u)\varphi(v)}$, the sum over \emph{injective} maps. For each shape $\tau$ of graphs with three or four edges and maximum degree two, $\sum_{S\cong\tau}\prod_SY_e$ is a combination, with constant coefficients, of $I(Q)$ for multigraphs $Q$ of minimum degree at least two. To see this, remove injectivity from the shape by M\"obius inversion, return to injective sums, and then remove vertices of degree one by means of the vanishing of the row sums: if $x$ is a leaf with neighbour $u$, the sum over the image of $x$ is minus the sum over the edges $uz$ with $z$ another vertex of $Q$. The result is Table~\ref{tab:coef}, where $C_3,C_4$ are cycles, $D_3,D_4$ are edges of multiplicity three and four, $B_2$ is a triangle with one doubled edge, $P_{22}$ is a path with two doubled edges and $T_{22}$ consists of two disjoint doubled edges.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l c c c}
+\toprule
+shape $\tau$ & $2^{p_S}$ & $C_3$ & $D_3$\\
+\midrule
+$C_3$ & $1$ & $1/6$ & $0$\\
+$P_3$ & $2$ & $-1/2$ & $1/2$\\
+$P_2+K_2$ & $4$ & $1/2$ & $-1$\\
+$3K_2$ & $8$ & $-1/6$ & $1/3$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{l c c c c c c c}
+\toprule
+shape $\tau$ & $2^{p_S}$ & $p_1+2p_2$ & $C_4$ & $B_2$ & $D_4$ & $P_{22}$ & $T_{22}$\\
+\midrule
+$C_4$ & $1$ & $0$ & $1/8$ & $0$ & $0$ & $0$ & $0$\\
+$C_3+K_2$ & $2$ & $1$ & $0$ & $1/2$ & $0$ & $0$ & $0$\\
+$P_4$ & $2$ & $2$ & $-1/2$ & $3/2$ & $0$ & $1/2$ & $0$\\
+$P_3+K_2$ & $4$ & $3$ & $1/2$ & $-7/2$ & $1/2$ & $-1$ & $0$\\
+$2P_2$ & $4$ & $4$ & $1/4$ & $-3/2$ & $1/8$ & $-5/8$ & $1/8$\\
+$P_2+2K_2$ & $8$ & $4$ & $-1/2$ & $4$ & $-3/4$ & $3/2$ & $-1/8$\\
+$4K_2$ & $16$ & $4$ & $1/8$ & $-1$ & $3/16$ & $-3/8$ & $1/32$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{$\sum_{S\cong\tau}\prod_{e\in S}Y_e$ as a combination of the injective sums $I(Q)$. Here $K_2$ is a single edge and $P_i$ a path with $i$ edges.}\label{tab:coef}
+\end{table}
+
+By Lemma~\ref{lem:qN}, a set $S$ of shape $\tau$ with $k$ edges has $\PP(S\subset F)=2^{p_S}N^{-k}\bigl(1+\frac{k^2+p_1+2p_2}{2N}+O(N^{-2})\bigr)$.
+
+\emph{The sizes of the sums.} The row sums of $Y^{\circ2}=(Y_{xy}^2)$ are all equal to $d\kappa$, and those of $(Y^3_{xy})$ to $d\kappa(\kappa-1)$. So $T=Nd\kappa$, $I(D_3)=Nd\kappa(\kappa-1)$, $I(D_4)=O(N^2)$, $I(P_{22})=N(d\kappa)^2-I(D_4)=N^3\kappa^2+O(N^2)$ and $I(T_{22})=T^2-4I(P_{22})-2I(D_4)=O(N^4)$. Moreover $\E I(C_3)=O(N)$ and $\E I(C_4)=O(N^2)$, as products over distinct edges. Finally $Y_e^2=\frac{1-2p}pY_e+\kappa$, so that $I(B_2)$ is $\frac{1-2p}pI(C_3)$ plus $\kappa$ times the sum of $Y_{yz}Y_{zx}$ over distinct $x,y,z$, which equals $-T$; hence $\E I(B_2)=O(N^2)$.
+
+\emph{Order three.} Only $D_3$ contributes at order $1/N$, with total coefficient $\sum_\tau2^{p_S}c_{\tau,D_3}=1-4+\frac83=-\frac13$. Hence $\E w_3=-\frac{\kappa(\kappa-1)}{3N}+O(N^{-2})$.
+
+\emph{Order four.} The terms $C_4$, $B_2$, $D_4$ are $O(N^{-2})$. For $T_{22}$, only the last three shapes occur; they have the same $p_1+2p_2$, and $\sum2^{p_S}c_{\tau,T_{22}}=\frac12-1+\frac12=0$, so this term is $O(N^{-2})$. For $P_{22}$, $\sum_\tau2^{p_S}c_{\tau,P_{22}}=1-4-\frac52+12-6=\frac12$. Hence $\E w_4=\frac{\kappa^2}{2N}+O(N^{-2})$.
+
+\emph{Orders at least five.} By Lemma~\ref{lem:templates}, and after splitting $\homm(F,B)$ according to the coincidences of the vertices (which does not increase the number of components), it suffices to bound $N^{1-\chi}N^{-k}\E I(Q)$, where $Q$ has $k\ge5$ edges, $v$ vertices, $\chi$ components, no loop and minimum degree at least two. Each component has $v_c\le k_c$, with equality only for a cycle, and $I(Q)=O(N^v)$; let $u$ be the number of edges of $Q$ of multiplicity one, so that $\E I(Q)=O(N^{v-\lceil u/2\rceil})$. The exponent of $N$ is $(v-k)+1-\chi-\lceil u/2\rceil$. This is at most $-2$ if $\chi\ge3$; if $\chi=2$ and some component is not a cycle, or is a cycle of length at least three (then $u\ge3$); and also if $\chi=2$ and both components are doubled edges, which is impossible for $k\ge5$. Let $\chi=1$. A cycle has $u=k\ge5$. Otherwise $v\le k-1$; if $u=0$ then $Q$ has at most $k/2$ distinct edges, so $v\le\lfloor k/2\rfloor+1\le k-2$; if $u\ge1$ there is one factor $1/N$ from $u$ and one from $v-k$. So all these terms are $O(N^{-2})$.
+
+Adding, $\E\Lambda_G=-\frac{\kappa(\kappa-1)}{3N}+\frac{\kappa^2}{2N}+o(1/N)=\frac{2\kappa+\kappa^2}{6N}+o(1/N)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:pd} it suffices to evaluate $P_n$. From \eqref{eq:inc},
+\[
+ P_n=\frac1{\Nr_n}\prod_{l=n/2+1}^nz_{2l}^2\quad(n\text{ even}),\qquad P_n=\frac{z_{n+1}}{\Nr_{n-1}}\prod_{l=(n+3)/2}^nz_{2l}^2\quad(n\text{ odd}).
+\]
+In both cases $n$ factors $\pmk$ appear. By \eqref{eq:dense}, the corrections add up to a Riemann sum with limit
+\[
+ \frac16\int_{1/2}^1\Bigl(2\frac{1-p}p+\Bigl(\frac{1-p}p\Bigr)^2\Bigr)\dif p=\frac1{12},
+\]
+and the errors add up to $o(1)$. The dense case of the enumeration of regular graphs, due to McKay and Wormald \cite{MWdense} (see also Liebenau and Wormald \cite{LW}), gives for even $r\in\{n,n-1\}$, with $\lambda=r/d$,
+\[
+ \Nr_r\sim\sqrt2\,\e^{1/4}\bigl(\lambda^\lambda(1-\lambda)^{1-\lambda}\bigr)^{nN}\binom dr^{N}.
+\]
+Replace each $z_{2l}$ by $\pmk(l/n)^N$. For $n$ even the result is $\pmk^n(\sqrt2\,\e^{1/4})^{-1}R_n^N(n!/n^n)^N$, where
+\[
+ R_n=\frac{2^n\,n!^3}{(n/2)!^2\,(2n)!}=\sqrt2\Bigl(1-\frac1{8n}+O(n^{-2})\Bigr)
+\]
+by Stirling's formula. For $n$ odd, using $n(\lambda\log\lambda+(1-\lambda)\log(1-\lambda))=-n\log2+\frac1{2n}+O(n^{-3})$ and $\binom{2n}{n-1}=\binom{2n}n\frac n{n+1}$, the same form is obtained with
+\[
+ R_n=\frac{n+1}2\cdot\frac{n!^3\,2^n}{((n+1)/2)!^2\,(2n)!}\Bigl(1+\frac1n\Bigr)\e^{-1/(2n)}\bigl(1+O(n^{-2})\bigr)=\sqrt2\Bigl(1-\frac1{8n}+O(n^{-2})\Bigr).
+\]
+So in both cases $R_n^N\sim2^{n+1/2}\e^{-1/4}$, and the product is asymptotic to $2^n\e^{-1/2}\pmk^n(n!/n^n)^N$. With the factor $\e^{1/12}$ from the corrections,
+\[
+ P_n\sim\e^{-5/12}\,(2\pmk)^n\Bigl(\frac{n!}{n^n}\Bigr)^N,
+\]
+which with \eqref{eq:pd} is the first form of \eqref{eq:main}. By \eqref{eq:pmk}, $2\pmk=2\,(2n)!\,\e^{-3/4}\sqrt{N/\pi}\,(1-\frac5{8N}+O(N^{-2}))$; raising to the power $n$ gives the second form, as $-\frac5{12}-\frac5{16}=-\frac{35}{48}$.
+\end{proof}

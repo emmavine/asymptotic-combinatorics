@@ -1,0 +1,50 @@
+\section{Introduction}
+
+\subsection{The problem and the result}
+A \emph{$2$-factor} of a graph is a spanning subgraph in which every vertex has degree two, that is, a collection of disjoint cycles covering all vertices. The complete graph on $N=2n+1$ vertices can be partitioned into $n$ $2$-factors, and we ask in how many ways. The vertices are labelled and the factors are numbered $1,\dots,n$; we write $\Col(K_N)$ for the number of such \emph{ordered $2$-factorizations}. The number of factorizations without an order on the factors is $\Col(K_N)/n!$. Let $\pmk=\pmk(N)$ be the number of $2$-factors of $K_N$.
+
+\begin{maintheorem}\label{thm:main}
+As $n\to\infty$, with $N=2n+1$,
+\begin{equation}\label{eq:main}
+ \Col(K_N)\sim\e^{-5/12}\,(2\pmk)^{n}\Bigl(\frac{n!}{n^n}\Bigr)^{N}
+ \sim\e^{-35/48}\,2^{n}\Bigl(\frac{N}{\pi}\Bigr)^{n/2}\e^{-3n/4}\,\bigl((2n)!\bigr)^{n}\Bigl(\frac{n!}{n^n}\Bigr)^{N}.
+\end{equation}
+\end{maintheorem}
+
+The statement is asymptotic; no rate of convergence and no explicit range of $n$ is claimed.
+
+\subsection{Small cases}
+Table~\ref{tab:values} gives the exact numbers up to $K_{11}$, obtained by computer enumeration, and compares them with the two expressions in \eqref{eq:main}. The table checks conventions and constants; it is not evidence for the rate of convergence.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r r r c c}
+\toprule
+$N$ & $\pmk$ & $\Col(K_N)$ & $\Col/\text{first}$ & $\Col/\text{second}$\\
+\midrule
+3 & 1 & 1 & 0.7584 & 1.1229\\
+5 & 12 & 12 & 1.0113 & 0.9731\\
+7 & 465 & 13950 & 0.9830 & 1.0325\\
+9 & 30016 & 4714536960 & 0.9843 & 1.0113\\
+11 & 3026655 & 1418392210929750000 & 0.9889 & 1.0112\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact numbers of ordered $2$-factorizations of $K_N$, and their quotients by the first expression (with the exact value of $\pmk$) and by the second expression in \eqref{eq:main}.}\label{tab:values}
+\end{table}
+
+Franek and Rosa \cite{FrRo} classified the $2$-factorizations of $K_9$. The orders of the automorphism groups listed there give $198\,253\,440$ factorizations without an order on the factors, whereas Table~\ref{tab:values} gives $\Col(K_9)/4!=196\,439\,040$; the difference is $5\cdot9!$. Our value was confirmed by independent computer counts, and we do not know the reason for the discrepancy.
+
+\subsection{Earlier work}
+Lee \cite[Corollary~1.2]{Lee} proved that every $2r$-regular graph on $N$ vertices has $\bigl((1+o_r(1))\,2r/\e^{2}\bigr)^{rN}$ ordered $2$-factorizations. With $r=n$ this gives the leading exponential order of $\Col(K_N)$. Theorem~\ref{thm:main} determines the number up to a factor $1+o(1)$. To our knowledge no such equivalent had been proved; this statement rests on a search of arXiv and of the works citing the main references, which cannot be exhaustive.
+
+A Hamiltonian decomposition is a $2$-factorization in which every factor is a single cycle. Glebov, Luria and Sudakov \cite{GLS} showed that $K_N$ has $N^{(1+o(1))N^2/2}$ Hamiltonian decompositions; this determines the logarithm of their number to first order. For oriented graphs see Ferber, Long and Sudakov \cite{FLS}. Ferber, Haenni and Jain \cite{FHJ} studied the probability that several random Hamilton cycles are edge-disjoint, a question parallel to Lemma~\ref{lem:smallcounts} below.
+
+A neighbouring work, independent of this one, is a draft of Lyu \cite{Lyu} dated 22 December 2026 and not peer reviewed. It states that for every sequence of degrees $d\ge3$ with $md$ even, a random $d$-regular graph on $m$ vertices has with high probability a Hamiltonian decomposition (together with a perfect matching when $d$ is odd); its new argument compares the degrees $d$ and $d-2$ by removing a Hamilton cycle and bounds the variance of the number of Hamilton cycles. It concerns existence in random graphs, and we found in it no count of factorizations of $K_N$.
+
+Hasheminezhad and McKay \cite{HM} studied partitions of $K_N$ into regular factors of prescribed degrees and conjectured an asymptotic formula when the number of factors is small compared with $N$; here there are $n$ factors, outside that range. Their work also gives the number of families of a few disjoint factors of small degree. For a random regular graph of \emph{fixed} degree, the number of $2$-factors was studied by Robalewska \cite{Rob} and the number of $k$-factors by Adler and Haber \cite{AH1}; the latter authors also study the number of cycles in a random $2$-factor of such a graph \cite{AH2}. Cumulant expansions for counting factors are developed by Isaev and McKay \cite{IM}.
+
+The bipartite analogue of the problem is the enumeration of Latin squares, for which proofs of an asymptotic formula were announced in December 2026 by Mineev \cite{Mineev} and by Mira \cite{Mira}.
+
+\subsection{Relation with the article on one-factorizations}
+The method is that of our article \cite{OF} on one-factorizations of $K_{2n}$, whose overall plan for the upper bound follows ideas of Mira \cite{Mira}. Several statements of \cite{OF} concern random regular graphs and are used here directly; they are listed in Section~\ref{ss:borrowed}. The new ingredients are those which come from replacing a perfect matching by a $2$-factor: a Gaussian representation with two fields for the number of $2$-factors, the form of the Taylor coefficients of the corresponding polynomial, a second moment with loops and double edges, and the evaluation of the constant.

@@ -1,0 +1,45 @@
+\section{The lower bound}\label{sec:lower}
+
+Put $x_e=n^{k-1}\xi_e$. Then $x_e$ has density $n^{1-k}\exp(-n^{1-k}x)$ on $[0,\infty)$, and $n^{k-2}C_{n,k}\le c$ means that $\sum_{e\in M}x_e\le cn$ for some $M\in\M$.
+
+\begin{proposition}\label{prop:lower}
+Let $k\ge2$ and $c<\ell_k$. Then $\PP(n^{k-2}C_{n,k}\le c)\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $f\ge0$ be a bounded function on $[0,\infty)$ with $f$ and $f^2$ integrable, let $\eps>0$, and let $\mathcal T$ be the event $\sum_{e\in E}f(x_e)\le n\bigl(\int_0^\infty f+\eps\bigr)$. The mean of the sum is at most $n\int f$ and its variance at most $n\int f^2$, because the density of $x_e$ is at most $n^{1-k}$; by Chebyshev's inequality $\PP(\mathcal T)\to1$.
+
+On $\mathcal T$ we have $1\le\exp\bigl(n\int f+n\eps-\sum_ef(x_e)\bigr)$. For fixed $M\in\M$ and $\beta>0$, using also $\ind\{\sum_Mx_e\le cn\}\le\exp(\beta cn-\beta\sum_Mx_e)$ and independence,
+\[
+\PP\Bigl(\mathcal T,\ \sum_{e\in M}x_e\le cn\Bigr)\le\e^{n(\int f+\eps)+\beta cn}\prod_{e\notin M}\E\,\e^{-f(x_e)}\prod_{e\in M}\E\,\e^{-f(x_e)-\beta x_e}.
+\]
+By dominated convergence $\E(1-\e^{-f(x_e)})=(1+o(1))\,n^{1-k}\int(1-\e^{-f})$, so the first product, which has $n^k-n$ factors, is at most $\exp(-n\int(1-\e^{-f})+o(n))$. Each factor of the second product is at most $n^{1-k}D$, where $D=\int_0^\infty\e^{-\beta x-f(x)}\dif x$. Since $|\M|=(n!)^{k-1}=(n/\e)^{(k-1)n}\e^{o(n)}$, the powers of $n$ cancel and
+\[
+\E\Bigl[\ind_{\mathcal T}\,\#\Bigl\{M:\sum_Mx_e\le cn\Bigr\}\Bigr]\le\e^{n(F+\eps)+o(n)},
+\quad F=\beta c-(k-1)+\int_0^\infty\bigl(f-1+\e^{-f}\bigr)+\log D.
+\]
+
+Now choose $f(x)=\log\bigl(1+(\e^\beta-1)\e^{-\beta x}\bigr)$ and set $D_0=1/(\e^\beta-1)$. Then $\e^{-f(x)}=D_0/(D_0+\e^{-\beta x})$, hence
+\[
+\int_0^\infty(1-\e^{-f})=\int_0^\infty\frac{\e^{-\beta x}}{D_0+\e^{-\beta x}}\dif x=\frac1\beta\log\frac{D_0+1}{D_0}=1,
+\]
+and $D=D_0\int_0^\infty(1-\e^{-f})=D_0$. The substitutions $u=(\e^\beta-1)\e^{-\beta x}$ and $u=\e^t-1$ give
+\[
+\int_0^\infty f=\frac1\beta\int_0^{\e^\beta-1}\frac{\log(1+u)}{u}\dif u=\frac1\beta\int_0^\beta\frac{t}{1-\e^{-t}}\dif t .
+\]
+Since $a'(t)=(1-\e^{-t})^{-1}-t^{-1}$, the last integrand is $1+ta'(t)$, and an integration by parts gives $\int f=1+a(\beta)-\frac1\beta\int_0^\beta a$. Finally $\log D=-\log\beta-a(\beta)$. Adding up,
+\[
+F=\beta c-(k-1)-\log\beta-\frac1\beta\int_0^\beta a(t)\dif t .
+\]
+As $c<\ell_k$, some $\beta$ gives $F<0$. Take $\eps<-F$. Then the expectation above tends to zero, and $\PP(\mathcal T)\to1$.
+\end{proof}
+
+\begin{lemma}\label{lem:quarter}
+$\ell_k>\e^{k-2}+\frac14$.
+\end{lemma}
+
+\begin{proof}
+For $t>0$ we have $\frac{\e^t-1}{t}=\e^{t/2}\,\frac{\sinh(t/2)}{t/2}>\e^{t/2}$, so $a(t)>t/2$ and $\frac1\beta\int_0^\beta a>\beta/4$. Taking $\beta=\e^{-(k-2)}$ in \eqref{eq:ell} gives $\ell_k>\beta^{-1}\bigl[k-1-(k-2)+\beta/4\bigr]=\e^{k-2}+\frac14$.
+\end{proof}
+
+The formal proof of Section~\ref{sec:formal} uses instead $f(x)=\beta\e^{-\beta x}$, which leads to series estimates and to the constant $\frac14$ only; the choice made here gives the whole of $\ell_k$ in closed form. With $f=0$ the computation above is the plain first moment, which gives $\e^{k-2}$. Proposition~\ref{prop:lower} and Lemma~\ref{lem:quarter} give the lower bounds of Theorem~\ref{thm:main}.

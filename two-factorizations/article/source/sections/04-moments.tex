@@ -1,0 +1,55 @@
+\section{Random regular graphs: statements from the earlier article}\label{sec:moments}
+
+For an edge $e$ of $K_N$ and a graph $G$ of law $\mu_r$ let $A_e=\ind_{\{e\in G\}}$, $p=r/d$ and $a_e=A_e-p$; for a set $H$ of edges let $a_H=\prod_{e\in H}a_e$. Put $p_*=\min(p,1-p)$, $r_*=\min(r,d-r)$, and let $A$ be the adjacency matrix of $G$, $\mathbf J$ the all-ones matrix and $V=A-p(\mathbf J-I)$. For a graph $F$ let $\inj(F,G)$ be the number of injective maps $\varphi$ from $V(F)$ to $[N]$ with $\varphi F\subset G$.
+
+\begin{proposition}\label{prop:OF}
+Let $N$ be any integer and $1\le r\le d-1$ with $Nr$ even. Constants depend only on the fixed graphs and integers named.
+\begin{enumerate}
+\item \OF{Proposition~5.1}: for a set $H$ of at most $k$ edges, $|\E_ra_H|\le Cp_*^{|H|}r_*^{-\lceil|H|/2\rceil}$.
+\item \OF{Lemma~5.2}: if $F$ is a set of at most $N/16$ edges, then $\mu_r(F\subset G)\le(8p)^{|F|}$.
+\item \OF{Lemma~5.3}: $\mu_r(\|V\|_{\op}>\tau)\le2\cdot9^NN^{N+2}\e^{-\tau^2/4}$ for $\tau>0$.
+\item \OF{Lemma~5.6}: the expectation of a product of a bounded number of factors $a_e$ in which $m$ distinct edges occur, $u$ of them exactly once, is at most $Cp_*^mr_*^{-\lceil u/2\rceil}$ in absolute value.
+\item \OF{Lemma~6.1}: if $F$ has $e$ edges and $\iota$ pairs of adjacent edges, then $\mu_r(F\subset G)=p^e\{1-\iota(\frac1r-\frac1d)+O(r^{-2})\}$.
+\item \OF{Proposition~8.1}: if $F$ has $v$ vertices, $e$ edges, $\chi$ components, $v+1\le e+\chi$, and $|c|\le C_0N^{1-\chi}r^{-e}$, then $\Var_{\mu_r}(c\,\inj(F,G))\le Cr^{-3}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For even $N$ these are the statements of \cite{OF} indicated, with $j=r$. Let $N$ be odd, so that $r$ is even (as $Nr$ is) and $1\le r\le d-1$. In \cite{OF} evenness of $N$ is a standing convention (there $N=2n$), and we go through the proofs of the six statements, and of the auxiliary Lemmas~5.4, 5.5 and~8.2 of \cite{OF}, with this convention removed. Two facts are used throughout. First, $p=r/d$ with $d=N-1$, so $p/r=1/d$ and $1/(pN)\le1/r$. Second, the complement of an $r$-regular graph is $(d-r)$-regular and $N(d-r)$ is even; hence complementation maps $\mu_r$ to $\mu_{d-r}$, and changes $a_e$ into $-a_e$; this reduces items (1) and (4) to $p\le\frac12$, while the other items are treated for all $p$. The one new case is $p=\frac12$, that is $r=d/2$, which cannot occur for even $N$.
+
+\emph{Item (2)} (\OF{Lemma~5.2}). For $r\le N/8$ one exchanges the edges $uv,ab$ for $ua,vb$. The number of admissible oriented edges $ab$ is at least $Nr-2r(|U|+r)$, where $U$ is the set of at most $N/8$ vertices to be avoided, and each new graph arises at most $r^2$ times. Neither count involves parity, and $2r/N\le2p$. For $r>N/8$ the bound exceeds $1$. It follows as there that $\E|a_F|\le(9p)^{|F|}$.
+
+\emph{Item (3)} (\OF{Lemma~5.3}). Under independent edges of probability $p$, the expected number of edges is $p\binom N2=Nr/2$. This is an integer, hence the mode, and it has probability at least $N^{-2}$. The comparison of degree sequences with the constant one moves one unit of degree at a time between two vertices and uses only that the constant sequence $(r,\dots,r)$ has the right sum. The rest is a net of $9^N$ points and Hoeffding's inequality.
+
+\emph{Item (1)} (\OF{Proposition~5.1}). Here $p\le\frac12$; in \cite{OF} this reads $r\le n-1$, and we let $r\le d/2$ instead. The induction uses the following.
+\begin{itemize}
+\item The exchange of $\{uv,ab\}$ and $\{ua,vb\}$ is a bijection between $r$-regular graphs, and the resulting identity between moments involves only $p$ and $q=1-p$.
+\item The row sums of $V$ vanish. This gives the two relations which express $\E[fa_{xa}]$ and $\E[fa_{ac}]$, for $a,c\notin V_0$, through edges inside $V_0$, for every $N$.
+\item In \OF{Lemma~5.4} one needs $1/(N-|V_0|-1)\le2/(N-1)=2p/r$, true for $|V_0|\le N/4$.
+\item In \OF{Lemma~5.5} and in the conclusion one needs $pq\ge p/2$, $pq\le p$ and $2p\le1$. All three hold at $p=\frac12$.
+\item The last step uses $p,1/r\ge1/N$, a splitting of the vertices into a bounded number of equal sets, items (2) and (3), and the identity $a_e^2=(q-p)a_e+pq$.
+\end{itemize}
+
+\emph{Item (4)} (\OF{Lemma~5.6}). This is the identity $a_e^2=(q-p)a_e+pq$, which for $p\le\frac12$ gives $a_e^k=c_ka_e+c_k'$ with $|c_k|\le1$ and $|c_k'|\le p$, followed by item (1).
+
+\emph{Item (5)} (\OF{Lemma~6.1}). The row sums give $\E[a_fa_g]=-pq/(N-2)$ for two adjacent edges; since the number of edges is the constant $p\binom N2$, one has $(\sum_fa_f)^2=0$, and hence $\E[a_fa_g]=2pq/((N-2)(N-3))$ for two disjoint edges. Sets of three or more edges are bounded by item (1), separately for $p\le\frac12$ and $p>\frac12$. No parity enters.
+
+\emph{Item (6)} (\OF{Proposition~8.1}). One writes $\inj(F,G)$ through centred sums and applies \OF{Lemma~8.2}, an induction on the number of vertices of the pattern. A leaf is removed because the row of its neighbour in $V$ has sum zero, and a repeated edge is reduced by $a_e^2=(q-p)a_e+pq$; a pattern without leaves is treated by expanding the square and using item (4), with $1/p\le N/r$ and, for $p>\frac12$, $(1-p)/(d-r)=p/r$. The final exponent count uses $p/r=1/d$ and $v+1\le e+\chi$. None of these uses the parity of $N$.
+\end{proof}
+
+\subsection{The norm bound}
+For a $2j$-regular graph $H$ with adjacency matrix $A_H$ let $Y_H$ be the matrix with zero diagonal and $(Y_H)_{xy}=(A_H)_{xy}/p-1$ for $x\ne y$, where $p=j/n$, and put $B_H=Y_H/N$. The row sums of $Y_H$ vanish, $\|B_H\|_{\op}=\|V\|_{\op}/(pN)$ and $pN\ge 2j$.
+
+Fix an ordered $2$-factorization $\Fac$ of $K_N$ and let $\Fac_j$ be the union of a uniformly random set of $j$ of its $n$ colours, a random $2j$-regular graph.
+
+\begin{lemma}\label{lem:norm}
+Let $c>0$ and $K$ be fixed. Uniformly for $b/2\le j\le n$,
+\[
+ \mu_{2j}\bigl(\|B_G\|_{\op}>cj^{-1/3}\bigr)=O(N^{-K}),
+\]
+and the same bound holds for $\Fac_j$ in place of $G$, uniformly in $\Fac$.
+\end{lemma}
+\begin{proof}
+For $j=n$ we have $B=0$. For $\mu_{2j}$ this is \OF{Lemma~6.2}, which rests on Proposition~\ref{prop:OF}(4) and, besides, only on the facts that a closed walk has at most one more vertex than it has distinct edges and that $Np\le4j$ here; the degree is $2j$, and the parity of $N$ plays no role.
+
+For $\Fac_j$, let $\Pi_c$ be the adjacency matrix of colour $c$; then $\sum_c\Pi_c=\mathbf J-I$ and $\|\Pi_c\|_{\op}=2$. Choose the colours independently with probability $p=j/n$, with indicators $\xi_c$, and let $V'=\sum_c(\xi_c-p)\Pi_c$. In the expansion of $\E\tr V'^{2k}$ a word of colours contributes only if each of its letters occurs at least twice, and then at most $N2^{2k}p^{\sigma}$, where $\sigma\le k$ is the number of distinct letters. There are at most $C_kn^\sigma$ such words. Hence $\E\tr V'^{2k}\le C_k'Nj^k$. Conditioning on exactly $j$ colours costs a factor at most $n+1$, since $j=pn$ is the mode of the binomial law, and on this event $V'=V$. As $\|B\|_{\op}>cj^{-1/3}$ implies $\|V\|_{\op}>2cj^{2/3}$, Markov's inequality gives the bound $O(N^2j^{-k/3})$, and $k$ is arbitrary.
+\end{proof}

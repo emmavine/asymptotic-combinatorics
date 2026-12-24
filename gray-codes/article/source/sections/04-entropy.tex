@@ -12,6 +12,8 @@ Let $W$ be a doubly stochastic matrix of order $V$ with largest entry $\delta\le
 Moreover, there is such a random permutation with $\PP(\pi(i)=j)=W_{ij}$ for all $i,j$ and $\HH(\pi)+\E\sum_i\log W_{i,\pi(i)}\ge-V$.
 \end{lemma}
 
+For uniform weights, that is, when all nonzero entries of $W$ are equal, \eqref{eq:entropy} is, up to the constants, a result of Christoph et al.~\cite[Proposition~3.4]{CDGHMM25}. The proof below rests on the same idea as theirs: reveal the images in a random order, and compare the loss of entropy with the number of cycles that close. What we need here is the version with weights.
+
 \begin{proof}
 \emph{The inequality.} Reveal the images $\pi(i)$ one row at a time, in a random order given by independent uniform times in $[0,1]$. The part of $\pi$ already revealed is a union of disjoint cycles and paths. Hence, when row $i$ is revealed, at most one of the images still available would close a cycle. Give each available image $j$ the weight $W_{ij}$, doubled if it closes a cycle. By the nonnegativity of relative entropy, the entropy of the next choice plus the mean logarithm of its weight is at most the mean logarithm of the sum of the weights. This sum is at most the available mass of row $i$ plus $\delta$. Conditionally on $\pi$ and on the time $t$ of row $i$, the image $\pi(i)$ is available, and any other $j$ is available with probability $1-t$. So the expected available mass is
 \[

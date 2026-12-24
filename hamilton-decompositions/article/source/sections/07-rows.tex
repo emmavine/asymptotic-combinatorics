@@ -1,0 +1,64 @@
+\section{One line: acyclicity and Hamiltonicity}\label{sec:rows}
+
+Fix a typical profile and $3\le k\le 2b$.
+
+\subsection{Cells without cycle}
+\begin{lemma}\label{lem:acyc}
+Let a cell have $2h$ vertices of degree one and $n_2$ vertices of degree two. Then
+\begin{equation}\label{eq:acyc}
+ \PP(\mathcal A_c)=\prod_{t=0}^{n_2-1}\frac{2h+2t}{2h+2t+1}.
+\end{equation}
+Conditionally on $\mathcal A_c$, the matching of the $2h$ half-edges at vertices of degree one, obtained by contracting the paths, is uniform.
+\end{lemma}
+\begin{proof}
+An acyclic matching consists of $h$ paths pairing the $2h$ half-edges of degree one, in one of $(2h-1)!!$ ways, into which the vertices of degree two are inserted one after another, each in one of two orientations into one of the edges present: $2h+2t$ choices for the $(t+1)$-st one (there are then $h+t$ edges). The total number of matchings is $(2h+2n_2-1)!!$. The number of insertions does not depend on the initial matching.
+\end{proof}
+
+For a typical profile, $h=(M_c-2n_2)/2=\frac{N(2k-2)}{k(2k-1)}(1+O(N^{-1/10}))$ and $n_2/h=\frac1{2k-2}(1+O(N^{-1/10}))$, so \eqref{eq:acyc} is $(h/(h+n_2))^{1/2}(1+O(1/h))=\sqrt{\frac{2k-2}{2k-1}}\,(1+O(N^{-1/10}))$. Taking the product over the $k^2$ independent cells gives the first claim of~(1).
+
+\subsection{Eulerian circuits}
+Let $D$ be a finite directed multigraph (loops allowed) in which every vertex $v$ has in-degree and out-degree $d_v\ge1$. Its Laplacian $\mathsf L(D)$ has $(u,u)$ entry $d_u$ minus the number of loops at $u$, and $(u,w)$ entry minus the number of arcs from $u$ to $w$. Its row and column sums vanish, so all its principal cofactors are equal; call this number $\Delta(D)$. A \emph{circuit} of $D$ is a cyclic permutation $\sigma$ of the set of arcs such that $\sigma a$ starts where $a$ ends. The following is the classical BEST formula; we include a short proof.
+
+\begin{lemma}\label{lem:best}
+The number of circuits of $D$ is $\Delta(D)\prod_v(d_v-1)!$.
+\end{lemma}
+\begin{proof}
+Induction on the number of arcs. If $D$ has one vertex, there are $(d_v-1)!$ circuits and $\Delta=1$. If there are several vertices and only loops, both sides vanish. Otherwise let $a$ be an arc from $x$ to $y\ne x$. In a circuit, $\sigma a$ is an arc $e\ne a$ starting at $y$; replacing $a$ and $e$ by one arc from $x$ to the end of $e$ gives a digraph $D_e$ with balanced degrees, and the circuits with $\sigma a=e$ are in bijection with the circuits of $D_e$. Compute all cofactors by deleting the row and column of $x$. Then $\mathsf L(D_e)$ differs from $\mathsf L(D)$ only in the row of $y$, from which the row contribution $\mathbf e_y-\mathbf e_{{\rm end}(e)}$ of $e$ is removed. If $d_y\ge2$, the degree of $y$ in $D_e$ is $d_y-1$, and by linearity of the determinant in the row of $y$, $\sum_e\Delta(D_e)=(d_y-1)\Delta(D)$, because the row of $y$ in $\mathsf L(D)$ is the sum of these $d_y$ contributions. So the number of circuits is $\sum_e\Delta(D_e)\prod_v(d_v-1)!/(d_y-1)$, as required. If $d_y=1$, then $e$ is unique, $y$ disappears in $D_e$, and since $a$ is the only arc into $y$ and $x$ has been deleted, the column of $y$ in the cofactor of $D$ has a single nonzero entry, equal to $1$, on the diagonal; hence $\Delta(D)=\Delta(D_e)$.
+\end{proof}
+
+\subsection{The probability that a line is a Hamilton cycle}
+By symmetry take a row; let $G_1,\dots,G_k$ be its cells and write $\mathcal H$, $\mathcal A_{\rm line}$ for the events of Section~\ref{sec:block}. A vertex has in this row either both half-edges in one cell, or one half-edge in each of two cells $j,j'$; let $m_{jj'}$ be the number of vertices of the second kind, so that by \eqref{eq:typical} $m_{jj'}=m(1+O(N^{-1/10}))$ with $m=\frac{4N}{k(2k-1)}$. Let $H$ be the multigraph on $[k]$ with $m_{jj'}$ edges between $j$ and $j'$, let $2k_j=\sum_{j'}m_{jj'}$ and $N'=\sum_jk_j$, the number of edges of $H$. We have $\mathcal H\subset\mathcal A_{\rm line}$. Conditionally on $\mathcal A_{\rm line}$, by Lemma~\ref{lem:acyc} the contracted matchings $\widehat G_j$ of the $2k_j$ half-edges are independent and uniform, and $\mathcal H$ is the event that together with the vertices of the second kind they form a single cycle.
+
+Such a configuration, traversed in one of its two directions, orients every edge of $H$ so that in-degree and out-degree at $j$ are both $k_j$ (call the orientation $o$ \emph{balanced}), and then $\widehat G_j$ is a bijection from the arcs entering $j$ to the arcs leaving $j$: together they form a circuit of $D=H_o$. This correspondence between (configuration, direction) and (balanced orientation, circuit) is bijective. Hence by Lemma~\ref{lem:best}
+\begin{equation}\label{eq:lineexact}
+ \PP(\mathcal H\mid\mathcal A_{\rm line})=\frac12\Bigl(\prod_{j=1}^k\frac{(k_j-1)!}{(2k_j-1)!!}\Bigr)2^{N'}I,\qquad I=\E_o\bigl[\Delta(H_o)\ind_{\{o\text{ balanced}\}}\bigr],
+\end{equation}
+where $o$ is a uniform orientation of the edges of $H$. Here $(k_j-1)!/(2k_j-1)!!=\sqrt{\pi/k_j}\,2^{-k_j}(1+O(1/k_j))$ and $\sum_jk_j=N'$.
+
+\emph{Fourier inversion.} Put $\theta_k=0$ and $\phi_e=(\theta_u-\theta_v)/2$ for an edge $e=uv$ of $H$ with a reference direction $u\to v$, and $\epsilon_e=\pm1$ according to whether $o$ agrees with it. Then
+\[
+ I=\frac1{(2\pi)^{k-1}}\int_{[-\pi,\pi]^{k-1}}\E_o\Bigl[\Delta(H_o)\prod_e\e^{\mathrm i\epsilon_e\phi_e}\Bigr]\dif\theta .
+\]
+We compute $\Delta$ by deleting the row and column $k$. Write $\mathsf L^{(k)}(H_o)=U^{\T}V$, where $U$ and $V$ have one row for each edge $e$, namely $\mathbf e_t$ and $\mathbf e_t-\mathbf e_h$ for the tail $t$ and head $h$ of $e$ in $o$ (coordinate $k$ omitted). By the Cauchy--Binet formula,
+\begin{equation}\label{eq:CB}
+ \Delta(H_o)=\sum_{|T|=k-1}\det U_T\det V_T,
+\end{equation}
+over sets $T$ of edges; each term depends only on the orientations of the edges of $T$, both determinants lie in $\{0,\pm1\}$, and $|\det V_T|$ does not depend on $o$.
+
+\emph{The tail.} By \eqref{eq:CB} and independence, the integrand has modulus at most $\sum_T\prod_{e\notin T}|\cos\phi_e|$, over at most $N^{k}$ sets $T$. For the edges between $j<k$ and $k$ we have $\phi_e=\pm\theta_j/2\in[-\pi/2,\pi/2]$, so $|\cos\phi_e|\le\e^{-\theta_j^2/8}$; all other cosines are bounded by $1$. A set $T$ contains at most $k-1$ of these edges, so the integrand is at most $N^k\exp\bigl(-\sum_j(m_{jk}-k)\theta_j^2/8\bigr)$. If $\|\theta\|_\infty>\varrho$, where $\varrho^2=64k(\log N)/m$, this is at most $N^{-3k}$.
+
+\emph{The centre.} Let $\|\theta\|_\infty\le\varrho$. The cosines do not vanish, and under the tilted weights the edges are independent with $\PP(\epsilon_e=1)=(1+\mathrm i\tan\phi_e)/2$. The mean of $\mathbf e_t(\mathbf e_t-\mathbf e_h)^{\T}$ over the orientation of one edge again has rank one, since $\mathbf e_t-\mathbf e_h$ only changes sign with the orientation; hence, by independence and the Cauchy--Binet formula applied to these means,
+\[
+ \E_o\Bigl[\Delta(H_o)\prod_e\e^{\mathrm i\epsilon_e\phi_e}\Bigr]=\Bigl(\prod_e\cos\phi_e\Bigr)\det\Bigl(\tfrac12\mathsf L_H+\mathrm iD(\theta)\Bigr),
+\]
+where $\mathsf L_H$ is the Laplacian of the undirected graph $H$ without row and column $k$, and $D(\theta)=\frac12\sum_e\tan\phi_e\,(\mathbf e_u+\mathbf e_v)(\mathbf e_u-\mathbf e_v)^{\T}$ (coordinate $k$ omitted), which is odd in $\theta$ and has absolute row and column sums at most $2mk\varrho$. As a quadratic form $\mathsf L_H\ge\min_jm_{jk}$, so $\|\mathsf L_H^{-1}D\|_{\op}\le3k\varrho$. Hence
+\[
+ \det\Bigl(\tfrac12\mathsf L_H+\mathrm iD\Bigr)=2^{-(k-1)}\det \mathsf L_H\;\bigl(1+\mathrm i\,\tau(\theta)+O(N^{-9/10})\bigr),
+\]
+where $\tau(\theta)=\tr((\mathsf L_H/2)^{-1}D(\theta))$ is real and odd, because $k^{C}\varrho^2=O(N^{-9/10})$ for every fixed $C\le7$. Moreover $\prod_e\cos\phi_e=\exp\bigl(-\theta^{\T}\mathsf L_H\theta/8+O(N\varrho^4)\bigr)$ and $N\varrho^4=o(N^{-9/10})$. The odd term integrates to zero, and the Gaussian mass of $\mathsf L_H/4$ outside the cube is negligible. Therefore
+\[
+ I=\frac{\sqrt{\det\mathsf L_H}}{(2\pi)^{(k-1)/2}}\bigl(1+O(N^{-4/5})\bigr),
+\]
+the tail being negligible since $\det \mathsf L_H\ge1$.
+
+\emph{The profile.} Inserting this in \eqref{eq:lineexact} gives $\PP(\mathcal H\mid\mathcal A_{\rm line})=\frac{\sqrt\pi}2\Bigl(\frac{\det\mathsf L_H}{2^{k-1}\prod_jk_j}\Bigr)^{1/2}(1+O(kN^{-1/10}))$. The quadratic form of $\mathsf L_H$ is $1+O(N^{-1/10})$ times that of $m(kI-\mathbf J)$ (size $k-1$), whose determinant is $m^{k-1}k^{k-2}$; hence $\det \mathsf L_H=m^{k-1}k^{k-2}(1+O(kN^{-1/10}))$. Also $k_j=\frac{(k-1)m}2(1+O(N^{-1/10}))$. So the quotient is $\frac{2k^{k-2}}{(k-1)^km}(1+O(kN^{-1/10}))$, and with the value of $m$ one finds $\PP(\mathcal H\mid\mathcal A_{\rm line})=\rowP\,(1+O(kN^{-1/10}))$. Since $\mathcal H\subset\mathcal A_{\rm line}$, this is~(1).

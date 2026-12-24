@@ -1,0 +1,64 @@
+\section{Introduction}
+
+\subsection{The result}
+The edges of the complete graph on $N=2n+1$ vertices can be partitioned into $n$ Hamilton cycles; Walecki's zigzag construction, recalled in Section~\ref{sec:entropy}, does it. We ask in how many ways. The vertices are labelled, the cycles are unoriented and numbered $1,\dots,n$; let $\Col(K_N)$ be the number of such \emph{ordered Hamiltonian decompositions}. The number of decompositions without an order on the cycles is $\Col(K_N)/n!$.
+
+\begin{maintheorem}\label{thm:main}
+As $n\to\infty$, with $N=2n+1$,
+\begin{equation}\label{eq:main}
+ \Col(K_N)\sim\e^{-5/12}\,\bigl((2n)!\bigr)^{n}\Bigl(\frac{n!}{n^n}\Bigr)^{N}.
+\end{equation}
+\end{maintheorem}
+
+Theorem~\ref{thm:main} is verified in Lean~4 with the library Mathlib, without any hypothesis. Neither Corollary~\ref{cor:ratio} nor each lemma of this text is; Section~\ref{sec:formal} says precisely what has been checked.
+
+No rate of convergence and no explicit range of $n$ is claimed. Note that $(2n)!=2\pmk$, where $\pmk=(N-1)!/2$ is the number of Hamilton cycles of $K_N$; so \eqref{eq:main} has the same shape, with the same constant $\e^{-5/12}$, as the formula $\e^{-5/12}(2\jj)^n(n!/n^n)^N$ for the number of $2$-factorizations of $K_N$, $\jj$ being the number of $2$-factors, proved in the companion article \TF{Theorem~A}. Comparing the two formulas gives the following.
+
+\begin{maincorollary}\label{cor:ratio}
+A uniformly random ordered $2$-factorization of $K_{2n+1}$ is a Hamiltonian decomposition with probability
+\[
+ (1+o(1))\,\e^{5/16}\Bigl(\frac{\e^{3/4}\sqrt\pi}{2\sqrt N}\Bigr)^{n}.
+\]
+\end{maincorollary}
+\begin{proof}
+By \TF{(3.2)}, $\jj=N!\,\e^{-3/4}(\pi N)^{-1/2}\bigl(1-\frac5{8N}+O(N^{-2})\bigr)$. Hence $\pmk/\jj=q\,(1+\frac5{8N}+O(N^{-2}))$ with $q=\e^{3/4}\sqrt\pi/(2\sqrt N)$, and $(\pmk/\jj)^n\sim\e^{5/16}q^n$. Divide \eqref{eq:main} by the formula of \TF{Theorem~A}.
+\end{proof}
+
+\subsection{Small cases}
+Table~\ref{tab:values} compares the exact numbers with the right side of \eqref{eq:main}. The unordered numbers $\Col(K_N)/n!$ are sequence A175554 of \cite{OEIS}, whose last term is due to Mutoh \cite{Mutoh}; we recomputed the values of the table by computer. They check conventions and constants, but say nothing about the rate of convergence.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r r r c}
+\toprule
+$N$ & $\Col(K_N)$ & right side of \eqref{eq:main} & quotient\\
+\midrule
+3 & 1 & 1.318 & 0.7584\\
+5 & 12 & 11.87 & 1.0113\\
+7 & 5760 & 6584.97 & 0.8747\\
+9 & 960906240 & $9.7469\cdot10^{8}$ & 0.9859\\
+11 & 108683652936499200 & $1.11046\cdot10^{17}$ & 0.9787\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact numbers of ordered Hamiltonian decompositions of $K_N$.}\label{tab:values}
+\end{table}
+
+\subsection{Earlier and simultaneous work}
+Glebov, Luria and Sudakov \cite{GLS} proved that $K_N$ has $N^{(1+o(1))N^2/2}$ Hamiltonian decompositions, which determines the logarithm of their number to first order; for regular oriented graphs see Ferber, Long and Sudakov \cite{FLS}. For general (not necessarily Hamiltonian) factors, Lee \cite{Lee} obtained the exponential order of the number of $2$-factorizations of dense regular graphs, and Hasheminezhad and McKay \cite{HM} conjectured a formula for partitions of $K_N$ into a small number of regular factors. To our knowledge no equivalent of $\Col(K_N)$ had been proved; this statement rests on searches of arXiv, of several repositories and of works citing the main references, which cannot be exhaustive.
+
+Several ingredients of the present proof are close to known results.
+\begin{itemize}
+\item Let $M_1,M_2$ be two perfect matchings on $2k$ points with $c$ common edges, let $G$ be a random one, and let $R$ be the probability that both $M_1\cup G$ and $M_2\cup G$ are Hamilton cycles, divided by the value which independence would give (Section~\ref{sec:matchings}). Much is known about $R$. Kim and Wormald \cite{KW} studied random matchings which induce Hamilton cycles; we have seen the abstract of \cite{KW} but not its full text. As quoted by Laeder \cite[in a draft which is not peer reviewed]{Laeder}, their Theorem~4 gives $R=1+O((1+c)/k)$ when $M_1\cup M_2$ has at most $k/40$ cycles, a common edge counting as a cycle. For such pairs neither the limit nor the order of the error term is new. Theorem~\ref{thm:H} gives the same bound, for $c\le k/2$, without restriction on the number of cycles; as far as we know, this is what it adds. For disjoint matchings the limit, uniformly over all pairs, was also announced by He \cite{He}, of whose manuscript we have only seen the abstract. Laeder \cite{Laeder} states explicit upper bounds for $R$, with proofs, in his unreviewed draft. See also Glock and Sgueglia \cite{GS}.
+
+In the proof of Theorem~\ref{thm:main} the pairs $M_1,M_2$ are what remains of a row and of a column of cycles, and as written it applies Theorem~\ref{thm:H} to all of them, without any information on their number of cycles. We have not examined whether the case of at most $k/40$ cycles, covered by the quoted theorem, would suffice for this proof. In any case, what we claim for Theorem~\ref{thm:H} is only that, as far as we know, its bound for $c\le k/2$ had not been obtained without a condition on the number of cycles.
+\item Ferber, Haenni and Jain \cite{FHJ} determined the probability that a slowly growing number of random Hamilton cycles of $K_N$ are edge-disjoint; see also \cite[Corollary~3.5]{HM}.
+\item H.~Lyu, in a research draft dated 22 December 2026 \cite{Lyu}, not yet peer reviewed, proves that for every sequence of degrees $3\le d\le m-1$ with $md$ even, a random $d$-regular graph on $m$ vertices has with high probability a Hamiltonian decomposition (with an additional perfect matching if $d$ is odd). He obtains the bound $O((mpq)^{-3})$, with $p=r/(m-1)$ and $q=1-p$, for the relative variance of the number of Hamilton cycles of a random $r$-regular graph, uniformly for $mr$ even and $\min(r,m-1-r)\ge r_0$, where $r_0$ is an absolute constant, and he compares the degrees $d$ and $d-2$ by removing a Hamilton cycle. His draft also contains the proportion $\exp(-b'+O(b'^2/m))$ of Hamilton cycles of $K_m$ which avoid a given $b'$-regular graph, $b'=o(m)$ \cite[Proposition~8.3]{Lyu}; this is the case of regular graphs of our formula \eqref{eq:avoid} and of Lemma~\ref{lem:nearcomplete}. This work is independent of ours and was made public while ours was being completed. Consequently the concentration of the number of Hamilton cycles which we use (Proposition~\ref{prop:conc}) is not presented as new: up to degrees of order $m/2$ Lyu's variance bound gives the same order as ours, and near the complete graph, where his theorem is weaker than our bound, his draft treats the complementary degrees separately. The subject of \cite{Lyu} is existence in random regular graphs, and we found in it no enumeration of the decompositions of $K_N$.
+\end{itemize}
+For the number of Hamilton cycles as a permanent-like quantity, the Gaussian representation used in Section~\ref{sec:zerofree} is related to the technique of Divoux and Wang \cite{DW}.
+
+\subsection{Relation with the companion articles}
+The method is that of our article \cite{OF} on one-factorizations, whose overall plan for the upper bound follows ideas of Mira \cite{Mira}, and of the companion article \cite{TF} on $2$-factorizations (\TFdoi). A Hamiltonian decomposition is a $2$-factorization, so several statements of \cite{TF} apply without change; Section~\ref{ss:borrowed} lists them. The reader needs \cite{TF} at hand.
+
+\subsection{Idea of the proof}
+Remove from $K_N$ a random Hamilton cycle, then another one from what remains, and so on. If the number of Hamilton cycles of the graph remaining after each step were close to its average over regular graphs of that degree, $\Col(K_N)$ would be close to the product of these averages. Three facts make this rigorous: concentration of the number of Hamilton cycles for degrees which tend to infinity; a comparison of logarithms which controls the structured graphs arising from uniformly random decompositions; and the fact that the number of decompositions of a random $2k$-regular graph, $k\to\infty$ slowly, is close to its mean. The last one is where Hamiltonicity is delicate. A pair of decompositions $(C_i)$, $(C'_j)$ of one graph is encoded by the $k^2$ sets of edges $C_i\cap C'_j$, each modelled by a random matching of half-edges. We have to evaluate the probability that all the $C_i$ \emph{and} all the $C'_j$ are Hamiltonian. It factorises asymptotically: each cycle contributes a factor computed from Eulerian circuits (Section~\ref{sec:rows}); rows and columns decouple, by the analysis of two matchings and a random one (Sections~\ref{sec:matchings} and~\ref{sec:decoupling}); and the condition that the graph be simple has, given Hamiltonicity, almost the same probability as for $2$-factors (Section~\ref{sec:collisions}).

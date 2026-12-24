@@ -1,0 +1,126 @@
+\section{Iteration along a schedule}\label{sec:schedule}
+
+\subsection{Notation}
+Fix $s>0$. For $0<x\le1$ let
+\[
+g(x)=1+\frac{(1-x)\log(1-x)}{x},\qquad g(1)=1,
+\]
+and define, for $0<\sigma\le1$,
+\[
+h_s(\sigma)=-\log\sigma+1-g(\sigma)+s\bigl(1-\log2-g(\sigma/2)\bigr),\qquad\omega_s=s\log s-s-\log\Gamma(s+1),
+\]
+and for $0<\tau\le\rho\le1$
+\[
+\Psi_\rho(\tau)=s\log\rho+h_s(\tau/\rho)+(k-1)\,g(\tau)+\omega_s .
+\]
+Note that $g(\frac12)=1-\log2$, so that $h_s(1)=0$ and $\Psi_1(1)=k-1+\omega_s=s\log c_0(k,s)$.
+
+\begin{lemma}\label{lem:mono}
+\textup{(i)} $g(x)=\sum_{m\ge1}x^m/(m(m+1))$; it is increasing and $g(x)\le x$. The function $h_s$ is decreasing, and $\Psi_\rho(\tau)\le\Psi_{\rho'}(\tau)$ if $\tau\le\rho\le\rho'$.\\
+\textup{(ii)} If $k\ge2+s/2$, then $\Psi_1$ is convex on $(0,1]$.\\
+\textup{(iii)} If $(k-1)\rho\le1$, then $\Psi_\rho$ is non-increasing on $(0,\rho]$.
+\end{lemma}
+
+\begin{proof}
+(i) Expanding the logarithm gives the series, whence $g(x)\le x\sum_{m\ge1}1/(m(m+1))=x$. The rest is clear from the definitions.
+
+(ii) Up to a constant, $\Psi_1(\tau)=-\log\tau+(k-2)g(\tau)-s\,g(\tau/2)$, and
+\[
+(k-2)g(\tau)-s\,g(\tau/2)=\sum_{m\ge1}\frac{(k-2-s2^{-m})\,\tau^m}{m(m+1)}
+\]
+has non-negative coefficients.
+
+(iii) Up to a constant, $\Psi_\rho(\tau)=-\log\tau-s\,g(\tau/2\rho)-\bigl[g(\tau/\rho)-(k-1)g(\tau)\bigr]$, and the bracket equals $\sum_{m\ge1}(1-(k-1)\rho^m)(\tau/\rho)^m/(m(m+1))$, which is non-decreasing because $(k-1)\rho^m\le(k-1)\rho\le1$.
+\end{proof}
+
+A \emph{schedule} is a sequence $1=\rho_0>\rho_1>\dots>\rho_I>0$ with $I\ge1$: the successive sizes, divided by $n$, of the fragments. Given a schedule, put
+\begin{equation}\label{eq:ci}
+c_i=\sup_{\rho_i\le\tau\le\rho_{i-1}}\exp\bigl(\Psi_{\rho_{i-1}}(\tau)/s\bigr),\qquad p=\frac{s}{s+1},\qquad\kappa=(1-\rho_I)^{-(k-1)} ,
+\end{equation}
+and
+\[
+\Lambda=\begin{cases}8\e\kappa&(s=1),\\ (s+1)\bigl(8\e\kappa/\Gamma(s+1)\bigr)^{1/s}&(s\ne1).\end{cases}
+\]
+
+\begin{proposition}\label{prop:schedule}
+Let $k\ge3$ with $k>s+1$, and let $\rho_0,\dots,\rho_I$ be a schedule. Put
+\[
+U=\Bigl(\sum_{i=1}^Ic_i^{\,p}\Bigr)^{1/p}\bigl(1-\rho_I^{s/2}\bigr)^{-1/s}+4\Lambda\,(1-2^{-s})^{-1/s}\sqrt{\rho_I}.
+\]
+Then for every $\eps>0$, with high probability there is $N\in\M$ with $n^{\frac{k-1}{s}-1}\sum_{e\in N}W_e\le U+\eps$.
+\end{proposition}
+
+For $s=1$ this reads
+\begin{equation}\label{eq:U1}
+U=\frac{\bigl(\sum_{i\le I}\sqrt{c_i}\bigr)^2}{1-\sqrt{\rho_I}}+64\,\e\,\kappa\sqrt{\rho_I}.
+\end{equation}
+
+The next statement is the one we use. It follows from Proposition~\ref{prop:schedule} by letting $I\to\infty$.
+
+\begin{corollary}\label{cor:infinite}
+Let $k\ge3$ with $k>s+1$, let $1=\rho_0>\rho_1>\rho_2>\dots$ tend to $0$, define $c_i$ by~\eqref{eq:ci} and suppose that $\sum_ic_i^p<\infty$. Then for every $\eps>0$, with high probability there is $N\in\M$ with $n^{\frac{k-1}{s}-1}\sum_{e\in N}W_e\le\bigl(\sum_{i\ge1}c_i^p\bigr)^{1/p}+\eps$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:schedule} to $\rho_0,\dots,\rho_I$. As $I\to\infty$ with $k$ fixed, $\rho_I\to0$, $\kappa\to1$ and $\Lambda$ stays bounded, so $\limsup U\le(\sum_ic_i^p)^{1/p}$.
+\end{proof}
+
+\begin{remark}\label{rem:one}
+The suprema in~\eqref{eq:ci} need no computation. If $k\ge\max(3,2+s/2)$ and $(k-1)\rho_1\le1$, then by Lemma~\ref{lem:mono}
+\[
+c_1\le\max\bigl(c_0(k,s),\,\e^{\Psi_1(\rho_1)/s}\bigr),\qquad c_i=\e^{\Psi_{\rho_{i-1}}(\rho_i)/s}\quad(i\ge2).
+\]
+\end{remark}
+
+\subsection{Independent fields}
+Let $W^{(1)},\dots,W^{(m)}$ be independent copies of the field $W$ and $w_i>0$ with $\sum w_i\le1$. As $(W^{(i)}_e)^s$ is $\Exp(1)$, the variable $\min_i(W^{(i)}_e)^s/w_i$ is exponential of rate $\sum w_i$. Adding, if necessary, one more independent field of weight $1-\sum w_i$, we may realise the costs so that
+\begin{equation}\label{eq:split}
+W_e\le\min_{i\le m}W^{(i)}_e\,w_i^{-1/s}\qquad(e\in E).
+\end{equation}
+
+\subsection{Proof of Proposition~\ref{prop:schedule}}
+We build, for $i=0,1,2,\dots$, a set $\G_i\subset\M$ with $|\G_i|\ge\frac12|\M|$ and sets $T_i(M)\subset M$ with $|T_i(M)|\le r_i$ having the following property: there is $N\in\M$ with $N\supset T_i(M)$ such that $N\setminus T_i(M)$ is a disjoint union $A_1\sqcup\dots\sqcup A_i$ with $\sum_{A_l}W^{(l)}_e\le b_l$ for $l\le i$. We start with $\G_0=\M$, $T_0(M)=M$, $r_0=n$.
+
+\emph{Step.} Apply Corollary~\ref{cor:frag} to $(\G_{i-1},T_{i-1})$ with the field $W^{(i)}$, which is independent of the previous ones, and with $r=r_{i-1}$, $r'=r_i$, $b=b_i$. For $M\in\G_i:=\G'$ take $M'$ as in~\eqref{eq:good} and set $T_i(M)=T_{i-1}(M')\cap T_{i-1}(M)$, a subset of $M$ of size at most $r_i$. Let $N$ be the matching associated with $M'$ at the previous step. Then $N\supset T_{i-1}(M')\supset T_i(M)$ and
+\[
+N\setminus T_i(M)=\bigl(N\setminus T_{i-1}(M')\bigr)\sqcup\bigl(T_{i-1}(M')\setminus T_{i-1}(M)\bigr),
+\]
+where the last set has $W^{(i)}$-cost at most $b_i$. So the property is preserved.
+
+\emph{Losses.} Let $S_i$ be the sum~\eqref{eq:S} at step $i$. We will have $\nu_{r_{i-1}}(b_i)\to0$, so that for large $n$ and as long as $|\G_{i-1}|\ge\frac12|\M|$ we may take $\zeta_i=2\sqrt{S_i}$. Step $i$ then fails with probability at most $\sqrt{2\zeta_i}=2S_i^{1/4}$ and loses at most the same proportion of $\G_{i-1}$. It is therefore enough to check that $\sum_iS_i^{1/4}\to0$: then, for large $n$, this sum is at most $\frac14$, all $\G_i$ have at least $\bigl(1-2\sum S_i^{1/4}\bigr)|\M|\ge\frac12|\M|$ elements, and the total probability of failure tends to $0$. The numbers $r_i$ and $S_i$ are deterministic.
+
+\emph{End.} The last step has $r'=0$, so $T_m(M)=\emptyset$. We then have $N\in\M$ equal to $A_1\sqcup\dots\sqcup A_m$, and by~\eqref{eq:split}
+\begin{equation}\label{eq:total}
+\sum_{e\in N}W_e\le\sum_{i=1}^mb_i\,w_i^{-1/s}.
+\end{equation}
+
+It remains to choose $r_i$, $b_i$, $w_i$. We distinguish the $I$ steps of the schedule, the geometric steps, and one last step. Set $\eta=\rho_I^{s/2}$ and $\eta_0=(1-2^{-s})\eta$.
+
+\emph{Steps $1\le i\le I$.} Take $r_i=\lfloor\rho_in\rfloor$, $b_i=Ac_i\,n^{1-\frac{k-1}{s}}$ with $A>1$, and $w_i=(1-\eta)c_i^p/\sum_{l\le I}c_l^p$. Here $\nu_{r_{i-1}}(b_i)=O(n^{\max(s,1)-k+1})\to0$. Let $\hat\rho=r_{i-1}/n$ and $j=\tau n$ with $r_i<j\le r_{i-1}$, so that $\rho_i<\tau\le\hat\rho\le\rho_{i-1}$. By Stirling's formula $\log\Gamma(x+1)=x\log x-x+O(\log(x+2))$, applied to each factorial in~\eqref{eq:S}, the logarithm of the $j$-th term is
+\begin{equation}\label{eq:stirling}
+n\tau\bigl[\Psi_{\hat\rho}(\tau)-s\log(Ac_i)\bigr]+O(\log n),
+\end{equation}
+uniformly in $j$. Indeed, write $L(x)=x\log x$. The four factors contribute, divided by $n$ and up to $O(\log n/n)$,
+\begin{align*}
+\tbinom{r}{j}:&\quad L(\hat\rho)-L(\tau)-L(\hat\rho-\tau),\\
+\bigl(\tfrac{(n-j)!}{n!}\bigr)^{k-1}:&\quad(k-1)\bigl[L(1-\tau)+\tau-\tau\log n\bigr],\\
+b_i^{-sj}:&\quad-s\tau\log(Ac_i)+(k-1-s)\,\tau\log n,\\
+R(r,r,j):&\quad s\bigl[2L(\hat\rho)+L(2\hat\rho-2\tau)-2L(\hat\rho-\tau)-L(2\hat\rho-\tau)\bigr]\\
+&\qquad+s\tau(\log s-1+\log n)-\tau\log\Gamma(s+1),
+\end{align*}
+where $r=r_{i-1}$. The terms in $\log n$ cancel. Put $\sigma=\tau/\hat\rho$, use $L(\hat\rho x)=\hat\rho x\log\hat\rho+\hat\rho L(x)$, and let $\varphi(\sigma)=2(1-\sigma)\log2-(2-\sigma)\log(2-\sigma)$. The first line equals $\hat\rho\,[-L(\sigma)-L(1-\sigma)]$, and the bracket of the $R$ line equals $\tau\log\hat\rho+\hat\rho\,\varphi(\sigma)$. Now $-L(\sigma)-L(1-\sigma)=\sigma(-\log\sigma+1-g(\sigma))$ and $\varphi(\sigma)=\sigma(1-\log2-g(\sigma/2))$. Dividing the sum by $\tau$, and using $(k-1)[L(1-\tau)+\tau]/\tau=(k-1)g(\tau)$, gives~\eqref{eq:stirling}.
+
+By Lemma~\ref{lem:mono} and~\eqref{eq:ci}, $\Psi_{\hat\rho}(\tau)\le\Psi_{\rho_{i-1}}(\tau)\le s\log c_i$. So each term is at most $\exp(-s\rho_in\log A+O(\log n))$, and $S_i$ tends to zero exponentially fast. There are $I$ such steps, a fixed number. Their contribution to~\eqref{eq:total} is, since $1-p/s=p$ and $1+1/s=1/p$,
+\begin{equation}\label{eq:cost1}
+\sum_{i\le I}b_iw_i^{-1/s}=A\,n^{1-\frac{k-1}{s}}(1-\eta)^{-1/s}\Bigl(\sum_{i\le I}c_i^p\Bigr)^{1/p}.
+\end{equation}
+
+\emph{Geometric steps.} As long as $r_{i-1}>\log^2n$ and $i>I$, let $r=r_{i-1}$, $r_i=\lfloor r/4\rfloor$, $b_i=\Lambda r\,n^{-(k-1)/s}$; the $\mu$-th such step gets the weight $\eta_02^{-s\mu}$. Here $r\le\rho_In$, so for $j\le r$ we have $n!/(n-j)!\ge((1-\rho_I)n)^j$, that is, $\bigl((n-j)!/n!\bigr)^{k-1}\le(\kappa n^{1-k})^j$. Hence, by Lemma~\ref{lem:R}(ii),(iii), the $j$-th term of $S_i$ is at most $\binom rj(8\e)^{-j}$. (For $s\ne1$ use $sr+1\le(s+1)r$.) For $j>r/4$ we have $\binom rj\le(\e r/j)^j\le(4\e)^j$, so $S_i\le\sum_{j>r/4}2^{-j}\le2^{1-r/4}$. As $r>\log^2n$ and there are $O(\log n)$ such steps, $\sum S_i^{1/4}\to0$. Also $\nu_r(b_i)\to0$. The $\mu$-th step has $r\le\rho_In4^{1-\mu}$, so
+\[
+b_i\,w_i^{-1/s}\le4\Lambda\rho_I\,\eta_0^{-1/s}\,2^{-\mu}\,n^{1-\frac{k-1}{s}},
+\]
+and the sum over $\mu$ is at most $4\Lambda\rho_I\eta_0^{-1/s}n^{1-\frac{k-1}{s}}=4\Lambda(1-2^{-s})^{-1/s}\sqrt{\rho_I}\;n^{1-\frac{k-1}{s}}$.
+
+\emph{Last step.} When $1\le r=r_{i-1}\le\log^2n$, take $r_i=0$, $b_i=r^{1+1/s}n^{-(k-1)/s}\log n$ and the weight $\eta_0$. (If $r=0$ we have already finished.) By Lemma~\ref{lem:R}(ii), $\binom rj\le r^j$ and $sr+1\le(s+1)r$, all powers of $r$ cancel and the $j$-th term is at most $\bigl(\kappa(s+1)^s/(\Gamma(s+1)\log^sn)\bigr)^j$. Hence $S_i=O(\log^{-s}n)\to0$. Again $\nu_r(b_i)\to0$, and $b_iw_i^{-1/s}=o(n^{1-(k-1)/s})$.
+
+The weights add up to at most $(1-\eta)+\eta_0\bigl(\sum_{\mu\ge1}2^{-s\mu}+1\bigr)=1$. Adding~\eqref{eq:cost1} and the two other contributions in~\eqref{eq:total}, and letting $A$ be close to $1$, gives the proposition.\qed

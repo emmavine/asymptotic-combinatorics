@@ -1,0 +1,112 @@
+\section{A polynomial and its zero-free disc}\label{sec:zerofree}
+
+\subsection{Statement}
+Let $H$ be $2j$-regular, let $Y$ be the matrix with zero diagonal and $Y_{xy}=\ind_{\{xy\in H\}}/p-1$ $(x\ne y)$, where $p=j/n$, and $B=Y/N$. The row sums of $Y$ vanish. For a uniform Hamilton cycle $F$ of $K_N$ put
+\[
+ W_H(t)=\E_F\prod_{e\in F}(1+tY_e),
+\]
+a polynomial of degree at most $N$ with $W_H(0)=1$ and
+\begin{equation}\label{eq:W1}
+ W_H(1)=Z(H)/(\pmk p^N).
+\end{equation}
+
+\begin{lemma}\label{lem:zero}
+Let $\eta=10^{-5}$, $j\ge b$ and $\|B\|_{\op}\le2j^{-1/3}$. For all large $N$, $W_H$ has no zero in $|t|\le j^\eta$. Consequently, if $\ell_0$ is fixed with $\eta(\ell_0+1)\ge1200$,
+\begin{equation}\label{eq:finite}
+ \log W_H(1)=\sum_{i=1}^{\ell_0}[t^i]\log W_H(t)+O(N^{-4})
+\end{equation}
+(logarithm vanishing at $t=0$).
+\end{lemma}
+The second statement follows from the first, as in \TF{Lemma~5.1}: factor $W_H$ over at most $N$ zeros of modulus larger than $R=j^\eta$; the terms of order $>\ell_0$ add up to $O(NR^{-\ell_0-1})$, and $R^{\ell_0+1}\ge b^{1200}$. The rest of the section proves the first statement.
+
+\subsection{Linear forests and determinants}
+Define
+\[
+ L(z)=\sum_{S}2^{P(S)}\prod_{e\in S}zB_e,
+\]
+the sum over the linear forests $S$ of $K_N$; it has degree at most $N-1$. Separating in $\prod_{e\in F}(1+tY_e)$ the term which uses all $N$ edges, and using Lemma~\ref{lem:forest}, we get
+\begin{equation}\label{eq:WL}
+ W_H(t)=\sum_{k<N}\bigl([z^k]L\bigr)(tN)^k\frac{(N-1-k)!}{(N-1)!}+R(t),\qquad R(t)=\frac{t^N}{\pmk}\sum_{F}\prod_{e\in F}Y_e .
+\end{equation}
+
+In the rest of the section, $\Omega=zB$, a symmetric matrix with zero diagonal and vanishing row sums, and $\Omega_R$ is its principal submatrix on $R\subset[N]$. A \emph{partial injection} of $T\subset[N]$ is a set $E$ of arcs $u\to v$, $u,v\in T$, $u\ne v$, such that no vertex is the origin of two arcs or the end of two arcs; put $\Pi(T)=\sum_E\prod_{u\to v\in E}\Omega_{uv}$.
+
+\begin{lemma}\label{lem:PI}
+$L(z)=\sum_{R\subset[N]}\det(-\Omega_R)\,\Pi([N]\setminus R)$.
+\end{lemma}
+\begin{proof}
+In $\det(-\Omega_R)=\sum_{\sigma}\mathrm{sgn}\,\sigma\,(-1)^{|R|}\prod_{v\in R}\Omega_{v\sigma v}$ only permutations without fixed point occur, and $\mathrm{sgn}\,\sigma\,(-1)^{|R|}=(-1)^{c(\sigma)}$, where $c$ is the number of cycles. So a term of the right side is a partial injection $E$ of $[N]$, obtained as the union of the graph of $\sigma$ and a partial injection of the complement, together with the choice of the set of cycles of $E$ which belong to $\sigma$; it carries the sign $(-1)^{\#\text{chosen cycles}}$. Summing over the choice leaves the $E$ without directed cycle (cycles of length two included). These are the orientations of linear forests in which each path is directed from one end to the other, $2^{P(S)}$ for each $S$.
+\end{proof}
+
+For a complex symmetric matrix $\Sigma$ let $\E_\Sigma$ be the Gaussian expectation with covariance $\Sigma$ (Wick's formula). Consider variables $w=(\alpha_v,\beta_v)_{v\in[N]}$ with covariance
+\[
+ W=\begin{pmatrix}0&\Omega\\\Omega&0\end{pmatrix}.
+\]
+Expanding the product and applying Wick's formula, $\E_W\prod_{v\in T}(1+\alpha_v)(1+\beta_v)=\Pi(T)$: a pairing matches the chosen $\alpha_u$ with the chosen $\beta_v$ bijectively, with weight $\Omega_{uv}$, and the diagonal vanishes.
+
+\begin{lemma}\label{lem:rep}
+Suppose $\|\Omega\|_{\op}$ small, and let $K=\Omega(I-\Omega)^{-1}$, $\Gamma=W(I+W)^{-1}$,
+\[
+ h(x)=\e^{-x+x^2/2},\quad u(x)=(1+x)h(x),\quad u_v=u(\alpha_v)u(\beta_v),\quad\gamma_v=u_v-h(\alpha_v)h(\beta_v).
+\]
+Then $L(z)=\det(I-\Omega)\det(I-\Omega^2)^{-1/2}\,X([N])$, where
+\begin{equation}\label{eq:X}
+ X(S)=\sum_{Q\subset S}\det K_Q\;\E_\Gamma\Bigl[\prod_{v\in Q}\gamma_v\prod_{v\in S\setminus Q}u_v\Bigr].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $I+K=(I-\Omega)^{-1}$, the determinant of $K+\mathrm{diag}(\ind_{[N]\setminus R})=(I-\Omega)^{-1}\bigl(I-(I-\Omega)\,\mathrm{diag}(\ind_R)\bigr)$ equals $\det\Omega_R/\det(I-\Omega)$. Expanding it along the diagonal entries gives
+\[
+ \det\Omega_R=\det(I-\Omega)\sum_{Q\supset R}\det K_Q .
+\]
+Insert this in Lemma~\ref{lem:PI} and exchange the sums; with $p_v=(1+\alpha_v)(1+\beta_v)$,
+\[
+ L(z)=\det(I-\Omega)\sum_{Q}\det K_Q\,\E_W\sum_{R\subset Q}(-1)^{|R|}\prod_{v\notin R}p_v=\det(I-\Omega)\sum_Q\det K_Q\,\E_W\Bigl[\prod_{Q}(p_v-1)\prod_{Q^c}p_v\Bigr].
+\]
+The row sums of $W$ vanish, so $\sum_v(\alpha_v+\beta_v)$ has zero covariance with all the variables, and the factor $\exp(-\sum_v(\alpha_v+\beta_v))$ may be inserted in $\E_W$. Now $(p_v-1)\,\e^{-\alpha_v-\beta_v}=\gamma_v\e^{-(\alpha_v^2+\beta_v^2)/2}$ and $p_v\,\e^{-\alpha_v-\beta_v}=u_v\e^{-(\alpha_v^2+\beta_v^2)/2}$. Finally $\E_W[f\e^{-|w|^2/2}]=\det(I+W)^{-1/2}\E_\Gamma f$ (complete the square for real positive definite covariances of small norm, and continue analytically in the covariance), and $\det(I+W)=\det(I-\Omega^2)$.
+\end{proof}
+
+\subsection{Cluster expansion}
+\begin{lemma}\label{lem:cluster}
+Uniformly for $|z|\le j^{2\eta}$, under the hypotheses of Lemma~\ref{lem:zero}, $L(z)=\e^{\Phi(z)}$ with $\Phi$ analytic and $\Phi(z)=o(N)$.
+\end{lemma}
+\begin{proof}
+\emph{Covariances.} $\|\Omega\|_{\op}\le2j^{2\eta-1/3}$, so $\|K\|_{\op},\|\Gamma\|_{\op}\le\delta:=4j^{2\eta-1/3}$. The absolute row sums of $B$ are at most $2$, so those of $\Omega$ and $W$ are at most $2j^{2\eta}$. Expanding $K$ and $\Gamma$ in powers of $\Omega$ and $W$, using the row sums for the first $1000$ powers and, for the tail, that an absolute row sum is at most $\sqrt{2N}$ times the operator norm (recall $N<(j+1)^{200}$), we obtain that the absolute row sums of $K$ and $\Gamma$ are at most $L_1:=j^{1/20}$.
+
+\emph{Polymers.} We have $\det K_Q=\sum_{\sigma}\prod_{c}\kappa_c$, the product over the cycles $c=(a_1\dots a_\lambda)$ of the permutation $\sigma$ of $Q$, where $\kappa_c=(-1)^{\lambda-1}K_{a_1a_2}K_{a_2a_3}\cdots K_{a_\lambda a_1}$. So $X(S)$ is a sum over families $M$ of disjoint cycles in $S$. Call \emph{units} the cycles of $M$ and the single sites outside them; the function of a cycle is $\prod_{a\in c}\gamma_a$, that of a single site $a$ is $u_a$. Expanding the expectation into joint cumulants of the functions of the units, and collecting the sites of the units of one cumulant into one set, we get
+\[
+ X(S)=\sum_{\{P_1,\dots,P_m\}\text{ partition of }S}\ \prod_iz(P_i),
+\]
+where $z(P)$ is the sum over the unit structures $M$ on $P$ of $\prod_{c\in M}\kappa_c$ times the joint cumulant of all the units. Write $z(P)=\ind_{\{|P|=1\}}+\omega(P)$.
+
+\emph{Interpolation.} We use the forest interpolation formula \OF{(7.6)} with units in place of sites, as in \TF{Lemma~5.2}: the joint cumulant is a sum over trees $\vartheta$ on the set of units, each edge of $\vartheta$ being attached to one of the two variables at a site of each of the two units which it joins and carrying the corresponding entry of $\Gamma$, of integrals over $[0,1]^{|\vartheta|}$ of expectations with an interpolated covariance $\Sigma$, $\|\Sigma\|_{\op}\le\delta$, of the product of the functions, differentiated as prescribed by $\vartheta$. Let $d_a$ be the number of edges of $\vartheta$ at site $a$. The functions $u$, $h$ are entire of growth $\e^{C|x|^2}$; moreover $u_a-1$ vanishes to order three and $\gamma_a$ to order one at the origin of $\mathbb C^2$. By Cauchy's estimate, a derivative of total order $d_a$ of $\gamma_a$ is at most $C^{d_a+1}\sqrt{d_a!}\,|w_a|^{\max(1-d_a,0)}\e^{C|w_a|^2}$, and of $u_a$, for $d_a\ge1$, at most $C^{d_a+1}\sqrt{d_a!}\,|w_a|^{\max(3-d_a,0)}\e^{C|w_a|^2}$. With the realisation and density bound of \OF{(7.3)}, the integral is at most $C^{v}\delta^{e/2}\prod_a\sqrt{d_a!}$, where $v=|P|$ and $e$ is the sum of $\max(3-d_a,0)$ over single sites and $\max(1-d_a,0)$ over sites of cycles (the single unit with $v=1$ is treated below).
+
+\emph{Power of $\delta$.} Let $v\ge2$, with $n_1$ single sites and $m$ cycles. Then $\vartheta$ has $n_1+m-1$ edges, so $\sum_ad_a=2(n_1+m-1)$ and
+\[
+ e\ge 3n_1+(v-n_1)-2(n_1+m-1)=v+2-2m .
+\]
+In each cycle bound one factor $|K_{a_\lambda a_1}|$ by $\delta$. Since $e\ge0$ and $e\ge v+2-2m$, the total power of $\delta$ is at least $m+e/2\ge v/2+1$.
+
+\emph{Summation.} The edges of $\vartheta$, together with the edges of each cycle except the one just bounded, form a tree $\tau$ on $P$. Sum over the sets $P$ containing a given site by placing the other sites successively along $\tau$, dropping distinctness: each of the $v-1$ edges costs at most $L_1$ (a row sum of $|K|$ or $|\Gamma|$), and we divide by $(v-1)!$ for the labelling. A labelled tree comes from at most $C^v$ choices of which edges and sites belong to cycles, of the orientations of the cycles and of the variables, and $d_a\le\deg_\tau a$. By Cayley's formula with prescribed degrees, $\sum_\tau\prod_a\sqrt{(\deg_\tau a)!}\le(v-1)!\,C^v$. Hence
+\[
+ \sum_{P\ni a,\,|P|=v}|\omega(P)|\le C^v\delta^{v/2+1}L_1^{v-1}\le C^vj^{-v/10},
+\]
+because $\delta^{1/2}L_1\le 2j^{\eta-1/6+1/20}$ and $\delta^{3/2}\le j^{-1/10}$. For $v=1$, $\omega(\{a\})=\E_\Gamma u_a-1+K_{aa}\E_\Gamma\gamma_a=O(\delta^{3/2})$.
+
+\emph{Conclusion.} $X(S)=X(S\setminus\{a\})+\sum_{a\in P\subset S}\omega(P)X(S\setminus P)$, and $\sum_{P\ni a}|\omega(P)|2^{|P|}=o(1)$. By induction on $|S|$, $X(S)\ne0$, $X(S)/X(S\setminus\{a\})=1+o(1)$ and $|X(S\setminus\{c\})/X(S)|\le2$. So $\log X([N])=o(N)$ with an analytic branch. The two determinants in Lemma~\ref{lem:rep} also have logarithms $o(N)$.
+\end{proof}
+
+\subsection{The Gamma integral}
+\begin{proof}[Proof of Lemma~\ref{lem:zero}]
+If $X$ has the Gamma law with shape $N$ and rate $N$, then $\E X^{-k}=N^k(N-k-1)!/(N-1)!$ for $k<N$. Hence by \eqref{eq:WL}
+\begin{equation}\label{eq:gamma}
+ W_H(t)=\frac{N^N}{(N-1)!}\int_0^\infty L(t/x)\,x^{N-1}\e^{-Nx}\dif x+R(t).
+\end{equation}
+\emph{The remainder.} Let $M=tY$. A Hamilton cycle corresponds to $2N$ cyclic enumerations of $[N]$. By inclusion--exclusion, the sum of $\prod_iM_{\sigma_i\sigma_{i+1}}$ over all cyclic enumerations $\sigma$ equals $\sum_{U\subset[N]}(-1)^{N-|U|}\tr(M_U^N)$, of modulus at most $2^NN\|M\|_{\op}^N$. Since $\|M\|_{\op}\le2|t|Nj^{-1/3}$, we get $|R(t)|\le(4|t|Nj^{-1/3})^N/(N-1)!\le\e^{-\frac14N\log j}$ for $|t|\le j^\eta$.
+
+\emph{The integral.} Fix $|t|\le j^\eta$. For $x\ge\frac14$ we have $|t/x|\le4j^\eta\le j^{2\eta}$, so $L(t/x)=\e^{\Phi(t/x)}$ with $\Phi=o(N)$. Put $\psi(x)=\log x-x+\Phi(t/x)/N$, analytic on $|x-1|\le\frac12$. There $\Phi(t/x)/N$ and, on $|x-1|\le\frac13$, its derivatives are $o(1)$. So $\psi$ has a critical point $x_*=1+o(1)$ with $\psi''(x_*)=-1+o(1)$. Move the segment $[\frac34,\frac54]$ to $x_*+[-\frac14,\frac14]$, adding two short connecting pieces. On the new segment $\Re(\psi(x_*+\tau)-\psi(x_*))\le-\tau^2/4$, and Laplace's method gives
+\[
+ \int_{x_*+[-1/4,1/4]}\e^{N\psi(x)}\frac{\dif x}{x}=(1+o(1))\sqrt{2\pi/N}\;\e^{N\psi(x_*)},
+\]
+of modulus $\e^{-N+o(N)}$. On the connecting pieces and for real $x\ge\frac14$ outside $[\frac34,\frac54]$, $\Re\psi(x)\le\max(\log x-x)+o(1)\le-1.02+o(1)$, and the integral to infinity converges at this rate. There remains $0<x\le\frac14$. Put $\rho=4j^\eta$. Since $L$ has degree at most $N-1$, the maximum principle applied to $z^{-(N-1)}L(z)$ outside the disc $|z|\le\rho$ gives $|L(z)|\le\e^{o(N)}\max(1,|z|/\rho)^{N-1}$. Hence $x^{N-1}|L(t/x)|\le\e^{o(N)}4^{-(N-1)}$, and $\log4>1$. So the integral in \eqref{eq:gamma} is $(1+o(1))$ times the main term. Multiplied by $N^N/(N-1)!=\e^{N+o(N)}$ it has modulus $\e^{o(N)}\ge\e^{-N}$, much larger than $|R(t)|$. Therefore $W_H(t)\ne0$.
+\end{proof}

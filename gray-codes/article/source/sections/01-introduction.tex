@@ -12,7 +12,7 @@ In particular, $H_n^{1/2^n}=n/\e+O(\log n)$.
 \end{maintheorem}
 
 \subsection{Earlier results}
-The upper bound $H_n^{1/2^n}\le(1+o(1))\,n/\e$ is known. It follows from Br\'egman's bound on permanents~\cite{Bre73}, and Perezhogin and Potapov~\cite[Theorem~3]{PP01} give an explicit form of it. The new part of Theorem~\ref{thm:main} is the lower bound.
+The upper bound $H_n^{1/2^n}\le(1+o(1))\,n/\e$ is known. It follows from Br\'egman's bound on permanents~\cite{Bre73}, and Perezhogin and Potapov~\cite[Theorem~3]{PP01} give an explicit form of it. A bound of the same order was already published by Smith~\cite{Smi75} in 1975: for $n\ge5$ he proved $H_n<\frac12\bigl((n!)^{1/n}+0.137\bigr)^{2^n}$, which gives $H_n^{1/2^n}\le n/\e+O(\log n)$. The new part of Theorem~\ref{thm:main} is the lower bound.
 
 Several lower bounds were known.
 \begin{itemize}
@@ -26,7 +26,7 @@ This determines $\log H_n$ up to a factor $1+o(1)$, but not $H_n^{1/2^n}$ up to 
 \end{itemize}
 In Problem~P12 of his survey, M\"utze~\cite[Section~3.11]{Mut23} asks for the constant $\lambda$ in $H_n^{1/2^n}=(\lambda+o(1))\,n/\e$ and records that $\lambda$ lies in $[1/4,1]$. Theorem~\ref{thm:main} gives $\lambda=1$.
 
-In a draft of the corresponding section of Knuth's book \cite[answer to Exercise~46]{KnuDraft}, the asymptotics $n/\e$ for the $2^n$-th root of the number of Gray cycles is reported as an unpublished conjecture of Leo Moser. To our knowledge, the lower bound of Theorem~\ref{thm:main} is new.
+The value $\lambda=1$ was conjectured long ago. Smith~\cite[p.~761]{Smi75} states in print the conjecture that $H_n^{1/2^n}/n\to1/\e$, without naming a source. In a draft of the corresponding section of Knuth's book \cite[answer to Exercise~46]{KnuDraft}, the asymptotics $n/\e$ for the $2^n$-th root of the number of Gray cycles is reported as an unpublished conjecture of Leo Moser. To our knowledge, the lower bound of Theorem~\ref{thm:main} is new.
 
 Table~\ref{tab:small} compares the first values with $n/\e$.
 
@@ -50,6 +50,8 @@ $5$ & $906545760$ & $1.905$ & $1.839$ & $1.036$\\
 A permutation of the vertices of $Q_d$ that moves every vertex to a neighbor is a union of directed cycles that covers the cube. There are about $(d/\e)^{2^d}$ such permutations, and a typical one has only $O(2^d/d)$ cycles. Deleting one arc in each cycle gives a cover of the cube by paths. Since there are few cycles, there are few choices for the set of deleted arcs, and so almost all the entropy survives when this set is fixed. All the path covers obtained in this way then have the same pairs of ends. Paths with the same ends can be chosen independently in many copies of $Q_d$ and strung together, and this produces one Hamilton cycle of a slightly larger cube.
 
 Concretely, we take $d=n-O(\log n)$ and view $Q_n$ as $2^{n-d}$ copies of $Q_d$. All but four copies receive independent covers, and the four others carry a fixed cycle that closes everything up. These four copies hold a proportion at most $1/n$ of the vertices, so the constant is not affected.
+
+One ingredient was known, up to a logarithm. Christoph, Dragani\'c, Gir\~ao, Hurley, Michel and M\"uyesser \cite[Theorem~1.1]{CDGHMM25} proved that a random permutation of this kind has $O(V\log d/d)$ cycles on average, for every directed $d$-regular graph on $V$ vertices. Together with the van der Waerden bound and the construction just described, their theorem already gives $\lambda=1$, with the error $O(\log^2n)$ instead of $O(\log n)$ (see Section~\ref{sec:counting}). What is new here is the construction that joins the layers and the saving of one logarithm for the cube\ifspectrum, and also the version with weights of the entropy inequality (Lemma~\ref{lem:entropy}) and Theorem~\ref{thm:spectrum} below\fi.
 
 \ifspectrum
 \subsection{Prescribed spectrum}
@@ -82,3 +84,5 @@ Section~\ref{sec:joining} explains how to join path covers in many layers into o
 Section~\ref{sec:entropy} proves an entropy inequality for random permutations, which gives the upper bound of Theorem~\ref{thm:spectrum}. Section~\ref{sec:spectrum} proves the lower bound: it first builds random families of cycles with a common spectrum, using Lemmas~\ref{lem:class}, \ref{lem:join} and~\ref{lem:entropy}, and then corrects the counts exactly with Perezhogin's theorem.
 \fi
 Section~\ref{sec:formal} describes the formal verification of Theorem~\ref{thm:main}.
+
+\emph{Version~2.} Compared with the first version, this one only adds references, and says more precisely what was known before: Smith's paper~\cite{Smi75}, the work of Christoph et al.~\cite{CDGHMM25}, and Theorem~5 of~\cite{FS09}. No theorem and no proof has changed.

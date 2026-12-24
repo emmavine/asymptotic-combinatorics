@@ -1,0 +1,14 @@
+k=3  h=0.012  beta=0.4201  max=3.12710
+k=3  h=0.008  beta=0.4197  max=3.12712
+k=3  h=0.006  beta=0.4196  max=3.12713
+k=3  extrapolated 3.1271
+k=3  range [-4, 5]: 3.1253, range [-3, 4]: 3.1270
+k=4  h=0.012  beta=0.1370  max=7.68713
+k=4  h=0.008  beta=0.1370  max=7.68829
+k=4  h=0.006  beta=0.1370  max=7.68869
+k=4  extrapolated 7.6892
+k=4  range [-4, 5]: 7.6883, range [-3, 4]: 7.6883
+k=5  h=0.012  beta=0.0501  max=20.33515
+k=5  h=0.008  beta=0.0500  max=20.34595
+k=5  h=0.006  beta=0.0500  max=20.34947
+k=5  extrapolated 20.3544

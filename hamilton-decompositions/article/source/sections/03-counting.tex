@@ -1,0 +1,68 @@
+\section{Elementary counting}\label{sec:counting}
+
+\subsection{Hamilton cycles containing a given forest}
+A \emph{linear forest} is a graph whose components are paths. For a linear forest $S$ on $[N]$ let $P(S)$ be the number of its paths with at least one edge.
+
+\begin{lemma}\label{lem:forest}
+Let $S$ be a linear forest with $k\le N-1$ edges and $N\ge3$. The number of Hamilton cycles of $K_N$ containing $S$ is $2^{P(S)-1}(N-k-1)!$. Hence, for a uniform Hamilton cycle $C$ of $K_N$,
+\begin{equation}\label{eq:forest}
+ \PP(S\subset C)=2^{P(S)}\frac{(N-k-1)!}{(N-1)!}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Regard each path of $S$ as one object. There are $N-k$ objects, $P=P(S)$ of which can be traversed in two ways. A cyclic arrangement of the objects with chosen traversals is an oriented Hamilton cycle containing $S$; there are $(N-k-1)!\,2^{P}$ of them. If $N-k\ge3$, or if $N-k\le2$ and $P\ge1$, reversing the orientation is a free involution on them (the cases $N-k\le2$ are checked directly), and we obtain $2^{P-1}(N-k-1)!$. If $P=0$ then $k=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:allsizes}
+For all large $N$, a uniform Hamilton cycle $C$ of $K_N$ and every set $S$ of edges, $\PP(S\subset C)\le(6/N)^{|S|}$.
+\end{lemma}
+\begin{proof}
+Let $k=|S|$; the probability is zero unless $S$ is a linear forest or a Hamilton cycle. In the second case it is $1/\pmk\le(6/N)^N$. In the first, $P(S)\le k$ and $(N-1-k)!/(N-1)!\le(\e/(N-1))^k$, so \eqref{eq:forest} is at most $(2\e/(N-1))^k$, and $2\e<6$.
+\end{proof}
+
+\subsection{Exchanges}
+\begin{lemma}\label{lem:edge}
+\begin{enumerate}
+\item Let $H$ be a $D$-regular graph on $[N]$ with $D\ge3N/4$, let $S$ be a set of a bounded number of edges and $N$ large. A uniform Hamilton cycle $C$ of $H$ satisfies $\PP(S\subset C)\le(8/N)^{|S|}$.
+\item Let $A$ be a graph of maximum degree at most $l=o(N)$. A uniform Hamilton cycle $C$ of $K_N$ avoiding $A$ contains a given edge $xy\notin A$ with probability $\frac2N\bigl(1+O(\frac{l+1}N)\bigr)$, and it contains a given bounded set of $k$ edges with probability $O(N^{-k})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Both graphs have a Hamilton cycle by Dirac's theorem. Let $H$ be $D$-regular, or $H$ the complement of $A$. Let $xy\notin S$, and let $C\supset S\cup\{xy\}$ be oriented so that $x$ precedes $y$. Choose an edge $uv$ of $C$, oriented in the same sense, with $u,v$ not ends of edges of $S\cup\{xy\}$, such that $ux,vy$ are edges of $H$ not in $C$. Removing $xy,uv$ from $C$ leaves a path from $y$ to $u$ and a path from $v$ to $x$; adding $xu,yv$ gives again a single cycle $C'$, which contains $S$ and not $xy$. Conversely, given $C'$, the vertex $u$ is one of the two neighbours of $x$ and $v$ one of the two neighbours of $y$, and exactly two of these four choices give a single cycle after the reverse exchange. So each $C'$ arises at most twice. The number of admissible $uv$ is at least $2D-N-O(1)\ge N/4$ in case (1), and at least $N-O(l+1)$ in case (2). Hence
+\[
+ \PP(S\cup\{xy\}\subset C)\le\frac{2}{\#\{\text{admissible }uv\}}\,\PP(S\subset C).
+\]
+This gives (1), and the upper bounds in (2).
+
+For the lower bound in (2), let $C'$ be a cycle avoiding $A$ with $xy\notin C'$, and orient it. Take for $(u,v)$ the two successors of $x$ and $y$, or the two predecessors; then $u\ne v$, and replacing $xu,yv$ by $xy,uv$ gives a Hamilton cycle containing $xy$, which is allowed unless $uv\in A$ or $uv\in C'$. By the upper bound just proved, a given set of two edges lies in $C'$ with probability $O(N^{-2})$, and of three edges with probability $O(N^{-3})$. Hence the expected numbers of excluded pairs are $O(Nl\cdot N^{-2})$ and $O(N^2\cdot N^{-3})$. A cycle $C\ni xy$ arises at most $N$ times (choose $uv$). Therefore $2\bigl(1-O(\frac{l+1}N)\bigr)\PP(xy\notin C)\le N\,\PP(xy\in C)$, and $\PP(xy\notin C)=1-O(1/N)$.
+\end{proof}
+
+Excluding edges one at a time gives (for regular $A$ see also \cite{Lyu}): if $A$ has $m_0$ edges and maximum degree at most $l=o(N)$, then a uniform Hamilton cycle of $K_N$ avoids $A$ with probability
+\begin{equation}\label{eq:avoid}
+ \exp\Bigl(-\frac{2m_0}N+O\Bigl(\frac{m_0(l+1)}{N^2}\Bigr)\Bigr).
+\end{equation}
+
+\subsection{Very dense graphs, incidences, small degrees}
+\begin{lemma}\label{lem:nearcomplete}
+Uniformly for $0\le\jc\le N^{1/4}$ and $j=n-\jc$, every $2j$-regular graph $G$ satisfies $Z(G)=\pmk\exp(-2\jc+O(\jc^{\,2}/N))$, hence $|Z(G)/z_{2j}-1|\le C\jc^{\,2}/N$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:avoid} to the complement of $G$, which has degree $2\jc$; the mean $z_{2j}$ then has the same form.
+\end{proof}
+
+The map $(G,F)\mapsto(G\setminus F,F)$ is a bijection from the pairs formed by a $2j$-regular graph $G$ and a Hamilton cycle $F$ of $G$ to the pairs formed by a $(2j-2)$-regular graph $G'$ and a Hamilton cycle $F$ of its complement, which has degree $2n-2j+2$. Hence, as in \TF{(3.3)},
+\begin{equation}\label{eq:inc}
+ \Nr_{2j}z_{2j}=\Nr_{2j-2}z_{2n-2j+2},\qquad\text{so}\qquad\Nr_{2k}P_k=\prod_{i=1}^kz_{2n-2i+2}.
+\end{equation}
+Let $C_k=\sum_G\Col(G)$, over $2k$-regular $G$: the number of ordered $k$-tuples of disjoint Hamilton cycles of $K_N$.
+
+\begin{lemma}\label{lem:smallcounts}
+Uniformly for $1\le k\le2b$,
+\begin{equation}\label{eq:ck}
+ C_k=\pmk^k\exp\bigl(-k(k-1)+O(k^3/N)\bigr),\qquad\Nr_{2k}P_k=C_k(1+o(1)).
+\end{equation}
+Consequently the random construction gives to each ordered $k$-tuple of disjoint Hamilton cycles the probability $(1+O(k^3/N))/C_k$.
+\end{lemma}
+\begin{proof}
+When $i$ disjoint cycles have been chosen, the next one avoids a $2i$-regular graph with $Ni$ edges; by \eqref{eq:avoid} there are $\pmk\exp(-2i+O(i^2/N))$ choices. Multiply over $i<k$. By \eqref{eq:inc} and Lemma~\ref{lem:nearcomplete}, $\Nr_{2k}P_k=\prod_{i<k}\pmk\exp(-2i+O(i^2/N))$.
+\end{proof}

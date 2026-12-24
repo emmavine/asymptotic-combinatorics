@@ -1,0 +1,78 @@
+\section{Introduction}
+
+\subsection{The problem}
+Let $k\ge2$ and $E=[n]^k$. A \emph{perfect matching} (or axial $k$-index assignment) is a set of $n$ cells of $E$ whose $i$-th coordinates are pairwise distinct, for each $i\le k$; in other words a perfect matching of the complete $k$-partite $k$-uniform hypergraph with parts of size $n$. The set $\M$ of perfect matchings has $(n!)^{k-1}$ elements. Let $(\xi_e)_{e\in E}$ be independent $\Exp(1)$ random variables and
+\[
+C_{n,k}=\min_{M\in\M}\sum_{e\in M}\xi_e .
+\]
+For $k=2$ this is the random assignment problem, whose limit $\pi^2/6$ was established by Aldous~\cite{Ald01}. Here $k\ge3$ is fixed and $n\to\infty$; ``with high probability'' means with probability tending to $1$.
+
+\subsection{Results}
+Put
+\begin{equation}\label{eq:ell}
+a(t)=\log\frac{\e^t-1}{t},\qquad
+\ell_k=\sup_{\beta>0}\frac1\beta\Bigl[k-1+\log\beta+\frac1\beta\int_0^\beta a(t)\dif t\Bigr].
+\end{equation}
+
+\begin{maintheorem}\label{thm:main}
+For every fixed integer $k\ge3$,
+\[
+\lim_{n\to\infty}\PP\bigl(\e^{k-2}+\tfrac14\le n^{k-2}C_{n,k}\le \e^{k-2}+18\bigr)=1 .
+\]
+Moreover $\ell_k>\e^{k-2}+\frac14$ and, for every $\eps>0$, $n^{k-2}C_{n,k}\ge\ell_k-\eps$ with high probability. For $k\ge8$ one may replace $18$ by $10.3$.
+\end{maintheorem}
+
+The two-sided bound displayed in Theorem~\ref{thm:main}, with the constants $\frac14$ and $18$, has been formally verified in Lean~4; the other statements of this paper have not (Section~\ref{sec:formal}).
+
+In other words, for every $k\ge3$ and every $\delta>0$ there is $n_0(k,\delta)$ such that the event has probability at least $1-\delta$ for all $n\ge n_0(k,\delta)$. The constants $\frac14$, $18$ and $10.3$ do not depend on $k$, but $n_0$ does: nothing is claimed when $k$ grows with $n$.
+
+For large $k$ the window is narrower. Let $u_k=\inf\{x:\lim_n\PP(n^{k-2}C_{n,k}\le x)=1\}$. Then (Section~\ref{sec:upper})
+\begin{equation}\label{eq:largek}
+\limsup_{k\to\infty}\bigl(u_k-\e^{k-2}\bigr)\le 9.7 .
+\end{equation}
+
+\begin{corollary}\label{cor:mean}
+For every fixed $k\ge3$,
+\[
+\e^{k-2}+\tfrac14<\ell_k\le\liminf_{n\to\infty}n^{k-2}\E C_{n,k}\le\limsup_{n\to\infty}n^{k-2}\E C_{n,k}\le \e^{k-2}+18,
+\]
+where $18$ may be replaced by $10.3$ if $k\ge8$; moreover $\limsup_{k\to\infty}\bigl(\limsup_n n^{k-2}\E C_{n,k}-\e^{k-2}\bigr)\le9.7$. In particular $\limsup_n n^{k-2}\E C_{n,k}\le\e^{k-1}$ for every $k\ge5$.
+\end{corollary}
+
+\begin{proof}
+Since $C_{n,k}\ge0$, the lower bound follows from Theorem~\ref{thm:main}. For the upper bound suppose that $\delta_n=\PP(C_{n,k}>x_n)\to0$. Each $\xi_e$ has the law of the minimum of $m$ independent copies of an $\Exp(1/m)$ variable (mean $m$), so the costs can be realised as $\xi_e=\min_{i\le m}\zeta^{(i)}_e$ with $m$ independent fields $\zeta^{(i)}$ of that law. As $C_{n,k}$ is monotone in the costs, $C_{n,k}>mx_n$ forces the minimum for each field $\zeta^{(i)}/m$, which is distributed as $C_{n,k}$, to exceed $x_n$. Hence $\PP(C_{n,k}>mx_n)\le\delta_n^m$, and
+\[
+\E C_{n,k}=\int_0^\infty\PP(C_{n,k}>t)\dif t\le x_n\Bigl(1+\sum_{m\ge1}\delta_n^m\Bigr)=(1+o(1))x_n .
+\]
+Apply this with $x_n=n^{2-k}x$ for any $x>u_k$: we get $\limsup_nn^{k-2}\E C_{n,k}\le u_k$, and the upper bounds follow from those for $u_k$ in Theorem~\ref{thm:main} and \eqref{eq:largek}. Finally $\e^{k-1}-\e^{k-2}\ge\e^4-\e^3>18$ for $k\ge5$.
+\end{proof}
+
+The second theorem concerns other laws. For $s>0$ set
+\[
+c_0(k,s)=\frac{s}{\e}\Bigl(\frac{\e^{k-1}}{\Gamma(s+1)}\Bigr)^{1/s},
+\]
+so that $c_0(k,1)=\e^{k-2}$.
+
+\begin{maintheorem}\label{thm:power}
+Let $s>0$, let the costs $\xi_e$ be independent copies of a nonnegative random variable $\xi$ with $\PP(\xi\le t)=(1+o(1))\,t^s$ as $t\to0$, and let $C_{n,k}$ be the minimal cost.
+\begin{enumerate}
+\item For every integer $k\ge3$ with $k>s+1$ and every $\eps>0$, with high probability $n^{\frac{k-1}{s}-1}C_{n,k}\ge c_0(k,s)(1-\eps)$.
+\item There are $k_0(s)$ and $K_s$ such that for every fixed $k\ge k_0(s)$ and every $\eps>0$, with high probability $n^{\frac{k-1}{s}-1}C_{n,k}\le c_0(k,s)\,(1+K_s\e^{-k}+\eps)$.
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:power} says nothing about $\E C_{n,k}$: this would require an assumption on the upper tail of $\xi$.
+
+\subsection{What was known}
+Martin, Mézard and Rivoire~\cite{MMR05,MMR04} studied the problem with the cavity method of statistical physics. The lower bound $\e^{k-2}$ is their first-moment bound, and they predict limits $c_k$, with numerical values for small $k$. On the rigorous side, Frieze and Sorkin~\cite[Theorem~1]{FS} recorded that the cost is at least of order $n^{2-k}$ and, by the theorem of Johansson, Kahn and Vu~\cite{JKV} (of which we have read only the abstract) on perfect matchings in random hypergraphs, at most of order $n^{2-k}\log n$; they also gave efficient algorithms for $k=3$. Frankston, Kahn, Narayanan and Park~\cite[Theorem~1.7 and Corollary~1.8]{FKNP} removed the logarithm: $\E C_{n,k}=\Theta(n^{2-k})$, with an unspecified universal constant in the upper bound. Frieze, Pegden and Tkocz~\cite{FPT} studied another model of costs.
+
+Krokhmal, Grundel and Pardalos~\cite{KGP07} announced that $n^{2-k}\lesssim\E C_{n,k}\lesssim\e^{k-1}n^{2-k}$ for fixed $k$ and costs with density one at zero. We have read the 2005 preprint version, not the published one. Its upper bound uses a sparse set of cheap cells in which the expected number of perfect matchings is at least one, and refers for the proof of the key lemmas to another paper, by Grundel, Oliveira, Pardalos and Pasiliao~\cite{GOPP}. We have seen only the bibliographic record of that paper: neither its text nor its abstract was accessible to us. A mean at least one does not by itself give the existence of a matching. We therefore do not rely on the statement; Corollary~\ref{cor:mean} gives this upper bound for $\Exp(1)$ costs when $k\ge5$.
+
+\subsection{Method, and what is not new in it}
+The lower bound is a first moment restricted to a typical event which fixes the empirical distribution of the costs; this gains at least $\frac14$ over the plain first moment (Section~\ref{sec:lower}). The closest work we know is an anonymous public manuscript~\cite{Anon}, which treats three indices with another law of costs (density $x^2/2$ at zero) and improves the first-moment bound by conditioning on the costs seen at each vertex. This is the same idea with a finer conditioning. We have read only parts of it, have not checked its proofs, and use nothing from it.
+
+The upper bound uses the fragmentation method of~\cite{FKNP}, in the Bayesian (planted) form of Mossel, Niles-Weed, Sun and Zadik~\cite{MNSZ}; a related planted computation for hypergraphs, in a reconstruction problem, is due to Villani and Yang~\cite{VY}. The point is to run the \emph{first} step exactly at the first-moment value, so that it carries the constant $\e^{k-2}$. Reaching first-moment thresholds exactly is not new: Narayanan and Schacht~\cite{NS} did so for nonlinear Hamilton cycles in random hypergraphs, by a second moment method, and Zhukovskii~\cite{Zhu} for a wide class of spanning regular subgraphs of random graphs, by fragmentation. Neither statement concerns costs, and for perfect matchings of random hypergraphs the threshold for existence exceeds the first-moment value by a logarithmic factor~\cite{JKV,Kahn} (we have read only the abstracts of these two papers), so a threshold statement does not give $C_{n,k}$. The steps after the first one could also be replaced by an appeal to~\cite[Theorem~1.7]{FKNP}, at the price of an unspecified constant in place of $18$; we give a direct proof with explicit constants. Because the relevant exponents are convex or monotone, each step of the iteration requires only one evaluation of a closed formula. What we have not found in the literature is the two-sided estimate with an additive error for this problem.
+
+\subsection{What remains open}
+We do not know whether $n^{k-2}C_{n,k}$ converges, nor whether it is concentrated at fixed $k$. For $k=3$ and $k=4$ the window of Theorem~\ref{thm:main} is wide compared with $\e^{k-2}$. See Section~\ref{sec:open}.
+

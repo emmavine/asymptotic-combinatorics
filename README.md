@@ -5,11 +5,14 @@ Research articles by Emma Vine. The main theorem of each has a Lean 4 formalizat
 | Result | Article | Lean proof | Status |
 |---|---|---|---|
 | Every matching of the hypercube `Q_n` is contained in a Hamilton cycle, for all sufficiently large `n` (asymptotic form of a question of Ruskey and Savage, 1993) | [ruskey-savage/article](ruskey-savage/article), [doi:10.5281/zenodo.25547202](https://doi.org/10.5281/zenodo.25547202) | [ruskey-savage/lean](ruskey-savage/lean) | Written proof complete, theorem checked by the Lean kernel. |
-| The number `H_n` of cyclic binary Gray codes of length `n` satisfies `H_n^(1/2^n) = n/e + O(log n)`; count of the codes with a prescribed number of changes in each coordinate | [gray-codes/article](gray-codes/article), [doi:10.5281/zenodo.25547340](https://doi.org/10.5281/zenodo.25547340) | [gray-codes/lean](gray-codes/lean) | Written proofs complete. The first theorem is checked by the Lean kernel, the second one is not. |
+| The number `H_n` of cyclic binary Gray codes of length `n` satisfies `H_n^(1/2^n) = n/e + O(log n)`; count of the codes with a prescribed number of changes in each coordinate | [gray-codes/article](gray-codes/article), [doi:10.5281/zenodo.25601876](https://doi.org/10.5281/zenodo.25601876) | [gray-codes/lean](gray-codes/lean) | Written proofs complete. The first theorem is checked by the Lean kernel, the second one is not. |
 | Asymptotic number of one-factorizations of the complete graph `K_{2n}` (schedules of a round-robin tournament for `2n` teams): with numbered rounds and `d = 2n - 1`, it is equivalent to `2^(n-1) e^(n/2 - 2/3) (d!^2/d^d)^n` | [one-factorizations/article](one-factorizations/article), [doi:10.5281/zenodo.25580271](https://doi.org/10.5281/zenodo.25580271) | [one-factorizations/lean](one-factorizations/lean) | Written proof of the formula complete, and checked by the Lean kernel without any hypothesis. The other results of the article use a published theorem of Gao for some degrees, and are not formalized. |
+| Asymptotic number of 2-factorizations of the complete graph `K_{2n+1}`: with numbered factors, it is equivalent to `e^(-35/48) 2^n ((2n+1)/π)^(n/2) e^(-3n/4) ((2n)!)^n (n!/n^n)^(2n+1)` | [two-factorizations/article](two-factorizations/article), [doi:10.5281/zenodo.25601442](https://doi.org/10.5281/zenodo.25601442) | [two-factorizations/lean](two-factorizations/lean) | Written proof complete, formula checked by the Lean kernel, without any hypothesis. |
+| Asymptotic number of Hamiltonian decompositions of `K_{2n+1}`: with numbered cycles, it is equivalent to `e^(-5/12) ((2n)!)^n (n!/n^n)^(2n+1)` | [hamilton-decompositions/article](hamilton-decompositions/article), [doi:10.5281/zenodo.25601588](https://doi.org/10.5281/zenodo.25601588) | [hamilton-decompositions/lean](hamilton-decompositions/lean) | Written proof complete, formula checked by the Lean kernel, without any hypothesis. |
 | Under explicit conditions of expansion and dispersion, a doubly stochastic matrix `W` is realized by a random Hamilton cycle which uses each arc `xy` with probability exactly `W_xy` | [arc-marginals/article](arc-marginals/article), [doi:10.5281/zenodo.25555561](https://doi.org/10.5281/zenodo.25555561) | [arc-marginals/lean](arc-marginals/lean) | Written proof complete, main theorem checked by the Lean kernel. Its consequences are only partly formalized. |
 | The maximal entropy per tile of the tilings by ribbons of length `n` is `log2(n) + log2(e/pi) + o(1)`, for arbitrary regions and for rectangles (question of Blackburn, Chen and Kargin, 2025) | [ribbon-tilings/article](ribbon-tilings/article), [doi:10.5281/zenodo.25558896](https://doi.org/10.5281/zenodo.25558896) | [ribbon-tilings/lean](ribbon-tilings/lean) | Written proofs complete. The limits and explicit bounds are checked by the Lean kernel; the sharper error term of the appendix is not. |
 | For every simple `d`-regular bipartite graph on `n + n` vertices with independent exponential edge costs of mean one, the least cost `C` of a perfect matching satisfies `dC/n → π²/6` as `d → ∞`, uniformly over the graphs (Conjecture 1 of Frieze and Johansson) | [random-assignment/article](random-assignment/article), [doi:10.5281/zenodo.25561433](https://doi.org/10.5281/zenodo.25561433) | [random-assignment/lean](random-assignment/lean) | Written proof complete; the theorem for exponential costs is checked by the Lean kernel without any hypothesis. The other results of the article are not formalized. |
+| Random assignment problem with `k ≥ 3` indices and independent exponential costs: with probability tending to one, `n^(k-2)` times the least cost lies between `e^(k-2) + 1/4` and `e^(k-2) + 18` | [multi-index-assignment/article](multi-index-assignment/article), [doi:10.5281/zenodo.25601752](https://doi.org/10.5281/zenodo.25601752) | [multi-index-assignment/lean](multi-index-assignment/lean) | Written proofs complete. The two-sided bound with the constants 1/4 and 18 is checked by the Lean kernel; the sharper constants, the expectation and the other cost distributions are not. |
 | Large posets of width at least `n^a`, on `n` elements: the linear extensions can be listed cyclically by exchanges of two consecutive elements if and only if there are as many even as odd ones (case of large width of a conjecture of Ruskey, 1992) | [ruskey-linear-extensions/article](ruskey-linear-extensions/article), [doi:10.5281/zenodo.25579813](https://doi.org/10.5281/zenodo.25579813) | [ruskey-linear-extensions/lean](ruskey-linear-extensions/lean) | Written proofs complete. The main theorems are checked by the Lean kernel; the corollaries on Young tableaux, on almost all posets and on permutations with a given signature are not formalized. |
 | Every connected Eulerian graph of minimum degree `δ` has at least `δ - C` pairwise compatible Euler tours, for an absolute constant `C`, and the same for digraphs (conjecture of Jackson, 1987, up to an additive constant) | [compatible-euler-tours/article](compatible-euler-tours/article), [doi:10.5281/zenodo.25580117](https://doi.org/10.5281/zenodo.25580117) | [compatible-euler-tours/lean](compatible-euler-tours/lean) | Written proof complete. The existence of the tours is checked by the Lean kernel; the count of the families of tours is not formalized. The constant is enormous. |
 | Expected cost of a minimum spanning tree with random edge costs: two conjectures of Frieze, Ruszinkó and Thoma (2000) | [random-spanning-trees/article](random-spanning-trees/article), [doi:10.5281/zenodo.25579907](https://doi.org/10.5281/zenodo.25579907) | [random-spanning-trees/lean](random-spanning-trees/lean) | Written proofs complete. The two conjectures are checked by the Lean kernel; the three other theorems of the article are not formalized. |
@@ -37,15 +40,21 @@ bash check.sh        # compiles everything, checks the statement and prints the 
 - Emma Vine, *Every matching of a high-dimensional hypercube extends to a Hamilton cycle*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25547202](https://doi.org/10.5281/zenodo.25547202).
 - Emma Vine, *Counting cyclic Gray codes with and without a prescribed spectrum*, preprint, Zenodo, 2026,
-  [doi:10.5281/zenodo.25547340](https://doi.org/10.5281/zenodo.25547340).
+  [doi:10.5281/zenodo.25601876](https://doi.org/10.5281/zenodo.25601876).
 - Emma Vine, *An asymptotic formula for the number of one-factorizations of the complete graph*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25580271](https://doi.org/10.5281/zenodo.25580271).
+- Emma Vine, *An asymptotic formula for the number of 2-factorizations of the complete graph*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25601442](https://doi.org/10.5281/zenodo.25601442).
+- Emma Vine, *An asymptotic formula for the number of Hamiltonian decompositions of the complete graph*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25601588](https://doi.org/10.5281/zenodo.25601588).
 - Emma Vine, *Prescribing the arc marginals of a random Hamilton cycle*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25555561](https://doi.org/10.5281/zenodo.25555561).
 - Emma Vine, *The entropy of long ribbon tilings in rectangles and in arbitrary regions*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25558896](https://doi.org/10.5281/zenodo.25558896).
 - Emma Vine, *Random assignment on regular bipartite graphs*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25561433](https://doi.org/10.5281/zenodo.25561433).
+- Emma Vine, *The minimum cost of a random multi-index assignment*, preprint, Zenodo, 2026,
+  [doi:10.5281/zenodo.25601752](https://doi.org/10.5281/zenodo.25601752).
 - Emma Vine, *Gray codes for the linear extensions of posets of large width*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25579813](https://doi.org/10.5281/zenodo.25579813).
 - Emma Vine, *Pairwise compatible Euler tours up to an additive constant*, preprint, Zenodo, 2026,
@@ -59,8 +68,8 @@ bash check.sh        # compiles everything, checks the statement and prints the 
 
 ## Use of AI tools
 
-This work relies heavily on AI systems: Astra (versions 6.2 and 6.3) and Claude (Anthropic; mainly the models Opus 5.6 and
-Sonnet 5.6, used through Claude Code). They contributed to the search for the proofs, including the main ideas, to the writing of the
+This work relies heavily on AI systems: Astra (versions 6.2 and 6.3), Neon, and Claude (Anthropic; mainly the models Opus 5.6
+and Sonnet 5.6, used through Claude Code). They contributed to the search for the proofs, including the main ideas, to the writing of the
 articles, and to the Lean formalizations. The systems used differ from one article to another; each article gives the details. The
 author directed the work.
 
@@ -72,3 +81,5 @@ The articles are distributed under the Creative Commons Attribution 4.0 Internat
 and `arc-marginals/lean` are adapted from a third-party project under the same license; see
 [gray-codes/lean/NOTICE](gray-codes/lean/NOTICE) and [arc-marginals/lean/NOTICE](arc-marginals/lean/NOTICE). The folders
 `ruskey-linear-extensions/lean` and `compatible-euler-tours/lean` contain a copy of the Lean library of `arc-marginals`.
+`two-factorizations/lean` contains a copy of a part of the library of `one-factorizations`, and `hamilton-decompositions/lean` contains
+copies of parts of both.

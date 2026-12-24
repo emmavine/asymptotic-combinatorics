@@ -1,0 +1,60 @@
+\section{Common edges between crossed cells}\label{sec:collisions}
+
+We prove input~(3) of Section~\ref{sec:block}. Fix a typical profile and $3\le k\le2b$. By inputs (1) and (2), already proved,
+\begin{equation}\label{eq:lowerE}
+ \PP(\mathcal E)\ge N^{-2k}.
+\end{equation}
+
+\subsection{One cell}
+Let $S$ be a finite set, $|S|=K$ even, $M_1,M_2$ matchings of $S$, and $G$ uniform in $\mathcal G(S;M_1,M_2)$. Let $\mathsf E$ be a set of unordered pairs of distinct points of $S$, each point lying in at most $D$ of them, with $|\mathsf E|\le 3K$, and $q=|\mathsf E\cap(M_1\cup M_2)|$.
+
+\begin{lemma}\label{lem:avoid}
+Let $R\ge1$ with $4R+8\le K$, and $\eta=C_1(D(R+1)+q+R)/K$ with a suitable absolute constant $C_1$. If $\eta\le1$, then
+\[
+ \PP(G\cap \mathsf E=\emptyset)=\e^{-|\mathsf E|/K}+O\Bigl(\eta+\frac{4^R}{R!}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Put $X=|G\cap \mathsf E|$ and $\lambda=|\mathsf E|/K\le3$. Let $s<R$ and condition on $s$ distinct edges $e_1,\dots,e_s$ of $\mathsf E$ belonging to $G$. Contracting them, the rest of $G$ is uniform in $\mathcal G(S_s;M_1^s,M_2^s)$, $|S_s|=K-2s$. Let $\mathsf E_s$ be the set of pairs of $\mathsf E$ inside $S_s$. Then $|\mathsf E_s|=|\mathsf E|-O(Ds)$, and at most $q+2s$ of its pairs lie in $M_1^s\cup M_2^s$, since a contraction creates at most one new edge in each $M_i$. By Lemma~\ref{lem:edgeratio},
+\[
+ \sum_{e\in \mathsf E_s}\PP(e\in G\mid e_1,\dots,e_s)=\frac{1}{K-2s-2}\sum_{e\in \mathsf E_s\setminus(M_1^s\cup M_2^s)}(1+\delta_e).
+\]
+The pairs with $\delta_e\ne0$ have both ends among the $2\mathsf m$ points on no common edge, so there are at most $2\mathsf mD$ of them, each with $|\delta_e|\le C/\mathsf m$: the sum of the $|\delta_e|$ is $O(D)$, \emph{whatever the number of common edges}. Hence the left side is $\lambda+O(\eta)$, uniformly in the history. Iterating, $\E(X)_r=(\lambda+O(\eta))^r$ for the falling factorial moments, $r\le R$, so that $|\E(X)_r-\lambda^r|\le r\eta(\lambda+\eta)^{r-1}$ (with $C_1$ adjusted). Now $\bigl|\ind_{\{X=0\}}-\sum_{r<R}(-1)^r(X)_r/r!\bigr|\le(X)_R/R!$, and $\lambda+\eta\le4$.
+\end{proof}
+
+\subsection{Two tail bounds for a uniform matching}
+Let $G$ be a uniform matching of a set of $M$ points.
+
+(a) If $Y$ is a function of $G$ which changes by at most $8$ when two edges of $G$ are replaced by two others, then $\PP(|Y-\E Y|\ge t)\le2\exp(-t^2/(64M))$. Indeed, reveal the partners of the points one edge at a time; two possible partners are exchanged by such a replacement, which maps the completions of one onto those of the other. So the martingale $\E[Y\mid\cdot]$ has $M/2$ steps bounded by $8$, and Azuma's inequality applies.
+
+(b) If $F$ is a set of at most $3M$ pairs, and $12\le r\le M/4$, then $\PP(|G\cap F|\ge 2r)\le 2^{-r}$. Indeed $\E(|G\cap F|)_r\le|F|^r(M-2r)^{-r}\le6^r$, and Markov's inequality gives $6^r/(2r)_r\le(6/r)^r$.
+
+\subsection{Adding one cell}
+For a set $T$ of cells let $\mathcal D_T$ be the intersection of $\mathcal E$ with the event that no two crossed cells of $T$ have a common edge. So $\mathcal D_\emptyset=\mathcal E$ and $\mathcal D_{\rm all}=\mathcal S_\times\cap\mathcal E$. Let $\beta\notin T$, let $n_T$ be the number of cells of $T$ crossed with $\beta$, and $\mu_T=8n_T/(2k-1)^2\le2$.
+
+\begin{lemma}\label{lem:onecell}
+$\PP(\mathcal D_{T\cup\{\beta\}})=\e^{-\mu_T}\PP(\mathcal D_T)\bigl(1+O(N^{-1/10})\bigr)+O\bigl(\exp(-cN^{1/10})\bigr)$, uniformly.
+\end{lemma}
+\begin{proof}
+Fix all matchings but $G_\beta$, and let $M_1,M_2$ be the matchings of $S_\beta$ given by the rests of the row and of the column of $\beta$. Given that the other lines are Hamiltonian, $\mathcal E$ means $G_\beta\in\mathcal G(S_\beta;M_1,M_2)$. For $\mathcal D_{T\cup\{\beta\}}$, $G_\beta$ must moreover avoid the set $\mathsf E$ of pairs $xy$ of $S_\beta$ whose vertices $u\ne v$ are joined in a cell of $T$ crossed with $\beta$. (In $\mathcal E$ there are no loops, and no common edge between two cells of one line.) A half-edge lies in at most $D=4k$ pairs of $\mathsf E$, since $u$ has degree $2k$ in all.
+
+\emph{Exceptional events.} For a cell $c$ crossed with $\beta$ put $Y_c=\sum a_\beta(u)a_\beta(v)$, the sum over the edges $uv$ of $G_c$ with $u\ne v$ (loops are left out), and let $F_{i,c}$ $(i=1,2)$ be the set of pairs of half-edges of $c$, at distinct vertices $u,v$, such that $M_i$ matches a half-edge of $\beta$ at $u$ with one at $v$. Then $M_i$ does not depend on $G_c$, and $|F_{i,c}|\le 3M_c$. Let $\mathcal B$ be the event that for some such $c$, $|Y_c-\E Y_c|\ge N^{4/5}$ or $|G_c\cap F_{i,c}|\ge2r$ with $r=\lceil N^{1/10}\rceil$. By (a) and (b), applied to $G_c$ with all other matchings fixed, $\PP(\mathcal B)\le\exp(-cN^{1/10})$. The event $\mathcal B$ does not depend on $G_\beta$.
+
+\emph{Outside $\mathcal B$.} If the other lines are Hamiltonian and the crossed cells of $T$ have no common edge, then no edge lies in two cells of $T$ crossed with $\beta$, and $|\mathsf E|=\sum_{c\in T\text{ crossed with }\beta}Y_c$. Here
+\[
+ \E Y_c=\frac{\bigl(\sum_va_ca_\beta\bigr)^2-\sum_va_c^2a_\beta^2}{2(M_c-1)},
+\]
+so by \eqref{eq:typical} $\E Y_c/M_\beta=\frac8{(2k-1)^2}+O(N^{-1/10}k^{-2})$. Hence $|\mathsf E|/M_\beta=\mu_T+O(N^{-1/10})$. Moreover $q=|\mathsf E\cap(M_1\cup M_2)|\le 8rk^2$. Lemma~\ref{lem:avoid}, with $K=M_\beta\ge N/k$, $R=r$, $\eta=O(k^3N^{-9/10})$, gives
+\[
+ \PP(G_\beta\text{ avoids }\mathsf E\mid G_\beta\in\mathcal G(S_\beta;M_1,M_2))=\e^{-\mu_T}\bigl(1+O(N^{-1/10})\bigr).
+\]
+Averaging over the other matchings outside $\mathcal B$, and bounding the contribution of $\mathcal B$ by $\PP(\mathcal B)$, gives the lemma.
+\end{proof}
+
+\begin{proof}[Proof of input (3)]
+Add the $k^2$ cells one at a time. The sum of the numbers $n_T$ is the number of unordered crossed pairs, $k^2(k-1)^2/2$, so the sum of the $\mu_T$ is
+\[
+ \frac{4k^2(k-1)^2}{(2k-1)^2}=k^2-k-\frac14+\frac1{4(2k-1)^2}.
+\]
+The relative errors add up to $O(k^2N^{-1/10})=o(1)$, and the additive errors, at most $k^2\exp(-cN^{1/10})$, are negligible compared with $\e^{-k^2}\PP(\mathcal E)$ by \eqref{eq:lowerE}. This gives input (3), uniformly for $3\le k\le2b$.
+\end{proof}

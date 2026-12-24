@@ -1,0 +1,46 @@
+\section{Notation and plan of the proof}\label{sec:overview}
+
+\subsection{Notation}
+The notation is that of \cite{TF}. All graphs are simple and labelled on $[N]$, unless multigraphs are mentioned, and
+\[
+ N=2n+1,\qquad d=N-1=2n,\qquad b=\lfloor N^{1/200}\rfloor .
+\]
+The letter $j$ denotes half a degree: a graph of degree $2j$ has density $p=j/n$. We write $\mu_r$ for the uniform law on $r$-regular graphs on $[N]$, $\E_r$ for its expectation and $\Nr_r$ for the number of these graphs. The colours are now \emph{Hamilton cycles}: for a $2j$-regular graph $G$ let $Z(G)$ be the number of Hamilton cycles of $G$ and $\Col(G)$ the number of its ordered Hamiltonian decompositions. Put $\pmk=Z(K_N)=(N-1)!/2$ and
+\[
+ z_{2j}=\E_{2j}Z,\qquad P_j=\prod_{i=1}^jz_{2i},\qquad f_j(G)=\Col(G)/P_j .
+\]
+(Walecki's construction and relabelling show $z_{2j}>0$ for $j\ge1$.) The number of $2$-factors of $K_N$ is denoted by $\jj$. All $O(\cdot)$ and $o(\cdot)$ refer to $N\to\infty$.
+
+\subsection{Plan}
+Let $\Qlaw$ be the law of the construction which removes from $K_N$ a uniformly random Hamilton cycle, then a random Hamilton cycle of what remains, and so on; let $G_j$ be the graph of degree $2j$ left after $n-j$ steps. Section~\ref{sec:counting} contains elementary counting. Sections~\ref{sec:zerofree} and~\ref{sec:concentration} give the concentration of $Z$ through a polynomial without zeros on a large disc. Sections~\ref{sec:block}--\ref{sec:collisions} prove that $f_k$ is close to $1$ in mean square when $k\to\infty$, $k\le2b$. Section~\ref{sec:entropy} deduces $\Col(K_N)\sim P_n$, and Section~\ref{sec:evaluation} evaluates $P_n$.
+
+\subsection{What is taken from the two articles}\label{ss:borrowed}
+Numbers of the form ``\TF{4.1}'' refer to the companion article, those of the form ``\OF{7.6}'' to \cite{OF}. The notation is as above: $G$ has the law $\mu_r$, $p=r/(N-1)$, $p_*=\min(p,1-p)$, $r_*=\min(r,N-1-r)$, and $a_e=\ind_{\{e\in G\}}-p$.
+
+\emph{Statements used as they stand.}
+\begin{enumerate}
+\item \TF{Theorem~A}: the number of ordered $2$-factorizations of $K_N$ is $(1+o(1))\e^{-5/12}(2\jj)^n(n!/n^n)^N$ (used for Corollary~\ref{cor:ratio}).
+\item \TF{(3.2)}: $\jj=N!\,\e^{-3/4}(\pi N)^{-1/2}(1-\frac5{8N}+O(N^{-2}))$.
+\item \TF{Proposition~4.1}, for any $N$ and $1\le r\le N-2$ with $Nr$ even: (1) for a set $S$ of boundedly many edges, $|\E\prod_{S}a_e|\le Cp_*^{|S|}r_*^{-\lceil|S|/2\rceil}$; (2) $\mu_r(S\subset G)\le(8p)^{|S|}$ if $|S|\le N/16$; (3) with $V$ the adjacency matrix minus $p(\mathbf J-I)$, $\mu_r(\|V\|_{\op}>s)\le2\cdot9^NN^{N+2}\e^{-s^2/4}$; (4) a product of boundedly many $a_e$ with $m$ distinct edges, $u$ of them occurring once, has mean $O(p_*^mr_*^{-\lceil u/2\rceil})$; (5) for a fixed graph $F$ with $e$ edges and $\iota$ pairs of adjacent edges, $\mu_r(F\subset G)=p^e\{1-\iota(\frac1r-\frac1{N-1})+O(r^{-2})\}$; (6) if $F$ has $v$ vertices, $e$ edges, $\chi$ components, $v+1\le e+\chi$, and $|c|\le C_0N^{1-\chi}r^{-e}$, then $\Var(c\,\inj(F,G))=O(r^{-3})$.
+\item \TF{Lemma~4.2}: for fixed $s>0$ and $K$, uniformly for $b/2\le j\le n$, $\mu_{2j}(\|B_G\|_{\op}>sj^{-1/3})=O(N^{-K})$, and the same holds for the union of $j$ random colours of any ordered $2$-factorization of $K_N$. Here $B_G=Y_G/N$, with $Y_G$ as in Section~\ref{sec:zerofree}.
+\item \OF{(7.3)}: a centred complex Gaussian vector with covariance $\Sigma$, $\|\Sigma\|_{\op}\le\delta$, can be realised as $X_1+\mathrm iX_2$, the density of $(X_1,X_2)$ being in dimension $v$ at most $3^v$ times that of independent real Gaussians of variance $3\delta/2$.
+\item \OF{(7.6)}: for $\xi$ centred Gaussian with covariance $\Gamma$ and entire functions $g_a$ of growth $\e^{C|w|^2}$ (with $\|\Gamma\|_{\op}$ small), the joint cumulant of the $g_a(\xi_a)$, $a\in S$, is the sum over the trees $\vartheta$ on $S$ of $\prod_{ac\in\vartheta}\Gamma_{ac}$ times the integral over $[0,1]^{|S|-1}$ of the mean, for an interpolated covariance $(\Gamma_{ac}\Theta_{ac})$, of the product of the derivatives of the $g_a$ of orders $\deg_\vartheta a$; $\Theta_{ac}$ is the minimum of the parameters on the path from $a$ to $c$. The extension to units made of several sites is in the proof of \TF{Lemma~5.2}.
+\item \OF{(9.4)}: if $F$ has $v$ vertices, $e$ edges, $\chi$ components and $v+1\le e+\chi$, and $R$ is a bounded set of edges, then $\sum_\varphi N^{-|\varphi F\setminus R|}=O(N^{\chi-1})$, over the injective maps $\varphi\colon V(F)\to[N]$.
+\item \TF{Lemma~8.3}: for the Gaussian integral $I_k$ of \eqref{eq:sumsq}, uniformly for $3\le k\le 2b$,
+\[
+ I_k\sim\Bigl(\frac{(2k)!}{2^{2k}}\Bigr)^{N}\Bigl(\frac{2N}{\e k}\Bigr)^{Nk}2^{k-\frac12}\Bigl(\frac{2k-2}{2k-1}\Bigr)^{-(k-1)^2/2},
+\]
+and the profiles which are not typical in the sense of \eqref{eq:typical} carry at most a proportion $\exp(-N^{1/10})$ of $I_k$.
+\item \TF{Table~2}: the expansion, for a matrix $Y$ with zero diagonal and vanishing row sums, of the sums of $\prod_{e\in S}Y_e$ over the copies of a small graph; the rows used are reproduced in Section~\ref{sec:evaluation}.
+\end{enumerate}
+
+\emph{Arguments adapted from the two articles, with the substitutions made in the text.}
+\begin{itemize}
+\item \TF{Lemmas~5.1, 5.2}: the passage from a zero-free disc to the expansion of the logarithm, and the way of organising the cluster expansion (Section~\ref{sec:zerofree}).
+\item \TF{Lemmas~6.3, 6.4}: cumulants and shapes; proved again here in the case needed (Lemmas~\ref{lem:cumulant} and~\ref{lem:templates}). \TF{Lemma~6.5}: from the conclusion of Lemma~\ref{lem:templates} to the statement of Lemma~\ref{lem:shape}.
+\item \TF{Proposition~7.1, Lemma~7.2}: concentration (Proposition~\ref{prop:conc}).
+\item \TF{Proposition~9.1}: comparison of logarithms (Proposition~\ref{prop:comp}); \TF{Section~10}: entropy (Section~\ref{sec:entropy}).
+\item \TF{Lemma~11.1}: the dense expansion, and the evaluation of the product (Section~\ref{sec:evaluation}).
+\item The proof of \OF{Lemma~10.3}, stated there for $b$-regular graphs and even $N$: for two $2b$-regular graphs $H,H'$ on $[N]$ and a uniform permutation $\sigma$, \[\PP(\sigma H'\text{ and }H\text{ have no common edge})=(1+o(1))\,\e^{-2b^2},\] uniformly (Proposition~\ref{prop:two}).
+\item The final computation of \TF{Section~8}, for $k\to\infty$, $k\le2b$, which gives $\Nr_{2k}I_k\exp(-k^2+\frac k4+\frac1{16})=(1+o(1))(C_k^{(2)})^2$, where $C_k^{(2)}$ is the number of ordered $k$-tuples of disjoint $2$-factors of $K_N$ (Proposition~\ref{prop:block}).
+\end{itemize}

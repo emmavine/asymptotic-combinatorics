@@ -1,0 +1,104 @@
+version: "v0.4"
+
+project:
+  name: "The number of Hamiltonian decompositions of the complete graph"
+  description: >-
+    Let N = 2n + 1. This project proves that the number of ordered Hamiltonian decompositions of the complete graph K_N is
+    equivalent to e^(-5/12) ((2n)!)^n (n!/n^n)^N as n tends to infinity. No hypothesis is assumed. The formal statement
+    uses Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C45", "05A16", "05C80"]
+
+sources:
+  - title: "An asymptotic formula for the number of Hamiltonian decompositions of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25601588"
+    type: "original-proof"
+    relationship: "other"
+    location: "hamilton-decompositions/article/hamilton-decompositions.pdf in this repository"
+    note: >-
+      Its Theorem A is formalized. Corollary B is not. The formal proof does not follow every argument of the article, and
+      not every lemma of the article is verified.
+  - title: "An asymptotic formula for the number of 2-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25601442"
+    type: "original-proof"
+    relationship: "background"
+    location: "two-factorizations/article/two-factorizations.pdf in this repository"
+    note: >-
+      Companion article. The part of its formal proof which is used is included (TwoFactorizations/, an unmodified copy of
+      files of two-factorizations/lean of this repository); nothing is assumed from it.
+  - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25580271"
+    type: "original-proof"
+    relationship: "background"
+    note: >-
+      Source of the method. The part of its formal proof which is used is included (OneFactorizations/, an unmodified copy
+      of files of one-factorizations/lean of this repository); nothing is assumed from it.
+  - title: "Counting and exact uniform generation of labeled Latin squares"
+    authors: ["Mira"]
+    id: "https://hexagonmath.org/pdf/2612.02237v1"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Preprint hexagon:2612.02237v1, 14 December 2026. The overall plan of the upper bound follows its ideas, through the
+      article on one-factorizations.
+  - title: "The number of Hamiltonian decompositions of regular graphs"
+    authors: ["Roman Glebov", "Zur Luria", "Benny Sudakov"]
+    id: "doi:10.1007/s11856-017-1583-y"
+    type: "paper"
+    relationship: "background"
+    note: "Determines the logarithm of the number of decompositions to first order."
+  - title: "Asymptotic enumeration by degree sequence of graphs of high degree"
+    authors: ["Brendan D. McKay", "Nicholas C. Wormald"]
+    id: "doi:10.1016/S0195-6698(13)80042-X"
+    type: "paper"
+    relationship: "background"
+    note: "Covers the count of regular graphs in middle degree, proved here."
+  - title: "Factorisation of the complete graph into spanning regular factors"
+    authors: ["Mahdieh Hasheminezhad", "Brendan D. McKay"]
+    id: "doi:10.1016/j.aam.2023.102487"
+    type: "paper"
+    relationship: "background"
+    note: "Studies partitions into a small number of regular factors, a range which does not contain this case."
+
+status:
+  scope: >-
+    Theorem A of the article (ordered Hamiltonian decompositions) is formalized, without any hypothesis. Corollary B and
+    some lemmas of the article are not verified; see README.md. No explicit threshold. The sorry of Challenge.lean is the
+    statement to be proved; its proof is reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Neon", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Neon: the written proof on which the article is based. Claude: everything else, including the new proofs for the
+        decoupling and the collisions, the article, the Lean formalization and the preparation of the Lean repository.
+  notes: >-
+    This work relies heavily on AI systems. The written proof on which the article is based was produced with Neon. Claude
+    (Anthropic; the models Opus 5.6 and Sonnet 5.6, used through Claude Code) did the rest, including new proofs of some
+    statements (decoupling of rows and columns, collisions between cells). The author directed the work.
+
+fidelity:
+  divergences: >-
+    None known between Challenge.lean and Theorem A of the article. The number of unordered decompositions (division by n!)
+    is not a separate formal statement. The proofs differ in several places, listed in README.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules of the proof accepted one at a time by leanchecker. The statement and its
+    definitions were audited by a separate AI agent. The work has not been reviewed by an independent human expert.

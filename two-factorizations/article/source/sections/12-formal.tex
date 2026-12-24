@@ -1,0 +1,16 @@
+\section{Formal verification}\label{sec:formal}
+
+Theorem~\ref{thm:main}, in both forms of \eqref{eq:main}, has been proved in Lean~4 (version 4.36.0) with the library Mathlib, without any hypothesis. The file \leanname{Statement.lean} imports Mathlib only and contains the definitions of the numbers of $2$-factors and of ordered $2$-factorizations and the statement \leanname{TwoFactorizations.MainTheorem}; the theorem is \leanname{TwoFactorizations.mainTheorem}. It depends only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and the modules of the proof contain no \texttt{sorry}, \texttt{axiom} or \texttt{native\_decide}. The proof reuses the formal development of \cite{OF}; the latter also contains a file \texttt{Challenge.lean}, not imported here, in which two statements are left as \texttt{sorry}. The proof consists of $72$ modules and uses $68$ modules of the development of \cite{OF}; these $140$ modules were checked a second time, one by one, by the kernel checker \texttt{leanchecker} (Mathlib itself was not replayed). Lean also checks in the kernel that $K_3$, $K_5$ and $K_7$ have $1$, $12$ and $13950$ ordered $2$-factorizations. Repository: \leanrepository, directory \texttt{two-factorizations/lean}.
+
+What is verified is Theorem~\ref{thm:main}, \emph{not} each lemma of this paper. The formal proof follows the same architecture but not every argument, and the following are not proved there as written here.
+\begin{itemize}
+\item Lemma~\ref{lem:matchprob} is obtained with a weaker constant, and the error term in the formula of \OF{Lemma~6.1} (Proposition~\ref{prop:OF}) is weaker for dense degrees.
+\item The zero-free disc (Lemma~\ref{lem:zero}) is obtained by another route: the field $\zeta'$ is expanded by Wick's formula, only $\xi$ is interpolated, and an induction replaces the formula of Lemma~\ref{lem:cluster}.
+\item Lemmas~\ref{lem:egf} and~\ref{lem:qN}, including the bound on the degree of $P_\nu$, are not proved: a recursion and finite differences replace them. The statement of Lemma~\ref{lem:templates} is proved with injective sums, not with $\homm$.
+\item The rates of Proposition~\ref{prop:conc} are not proved: it is shown that the sum of the errors over $j$ tends to $0$, and the remainder in \eqref{eq:densez} is weaker.
+\item In Section~\ref{sec:block} only the upper bounds are proved: an inequality replaces the identity \eqref{eq:sumsq}, and Lemma~\ref{lem:cells} is proved as an upper bound.
+\item Lemma~\ref{lem:coupling} and Proposition~\ref{prop:typical} are not formalised; the lower bound uses no coupling.
+\item The dense evaluation is carried out with exact probabilities instead of Table~\ref{tab:coef}.
+\item Of the two counts of regular graphs which are cited in Sections~\ref{sec:counting} and~\ref{sec:evaluation}, the one in middle degree is proved and, for sparse degrees, only the upper bound which is needed.
+\end{itemize}
+This list comes from a comparison of the statements and of some proofs, not from a line by line reading. A formal proof of the theorem therefore does not certify the text; the text has to be read on its own.

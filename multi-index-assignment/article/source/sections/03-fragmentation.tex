@@ -1,0 +1,83 @@
+\section{The fragmentation lemma}\label{sec:frag}
+
+For the upper bounds we treat at once the exponential law and all exponents $s>0$. Let $W$ have the Weibull law $\PP(W\le t)=1-\e^{-t^s}$, with density $st^{s-1}\e^{-t^s}$; for $s=1$ this is $\Exp(1)$. Let $(W_e)_{e\in E}$ be independent copies, and let $q_t(b)$ be the probability that the sum of $t$ independent copies is at most $b$, with $q_0=1$. Put $\nu_t(b)=t^{\max(0,1-s)}b^s$ (for $s=1$, $\nu_t(b)=b$).
+
+\begin{lemma}\label{lem:small}
+For $t\ge1$ and $b>0$,
+\[
+\e^{-\nu_t(b)}\,\frac{(\Gamma(s+1)b^s)^t}{\Gamma(st+1)}\le q_t(b)\le\frac{(\Gamma(s+1)b^s)^t}{\Gamma(st+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Dirichlet's integral reads \[
+\int_{x_i\ge0,\ \sum x_i\le b}\ \prod_{i\le t}\bigl(s\,x_i^{s-1}\bigr)\dif x=\frac{(\Gamma(s+1)b^s)^t}{\Gamma(st+1)} .
+\]
+The density of the $t$ variables is $\prod (s\,x_i^{s-1})\cdot\exp(-\sum x_i^s)$, which gives the upper bound. On the simplex, $\sum x_i^s\le b^s$ if $s\ge1$, and $\sum x_i^s\le t^{1-s}(\sum x_i)^s\le t^{1-s}b^s$ if $s<1$ (concavity). This gives the lower bound.
+\end{proof}
+
+For integers $0\le j\le t,t'$ define
+\[
+R(t,t',j)=\frac{\Gamma(st+1)\,\Gamma(st'+1)\,\Gamma(s(t+t'-2j)+1)}{\Gamma(s(t-j)+1)\,\Gamma(s(t'-j)+1)\,\Gamma(s(t+t'-j)+1)\,\Gamma(s+1)^{j}} .
+\]
+For $s=1$, $R(r,r,j)=(r)_j^2/(2r-j)_j$, where $(x)_j=x(x-1)\cdots(x-j+1)$.
+
+\begin{lemma}\label{lem:R}
+(i) $R(t,t',j)\le R(r,r,j)$ if $j\le t,t'\le r$. (ii) $\Gamma(s+1)^jR(r,r,j)\le(sr+1)^{sj}$. (iii) If $s=1$, $R(r,r,j)\le r^j$.
+\end{lemma}
+
+\begin{proof}
+Let $\psi=\Gamma'/\Gamma$, which is increasing and concave on $(0,\infty)$ and satisfies $\psi(u)\le\log u$.
+
+(i) By symmetry it suffices to see that $R$ increases with the real variable $t\ge j$. With $x=s(t-j)+1$, $y=s(t+t'-2j)+1$ and $\delta=sj$, the derivative of $\log R$ in $t$ is
+\[
+s\bigl\{[\psi(x+\delta)-\psi(x)]-[\psi(y+\delta)-\psi(y)]\bigr\}\ge0,
+\]
+because $x\le y$ and $\psi$ is concave. Increase $t$ to $r$ and then $t'$ to $r$.
+
+(ii) We have $\Gamma(s+1)^jR(r,r,j)=A\cdot\bigl[A\,\Gamma(2s(r-j)+1)/\Gamma(s(2r-j)+1)\bigr]$ with $A=\Gamma(x+\delta)/\Gamma(x)$, $x=s(r-j)+1$ and $\delta=sj$. Moreover $\Gamma(s(2r-j)+1)/\Gamma(2s(r-j)+1)=\Gamma(y+\delta)/\Gamma(y)$ with $y=2s(r-j)+1\ge x$. Since $\log\Gamma$ is convex, $\Gamma(y+\delta)/\Gamma(y)\ge A$, so the bracket is at most $1$. Finally $\log A=\int_x^{x+\delta}\psi\le\delta\log(x+\delta)$ and $x+\delta=sr+1$.
+
+(iii) $(2r-j)_j\ge(r)_j$, hence $(r)_j^2/(2r-j)_j\le(r)_j\le r^j$.
+\end{proof}
+
+The idea of the next lemma is as follows. We have a family of matchings, and $T(M)\subset M$ is the part of $M$ that still has to be paid for with fresh costs. Instead of paying for all of $T(M)$, we look for another matching $M'$ of the family whose part $T(M')$ is cheap outside $T(M)$. We pay for $T(M')\setminus T(M)$ and switch to $M'$. What is left to pay is only $T(M')\cap T(M)$, which is a subset of $M$ and is much smaller than $T(M)$. Repeating this, the unpaid part eventually disappears.
+
+Let $\G\subset\M$ be non-empty and let $T(M)\subset M$, $M\in\G$, be sets with $|T(M)|\le r$. Let $0\le r'<r\le n$ be integers, $b>0$, and
+\begin{equation}\label{eq:S}
+S=\sum_{j=r'+1}^{r}\binom rj\Bigl(\frac{(n-j)!}{n!}\Bigr)^{k-1}b^{-sj}R(r,r,j).
+\end{equation}
+
+\begin{lemma}\label{lem:frag}
+Let $M$ be uniform in $\G$, independent of the costs $W$. Suppose that $\e^{2\nu_r(b)}\frac{|\M|}{|\G|}S\le\zeta^2$. Then with probability at least $1-2\zeta$ there is $M'\in\G$ such that
+\begin{equation}\label{eq:good}
+|T(M')\cap T(M)|\le r'\qquad\text{and}\qquad\sum_{e\in T(M')\setminus T(M)}W_e\le b .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\PP^+$ be the law of $(M,W^+)$, where $M$ is uniform in $\G$ and, given $M$, $W^+$ has the law of $W$ conditioned on $\sum_{T(M)}W_e\le b$. The coordinates of $W^+$ outside $T(M)$ have the same conditional law as those of $W$, and the event of the lemma depends only on $M$ and on the costs outside $T(M)$. Hence it has the same probability under $\PP^+$.
+
+The law of $W^+$ has density, with respect to that of $W$,
+\[
+Z(w)=\frac1{|\G|}\sum_{M'\in\G}\frac{\ind\{\sum_{T(M')}w_e\le b\}}{q_{|T(M')|}(b)} .
+\]
+Therefore $\PP^+(Z(W^+)\le\zeta)=\E[Z(W);Z(W)\le\zeta]\le\zeta$. Split $Z=Z_\le+Z_>$ according to whether $|T(M')\cap T(M)|\le r'$ or not. It suffices to show that $\E^+Z_>\le\zeta^2$: then by Markov's inequality, with $\PP^+$-probability at least $1-2\zeta$ we have $Z_><\zeta<Z$, so $Z_\le>0$, which provides $M'$ with $|T(M')\cap T(M)|\le r'$ and $\sum_{T(M')}W^+_e\le b$.
+
+By definition $\E^+Z_>$ is the average over $M\in\G$ of $|\G|^{-1}\sum_{M'}\PP(A_M\cap A_{M'})/(q_tq_{t'})$, where the sum is over $M'$ with $j=|T(M)\cap T(M')|>r'$, where $A_M$ is the event $\sum_{T(M)}W_e\le b$, and $t=|T(M)|$, $t'=|T(M')|$, $q_t=q_t(b)$. Note $j\ge1$. Condition on the sum $u$ of the $j$ common variables. Its density is at most $\Gamma(s+1)^ju^{sj-1}/\Gamma(sj)$, and by Lemma~\ref{lem:small} each of the two remaining sums is at most $b-u$ with probability at most $(\Gamma(s+1)(b-u)^s)^{m}/\Gamma(sm+1)$, $m=t-j$ or $t'-j$. Integrating with the beta integral,
+\[
+\PP(A_M\cap A_{M'})\le\frac{(\Gamma(s+1)b^s)^{t+t'-j}\,\Gamma(s(t+t'-2j)+1)}{\Gamma(s(t-j)+1)\,\Gamma(s(t'-j)+1)\,\Gamma(s(t+t'-j)+1)} .
+\]
+Dividing by the lower bounds of Lemma~\ref{lem:small} for $q_t$ and $q_{t'}$ and using $\nu_t,\nu_{t'}\le\nu_r$, then Lemma~\ref{lem:R}(i),
+\[
+\frac{\PP(A_M\cap A_{M'})}{q_tq_{t'}}\le\e^{2\nu_r(b)}\,b^{-sj}R(t,t',j)\le\e^{2\nu_r(b)}\,b^{-sj}R(r,r,j).
+\]
+For given $M$ and $j$, the number of $M'$ with $|T(M')\cap T(M)|=j$ is at most $\binom rj((n-j)!)^{k-1}$: choose the intersection $J\subset T(M)$, and recall that $T(M')\subset M'$, so that $M'$ contains $J$. Summing over $j$ gives $\E^+Z_>\le\e^{2\nu_r(b)}\frac{|\M|}{|\G|}S\le\zeta^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:frag}
+Under the hypothesis of Lemma~\ref{lem:frag}, with probability at least $1-\sqrt{2\zeta}$ over $W$, there are $\G'\subset\G$ with $|\G'|\ge(1-\sqrt{2\zeta})|\G|$ and, for each $M\in\G'$, an $M'\in\G$ satisfying~\eqref{eq:good}.
+\end{corollary}
+
+\begin{proof}
+The expected proportion of $M\in\G$ without such an $M'$ is at most $2\zeta$; apply Markov's inequality.
+\end{proof}

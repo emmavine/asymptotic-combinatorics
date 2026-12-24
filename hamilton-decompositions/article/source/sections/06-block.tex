@@ -1,0 +1,57 @@
+\section{The small block}\label{sec:block}
+
+\begin{proposition}\label{prop:block}
+Uniformly along $k\to\infty$ with $k\le 2b$, $\E_{2k}(f_k-1)^2=o(1)$.
+\end{proposition}
+
+\subsection{Cells}
+We use the model of \TF{\S8.1}. Let $(C_i)$ and $(C'_l)$, $i,l\in[k]$, be two ordered Hamiltonian decompositions of a $2k$-regular graph $G$. The \emph{cells} $C_i\cap C'_l$ partition the edges of $G$; we index them by $c=(i,l)$ and say that two cells are \emph{crossed} if they differ in both coordinates. A \emph{profile} $(A(v))_{v\in[N]}$ records the degree $a_c(v)\in\{0,1,2\}$ of $v$ in the cell $c$; all row and column sums of $A(v)=(a_{il}(v))$ equal $2$. Put $M_c=\sum_va_c(v)$ and $n_2(c)=\#\{v:a_c(v)=2\}$.
+
+For a fixed profile, attach to $v$ in the cell $c$ a set of $a_c(v)$ labelled half-edges, let $S_c$ be the set of the half-edges of $c$ ($|S_c|=M_c$), and let $G_c$, $c\in[k]^2$, be independent uniform perfect matchings of the $S_c$. All probabilities below, up to the end of Section~\ref{sec:collisions}, refer to this model. The union of the $G_c$ over a row $i$, read on the vertices, is a multigraph of degree $2$ at every vertex; write $\mathcal H^{\rm row}_i$ for the event that it is a Hamilton cycle, $\mathcal H^{\rm col}_l$ similarly, $\mathcal E_{\rm row}=\bigcap_i\mathcal H^{\rm row}_i$, $\mathcal E_{\rm col}=\bigcap_l\mathcal H^{\rm col}_l$ and $\mathcal E=\mathcal E_{\rm row}\cap\mathcal E_{\rm col}$. Let $\mathcal A_c$ be the event that $G_c$, read on the vertices, has no cycle (no loop, no double edge, no longer cycle), $\mathcal A=\bigcap_c\mathcal A_c$, and $\mathcal S$ the event that the union of all cells is a simple graph. For a typical profile no cell is empty, so a cycle inside a cell cannot be a whole line, and $\mathcal E\subset\mathcal A$. As in \TF{(8.1)},
+\begin{equation}\label{eq:sumsq}
+ \sum_G\Col(G)^2=\sum_{(A(v))}w(A)\,\PP(\mathcal S\cap\mathcal E\mid A),\qquad w(A)=\prod_{v,c}\frac1{a_c(v)!}\prod_c(M_c-1)!!,
+\end{equation}
+with $w(A)=0$ if some $M_c$ is odd, and $\sum w(A)=I_k$, the Gaussian integral of \TF{(8.2)}.
+
+A profile with all $M_c$ even is \emph{typical} if, for every cell and all $i\ne i'$, $l\ne l'$, the following hold with relative error at most $C_0N^{-1/10}$, $C_0$ a large constant:
+\begin{equation}\label{eq:typical}
+\begin{gathered}
+ M_c=\frac{2N}k,\qquad n_2(c)=\frac N{k(2k-1)},\qquad\sum_va_{il}a_{il'}=\sum_va_{il}a_{i'l}=\frac{4N}{k(2k-1)},\\
+ \sum_va_{il}a_{i'l'}=\frac{8N}{k(2k-1)}.
+\end{gathered}
+\end{equation}
+By \TF{Lemma~8.3}, profiles which are not typical carry at most a proportion $\exp(-N^{1/10})$ of $I_k$.
+
+\subsection{The three inputs}
+Let $\rowP=\rowP(N,k)=\frac{\sqrt\pi}{2\sqrt N}\sqrt{\frac{2k-1}{2k-2}}\bigl(\frac k{k-1}\bigr)^{(k-1)/2}$. Uniformly over typical profiles and $3\le k\le2b$ we shall prove:
+\begin{enumerate}
+\item (Section~\ref{sec:rows}) $\PP(\mathcal A)=\bigl(\frac{2k-2}{2k-1}\bigr)^{k^2/2}(1+o(1))$, and for every row or column $\PP(\mathcal H)=\rowP\,\PP(\mathcal A_{\rm line})\,(1+O(kN^{-1/10}))$, where $\mathcal A_{\rm line}$ is the intersection of the $\mathcal A_c$ over the cells of that line;
+\item (Section~\ref{sec:decoupling}) $\PP(\mathcal E)\,\PP(\mathcal A)=(1+o(1))\,\PP(\mathcal E_{\rm row})\,\PP(\mathcal E_{\rm col})$;
+\item (Section~\ref{sec:collisions}) if $\mathcal S_\times$ is the event that no two crossed cells have a common edge, $\PP(\mathcal S_\times\mid\mathcal E)=(1+o(1))\exp\bigl(-(k^2-k-\tfrac14+\tfrac1{4(2k-1)^2})\bigr)$.
+\end{enumerate}
+
+\begin{proof}[Proof of Proposition~\ref{prop:block} from (1)--(3)]
+The events $\mathcal H^{\rm row}_i$, $i\in[k]$, involve disjoint sets of cells, hence are independent, and similarly for the columns. So by (1) and (2),
+\[
+ \PP(\mathcal E)=(1+o(1))\,\rowP^{2k}\,\PP(\mathcal A),
+\]
+as $k^2N^{-1/10}\to0$. Now $\PP(\mathcal A)=\exp(-\frac k4-\frac3{16}+o(1))$ and $\rowP^{2k}=(\sqrt\pi/(2\sqrt N))^{2k}\e^{k+o(1)}$, for $k\to\infty$. Since $\mathcal S\subset\mathcal S_\times$, and since the last term of the exponent in (3) tends to $0$ when $k\to\infty$, (3) gives
+\begin{align*}
+ \PP(\mathcal S\cap\mathcal E)\le\PP(\mathcal S_\times\cap\mathcal E)
+ &=(1+o(1))\Bigl(\frac{\sqrt\pi}{2\sqrt N}\Bigr)^{2k}\exp\Bigl(-k^2+\frac{7k}4+\frac1{16}\Bigr)\\
+ &=(1+o(1))\,q^{2k}\exp\Bigl(-k^2+\frac k4+\frac1{16}\Bigr),\qquad q=\frac{\e^{3/4}\sqrt\pi}{2\sqrt N}.
+\end{align*}
+Atypical profiles contribute at most $I_k\exp(-N^{1/10})$ to \eqref{eq:sumsq}, which is negligible against $I_kq^{2k}\e^{-k^2}$. Hence
+\[
+ \sum_G\Col(G)^2\le(1+o(1))\,I_k\,q^{2k}\exp\Bigl(-k^2+\frac k4+\frac1{16}\Bigr).
+\]
+Let $C_k^{(2)}=\jj^k\exp(-k(k-1)+O(k^3/N))$ be the number of $k$-tuples of disjoint $2$-factors, denoted $C_k$ in \TF{\S3}. The computation which ends \TF{\S8} (there $\exp(-k^2+\frac k4+\frac1{16})$ is the probability of simplicity) shows that
+\[
+ \Nr_{2k}\,I_k\exp\Bigl(-k^2+\frac k4+\frac1{16}\Bigr)=(1+o(1))\,\bigl(C_k^{(2)}\bigr)^2 .
+\]
+By Lemma~\ref{lem:smallcounts} and $\pmk/\jj=q(1+O(1/N))$ we have $C_k=(1+o(1))\,q^kC_k^{(2)}$. Therefore
+\[
+ \E_{2k}f_k^2=\frac{\Nr_{2k}\sum_G\Col(G)^2}{(\Nr_{2k}P_k)^2}\le\frac{(1+o(1))\,q^{2k}(C_k^{(2)})^2}{C_k^2}=1+o(1),
+\]
+using $\Nr_{2k}P_k=C_k(1+o(1))$. Since $\E_{2k}f_k=C_k/(\Nr_{2k}P_k)\to1$, the proposition follows.
+\end{proof}

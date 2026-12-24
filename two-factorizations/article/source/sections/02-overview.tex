@@ -1,0 +1,32 @@
+\section{Notation and plan of the proof}\label{sec:overview}
+
+\subsection{Notation}
+All graphs are simple and labelled on $[N]=\{1,\dots,N\}$, unless multigraphs are mentioned. Throughout
+\[
+ N=2n+1,\qquad d=N-1=2n,\qquad b=\lfloor N^{1/200}\rfloor .
+\]
+The colours of a factorization are $2$-factors. Hence only even degrees occur, and $j$ always denotes \emph{half} a degree: a graph of degree $2j$ has density $p=j/n=2j/d$. We write $\mu_r$ for the uniform law on $r$-regular graphs on $[N]$, $\E_{r}$ for the corresponding expectation and $\Nr_r$ for the number of these graphs; they exist when $Nr$ is even and $0\le r\le d$.
+
+For a $2j$-regular graph $G$ let $Z(G)$ be the number of $2$-factors of $G$ and $\Col(G)$ the number of its ordered $2$-factorizations. Put $\pmk=Z(K_N)$ and
+\[
+ z_{2j}=\E_{2j}Z,\qquad P_j=\prod_{i=1}^jz_{2i},\qquad f_j(G)=\Col(G)/P_j .
+\]
+We write $a\sim b$ if $a/b\to1$. All $O(\cdot)$ and $o(\cdot)$ refer to $N\to\infty$.
+
+\subsection{Plan}
+Remove from $K_N$ a uniformly random $2$-factor, then a random $2$-factor of what remains, and so on; call $\Qlaw$ the law of this construction and $G_j$ the graph of degree $2j$ which remains after $n-j$ steps. If the number of $2$-factors of $G_j$ were always close to its mean $z_{2j}$ over all $2j$-regular graphs, $\Col(K_N)$ would be close to the product $P_n$. The proof has two parts.
+
+\emph{First part: $\Col(K_N)\sim P_n$.} We need: the concentration of $Z(G)$ under $\mu_{2j}$ for $j\ge b$ (Section~\ref{sec:concentration}); the fact that $f_k$ is close to $1$ in mean square when $k\to\infty$, $k\le 2b$ (Section~\ref{sec:block}); a comparison, on average, of $\log Z$ for the union of $j$ colours of a given factorization with $\log z_{2j}$ (Section~\ref{sec:comparison}). These are combined through relative entropy in Section~\ref{sec:entropy}. Concentration and comparison rest on a polynomial $W_H(t)$ whose value at $t=1$ is essentially $Z(H)$ and which has no zero on a large disc (Sections~\ref{sec:zerofree} and~\ref{sec:shape}).
+
+\emph{Second part: $P_n$.} By complementation only the $z_{2j}$ with $2j\ge n$ are needed, together with one number of regular graphs of degree close to $n$ (Section~\ref{sec:evaluation}).
+
+\subsection{What is taken from the article on one-factorizations}\label{ss:borrowed}
+The numbering below is that of \cite{OF}; there $N$ is even and $d=N-1$. The following are used here.
+\begin{itemize}
+\item \OF{Lemma~3.1 and (3.1)}, on perfect matchings of $K_m$, $m$ even, avoiding a sparse graph (used in Section~\ref{sec:block}).
+\item The facts on the function $\log\per x-\|x\|^2/(2K)$ established in the proof of \OF{Lemma~4.4}, which rests on \OF{Lemma~4.3} (Section~\ref{sec:block}; the range of $K$ is checked there).
+\item \OF{Lemma~6.2} and \OF{equation~(7.3)} (Sections~\ref{sec:moments} and~\ref{sec:zerofree}).
+\item The arguments of \OF{Lemma~7.6} (Section~\ref{sec:shape}) and of \OF{Lemma~10.1 and Lemma~10.3} (Section~\ref{sec:entropy}; Lemma~10.3 is used at degree $2b$ and for $N$ odd).
+\item The statements on random regular graphs of Proposition~\ref{prop:OF} below (Section~\ref{sec:moments}; the parity of $N$ is discussed there).
+\item The forest interpolation formula \OF{(7.6)} (Section~\ref{sec:zerofree}) and the summation \OF{(9.4)} (Section~\ref{sec:concentration}).
+\end{itemize}

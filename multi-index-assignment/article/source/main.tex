@@ -1,0 +1,41 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\hypersetup{pdftitle={The minimum cost of a random multi-index assignment},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+
+\begin{document}
+
+\title[Random multi-index assignment]{The minimum cost of a random multi-index assignment}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 60C05; Secondary 05C65, 90C27}
+\keywords{Multidimensional assignment problem, random hypergraph, perfect matching, first moment, spread, fragmentation}
+
+\begin{abstract}
+Give the $n^k$ cells of the cube $[n]^k$ independent exponential costs of mean one, and let $C_{n,k}$ be the least total cost of $n$ cells no two of which share a coordinate. The order of magnitude $n^{2-k}$ is known. We prove that for every fixed $k\ge3$, with probability tending to one as $n\to\infty$,
+\[
+\e^{k-2}+\tfrac14\le n^{k-2}C_{n,k}\le \e^{k-2}+18 ,
+\]
+and that the same bounds hold for the lower and upper limits of $n^{k-2}\E C_{n,k}$. The additive constant $18$ can be replaced by $10.3$ when $k\ge8$. Hence all limit points are determined up to a relative error $O(\e^{-k})$. The lower bound comes from a first moment restricted to a typical event, which adds at least $\frac14$ to the classical value $\e^{k-2}$; the upper bound comes from a fragmentation argument whose first step is carried out at the first-moment value. The two-sided bound with the constants $\frac14$ and $18$ has been verified in Lean~4. We also treat costs whose distribution function behaves like $t^s$ near zero. Whether $n^{k-2}C_{n,k}$ converges remains open.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-lower}
+\input{sections/03-fragmentation}
+\input{sections/04-schedules}
+\input{sections/05-upper}
+\input{sections/06-power-laws}
+\input{sections/07-formal}
+\input{sections/07-open}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

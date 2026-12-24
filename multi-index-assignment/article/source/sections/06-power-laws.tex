@@ -1,0 +1,31 @@
+\section{Costs with distribution function close to \texorpdfstring{$t^s$}{t\textasciicircum s}}\label{sec:power}
+
+We prove Theorem~\ref{thm:power}. Write $c_0=c_0(k,s)$.
+
+\subsection{Lower bound for the Weibull law}
+Let the costs be $W_e$ and $b=c\,n^{1-\frac{k-1}{s}}$ with $c<c_0$. By Lemma~\ref{lem:small} and the union bound,
+\[
+\PP\Bigl(\min_{M\in\M}\sum_{M}W_e\le b\Bigr)\le(n!)^{k-1}\,\frac{(\Gamma(s+1)b^s)^n}{\Gamma(sn+1)} .
+\]
+By Stirling's formula the powers of $n$ cancel, and the logarithm of the right-hand side is
+\[
+n\bigl[-(k-1)+\log\Gamma(s+1)+s\log c-s\log s+s\bigr]+o(n)=sn\log(c/c_0)+o(n)\to-\infty .
+\]
+
+\subsection{Lower bound in general}
+Represent both costs from the same uniform variables $V_e$: $\xi_e=F^{-1}(V_e)$ and $W_e=F_W^{-1}(V_e)$, where $F^{-1}$ and $F_W^{-1}$ are the quantile functions. Both behave like $v^{1/s}$ as $v\to0$. Hence for every $\delta>0$ there is $t_0>0$ such that, whenever $\min(\xi_e,W_e)\le t_0$, the ratio $\xi_e/W_e$ lies within a factor $1+\delta$ of $1$. Let $k>s+1$ and $b=c\,n^{1-(k-1)/s}$, so that $b\to0$. If some $N\in\M$ has $\sum_N\xi_e\le b$, then all its cells have $\xi_e\le b\le t_0$ for large $n$, so $\sum_NW_e\le(1+\delta)b$. Taking $(1+\delta)c<c_0$ we conclude with the Weibull case. This proves part (1).
+
+\subsection{Upper bound}
+Let $\delta=0.05$, $\theta=(1+\delta)(\e/2)^s\e^{-(k-2)}$ and $\rho_i=\theta4^{-(i-1)}$. Choose $k_0(s)\ge\max(3,s+2)$ so large that the hypotheses of Lemma~\ref{lem:first} hold for all $k\ge k_0(s)$. Then $c_1\le c_0$. By Remark~\ref{rem:one}, for $i\ge2$, $c_i=\exp(\Psi_{\rho_{i-1}}(\rho_{i-1}/4)/s)$, and $(k-1)g(\rho_i)\le(k-1)\theta\le1$, so
+\[
+c_i\le B_s\,\rho_{i-1},\qquad B_s=\exp\Bigl(\frac{h_s(1/4)+1+\omega_s}{s}\Bigr).
+\]
+Therefore $\sum_ic_i^p\le c_0^p+(B_s\theta)^p/(1-4^{-p})$, and by Corollary~\ref{cor:infinite}, for every $\eps>0$, with high probability,
+\[
+n^{\frac{k-1}{s}-1}\min_{M\in\M}\sum_MW_e\le c_0\Bigl(1+\frac{(B_s\theta/c_0)^p}{1-4^{-p}}\Bigr)^{1/p}+\eps .
+\]
+Now $c_0$ is a constant depending on $s$ times $\e^{(k-1)/s}$, and $\theta$ is a constant times $\e^{-k}$. So $\theta/c_0$ is of order $\e^{-k(1+1/s)}$ and $(\theta/c_0)^p$ is of order $\e^{-k}$. The right-hand side is thus at most $c_0(1+K_s\e^{-k})+\eps$.
+
+Finally, a matching attaining this bound has cost $o(1)$ since $k>s+1$, so all its cells have $W_e=o(1)$, and by the comparison of the previous subsection its $\xi$-cost is at most $(1+o(1))$ times its $W$-cost. This proves part (2).\qed
+
+For $s>1$ the absolute error $c_0K_s\e^{-k}$ itself tends to $0$ as $k\to\infty$.

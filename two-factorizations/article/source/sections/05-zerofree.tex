@@ -1,0 +1,102 @@
+\section{A polynomial and its zero-free disc}\label{sec:zerofree}
+
+\subsection{Statement}
+Let $H$ be $2j$-regular, $Y=Y_H$ and $B=B_H$ as above, and let $F$ be a uniform $2$-factor of $K_N$. Put
+\[
+ W_H(t)=\E_F\prod_{e\in F}(1+tY_e),
+\]
+a polynomial of degree at most $N$ with $W_H(0)=1$. Since $1+Y_e=\ind_{\{e\in H\}}/p$, we have
+\begin{equation}\label{eq:W1}
+ W_H(1)=\frac{Z(H)}{\pmk\,p^{N}} .
+\end{equation}
+
+\begin{lemma}\label{lem:zero}
+Let $\eta=10^{-5}$, $j\ge b$, and $\|B_H\|_{\op}\le2j^{-1/3}$. For all large $N$, $W_H$ has no zero in $|t|\le j^\eta$. Consequently, with $L$ fixed such that $\eta(L+1)\ge1200$, and for the branch of the logarithm vanishing at $t=0$,
+\begin{equation}\label{eq:finite}
+ \log W_H(1)=\sum_{i=1}^L[t^i]\log W_H(t)+O(N^{-4}).
+\end{equation}
+\end{lemma}
+The second statement follows from the first: write $W_H(t)=\prod_k(1-t/t_k)$ over at most $N$ zeros with $|t_k|>R=j^\eta$; then the terms of order $i>L$ of $\log W_H(1)$ add up to at most $N\sum_{i>L}R^{-i}/i=O(NR^{-L-1})$, and $R^{L+1}\ge b^{1200}$. The rest of the section proves the first statement. Below $j$ and $H$ are as in the lemma and $|t|\le j^\eta$; all estimates are uniform in $H$ and $t$.
+
+\subsection{An identity with two Gaussian fields}
+For a complex symmetric matrix $\Sigma$, let $\E_\Sigma$ be the Gaussian expectation with covariance $\Sigma$, defined on polynomials by Wick's formula.
+
+Since $\pmk W_H(t)$ is the sum over $2$-factors of $\prod(1+tY_e)$, it is the coefficient of $\prod_vx_v^2$ in $\prod_{u<v}(1+w_{uv}x_ux_v)$, where $w_{uv}=1+tY_{uv}$. Modulo monomials in which some exponent exceeds $2$,
+\[
+ \prod_{u<v}(1+w_{uv}x_ux_v)\equiv\exp\Bigl(\frac12\Bigl(\sum_vx_v\Bigr)^2-\frac12\sum_vx_v^2+\frac t2x^{\T}Yx-\frac12\sum_{u<v}w_{uv}^2x_u^2x_v^2\Bigr).
+\]
+Represent the three non-diagonal exponentials as Gaussian expectations (identities of formal power series in $x$): $\e^{\frac12(\sum x)^2}=\E\,\e^{s\sum x}$ with $s$ a standard Gaussian; $\e^{\frac t2x^{\T}Yx}=\E\,\e^{g\cdot x}$ with $g$ of covariance $tY$; and the last one is $\E\,\e^{\sum_v\zeta_vx_v^2}$ with $\zeta$ of zero variances and covariances $-\frac12w_{uv}^2$. Extracting the coefficient of $x_v^2$ at each vertex gives
+\begin{equation}\label{eq:threefields}
+ \pmk W_H(t)=\E\prod_{v=1}^N\Bigl(\frac{(s+g_v)^2-1}{2}+\zeta_v\Bigr),
+\end{equation}
+where $s,g,\zeta$ are independent. Let $\hat Q(s)$ be the expectation of the product over $g$ and $\zeta$. It is a polynomial in $s$, even because $g$ and $-g$ have the same law; so $\hat Q(s)=Q(s^2)$ for a polynomial $Q$ of degree at most $N$, and
+\begin{equation}\label{eq:Q}
+ \pmk W_H(t)=\E\,Q(s^2).
+\end{equation}
+
+\emph{The form of $Q(x)$ for large $|x|$.} Let $x=s^2$ be complex with $|x|\ge N/2$ and put
+\[
+ \Omega=\frac{4x}{(x-1)^2}\,tY,\qquad\lambda=\frac{1+x^{-1}}2,\qquad\Gamma=\Omega(I+\lambda\Omega)^{-1}.
+\]
+Put $w_v=2sg_v/(x-1)$, a field of covariance $\Omega$, and $\zeta'_v=2\zeta_v/(x-1)$, of covariances $C_{uv}=-2w_{uv}^2/(x-1)^2$ ($u\ne v$), $C_{vv}=0$. A direct computation shows that the factor at $v$ in \eqref{eq:threefields} equals $\frac{x-1}2\bigl(1+w_v+\frac{1-x^{-1}}4w_v^2+\zeta_v'\bigr)$. The row sums of $Y$ vanish, so $\sum_vw_v$ has zero covariance with every $w_u$ and we may insert the factor $\prod_v\e^{-w_v}$. With
+\[
+ h(w)=\e^{-w+\lambda w^2/2},\qquad u(w)=\Bigl(1+w+\frac{1-x^{-1}}4w^2\Bigr)h(w),
+\]
+the factor becomes $\frac{x-1}2\,(u(w_v)+\zeta_v'h(w_v))\,\e^{-\lambda w_v^2/2}$. One checks that $u(w)=1+O(w^3)$. Finally $\E_\Omega\bigl[f(w)\e^{-\lambda\sum w_v^2/2}\bigr]=\det(I+\lambda\Omega)^{-1/2}\,\E_\Gamma f(\xi)$ (complete the square for positive $\Omega$ and continue analytically). Hence, for all large $N$ and $|x|\ge N/2$,
+\begin{equation}\label{eq:QR}
+ Q(x)=\Bigl(\frac{x-1}2\Bigr)^{N}R(x),\qquad R(x)=\det(I+\lambda\Omega)^{-1/2}\,\E_{\Gamma,C}\prod_{v=1}^N\bigl(u(\xi_v)+\zeta'_vh(\xi_v)\bigr),
+\end{equation}
+where $\xi$, of covariance $\Gamma$, and $\zeta'$ are independent.
+
+\subsection{Cluster expansion}
+\begin{lemma}\label{lem:cluster}
+For $|x|\ge N/2$ we have $R(x)=\e^{\Phi(x)}$, where $\Phi$ is analytic and $\Phi(x)=o(N)$ uniformly.
+\end{lemma}
+\begin{proof}
+\emph{Covariances.} Here $|4x/(x-1)^2|\le5/|x|$. Hence $\|\Omega\|_{\op}\le10\,|t|\,\|B\|_{\op}\le20j^{\eta-1/3}$, and $\|\Gamma\|_{\op}\le\delta:=40j^{\eta-1/3}$. The absolute row sums of $Y$ are at most $2N$, so those of $\Omega$ are $O(j^\eta)$; expanding $\Gamma$ in powers of $\Omega$, using this for the first $1000$ powers and bounding a row sum by $\sqrt N$ times the norm for the tail, we get $\max_a\sum_c|\Gamma_{ac}|\le j^{1/20}$. Next, $p=j/n$ and $|w_{uv}|$ is at most $1+j^\eta n/j$ on the $2j$ neighbours of $u$ in $H$ and at most $1+j^\eta$ elsewhere, while $|x-1|\ge N/3$. This gives $\max_u\sum_v|C_{uv}|\le\beta:=C_1j^{2\eta-1}$.
+
+\emph{Polymers.} By Wick's formula in $\zeta'$,
+\[
+ \E\prod_{a\in S}\bigl(u(\xi_a)+\zeta'_ah(\xi_a)\bigr)=\sum_{M}\prod_{ab\in M}C_{ab}\;\E\Bigl[\prod_{ab\in M}h(\xi_a)h(\xi_b)\prod_{a\in S\setminus V(M)}u(\xi_a)\Bigr]=:X(S),
+\]
+the sum over matchings $M$ on a set $S\subset[N]$. Call \emph{units} the pairs of $M$ and the single sites outside $V(M)$, and expand the last expectation into joint cumulants of the functions attached to the units. Collecting the sites of the units of one cumulant into a set $P$ shows
+\[
+ X(S)=\sum_{\{P_1,\dots,P_m\}\text{ partition of }S}\prod_iz(P_i),
+\]
+where $z(P)$ is the sum, over matchings $M$ on $P$, of $\prod_MC_{ab}$ times the joint cumulant of all the units of $(P,M)$. Write $z(P)=\ind_{\{|P|=1\}}+\omega(P)$.
+
+\emph{Forest interpolation.} We recall \OF{(7.6)}. If $\xi$ is centred Gaussian with covariance $\Gamma$ and $g_a$, $a\in S$, are functions, the joint cumulant of the $g_a(\xi_a)$ is
+\[
+ \sum_{\vartheta}\prod_{ac\in\vartheta}\Gamma_{ac}\int_{[0,1]^{|S|-1}}\E_{\Sigma(\vartheta,r)}\prod_{a\in S}g_a^{(\deg_\vartheta a)}(\xi_a)\dif r ,
+\]
+the sum over the trees $\vartheta$ on $S$, with one parameter $r_f\in[0,1]$ for each edge $f$ of $\vartheta$, where $\Sigma(\vartheta,r)_{ac}=\Gamma_{ac}\Theta_{ac}$ and $\Theta_{ac}$ is the minimum of the parameters on the path of $\vartheta$ from $a$ to $c$ ($\Theta_{aa}=1$). The same proof gives the version needed here, with units in place of sites (priorities are given only to the Wick pairs joining different units): now $\vartheta$ is a tree on the set of units, each of its edges is given two sites $a$ and $c$ in the two units which it joins and carries $\Gamma_{ac}$, one sums also over these choices, $\Theta_{ac}$ is computed along the path joining the units of $a$ and $c$ and equals $1$ inside a unit, and the function at a site $a$ ($h$ if $a$ is paired, $u$ if not) is differentiated as many times as there are edges of $\vartheta$ at $a$. The matrix $\Theta$ is positive semidefinite with unit diagonal, hence $\|\Sigma(\vartheta,r)\|_{\op}\le\delta$. The chosen edges $ac$ together with the pairs of $M$ form a tree $\tau$ on $P$.
+
+\emph{Bounds.} Let $v=|P|\ge2$ and $m=|M|$, and let $d_a$ be the number of interpolation edges at $a$ (at most its degree in $\tau$). The functions $h$, $u$ are entire with growth $\e^{C|w|^2}$, uniformly in $x$, and $u-1$ vanishes to order three. By Cauchy's estimate, $|h^{(k)}(w)|\le C^{k+1}\sqrt{k!}\,\e^{C|w|^2}$ and, for $k\ge1$, $|u^{(k)}(w)|\le C^{k+1}\sqrt{k!}\,|w|^{\max(3-k,0)}\e^{C|w|^2}$. An unpaired site has $d_a\ge1$ since $v\ge2$. The realisation of the complex Gaussian vector used in \OF{(7.3)} has density at most $3^v$ times that of independent Gaussians of variance $3\delta/2$. Hence the integral is at most $C^v\delta^{e/2}\prod_a\sqrt{\deg_\tau(a)!}$, where $e=\sum_{a\notin V(M)}\max(3-d_a,0)$. The degrees of $\tau$ add up to $2v-2$ and each of the $2m$ paired sites uses one of them for its pair, so
+\[
+ e\ge3(v-2m)-(2v-2-2m)=v+2-4m .
+\]
+Now sum over the sets $P$ containing a given site. Place the other sites successively along $\tau$, dropping distinctness: an interpolation edge costs $\sum_c|\Gamma_{ac}|\le j^{1/20}$ and a pair costs $\sum_c|C_{ac}|\le\beta$; divide by $(v-1)!$ for the labelling. There are at most $2^{v}$ choices of the pairs among the edges of a given labelled tree, and by Cayley's formula with prescribed degrees $\sum_\tau\prod\sqrt{\deg_\tau(a)!}\le(v-1)!\,C^v$. The power of $j$ is therefore at most
+\[
+ \frac{v-1-m}{20}-(1-2\eta)m-\Bigl(\frac16-\frac\eta2\Bigr)\max(v+2-4m,0)\le\frac{v-1}{20}-\Bigl(\frac16-\frac\eta2\Bigr)(v+2)\le-\frac v{10},
+\]
+since $1-2\eta\ge4(\frac16-\frac\eta2)$. Hence $\sum_{P\ni a,\,|P|=v}|\omega(P)|\le C^vj^{-v/10}$. For $v=1$, $\omega(P)=\E u(\xi_a)-1=O(\delta^{3/2})$.
+
+\emph{Conclusion.} We have $X(S)=X(S\setminus\{a\})+\sum_{a\in P\subset S}\omega(P)X(S\setminus P)$, and $\sum_{P\ni a}|\omega(P)|2^{|P|}=o(1)$. By induction on $|S|$ this gives $X(S)\ne0$, $X(S)/X(S\setminus\{a\})=1+o(1)$ and $|X(S\setminus\{c\})/X(S)|\le2$ for $a,c\in S$. Writing $X([N])$ as a product of these ratios, each analytic in $x$ and close to $1$, we get $\log X([N])=o(N)$ with an analytic branch. Also $\log\det(I+\lambda\Omega)=o(N)$ analytically, as $\|\lambda\Omega\|_{\op}=o(1)$.
+\end{proof}
+
+\subsection{The integral over \texorpdfstring{$s$}{s}}
+\begin{proof}[Proof of Lemma~\ref{lem:zero}]
+By \eqref{eq:Q} it suffices that $\E Q(s^2)\ne0$, where $s^2$ has density $(2\pi x)^{-1/2}\e^{-x/2}$. Substituting $x=2Ny$,
+\[
+ \E\,Q(s^2)=\sqrt{\frac N\pi}\int_0^\infty Q(2Ny)\,\e^{-Ny}y^{-1/2}\dif y .
+\]
+For $|y-1|\le\frac12$, and more generally for $|y|\ge\frac14$, \eqref{eq:QR} and Lemma~\ref{lem:cluster} give $Q(2Ny)=N^Ny^N\e^{\Phi_1(y)}$, where $\Phi_1(y)=N\log(1-\frac1{2Ny})+\Phi(2Ny)$ is analytic and $o(N)$.
+
+\emph{Saddle point.} Let $\psi(y)=\log y-y+\Phi_1(y)/N$. By Cauchy's estimate $\Phi_1/N$ and its derivatives are $o(1)$ on $|y-1|\le\frac13$. Hence $\psi$ has a critical point $y_*=1+o(1)$, with $\psi''(y_*)=-1+o(1)$. Move the segment $[\frac34,\frac54]$ to $y_*+[-\frac14,\frac14]$, adding two short connecting pieces. On the new segment $\Re(\psi(y_*+\tau)-\psi(y_*))\le-\tau^2/4$, so Laplace's method gives
+\[
+ \int_{y_*+[-1/4,1/4]}\e^{N\psi(y)}y^{-1/2}\dif y=(1+o(1))\sqrt{2\pi/N}\;\e^{N\psi(y_*)}\ne0,
+\]
+of modulus $\e^{-N+o(N)}$.
+
+\emph{The rest.} On the connecting pieces and on the real points $y\ge\frac14$ outside $[\frac34,\frac54]$, $\Re \psi(y)$ is at most $\max(\log y-y)+o(1)$ with $\log\frac54-\frac54<-1.02$ and $\log\frac34-\frac34<-1.02$; the integral over $[\frac54,\infty)$ converges with the same exponential rate. Their total is $\e^{-1.02N+o(N)}$. There remains $0\le x\le N/2$. There we use that $Q$ is a polynomial: by the maximum principle and \eqref{eq:QR}, $|Q(x)|\le\max_{|x|=N/2}|Q|\le(N/4)^N\e^{o(N)}$. Since $\log4>1$, this part is also negligible compared with $N^N\e^{-N+o(N)}$. Hence $\E Q(s^2)\ne0$.
+\end{proof}

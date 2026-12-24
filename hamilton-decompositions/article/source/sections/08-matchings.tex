@@ -1,0 +1,99 @@
+\section{Two matchings and a random one}\label{sec:matchings}
+
+In this section $M_1,M_2$ are perfect matchings of $[2k]$ and $G$ is a uniform one. We say that $G$ \emph{closes} $M$ if $M\cup G$ is one cycle (of length two if $k=1$). This has probability $p_k=\prod_{i=2}^k\frac{2i-2}{2i-1}$, and $1/(2\sqrt k)\le p_k\le1$. Let
+\[
+ R(M_1,M_2)=\PP(G\text{ closes }M_1\text{ and }M_2)/p_k^2,\qquad c(M_1,M_2)=|M_1\cap M_2|.
+\]
+By symmetry $R$ depends only on the \emph{type} of $M_1\cup M_2$, the partition $\lambda$ of $k$ whose parts are the half-lengths of its cycles (a common edge is a part $1$); we write $R_k(\lambda)$. Clearly $R\le1/p_k\le2\sqrt k$.
+
+\begin{theorem}\label{thm:H}
+There is an absolute constant $C$ such that $|R_k(\lambda)-1|\le C/k$ if $\lambda$ has no part $1$, and $|R_k(\lambda)-1|\le C(1+c)/k$ if $\lambda$ has $c\le k/2$ parts $1$.
+\end{theorem}
+For pairs with at most $k/40$ cycles an error term of this order is due to Kim and Wormald \cite{KW}, as quoted in \cite{Laeder}; see the discussion in the introduction, which also explains why we state the theorem for all pairs with $c\le k/2$: as far as we know, the bound had not been obtained for them without a condition on the number of cycles. When there is only one cycle, the bound can also be deduced from a note in a public repository \cite{S0265} on independent random matchings (apply it to the three pairs of a triple), whose proof we have not checked. The rest of the section, except the last lemma, proves Theorem~\ref{thm:H}.
+
+\subsection{A recursion}
+Fix a vertex $v$ and reveal its partner $u$ in $G$. If $k\ge2$, then $u$ must differ from $M_1v$ and $M_2v$. Removing $u,v$ and matching their partners in $M_i$ with each other gives $M_i'$, and $G$ closes $M_i$ if and only if $G\setminus uv$ closes $M_i'$. Hence, with $\vartheta_k=(2k-1)/(2k-2)^2$,
+\begin{equation}\label{eq:rec}
+ R_k(M_1,M_2)=\vartheta_k\sum_{u}R_{k-1}(M_1',M_2'),\qquad R_1=1 .
+\end{equation}
+Let $\lambda=(a,\rho)$, where $a$ is the half-length of the cycle of $v$. If $a=1$, there are $2k-2$ choices of $u$, all leading to $\rho$; hence
+\begin{equation}\label{eq:ones}
+ R_k(1,\rho)=\Bigl(1+\frac1{2k-2}\Bigr)R_{k-1}(\rho).
+\end{equation}
+If $a\ge2$ there are $2k-3$ choices and $\vartheta_k(2k-3)=1-(2k-2)^{-2}$. They are: for each part $e$ of $\rho$, $2e$ choices of $u$ in that cycle, giving the merged part $a+e-1$; $a-1$ choices of $u$ at even distance from $v$ in the cycle of $v$, giving $a\to a-1$; and, for each $1\le i\le a-2$, one choice at odd distance, which splits $a\to(i,a-1-i)$. The part $a$, that is the vertex $v$, may be chosen freely at each step. Note that \eqref{eq:rec} shows $R_k(\lambda)>0$.
+
+This recursion is known: it is the case $\alpha=2$ of \cite[Theorem~2]{KV}, proved there combinatorially in \S4.2.2, and the rule \eqref{eq:ones} for the parts equal to $1$ is contained in \cite[Remark~2]{KV}. The bound $R\le9/8$ for $c=0$ is stated, with a proof, in the unreviewed draft \cite{Laeder}. The short proofs above are given for completeness.
+
+\subsection{Boundedness, and merging two cycles}
+Let $K_j$ be the maximum of $R_i(\lambda)$ over $i\le j$ and $\lambda$ without part $1$. Among all the outcomes of one step from such a $\lambda$, at most two contain parts $1$, and at most two such parts are created in one outcome; by \eqref{eq:ones} each costs a factor $1+O(1/j)$. So $K_j\le K_{j-1}(1+O(j^{-2}))$ for $j$ large, and $K=\sup_jK_j<\infty$.
+
+For $\rho$ without part $1$ and $j=a+b+|\rho|$ let $\Delta_j(a,b;\rho)=|R_j(a,b,\rho)-R_j(a+b,\rho)|$, let $d_j$ be its supremum over $a,b\ge2$, and $e_j$ its supremum over $a=1$, $b\ge1$. These numbers are bounded.
+
+\begin{lemma}\label{lem:merge}
+$d_j=O(1/j)$ and $e_j=O(1/j)$.
+\end{lemma}
+\begin{proof}
+\emph{$e_j$ in terms of $d$.} Apply \eqref{eq:ones} to $R_j(1,b,\rho)$ and \eqref{eq:rec} to $R_j(b+1,\rho)$, with $v$ in the part $b+1$. The first equals $\vartheta_j(2|\rho|+2b)R_{j-1}(b,\rho)$. The second is $\vartheta_j$ times the sum of $2e\,R_{j-1}(b+e,\rho-e)$ over $e\in\rho$, of $b$ copies of $R_{j-1}(b,\rho)$, and of $R_{j-1}(i,b-i,\rho)$ for $1\le i\le b-1$. Matching term by term, one term $R_{j-1}(b,\rho)$ remains unmatched and
+\[
+ e_j(b)\le\vartheta_j\Bigl(\sum_{e\in\rho}2e\,\Delta_{j-1}(e,b;\rho-e)+\sum_{i=1}^{b-1}\Delta_{j-1}(i,b-i;\rho)+R_{j-1}(b,\rho)\Bigr).
+\]
+The number of differences, with multiplicity, is at most $2j-3$. If $b\ge2$, all of them are of type $d_{j-1}$ except two bounded ones, so $e_j(b)\le d_{j-1}+O(1/j)$. If $b=1$, they are of type $e_{j-1}(e)$ with $e\ge2$, hence $e_j(1)\le d_{j-2}+O(1/j)$. So $e_j\le\max(d_{j-1},d_{j-2})+O(1/j)$.
+
+\emph{The recursion for $d_j$.} Let $2\le a\le b$, and apply \eqref{eq:rec} to $(a,b,\rho)$ with $v$ in the part $a$, and to $(n,\rho)$, $n=a+b$, with $v$ in the part $n$. Both sides have $2j-3$ outcomes. We pair them.
+\begin{itemize}
+\item Merging with $e\in\rho$ on both sides: $(a+e-1,b,\rho-e)$ against $(n+e-1,\rho-e)$.
+\item Of the $2b$ merges of $a$ with $b$, $n-1$ are paired with the $n-1$ outcomes $(n-1,\rho)$ of the other side: identical.
+\item The splits $(i,a-1-i,b,\rho)$, $1\le i\le a-2$, against the split $(i,n-1-i,\rho)$ of the other side.
+\end{itemize}
+There remain $b-a+1$ copies of $(n-1,\rho)$ and $a-1$ copies of $(a-1,b,\rho)$ on the left, and the splits $(i,n-1-i,\rho)$, $a-1\le i\le n-2$, on the right. The splits $i=a-1$ and $i=b$ give $(a-1,b,\rho)$ and are paired with copies of it (only one of them if $a=2$, where there is only one copy). The rest is paired arbitrarily, a copy of $(a-1,b,\rho)$ being compared with a split through $(n-1,\rho)$. This gives
+\begin{multline*}
+ \Delta_j(a,b;\rho)\le\vartheta_j\Bigl(\sum_{e\in\rho}2e\,\Delta_{j-1}(a+e-1,b;\rho-e)+\sum_{i=1}^{a-2}\Delta_{j-1}(a-1-i,b;\rho+i)\\
+ +\sum_{i\in J}\Delta_{j-1}(i,n-1-i;\rho)+(a-3)^+\Delta_{j-1}(a-1,b;\rho)\Bigr),
+\end{multline*}
+where $J=\{a,\dots,n-2\}\setminus\{b\}$ if $a\ge3$ and $J=\{2,\dots,b\}$ if $a=2$. The total number of differences is $2|\rho|+2a+b-7=2j-b-7$ if $a\ge3$, and $2j-b-5$ if $a=2$; in all cases at most $2j-7$, and $\vartheta_j\le 1/(2j-3)$. This is the contraction. At most three of the differences involve a part $1$ (the splits $i=1$ and $i=a-2$ in the first sum over $i$, and $i=n-2$ in the second). Removing a common part $1$ by \eqref{eq:ones} where necessary, each of these is at most $(1+O(1/j))\max(d_{j-2},e_{j-1},e_{j-2})$, hence at most $(1+O(1/j))\max_{2\le r\le4}d_{j-r}+O(1/j)$.
+
+Suppose $d_i\le A/i$ for $i<j$. Then
+\[
+ d_j\le\Bigl(1-\frac4{2j-3}\Bigr)\frac A{j-1}+\frac{C_1A}{j^3}+\frac{C_2}{j^2}\le\frac Aj-\frac A{j^2}+\frac{C_3A}{j^3}+\frac{C_2}{j^2},
+\]
+which is at most $A/j$ if $A\ge 2C_2$ and $j\ge j_0=2C_3$. Choose $A$ also so large that $d_j\le A/j$ for $j<j_0$. The bound for $e_j$ follows.
+\end{proof}
+
+\subsection{Reducing the number of cycles}
+Let $\lambda$ be a partition of $k$ without part $1$, $k$ large, and $m=\lfloor k/4\rfloor$. Starting from $\lambda^{(k)}=\lambda$, define a Markov chain: from $\lambda^{(j)}$, a partition of $j$, choose a smallest part $a$, choose the partner $u$ uniformly among the allowed ones, and let $\lambda^{(j-1)}$ be the result. By \eqref{eq:rec},
+\[
+ R_k(\lambda)=\E\bigl[W\,R_m(\lambda^{(m)})\bigr],\qquad W=\prod_{j=m+1}^kw_j,
+\]
+with $w_j=1-(2j-2)^{-2}$ if the chosen part is $\ge2$, and $w_j=1+(2j-2)^{-1}$ if it is $1$.
+
+(a) Let $\ell$ be the number of parts of $\lambda^{(j)}$; then $a\le j/\ell$. If $a\ge2$ and $\ell\ge2$, a merge ($\ell\to\ell-1$) has probability $\frac{2(j-a)}{2j-3}\ge1-\frac1\ell$, and a split ($\ell\to\ell+1$) has probability $\frac{a-2}{2j-3}\le\frac a{2j}\le\frac1{2\ell}$. If $a=1$, then $\ell\to\ell-1$. Hence for $\ell\ge40$ the expectation of $8^{\ell'-\ell}$, $\ell'$ the new number of parts, is at most $\frac18+\frac5\ell\le\frac14$, and in general $\E[8^{\ell'}\mid\lambda^{(j)}]\le\frac14 8^{\ell}+8^{40}$. Iterating and using $\ell(\lambda)\le k/2$ and $k-m\ge 3k/4$ gives $\E\,8^{\ell(\lambda^{(m)})}\le4^{-(k-m)}8^{k/2}+2\cdot8^{40}\le1+2\cdot8^{40}$. So all moments of $\ell(\lambda^{(m)})$ are bounded.
+
+(b) Let $T$ be the number of steps at which the chosen part is $1$. Initially there is no part $1$, and each such step removes one; so $T$ is at most the number of parts $1$ created along the way, whose expectation is at most $\sum_{j>m}\frac2{2j-3}=O(1)$. Also $W$ is bounded and $|\log W|\le C(T+1)/m$. Hence $\E|W-1|=O(1/k)$.
+
+(c) Let $r_j=R_j((j))$. By \eqref{eq:ones} and Lemma~\ref{lem:merge}, $|r_j-r_{j-1}|=O(1/j)$. Let $\mu$ be a partition of $m$ with $\ell$ parts, $c$ of which equal $1$. If $c\le m/2$, remove them by \eqref{eq:ones} (a factor $1+O(c/m)$), merge the other parts one by one (each at a cost $O(1/m)$, Lemma~\ref{lem:merge}) and compare $r_{m-c}$ with $r_m$: the result is $|R_m(\mu)-r_m|\le C\ell/m$. If $c>m/2$, then $|R_m(\mu)-r_m|\le 2\sqrt m+K\le C\ell^2/m$. In all cases it is at most $C\ell^2/m$.
+
+Combining (a), (b) and (c): uniformly in $\lambda$ without part $1$,
+\begin{equation}\label{eq:almost}
+ |R_k(\lambda)-r_m|\le\E\bigl[W\,|R_m(\lambda^{(m)})-r_m|\bigr]+r_m\,\E|W-1|=O(1/k).
+\end{equation}
+
+\subsection{Normalisation}
+\begin{proof}[Proof of Theorem~\ref{thm:H}]
+If $M_2$ is uniform and independent of $G$, then $\E_{M_2}R_k(M_1,M_2)=1$. Let $c=c(M_1,M_2)$; then $\E c=\frac k{2k-1}$ and $\E c(c-1)=\frac{k(k-1)}{(2k-1)(2k-3)}\le1$. If $c\le k/2$, removing the common edges by \eqref{eq:ones} and applying \eqref{eq:almost} in size $k-c$ gives $R_k=(1+O(c/k))(r_{m'}+O(1/k))$ with $m'=\lfloor(k-c)/4\rfloor$, and $|r_{m'}-r_m|=O((c+4)/k)$. So $R_k=r_m+O((1+c)/k)$. If $c>k/2$, which has probability $O(k^{-2})$, then $R_k\le2\sqrt k$. Averaging gives $1=r_m+O(1/k)$. With \eqref{eq:almost} this is the first statement, and \eqref{eq:ones} gives the second. Bounded values of $k$ are covered by $R\le2\sqrt k$.
+\end{proof}
+
+\subsection{The probability of one edge}
+We now state the consequence used later, for matchings of an arbitrary finite set $S$, $|S|=2\kappa\ge4$. Let $\mathcal G(S;M_1,M_2)$ be the set of matchings of $S$ closing $M_1$ and $M_2$, and $Q(S;M_1,M_2)$ its number; it is positive.
+
+\begin{lemma}\label{lem:edgeratio}
+There is an absolute constant $C$ such that for distinct $x,y\in S$,
+\[
+ \#\{G\in\mathcal G(S;M_1,M_2):xy\in G\}=\frac{Q(S;M_1,M_2)}{2\kappa-2}\,(1+\delta_{xy}),
+\]
+where $1+\delta_{xy}=0$ if $xy\in M_1\cup M_2$, and otherwise: $\delta_{xy}=0$ if $x$ or $y$ lies on a common edge of $M_1,M_2$, and $|\delta_{xy}|\le C/\mathsf m$ if not, where $2\mathsf m$ is the number of points of $S$ on no common edge.
+\end{lemma}
+\begin{proof}
+Put $\psi_k(\lambda)=p_kR_k(\lambda)$, so that $Q=(2\kappa-1)!!\,p_\kappa^2R=2^{\kappa-1}(\kappa-1)!\,\psi$. By \eqref{eq:ones}, $\psi$ is unchanged when a part $1$ is removed. Hence $\psi=\psi_{\mathsf m'}(\lambda')$, where $\lambda'$ consists of the parts $\ge2$ and $\mathsf m'=|\lambda'|=\mathsf m$, and $\psi=1$ if $\mathsf m=0$. By Theorem~\ref{thm:H} and positivity, $\psi=p_{\mathsf m}(1+O(1/\mathsf m))$ and $\psi\ge c_0p_{\mathsf m}$ for $\mathsf m\ge1$.
+
+For $xy\notin M_1\cup M_2$, the matchings in question are $xy\cup G'$ with $G'\in\mathcal G(S\setminus\{x,y\};M_1',M_2')$, so their number divided by $Q$ is $\psi'/(\psi\,(2\kappa-2))$. If $x$ lies on a common edge $xw$, then $M_1',M_2'$ are obtained from the restrictions of $M_1,M_2$ to $S\setminus\{x,w\}$ by renaming $y$ into $w$; so $\psi'=\psi$. Otherwise, the description of the outcomes after \eqref{eq:ones} shows that the sum $\mathsf m$ of the parts $\ge2$ changes to some $\mathsf m''\in[\mathsf m-3,\mathsf m]$. Since $p_{\mathsf m''}=p_{\mathsf m}(1+O(1/\mathsf m))$, we get $\psi'/\psi=1+O(1/\mathsf m)$ for large $\mathsf m$, and $\psi'/\psi$ is bounded for bounded $\mathsf m$.
+\end{proof}

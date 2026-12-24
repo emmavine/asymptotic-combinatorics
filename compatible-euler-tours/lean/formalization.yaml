@@ -23,7 +23,6 @@ classification:
 sources:
   - title: "Pairwise compatible Euler tours up to an additive constant"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25580117"
     type: "original-proof"
     relationship: "other"
     location: "compatible-euler-tours/article/compatible-euler-tours.pdf in this repository"
@@ -100,5 +99,5 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    Checked by the Lean kernel. The written proof was read critically by AI systems. Neither the written proof nor the
-    formal statements have been reviewed by an independent human expert.
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The written proof and the formal statements
+    were read critically by AI systems. Neither the written proof nor the formal statements have been reviewed by an independent human expert.

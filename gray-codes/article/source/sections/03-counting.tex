@@ -8,6 +8,8 @@ For $n\ge2$ each Hamilton cycle of $Q_n$ can be oriented in two ways, and each o
 \subsection{Few cycles}
 The lower bound rests on the fact that a random allowed permutation of a cube has few cycles. Digons are counted directly. For longer cycles, the two permanent bounds show that a given collection of disjoint cycles with $s$ vertices in total appears with probability at most $(d/\e)^{-s}$, up to a factor that does not depend on the collection. The sum of these probabilities over all short cycles is then small, and there is only room for few long cycles.
 
+For general graphs, Christoph, Dragani\'c, Gir\~ao, Hurley, Michel and M\"uyesser \cite[Theorem~1.1]{CDGHMM25} proved before us that a random cycle-factor of a directed $d$-regular graph on $V$ vertices has $O(V\log d/d)$ cycles on average. With the van der Waerden bound~\cite{Ego81,Fal81} and the construction of Section~\ref{sec:joining}, their theorem already gives $H_n^{1/2^n}=n/\e+O(\log^2n)$. Indeed, with $t=O(V\log d/d)$ cycles there are at most $\exp\bigl(O(t\log(\e Vd/t))\bigr)=\exp\bigl(O(V\log^2d/d)\bigr)$ choices for the set of deleted arcs, and the rest of the proof of Theorem~\ref{thm:main} below is unchanged. The next lemma saves a logarithm for the cube, by a different argument.
+
 \begin{lemma}\label{lem:short}
 A uniformly random allowed permutation of $Q_d$, with $d\ge2$ and $V=2^d$, has $O(V/d)$ cycles in expectation.
 \end{lemma}

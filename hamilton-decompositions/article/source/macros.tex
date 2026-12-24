@@ -1,0 +1,57 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\Qlaw}{\mathbb{Q}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\pmk}{\mathfrak{m}}
+\newcommand{\Ent}{\mathsf{H}}
+\newcommand{\Fac}{\mathcal{F}}
+\newcommand{\jc}{\bar{\jmath}}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\homm}{hom}
+\DeclareMathOperator{\Poi}{Poi}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Nr}{\mathcal N}
+% The article on one-factorizations (DOI in one place)
+\newcommand{\OF}[1]{\cite[#1]{OF}}
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leanrepository}{\url{https://github.com/emmavine/asymptotic-combinatorics}}
+% The companion article on 2-factorizations (DOI in one place)
+\newcommand{\TFdoi}{\href{https://doi.org/10.5281/zenodo.25601442}{doi:10.5281/zenodo.25601442}}
+\newcommand{\TF}[1]{\cite[#1]{TF}}
+\newcommand{\rowP}{\rho}
+\newcommand{\jj}{\mathfrak m_2}
+\newtheorem{theorem}[lemma]{Theorem}

@@ -1,0 +1,21 @@
+\section{Open questions}\label{sec:open}
+
+\subsection{Existence of the limit}
+The central question, whether $n^{k-2}C_{n,k}$ converges for fixed $k\ge3$, is open, and so is its concentration. We suggest the following.
+
+\begin{conjecture}
+For every $k\ge3$, $n^{k-2}C_{n,k}$ converges in probability to a constant $c_k$, and $c_k=\e^{k-2}+\frac14+O(\e^{-k})$ as $k\to\infty$.
+\end{conjecture}
+
+The support for the second part is heuristic: planting a matching of cheap cells suggests that the first moment overestimates the typical number of solutions by a factor of order $\e^{\beta n/4}$, $\beta=\e^{-(k-2)}$, which moves the constant by $\frac14$; and the numerical solution of the cavity equations is consistent with it for $k=3,4,5$.
+
+In the upper bound, the loss of order one comes from the fact that the steps after the first one need fresh costs, which makes all the others more expensive. It is not clear how to avoid this: we expect two typical near-optimal matchings to share a proportion of order $\e^{-k}$ of their cells (heuristically), so that the fragments of the first step cannot be made negligible by this argument. A second moment conditioned on the local profile of the costs, with an error $\e^{o(\e^{-k}n)}$, would be needed.
+
+\subsection{Small \texorpdfstring{$k$}{k}}
+For $k=3$ the bounds of Table~\ref{tab:values} are $2.973$ and $20.72$; our method says little there. On the lower side, the finer conditioning of~\cite{Anon} (see the introduction) might improve $\ell_3$; we have not tried to adapt it.
+
+\subsection{The predicted values}
+The letter~\cite{MMR04} gives $3.126\pm0.002$ for $k=3$ and $7.703\pm0.002$ for $k=4$, repeated in the text of~\cite{MMR05}; the appendix of~\cite{MMR05} gives per site $1.042\pm0.0003$ and $1.925\pm0.0006$, that is $7.700\pm0.0024$ for $k=4$. We solved numerically the replica-symmetric cavity equations at finite inverse temperature $\beta$ and took the maximum over $\beta$ of minus the free energy divided by $\beta$, the usual prescription for a frozen phase; the maximiser is near $0.42$ for $k=3$ and near $0.137$ for $k=4$. According to~\cite{MMR05} the replica-symmetric solution becomes inconsistent at low temperature when $k\ge3$, so the prediction is read at this maximiser and not in the zero-temperature limit. With the program \texttt{cavity.py} we obtain $3.127$ for $k=3$, in agreement with~\cite{MMR04}, $7.689$ for $k=4$ and $20.35$ for $k=5$; changing the range of the grid moves the values by about $0.002$ or less. We have not reproduced the procedure of~\cite{MMR04,MMR05} and do not know the reason for the difference at $k=4$; one possibility, which we cannot confirm, is the effect of the truncation of the costs used in their computations. No statement of this paper depends on these numbers.
+
+\subsection{Related questions}
+Concentration inequalities for random optimisation problems such as~\cite{Lar} require that nearly complete solutions be cheap to complete, which we do not know here. Bennett, Dubroff, Frieze and Pegden~\cite{BDFP} ask for the right constants in a related problem on rainbow structures; it would be interesting to know whether the first step above helps there.
