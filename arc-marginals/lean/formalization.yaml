@@ -27,7 +27,7 @@ classification:
 sources:
   - title: "Prescribing the arc marginals of a random Hamilton cycle"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25555561"
+    id: "doi:10.5281/zenodo.25628471"
     type: "original-proof"
     relationship: "other"
     location: "arc-marginals/article/arc-marginals.pdf in this repository"

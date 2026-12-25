@@ -1,7 +1,7 @@
 # Random Hamiltonian circuits with prescribed arc marginals
 
 This project accompanies the article by Emma Vine, *Prescribing the arc marginals of a random Hamilton cycle*
-([`../article/arc-marginals.pdf`](../article/arc-marginals.pdf), [doi:10.5281/zenodo.25555561](https://doi.org/10.5281/zenodo.25555561)).
+([`../article/arc-marginals.pdf`](../article/arc-marginals.pdf), [doi:10.5281/zenodo.25628471](https://doi.org/10.5281/zenodo.25628471)).
 
 This folder contains a formal proof, in Lean 4 with Mathlib, of a realization theorem for doubly stochastic matrices
 and of applications of it, and of two results for matrices with several blocks.
