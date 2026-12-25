@@ -1,0 +1,48 @@
+\section{The realization theorem}\label{sec:tools}
+
+This section contains the only result that we use from \cite{Vin26}. Norms of matrices are Euclidean operator norms, and $W_{S,T}$ is the submatrix of $W$ with rows $S$ and columns $T$. Fix real numbers $0<a<1$ and $B',D\ge1$, and a function $\nloc\colon\mathbb N\to\mathbb N$.
+
+\begin{definition}[{\cite[Definition~1.1]{Vin26}}]\label{def:admissible}
+A nonnegative matrix $W$ indexed by a finite set $V$ is \emph{admissible at scale $n$}, for the parameters $a,B',D,\nloc$, if the following hold.
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item\label{H1} $W$ is doubly stochastic, its diagonal vanishes, and $\log\abs V\le n^D$.
+\item\label{H2} $V$ is the disjoint union of $r\le n^D$ classes $V_0,\dots,V_{r-1}$ of equal size, and $W_{xy}>0$ with $x\in V_i$ implies $y\in V_{i+1}$, indices modulo $r$.
+\item\label{H3} For every $i$, the second largest singular value of the block $V_i\times V_{i+1}$ of $W$ is at most $1-n^{-B'}$.
+\item\label{H4} Every nonzero entry of $W$ is at least $n^{-D}$.
+\item\label{H5} If $K\in\mathbb N$, $n\ge\nloc(K)$ and $S,T\subseteq V$ have at most $n^K$ elements, then $\norm{W_{S,T}}\le n^{-a}$.
+\end{enumerate}
+\end{definition}
+
+For $K=0$, condition \ref{H5} follows from the case $K=1$ if $\nloc(0)\ge\nloc(1)$; so we only check it for $K\ge1$.
+
+\begin{theorem}[{\cite[Theorem~1.3(i)]{Vin26}}]\label{thm:real}
+For all $a,B',D$ and $\nloc$ there is a scale $n_0$ such that the following holds. If $n\ge n_0$ and $W$ is admissible at scale $n$, there is a random cyclic permutation $\sigma$ of $V$ such that $\PP(\sigma(x)=y)=W_{xy}$ for all $x,y\in V$.
+\end{theorem}
+
+In particular there is a cyclic permutation $\sigma$ of $V$ with $W_{x,\sigma(x)}>0$ for all $x$. We only need this consequence, for symmetric matrices and $r=2$; it then gives a Hamilton cycle of the graph formed by the pairs $xy$ with $W_{xy}>0$, as soon as $\abs V\ge3$.
+
+\begin{lemma}\label{lem:two}
+Let $W$ be a symmetric nonnegative matrix on $V=V_0\sqcup V_1$ with row sums $1$ and with $W_{xy}=0$ if $x,y$ are in the same class. Then $\abs{V_0}=\abs{V_1}$. If moreover for every $f\colon V\to\R$ there is $c\in\R$ with
+\begin{equation}\label{eq:poincare}
+n^{-B'}\sum_{x\in V}(f(x)-c)^2\le\frac12\sum_{x,y\in V}W_{xy}(f(x)-f(y))^2,
+\end{equation}
+then \ref{H3} holds with $r=2$.
+\end{lemma}
+
+\begin{proof}
+Both $\abs{V_0}$ and $\abs{V_1}$ are equal to $\sum_{x\in V_0,y\in V_1}W_{xy}$. Let $M$ be the block $V_0\times V_1$; the other block is its transpose. Constant functions form a pair of singular vectors of $M$ for the largest singular value $1$. So for the second one, $\sigma_2$, there are unit vectors $g$ on $V_0$ and $h$ on $V_1$, each of sum zero, with $\ip g{Mh}=\sigma_2$. Let $f$ be $g$ on $V_0$ and $h$ on $V_1$. The right side of \eqref{eq:poincare} is $\sum_{x\in V_0,y\in V_1}M_{xy}(g(x)-h(y))^2=2-2\sigma_2$, and the left side is at least $2n^{-B'}$, since $f$ has sum zero.
+\end{proof}
+
+\begin{lemma}\label{lem:norm}
+Let $W$ be a symmetric nonnegative matrix whose nonzero entries correspond to edges of a hypercube, with entries at most $\mu>0$ and row sums at most $1$. If $\abs S+\abs T\le Q$ with $Q\ge2$, then $\norm{W_{S,T}}\le4\sqrt{\mu\log_2Q}$.
+\end{lemma}
+
+\begin{proof}
+Every nonempty finite set $U$ of vertices of a hypercube has an element with at most $\log_2\abs U$ neighbours in $U$. This is clear if $\abs U=1$. Otherwise some coordinate is not constant on $U$, and one of the two parts that it defines, $U'$, has at most $\abs U/2$ elements. By induction some $v\in U'$ has at most $\log_2\abs U-1$ neighbours in $U'$, and it has at most one in $U\sm U'$.
+
+Let $U=S\cup T$ and $q=\log_2Q\ge1$. Remove the elements of $U$ one at a time such that each has at most $q$ neighbours among the remaining ones, and orient each edge in $U$ from the vertex removed first. For $h\colon U\to[0,\infty)$ and $\lambda=(\mu q)^{-1/2}$,
+\[
+\sum_{x,y\in U}W_{xy}h(x)h(y)\le\sum_{x\to y}W_{xy}\bigl(\lambda h(x)^2+\lambda^{-1}h(y)^2\bigr)\le(\lambda\mu q+\lambda^{-1})\norm h^2=2\sqrt{\mu q}\,\norm h^2 .
+\]
+For unit vectors $f$ on $S$ and $g$ on $T$ apply this to $h=(f^2+g^2)^{1/2}$, for which $\norm h^2=2$.
+\end{proof}

@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["IndepGray.path_necessary", "IndepGray.cycle_necessary", "IndepGray.mainStatement", "IndepGray.criterionFails",
+    "IndepPos.bipartiteStatement", "IndepPos.matchingStatement", "IndepPos.degree_four", "IndepPos.pairStatement",
+    "IndepPos.degree_seven"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

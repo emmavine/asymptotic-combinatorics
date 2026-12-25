@@ -1,0 +1,48 @@
+\section{Proof of Theorem~\ref{thm:criterion}}\label{sec:proof}
+
+The necessity is~\eqref{eq:necessary}. Let $n$ be large. We have to find a Hamilton cycle if $s(H)=0$ and a Hamilton path if $s(H)=\pm1$.
+
+\subsection{A cycle or a path in the truncated family}
+
+\begin{proposition}\label{prop:central}
+For $n$ large there is a Hamilton cycle, if $s(H)=0$, or a Hamilton path, if $s(H)=\pm1$, in the graph of the edges of $\I(H)$ inside $\Gamma$, with the following property. If $X$ is large, all edges of this cycle or path at the vertices $X\cup Y$ with $Y\cap C_{d(X)}\ne\emptyset$ are vertical, and there are two of them at each such vertex.
+\end{proposition}
+
+\begin{proof}
+\emph{Balanced case.} Let $s(H)=0$. By Lemma~\ref{lem:trunc}(a) we can take $\zeta=0$ in \eqref{eq:b}. Let $W$ be the symmetric matrix on $V=\Gamma$ given by Proposition~\ref{prop:exact}. We check that it is admissible at scale $n$ for the parameters $a=\frac15$, $B'=B_1+2$, $D=k+3$ and a function $\nloc$ which depends only on $\Delta,B,\alpha$. The row sums are $1$, the diagonal is $0$ and $\abs\Gamma\le2^n$: this is \ref{H1}. The classes are $\{\chi=1\}$ and $\{\chi=-1\}$, and \ref{H2} holds with $r=2$ by Lemma~\ref{lem:two}. By Proposition~\ref{prop:gap}, for every $f$ of mean $c$,
+\[
+\frac12\sum_{S,S'}W(S,S')(f(S)-f(S'))^2\ge\frac1{2n}\sum_{SS'\in E_*}(f(S)-f(S'))^2\ge\frac12n^{-B_1-1}\sum_S(f(S)-c)^2,
+\]
+and Lemma~\ref{lem:two} gives \ref{H3}. Condition \ref{H4} is in Proposition~\ref{prop:exact}. The graph $\I(H)$ is a subgraph of the hypercube of dimension $n$ and the entries are at most $3n^{-1/2}$. So, for $\abs S,\abs T\le n^K$, Lemma~\ref{lem:norm} gives $\norm{W_{S,T}}\le4\sqrt{3n^{-1/2}\log_2(2n^K)}$, which is at most $n^{-1/5}$ for $n$ larger than some $\nloc(K)$. This is \ref{H5}. By Theorem~\ref{thm:real} there is a Hamilton cycle on which $W>0$. By Proposition~\ref{prop:exact}, its horizontal edges at large $X$ are in $E_*$, and the last assertion follows from \eqref{eq:private}.
+
+\emph{Gap one.} Let $s(H)=\pm1$, and let $\chi'=s(H)\chi$, so that $\sum_\Gamma\chi'=1$. The set $\emptyset\in\X$ is large, because $w(\emptyset)\ge\frac12b(\emptyset)=\frac12\abs R\ge\frac12\alpha n>\theta$. Consider the vertices $Y\in F_\emptyset$ of its block with $Y\cap C_{d(\emptyset)}=\emptyset$. They form a product of $\abs{\cK(\emptyset)}-1\ge\theta/2-1$ factors, with signed sum $0$ or $\pm1$. So at least $\frac12(2^{\theta/2-1}-1)\ge n^k$ of them satisfy $\chi'=1$. Let $\ZZ_0$ be a set of $n^k$ of these ($n$ and $k$ are integers), and let $\zeta=n^{-k}\1_{\ZZ_0}$. Then $\sum_\Gamma\chi'(1-\zeta)=1-1=0$, which is \eqref{eq:b}. Let $W$ be given by Proposition~\ref{prop:exact}. Add a new element $*$ to $\Gamma$, and put $W(S,*)=W(*,S)=\zeta(S)$ and $W(*,*)=0$. All row sums are now $1$.
+
+We check admissibility on $V=\Gamma\cup\{*\}$, for the same parameters. If $*$ is put in the class $\{\chi'=-1\}$, then $W$ vanishes inside the two classes, and Lemma~\ref{lem:two} gives \ref{H2}. For \ref{H3} let $f\colon V\to\R$, let $c$ be its mean over $\Gamma$, $\Sigma_1=\sum_\Gamma(f(S)-c)^2$, $\Sigma_2=\frac12\sum_{S,S'\in\Gamma}W(S,S')(f(S)-f(S'))^2$ and $\Sigma_3=\sum_S\zeta(S)(f(*)-f(S))^2$. As above, $\Sigma_1\le2n^{B_1+1}\Sigma_2$. Since $\zeta$ has sum $1$ and values at most $1$, we have $(f(*)-c)^2\le2\Sigma_3+2\sum_S\zeta(S)(f(S)-c)^2\le2\Sigma_3+2\Sigma_1$. So $\Sigma_1+(f(*)-c)^2\le3\Sigma_1+2\Sigma_3\le n^{B_1+2}(\Sigma_2+\Sigma_3)$, which is \eqref{eq:poincare}. The conditions \ref{H1} and \ref{H4} are clear, as $\zeta$ has the values $0$ and $n^{-k}$. For \ref{H5}, the row and the column of $*$ have norm $\norm\zeta_2=n^{-k/2}$, which is negligible in the estimate above. By Theorem~\ref{thm:real} there is a Hamilton cycle on $V$ on which $W>0$. We remove $*$, whose neighbours are in $\ZZ_0$, and get a Hamilton path of $\Gamma$. Its ends are in $\ZZ_0$, so they are not vertices $X\cup Y$ with $X$ large and $Y\cap C_{d(X)}\ne\emptyset$, and the last assertion follows as before.
+\end{proof}
+
+\subsection{Paths in products}
+Let $F_1,\dots,F_h$ be paths with at least two vertices, for instance the active $F_i(X)$. We say that an edge of $F_1\sq\dots\sq F_h$ has direction $i$ if it changes the $i$-th component.
+
+\begin{lemma}\label{lem:snake}
+Let $\Pi=F_1\sq\dots\sq F_h$, and let $K_2$ have vertices $0,1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $i$, the graph $\Pi$ has a Hamilton path which contains all edges of direction $i$.
+\item For every edge $e$ of $\Pi$ and $\epsilon\in\{0,1\}$ there is a Hamilton cycle of $K_2\sq \Pi$ which contains $\{\epsilon\}\times e$, and $\abs \Pi-1$ edges in each of the two copies $\{0\}\times \Pi$ and $\{1\}\times \Pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By induction on $h$, the product of the $F_{i'}$ with $i'\ne i$ has a Hamilton path $z_1,\dots,z_N$ (a single vertex if $h=1$). Run through $F_i\times\{z_1\}$, then through $F_i\times\{z_2\}$ in the opposite direction, and so on. (b) If $e$ has direction $i$, let $y_1,\dots,y_M$ be a path as in (a). It contains $e$, and the cycle $(0,y_1),\dots,(0,y_M),(1,y_M),\dots,(1,y_1)$ has the required properties.
+\end{proof}
+
+\subsection{Reinsertion}
+Let $\mathcal H$ be the cycle or path of Proposition~\ref{prop:central}. Let $X$ be large, with a nonempty set $O$ of omitted active indices, and $D_X=\prod_{i\in O}F_i(X)$. The block of $X$ is $F_X\sq D_X$, and $\mathcal H$ covers the copy $F_X\times\{\emptyset\}$. We attach the other copies $F_X\times\{Z\}$, $Z\in D_X\sm\{\emptyset\}$. This only changes vertical edges of the block, so we can treat the sets $X$ one after the other. The basic operation is the following. Let $\mathcal H_1$ be a cycle or a path, and $\mathcal H_2$ a cycle disjoint from it. Suppose that $\mathcal H_1$ contains an edge $yy'$ of the copy of index $Z_0$, that $\mathcal H_2$ contains the corresponding edge of the copy of index $Z$, and that $Z_0$ and $Z$ are adjacent in $D_X$. Remove the two edges and add the two edges between the copies which join their corresponding ends; these are edges of $\I(H)$, because $Z_0$ and $Z$ differ by one vertex. The result is a cycle, or a path with the same ends as $\mathcal H_1$, on the union of the two vertex sets.
+
+\emph{Usable edges.} If $d=d(X)$ is single at $X$, we call \emph{usable} the edges of $F_X$ which do not have direction $d$; otherwise all edges of $F_X$ are usable. We claim that $\mathcal H$ contains at least $\abs{F_X}/4$ usable edges of the copy $\emptyset$. By Proposition~\ref{prop:central}, each vertex with $Y\cap C_d\ne\emptyset$ is on two vertical edges of $\mathcal H$. If $d$ is single, there are $\frac12\abs{F_X}$ such vertices, and at least one of the two edges is usable. If $d$ is double, there are $\frac23\abs{F_X}$ such vertices, and both edges are usable. As an edge is counted at most twice, the claim follows. For $n$ large, $\abs{F_X}/4\ge2^\theta/4\ge2n$.
+
+\emph{Units.} We partition $D_X\sm\{\emptyset\}$ into units, which are attached one at a time.
+Case 1: some index is single at $X$. Then $d$ is single, and $F_X=K_2\sq \Pi$, where $K_2=F_d(X)$ and $\Pi$ is the product of the other kept factors. A unit is a single element $Z$. By Lemma~\ref{lem:snake}(b), every usable edge of the copy $Z$ is on a Hamilton cycle of this copy which has $2(\abs \Pi-1)=\abs{F_X}-2$ usable edges.
+
+Case 2: no index is single at $X$. By Lemma~\ref{lem:trunc}(c), $\abs O=2q$ is even and not $0$, and $D_X$ is a product of $2q$ paths with three vertices, with centres $\emptyset$. Then $D_X\sm\{\emptyset\}$ has a perfect matching: group the elements of $O$ in $q$ pairs; the product of two paths with three vertices is a $3\times3$ grid, which without its centre is a cycle with eight vertices, and we fix a perfect matching of it; for $Z\ne\emptyset$ take the first pair on which $Z$ is not $\emptyset$, and change $Z$ on this pair according to this matching. A unit is a pair $\{Z,Z'\}$ of the resulting matching. Its two copies form a graph $K_2\sq F_X$, and by Lemma~\ref{lem:snake}(b) every edge of one of the two copies is on a Hamilton cycle of this graph which has $\abs{F_X}-1$ edges in each copy.
+
+\emph{Conclusion.} The graph $D_X$ is connected. So, as long as some unit is missing, one of them has an element $Z$ adjacent in $D_X$ to an index $Z_0$ that is already covered. We choose a usable edge of the current cycle or path in the copy $Z_0$, and a Hamilton cycle of the unit as above which contains the corresponding edge of the copy $Z$, and apply the basic operation. There is always such an edge: a copy $Z_0$ is used in this way at most once for each neighbour of $Z_0$ in $D_X$, that is, at most $n$ times; each use removes one edge from it; and after its own attachment it had at least $\min(2n,\abs{F_X}-3)>n$ usable edges. At the end we have a Hamilton cycle or path of $\I(H)$.\qed

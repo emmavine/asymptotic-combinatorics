@@ -1,0 +1,55 @@
+name = "indepGray"
+version = "1.0.0"
+description = "Gray codes for independent sets in graphs of bounded degree"
+keywords = ["math", "combinatorics", "graph theory", "independent sets", "combinatorial Gray code", "Hamiltonian cycle"]
+license = "Apache-2.0"
+defaultTargets = ["IndepGray", "IndepPos", "Audit"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.unnecessarySimpa = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The definitions (`IndepGray/Statement.lean`) and the proof.
+[[lean_lib]]
+name = "IndepGray"
+
+# The classes of graphs for which the parity condition is sufficient.
+[[lean_lib]]
+name = "IndepPos"
+
+# The realization theorem: the modules of `arc-marginals/lean/ArcMarginals` of this repository that are needed,
+# unmodified.
+[[lean_lib]]
+name = "ArcMarginals"
+globs = ["ArcMarginals.+"]
+
+# Tools for symmetric matrices: modules of `ruskey-linear-extensions/lean/Ruskey` of this repository, unmodified.
+[[lean_lib]]
+name = "Ruskey"
+globs = ["Ruskey.+"]
+
+# Checks of the definitions.
+[[lean_lib]]
+name = "Audit"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

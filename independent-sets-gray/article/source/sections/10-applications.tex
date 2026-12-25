@@ -1,0 +1,151 @@
+\section{Applications}\label{sec:applications}
+
+\subsection{Canonical paths}\label{sec:canonical}
+The method is that of Jerrum and Sinclair~\cite{JS}. The graphs $H[I\bigtriangleup F]$ below consist of paths and cycles, and have pathwidth at most $2$; so the lemma is, up to the constants, a case of a theorem of Dyer, Greenhill and M\"uller~\cite[Theorem~1 and its proof]{DGM}. Here we order the elements of $I\bigtriangleup F$ by a greedy rule.
+
+\begin{lemma}\label{lem:canonical}
+Let $H$ be a graph with $n$ vertices and maximum degree at most $\Delta$, let $A\subseteq V(H)$, and let $\X$ be the set of the independent sets of $H$ contained in $A$. Suppose that for all $I,F\in\X$ the graph $H[I\bigtriangleup F]$ has maximum degree at most $2$. Then for every $f\colon\X\to\R$ of mean $c$,
+\[
+\sum_{X\in\X}(f(X)-c)^2\le2n(n+1)^5(4^\Delta n+1)\,\En_1(f).
+\]
+In particular \eqref{eq:hypothesis} holds with $B=8$ if $n$ is large in terms of $\Delta$.
+\end{lemma}
+
+\begin{proof}
+\emph{The order.} Let $D\subseteq A$ be such that $H[D]$ has maximum degree at most $2$. We can enumerate $D$ as $y_1,\dots,y_d$ such that for each $j$ at most two elements of $D\sm\{y_1,\dots,y_j\}$ have a neighbour in $\{y_1,\dots,y_j\}$. We call these elements waiting, and choose $y_{j+1}$ among them if there are any. Then $y_{j+1}$ has a neighbour among the previous elements, so it has at most one neighbour among the later ones: one waiting element disappears and at most one is added. If there is no waiting element, we choose any element for $y_{j+1}$, and at most two are added. We fix such an enumeration for each $D$, which depends on $D$ only, and let $S_j(D)=\{y_1,\dots,y_j\}$ for $j\le d$ and $S_j(D)=D$ for $j>d$.
+
+\emph{The paths.} Let $I,F\in\X$ and $D=I\bigtriangleup F$. For $0\le j\le n$ and $S=S_j(D)$ let
+\[
+P_j(I,F)=\{x\in I\sm S:x\text{ has a neighbour in }F\cap S\},\qquad Z_j(I,F)=(F\cap S)\cup\bigl((I\sm S)\sm P_j(I,F)\bigr).
+\]
+Then $Z_j=Z_j(I,F)\in\X$, $Z_0=I$ and $Z_n=F$. The elements of $P_j(I,F)$ are not in $F$, so they are waiting elements of $D$, and $\abs{P_j(I,F)}\le2$. Let $j<d$ and $y=y_{j+1}$. If $y\in I\sm F$, then $Z_{j+1}=Z_j\sm\{y\}$. If $y\in F\sm I$, then $Z_{j+1}\sm\{y\}=Z_j\sm N(y)$. For $M\in\X$ let
+\[
+G(M)=\sum_{y\in A}\bigl(f(M)-f(M\sm N(y))\bigr)^2+\sum_{y\in A}\bigl(f(M)-f(M\sm\{y\})\bigr)^2 .
+\]
+In both cases $(f(Z_j)-f(Z_{j+1}))^2\le2G(Z_j)+2G(Z_{j+1})$. By Lemma~\ref{lem:removal} with $\nu=1$, $\sum_MG(M)\le(4^\Delta n+1)\En_1(f)$. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:paths}
+\sum_{I,F}(f(I)-f(F))^2\le n\sum_{j<n}\sum_{I,F}\bigl(f(Z_j)-f(Z_{j+1})\bigr)^2\le4n\sum_{j=0}^n\sum_{I,F}G(Z_j(I,F)).
+\end{equation}
+
+\emph{The encoding.} We claim that for given $j$ and $M\in\X$ there are at most $\abs\X(n+1)^4$ pairs $(I,F)$ with $Z_j(I,F)=M$. It suffices to show that $(I,F)$ is determined by $M$, by $Z_j(F,I)\in\X$ and by the sets $P_j(I,F)$, $P_j(F,I)$, which have at most two elements each. Let $S=S_j(D)$; it is the same for $(I,F)$ and $(F,I)$. We know the sets
+\[
+M\cup P_j(I,F)=(F\cap S)\cup(I\sm S),\qquad Z_j(F,I)\cup P_j(F,I)=(I\cap S)\cup(F\sm S).
+\]
+Their symmetric difference is $I\bigtriangleup F=D$. So we know $D$, hence $S$, hence the parts of $I$ and of $F$ inside and outside $S$. This proves the claim.
+
+\emph{Conclusion.} The left side of \eqref{eq:paths} is $2\abs\X\sum_X(f(X)-c)^2$, and the right side is at most $4n(n+1)\abs\X(n+1)^4(4^\Delta n+1)\En_1(f)$.
+\end{proof}
+
+\subsection{Maximum degree at most 5}\label{sec:five}
+Hypothesis (b) of Theorem~\ref{thm:criterion} also holds if $H[A]$ has maximum degree at most $5$. We first recall some terms. The \emph{Glauber dynamics} with \emph{fugacity} $\lambda>0$ is the Markov chain on the independent sets of $H[A]$ that chooses a vertex $v\in A$ uniformly and replaces the current set $X$ by $X\cup\{v\}$ with probability $\lambda/(1+\lambda)$ and by $X\sm\{v\}$ otherwise, always by the latter if $X\cup\{v\}$ is not independent. For $\lambda=1$ its stationary distribution is uniform, and its \emph{gap} is the largest $\kappa$ such that \eqref{eq:hypothesis} holds for all $f$ with $1/(2\abs A\kappa)$ in place of $n^B$.
+
+That the gap is polynomial here is not new. Anari, Liu and Oveis Gharan~\cite{ALO} introduced spectral independence, and deduced that the Glauber dynamics for independent sets of fugacity $\lambda$ mixes in polynomial time for all $\lambda$ below the critical value $\lambda_c(\Delta)=(\Delta-1)^{\Delta-1}/(\Delta-2)^\Delta$; here $\lambda=1<\lambda_c(5)=\frac{256}{243}$. Chen, Liu and Vigoda~\cite{CLV} obtained the optimal mixing time $O(n\log n)$. We only need a polynomial loss, with any exponent, and give a short self-contained proof. It follows the method of~\cite{ALO} and of~\cite{CLVa}, where the total influence \emph{of} a vertex is bounded by a contraction argument with the potential function of Li, Lu and Yin~\cite{LLY}; in our case this potential amounts to the weight $\sqrt p$ below. We remove vertices one at a time instead of using a tree of self-avoiding walks, and replace the simplicial complexes of~\cite{ALO} by an induction on the number of vertices.
+
+The plan is as follows. To know whether a vertex $u$ is in the random independent set changes the probabilities of the other vertices by a bounded total amount (Lemma~\ref{lem:influence}). Therefore the parts of the variance of a function that are explained by the single vertices add up to at most a constant $L$ times the variance (Lemma~\ref{lem:spectral}). So, on average over $v$, fixing the state of one vertex $v$ of a set of $k+1$ vertices loses at most a factor $1/(1-\frac L{k+1})$, and the product of these factors is polynomial (Proposition~\ref{prop:five}).
+
+Let $A\subseteq V(H)$. For $S\subseteq A$ let $\X(S)$ be the set of the independent sets of $H$ contained in $S$, and let $p_S(v)$ be the probability that a uniformly random $X\in\X(S)$ contains $v$; so $p_S(v)=0$ if $v\notin S$. For $u\in S$ let $S-u=S\sm\{u\}$ and $S_u=S\sm(\{u\}\cup N(u))$. The elements of $\X(S)$ which do not contain $u$ form $\X(S-u)$, and the others are the sets $Y\cup\{u\}$ with $Y\in\X(S_u)$. Hence
+\begin{equation}\label{eq:pu}
+p_S(u)=\frac{\abs{\X(S_u)}}{\abs{\X(S_u)}+\abs{\X(S-u)}}\in(0,\tfrac12].
+\end{equation}
+The \emph{influence} of $u$ on $v$ is $\delta_S(u,v)=\PP(v\in X\mid u\in X)-\PP(v\in X\mid u\notin X)$. It is $1$ if $v=u$, and $p_{S_u}(v)-p_{S-u}(v)$ otherwise. Let $\Lambda_S(u)=\sum_{v\in A}\abs{\delta_S(u,v)}$. Since $p_S(v)-p_{S-u}(v)=p_S(u)\bigl(\PP(v\in X\mid u\in X)-p_{S-u}(v)\bigr)$,
+\begin{equation}\label{eq:remove}
+p_{S-u}(v)-p_S(v)=-p_S(u)\,\delta_S(u,v)\qquad(u\in S,\ v\in A).
+\end{equation}
+
+\begin{lemma}\label{lem:influence}
+If $H[A]$ has maximum degree at most $5$, then $\Lambda_S(r)\le1000$ for all $S\subseteq A$ and $r\in S$.
+\end{lemma}
+
+\begin{proof}
+\emph{Recursion.} Let $u_1,\dots,u_d$ be the neighbours of $r$ in $S$, let $T_i=S\sm\{r,u_1,\dots,u_{i-1}\}$ and $p_i=p_{T_i}(u_i)$. Then $T_1=S-r$, $T_i-u_i=T_{i+1}$ and $T_{d+1}=S_r$. Adding the equalities \eqref{eq:remove} for $(T_i,u_i)$ we get $\delta_S(r,v)=-\sum_ip_i\,\delta_{T_i}(u_i,v)$ for $v\ne r$, and therefore
+\begin{equation}\label{eq:recursion}
+\Lambda_S(r)\le1+\sum_{i=1}^dp_i\,\Lambda_{T_i}(u_i).
+\end{equation}
+Moreover $\abs{\X(T_{i+1})}=(1-p_i)\abs{\X(T_i)}$. So $\abs{\X(S_r)}=\Pi\abs{\X(S-r)}$ with $\Pi=\prod_i(1-p_i)$, and $p_S(r)=\Pi/(1+\Pi)$ by \eqref{eq:pu}. As $r\notin T_i$, the vertex $u_i$ has at most $4$ neighbours in $T_i$.
+
+\emph{Contraction.} We claim that, if $d\le4$,
+\begin{equation}\label{eq:contraction}
+p_S(r)\Bigl(\sum_i\sqrt{p_i}\Bigr)^2\le\tfrac{97}{100}.
+\end{equation}
+Let $y=1-\frac14\sum_ip_i\in[0,1]$. By the inequality between the arithmetic and geometric means, applied to the $1-p_i$ and $4-d$ numbers equal to $1$, we have $\Pi\le y^4$, and $(\sum_i\sqrt{p_i})^2\le4\sum_ip_i=16(1-y)$ by the Cauchy--Schwarz inequality. So the left side of \eqref{eq:contraction} is at most $16(1-y)y^4/(1+y^4)$. This is at most $\frac{97}{100}$ if $y^4(15.03-16y)\le0.97$. For $y\ge0$ the maximum of $y^4(15.03-16y)$ is attained at $y=15.03/20$, and it is $15.03^5/800\,000<0.96$. This is the only place where the bound $5$ on the degree is essential: with five neighbours $u_i$ instead of four, the same estimate would give a constant larger than $1$.
+
+\emph{Conclusion.} We show by induction on $\abs S$ that $\Lambda_S(r)\sqrt{p_S(r)}\le200$ if $r$ has at most $4$ neighbours in $S$. By the induction hypothesis $p_i\Lambda_{T_i}(u_i)\le200\sqrt{p_i}$. So \eqref{eq:recursion} and \eqref{eq:contraction} give $\Lambda_S(r)\sqrt{p_S(r)}\le1+200\sqrt{0.97}<1+200\cdot0.985<200$. If $r$ has $5$ neighbours in $S$, we apply this to the $(T_i,u_i)$ in \eqref{eq:recursion}. As $\sqrt{p_i}\le\sqrt{1/2}<0.71$, we get $\Lambda_S(r)\le1+5\cdot200\cdot0.71<1000$. If $r$ has at most $4$, the same estimate holds.
+\end{proof}
+
+The next lemma is the variational form of spectral independence. We write $\E$ for the mean over $\X(S)$.
+
+\begin{lemma}\label{lem:spectral}
+Let $S\subseteq A$ and suppose that $\Lambda_S(u)\le L$ for all $u\in S$. If $h\colon\X(S)\to\R$ has mean $0$, then
+\[
+\sum_{v\in S}\frac{\E[h\1_{v\in X}]^2}{p_S(v)(1-p_S(v))}\le L\,\E[h^2].
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w_v=p_S(v)(1-p_S(v))$, $c_v=\E[h\1_{v\in X}]$, $a_v=c_v/w_v$, and let $Q=\sum_vc_v^2/w_v$ be the left side. Let $C_{uv}$ be the covariance of $\1_{u\in X}$ and $\1_{v\in X}$. Then $C_{uv}=C_{vu}=w_u\delta_S(u,v)$. Let $g=\sum_va_v(\1_{v\in X}-p_S(v))$. We have $\E[hg]=\sum_va_vc_v=Q$ and
+\[
+\E[g^2]=\sum_{u,v}a_ua_vC_{uv}\le\sum_{u,v}\tfrac12(a_u^2+a_v^2)\abs{C_{uv}}=\sum_ua_u^2\sum_v\abs{C_{uv}}\le\sum_ua_u^2w_uL=LQ .
+\]
+By the Cauchy--Schwarz inequality $Q^2\le\E[h^2]\,LQ$.
+\end{proof}
+
+\begin{proposition}\label{prop:five}
+Let $L\ge1$ be an integer such that $\Lambda_S(u)\le L$ for all $S\subseteq A$ and $u\in S$. Then for all $S\subseteq A$ and all $f\colon\X(S)\to\R$ of mean $c$,
+\begin{equation}\label{eq:induction}
+\sum_{X\in\X(S)}(f(X)-c)^2\le L2^L\binom{\max(\abs S,L)}L\,\sum_{X\in\X(S)}\sum_{u\in X}\bigl(f(X)-f(X\sm\{u\})\bigr)^2 .
+\end{equation}
+In particular, if $H[A]$ has maximum degree at most $5$, then \eqref{eq:hypothesis} holds with $B=1001$ for $n$ large.
+\end{proposition}
+
+\begin{proof}
+Let $\En(f)$ be the double sum on the right. If $\abs S\le L$, we remove the elements of $X\in\X(S)$ one by one; by the Cauchy--Schwarz inequality $(f(X)-f(\emptyset))^2\le L\,\En(f)$. There are at most $2^L$ sets $X$, and the left side of \eqref{eq:induction} increases if we replace $c$ by $f(\emptyset)$.
+
+Let now $\abs S=k+1$ with $k\ge L$, and suppose that \eqref{eq:induction} holds for all smaller sets. Let $K=L2^L\binom kL$, $h=f-c$ and $V=\sum_Xh(X)^2$. Fix $v\in S$, and divide $\X(S)$ into the sets which do not contain $v$ and those which do. These two parts correspond to $\X(S-v)$ and $\X(S_v)$, to which \eqref{eq:induction} applies with the constant $K$. The sum $V$ is the sum of the two sums of squared deviations from the means of the two parts, and of a term due to the two means, which are $-D/b$ and $D/a$, where $a$ and $b$ are the numbers of $X\in\X(S)$ with $v\in X$ and $v\notin X$, and $D=\sum_{X\ni v}h(X)$. With $N=a+b=\abs{\X(S)}$ this term is
+\[
+\frac{D^2}a+\frac{D^2}b=\frac{ND^2}{ab}=N\,\frac{\E[h\1_{v\in X}]^2}{p_S(v)(1-p_S(v))} .
+\]
+So
+\[
+V\le K\sum_{X\in\X(S)}\ \sum_{u\in X,\,u\ne v}\bigl(f(X)-f(X\sm\{u\})\bigr)^2+N\,\frac{\E[h\1_{v\in X}]^2}{p_S(v)(1-p_S(v))} .
+\]
+We sum over the $k+1$ elements $v$ of $S$. In the double sums each term $(X,u)$ occurs for the $k$ elements $v\ne u$, so they add up to $k\,\En(f)\le(k+1)\En(f)$. By Lemma~\ref{lem:spectral} the last terms give at most $N L\,\E[h^2]=LV$. Hence $(k+1)V\le K(k+1)\En(f)+LV$, that is,
+\[
+V\le\frac{k+1}{k+1-L}\,K\,\En(f)=L2^L\binom{k+1}L\,\En(f).
+\]
+This proves \eqref{eq:induction}. For the last assertion, Lemma~\ref{lem:influence} allows $L=1000$. For $S=A$ and $n\ge L2^L$ the constant is at most $n\cdot n^{L}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:positive}}
+\emph{(i) Maximum degree at most $7$.} By a theorem of Lov\'asz~\cite{Lov}, a graph of maximum degree at most $s+t+1$ can be divided into two parts that induce graphs of maximum degree at most $s$ and at most $t$. We include the proof for $s=5$, $t=1$, since we also need a bound on $\abs R$.
+
+\begin{lemma}\label{lem:partition}
+The vertex set of a graph $H$ with $n$ vertices and maximum degree at most $7$ has a partition $A\sqcup R$ such that $H[A]$ has maximum degree at most $5$, $H[R]$ has maximum degree at most $1$, and $\abs R\ge n/8$.
+\end{lemma}
+
+\begin{proof}
+Choose a partition for which $e(A)+e(R)+4\abs R$ is minimal, where $e$ is the number of edges inside a part. If a vertex of $A$ had at least $6$ neighbours in $A$, it would have at most one in $R$, and moving it to $R$ would change this quantity by at most $-6+1+4<0$. If a vertex of $R$ had $j\ge2$ neighbours in $R$, it would have at most $7-j$ in $A$, and moving it to $A$ would change it by at most $-j+(7-j)-4=3-2j<0$. So the degrees are as required. As long as there is a vertex of $A$ without neighbour in $R$, move it to $R$; this preserves both bounds. At the end every vertex of $A$ has a neighbour in $R$, so $\abs A\le7\abs R$.
+\end{proof}
+
+By Proposition~\ref{prop:five}, Theorem~\ref{thm:criterion} applies with $\Delta=7$, $\alpha=\frac18$ and $B=1001$.
+
+\emph{(ii) Bipartite graphs.} Let $R$ be the larger side and $A$ the other one. Then $\abs R\ge n/2$, and $H[R]$ has no edge. All subsets of $A$ are independent, so $\I(H[A])$ is a hypercube. The least nonzero eigenvalue of its Laplacian is $2$, and \eqref{eq:hypothesis} holds with $B=1$. So Theorem~\ref{thm:criterion} applies with $\alpha=\frac12$.
+
+\emph{(iii) Matchings.} Let $H$ be the line graph of $G$, and $n$ the number of its vertices, that is, of edges of $G$. The independent sets of $H$ are the matchings of $G$, and the maximum degree of $H$ is at most $2\Delta$. Let $R$ be a maximal matching of $G$, and $A$ the set of the other edges. Then $R$ is a maximal independent set of $H$, so $\abs R\ge n/(2\Delta+1)$. Let $I$ and $F$ be matchings. An edge of $I$ has two ends, so it meets at most two edges of $F$, and no other edge of $I$; the same holds with $I$ and $F$ exchanged. So Lemma~\ref{lem:canonical} gives \eqref{eq:hypothesis}, and Theorem~\ref{thm:criterion} applies.\qed
+
+\begin{remark}\label{rem:claw}
+In a claw-free graph $H$ a vertex of an independent set $I$ has at most two neighbours in an independent set $F$. So we can apply Lemma~\ref{lem:canonical} and Theorem~\ref{thm:criterion} with a maximal independent set $R$, for which $\abs R\ge n/(\Delta+1)$: for every $\Delta$, all sufficiently large claw-free graphs of maximum degree at most $\Delta$ satisfy the parity criterion. Line graphs are claw-free. If we replace Lemma~\ref{lem:canonical} by the polynomial bound for the gap of the Glauber dynamics obtained in the proof of~\cite[Theorem~1]{DGM}, the same choice of $R$ gives the criterion for all sufficiently large graphs of maximum degree at most $\Delta$ and bipartite pathwidth (the largest pathwidth of a bipartite induced subgraph) at most $p$, for fixed $\Delta$ and $p\ge2$. By~\cite[Lemma~13]{DGM} this includes the fork-free graphs, with $p=\max(4,\Delta+2)$, since a graph of maximum degree at most $\Delta$ does not contain $K_{\Delta+1,\Delta+1}$.
+\end{remark}
+
+\subsection{Forests, ideals of posets, hard squares}
+
+\begin{corollary}\label{cor:forest}
+For every $\Delta$, all sufficiently large forests $F$ of maximum degree at most $\Delta$ have a Hamilton path in $\I(F)$, and a Hamilton cycle if and only if $s(F)=0$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:positive}(ii) it suffices to know that $s(F)\in\{-1,0,1\}$ for every forest; this is a theorem of Levit and Mandrescu~\cite{LM}, with the following short proof. If $F$ is empty, $s(F)=1$; if it has an isolated vertex, $s(F)=0$. Otherwise let $u$ be the neighbour of a leaf. Then $s(F)=s(F-u)-s(F-u-N(u))$, and $s(F-u)=0$ because the leaf is isolated in $F-u$. We conclude by induction.
+\end{proof}
+
+The same criterion holds for the lists of the order ideals of a large poset of height at most two whose comparability graph $H$ has bounded degree. Indeed, let $V_1$ be the set of minimal elements, and $V_2$ its complement; $H$ is bipartite, and $S\mapsto(V_1\sm S)\cup(V_2\cap S)$ is a bijection from the independent sets of $H$ to the ideals, which preserves adjacency and multiplies signs by $(-1)^{\abs{V_1}}$.
+
+For pieces of the square grid, $s(H)$ has been studied in statistical physics (``hard squares''). Jonsson~\cite{Jon} proved that $s(C_a\sq C_b)=1$ for coprime $a,b\ge3$. So for $ab$ large $\I(C_a\sq C_b)$ has a Hamilton path but no Hamilton cycle, by Theorem~\ref{thm:positive}(i). Other grid graphs with $s\in\{-1,0,1\}$ are in~\cite{BLN}. For the $4\times4$ grid $s=2$, so there is no Hamilton path.

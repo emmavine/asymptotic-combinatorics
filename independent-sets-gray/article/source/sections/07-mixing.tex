@@ -1,0 +1,79 @@
+\section{Mixing after truncation}\label{sec:mixing}
+
+\begin{proposition}\label{prop:gap}
+Let $\gamma$ be as in Lemma~\ref{lem:mixing} below, and $B_1=B+4$. For $n$ large and every $f\colon\Gamma\to\R$ of mean $c$,
+\[
+\sum_{S\in\Gamma}(f(S)-c)^2\le n^{B_1}\sum_{SS'\in E_*}(f(S)-f(S'))^2 .
+\]
+\end{proposition}
+
+By Lemma~\ref{lem:trunc}(b) the sizes of the blocks are $\nu(X)=2^{\min(w(X),\theta)}$ up to a bounded factor. We first consider these weights. For $\nu\colon\X\to(0,\infty)$ and $f\colon\X\to\R$ let
+\[
+\En_\nu(f)=\sum_{X\in\X}\sum_{v\in X}\nu(X)\bigl(f(X)-f(X\sm\{v\})\bigr)^2 .
+\]
+Hypothesis (b) of Theorem~\ref{thm:criterion} says that for every $f$ there is $c$ with $\sum_X(f(X)-c)^2\le n^B\En_1(f)$. The following lemma compares the removal of several vertices with single removals.
+
+\begin{lemma}\label{lem:removal}
+Suppose that $\nu(X)\le\nu(X')$ whenever $X'\subseteq X$. Let $T\subseteq A$ and $\varphi\colon\X\to[0,\infty)$. Then
+\[
+\sum_X\nu(X)\varphi(X\sm T)\le2^{\abs T}\sum_X\nu(X)\varphi(X),\qquad
+\sum_X\nu(X)\bigl(f(X)-f(X\sm T)\bigr)^2\le4^{\abs T}\En_\nu(f).
+\]
+\end{lemma}
+
+\begin{proof}
+The map $X\mapsto X\sm T$ is at most $2^{\abs T}$-to-one, and $\nu(X)\le\nu(X\sm T)$. This gives the first inequality. For the second one remove the elements $v_1,\dots,v_t$ of $T$ one after the other, and let $\varphi_i(Z)=(f(Z)-f(Z\sm\{v_i\}))^2$. By the Cauchy--Schwarz inequality and the first part, the left side is at most $t\sum_{i=1}^t\sum_X\nu(X)\varphi_i(X\sm\{v_1,\dots,v_{i-1}\})\le t\sum_i2^{i-1}\sum_X\nu(X)\varphi_i(X)\le t2^{t-1}\En_\nu(f)$, and $t2^{t-1}\le4^t$.
+\end{proof}
+
+\begin{lemma}\label{lem:mixing}
+There is $\gamma=\gamma(\Delta,\alpha)>0$ such that the following holds for $\nu(X)=2^{\min(w(X),\theta)}$ and $n$ large. For every $f\colon\X\to\R$ there is $c\in\R$ with $\sum_X\nu(X)(f(X)-c)^2\le n^{B+2}\En_\nu(f)$.
+\end{lemma}
+
+\begin{proof}
+If $X'\subseteq X$ then $w(X)\le w(X')$, so Lemma~\ref{lem:removal} applies to $\nu$. For $t>0$ let $\Lambda_t(f)=\sum_{w(X)<t}\nu(X)f(X)^2$, and let $D=\Delta^2+1$.
+
+\emph{Step 1: small blocks are left quickly.} We claim that, if $\gamma$ is small enough, there is a constant $C$ with
+\begin{equation}\label{eq:level}
+\Lambda_t(f)\le\tfrac14\Lambda_{t+D}(f)+C\,\En_\nu(f)\qquad\text{for all }f\text{ and all }t\le3\theta-D .
+\end{equation}
+For $r\in R$ and $X\in\X$ let $X_r=X\sm N(r)$. Then $r$ is available at $X_r$, and $w(X)\le w(X_r)\le w(X)+\Delta^2$ by \eqref{eq:wstep}. Let $q=q(r,X)=2^{\min(w(X_r),t+1)-\min(w(X),t+1)}$, so that $1\le q\le2^{\Delta^2}$. For real $a,b$ we have $(a-b)^2\ge(1-\frac1q)a^2-(q-1)b^2$, because $(a-qb)^2\ge0$. With $a=f(X)$ and $b=f(X_r)$ we obtain
+\[
+\sum_{r,X}\nu(X)\bigl(1-\tfrac1q\bigr)f(X)^2\le\sum_{r,X}\nu(X)(q-1)f(X_r)^2+\sum_{r,X}\nu(X)\bigl(f(X)-f(X_r)\bigr)^2 .
+\]
+The last sum is at most $4^\Delta\abs R\,\En_\nu(f)$, by Lemma~\ref{lem:removal} with $T=N(r)\cap A$. In the first sum on the right only the $X$ with $w(X)<t+1$ contribute, and then $w(X_r)<t+D$. By Lemma~\ref{lem:removal}, applied for each $r$ to the function $\varphi(Z)$ which is $f(Z)^2$ if $r$ is available at $Z$ and $w(Z)<t+D$, and $0$ otherwise, this sum is at most
+\[
+2^{\Delta^2+\Delta}\sum_{w(Z)<t+D}b(Z)\nu(Z)f(Z)^2\le2^{\Delta^2+\Delta}\cdot6\theta\,\Lambda_{t+D}(f),
+\]
+since $b(Z)\le2w(Z)\le6\theta$. On the left side consider the $X$ with $w(X)<t$ and the $r$ that are not available at $X$. There are at least $\abs R-6\theta\ge\frac12\abs R$ of them for each $X$, if $\gamma\le\alpha/12$, and $w(X_r)\ge w(X)+\log_2\frac32$, whence $q\ge\frac32$ and $1-\frac1q\ge\frac13$. So the left side is at least $\frac16\abs R\Lambda_t(f)$. As $\abs R\ge\alpha n$ and $\theta=\gamma n$, dividing by $\frac16\abs R$ gives \eqref{eq:level} if also $36\cdot2^{\Delta^2+\Delta}\gamma/\alpha\le\frac14$. We fix such a $\gamma$.
+
+\emph{Step 2: iteration.} We apply \eqref{eq:level} repeatedly, starting from $t=\theta+\Delta$, about $(B+2)\log_2n$ times; for $n$ large the values of $t$ remain below $3\theta-D$. This gives
+\begin{equation}\label{eq:low}
+\Lambda_{\theta+\Delta}(f)\le n^{-2B-4}\sum_X\nu(X)f(X)^2+2C\,\En_\nu(f)\qquad\text{for all }f .
+\end{equation}
+
+\emph{Step 3: conclusion.} There are $X$ with $w(X)\ge\theta$, for instance $\emptyset$, because $w(\emptyset)\ge\frac12\abs R$. Subtracting a constant from $f$, we may assume that the sum of $f(X)$ over these $X$ is $0$. Let $g(X)=f(X)$ if $w(X)\ge\theta$ and $g(X)=0$ otherwise. As $g$ has sum $0$, hypothesis (b) gives $\sum_Xg(X)^2\le\sum_X(g(X)-c)^2\le n^B\En_1(g)$. We multiply this by $2^\theta$, which is the value of $\nu$ on $\{w\ge\theta\}$. Consider $X$ and $v\in X$, and recall that $w(X\sm\{v\})\ge w(X)$. If $w(X)\ge\theta$, then $g$ and $f$ agree at $X$ and at $X\sm\{v\}$. If $w(X)<\theta\le w(X\sm\{v\})$, then $g(X)=0$ and $w(X\sm\{v\})<\theta+\Delta$. Otherwise $g$ vanishes at both. A set is of the form $X\sm\{v\}$ for at most $n$ pairs $(X,v)$. So $2^\theta\En_1(g)\le\En_\nu(f)+n\Lambda_{\theta+\Delta}(f)$, and
+\[
+\sum_X\nu(X)f(X)^2\le\Lambda_{\theta+\Delta}(f)+2^\theta\sum_Xg(X)^2\le2n^{B+1}\Lambda_{\theta+\Delta}(f)+n^B\En_\nu(f).
+\]
+By \eqref{eq:low} the right side is at most $\frac12\sum_X\nu(X)f(X)^2+(4C+1)n^{B+1}\En_\nu(f)$ for $n\ge2$. The result follows for $n$ large.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+Let $\bar f_X$ be the mean of $f(X\cup Y)$ over $Y\in F_X$, and let
+\[
+V_X=\sum(f(S)-f(S'))^2,\qquad E_{X,X'}=\sum_{Y\in U(X,X')}(f(X\cup Y)-f(X'\cup Y))^2,
+\]
+where the first sum is over the vertical edges $SS'$ of $F_X$. The Laplacians of an edge and of a path with three vertices have nonzero eigenvalues $2$ and $1,3$; so the least nonzero eigenvalue of the Laplacian of the product $F_X$ is at least $1$, and
+\begin{equation}\label{eq:inner}
+\sum_{Y\in F_X}(f(X\cup Y)-\bar f_X)^2\le V_X .
+\end{equation}
+By Lemma~\ref{lem:trunc}(b) and Lemma~\ref{lem:mixing} there is $c'$ with
+\[
+\sum_X\abs{F_X}(\bar f_X-c')^2\le9n^{B+2}\sum_X\sum_{v\in X}\abs{F_X}(\bar f_X-\bar f_{X\sm\{v\}})^2 .
+\]
+Let $X\sim X'$ and $U=U(X,X')$. For $Y\in U$ write $\bar f_X-\bar f_{X'}$ as the sum of $\bar f_X-f(X\cup Y)$, $f(X\cup Y)-f(X'\cup Y)$ and $f(X'\cup Y)-\bar f_{X'}$. Averaging over $U$ and using \eqref{eq:inner}, we get $(\bar f_X-\bar f_{X'})^2\le3\abs U^{-1}(V_X+E_{X,X'}+V_{X'})$. By \eqref{eq:links}, $\abs{F_X}/\abs U$ is bounded. A set $X$ has at most $n$ neighbours in $\X$. So
+\[
+\sum_{X\cup Y\in\Gamma}(f(X\cup Y)-c')^2\le\sum_XV_X+\sum_X\abs{F_X}(\bar f_X-c')^2\le C n^{B+3}\Bigl(\sum_XV_X+\sum_{X\sim X'}E_{X,X'}\Bigr).
+\]
+The left side is least for $c'=c$, and $Cn^{B+3}\le n^{B_1}$ for $n$ large.
+\end{proof}

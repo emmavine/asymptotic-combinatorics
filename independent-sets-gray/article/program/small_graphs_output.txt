@@ -1,0 +1,10 @@
+n = 1: 1 bipartite graphs; no cycle (K_1): 1
+n = 2: 2 bipartite graphs; found: 2
+n = 3: 3 bipartite graphs; found: 3
+n = 4: 7 bipartite graphs; found: 7
+n = 5: 13 bipartite graphs; found: 13
+n = 6: 35 bipartite graphs; found: 34, not required: 1
+n = 7: 88 bipartite graphs; found: 86, not required: 2
+n = 8: 303 bipartite graphs; found: 292, not required: 11
+n = 9: 1119 bipartite graphs; found: 1087, not required: 32
+n = 10: 5479 bipartite graphs; found: 5301, not required: 178

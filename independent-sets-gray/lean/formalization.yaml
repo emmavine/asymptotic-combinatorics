@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: "Gray codes for independent sets in graphs of bounded degree"
+  description: >-
+    The graph I(H) has the independent sets of H as vertices, adjacent when they differ by one vertex. A Hamiltonian cycle of
+    I(H) forces I(H;-1) = 0 and a Hamiltonian path forces |I(H;-1)| <= 1. This parity condition is not sufficient: for every
+    large m there is a connected graph on 59m+5 vertices, of maximum degree at most 38, with I(H;-1) = 0, such that I(H) has
+    neither a Hamiltonian cycle nor a Hamiltonian path. It is sufficient for large bipartite graphs of bounded degree, for
+    the matchings of large graphs of bounded degree, for large graphs of maximum degree at most 4 and at most 7, and for a
+    general class described by a spectral gap. No hypothesis is assumed beyond those of the statements. The formal
+    statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C45", "05C69", "05C70"]
+
+sources:
+  - title: "Gray codes for independent sets in graphs of bounded degree"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25617182"
+    type: "original-proof"
+    relationship: "other"
+    location: "independent-sets-gray/article in this repository"
+    note: >-
+      Partly formalized: the necessity of the parity condition, a variant of Theorem A (59m+5 vertices instead of 59m-4,
+      non-explicit threshold, no statement on matchings), Theorem C and Theorem B (i) to (iii). Theorem B (i) (maximum degree
+      at most 7) is proved in Lean by an argument which does not use the theorem of Chen, Liu and Vigoda.
+  - title: "Optimal mixing of Glauber dynamics: entropy factorization via high-dimensional expansion"
+    authors: ["Zongchen Chen", "Kuikui Liu", "Eric Vigoda"]
+    id: "arXiv:2011.02075"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The article cites it for stronger mixing results. The proof of Theorem B (i), in the article and in Lean
+      (degree_seven), does not use its Theorem 1.2: the Poincare inequality needed, for maximum degree 5 and fugacity 1, is
+      proved directly (IndepPos/Five/ in Lean).
+  - title: "Prescribing the arc marginals of a random Hamilton cycle"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25555561"
+    type: "paper"
+    relationship: "background"
+    note: "The realization theorem used by the positive results; its Lean proof is included (ArcMarginals/)."
+
+related_formalizations:
+  - id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    relationship: "builds-on"
+    note: >-
+      ArcMarginals/VdW/ is ported, with modifications, from this project by Nima Anari (commit 325cda6, Apache-2.0). See
+      NOTICE.
+
+status:
+  scope: >-
+    Compared statements, none under a hypothesis: necessity of the parity condition; its failure for arbitrarily large
+    connected graphs of maximum degree at most 38; its sufficiency for large bipartite graphs of bounded degree, for
+    matchings of large graphs of bounded degree, for large graphs of maximum degree at most 4 and at most 7, and in the
+    general form (pairStatement). Not formalized: the statement on matchings of I(H) in Theorem A, its explicit threshold,
+    the explicit graph with 114 vertices, the small exceptions of the introduction, Remark 10.6 and the last subsection of
+    Section 10, and the theorem of Chen, Liu and Vigoda. No threshold is explicit. The sorry of Challenge.lean are the
+    statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3"]
+      tool_setup: "Part of the original ideas."
+    - method: "agent"
+      models: ["Astra 6.2", "Astra 6.3"]
+      tool_setup: "The library of the realization theorem (ArcMarginals/), together with the Claude models."
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Search for proofs, Lean formalization and preparation of the Lean repository."
+  notes: >-
+    This work relies heavily on AI systems. The original ideas come in part from Astra 6.3; the realization library was
+    prepared with Astra 6.2 and 6.3 and with Claude; the rest of the formalization was carried out with Claude Opus 5.6 and
+    Claude Sonnet 5.6 (Anthropic), used through Claude Code. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The formal counterexample is a variant of the graph of the article. The statements of Theorems B and C are those of the
+    article; the proofs follow the same plan but not every argument. See README.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The statements were audited by a
+    separate AI agent. The work has not been reviewed by a human expert.

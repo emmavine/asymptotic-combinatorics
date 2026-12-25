@@ -1,0 +1,17 @@
+\section{The ideas}\label{sec:ideas}
+
+\subsection*{Why parity may fail}
+Let $\A$ be a family of independent sets and $D(\A)=\sum_{S\in\A}\chi(S)$ its imbalance. In a perfect matching of $\I(H)$ the pairs inside $\A$ cancel, so at least $\abs{D(\A)}$ members of $\A$ have distinct partners in the outer boundary of $\A$. So an imbalance larger than the boundary forbids perfect matchings, even if the total imbalance is zero.
+
+We take groups of vertices, each with a left and a right side, and join sides of different groups in a random-like way, so that few independent sets use the left side of many groups and the right side of many others. The family $\A$ consists of the sets which use more left sides than right sides; its boundary consists of ties. To compute the imbalance we give some groups a \emph{private} vertex, which is available exactly when the group is otherwise unused. Adding or removing it only changes the parity, so all configurations in which such a group is unused cancel. The others use only left sides or only right sides, and give two opposite contributions, exponentially larger than the boundary.
+
+\subsection*{Why parity suffices when a set $R$ can be removed}
+The realization theorem gives a Hamilton cycle if we find a symmetric weight on the edges, with sum exactly $1$ at each vertex, small entries, and a gap that may be polynomially small. On all of $\I(H)$ the gap may be exponentially small.
+
+\emph{Blocks.} Write an independent set as $X\cup Y$ with $X\subseteq A$, $Y\subseteq R$. For fixed $X$ the possible $Y$ form a product of small graphs, the block of $X$: an available isolated vertex $r$ of $H[R]$ gives an edge $\emptyset - r$, with signed sum $1-1=0$, and an available edge $rr'$ gives a path $r-\emptyset-r'$, with signed sum $1-2=-1$.
+
+\emph{Truncation.} The slow mixing comes from the very different sizes of the blocks. We freeze, in each large block, all but a small linear number of factors at $\emptyset$. If a factor with signed sum $0$ is kept, the signed sum of the block remains $0$; if there is none, we freeze an even number of factors with signed sum $-1$, and the signed sum does not change either. So \emph{the truncated family has the same signed sum as $\I(H)$, although it may be exponentially smaller.} Its blocks have sizes about $2^{\min(w(X),\theta)}$, where $w(X)$ is the logarithm of the size of the full block, and $\theta=\gamma n$ for a small constant $\gamma$. With such weights the walk on the sets $X$ mixes in polynomial time (Section~\ref{sec:mixing}): small blocks are left quickly, and the others have the same weight.
+
+\emph{Weights.} We draw about $\sqrt n$ random vertices of $H$ and use them to match most sets of the truncated family in pairs, by a rule that treats the two members of a pair in the same way. The probability that two given sets are matched is a symmetric weight, at most of order $n^{-1/2}$, and its sum at each vertex is $1$ up to an error $\e^{-c\sqrt n}$, much smaller than the gap; so the error can be corrected (Section~\ref{sec:weights}). Large blocks are connected with the others by a few horizontal edges only.
+
+\emph{Reinsertion.} The missing copies in each block are attached to a Hamilton cycle of the truncated family one after the other, by exchanges along squares (Section~\ref{sec:proof}). If $\abs{s(H)}=1$, we first restore the balance by an artificial vertex; a Hamilton cycle through it is a Hamilton path of the family.

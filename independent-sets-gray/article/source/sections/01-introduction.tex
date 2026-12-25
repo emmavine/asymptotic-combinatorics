@@ -1,0 +1,127 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $H$ be a finite simple graph. We write $\I(H)$ for the graph whose vertices are the independent sets of $H$, the empty set included, two of them being adjacent if they differ by exactly one vertex. A Hamilton path in $\I(H)$ is a list of all independent sets, without repetition, in which one vertex is added or removed at each step, that is, a Gray code; a Hamilton cycle is such a list that closes up.
+
+There is an obvious obstruction. Each step changes the parity of the size, so $\I(H)$ is bipartite. The difference between the numbers of independent sets of even and of odd size is
+\[
+s(H)=\sum_{S}(-1)^{\abs S}=I(H;-1),
+\]
+where $S$ runs over the independent sets and $I(H;t)=\sum_St^{\abs S}$ is the independence polynomial. Hence
+\begin{equation}\label{eq:necessary}
+\text{Hamilton cycle in }\I(H)\ \Longrightarrow\ s(H)=0,\qquad
+\text{Hamilton path in }\I(H)\ \Longrightarrow\ \abs{s(H)}\le1 .
+\end{equation}
+This is known: the bipartition by parity and its consequence are in Fatehi, Alikhani and Khalaf~\cite{FAK}. We say that $H$ \emph{satisfies the parity criterion} if both converse implications hold for $H$.
+
+\begin{example}\label{ex:small}
+For the path $P_4$ with vertices $1,2,3,4$ we have $s(P_4)=1-4+3=0$, and
+\[
+\emptyset,\ 2,\ 24,\ 4,\ 14,\ 1,\ 13,\ 3
+\]
+is a Hamilton cycle (Figure~\ref{fig:small}, left; we write $24$ for $\{2,4\}$). For the triangle, $s(K_3)=1-3=-2$, and there is no Hamilton path. Now add an isolated vertex $4$ to the triangle. Each independent set of $K_3$ can be completed by $4$ or not, so $s=0$. But if we remove $\emptyset$ and $4$ from $\I(K_3\sqcup K_1)$, three components remain (Figure~\ref{fig:small}, right), whereas a cycle falls into at most two pieces when two vertices are removed. So the parity condition is not sufficient for this graph with four vertices.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.85cm,
+ v/.style={circle,fill=black,inner sep=1.6pt},w/.style={circle,draw,fill=white,inner sep=1.9pt},every label/.style={font=\footnotesize}]
+\begin{scope}
+\node[v,label=above:$\emptyset$] (0) at (1.5,2) {};
+\node[w,label=left:$2$] (2) at (0,1) {};
+\node[w,label=left:$4$] (4) at (1,1) {};
+\node[w,label=right:$1$] (1) at (2,1) {};
+\node[w,label=right:$3$] (3) at (3,1) {};
+\node[v,label=below:$24$] (24) at (0,0) {};
+\node[v,label=below:$14$] (14) at (1.5,0) {};
+\node[v,label=below:$13$] (13) at (3,0) {};
+\draw[gray!70] (0)--(4) (0)--(1);
+\draw[very thick] (0)--(2)--(24)--(4)--(14)--(1)--(13)--(3)--(0);
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\node[v,label=left:$\emptyset$] (e) at (0,1.8) {};
+\node[w,label=right:$4$] (f) at (4,1.8) {};
+\node[w,label=below:$1$] (a) at (0.2,0.6) {};
+\node[v,label=below:$14$] (a4) at (1.2,0.6) {};
+\node[w,label=below:$2$] (b) at (1.8,0.6) {};
+\node[v,label=below:$24$] (b4) at (2.6,0.6) {};
+\node[w,label=below:$3$] (c) at (3.2,0.6) {};
+\node[v,label=below:$34$] (c4) at (4.1,0.6) {};
+\draw (a)--(a4) (b)--(b4) (c)--(c4);
+\draw[gray!70] (e)--(f) (e)--(a) (e)--(b) (e)--(c) (f)--(a4) (f)--(b4) (f)--(c4);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: $\I(P_4)$ and a Hamilton cycle. Right: $\I(K_3\sqcup K_1)$, balanced but without Hamilton cycle. Black vertices are the sets of even size.}\label{fig:small}
+\end{figure}
+
+There are larger exceptions. Let $H=hK_t\sqcup K_1$ be the disjoint union of an isolated vertex and $h\ge2$ cliques of size $t\ge2h$. Then $s(H)=0$. If we remove from $\I(H)$ the $2ht^{h-1}$ sets that avoid exactly one of the cliques, each choice of one vertex in every clique gives a component with two vertices, and $\emptyset$ is in another component. So more than $t^h\ge2ht^{h-1}$ components remain, and there is no Hamilton cycle. With $t=\Delta+1$ and $h=\lfloor t/2\rfloor$ this gives, for each $\Delta\ge3$, an exception of maximum degree $\Delta$ with about $\Delta^2/2$ vertices, and with $33$ vertices for $\Delta=7$.
+
+We therefore fix a bound $\Delta$ on the maximum degree and ask: \emph{is the parity criterion satisfied by all sufficiently large graphs of maximum degree at most $\Delta$?}
+
+\subsection{Results}
+The answer is negative for large $\Delta$.
+
+\begin{maintheorem}\label{thm:negative}
+For every integer $m\ge300\,000$ there is a connected graph $H$ with $59m-4$ vertices and maximum degree at most $38$ such that $s(H)=0$ and every matching of $\I(H)$ leaves at least $\frac9{10}4^{6m-1}$ vertices of $\I(H)$ uncovered. In particular $\I(H)$ has no perfect matching, and no Hamilton path or cycle.
+\end{maintheorem}
+
+The number $300\,000$ is not optimal: our estimate gives the same conclusion for $m\ge258\,578$. The mechanism is already visible in an explicit graph with $114$ vertices, which can be treated by hand (Proposition~\ref{prop:explicit}).
+
+\begin{maintheorem}\label{thm:positive}
+There are a number $n_0$ and, for every $\Delta$, numbers $n_0(\Delta)$ and $e_0(\Delta)$ such that the following graphs satisfy the parity criterion:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item all graphs with at least $n_0$ vertices and maximum degree at most $7$;
+\item for every $\Delta$, all bipartite graphs with at least $n_0(\Delta)$ vertices and maximum degree at most $\Delta$;
+\item for every $\Delta$, the line graphs of all graphs with at least $e_0(\Delta)$ edges and maximum degree at most $\Delta$.
+\end{enumerate}
+\end{maintheorem}
+
+By the examples above, $n_0\ge34$. Part (iii) says that the matchings of a large graph of bounded degree can be listed cyclically, adding or removing one edge at each step, if and only if $\sum_M(-1)^{\abs M}=0$, and linearly if and only if this sum is $0$ or $\pm1$. The graphs need not be connected.
+
+All parts are cases of one statement. We write $H[R]$ for the subgraph induced by $R$.
+
+\begin{maintheorem}\label{thm:criterion}
+For all $\Delta,B\ge1$ and $\alpha>0$ there is $n_0=n_0(\Delta,B,\alpha)$ with the following property. Let $H$ be a graph with $n\ge n_0$ vertices and maximum degree at most $\Delta$. Suppose that $V(H)=A\sqcup R$, where
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\abs R\ge\alpha n$ and $H[R]$ has maximum degree at most $1$;
+\item for every real function $f$ on the vertices of $\I(H[A])$ there is $c\in\R$ such that
+\begin{equation}\label{eq:hypothesis}
+\sum_X(f(X)-c)^2\le n^B\sum_{XX'}(f(X)-f(X'))^2,
+\end{equation}
+where $X$ runs over the vertices and $XX'$ over the edges of $\I(H[A])$.
+\end{enumerate}
+Then $H$ satisfies the parity criterion.
+\end{maintheorem}
+
+Condition (b) says that the random walk on the independent sets of $H[A]$ mixes in polynomial time; so mixing is needed only after the removal of a suitable set $R$. For a bipartite graph we take for $R$ the larger side, and $\I(H[A])$ is a hypercube. For maximum degree $7$ we choose $R$ such that $H[A]$ has maximum degree at most $5$. Table~\ref{tab:degrees} summarises the situation.
+
+\begin{table}[ht]
+\centering
+\caption{Is the parity condition sufficient for large graphs?}\label{tab:degrees}
+\small\begin{tabular}{@{}llll@{}}
+\toprule
+maximum degree & all graphs & bipartite graphs & line graphs (matchings)\\
+\midrule
+$\Delta\le7$ & sufficient & sufficient & sufficient\\
+$8\le\Delta\le37$ & \textbf{open} & sufficient & sufficient\\
+$\Delta\ge38$ & not sufficient & sufficient & sufficient\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What is assumed}\label{sec:assumed}
+\begin{itemize}
+\item Theorem~\ref{thm:negative} and Proposition~\ref{prop:explicit} are proved here completely; the program \texttt{program/check.py} checks, in exact arithmetic, three inequalities between rational numbers used for Theorem~\ref{thm:negative}.
+\item Theorems~\ref{thm:positive} and~\ref{thm:criterion} are proved here from one external result, the realization theorem of~\cite{Vin26} (Theorem~\ref{thm:real}). That paper is a preprint; its main theorem has been formally verified in Lean~4.
+\item The threshold of Theorem~\ref{thm:real} is not explicit, hence neither are ours. The positive results say nothing about any specific graph.
+\item Theorems~\ref{thm:positive} and~\ref{thm:criterion}, and a variant of Theorem~\ref{thm:negative}, without the explicit threshold and without the assertions on matchings, have been formally verified in Lean~4 (Section~\ref{sec:formal}).
+\end{itemize}
+
+\subsection{Related work}
+\emph{Gray codes.} Curtis, Flagg and Hogben~\cite{CFH} discuss the Hamiltonicity of $\I(H)$ on examples. Cardinal, Herkenrath, M\"utze and Verciani~\cite{CHMV} list the independent sets of any graph by more general exchanges, and with one change at a time for empty graphs, paths, and cycles $C_n$ with $3\nmid n$; the last condition agrees with~\eqref{eq:necessary}, since $\abs{s(C_n)}$ is $2$ if $3\mid n$ and $1$ otherwise. For several families of partial cubes, Hamiltonicity is equivalent, up to small exceptions, to a parity condition on the order~\cite{HXX}. Many other Gray codes are described in~\cite{Mut}. We have not found a result like Theorem~\ref{thm:positive} in the literature; our search was not exhaustive.
+
+\emph{The obstruction.} That a local imbalance may prevent a perfect matching is classical; Meigniez~\cite[Example~12]{Mei} describes a connected complex of Euler characteristic zero whose cells have no perfect matching for this reason. The bottleneck that we use comes from Dyer, Frieze and Jerrum~\cite[Section~2]{DFJ}: in a union of random perfect matchings between two sides, a first-moment computation shows that few independent sets are equally distributed between the sides. Our construction inflates such a graph by cliques. What we add is the control of the signs, by private vertices which cancel all contributions but two. In~\cite{DFJ} it is deduced that, for each $\Delta\ge6$, local Markov chains are exponentially slow on some bipartite graphs of maximum degree $\Delta$; by Theorem~\ref{thm:positive}(ii) this does not affect the parity criterion.
+
+\emph{Mixing.} The inequalities~\eqref{eq:hypothesis} that we need are known up to the exponents, and we include short proofs. For (iii) we use canonical paths. The method, and its application to matchings, are due to Jerrum and Sinclair~\cite{JS}. It was extended to the independent sets of claw-free graphs by Matthews~\cite{Mat}, and to those of graphs of bounded bipartite pathwidth by Dyer, Greenhill and M\"uller~\cite{DGM}, where the history is described; Lemma~\ref{lem:canonical} is contained in~\cite{DGM} up to the constants. For (i) we use the spectral independence of Anari, Liu and Oveis Gharan~\cite{ALO}, in the form given to it by Chen, Liu and Vigoda~\cite{CLVa}. These authors prove much more: for the optimal mixing time see~\cite{CLV}.
+
+\emph{Organisation and conventions.} Sections~\ref{sec:obstruction} and~\ref{sec:family} contain the negative results and can be read independently. Theorem~\ref{thm:criterion} is proved in Sections~\ref{sec:tools} to~\ref{sec:proof}, and Theorem~\ref{thm:positive} is deduced from it in Section~\ref{sec:applications}. Logarithms are natural, except $\log_2$. We write $N(v)$ for the set of neighbours of $v$ in $H$, and $N(S)=\bigcup_{v\in S}N(v)$, $\chi(S)=(-1)^{\abs S}$ for a set $S$ of vertices.

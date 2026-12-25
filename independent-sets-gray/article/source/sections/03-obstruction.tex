@@ -1,0 +1,81 @@
+\section{A local obstruction, and an explicit graph}\label{sec:obstruction}
+
+\subsection{Signed Hall condition}
+For a family $\A$ of independent sets of $H$ let $D(\A)=\sum_{S\in\A}\chi(S)$, and let $\partial\A$ be the set of the independent sets that are not in $\A$ but are adjacent in $\I(H)$ to a member of $\A$.
+
+\begin{lemma}\label{lem:hall}
+Every matching of $\I(H)$ leaves at least $\abs{D(\A)}-\abs{\partial\A}$ members of $\A$ uncovered.
+\end{lemma}
+
+\begin{proof}
+The two ends of an edge have opposite signs. So the members of $\A$ that are not matched inside $\A$ have total sign $D(\A)$, and there are at least $\abs{D(\A)}$ of them. Those which are covered have distinct partners in $\partial\A$.
+\end{proof}
+
+\subsection{The construction}\label{sec:construction}
+Let $m\ge2$. We take $m$ groups of type $A$, numbered by $\Z/m$, and $5m$ groups of type $B$. Each group $g$ has a \emph{left side} $L_g$ and a \emph{right side} $R_g$.
+\begin{itemize}
+\item A group of type $B$ is a clique with ten vertices, $\abs{L_g}=\abs{R_g}=5$.
+\item A group of type $A$ other than the group $0$ is a clique with nine vertices: $\abs{L_g}=\abs{R_g}=4$, and a \emph{private} vertex $o_g$.
+\item The group $0$ of type $A$ is a triangle $\{l,r,o_0\}$ with $L_0=\{l\}$, $R_0=\{r\}$, together with two vertices $p,p'$ which are adjacent to each other and to $r$.
+\end{itemize}
+An \emph{arrow} $g\to h$ between two groups means that all vertices of $L_g$ are joined to all vertices of $R_h$. An arrow $g\to g$ adds nothing. We take the following arrows.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $g\to\rho(g)$ for the groups of type $A$, where $\rho$ is a cyclic permutation of all of them.
+\item Five arrows from each group of type $A$ to groups of type $B$, such that each group of type $B$ receives exactly one; and one arrow from each group of type $B$ to a group of type $A$, such that each group of type $A$ receives exactly five.
+\item $g\to\pi_i(g)$ for the groups of type $B$, where $\pi_1,\dots,\pi_5$ are permutations of them.
+\end{enumerate}
+Finally, choose a bijection $\beta$ from $\Z/m\times\{1,2,3,4\}$ to itself. Number the vertices of the left side of each group of type $A$ by $1,2,3,4$, and similarly for the right sides; in the group $0$ only the vertices $l$ and $r$, with number $1$, exist. Join the left vertex $(g,i)$ to the right vertex $\beta(g,i)$ whenever both exist. Edges that are obtained several times are counted once. Let $H$ be the resulting graph.
+
+For an independent set $S$ of $H$ let $\mathbf X(S)$ and $\mathbf Y(S)$ be the sets of groups whose left, respectively right, side meets $S$. Since $L_g\cup R_g$ is a clique, these two sets are disjoint and each side contains at most one element of $S$. Let
+\[
+\A=\{S:\abs{\mathbf X(S)}>\abs{\mathbf Y(S)}\},\qquad \ZZ=\{S:\abs{\mathbf X(S)}=\abs{\mathbf Y(S)}\}.
+\]
+
+\begin{lemma}\label{lem:construction}
+For any choice of the data, $H$ is connected, has $59m-4$ vertices and maximum degree at most $38$. Moreover $s(H)=0$, $\abs{D(\A)}=4^{6m-1}$ and $\partial\A\subseteq\ZZ$. Hence every matching of $\I(H)$ leaves at least $4^{6m-1}-\abs\ZZ$ vertices uncovered.
+\end{lemma}
+
+\begin{proof}
+There are $9(m-1)+5+10\cdot5m=59m-4$ vertices. A vertex of a side of an ordinary group of type $A$ has at most $8$ neighbours in its group, $4$ by (1), $5\cdot5$ by (2) and $1$ by $\beta$, in total $38$. A vertex of a side of a group of type $B$ has $9$ neighbours in its group, at most $4$ by (2) and $5\cdot5$ by (3), in total $38$. The vertex $l$ has at most $2+4+25+1$ neighbours and $r$ has at most $4+4+25+1$; private vertices have at most $8$, and $p,p'$ have $2$. Each group is connected, the groups of type $A$ are connected with each other by (1), and each group of type $B$ is connected to one of them by (2).
+
+Consider the independent sets $S$ for which some group $g$ of type $A$ is not in $\mathbf X(S)\cup\mathbf Y(S)$. For the first such $g$, exchange $S$ and $S\bigtriangleup\{o_g\}$. This is possible since the neighbours of $o_g$ are the vertices of $L_g\cup R_g$, and it changes neither $\mathbf X(S)$ nor $\mathbf Y(S)$. So the contributions of these $S$ to $s(H)$ and to $D(\A)$ cancel.
+
+Let now $S$ be such that every group of type $A$ is in $\mathbf X(S)\cup\mathbf Y(S)$. If $g\in\mathbf X(S)$ and $g\to h$, then $h\notin\mathbf Y(S)$. By (1), if one group of type $A$ is in $\mathbf X(S)$ then all are.
+
+\emph{All groups of type $A$ are in $\mathbf X(S)$.} By (2) no group of type $B$ is in $\mathbf Y(S)$. All constraints coming from the arrows and from $\beta$ are then satisfied, because no right side is used. The signed sum over the choices is a product over the groups. An ordinary group of type $A$ contributes $-4$, and a group of type $B$, which is empty or used on the left, contributes $1-5=-4$. In the group $0$ the vertex $l$ is chosen, and $p,p'$ are free to be used, one at most: it contributes $-(1-2)=1$. The total is $(-4)^{6m-1}$, and all these $S$ are in $\A$.
+
+\emph{All groups of type $A$ are in $\mathbf Y(S)$.} Similarly no group of type $B$ is in $\mathbf X(S)$. The contributions are $-4$ for the ordinary groups of type $A$ and for the groups of type $B$, and $-1$ for the group $0$, because $p$ and $p'$ are neighbours of $r$. The total is $-(-4)^{6m-1}$, and none of these $S$ is in $\A$.
+
+So $s(H)=0$ and $D(\A)=(-4)^{6m-1}$. When a vertex is added or removed, $\abs{\mathbf X(S)}-\abs{\mathbf Y(S)}$ changes by at most $1$, so $\partial\A\subseteq\ZZ$. The last assertion is Lemma~\ref{lem:hall}.
+\end{proof}
+
+\subsection{A graph with 114 vertices}\label{sec:explicit}
+Let $m=2$. Then $\rho$ exchanges the groups $0$ and $1$ of type $A$. Number the groups of type $B$ by $\Z/10$. The groups $0,\dots,4$ of type $B$ receive their arrow from the group $0$ of type $A$ and send one to it; the groups $5,\dots,9$ do the same with the group $1$. Let $\pi_c(i)=i+c$ for $1\le c\le5$. The bijection $\beta$ plays no role, since all left vertices of type $A$ are already joined to all right vertices of type $A$. This defines a graph $H_{114}$ with $114$ vertices.
+
+\begin{proposition}\label{prop:explicit}
+The graph $H_{114}$ is connected, has maximum degree $38$, and satisfies $s(H_{114})=0$. Every matching of $\I(H_{114})$ leaves more than $1.7\cdot10^6$ vertices uncovered. In particular $\I(H_{114})$ has no Hamilton path.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:construction} it remains to see that the degree $38$ is attained, which is the case for the left vertices of the group $5$ of type $B$ ($9+4+25$), and that $\abs\ZZ\le4^{11}-1.7\cdot10^6$, where $4^{11}=4\,194\,304$.
+
+Let $P$ and $Q$ be the sets of the groups of type $B$ in $\mathbf X(S)$ and $\mathbf Y(S)$. For $i\in P$ and $j\in Q$ the arrows give $j-i\notin\{0,1,\dots,5\}$, that is, $i-j\in\{1,2,3,4\}$. Let $N_{k,l}$ be the number of pairs $(P,Q)$ of subsets of $\Z/10$ with $\abs P=k$, $\abs Q=l$ that satisfy this. If $k,l\ge1$, then $P$ lies in an interval of four consecutive residues. Let $P$ have first element $i_0$ and last element $i_0+d$, $0\le d\le3$. The possible elements of $Q$ are $i_0+d-4,\dots,i_0-1$; there are $4-d$ of them. Hence
+\[
+N_{1,1}=10\cdot4=40,\quad N_{1,2}=10\tbinom42=60,\quad N_{2,2}=10\bigl(\tbinom32+\tbinom22\bigr)=40,\quad N_{2,3}=10\tbinom33=10 .
+\]
+Moreover $N_{0,0}=1$ and $N_{0,1}=10$. If $\abs P\ge3$ then $d\ge2$ and $\abs Q\le2$, so the other $N_{k,k}$ and $N_{k,k+1}$ vanish. The map $i\mapsto-i$ gives $N_{l,k}=N_{k,l}$.
+
+We now count $\ZZ$ according to the two groups of type $A$. By (1) they are not used on opposite sides. If both are used on the left, then no group of type $B$ is used on the right, by (2), and $S\notin\ZZ$; similarly on the right.
+
+If both are unused, there are $6\cdot2=12$ choices in them ($o_0$ or not, and three choices for $p,p'$; $o_1$ or not), and $\abs P=\abs Q$. This gives
+\[
+12\,(1+40\cdot5^2+40\cdot5^4)=312\,012
+\]
+sets. If exactly one is used, on the left, there are $3\cdot2+4\cdot6=30$ choices in them, and $\abs Q=\abs P+1$. If exactly one is used, on the right, there are $1\cdot2+4\cdot6=26$ choices, and $\abs P=\abs Q+1$. If we neglect the arrows between the two types, this gives at most
+\[
+(30+26)(10\cdot5+60\cdot5^3+10\cdot5^5)=56\cdot38\,800=2\,172\,800
+\]
+sets. So $\abs\ZZ\le2\,484\,812$, and $4^{11}-\abs\ZZ\ge1\,709\,492$. Finally, since $s(H_{114})=0$, the graph $\I(H_{114})$ has an even number of vertices, and a Hamilton path would contain a perfect matching.
+\end{proof}
+
+The program \texttt{program/check.py} builds $H_{114}$ and counts its independent sets by the recursion on the presence of a vertex, without using the structure. It finds $5\,812\,183\,284$ independent sets, $s(H_{114})=0$, $D(\A)=-4^{11}$ and $\abs\ZZ=978\,412$. Our subject is large graphs; we now show that suitable data exist for all large $m$.

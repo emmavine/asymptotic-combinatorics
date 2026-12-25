@@ -1,0 +1,58 @@
+\section{Weights with vertex sums one}\label{sec:weights}
+
+We construct weights on the edges of $\I(H)$ inside $\Gamma$ in two steps: approximate ones, as probabilities in a random matching, and then exact ones. A vertex $v$ of $H$ is \emph{mobile} at an independent set $S$ if $N(v)\cap S=\emptyset$; this means that $S\bigtriangleup\{v\}$ is independent. A vertex which is not mobile has a neighbour in $S$, and the elements of $S$ are mobile. So at least $n/(\Delta+1)$ vertices are mobile at $S$.
+
+\subsection{A random matching}
+Let $m=\lceil\sqrt n\,\rceil$, and let $v_0,\dots,v_m$ be independent uniform random vertices of $H$. Given these vertices and $S=X\cup Y\in\Gamma$, with $X\in\X$ and $Y\in F_X$, we choose a vertex $x$, or none, by the following rule. Let $P=\{v_0,\dots,v_m\}$.
+\begin{itemize}
+\item If $w(X\sm P)<\theta$, let $T=V(H)$.
+\item If $w(X\sm P)\ge\theta$, there are two cases. If $v_0\in A$ and $N(v_0)\cap X=\emptyset$, let $X'=X\bigtriangleup\{v_0\}$. If moreover $Y\in U(X,X')$, we choose $x=v_0$; otherwise let $T$ be the union of the sets $U_i(X)$, $i\in M(X,X')$. In the remaining case let $T$ be the union of the sets $U_i(X)$, $i\in\cK(X)$.
+\item Unless $x$ is already chosen, let $x$ be the first $v_i$ which is in $T$, is mobile at $S$, and is not adjacent to any of $v_0,\dots,v_{i-1}$. If there is none, no vertex is chosen.
+\end{itemize}
+
+\begin{lemma}\label{lem:matching}
+If $x$ is chosen for $S\in\Gamma$, then $S\bigtriangleup\{x\}\in\Gamma$, and $x$ is chosen for $S\bigtriangleup\{x\}$.
+\end{lemma}
+
+\begin{proof}
+Let $S'=S\bigtriangleup\{x\}$. As $x\in P$, the set $X\sm P$ is the same for $S$ and $S'$.
+
+Suppose first that $w(X\sm P)<\theta$. If $S'\cap A=X'$, then $w(X)$ and $w(X')$ are at most $w(X\sm P)=w(X'\sm P)$. So $X$ and $X'$ are small, and their whole blocks are in $\Gamma$. Suppose now that $w(X\sm P)\ge\theta$. If $x=v_0$ with $Y\in U(X,X')$, then $S'=X'\cup Y\in\Gamma$, and the rule chooses $v_0$ for $S'$, because $U(X',X)=U(X,X')$. Otherwise $x$ is a vertex of a kept factor, and $S'=X\cup Y'$ with $Y'\in F_X$. In this case $T$ is the same for $S'$: it depends only on $X$ and $v_0$, and $Y'\in U(X,X')$ if and only if $Y\in U(X,X')$, since $Y$ and $Y'$ differ only in a component $C_i$ with $i\in M(X,X')$.
+
+It remains to see that in the last step of the rule the first suitable term is the same for $S$ and $S'$. Let $x=v_i$. It is mobile at $S'$, and so it is suitable for $S'$. Let $j<i$. As $v_j$ is not adjacent to $v_i=x$, it is mobile at $S'$ if and only if it is mobile at $S$. So $v_j$ is not suitable for $S'$ either.
+\end{proof}
+
+Hence the sets $S$ for which a vertex is chosen are matched in pairs. For an edge $SS'$ of $\I(H)$ inside $\Gamma$ let $\omega_0(S,S')=\omega_0(S',S)$ be the probability that $S$ is matched with $S'$.
+
+\begin{lemma}\label{lem:omega}
+For $n$ large the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The sum of $\omega_0$ at every $S\in\Gamma$ is at least $1-n^{-k-1}$ and at most $1$.
+\item $\omega_0\le2n^{-1/2}$, and $\omega_0\ge1/n$ on $E_*$.
+\item If $X$ is large, the horizontal edges at the vertices $X\cup Y$ on which $\omega_0>0$ are in $E_*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The sum at $S$ is the probability that a vertex is chosen for $S$. Suppose that none is. Then no $v_i$ with $1\le i\le m$ is in $T$, mobile at $S$ and not adjacent to the previous terms. If $T\ne V(H)$, then $w(X\sm P)\ge\theta$. By \eqref{eq:wstep}, $w(X)\ge\theta-\Delta(m+1)\ge\frac12\theta$, so $\cK(X)$ has at least $\frac14\theta$ elements, by \eqref{eq:wb} if $X$ is small, and $T$ is a union of sets $U_i(X)$ for at least $\frac14\theta-3\Delta-5\ge\frac15\theta$ indices $i$, by Lemma~\ref{lem:trunc}(d). Each of these sets contains a vertex which is mobile at $S$: an element of $Y$, or any element if $Y\cap C_i=\emptyset$. So in all cases at least $2cn$ elements of $T$ are mobile at $S$, for a constant $c>0$. Now $V(H)$ and the possible sets $T\ne V(H)$ are determined by $X$ and $v_0$. The second one only matters if $w(X)\ge\frac12\theta$, as we have just seen. For each of these two candidates, given $v_0,\dots,v_{i-1}$, the probability that $v_i$ is a mobile element of it and not adjacent to the previous terms is at least $2c-\Delta(m+1)/n\ge c$. So the probability that no vertex is chosen is at most $2(1-c)^m\le n^{-k-1}$.
+
+(b) If $S$ is matched with $S\bigtriangleup\{x\}$ then $x\in P$, which has probability at most $(m+1)/n\le2n^{-1/2}$. Let now $S$ and $S\bigtriangleup\{x\}$ be joined by an edge of $E_*$. We claim that $x$ is chosen whenever $v_0=x$. It is mobile at $S$, so this is clear if $T=V(H)$. Let $w(X\sm P)\ge\theta$. If $x\in R$, then $x$ belongs to a kept factor, and $T$ is the union of the $U_i(X)$, $i\in\cK(X)$; so $x\in T$. If $x\in A$, then $Y\in U(X,X')$ by the definition of $E_*$, and $x=v_0$ is chosen.
+
+(c) If $w(X)\ge\theta$, then $w(X\sm P)\ge\theta$, and an element of $A$ is chosen only if $Y\in U(X,X')$.
+\end{proof}
+
+\subsection{Exact weights}
+Let $\zeta\colon\Gamma\to[0,n^{-k}]$ be such that
+\begin{equation}\label{eq:b}
+\sum_{S\in\Gamma}\chi(S)(1-\zeta(S))=0 .
+\end{equation}
+
+\begin{proposition}\label{prop:exact}
+For $n$ large there are symmetric weights $W(S,S')\ge0$ on the edges of $\I(H)$ inside $\Gamma$, with sum $1-\zeta(S)$ at each $S\in\Gamma$, such that $W\ge\frac1{2n}$ on $E_*$, all nonzero values are at least $n^{-k-2}$ and at most $3n^{-1/2}$, and $W=0$ on the horizontal edges at large $X$ which are not in $E_*$.
+\end{proposition}
+
+\begin{proof}
+Let $\omega=\omega_0$, except that $\omega=0$ on the edges where $\omega_0<n^{-k-2}$. The sum of $\omega$ at $S$ is $1-\phi(S)$ with $0\le\phi\le n^{-k-1}+n\cdot n^{-k-2}\le n^{-k}$. Since $\omega$ is symmetric and $\chi$ changes sign along each edge, $\sum\chi(1-\phi)=0$. With \eqref{eq:b}, the function $h=\chi(\phi-\zeta)$ has sum $0$, and $\abs h\le n^{-k}$. Let $\mathcal Lf(S)=\sum(f(S)-f(S'))$, the sum being over the $S'$ with $SS'\in E_*$. We look for $g$ with $\mathcal Lg=h$. The operator $Q=I-\mathcal L/(2n)$ is a symmetric stochastic matrix with diagonal entries at least $\frac12$, since the degrees in $E_*$ are at most $n$. By Proposition~\ref{prop:gap}, its eigenvalues on functions of sum $0$ are between $0$ and $1-\eps$, with $\eps=\frac12n^{-B_1-1}$. So $g=\frac1{2n}\sum_{t\ge0}Q^th$ converges and satisfies $\mathcal Lg=h$. The terms are bounded by $\norm h_\infty$, and also by $\norm{Q^th}_2\le(1-\eps)^t2^{n/2}\norm h_\infty$, since $\abs\Gamma\le2^n$. We use the second bound for $t\ge n^{B_1+3}$; the sum of these terms is at most $\eps^{-1}\e^{-n^2/2}2^{n/2}\norm h_\infty$. Hence $\norm g_\infty\le n^{B_1+3}\norm h_\infty\le n^{-2}$ for $n$ large, because $k=B_1+5$.
+
+On the edges $SS'\in E_*$ let $W(S,S')=\omega(S,S')+\chi(S)(g(S)-g(S'))$, and $W=\omega$ on the other edges. This is symmetric because $\chi(S')=-\chi(S)$. The sum at $S$ is $1-\phi(S)+\chi(S)\mathcal Lg(S)=1-\zeta(S)$. On $E_*$ the change is at most $2n^{-2}\le\frac1{2n}$, whereas $\omega\ge\frac1n$. The other assertions follow from Lemma~\ref{lem:omega}.
+\end{proof}

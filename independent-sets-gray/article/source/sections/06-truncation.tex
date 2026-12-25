@@ -1,0 +1,60 @@
+\section{Truncation without change of parity}\label{sec:truncation}
+
+From here to the end of Section~\ref{sec:proof}, $H,A,R,\Delta,B,\alpha$ are as in Theorem~\ref{thm:criterion}; we may assume that $B$ is an integer. We write $\X$ for the set of the independent sets of $H$ contained in $A$, and $X\sim X'$ if $X,X'\in\X$ differ by one vertex. The phrase ``for $n$ large'' means: for $n$ larger than a number which depends only on the parameters fixed so far. The parameters are fixed in this order: $\Delta,B,\alpha$; then $\gamma\in(0,1)$ in Lemma~\ref{lem:mixing}, depending on $\Delta,\alpha$; then $B_1=B+4$ and $k=B_1+5$. Letters $C,K$ denote constants which depend only on these parameters. Let $\theta=\gamma n$.
+
+\subsection{Blocks}
+Let $C_1,\dots,C_\ell$ be the components of $H[R]$, in a fixed order. Each is a vertex or an edge. For $X\in\X$ let $U_i(X)=C_i\sm N(X)$ be the set of the available vertices of $C_i$, and let $F_i(X)=\I(H[U_i(X)])$. According to $\abs{U_i(X)}=0,1,2$, the graph $F_i(X)$ is a single vertex, an edge $\emptyset-\{r\}$, or a path $\{r\}-\emptyset-\{r'\}$. We say that $i$ is \emph{inactive}, \emph{single} or \emph{double} at $X$; it is \emph{active} if it is single or double. The signed sum of $F_i(X)$ is $1$, $0$, $-1$ respectively. Let
+\[
+b(X)=\sum_i\abs{U_i(X)},\qquad w(X)=\sum_i\log_2\abs{F_i(X)} .
+\]
+Since $\log_2\abs{F_i(X)}$ is $0$, $1$, $\log_23$ in the three cases,
+\begin{equation}\label{eq:wb}
+w(X)\le b(X)\le2w(X)\le2n,\qquad\text{at least }\tfrac12w(X)\text{ indices are active at }X .
+\end{equation}
+The independent sets $X\cup Y$ of $H$ with $Y\subseteq R$ correspond to the elements $Y$ of $\prod_iF_i(X)$ (we identify a family of sets with its union). This is the \emph{block} of $X$. Its moves are called \emph{vertical}, and the moves which change $X$ are called \emph{horizontal}.
+
+If $X\sim X'$, the availability changes for at most $\Delta$ vertices of $R$, so at most $\Delta$ indices change. When one vertex becomes available or unavailable, $w$ changes by $1$ or $\log_2\frac32$. Hence
+\begin{equation}\label{eq:wstep}
+\abs{w(X)-w(X')}\le\Delta\qquad(X\sim X').
+\end{equation}
+
+\subsection{The kept factors}
+We define a set $\cK(X)$ of active indices. If $w(X)<\theta$, we say that $X$ is \emph{small}, and $\cK(X)$ consists of all active indices. If $w(X)\ge\theta$, we say that $X$ is \emph{large}. Then let $\cK^0(X)$ be the shortest initial segment of the list of active indices with $\prod_{i\in \cK^0(X)}\abs{F_i(X)}\ge2^\theta$, and let $\cK(X)$ be obtained from $\cK^0(X)$ as follows.
+\begin{itemize}
+\item If some index is single at $X$ but none in $\cK^0(X)$ is, add the first single index.
+\item If no index is single at $X$ and the number of active indices outside $\cK^0(X)$ is odd, add the first of them.
+\end{itemize}
+Let $F_X=\prod_{i\in \cK(X)}F_i(X)$, considered as a family of subsets $Y$ of $R$, so that the omitted factors are frozen at $\emptyset$. The \emph{truncated family} is $\Gamma=\{X\cup Y:X\in\X,\ Y\in F_X\}$.
+
+\begin{lemma}\label{lem:trunc}
+The truncated family has the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\sum_{S\in\Gamma}\chi(S)=s(H)$.
+\item $2^{\min(w(X),\theta)}\le\abs{F_X}\le9\cdot2^{\min(w(X),\theta)}$ for all $X\in\X$.
+\item If $X$ is large and no index is single at $X$, the number of omitted active indices is even.
+\item If $X\sim X'$, at most $3\Delta+3$ indices $i\in \cK(X)\cup \cK(X')$ fail to satisfy: $i\in \cK(X)\cap \cK(X')$ and $U_i(X)=U_i(X')$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(c) holds by construction. For (a), it suffices that $F_X$ and the block of $X$ have the same signed sum. If some index is single at $X$, then one is in $\cK(X)$ and both sums are $0$. Otherwise all active indices are double, the two sums are $(-1)^{\abs{\cK(X)}}$ and $(-1)^{h}$, where $h$ is the number of active indices, and $h-\abs{\cK(X)}$ is even. (b) is clear if $X$ is small. If $X$ is large, the product over $\cK^0(X)$ is less than $3\cdot2^\theta$ by minimality, and at most one factor is added.
+
+(d) We may assume $X'=X\cup\{v\}$. Then $U_i(X')\subseteq U_i(X)$ for all $i$, with equality except for at most $\Delta$ indices. If $X$ is small, so is $X'$, and only these indices count. Let $X$ be large, and let $i_0$ be the last element of $\cK^0(X)$. Let $K'=\cK^0(X')$ if $X'$ is large, and $K'=\cK(X')$ otherwise. In both cases $K'$ contains the indices $i\le i_0$ that are active at $X'$, because the product of the $\abs{F_i(X')}$ over the $i<i_0$ is less than $2^\theta$, and if $X'$ is small then $K'$ contains all active indices. So all elements of $\cK^0(X)\sm K'$ are indices that have changed. Next we bound the number of elements $i>i_0$ of $K'$. The product of the $\abs{F_i(X')}$ over $i\le i_0$ is at least $3^{-\Delta}2^\theta$, since each change divides a factor by at most $3$. The product over $K'$ without its last element is less than $2^\theta$. So the product over the $i>i_0$ in $K'$ other than the last one is less than $3^\Delta$, and there are at most $\Delta\log_23+1\le2\Delta+1$ such $i$. Finally, at most one index was added to each of the two sets. In total there are at most $\Delta+(2\Delta+1)+2$ exceptions.
+\end{proof}
+
+If $X$ is large, (b) gives $3^{\abs{\cK(X)}}\ge2^\theta$, so $\abs{\cK(X)}\ge\frac12\theta$.
+
+\subsection{The links}
+For a large $X$ let $d(X)$ be the first single index in $\cK(X)$, or the first element of $\cK(X)$ if no index is single at $X$. For $X\sim X'$ let $M(X,X')$ be the set of the indices $i\in\cK(X)\cap\cK(X')$ such that $U_i(X)=U_i(X')$, $i\ne d(X)$ if $X$ is large, and $i\ne d(X')$ if $X'$ is large. Let
+\[
+U(X,X')=\prod_{i\in M(X,X')}F_i(X),
+\]
+considered as a family of subsets of $R$, so that the other factors are $\emptyset$. Then $U(X,X')=U(X',X)\subseteq F_X\cap F_{X'}$. By Lemma~\ref{lem:trunc}(d), $F_X$ has at most $3\Delta+5$ factors which are not in $M(X,X')$, and each has size at most $3$; so
+\begin{equation}\label{eq:links}
+\abs{U(X,X')}\ge3^{-3\Delta-5}\max(\abs{F_X},\abs{F_{X'}}).
+\end{equation}
+
+Let $E_*$ be the set of the following edges of $\I(H)$ between elements of $\Gamma$: all vertical ones, and the horizontal ones between $X\cup Y$ and $X'\cup Y$, for $X\sim X'$ and $Y\in U(X,X')$. If $X$ is large, then
+\begin{equation}\label{eq:private}
+\text{a vertex }X\cup Y\text{ with }Y\cap C_{d(X)}\ne\emptyset\text{ is on no horizontal edge of }E_* .
+\end{equation}

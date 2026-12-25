@@ -1,0 +1,38 @@
+name: Check the independent sets Gray code theorems
+
+on:
+  push:
+    branches: [main]
+    paths: ["independent-sets-gray/lean/**", ".github/workflows/independent-sets-gray.yml"]
+  pull_request:
+    paths: ["independent-sets-gray/lean/**"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # One job: about 225 modules, one hour on a desktop computer, expect one to two hours on the standard runner. The second
+    # check by the kernel (manual start) takes about an hour and a half more.
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      # Installs Lean in the version of `lean-toolchain` and downloads the compiled files of Mathlib.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "independent-sets-gray/lean"
+      - name: Build, statement and axioms
+        working-directory: independent-sets-gray/lean
+        run: bash check.sh
+      - name: Second check by the kernel
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+        working-directory: independent-sets-gray/lean
+        run: bash scripts/kernel_check.sh

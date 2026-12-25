@@ -1,0 +1,136 @@
+\section{Arbitrarily large graphs: proof of Theorem~\ref{thm:negative}}\label{sec:family}
+
+We choose the data of Section~\ref{sec:construction} at random: $\rho$ uniform among the cyclic permutations of the $m$ groups of type $A$; the arrows from $A$ to $B$ given by a uniform bijection from $\{\text{groups of type }A\}\times\{1,\dots,5\}$ to the groups of type $B$, and those from $B$ to $A$ by an independent bijection of the same kind; $\pi_1,\dots,\pi_5$ and $\beta$ uniform; all independent. By Lemma~\ref{lem:construction} it suffices to prove the following.
+
+\begin{proposition}\label{prop:firstmoment}
+For all $m\ge2$,
+\[
+\E\abs\ZZ\le12\,m(m+1)^3(5m+1)^8(4m+1)\Bigl(\frac{9993}{10000}\Bigr)^m\,4^{6m-1}.
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative} from Proposition~\ref{prop:firstmoment}]
+Let $m\ge300\,000$. The factor of $4^{6m-1}$ in the proposition is less than $\frac1{10}$ for $m=300\,000$: its logarithm is less than $180.8-210.0<-29$. It decreases for $m\ge300\,000$, since the logarithmic derivative of the polynomial is at most $13/m<5\cdot10^{-5}$, whereas $\log(10000/9993)>7\cdot10^{-4}$. So for some choice of the data $\abs\ZZ<\frac1{10}4^{6m-1}$, and Lemma~\ref{lem:construction} applies. As in Section~\ref{sec:explicit}, $s(H)=0$ implies that a Hamilton path would contain a perfect matching.
+\end{proof}
+
+\subsection{The first moment}
+Let $L(v)=v\log v$ for $v>0$ and $L(0)=0$. For $x,y\ge0$ with $x+y\le1$ put
+\[
+\begin{split}
+Q_{t,h}(x,y)&=-L(x)-L(y)-L(1-x-y)+(x+y)\log t+(1-x-y)\log h,\\
+J_0(x,y)&=L(1-x)+L(1-y)-L(1-x-y).
+\end{split}
+\]
+We use the standard bounds: a multinomial coefficient $\binom{N}{xN,\,yN,\,(1-x-y)N}$ is at most $\exp N(-L(x)-L(y)-L(1-x-y))$, and $\binom{N}{k}\ge\exp(-NL(k/N)-NL(1-k/N))/(N+1)$. Consequently, if $\sigma$ is a uniform bijection between two sets of size $N$, and $P$, $Q$ are subsets of the source and of the target of sizes $xN$ and $yN$, then
+\begin{equation}\label{eq:avoid}
+\PP(\sigma(P)\cap Q=\emptyset)=\binom{N-yN}{xN}\Big/\binom N{xN}\le(N+1)\,\e^{N J_0(x,y)},
+\end{equation}
+and the probability is $0$ if $x+y>1$.
+
+First we replace $H$ by the graph $\widehat H$ in which the group $0$ of type $A$ is an ordinary one, with the same data. Every $S\in\ZZ$ gives an independent set of $\widehat H$ with the same $\mathbf X,\mathbf Y$: replace $l$ and $r$ by the left and right vertices of number $1$, keep $o_0$, and forget $p,p'$. Each set is obtained at most three times. So $\abs\ZZ\le3\abs{\widehat\ZZ}$, where $\widehat\ZZ$ is defined for $\widehat H$ as $\ZZ$ for $H$.
+
+Let $xm,ym$ be the numbers of groups of type $A$ used on the left and on the right, and $5pm,5qm$ those for the type $B$. On $\widehat\ZZ$,
+\begin{equation}\label{eq:tie}
+x-y+5(p-q)=0 .
+\end{equation}
+For given $(x,y,p,q)$, the number of ways to choose the groups and the vertices in them (there are $2$ choices in an unused group of type $A$, one in an unused group of type $B$) is at most $\exp\bigl(mQ_{4,2}(x,y)+5mQ_{5,1}(p,q)\bigr)$. The probability that the constraints between the groups are satisfied is a product, by independence.
+\begin{itemize}
+\item For $\rho$: the cyclic permutations are a fraction $1/m$ of all permutations, so the probability is at most $m$ times that for a uniform permutation, hence at most $m(m+1)\e^{mJ_0(x,y)}$.
+\item For the arrows from $A$ to $B$: the $xm$ groups send $5xm$ arrows, which must avoid $5qm$ groups of type $B$; \eqref{eq:avoid} with $N=5m$ gives $(5m+1)\e^{5mJ_0(x,q)}$. For those from $B$ to $A$ we get $(5m+1)\e^{5mJ_0(p,y)}$.
+\item For $\pi_1,\dots,\pi_5$: $(5m+1)^5\e^{25mJ_0(p,q)}$.
+\item For $\beta$: $xm$ left vertices must avoid $ym$ right vertices among $4m$, which gives $(4m+1)\e^{4mJ_0(x/4,y/4)}$.
+\end{itemize}
+By \eqref{eq:tie}, $q$ is determined by $x,y,p$, so there are at most $(m+1)^2(5m+1)$ quadruples. Hence
+\[
+\E\abs\ZZ\le 3m(m+1)^3(5m+1)^8(4m+1)\,\e^{m\max F}\,4^{6m},
+\]
+where
+\begin{equation}\label{eq:F}
+\begin{split}
+F(x,y,p,q)={}&Q_{4,2}(x,y)+5Q_{5,1}(p,q)-6\log4\\
+&+J_0(x,y)+5J_0(x,q)+5J_0(p,y)+25J_0(p,q)+4J_0(\tfrac x4,\tfrac y4),
+\end{split}
+\end{equation}
+and the maximum is over the compact set of the nonnegative $(x,y,p,q)$ which satisfy \eqref{eq:tie} and $x+y,\ p+q,\ x+q,\ p+y\le1$. Proposition~\ref{prop:firstmoment} follows if we show that
+\begin{equation}\label{eq:goal}
+\max F<\log\frac{9993}{10000}.
+\end{equation}
+
+\subsection{Reduction to two variables}
+By \eqref{eq:tie} we can write
+\[
+x=z+b,\quad y=z-b,\quad p=u-\tfrac b5,\quad q=u+\tfrac b5 .
+\]
+Then $0\le z,u\le\frac12$, and $x+q\le1$, $p+y\le1$ mean that $\frac65\abs b\le1-z-u$. Let $G(z,u)=F(z,z,u,u)$. For $\abs v\le s$ put
+\[
+J(s,v)=L(s+v)+L(s-v)-2L(s)=\sum_{k\ge1}\frac{v^{2k}}{k(2k-1)s^{2k-1}}
+\]
+(and $J(0,0)=0$). The expansion shows that $J\ge0$, that $J$ is nonincreasing in $s$, and that
+\begin{equation}\label{eq:J}
+J(s,cv)\le c^2J(s,v)\ \ (\abs c\le1),\qquad J(s,cv)\ge c^2J(s,v)\ \ (\abs c\ge1,\ \abs{cv}\le s).
+\end{equation}
+
+\begin{lemma}\label{lem:reduction}
+$F(x,y,p,q)\le G(z,u)$.
+\end{lemma}
+
+\begin{proof}
+The terms of $F$ that depend only on $x+y$ or on $p+q$ are unchanged. Moreover $1-x-q=(1-z-u)-\frac65b$ and $1-p-y=(1-z-u)+\frac65b$. Collecting terms,
+\[
+\begin{split}
+F-G={}&-J(z,b)-5J(u,\tfrac b5)+6J(1-z,b)+30J(1-u,\tfrac b5)\\
+&+4J(1-\tfrac z4,\tfrac b4)-5J(1-z-u,\tfrac65b).
+\end{split}
+\]
+Since $z\le1-z$ and $u\le1-u$, the first two terms are at most $-J(1-z,b)$ and $-5J(1-u,\frac b5)$. Put $s=1-z-u$ and $J=J(s,b)$, which is defined since $\abs b\le\frac56s$. As $s$ is at most $1-z$, $1-u$ and $1-\frac z4$, \eqref{eq:J} gives
+\[
+F-G\le5J+\tfrac{25}{25}J+\tfrac4{16}J-5\cdot\tfrac{36}{25}J=-\tfrac{19}{20}J\le0.\qedhere
+\]
+\end{proof}
+
+\subsection{A rational certificate}
+Collecting terms in \eqref{eq:F},
+\[
+\begin{split}
+G(z,u)={}&-2L(z)+12L(1-z)-2L(1-2z)-10L(u)+60L(1-u)-30L(1-2u)\\
+&-10L(1-z-u)+8L(1-\tfrac z4)-4L(1-\tfrac z2)\\
+&+4z\log2+(1-2z)\log2+10u\log5-12\log2 .
+\end{split}
+\]
+
+\begin{lemma}\label{lem:concave}
+$G$ is concave on $[0,\frac12]^2$.
+\end{lemma}
+
+\begin{proof}
+By continuity we may consider the interior. Since $L''(v)=1/v$, the term $-10L(1-z-u)$ contributes a negative semidefinite matrix to the Hessian. The terms in $1-\frac z4$ and $1-\frac z2$ contribute to $G_{zz}$ the quantity $\frac1{2(1-z/4)}-\frac1{1-z/2}<0$. What remains is diagonal, with entries
+\[
+-\frac2z+\frac{12}{1-z}-\frac8{1-2z}=\frac{-2+10z-20z^2}{z(1-z)(1-2z)},\qquad
+5\Bigl(-\frac2u+\frac{12}{1-u}-\frac{24}{1-2u}\Bigr)=\frac{5(-2-6u-4u^2)}{u(1-u)(1-2u)} .
+\]
+Both are negative; the first numerator has discriminant $100-160<0$.
+\end{proof}
+
+\begin{lemma}\label{lem:certificate}
+At $z_0=\frac{55}{327}$, $u_0=\frac{64}{255}$ we have $G_z<0$, $G_u<0$ and $G-z_0G_z-u_0G_u<\log\frac{9993}{10000}$.
+\end{lemma}
+
+\begin{proof}
+We have $L'(v)=\log v+1$, and $L(v)-(v-c)L'(v)=c\log v-v+c$. The constants and linear terms cancel, and we find
+\[
+\e^{G_z/2}=\frac{2(1-2z)^2(1-z-u)^5(1-\frac z2)}{z(1-z)^6(1-\frac z4)},\qquad
+\e^{G_u/10}=\frac{5(1-2u)^6(1-z-u)}{u(1-u)^6},
+\]
+\[
+\e^{G-zG_z-uG_u}=\frac{2\,(1-z)^{12}(1-u)^{60}(1-\frac z4)^8}{4^6(1-2z)^2(1-2u)^{30}(1-z-u)^{10}(1-\frac z2)^4}.
+\]
+At $(z_0,u_0)$ these are rational numbers. The program \texttt{program/check.py} verifies in exact arithmetic that they are less than $1$, $1$ and $\frac{9993}{10000}$; rounded values are $0.99917$, $0.9999926$ and $0.999288$.
+\end{proof}
+
+\begin{proof}[End of the proof of Proposition~\ref{prop:firstmoment}]
+By concavity, for $(z,u)\in[0,\frac12]^2$,
+\[
+G(z,u)\le G(z_0,u_0)+(z-z_0)G_z(z_0,u_0)+(u-u_0)G_u(z_0,u_0)\le(G-z_0G_z-u_0G_u)(z_0,u_0),
+\]
+since $z,u\ge0$ and the two derivatives are negative. With Lemma~\ref{lem:reduction} this proves \eqref{eq:goal}.
+\end{proof}
