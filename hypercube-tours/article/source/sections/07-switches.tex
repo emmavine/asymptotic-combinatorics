@@ -1,0 +1,68 @@
+\section{Switches between layers}\label{sec:switches}
+
+Let $b=b(d)\sim d^{1-\rho}$, $D=d+b$, $U=2^D$ and $V=2^d$, and write $Q_D=Q_d\square Q_b$. The $2^b$ \emph{layers} are the copies of $Q_d$, indexed by the words $y$ of length $b$; let $|y|$ be the number of ones of $y$. The \emph{vertical} edges join equal positions in two adjacent layers. We orient the adjacencies downwards, from $|y|=h$ to $h-1$, and treat the levels $h=b,b-1,\dots,0$ in this order.
+
+At level $h$, each layer $y$ has received a reserved matching $R_y$ from the layers above (empty at the top). One chooses a $2$-factor $P_y\in\cP(R_y)$, using the marks of the horizontal edges of the layer. Then \emph{contacts} with lower neighbours $z$ are selected: a contact consists of an ordinary edge $uv$ of $P_y$, of the two vertical edges from $u$ and $v$ to their copies in $z$, both with mark at most $h_1$, and of the copy of $uv$ in layer $z$, which is added to $R_z$. All choices are made by fixed rules from the marks seen so far. The marks of the vertical edges between levels $h$ and $h-1$ have not been looked at when the factors of level $h$ are chosen.
+
+\emph{An example.} Suppose that there are only two layers, $y$ above $z$, and that in layer $y$ a cycle uses the edge $uv$, while the edge $uv$ is reserved for layer $z$. The factor of layer $z$ must contain $uv$, on some cycle $\gamma'$. Remove $uv$ from both cycles: the first becomes a path from $u$ to $v$ in layer $y$, the second a path from $v$ to $u$ in layer $z$. The two vertical edges at $u$ and $v$ close these two paths into a single cycle: walk from $u$ to $v$ in layer $y$, go down, walk back to $u$ in layer $z$, and go up. If several cycles of layer $y$ have their edge reserved on the same cycle $\gamma'$, each switch splices one more of them into it. The next lemma says that almost every long cycle can be given such a partner below, without spoiling the conditions on the reserved sets.
+
+\begin{lemma}\label{lem:contacts}
+Suppose that the factors $P_y\in\cP(R_y)$ are supplied level by level, by any rule, the vertical marks being fresh at each step. The contacts can be selected so that all the sets $R_z$ are admissible, every cycle of every $P_y$ sends at most one contact, only cycles longer than $\ell$ send one, all vertical edges used are distinct, and with probability at least $1/2$ at most $CUd^{-\tau}$ cycles send none.
+\end{lemma}
+\begin{proof}
+\emph{Sources.} Ignore the layers with $|y|<b/3$; they are a proportion $\e^{-cb}$ of all layers. In the other layers ignore the cycles of length at most $\ell$, and the longer cycles on which more than a quarter of the edges are ordinary and not eligible. By the definition of $\cP(R_y)$ at most $2Vd^{-\tau-3}$ cycles per layer are ignored for these two reasons. On a remaining cycle at most half of the edges are reserved, since $R_y$ is a matching, so at least a quarter are eligible. Choose on it greedily $\lfloor\ell/13\rfloor$ disjoint eligible edges. All chosen edges of a layer are then disjoint.
+
+\emph{Trials.} A \emph{trial} is a triple (source layer $y$, chosen edge $uv$, lower neighbour $z$); it succeeds if both vertical edges have mark at most $h_1$. Conditionally on the past, the trials of one level are independent, since they use different vertical edges, and each succeeds with probability $p_1=(1-\e^{-h_1})^2$, of order $d^{-2+4\rho}$. A successful trial is a \emph{candidate}. Trials with different targets $z$ are independent.
+
+\emph{Disjointness.} In each target layer discard every candidate whose edge shares an end position with the edge of another candidate with the same target (even if the two edges are copies of each other). A trial has at most $2b$ competitors, so it survives with probability at least $p_1(1-p_1)^{2b}\ge p_1/2$. Two given trials of the same source cycle with the same target both survive with probability at most $p_1^2$. As $\ell p_1\to0$, inclusion and exclusion up to pairs shows that a source cycle has a surviving candidate towards $z$ with probability at least $c\ell p_1$. These events are independent for different $z$, and there are at least $b/3$ of them. So the probability that a source cycle has no surviving candidate at all is at most $\exp(-cb\ell p_1)\le\exp(-c'd^{2\rho})$.
+
+\emph{First local condition.} To have~\eqref{eq:admiss} we discard further candidates; in the two tests below \emph{all} candidates are counted, whether or not they survive the disjointness test. Fix a target $z$ and a position $v$. The trials with target $z$ whose edge meets $N(v)$ number at most $bd$, because the chosen edges of each source layer are disjoint. The expected number of candidates among them is at most $bdp_1=O(d^{3\rho})$, so by Chernoff's inequality there are more than $d^\nu/2$ of them with a probability smaller than every power of $d$. In that case discard all of these candidates, at most $bd$. An edge of the cube has only one end in $N(v)$, so afterwards $|N(v)\cap V(R_z)|\le d^\nu$.
+
+\emph{Second local condition.} Fix a target $z$ and an edge $f$ of $Q_d$. By eligibility, each source layer has at most $d^{2\theta}$ chosen edges in $\cN(f)$. So there are at most $n_f=bd^{2\theta}$ trials with target $z$ on parallel neighbours of $f$, with $n_fp_1=O(d^{-1+3\rho+2\theta})$ candidates in the mean. The probability of more than $J$ candidates is at most $(n_fp_1)^{J+1}\le d^{-J/2}$. In that case discard all of them, at most $bd^{2\theta}$. Afterwards $|\cN(f)\cap R_z|\le J$.
+
+The surviving edges form a matching in each target layer, by the disjointness test, and it is admissible. The expected number of candidates discarded in the two local tests is, per target layer, at most $Vd^{-\tau-2}$: for the first test by the super-polynomial bound, and for the second since there are $Vd/2$ edges $f$, and $d\cdot d^{-J/2}\cdot bd^{2\theta}\le d^{-\tau-2}$ by the choice of $J$. A discarded candidate spoils at most one source cycle.
+
+\emph{Count.} Each source cycle which still has a candidate selects one as its contact. A cycle sends none only if it lies in an ignored layer (there are at most $V$ cycles in a layer), or is ignored, or has no surviving candidate, or lost candidates in a local test. The bounds above hold conditionally at each level. Summing them over all layers, the expected number of cycles without contact is $O(Ud^{-\tau-2})+2^b\e^{-cb}V=O(Ud^{-\tau-2})$, plus the at most $2Ud^{-\tau-3}$ ignored cycles. Markov's inequality gives the claim. Vertical edges used by two contacts would have the same pair of layers and the same position, which is excluded since the source edges in a layer are disjoint.
+\end{proof}
+
+A \emph{switch} along a contact removes $uv$ from layer $y$ and from layer $z$ and adds the two vertical edges (Figure~\ref{fig:switch}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,vtx/.style={circle,fill=black,inner sep=1.2pt},every node/.style={font=\small}]
+\foreach \dx/\op in {0/1,7/0}{
+\begin{scope}[xshift=\dx cm]
+  \draw[thick] (0,1.5) .. controls +(-1.2,0.9) and +(1.2,0.9) .. (1.4,1.5);
+  \draw[thick] (0,0) .. controls +(-1.2,-0.9) and +(1.2,-0.9) .. (1.4,0);
+  \foreach \p in {(0,0),(1.4,0),(0,1.5),(1.4,1.5)} \node[vtx] at \p {};
+  \ifnum\op=1
+    \draw[thick] (0,1.5)--(1.4,1.5);
+    \draw[thick,dashed] (0,0)--(1.4,0);
+    \draw[gray,densely dotted] (0,0)--(0,1.5) (1.4,0)--(1.4,1.5);
+  \else
+    \draw[thick] (0,0)--(0,1.5) (1.4,0)--(1.4,1.5);
+  \fi
+\end{scope}}
+\node at (-1.3,1.5) {layer $y$};
+\node at (-1.3,0) {layer $z$};
+\draw[->,thick] (2.8,0.75)--(4.6,0.75);
+\node[below] at (0.7,0) {reserved};
+\end{tikzpicture}
+\caption{A switch merges a cycle of layer $y$ and a cycle of layer $z$. The reserved edge of the lower layer is removed, so its cost is never paid.}\label{fig:switch}
+\end{figure}
+
+We now put the layers together: the next lemma carries out Step~1 of Section~\ref{sec:idea}.
+
+\begin{lemma}\label{lem:few}
+Let the edges of $Q_D$ carry independent exponential marks of mean one. For every $\eps>0$ there are numbers $\eta_D\to0$ such that with probability at least $\e^{-C2^b}$ there is a $2$-factor $P'$ of $Q_D$ with at most $CUd^{-\tau}$ cycles,
+\begin{equation}\label{eq:few}
+   \sum_{e\in P'}Y_e^{1/s}\le(\beta_{2,s}+2\eps)Ud^{-1/s},\qquad\sum_{e\in P'}Y_e^{a/s}\le\eta_DUd^{-1/s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first use another law of the marks: in each layer, after its reserved set is known, sample the horizontal marks conditionally on the event $\mathcal E(R_y)$ that there is $P\in\cP(R_y)$ with~\eqref{eq:moments}, and take such a $P$ by a fixed rule. The vertical marks keep their law. By Lemma~\ref{lem:ready} each $\mathcal E(R_y)$ has probability at least $1/2$, so this new law has a density at most $2^{2^b}$ with respect to the original one. Under the new law, by Lemma~\ref{lem:contacts}, the procedure leaves at most $CUd^{-\tau}$ cycles without contact with probability at least $1/2$. Hence, under the original law, the event that all $\mathcal E(R_y)$ occur and that so few cycles are left has probability at least $2^{-2^b-1}$.
+
+On this event perform all the switches. Consider the directed graph on the cycles of all the $P_y$ with one arc for each contact, from the source cycle to the cycle containing the reserved edge. Arcs go one level down and every cycle has at most one outgoing arc. So the underlying multigraph has no cycle: a highest vertex of such a cycle would have two outgoing arcs. Every horizontal edge is involved in at most one switch, since reserved edges are never sources. Hence the switches, in any order, merge two different cycles each time, all reserved edges are removed, and the result $P'$ is a $2$-factor whose number of cycles is the number of cycles without outgoing contact.
+
+At most one contact comes from each cycle longer than $\ell$, so at most $2U/\ell$ vertical edges are used, each of mark at most $h_1$. Relative to $Ud^{-1/s}$ their contribution to the first sum of~\eqref{eq:few} is $O(d^{-1+\rho+2\rho/s})=o(1)$, by~\eqref{eq:params}. The horizontal edges of $P'$ are ordinary edges of the factors $P_y$, and~\eqref{eq:moments} bounds their contribution by $(\beta_{2,s}+\eps)Ud^{-1/s}$. In the second sum they contribute $O(Ud^{-a/s})$ and the vertical ones $O(Uh_1^{a/s}/\ell)$; both are $o(Ud^{-1/s})$ since $a$ is large.
+\end{proof}

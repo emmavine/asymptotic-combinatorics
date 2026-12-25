@@ -1,0 +1,51 @@
+\section{Reserved edges and short cycles}\label{sec:reservations}
+
+Recall from Section~\ref{ss:cube} that $Q_d$ has $V=2^d$ vertices, that $R$ is a matching of \emph{reserved} edges with vertex set $S$, admissible in the sense of~\eqref{eq:admiss}, that the other edges are \emph{ordinary}, that the $Y_e$ are independent exponential marks, and that $\ell\approx d^{1-\rho}$ and $h_0=d^{-1+\theta}$. The aim of this section is twofold: to forbid short cycles among the cheap and reserved edges at a small price, and to check that the reserved edges leave enough room to complete them into a $2$-factor.
+
+Fix an admissible matching $R$ in $Q_d$. Call an ordinary edge \emph{cheap} if $Y_e\le h_0$, and let $\cB$ be the event that the graph formed by the cheap edges together with $R$ has no cycle of length at most $\ell$. The law of the marks conditioned on $\cB$ is used only as an auxiliary tool.
+
+The first lemma says that forbidding these short cycles is a mild conditioning: it has a probability which is not too small, it barely changes events depending on few edges, and it only increases the marks.
+
+\begin{lemma}\label{lem:cond}
+Uniformly over admissible $R$ the following holds.
+\begin{enumerate}
+\item $\PP(\cB)\ge\exp(-CVd^{-1/2})$.
+\item If an event $\mathcal D$ depends only on the marks on a fixed set $I$ of edges, then $\PP(\mathcal D\mid\cB)\le\PP(\mathcal D)\exp(C|I|d^{-3/2})$.
+\item One can construct on the same space independent marks $Y$ and marks $\bar Y$ with the law conditioned on $\cB$ so that $Y_e\le\bar Y_e$ for all $e$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a cycle $\gamma$ of $Q_d$ of length at most $\ell$, let $E_\gamma$ be the event that all its ordinary edges are cheap. We first show that for every ordinary edge $e$
+\begin{equation}\label{eq:incident}
+   \sum_{\gamma\ni e}\PP(E_\gamma)=O(d^{-3/2}).
+\end{equation}
+Fix an orientation of $e$ and list $\gamma$ as a closed walk of length $j$ starting with $e$; let $h$ be the number of its reserved edges. Then $\PP(E_\gamma)\le d^{-(1-\theta)(j-h)}$. We count such walks in two ways. (a)~In a closed walk of the cube every direction is used an even number of times, so at most $j/2$ directions occur. Choosing the positions where a new direction first appears, at most $d$ directions there, and at most $j$ elsewhere, we get at most $2^jj^{j/2}d^{j/2-1}$ walks with a prescribed first step. (b)~A reserved edge is forced, since $R$ is a matching, and no two reserved edges are consecutive. So each reserved step other than one in second position is preceded by an ordinary step, chosen freely but ending in $S=V(R)$; by~\eqref{eq:admiss} there are at most $d^\nu$ choices for it. Choosing also the positions of the reserved steps, we get at most $2^jd^{j-1-h}d^{-(1-\nu)\pos{h-1}}$ walks.
+
+Cycles of the cube have even length $j\ge4$. Suppose first $j<128/\rho$. If $h\le1$, count~(a) times the probability is at most $C_\rho d^{-1-j/2+h+\theta j}$, and here $-1-j/2+h\le-2$. If $h\ge2$, count~(b) gives at most $2^jd^{-1-(1-\nu)(h-1)+\theta j}\le 2^jd^{-2+\nu+\theta j}$. Both are $O_\rho(d^{-3/2})$ by~\eqref{eq:params}. Suppose now $128/\rho\le j\le\ell$. If $h\le\rho j/8$, use~(a) with $j^{j/2}\le d^{(1-\rho)j/2}$, which gives the bound $2^jd^{-1-\rho j/2+h+\theta j}$. If $h>\rho j/8$, use~(b), which gives $2^jd^{-1-(1-\nu)(h-1)+\theta j}$. In both cases the bound is at most $2^jd^{-\rho j/16}$. The sum over $h\le j$ and $j\ge128/\rho$ is $O_\rho(d^{-8})$. This proves~\eqref{eq:incident}, the finitely many $(j,h)$ with $j<128/\rho$ being treated above.
+
+The events $E_\gamma^{c}$ are decreasing functions of the independent indicators of the cheap edges. Decreasing events of independent bits are positively correlated (Harris' inequality; it follows by induction on the number of bits). Let $\cB_1$ be the intersection of the $E_\gamma^c$ over the cycles without an ordinary edge in $I$, and $\cB_2$ that over the other cycles, so that $\cB=\cB_1\cap\cB_2$. Then $\mathcal D$ is independent of $\cB_1$, so
+\[
+   \PP(\mathcal D\mid\cB)\le\frac{\PP(\mathcal D\mid\cB_1)}{\PP(\cB_2\mid\cB_1)}=\frac{\PP(\mathcal D)}{\PP(\cB_2\mid\cB_1)},
+\]
+and by positive correlation $\PP(\cB_2\mid\cB_1)\ge\prod(1-\PP(E_\gamma))$ over the cycles meeting $I$ in an ordinary edge. Every $\PP(E_\gamma)$ is at most $1/2$ by~\eqref{eq:incident}, and $-\log(1-x)\le2x$ on $[0,1/2]$. This gives (2), and the same product over all cycles gives (1).
+
+For (3), reveal the indicators one after the other. Conditionally on $\cB$ and on the previous ones, the probability that the next edge is cheap is at most its unconditioned value, again by positive correlation. So the two indicator fields can be coupled, with the same uniform variables, in such a way that the conditioned one is the smaller. Then choose the marks inside each of the two classes, cheap and not cheap, with common randomness. The reserved marks do not enter $\cB$ and are taken equal.
+\end{proof}
+
+We now describe the degrees left to fill. A \emph{completion} of $R$ is a set of ordinary edges with degree $r_v=2-\ind_{\{v\in S\}}$ at every vertex $v$; together with $R$ it forms a $2$-factor. It has $V-|R|$ edges.
+
+\begin{lemma}\label{lem:flow}
+There are numbers $\psi_e$ on the edges, with sum $r_v$ at every vertex $v$, vanishing on $R$, such that
+\begin{equation}\label{eq:flow}
+   \frac1{2d}\le\psi_e\le\frac{2+2J}{d}\quad(e\notin R),\qquad\sum_e\Bigl|\psi_e-\frac2d\Bigr|\le4|R| .
+\end{equation}
+Consequently $R$ has a completion. Moreover every real function $g$ on the edges which is of the form $g_{ij}=f_i-f_j$ satisfies
+\begin{equation}\label{eq:norm}
+   \norm g:=\frac1d\sum_e|g_e|\le3\sum_e\psi_e|g_e| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with the value $2/d$ on all edges and replace it by $0$ on $R$. For each $uv\in R$ consider the squares containing $uv$ whose opposite edge $u'v'$ has both ends outside $S$. By~\eqref{eq:admiss} there are at least $d-1-2d^\nu$ of them. Split the amount $1-2/d$ equally among these squares, and for each share subtract it on $uu'$ and $vv'$ and add it on $u'v'$. The vertex $u$ now has the sum $2-2/d-(1-2/d)=1$, the same holds for $v$, and the sums at $u'$, $v'$ are unchanged. An edge from which something is subtracted has exactly one end in $S$, so this happens once, and it keeps at least $1/(2d)$. An edge which receives a share has both ends outside $S$; it receives at most $J$ shares by~\eqref{eq:admiss}, each at most $2/d$. This gives the first part of~\eqref{eq:flow}; the total change is at most $(2/d+3)|R|\le4|R|$. A completion is an integer point of the polytope of such $\psi$ with $0\le\psi\le1$; the polytope is not empty and the graph is bipartite, so integer points exist.
+
+For~\eqref{eq:norm}, on a square $uu'v'v$ the value of $g$ on $uv$ is bounded by $|g_{uu'}|+|g_{u'v'}|+|g_{v'v}|$, since $g$ is a difference. Average over the at least $d/2$ squares used above. Every ordinary edge occurs in at most $J+1$ of all these paths of length three. So $\sum_{e\in R}|g_e|\le(2J+2)d^{-1}\sum_{e\notin R}|g_e|$, and hence $\norm g\le(1+o(1))d^{-1}\sum_{e\notin R}|g_e|\le(2+o(1))\sum_e\psi_e|g_e|$.
+\end{proof}

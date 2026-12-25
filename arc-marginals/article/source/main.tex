@@ -26,10 +26,13 @@ $\Ent(W)-N-o(N)$, where $N$ is the number of vertices, which is optimal to first
 Moreover, every cycle in its support is thin: its energy form is at most a constant times that of $W$. As
 consequences we obtain exact fractional Hamilton decompositions, asymptotic counts of spectrally thin Hamilton
 cycles in sparse regular expanders without dense spots, weighted versions for the hypercube, and Hamilton cycles
-in products of many small digraphs. In the undirected regular case the
+in products of many small digraphs. We also treat matrices whose rows and columns are grouped into an arbitrary
+number of blocks. The same conclusions hold if no arc can enter a block and leave it at once. If such arcs are allowed
+and each block has few vertices leading to another block, $W$ is such an average if and only if the weights of these
+arcs are the marginals of a random set of arcs that a Hamilton cycle can be forced to use; this condition can fail. In the undirected regular case the
 mere existence of a Hamilton cycle is known under weaker hypotheses over a wide range of degrees; the emphasis
-here is on the random cycle, for arbitrary weighted digraphs. The main theorem has been
-formalized in Lean~4.
+here is on the random cycle, for arbitrary weighted digraphs. The main theorem, and these two results on blocks,
+have been formalized in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -53,7 +56,8 @@ formalized in Lean~4.
 \input{sections/13-approximate}
 \input{sections/14-consequences}
 \input{sections/15-products}
-\input{sections/16-formal}
+\input{sections/16-blocks}
+\input{sections/17-formal}
 
 \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
 \input{sections/declarations}

@@ -1,0 +1,26 @@
+\section{Other regular graphs}\label{sec:regular}
+
+Let now the costs be exponential of mean one, and let $T(G)$ be the least cost of a tour of $G$. By Lemma~\ref{lem:lower}, $dT(G)/N\ge\beta_{2,1}-o(1)$ in probability for all simple $d$-regular graphs $G$ on $N$ vertices with $d\to\infty$. The following example shows that there is no matching upper bound without further assumptions, even for Hamiltonian graphs.
+
+Let $d\ge3$, let $N=k(d+1)$ with $k\ge3$, and let $G$ consist of blocks $B_1,\dots,B_k$, where $B_i$ is a complete graph on $d+1$ vertices with one edge $u_iv_i$ removed, together with the \emph{links} $v_iu_{i+1}$, indices being taken modulo $k$. This \emph{necklace} is $d$-regular, $2$-connected and Hamiltonian.
+
+\begin{proposition}\label{prop:necklace}
+If $d\to\infty$ and $d/N\to0$, then for every $\eps>0$
+\[
+   \PP\Bigl(\frac{d\,T(G)}N\ge\beta_{2,1}+1-\eps\Bigr)\longrightarrow1 .
+\]
+\end{proposition}
+\begin{proof}
+The two links at a block separate it from the rest of the graph, so every tour uses all links, and inside $B_i$ it is a path from $u_i$ to $v_i$ through all vertices of the block. Hence $T(G)=\sum_iZ_{v_iu_{i+1}}+\sum_iH_i$, where $H_i$ is the least cost of such a path. Here $k\to\infty$, so by the law of large numbers $(d/N)\sum_iZ_{v_iu_{i+1}}=(d/(d+1))\,k^{-1}\sum_iZ_{v_iu_{i+1}}\to1$ in probability.
+
+Let $G'$ be the disjoint union of $k$ complete graphs on $d+1$ vertices, obtained by giving back the edges $u_iv_i$, with new independent costs. It is a simple $d$-regular graph on $N$ vertices. The union of the cheapest paths is a partial $2$-factor of $G'$ with $N-k$ edges. So, with $W_e=dZ_e$ on $G'$,
+\[
+   C_\lambda(G')\le d\sum_iH_i+\lambda k .
+\]
+Since $k/N\to0$, Proposition~\ref{prop:local} gives $(d/N)\sum_iH_i\ge b_\lambda-o(1)$ in probability, and $b_\lambda\to\beta_{2,1}$ as $\lambda\to\infty$.
+\end{proof}
+
+The necklace has sets of $d+1$ vertices with only two edges leaving them. The hypercube is far from this: by the edge isoperimetric inequality of the cube, every set $S$ of at most half of the vertices of $Q_n$ has at least $\lvert S\rvert\log_2(2^n/\lvert S\rvert)$ edges leaving it.
+
+\subsection*{A question}
+Let $G_N$ be simple $d$-regular graphs on $N$ vertices with $d\to\infty$, and suppose that for some $\eta>0$, every set $S$ of at most $N/2$ vertices has at least $\eta\,d\,\lvert S\rvert\log(N/\lvert S\rvert)/\log N$ edges leaving it. Does $dT(G_N)/N$ tend to $\beta_{2,1}$ in probability? The hypercube satisfies this condition with $\eta=1$, and the necklace does not. By Lemma~\ref{lem:lower} only the upper bound is in question. For spanning trees, conditions of expansion or of edge connectivity are what give the corresponding limit in~\cite{BFM98,FRT00}. Our argument does not answer it: the layers, the squares along which cycles are switched and the joining lemma all come from the product structure of the cube.

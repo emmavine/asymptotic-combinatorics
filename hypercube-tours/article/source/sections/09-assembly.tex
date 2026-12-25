@@ -1,0 +1,52 @@
+\section{Assembly and proof of the theorem}\label{sec:assembly}
+
+We recall the joining step of~\cite[Lemma~2.2]{Vin26b}.
+
+The aim is to obtain a single tour from path covers chosen independently in many copies, knowing only that they have the same ends.
+
+\begin{lemma}\label{lem:join}
+Let $X$ be a graph with a spanning path, $q\ge1$, and $M=4(2^q-1)$. Then $X\square Q_2\square Q_q$ contains $2^{q+2}=M+4$ copies of $X$, and these can be split into four \emph{special} copies and $M$ \emph{ordered} ones so that the following holds. Given in each ordered copy a path cover, all with the same end pairs, there is a tour of $X\square Q_2\square Q_q$ which consists of these path covers, of edges inside the special part (the union of the special copies with the edges of $X\square Q_2\square Q_q$ among them), and of at most $(M+1)$ edges between copies for each end pair; the latter edges depend only on the end pairs, and there are at most $4|X|$ of the former.
+\end{lemma}
+\begin{proof}
+The copies are indexed by the vertices of $Q_2\square Q_q$. Fix an edge $e_0=a_0a_1$ of the square $Q_2$ and a spanning path $y_0,y_1,\dots,y_{2^q-1}$ of $Q_q$. The special copies are those of $Q_2\times\{y_0\}$. First we build a tour $C_0$ of the special part which contains the copy of $e_0$ at every vertex of $X$. Start with one square at each vertex of $X$. Follow the spanning path of $X$, and assign to its edges alternately two fixed edges of $Q_2$ different from $e_0$. For an edge $xx'$ with assigned edge $f$, remove the two copies of $f$ from the squares at $x$ and $x'$ and add the two copies of $xx'$ joining their ends. This merges two cycles, and since consecutive edges have different assigned edges, the edges to be removed are present.
+
+The same construction on the path $y_1,\dots,y_{2^q-1}$ gives a tour of the indices in $Q_2\times\{y_1,\dots,y_{2^q-1}\}$ which contains the edge from $(a_0,y_1)$ to $(a_1,y_1)$. Deleting it orders these indices along a path between these two.
+
+Choose in each end pair one end $u$. Starting at $u$ in the first ordered copy, follow its path to the other end $v$, step to the next copy at $v$, follow the path there back to $u$, step to the third copy at $u$, and so on. As $M$ is even, we end at $u$ in the last copy. So we have a path from $(u,a_0,y_1)$ to $(u,a_1,y_1)$. Remove from $C_0$ the copy of $e_0$ at $(u,y_0)$, and join its two ends to the two ends of this path. Different pairs use different edges of $C_0$, and their paths partition the vertices of the ordered copies. The result is one tour.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Bounded costs, upper bound.} Given $n$, put $q=\lceil(3+1/s)\log_2n\rceil$, $D=n-q-2$, $b=\lfloor D^{1-\rho}\rfloor$ and $d=D-b$. Then $b\sim d^{1-\rho}$, $d\sim n$, and $Q_n=Q_D\square Q_2\square Q_q$. Let $\mathcal Q$ be given by Lemma~\ref{lem:fresh}, and apply Lemma~\ref{lem:join} with $X=Q_D$, taking in each ordered copy a cheapest path cover with end pairs $\mathcal Q$. The costs in each copy are independent copies of $Z$, so by the triangle inequality in $L^p$ and Lemma~\ref{lem:fresh}, the total cost of these covers has norm at most
+\[
+   M\cdot\bigl((1+\eps)(\beta_{2,s}+2\eps)+o(1)\bigr)Ud^{-1/s},
+\]
+and $MU\le2^n$, $d\sim n$. The other edges of the tour form a set which does not depend on the costs, of size at most
+\[
+   4U+(M+1)\,CUd^{-\tau}=o(2^nn^{-1/s}),
+\]
+because $2^q\ge n^{3+1/s}$ and $\tau>1/s$. As $Z$ is bounded, their total cost is negligible. Letting $\eps\downarrow0$,
+\begin{equation}\label{eq:upper}
+   \limsup_{n\to\infty}\Bigl\lVert\frac{n^{1/s}}{2^n}T(Q_n)\Bigr\rVert_p\le\beta_{2,s}.
+\end{equation}
+
+\emph{Lower bound.} Every tour is a $2$-factor, so $T(Q_n)\ge T_2(Q_n)$, and Lemma~\ref{lem:lower} with $d=n$, $N=2^n$ gives $\PP(n^{1/s}2^{-n}T_2(Q_n)<\beta_{2,s}-\eps)\to0$. So~\eqref{eq:upper} holds for $T_2$ too, and for $V_n=n^{1/s}2^{-n}T(Q_n)$, or the same with $T_2$, we have
+\[
+   \E\pos{V_n-\beta_{2,s}}^p\le\E V_n^p-\E\min(V_n,\beta_{2,s})^p\qquad\text{and}\qquad\E\min(V_n,\beta_{2,s})^p\to\beta_{2,s}^p .
+\]
+Hence $V_n\to\beta_{2,s}$ in $L^p$.
+
+\emph{Unbounded costs.} For $t>0$ let $D(t)$ be the least cost of a tour (or of a $2$-factor) when every $Z_e$ is replaced by $Z_e\wedge t$, and take an optimal $M$ for $D(t)$, chosen as a function of the capped costs. Let $k_t$ be the number of its edges with $Z_e\ge t$. Lowering the cap to $t/2$ lowers the cost of $M$ by at least $k_tt/2$, so $k_t\le2(D(t)-D(t/2))/t$. Given the capped costs, the excesses $Z_e-t$ of the edges with $Z_e\ge t$ are independent with the law of $Z-t$ given $Z\ge t$; let $K_t<\infty$ be the $L^p$ norm of this law ($K_t=0$ if $\PP(Z\ge t)=0$). The triangle inequality, applied conditionally on the capped costs, gives
+\[
+   \Lp{D(\infty)-D(t)}\le K_t\Lp{k_t}\le\frac{2K_t}t\Lp{D(t)-D(t/2)} .
+\]
+The variables $Z\wedge t$ and $Z\wedge(t/2)$ are bounded and satisfy~\eqref{eq:zero}, so $D(t)$ and $D(t/2)$, multiplied by $n^{1/s}2^{-n}$, have the same limit in $L^p$. Hence the right side is $o(2^nn^{-1/s})$, and the limit follows.
+
+\emph{Exponential and uniform costs.} Here $s=1$. Write the costs as $\varphi(\lvert G_e\rvert)^2$ with standard Gaussian vectors $G_e\in\R^2$, where $\varphi(t)=t/\sqrt2$ in the exponential case and $\varphi(t)=(1-\e^{-t^2/2})^{1/2}$ in the uniform case. Both functions are Lipschitz. Now $T(Q_n)^{1/2}$ is the minimum over tours $\gamma$ of the Euclidean norm of $(\varphi(\lvert G_e\rvert))_{e\in\gamma}$, hence a Lipschitz function of $G$ with a constant independent of $n$. By the convergence in $L^1$ proved above, $(n2^{-n}T(Q_n))^{1/2}\to\beta_{2,1}^{1/2}$ in $L^2$, so its mean tends to $\beta_{2,1}^{1/2}$. Gaussian concentration~\cite{Led01} now gives the bound $\exp(-c2^n/n)$.
+\end{proof}
+
+\begin{corollary}\label{cor:unique}
+Assume~\eqref{eq:zero} and $\E Z<\infty$. For every $\eps>0$ there is $u>0$ such that, with probability tending to one, the number of $2$-factors of $Q_n$ of cost at most $T(Q_n)+u\,2^nn^{-1/s}$ is at most $\e^{\eps2^n}$, and any two of them differ in at most $\eps2^n$ edges. In particular this applies to almost optimal tours. Moreover, the empirical law of the rescaled costs $n^{1/s}Z_e$ on the edges of any of them converges in probability to the law with density $\frac12\PP(X_1+X_2>w)\,sw^{s-1}$ on $(0,\infty)$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:main}, with high probability all these $2$-factors have cost at most $(\beta_{2,s}+2u)2^nn^{-1/s}$. This is the situation of~\cite[Theorem~3]{Vin26a}, applied with $r=2$, $d=n$ and $N=2^n$ to the simple $n$-regular graph $Q_n$. That theorem gives all three statements (for the last one, for each bounded continuous test function; the limit law has total mass one by~\cite{Vin26a}).
+\end{proof}

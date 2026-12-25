@@ -1,0 +1,45 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+The $n$-dimensional hypercube $Q_n$ has as vertices the $2^n$ words of length $n$ in the letters $0$ and $1$; two words are joined by an edge when they differ in exactly one letter. A \emph{tour}, or Hamilton cycle, is a closed walk along edges which visits every vertex exactly once. The hypercube has many tours: they are the cyclic Gray codes.
+
+Now give every edge a random cost, independently of the others, and ask for the cheapest tour. Each vertex has $n$ edges, so the cheapest edge at a vertex costs about $1/n$ when the costs are uniform on $[0,1]$ or exponential of mean one. A tour has $2^n$ edges. One therefore expects the least cost $T(Q_n)$ of a tour to be of order $2^n/n$, and the question is the constant in front. A tour cannot use the cheapest edges at all vertices at once: it has to use exactly two edges at each vertex, and these edges have to form a single cycle.
+
+On the complete graph $K_m$, where every two of the $m$ vertices are joined, this is the \emph{random link}, or mean field, travelling salesman problem. There the least cost of a tour tends to $2.0415\ldots$ for exponential costs of mean one; this is a theorem of W\"astlund~\cite{Was10}. The theorem below says that the hypercube, which is much sparser and has a rigid geometry, behaves in the same way.
+
+\subsection{Statement}
+Let $Z\ge0$ be a random variable with distribution function $F$, such that for some $0<s<\infty$
+\begin{equation}\label{eq:zero}
+   \frac{F(t)}{t^s}\longrightarrow1\qquad(t\downarrow0).
+\end{equation}
+The exponent $s$ is called the pseudo-dimension. Let the edges of $Q_n$ have independent costs with the law of $Z$. Let $T(Q_n)$ be the least total cost of a tour of $Q_n$, and $T_2(Q_n)$ the least total cost of a \emph{$2$-factor}, that is, of a set of edges with exactly two edges at every vertex (a union of disjoint cycles covering all vertices). The constant $\beta_{2,s}$ is the one of the complete graph; it is recalled in~\eqref{eq:beta}.
+
+\begin{maintheorem}\label{thm:main}
+Let $0<s<\infty$ and $1\le p<\infty$. Assume~\eqref{eq:zero} and $\E Z^p<\infty$. Then
+\[
+   \frac{n^{1/s}}{2^n}\,T(Q_n)\longrightarrow\beta_{2,s}\qquad\text{in }L^p ,
+\]
+and the same holds for $T_2(Q_n)$. If the costs are exponential of mean one, or uniform on $[0,1]$, then $s=1$ and for every $\eps>0$ there are $c>0$ and $n_0$ such that for all $n\ge n_0$
+\[
+   \PP\Bigl(\Bigl|\frac{n}{2^n}T(Q_n)-\beta_{2,1}\Bigr|>\eps\Bigr)\le\exp\bigl(-c\,2^n/n\bigr).
+\]
+\end{maintheorem}
+
+The convergence is for a single value of $p$: only the $p$th moment of the costs is assumed. No assumption is made on $F$ away from zero.
+
+Cheap tours are moreover essentially unique: with high probability two almost optimal tours, or $2$-factors, share all but $o(2^n)$ edges (Corollary~\ref{cor:unique}). This follows from Theorem~\ref{thm:main} and a theorem of~\cite{Vin26a}.
+
+The number of tours of $Q_n$ does not by itself give the minimal cost, because the costs of tours with many common edges are strongly dependent.
+
+\subsection{Related work}
+The limit on the complete graph was predicted with the cavity method of physics. It was proved by W\"astlund for $s=1$~\cite{Was10} and, in a preprint, for all $s\ge1$~\cite{Was09}. The range $0<s<1$ is treated in~\cite{Vin26a}, and V\'azquez Velasco has independently posted a proposed proof of the limit in probability in this range~\cite{VV26}. Frieze~\cite{Fri04} showed how to turn an optimal $2$-factor of the complete graph into a tour at small cost. For perfect matchings the analogous transfer holds in all regular bipartite graphs of large degree when the costs are exponential~\cite{Vin26c}.
+
+For spanning trees instead of tours, more is known. On the hypercube with independent costs uniform on $[0,1]$, Penrose~\cite{Pen98} proved that the least cost of a spanning tree is asymptotically $\zeta(3)\,2^n/n$. In connected $r$-regular graphs on $N$ vertices with such costs and $r\to\infty$, Beveridge, Frieze and McDiarmid~\cite{BFM98} proved that the expected least cost of a spanning tree is asymptotically $\zeta(3)N/r$ under a condition of edge expansion (their theorem more generally allows minimum degree at least $r$ and maximum degree at most $(1+O(r^{-1/3}))r$). Frieze, Ruszink\'o and Thoma~\cite{FRT00} proved the same asymptotics when the edge connectivity is large enough, and showed that without any connectivity assumption beyond connectedness the expected cost is at most asymptotically $(\zeta(3)+1)N/r$.
+
+We are not aware of earlier work on the tour with independent costs on the hypercube. Our search was limited: it consisted of general queries, without a systematic examination of the papers citing~\cite{Was09,Was10} or of the reviewing databases.
+
+\subsection{What remains open}\label{ss:open}
+The hypercube is a regular graph whose degree tends to infinity. Does the limit hold in other such graphs? Frieze~\cite[Section~5]{Fri26} mentions $2$-factors and then the travelling salesman problem in arbitrary regular graphs among the open questions of his study of randomly weighted edges. The lower bound holds in every simple regular graph of large degree (Lemma~\ref{lem:lower}). The upper bound cannot: Section~\ref{sec:regular} gives connected, $2$-connected, Hamiltonian $d$-regular graphs in which the cheapest tour costs at least $(\beta_{2,1}+1-o(1))N/d$. So some expansion is needed. Which condition suffices is not known; our proof uses the product structure of the cube in an essential way.
+
+\subsection{About this text}
+The paper uses the description of the constant and two further results of~\cite{Vin26a}, stated in Section~\ref{sec:setting}, and a joining construction of~\cite{Vin26b}, whose short proof we repeat. Otherwise it is self-contained apart from classical tools. \emph{Nothing in this paper has been formally verified}; see also the declaration at the end.

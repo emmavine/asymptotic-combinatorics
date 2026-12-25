@@ -9,6 +9,17 @@ public import ArcMarginals.Applications.Products.Theorem
 public import ArcMarginals.Applications.Products.Undirected
 public import ArcMarginals.Applications.Products.Walks
 public import ArcMarginals.BetheBound
+public import ArcMarginals.Blocks.Direct.Chains
+public import ArcMarginals.Blocks.Direct.Convex
+public import ArcMarginals.Blocks.Direct.Example
+public import ArcMarginals.Blocks.Direct.Main
+public import ArcMarginals.Blocks.Direct.Removal
+public import ArcMarginals.Blocks.Direct.Statement
+public import ArcMarginals.Blocks.Direct.Theorem
+public import ArcMarginals.Blocks.Examples
+public import ArcMarginals.Blocks.Statement
+public import ArcMarginals.Blocks.Theorem
+public import ArcMarginals.Blocks.Tools
 public import ArcMarginals.Common.Concentration
 public import ArcMarginals.Common.EdgeIsoperimetry
 public import ArcMarginals.Common.FiniteProbability

@@ -1,0 +1,88 @@
+\section{Prices}\label{sec:prices}
+
+\subsection{Two tools}
+\begin{lemma}\label{lem:centres}
+Let $\kappa>0$ and let $j=2h$ with an integer $h>\kappa$. There is a random map $\pi$ of the vertices of $Q_d$ into themselves, independent of the marks, such that for every function $f$ on the vertices, with $g_{ij}=f_i-f_j$,
+\[
+   \E|\im\pi|\le Cmd^{-\kappa},\qquad\E\sum_v|f_v-f_{\pi(v)}|\le4j\norm g .
+\]
+\end{lemma}
+\begin{proof}
+Let $P^j$ be the $j$-step transition matrix of the simple random walk. By Cauchy--Schwarz and symmetry $P^{2h}(v,w)\le P^{2h}(v,v)$, and a walk of $2h$ steps returns only if every direction is used an even number of times, so $P^{2h}(v,v)=O_h(d^{-h})$. Mark every vertex independently with probability $p_0=d^{-\kappa}$, and let $\mu_v=\sum_wP^j(v,w)\ind_{\{w\text{ marked}\}}$, of mean $p_0$. The summands are bounded by $O(d^{-h})$ and $h>\kappa$, so by Chernoff's inequality $\PP(\mu_v<p_0/2)\le\exp(-cd^{h-\kappa})$. If $\mu_v<p_0/2$ put $\pi(v)=v$. Otherwise choose $\pi(v)=w$ among the marked vertices with probability $P^j(v,w)/\mu_v$. The number of images is at most the number of marks plus the number of exceptional vertices, which gives the first bound. By the second rule $\PP(\pi(v)=w)\le2P^j(v,w)/p_0\cdot\PP(w\text{ marked})=2P^j(v,w)$. Hence $\E\sum_v|f_v-f_{\pi(v)}|\le2\sum_{v,w}P^j(v,w)|f_v-f_w|$. By the triangle inequality along the walk and stationarity of the uniform law, this is at most $2j\sum_{v,w}P(v,w)|f_v-f_w|=4j\norm g$.
+\end{proof}
+
+\begin{lemma}\label{lem:faces}
+Let $\varphi_1,\dots,\varphi_M$ be affine functions on $\R^k$, with $M\ge k\ge1$. The number of different vectors of signs $(\operatorname{sgn}\varphi_1(z),\dots,\operatorname{sgn}\varphi_M(z))\in\{-,0,+\}^M$, $z\in\R^k$, is at most $\sum_{i\le k}2^i\binom Mi\le\exp(Ck\log(\e M/k))$.
+\end{lemma}
+\begin{proof}
+Induction on $M$. Adding the function $\varphi_M$, a sign vector of the first $M-1$ functions gives rise to more than one vector only if its set of points meets the hyperplane $\varphi_M=0$, and then to at most three. The number of sign vectors of the first $M-1$ functions realized on this hyperplane is a count of the same kind in dimension $k-1$. So the maximal number $\Sigma(M,k)$ satisfies $\Sigma(M,k)\le\Sigma(M-1,k)+2\Sigma(M-1,k-1)$, which gives the bound by Pascal's rule. (A constant $\varphi_i$ changes nothing.)
+\end{proof}
+
+\subsection{The completion problem and its dual}
+Let $R$ be admissible, and let $\bar Y$ be marks with the law conditioned on $\cB$. For $L_0\ge1$ put
+\begin{equation}\label{eq:power}
+   W_e=(d\bar Y_e)^{1/s},\qquad D_e=\max\{W_e,\;L_0^{1-a}W_e^a\},
+\end{equation}
+and write $D(M)=\sum_{e\in M}D_e$. So $D_e=W_e$ when $W_e\le L_0$, and large costs are penalized by a high power. Let $C_{\mathrm{comp}}$ be the minimum of $D(M)$ over the completions $M$ of $R$. The graph is bipartite, so the linear programme has an integer optimum, and by duality, with the numbers $\psi$ of Lemma~\ref{lem:flow},
+\begin{equation}\label{eq:dual}
+   C_{\mathrm{comp}}=\max_f\Bigl(\sum_e\psi_eg_e-\sum_{e\notin R}\pos{g_e-D_e}\Bigr),\qquad g_{ij}=f_i-f_j .
+\end{equation}
+(The dual has a price $p_v$ at each vertex and the value $\sum_vr_vp_v-\sum_{e\notin R}\pos{p_i+p_j-D_e}$; set $f_i=p_i$ and $f_j=-p_j$.) Put $M_+(g)=\sum_e\psi_e\pos{g_e}$. Since $C_{\mathrm{comp}}\ge0$, at an optimum
+\begin{equation}\label{eq:hinge}
+   \sum_e\psi_e|g_e|\le2M_+(g),\qquad\sum_{e\notin R}\pos{g_e-D_e}\le M_+(g),
+\end{equation}
+and both inequalities remain true if $g$ is multiplied by a number in $[0,1]$.
+
+The aim of the next lemma is to show that an optimal price vector cannot be wild: the differences of prices along the edges have a bounded average, and large differences carry little weight. This is what will allow us to truncate them.
+
+\begin{lemma}\label{lem:prices}
+There is a constant $B$, and for every $u>0$ a constant $H$, such that under the conditional law of the marks given $\cB$, that is for the marks $\bar Y$, with probability tending to one every $g=(f_i-f_j)$ satisfying~\eqref{eq:hinge} has
+\[
+   M_+(g)\le Bm,\qquad\sum_e\psi_e\pos{g_e-H}\le um .
+\]
+The constants and the convergence are uniform in $R$ and in $L_0\ge1$.
+\end{lemma}
+\begin{proof}
+Put $\sigma=s/a<1$. For the independent, unconditioned marks, the variable $D_e$ built as in~\eqref{eq:power} satisfies
+\begin{equation}\label{eq:opening}
+   \PP(D_e\le t/4)\ge c_0\min(t^\sigma/d,1)\qquad(t\ge1),
+\end{equation}
+because $D_e\le\max(W_e,W_e^a)$ and so $D_e\le t/4$ as soon as $W_e\le\min(t/4,(t/4)^{1/a})$.
+
+\emph{The level estimate.} Fix a large constant $B$, and consider the $g$ with
+\begin{equation}\label{eq:levelhyp}
+   \norm g\le6Bm,\qquad\sum_{e\notin R}\pos{g_e-D_e}\le Bm .
+\end{equation}
+Let $\kappa$ be a large constant. We claim that for each $t\ge B/8\ge1$, except with probability at most $C\exp(-cmd^{-\kappa}\log d)$, all such $g$ satisfy
+\begin{equation}\label{eq:level}
+   \frac t{md}\,\#\{e\notin R:g_e\ge t\}\le C\,\frac{B\log(\e+t/B)+td^{-\kappa}\log d}{\min(t^\sigma,d)},
+\end{equation}
+with $C,c$ independent of $B$ and $t$. By Lemma~\ref{lem:centres} and Markov's inequality, for every fixed $g$ as in~\eqref{eq:levelhyp} the map $\pi$ satisfies with probability at least $1/2$
+\begin{equation}\label{eq:good}
+   |\im\pi|\le C_1md^{-\kappa},\qquad\sum_v|\delta_v|\le C_1Bm,\qquad\delta_v:=f_v-f_{\pi(v)},
+\end{equation}
+where $C_1$ is a large constant. Fix first a map $\pi$ with $|\im\pi|\le C_1md^{-\kappa}$, and consider only those $g$ for which the second bound holds. Round each $\delta_v$ towards zero to a multiple $(t/8)n_v$, with $n_v$ an integer. As $\sum|n_v|\le8C_1Bm/t$ and there are $2m$ vertices, the number of possible vectors $n$ is at most $\exp\bigl(C_2m(B/t)\log(\e+t/B)\bigr)$. For a given $n$ consider the sets
+\[
+   \Sigma(z)=\{ij\notin R:\ z_{\pi(i)}-z_{\pi(j)}+(t/8)(n_i-n_j)\ge3t/4\},\qquad z\in\R^{\im\pi}.
+\]
+When $z$ is the restriction of $f$ and $n$ its rounding, the error $|(\delta_i-\delta_j)-(t/8)(n_i-n_j)|$ is less than $t/4$, so
+\[
+   \{e\notin R:g_e\ge t\}\subseteq\Sigma(z)\subseteq\{e\notin R:g_e\ge t/2\}.
+\]
+By Lemma~\ref{lem:faces}, applied to at most $md$ affine functions in $|\im\pi|$ variables, the number of different sets $\Sigma(z)$ is at most $\exp(C_3md^{-\kappa}\log d)$.
+
+Take one of these sets $I$, which depends only on $\pi$, $t$, $n$, $R$ and the pattern, not on the marks, and let $N_I$ be the number of $e\in I$ with $D_e\le t/4$. If $I=\Sigma(z)$ is the set coming from a true $g$, every edge counted by $N_I$ has $\pos{g_e-D_e}\ge t/4$, so $N_I\le4Bm/t$ by~\eqref{eq:levelhyp}. If moreover~\eqref{eq:level} fails with a large $C$, then $|I|$ is so large that the mean $\mu_I$ of $N_I$ for \emph{independent} marks satisfies, by~\eqref{eq:opening},
+\[
+   \mu_I\ge c_0|I|\min(t^\sigma/d,1)\ge c_0C\bigl(m(B/t)\log(\e+t/B)+md^{-\kappa}\log d\bigr)\ge8Bm/t .
+\]
+Then $\PP(N_I\le4Bm/t)\le\e^{-\mu_I/8}$ by Chernoff's inequality. Under the conditioning on $\cB$ this probability is multiplied by at most $\exp(C|I|d^{-3/2})$ (Lemma~\ref{lem:cond}(2)), which is at most $\e^{\mu_I/16}$ because $\mu_I\ge c_0|I|/d$. So the conditional probability is at most $\e^{-\mu_I/16}$. For $C$ large, a union bound over the vectors $n$ and the sets $I$ gives a bound $\exp(-cmd^{-\kappa}\log d)$ for the existence, with this fixed $\pi$, of a $g$ violating~\eqref{eq:level}.
+
+Finally, if for some marks there is a $g$ satisfying~\eqref{eq:levelhyp} and violating~\eqref{eq:level}, then a random map satisfies~\eqref{eq:good} for this $g$ with probability at least $1/2$. So the probability of a violation is at most twice the supremum over $\pi$ of the probability just bounded. This proves~\eqref{eq:level}.
+
+\emph{Summing the levels.} By Lemma~\ref{lem:cond}(2) applied to single edges, $\PP(\max_e\bar Y_e>d)\le d2^d\e^{-d}(1+o(1))\to0$. On the complementary event $D_e\le d^{2a/s}$ for all $e$. Put $T=2d^{2a/s}$ and choose $\kappa>2a/s$ in~\eqref{eq:level}, so that $d^{-\kappa}\log^2d\,(T^{1-\sigma}+T/d)=o(1)$; note that $md^{-\kappa}$ still grows exponentially in $d$. Let $H\ge B/8$ and apply~\eqref{eq:level} at the levels $t=H,2H,4H,\dots$ up to $T$; there are $O(\log d)$ of them, so with probability tending to one they all hold. Using $1/\min(t^\sigma,d)\le t^{-\sigma}+1/d$, the sum of the right sides is at most
+\begin{equation}\label{eq:sum}
+   C_4BH^{-\sigma}\log(\e+H/B)+o(1).
+\end{equation}
+
+Let $g$ satisfy~\eqref{eq:hinge} and suppose that $M_+(g)\ge Bm$. Multiply $g$ by a number in $(0,1]$ so that $M_+(g)=Bm$. Then $\norm g\le6Bm$ by~\eqref{eq:norm} and~\eqref{eq:hinge}, so~\eqref{eq:levelhyp} holds. We bound $M_+(g)$ in three parts. The edges with $g_e<B/8$ contribute at most $(B/8)\sum_e\psi_e\le(B/8)V=Bm/4$. Since $\psi$ vanishes on $R$, only ordinary edges count in the other two parts. For $g_e>T$ we have $\pos{g_e-D_e}\ge g_e/2$, so by~\eqref{eq:flow} and~\eqref{eq:levelhyp} these edges contribute $O(Bm/d)$. The remaining ones are grouped dyadically; by~\eqref{eq:flow} their contribution is at most $(2+2J)\sum_t2t\,\#\{e\notin R:g_e\ge t\}/d$, which by~\eqref{eq:sum} with $H=B/8$ is at most $m\,(CB^{1-\sigma}+o(1))$. For $B$ large the total is less than $Bm$, a contradiction. So $M_+(g)\le Bm$. Keeping this $B$, every $g$ with~\eqref{eq:hinge} now satisfies~\eqref{eq:levelhyp}, and the same grouping starting at a large $H$ gives $\sum\psi_e\pos{g_e-H}\le um$.
+\end{proof}

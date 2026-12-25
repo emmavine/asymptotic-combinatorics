@@ -1,0 +1,71 @@
+\section{Setting and imported results}\label{sec:setting}
+
+Throughout, $s>0$ is fixed, and all graphs are finite. The letters $C,c$ denote positive constants which may depend on $s$ and on the parameters fixed in~\eqref{eq:params}, and may change from line to line.
+
+This section gathers what is used from~\cite{Vin26a} and fixes the notation. The main symbols are: $Z$, $F$, $s$ for the edge costs and their law near zero; $G$ for a $d$-regular graph on $N$ vertices and $W_e=d^{1/s}Z_e$ for its rescaled costs; $\lambda$ for the price of a missing edge; and on the cube $Q_d$, $V=2^d$ vertices and $m=V/2$.
+
+\subsection{The constant}\label{ss:constant}
+Let $h_2(a)=(1+a)\e^{-a}$ and $\nus(\dif w)=s\,w^{s-1}\dif w$ on $(0,\infty)$. By~\cite[Theorem~2]{Vin26a} there is exactly one law of a real random variable $X$ such that $\PP(X\ge x)=h_2(\E\pos{x+X}^s)$ and $\E\pos{x+X}^s<\infty$ for all real $x$. With independent copies $X_1,X_2$ of $X$,
+\begin{equation}\label{eq:beta}
+   \beta_{2,s}=\frac{s}{2(s+1)}\,\E\pos{X_1+X_2}^{s+1}.
+\end{equation}
+In the notation of~\cite{Vin26a} this is the case $r=2$ of $\bet$. By~\cite[Theorem~1]{Vin26a}, if $p\ge1$ and the costs satisfy~\eqref{eq:zero} and $\E Z^p<\infty$, then $m^{1/s-1}$ times the least cost of a tour of $K_m$ tends to $\beta_{2,s}$ in $L^p$; we do not use this fact.
+
+\subsection{Partial \texorpdfstring{$2$}{2}-factors}
+Let $G$ be a simple $d$-regular graph on $N$ vertices whose edges have independent costs $Z_e$ with distribution function $F$ satisfying~\eqref{eq:zero}. Put $W_e=d^{1/s}Z_e$. A \emph{partial $2$-factor} is a set $M$ of edges with degrees at most $2$. We write $W(M)=\sum_{e\in M}W_e$, and for $\lambda>0$
+\[
+   C_\lambda=\min_M\bigl\{W(M)+\lambda(N-|M|)\bigr\}.
+\]
+If $M$ is a $2$-factor then $|M|=N$, so
+\begin{equation}\label{eq:lower}
+   W(M)\ge C_\lambda\qquad\text{for every $2$-factor }M\text{ and every }\lambda>0.
+\end{equation}
+
+Let $L=\lambda/2$. By~\cite[Lemma~2.1]{Vin26a} there is exactly one law on $[-L,L]$, that of $X_\lambda$, satisfying
+\begin{equation}\label{eq:trunc}
+   X_\lambda\eqlaw\min\{L,\ord_2(\xi_i-X_i)\},
+\end{equation}
+where $(\xi_i)$ is a Poisson process of intensity $\nus$, the $X_i$ are independent copies of $X_\lambda$, and $\ord_2$ is the second smallest value. With independent copies $X'_\lambda,X''_\lambda$ put
+\[
+   \alpha_\lambda=\int_0^\lambda\PP(X'_\lambda+X''_\lambda>w)\,\nus(\dif w),\qquad
+   b_\lambda=\frac12\int_0^\lambda w\,\PP(X'_\lambda+X''_\lambda>w)\,\nus(\dif w)+\frac\lambda2(2-\alpha_\lambda).
+\]
+
+\begin{proposition}[{\cite[Proposition~4.1]{Vin26a}}]\label{prop:local}
+Fix $\lambda>0$ and $\eps>0$. There are $d_0$ and $c>0$ such that for all $d\ge d_0$ and all simple $d$-regular graphs on $N$ vertices, $|\E C_\lambda/N-b_\lambda|\le\eps$ and $\PP(|C_\lambda/N-b_\lambda|>2\eps)\le2\e^{-cN}$. Moreover $\lambda(2-\alpha_\lambda)\to0$ and $b_\lambda\to\beta_{2,s}$ as $\lambda\to\infty$.
+\end{proposition}
+
+We also need two facts used in its proof. Call an edge \emph{open} if $W_e\le\lambda$; this has probability $(\lambda^s+o(1))/d$, and the cost of an open edge has in the limit the distribution function $(w/\lambda)^s$ on $[0,\lambda]$.
+\begin{itemize}
+\item \emph{Local limit} \cite[proof of Proposition~4.1]{Vin26a}. As $d\to\infty$, uniformly over $G$ and over the vertex, the open edges within a fixed distance of a vertex, with their costs, converge in law to the tree in which the costs of the edges from each vertex to its children form independent Poisson processes of intensity $\nus$ on $[0,\lambda]$. Conditionally on a given edge being open, its cost has the limit law above, and two independent such trees grow at its two ends, uniformly over the edge.
+\item \emph{No influence from far away} \cite[remark after Lemma~2.1]{Vin26a}. On this tree, give arbitrary values in $[-L,L]$ to the vertices at depth $k$, and compute values upwards by $X_v=\min\{L,\ord_2(w_{vu}-X_u)\}$, over the children $u$ of $v$. Call $w_{ou}-X_u$ the \emph{score} of a child $u$ of the root $o$. With probability tending to one as $k\to\infty$, the set of the at most two children of $o$ with the smallest scores below $L$ does not depend on the values at depth $k$. The same holds for an additional edge of independent cost $w$ with independent trees at its ends and the test $w<X'+X''$, where $X',X''$ are the values at its ends; in the limit these are independent with the law of $X_\lambda$.
+\end{itemize}
+
+\begin{lemma}\label{lem:lower}
+Let $G_N$ be simple $d$-regular graphs on $N$ vertices with $d\to\infty$. For every $\eps>0$,
+\[
+   \PP\Bigl(\min_M W(M)<(\beta_{2,s}-\eps)N\Bigr)\longrightarrow0 ,
+\]
+where $M$ runs over the $2$-factors of $G_N$ (the minimum of the empty set is $+\infty$).
+\end{lemma}
+\begin{proof}
+Take $\lambda$ with $b_\lambda>\beta_{2,s}-\eps/2$ in Proposition~\ref{prop:local} and use~\eqref{eq:lower}.
+\end{proof}
+
+\subsection{Notation on the cube}\label{ss:cube}
+For most of the paper we work in $Q_d$, with $V=2^d$ vertices and $m=V/2$. Every edge joins a vertex of even weight to a vertex of odd weight, and we write it $ij$ with $i$ even. An edge $e$ of $Q_d$ in direction $k$ has $d-1$ \emph{parallel neighbours}, obtained by flipping the same coordinate $\ell\ne k$ at both ends; let $\cN(e)$ be their set. The relation $f\in\cN(e)$ is symmetric, and $e$, $f$ then span a square of the cube. We write $N(v)$ for the set of neighbours of $v$.
+
+We fix once and for all
+\begin{equation}\label{eq:params}
+\begin{gathered}
+   \tau>\max(1,1/s),\qquad 0<\rho<\min\Bigl(\frac1{40},\frac{s}{8(s+1)}\Bigr),\qquad\nu=5\rho,\qquad\theta=\frac{\rho^2}{10^4},\\
+   a>1\ \text{ with }\ \frac{a\theta}s>\tau+6,\qquad J\ \text{ an integer with }J>4(\tau+6),
+\end{gathered}
+\end{equation}
+and we put $\ell=\lfloor d^{1-\rho}\rfloor$, $h_0=d^{-1+\theta}$, $h_1=d^{-1+2\rho}$. All statements about $Q_d$ are for $d$ large. A matching $R$ of $Q_d$, with vertex set $S=V(R)$, is \emph{admissible} if
+\begin{equation}\label{eq:admiss}
+   |N(v)\cap S|\le d^\nu\ \text{ for all vertices }v,\qquad |\cN(e)\cap R|\le J\ \text{ for all edges }e .
+\end{equation}
+Summing the first condition over $v$ gives $|S|\le Vd^{\nu-1}=o(V)$. The edges of $R$ are called \emph{reserved}, the others \emph{ordinary}.
+
+Finally, the edges carry independent exponential variables $Y_e$ of mean one, the \emph{marks}. The variable $Y^{1/s}$ satisfies~\eqref{eq:zero}. Until Section~\ref{sec:assembly} the costs are functions of these marks.

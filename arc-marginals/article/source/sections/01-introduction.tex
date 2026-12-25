@@ -110,6 +110,20 @@ many small strongly connected digraphs: we obtain a criterion for the existence 
 periods and the cyclic classes of the factors, together with a random Hamilton cycle whose arc probabilities are prescribed
 (Theorem~\ref{thm:product}).
 
+\emph{Several blocks.} Section~\ref{sec:blocks} treats matrices whose rows and columns are grouped into blocks
+which need not follow each other cyclically: the in-arcs of a vertex may lie in one block and its out-arcs in
+another. Suppose that the blocks are connected to each other through such vertices, that each block satisfies, on its
+own, the hypotheses on size, spectral gap and local norm, and that the nonzero entries are at least $n^{-D}$. If no
+arc joins two such vertices, then the conclusions of Theorem~\ref{thm:main} hold, with no bound on the
+number of blocks (Theorem~\ref{thm:blocks}); the proof is short and uses Theorem~\ref{thm:main} as it stands.
+If such arcs are present, but each block has at most $n^{a'}$ such vertices with $a'<a$, then $W$ is \emph{realizable}, that is, it is
+the matrix of arc marginals of a random Hamilton cycle of $W$, if and
+only if the weights of these arcs are the marginals of a random set of arcs which a Hamilton cycle can be forced to
+use (Theorem~\ref{thm:direct}); the bound on the entropy still holds. This condition is automatic if every cut between
+blocks is crossed by at least three vertices in each direction (Corollary~\ref{cor:three}), and it can fail even when
+every cut condition~\eqref{eq:subtour} holds (Proposition~\ref{prop:necklace}). This section was added in the second version of the paper; the statements of the
+first version are unchanged.
+
 \subsection{Relation to previous work}
 To our knowledge, the statement of Theorem~\ref{thm:main}, a law on Hamilton cycles with exactly prescribed arc
 marginals for weighted digraphs whose spectral gap is only assumed to be polynomially small, under a local
@@ -175,5 +189,5 @@ Section~\ref{sec:overview} explains the whole proof. Section~\ref{sec:exact} ded
 Theorem~\ref{thm:approx}. Sections~\ref{sec:walks}--\ref{sec:moments} contain three general tools: walks on a
 sparse block, a resampling lemma, and a matrix moment inequality. Sections~\ref{sec:matchings}
 to~\ref{sec:network} contain the construction, and Section~\ref{sec:approximate} puts it together. Sections~\ref{sec:consequences} and~\ref{sec:products}
-contain the consequences. The paper is
+contain the consequences, and Section~\ref{sec:blocks} the case of several blocks. The paper is
 self-contained apart from classical theorems that are quoted where they are used.

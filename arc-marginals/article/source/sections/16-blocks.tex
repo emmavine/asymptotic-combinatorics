@@ -1,0 +1,378 @@
+\section{Matrices with several blocks}\label{sec:blocks}
+
+In Definition~\ref{def:admissible} the support of $W$ goes through the classes $V_0,\dots,V_{r-1}$ cyclically. We
+now let the rows and the columns of $W$ be grouped into blocks in an arbitrary way.
+
+\subsection{Setting and statement}\label{sec:blocks-statement}
+Let $W$ be a doubly stochastic matrix on $V$ with zero diagonal, let $S$ be a finite set, and let
+$t,h\colon V\to S$ be maps such that $W_{xy}>0$ implies $t(x)=h(y)$. Thus the arcs that leave $x$ belong to the
+block $t(x)$, and the arcs that enter $y$ belong to the block $h(y)$. For $s\in S$ put $X_s=t^{-1}(s)$,
+$Y_s=h^{-1}(s)$ and let $W_s$ be the submatrix $X_s\times Y_s$. It is doubly stochastic, so
+$\abs{X_s}=\abs{Y_s}=:m_s$. The \emph{block graph} $\mathcal D$ has vertex set $S$, and each $v\in V$ gives an edge
+between $h(v)$ and $t(v)$. We say that $v$ is a \emph{passage vertex} if $h(v)\ne t(v)$, and that an arc $xy$ is
+\emph{direct} if both $x$ and $y$ are passage vertices: a cycle that uses it enters the block $t(x)$ through $x$ and
+leaves it at once through $y$.
+
+Fix $a$, $B$, $D$ and $\nloc$ as before. We say that $(W,t,h)$ is \emph{block admissible at scale $n$} if the
+following hold.
+\begin{enumerate}[label=\textup{(B\arabic*)}]
+\item\label{B1} $W$ is as above and $\log m_s\le n^{D}$ for every $s$.
+\item\label{B2} $1-\sigma_2(W_s)\ge n^{-B}$ for every $s$.
+\item\label{B3} Every nonzero entry of $W$ is at least $n^{-D}$.
+\item\label{B4} If $s\in S$, $C\in\mathbb N$, $n\ge\nloc(C)$, $P\subset X_s$, $Q\subset Y_s$ and
+$\abs P,\abs Q\le n^{C}$, then $\norm{W_{P,Q}}\le n^{-a}$.
+\item\label{B5} The block graph $\mathcal D$ is connected.
+\end{enumerate}
+
+\begin{theorem}[Several blocks, no direct arcs]\label{thm:blocks}
+For all $a,B,D$ there is a constant $C_0=C_0(a,B,D)$, and for every $\nloc$ there are a scale $n_0$ and a sequence
+$\varepsilon_n\to0$, such that the following holds. If $n\ge n_0$, $(W,t,h)$ is block admissible at scale $n$ and
+$W$ has no direct arc, then there is a probability distribution $\nu$ on the Hamilton cycles of $W$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\nu(xy\in H)=W_{xy}$ for all $x,y\in V$;
+\item $\Ent(\nu)\ge\Ent(W)-N-\varepsilon_nN$, where $N=\abs V$;
+\item every $H$ with $\nu(H)>0$ satisfies $\En_{H_s}(f,g)\le C_0\,\En_{W_s}(f,g)$ for all $s\in S$,
+$f\colon X_s\to\R$ and $g\colon Y_s\to\R$, where $H_s$ is the set of arcs of $H$ leaving $X_s$.
+\end{enumerate}
+\end{theorem}
+
+There is no bound on the number of blocks or of passage vertices. As in Remark~\ref{rem:pairs},
+$\nu(e,e'\in H)\le n^{D}W_eW_{e'}$ for two distinct arcs $e,e'$.
+
+\begin{example}\label{ex:glued}
+Let $W^0$ be admissible at scale $n$ on $V_0$ with $r=1$, and let $v_0\in V_0$. On $V_0\times\{0,1\}$ let
+$h(v,i)=i$, let $t(v,i)=i$ for $v\ne v_0$ and $t(v_0,i)=1-i$, and put $W_{(v,i)(w,j)}=W^0_{vw}$ if $t(v,i)=j$, and
+$0$ otherwise. This gives two blocks, both equal to $W^0$ up to the names of the rows, and two passage vertices. The
+arcs between these two vertices have weight $W^0_{v_0v_0}=0$, so there is no direct arc.
+\end{example}
+
+Theorem~\ref{thm:blocks} does not contain Theorem~\ref{thm:main} with $r\ge2$ classes. There $X_s=V_s$ and
+$Y_s=V_{s+1}$, every vertex is a passage vertex, and every arc is direct.
+
+\subsection{Proof}
+The blocks are removed one at a time. In the course of the induction the vertices are replaced by paths that have
+already been built, so we work with the following objects. A \emph{path system} consists of finite sets $R$ (rows)
+and $C$ (columns), a bijection $\tau\colon C\to R$, maps $t\colon R\to S$ and $h\colon C\to S$, and a matrix $W$ on
+$R\times C$ as above, satisfying \ref{B1}--\ref{B4}; only the condition on the diagonal is dropped. One should think
+of a path that is entered through the column $y$ and left from the row $\tau y$. Its block graph
+$\mathcal D_\tau$ has an edge between $h(y)$ and $t(\tau y)$ for each $y\in C$. A column $y$ is \emph{passing} if
+$h(y)\ne t(\tau y)$, and a row $x$ is passing if the column $\tau^{-1}x$ is. We require
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $W_{\tau y,y}=0$ for all $y\in C$;
+\item $W_{xy}=0$ if the row $x$ and the column $y$ are both passing;
+\item $\mathcal D_\tau$ is connected.
+\end{enumerate}
+With $R=C=V$ and $\tau$ the identity, these conditions are the hypotheses of Theorem~\ref{thm:blocks}. So that
+theorem is contained in the following statement.
+
+\begin{proposition}\label{prop:paths}
+Let $(R,C,\tau,t,h,W)$ be a path system satisfying \textup{(a)--(c)}, with $n\ge n_0$. There is a random bijection
+$\sigma\colon R\to C$ with $\Prob(\sigma x=y)=W_{xy}$ such that $\tau\sigma$ is a single cycle of $R$, its entropy is
+at least $-\sum W_{xy}\log W_{xy}-\abs R-\varepsilon_n\abs R$, and every value satisfies \textup{(iii)}. The constants
+$C_0$, $n_0$ and $\varepsilon_n$ are those of Theorem~\ref{thm:main} with $r=1$.
+\end{proposition}
+
+\begin{proof}
+We argue by induction on $\abs S$. Let $s\in S$ be such that the graph $\mathcal D_\tau-s$ is connected, for instance a leaf of a spanning tree (if
+$\abs S=1$, take the only element). Let $P=\{y\in Y_s: t(\tau y)=s\}$ be the set of columns of $s$ that are not
+passing. Then $\tau P$ is the set of rows $x\in X_s$ that are not passing. Since $\abs{X_s}=\abs{Y_s}$, we can fix a
+bijection $\varphi\colon Y_s\to X_s$ which agrees with $\tau$ on $P$ and maps $Y_s\setminus P$ to
+$X_s\setminus\tau P$. Define $\widetilde W(x,\varphi y)=W_{xy}$ for $x\in X_s$, $y\in Y_s$. This matrix on $X_s$ is
+doubly stochastic, and its diagonal vanishes: for $y\in P$ by (a), and for $y\notin P$ by (b), since then the row
+$\varphi y$ and the column $y$ are both passing. By \ref{B1}--\ref{B4}, $\widetilde W$ is admissible at scale $n$
+with $r=1$. Theorem~\ref{thm:main} gives a random cyclic permutation $\rho$ of $X_s$ with marginals $\widetilde W$.
+Put $\beta=\varphi^{-1}\rho\colon X_s\to Y_s$. Then $\Prob(\beta x=y)=W_{xy}$, and
+\[
+\En_{\{(x,\beta x)\}}(f,g)=\En_{\{(x,\rho x)\}}(f,g\circ\varphi^{-1})\le C_0\,\En_{\widetilde W}(f,g\circ\varphi^{-1})
+=C_0\,\En_{W_s}(f,g).
+\]
+If $\abs S=1$, then $\tau$ maps $C=Y_s$ to $R=X_s$, no column is passing, $\varphi=\tau$, and $\sigma=\beta$ is as
+required, since $\tau\sigma=\rho$.
+
+Let $\abs S\ge2$. By (c) the block $s$ has a passing row or a passing column, hence both, their numbers being equal:
+$P\ne Y_s$. We define a path system on $R'=R\setminus X_s$, $C'=C\setminus Y_s$, $S'=S\setminus\{s\}$, with the
+restriction of $W$. For $y\in C'$ start from the row $\tau y$ and, as long as the current row $x$ lies in $X_s$,
+replace it by $\tau(\beta x)$; let $\tau'y$ be the first row outside $X_s$. This process stops: if $\beta x\in P$
+then $\tau(\beta x)=\rho x$, so we follow the single cycle $\rho$ until we meet some $x$ with $\beta x\notin P$, and
+then $\tau(\beta x)\notin X_s$. As the map $x\mapsto\tau(\beta x)$ is injective, $\tau'\colon C'\to R'$ is injective,
+hence bijective.
+
+We check the conditions for $(R',C',\tau')$. The blocks $W_u$, $u\ne s$, are unchanged, so \ref{B1}--\ref{B4}
+hold. If $\tau'y\ne\tau y$, then the path from $y$ goes through $s$: the column $y$ satisfies $t(\tau y)=s\ne h(y)$,
+so it was passing. Similarly, the row $x=\tau'y$ is then equal to $\tau(\beta z)$ for some $z\in X_s$ with
+$t(x)\ne s$, so it was passing. It follows that a row or a column which is passing in the new system was already
+passing in the old one, which gives (b). For (a), let $x=\tau'y$ with $W_{xy}\ne0$, so that $t(x)=h(y)$. If
+$\tau'y=\tau y$, this contradicts (a) for the old system; otherwise $x$ and $y$ were both passing, which contradicts
+(b). Finally $\mathcal D_{\tau'}$ contains all edges of $\mathcal D_\tau$ that do not meet $s$, so it is connected.
+
+By induction there is, for each value of $\beta$, a random bijection $\sigma'\colon R'\to C'$ for the new system.
+Let $\sigma$ be equal to $\beta$ on $X_s$ and to $\sigma'$ on $R'$. The first return of $\tau\sigma$ to $R'$ is
+$\tau'\sigma'$, a single cycle, and every point of $X_s$ reaches $R'$; hence $\tau\sigma$ is a single cycle. The
+marginals are $W_{xy}$ on $X_s$ by the choice of $\beta$, and on $R'$ by induction, for every value of $\beta$.
+Since $\sigma$ determines $\beta$ and $\sigma'$, the chain rule gives
+$\Ent(\sigma)=\Ent(\beta)+\E\,\Ent(\sigma'\mid\beta)$, and $\Ent(\beta)=\Ent(\rho)$ is at least
+$\Ent(W_s)-m_s-\varepsilon_nm_s$ by Theorem~\ref{thm:main}(ii). Adding the bound for $\sigma'$ gives the claim.
+Property (iii) holds in $s$ by the display above and in the other blocks by induction.
+\end{proof}
+
+\subsection{Direct arcs: a criterion}\label{sec:criterion}
+We now allow direct arcs, assuming that each block has few passage vertices. Let $\mathsf D$ be the set of pairs
+$(x,y)$ of passage vertices with $t(x)=h(y)$; the direct arcs of $W$ are the pairs of $\mathsf D$ with $W_{xy}>0$.
+A set $F\subset\mathsf D$ is \emph{imposable} if
+\begin{enumerate}[label=\textup{(F\arabic*)}]
+\item each vertex is the tail of at most one pair of $F$ and the head of at most one;
+\item $F$ has no directed cycle, so that it splits $V$ into paths, its \emph{chains}, a vertex which lies on no
+pair of $F$ being a chain by itself;
+\item the graph on $S$ with an edge between $h(u)$ and $t(z)$, for every chain from $u$ to $z$, is connected.
+\end{enumerate}
+In words, the chains can still be traversed in a circular order. We say that $W$ satisfies the
+\emph{condition on direct arcs} if there is a random imposable set $F$ with
+\begin{equation}\label{eq:direct}
+\Prob\bigl((x,y)\in F\bigr)=W_{xy}\qquad\text{for all }(x,y)\in\mathsf D.
+\end{equation}
+
+\begin{theorem}[Criterion]\label{thm:direct}
+Fix $a,B,D$, $\nloc$ as before and $0\le a'<a$. There are $n_0$ and a sequence $\varepsilon_n\to0$ such that the
+following holds for $n\ge n_0$. Let $(W,t,h)$ satisfy \ref{B1}--\ref{B4}, with every block nonempty and, for every
+$s\in S$, at most $n^{a'}$ passage vertices $x$ with $t(x)=s$. Then $W$ is the matrix of arc marginals of a random
+Hamilton cycle of $W$ if and only if it satisfies the condition on direct arcs. In that case the random cycle $H$
+can be chosen with $\Ent(H)\ge\Ent(W)-N-\varepsilon_nN$.
+\end{theorem}
+
+There is no bound on the number of blocks, and \ref{B5} is not assumed: it follows from either of the two
+equivalent properties. No bound on the energy of the cycles is claimed.
+
+\begin{proof}
+By \ref{B4} applied to single entries, $W_{xy}\le n^{-a}$ once $n\ge\nloc(0)$, so that $m_s\ge n^{a}$. In
+particular every block contains a vertex which is not a passage vertex. In the block $s$ there are as many passage
+vertices $x$ with $t(x)=s$ as passage vertices $y$ with $h(y)=s$, since $m_s=\abs{X_s}=\abs{Y_s}$.
+
+\emph{Necessity.} Let $H$ be a random Hamilton cycle with arc marginals $W$, and let $F=H\cap\mathsf D$. Then
+\eqref{eq:direct} holds, and (F1) is clear. A cycle of $F$ would be all of $H$, which is impossible since $H$ visits
+vertices which are not passage vertices. Contracting the chains of $F$ turns $H$ into a closed walk which uses every
+edge of the graph of (F3); every block lies on such an edge, because it has a vertex which is not a passage vertex.
+So $F$ is imposable.
+
+\emph{Sufficiency.} Let $\mu$ be the law of an imposable set satisfying~\eqref{eq:direct}; if $\mu(F)>0$ then $F$
+consists of direct arcs. Put $\rho=n^{a'-a}$. For every vertex $x$,
+\begin{equation}\label{eq:rarely}
+\Prob(x\text{ is the tail of a pair of }F)\le\sum_{y:(x,y)\in\mathsf D}W_{xy}\le n^{a'}\cdot n^{-a}=\rho,
+\end{equation}
+and similarly for heads. Let $0<\delta\le1/2$, $\delta\to0$, and let $U$ be a doubly stochastic matrix with the
+support of $W$, with $\abs{U-W}\le\delta W$, and with $U=W$ on $\mathsf D$. We approach the marginals $U$.
+
+\smallskip\noindent\emph{1. Removal.} Fix $F$ with $\mu(F)>0$. In each block $U_s$ delete the rows which are tails of
+pairs of $F$, the columns which are heads, equally many, and all remaining places $(x,y)\in\mathsf D$. Every remaining
+row or column loses at most $2n^{a'}$ edges. As a row or column has at most $n^{D}$ edges, at most $4n^{a'+D}$ places
+lose an edge. The matrix $U_s$ is dispersed, with gap at least $n^{-B}/2\ge n^{-(B+1)}$, so
+Corollary~\ref{cor:removal}, applied with $B+1$ in place of $B$, with $\alpha=a'$ and $C=D+1$, gives a doubly stochastic matrix $Z_s$ on the remaining arcs with
+$Z_s=(1+O(\rho))U_s$ and gap at least $(1-o(1))n^{-B}/2$. Let $Z$ be the union of the $Z_s$, say
+$\abs{Z-U}\le\eta U$ on the remaining arcs, where $\eta=O(\rho)$ uniformly in $F$.
+
+\smallskip\noindent\emph{2. Contraction.} Let $R$ be the set of vertices which are not tails of pairs of $F$, let $C$
+be the set of those which are not heads, and let $\tau\colon C\to R$ send the first vertex of a chain to its last.
+For $n$ large, $(R,C,\tau,t,h,Z)$ is a path system with the parameters $(a/2,B+1,D+1)$ and the same $\nloc$. It
+satisfies (a): for a chain with one vertex $u$, $Z_{uu}=0$ because $W_{uu}=0$; for a longer chain from $u$ to $z$,
+the pair $(z,u)$ consists of passage vertices, so it is in $\mathsf D$ if $t(z)=h(u)$, and it has been deleted. It
+satisfies (b): a passing row or column of the path system is a passage vertex (an end of a longer chain is one by
+definition), and $Z$ vanishes on $\mathsf D$. And (c) is (F3). Proposition~\ref{prop:paths} gives a random bijection
+$\sigma\colon R\to C$ with marginals $Z$, and $H=F\cup\{(x,\sigma x):x\in R\}$ is a Hamilton cycle of $W$. Let $\pi_U$
+be the law of $H$ when $F$ is drawn from $\mu$.
+
+\smallskip\noindent\emph{3. Marginals.} For $e\in\mathsf D$, $\pi_U(e\in H)=\mu(e\in F)=W_e=U_e$. For another arc
+$e=(z,w)$ we have $\pi_U(e\in H)=\E\bigl[\1\{z\in R,\ w\in C\}\,Z_{zw}\bigr]$, so by~\eqref{eq:rarely} it lies between
+$(1-\eta)(1-2\rho)U_e$ and $(1+\eta)U_e$. Hence $\abs{\pi_U(e\in H)-U_e}\le\varepsilon'_nU_e$ with
+$\varepsilon'_n=\eta+2\rho$.
+
+\smallskip\noindent\emph{4. Entropy.} For a law $\pi$ on the Hamilton cycles of $W$ put
+\[
+G(\pi)=\Ent(\pi)+\sum_e\pi(e\in H)\log W_e ;
+\]
+it is a concave function of $\pi$, and $G(\pi)=\Ent(\pi)-\Ent(W)$ if the marginals of $\pi$ are $W$. Let $\pi_F$ be
+the law of $H$ given $F$. Then $H$ determines $\sigma$, so Proposition~\ref{prop:paths} gives
+\[
+G(\pi_F)\ge\sum_{e}Z_e\log\frac{W_e}{Z_e}-(1+o(1))N+\sum_{e\in F}\log W_e .
+\]
+Here $Z_e\le(1+\eta)(1+\delta)W_e$ and $\sum_eZ_e=\abs R\le N$, so the first sum is at least $-(\eta+\delta)N$. Every
+block has at least $n^{a}$ vertices, so $\abs S\le Nn^{-a}$, and $\abs F\le\abs Sn^{a'}\le\rho N$. As
+$W_e\ge n^{-D}$, the last sum is at least $-D\rho N\log n=-o(N)$. So $G(\pi_F)\ge-(1+o(1))N$, and by concavity
+$G(\pi_U)\ge-(1+\varepsilon_n)N$ for a sequence $\varepsilon_n\to0$ which does not depend on $U$ or $\mu$.
+
+\smallskip\noindent\emph{5. Exactness.} Let $\mathcal P$ be the set of laws $\pi$ on the Hamilton cycles of $W$ with
+$G(\pi)\ge-(1+\varepsilon_n)N$. It is convex and compact, and it contains all the $\pi_U$. Take
+$\delta=3\varepsilon'_n+1/n$. The proof of Lemma~\ref{lem:convex}, carried out in the space of the matrices with zero
+row and column sums which are supported on the support of $W$ and vanish on $\mathsf D$, applies: for $F$ in that
+space, $U=W+\delta F$ equals $W$ on $\mathsf D$, and $\pi_U$ has exactly these values there. So some limit $\nu$ of
+mixtures of the laws $\pi_U$ has arc marginals $W$. Then $\nu\in\mathcal P$, that is,
+$\Ent(\nu)\ge\Ent(W)-(1+\varepsilon_n)N$.
+\end{proof}
+
+\subsection{Consequences of the criterion}\label{sec:consequences-criterion}
+By the separation theorem for convex sets, \eqref{eq:direct} can be stated as a family of inequalities. We have not
+found a description of the convex hull of these sets in the literature. As in the introduction, we say that $W$ is
+\emph{realizable} if it is the matrix of arc marginals of a random Hamilton cycle of $W$.
+
+\begin{corollary}[Dual form]\label{cor:dual}
+Under the hypotheses of Theorem~\ref{thm:direct}, $W$ is realizable if and only if there is an imposable set and,
+for every $c\colon\mathsf D\to\R$,
+\[
+\sum_{e\in\mathsf D}c_eW_e\le\max_{F\text{ imposable}}\ \sum_{e\in F}c_e .
+\]
+\end{corollary}
+
+With few passage vertices in total, the cut conditions are sufficient.
+
+\begin{corollary}[Few passage vertices]\label{cor:few}
+Under the hypotheses of Theorem~\ref{thm:direct} with $a'=a/3$, suppose that there are at most $n^{a/3}$ passage
+vertices altogether. Then, for $n$ large, $W$ is realizable if and only if it satisfies the cut
+conditions~\eqref{eq:subtour}.
+\end{corollary}
+
+\begin{proof}
+Necessity is clear. Assume~\eqref{eq:subtour}; then the block graph is connected. The pairs of $\mathsf D$ carry a
+total weight $\Delta\le n^{2a/3}n^{-a}<1$. It suffices to show that $\{(x,y)\}$ is imposable for every direct arc $xy$:
+one then takes $F=\{(x,y)\}$ with probability $W_{xy}$, and $F=\emptyset$ with probability $1-\Delta$. Suppose that it
+is not, and put $s=t(x)=h(y)$, $u=h(x)$, $v=t(y)$, where $u,v\ne s$. In the digraph on $S$ with an arc from $h(z)$ to
+$t(z)$ for every $z\in V$, replace the arcs $u\to s$ and $s\to v$ coming from $x$ and $y$ by one arc $u\to v$. The new
+digraph has equal in- and out-degrees, and by assumption it is not connected. Let $K$ be the component of $s$. If
+$K$ contained the new arc, the other components would also be components of the old digraph, which is connected. So
+$u,v\notin K$, and in the old digraph $x$ is the only arc entering $K$ and $y$ the only arc leaving it. Let $T$ be the
+set of vertices $z$ with $h(z),t(z)\in K$. It is not empty, because the block $s$ has a vertex which is not a passage
+vertex, and $x\notin T$. An arc of $W$ from $T$ to $V\setminus T$ ends at $y$, and every $z\in X_s\setminus\{x\}$ lies
+in $T$. Hence $W(T,T^c)=\sum_{z\in T}W_{zy}=1-W_{xy}<1$, which contradicts~\eqref{eq:subtour}.
+\end{proof}
+
+\begin{corollary}[Three arcs through every cut]\label{cor:three}
+Under the hypotheses of Theorem~\ref{thm:direct}, suppose that for every nonempty proper $T\subset S$ there are at
+least three vertices $v$ with $h(v)\in T$ and $t(v)\notin T$. Then, for $n$ large, $W$ is realizable.
+\end{corollary}
+
+The assumption implies the same bound in the other direction. The proof uses a consequence of the tree-packing theorem of Nash-Williams
+\cite{NW61} and Tutte \cite{Tut61}: a finite multigraph in which every cut has at least $2k$ edges contains $k$
+edge-disjoint spanning trees. This corollary has not been formalized.
+
+\begin{proof}
+We check the condition of Corollary~\ref{cor:dual}. The empty set is imposable. A subset of an imposable set is
+imposable, since removing a pair from $F$ only subdivides an edge of the graph of (F3); so we may assume $c\ge0$. By the estimate in~\eqref{eq:rarely}, the sums of $W$ over the pairs of $\mathsf D$ with a given tail, or head, are at most
+$\rho=n^{a'-a}\le1/6$. A nonnegative matrix whose row and column sums are at most $\rho$ is $\rho$ times a
+convex combination of partial permutation matrices. So there is $F_0\subset\mathsf D$, satisfying (F1) and made of
+direct arcs, with $c(F_0)\ge c\cdot W/\rho\ge6\,c\cdot W$, where $c(F)=\sum_{e\in F}c_e$ and
+$c\cdot W=\sum_{e\in\mathsf D}c_eW_e$. Deleting from each directed cycle of $F_0$, of length at least two, an arc of
+smallest weight leaves $F_1$ with (F2) and $c(F_1)\ge c(F_0)/2\ge3\,c\cdot W$. The block graph, with one edge for each
+vertex of $V$, loops being irrelevant, has at least six edges in every cut. So it has three edge-disjoint spanning
+trees. A pair of $F_1$ consists of two vertices, that is, of two edges, so it meets at most two of the trees. Hence
+there is a tree $\mathsf T$ such that the pairs of $F_1$ which avoid it, forming a set $F$, have $c(F)\ge c(F_1)/3\ge
+c\cdot W$. The vertices which are edges of $\mathsf T$ lie on no pair of $F$, so their edges are present in the graph
+of (F3). Thus $F$ is imposable.
+\end{proof}
+
+\subsection{Direct arcs cannot be ignored}\label{sec:necklace}
+The cut conditions~\eqref{eq:subtour} are the subtour elimination constraints of the Held--Karp relaxation. It is
+classical that they do not describe the asymmetric travelling salesman polytope: other facets of this polytope are
+known~\cite{Bal89} (its polyhedral theory is the subject of the chapter~\cite{BF02}), and the relaxation can be far
+from the optimum~\cite{CGK06}. So the insufficiency of the cut conditions is not a new phenomenon. We have not found
+the example below under any name; it is given to show that the condition on direct arcs cannot simply be removed from
+Theorem~\ref{thm:blocks}. It shows that \ref{B1}--\ref{B5}, even together with~\eqref{eq:subtour}, do not imply that
+$W$ lies in the convex hull of the Hamilton cycles.
+
+Let $G$ be a $d$-regular graph on $m\ge3$ vertices, let $pq$ be an edge of $G$, and let $b\ge2$. Take $b$ copies of
+$G$, indexed by $i\in\Z/b$, and replace the copies of $p$ and $q$ as follows. For each $i$ there are two passage
+vertices $x_i,y_i$ with
+\[
+h(x_i)=i,\quad t(x_i)=i+1,\qquad h(y_i)=i+1,\quad t(y_i)=i ;
+\]
+as a head in the block $h(\cdot)$ and as a tail in the block $t(\cdot)$, the vertex $x_i$ plays the role of $p$ and
+$y_i$ that of $q$. The other vertices $(i,v)$, $v\ne p,q$, have $t=h=i$ and play the role of $v$. Let $W_{uu'}=1/d$
+if $t(u)=h(u')$ and the roles of $u$ as a tail and of $u'$ as a head are adjacent in $G$, and $0$ otherwise. This is
+a doubly stochastic matrix with zero diagonal on $bm$ vertices, each block is a copy of $A_G/d$, and $\mathcal D$ is
+a cycle with loops. The direct arcs are $x_{i-1}y_{i-1}$ and $y_ix_i$, $i\in\Z/b$.
+
+\begin{lemma}\label{lem:necklace}
+A Hamilton cycle of this $W$ uses at most one direct arc. Consequently, if $2b>d$, there is no law on the Hamilton
+cycles of $W$ with arc marginals $W$.
+\end{lemma}
+
+\begin{proof}
+Cut a Hamilton cycle $H$ at the passage vertices. In the block $i$ two of the resulting paths start, at $x_{i-1}$ and
+at $y_i$, and they end at $x_i$ and $y_{i-1}$; their inner vertices are the vertices $(i,v)$. Say that $H$
+\emph{turns} at $i$ if the path from $x_{i-1}$ ends at $y_{i-1}$ and the path from $y_i$ ends at $x_i$, and that it
+crosses $i$ otherwise. Let $\pi$ send each passage vertex to the end of the path that starts there; it is a single
+cycle on the $2b$ passage vertices. If $H$ crosses every block, then $\pi x_{i-1}=x_i$ for all $i$, a cycle that
+avoids the $y_i$. So $H$ turns somewhere. Suppose it turns at two indices $i\ne j$, and let $I$ be the cyclic interval
+$\{i,i+1,\dots,j-1\}$. One checks that $K=\{x_k,y_k:k\in I\}$ is invariant under $\pi$: from $x_k$ one enters the
+block $k+1$ and comes out at $x_{k+1}$ or $y_k$, the latter being forced if $k+1=j$; from $y_k$ one enters the block
+$k$ and comes out at $y_{k-1}$ or $x_k$, the latter being forced if $k=i$. As $K$ is neither empty nor everything,
+this is impossible. So $H$ turns at exactly one index.
+
+A direct arc is a path of a turning block without inner vertex. The two direct arcs $x_{i-1}y_{i-1}$ and $y_ix_i$
+cannot both be used, since the vertices $(i,v)$ would be missed. This gives the first assertion. For the second, under
+a law with arc marginals $W$ the expected number of direct arcs in $H$ is the sum of their weights, $2b/d$; by the
+first assertion it is at most $1$.
+\end{proof}
+
+For $d=3$, $b=2$ and $G=K_4$ this is a $3$-regular digraph on $8$ vertices with uniform weights which satisfies
+\eqref{eq:subtour} (checked by exhaustive computation) but is not in the convex hull of its Hamilton cycles. For
+Theorem~\ref{thm:blocks} we need large sparse blocks.
+
+\begin{proposition}\label{prop:necklace}
+Let $n$ be even, let $G$ be the folded cube, that is, the cube $Q_n$ together with the edges joining antipodal
+vertices, so that $d=n+1$, and let $b\ge2$. For $n$ large, independently of $b$, the matrix $W$ above satisfies
+\ref{B1}--\ref{B5} with $a=1/5$, $B=1$, $D=2$ and a function $\nloc$ independent of $b$, and it satisfies
+\eqref{eq:subtour}. It is realizable if and only if $2b\le n+1$; so for $b=n$ there is no law on the Hamilton cycles of
+$W$ with arc marginals $W$.
+\end{proposition}
+
+\begin{proof}
+If $2b>n+1$, $W$ is not realizable by Lemma~\ref{lem:necklace}; the case $2b\le n+1$ is treated at the end. Here
+\ref{B1}, \ref{B3}, \ref{B5} are clear. Let $W^0=A_G/(n+1)$. Its
+eigenvalues are $(n-2k+(-1)^k)/(n+1)$, $0\le k\le n$, so $\sigma_2(W^0)=(n-1)/(n+1)$ since $n$ is even, and the gap
+is $\gamma=2/(n+1)\ge1/n$. This is \ref{B2}. The matrix $W^0$ is $\frac n{n+1}(A_{Q_n}/n)$ plus $\frac1{n+1}$ times a
+permutation matrix. By the proof of Lemma~\ref{lem:cube}, for $\abs P,\abs Q\le n^{C}$ and $n$ large in terms of
+$C$,
+\[
+\norm{W^0_{P,Q}}\le n^{-1/4}+\frac1{n+1}\le2n^{-1/4},
+\]
+which is at most $n^{-1/5}$ when $n\ge2^{20}$. This is \ref{B4}.
+
+It remains to prove~\eqref{eq:subtour}. Let $U$ be a proper nonempty set of vertices, and for each block $i$ let
+$A_i,A'_i\subset V(G)$ be the sets of roles of the vertices of $U$ which are tails, respectively heads, in the block
+$i$. Put $\partial_i=W^0(A_i,V(G)\setminus A'_i)+W^0(V(G)\setminus A_i,A'_i)$. Since $W$ is doubly stochastic,
+$W(U,U^c)=W(U^c,U)$, and therefore $2\,W(U,U^c)=\sum_i\partial_i$. So suppose that $\sum_i\partial_i<2$. Replacing
+$A_i,A'_i$ by their complements does not change $\partial_i$, so we may compute $\partial_i$ with the pair, among
+$(A_i,A'_i)$ and its complement, of smaller size $\delta_i=\abs{A_i}+\abs{A'_i}$, say $\delta_i\le m=2^n$; let $c_i$
+be $0$ if no complement was taken and $1$ otherwise. If $\delta_i>n^{2}$, the spectral gap gives
+$\partial_i\ge\gamma\delta_i/2\ge2$; indeed, for a pair $(A,A')$ with $\abs A+\abs{A'}=k\le m$, decomposing the
+indicators along constants and their orthogonal complement gives
+$\partial\ge\gamma(k-2\abs A\abs{A'}/m)\ge\gamma k/2$. So $\delta_i\le n^{2}$, and then
+\[
+\partial_i=\delta_i-2W^0(A,A')\ge(1-\eta)\,\delta_i,\qquad\eta=2n^{-1/4},
+\]
+where $(A,A')$ is the chosen pair, since $W^0(A,A')\le\eta\sqrt{\abs A\abs{A'}}\le\eta\delta_i/2$. As $\eta<1/3$,
+we get $\sum_i\delta_i<3$, that is, $\sum_i\delta_i\le2$. Here $\delta_i$ counts the roles of the block $i$, tails
+and heads, which are not in the position prescribed by $c_i$ (outside $U$ if $c_i=0$, inside if $c_i=1$).
+
+If the $c_i$ are not all equal, there are two indices $k$ with $c_k\ne c_{k+1}$. Each of $x_k,y_k$ has one role in the
+block $k$ and one in the block $k+1$, so exactly one of its two roles is counted. This gives $\sum_i\delta_i\ge4$, a
+contradiction. If all $c_i$ are equal, we may assume, replacing $U$ by its complement, that they are $0$. Then both
+roles of every vertex of $U$ are counted, so $\sum_i\delta_i=2\abs U$, whence $\abs U=1$. But then $W(U,U^c)=1$
+because the diagonal vanishes, contrary to $\sum_i\partial_i<2$.
+
+Finally let $2b\le n+1$. Every block has two passage vertices $x$ with $t(x)=s$, and Theorem~\ref{thm:direct} applies
+with $a'=1/10$. For $e\in\mathsf D$ with $W_e>0$, that is, for a direct arc, $\{e\}$ is imposable: the chain replaces
+the two edges of the block graph between two consecutive blocks by a loop, and what remains is connected. So we take
+$F=\{e\}$ with probability $1/(n+1)$ for each of the $2b$ direct arcs, and $F=\emptyset$ otherwise.
+\end{proof}
+
+In terms of Corollary~\ref{cor:dual}, the inequality which fails here is the one with $c$ the indicator of the direct
+arcs: an imposable set contains at most one of them. Indeed two direct arcs either cut two different links of the
+cycle of blocks, which disconnects the graph of (F3), or are the two direct arcs of the same link, and then they form
+a directed cycle. Lemma~\ref{lem:necklace} and
+Proposition~\ref{prop:necklace} are not formalized.
+
+\subsection{What remains open}\label{sec:open}
+The condition on direct arcs is necessary whenever every block has a vertex which is not a passage vertex. Without the
+hypotheses \ref{B1}--\ref{B4} at a large scale and the bound on the passage vertices of Theorem~\ref{thm:direct} it is not sufficient: there is a matrix on $12$ vertices, with two blocks and three passage
+vertices in each direction, which satisfies it but does not lie in the convex hull of the Hamilton cycles (found and
+certified by computer, not part of the formalization). We do not know what characterizes realizability when the blocks
+have many passage vertices, as in the case of periodic classes (Theorem~\ref{thm:main} with $r\ge2$, where the classes
+have equal sizes, every vertex is a passage vertex and every arc is direct).

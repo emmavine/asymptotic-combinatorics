@@ -10,7 +10,9 @@ project:
     x to y with probability exactly W(x,y). Consequences: a lower bound on the number of these circuits; the case of the
     hypercube Q_n (a random Hamiltonian cycle using every oriented edge with probability 1/n, and at least
     ((1 - e) n / exp 1)^(2^n) Hamiltonian cycles for every e in (0,1) and n large); and a criterion for the existence of a
-    Hamiltonian cycle in Cartesian products of many graphs, or strongly connected digraphs, of bounded order. All results
+    Hamiltonian cycle in Cartesian products of many graphs, or strongly connected digraphs, of bounded order; and exact
+    marginals for block matrices with any number of blocks and no arc between two vertices passing from one block to
+    another, and, with such arcs but few vertices entering each block, a necessary and sufficient condition on them. All results
     are asymptotic, with no explicit threshold. The formal statements use Mathlib only.
   authors:
     - "Emma Vine"
@@ -86,7 +88,7 @@ sources:
     note: "Earlier bounds on the number of Hamiltonian cycles of the hypercube."
   - title: "Counting cyclic Gray codes with and without a prescribed spectrum"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25547340"
+    id: "doi:10.5281/zenodo.25601876"
     type: "paper"
     relationship: "background"
     note: >-
@@ -104,14 +106,15 @@ related_formalizations:
 status:
   scope: >-
     Compared statements: part (i) of Theorem 1.3 of the article (exact arc marginals); the lower bound on the number of
-    Hamiltonian circuits of an admissible matrix; the hypercube with the uniform weight; the lower bound on the number of
+    Hamiltonian circuits of an admissible matrix; the hypercube with the uniform weight; part (i) of Theorem 16.1 (matrices with several blocks and no direct arc); the equivalence of Theorem 16.4 (criterion for direct arcs); the lower bound on the number of
     Hamiltonian cycles of the hypercube; the criterion of Theorem 15.1 for the existence of a Hamiltonian cycle in a product
     of digraphs, and its form for connected graphs. The full Theorem 1.3, with the entropy bound (ii), the energy bound (iii)
     and the bound on pairs of arcs of Remark 1.4, is proved in Lean (Realization.realization) but is not among the compared
     statements. The hypotheses are not vacuous: the uniform weight of the hypercube satisfies them for every n >= 2
-    (Statement.admissible_cube). Not formalized (article, Section 16): for Corollary 14.2, the lower bound for the circuits satisfying (iii)
+    (Statement.admissible_cube); for Theorem 16.1 see Blocks.nonvacuous, for Theorem 16.4 see Blocks.Direct.nonvacuous_direct. Not formalized (article, Section 17): Corollaries 16.5 to 16.7, Lemma 16.8,
+    Proposition 16.9 and the finite example of Section 16.6; for Corollary 14.2, the lower bound for the circuits satisfying (iii)
     and the upper bound; Corollary 14.3; hypercube weights other than the uniform one; in Theorem 15.1, the bounds on W, the
-    random Hamilton cycle with marginals W and its entropy. No explicit threshold. The six sorry of Challenge.lean are the
+    random Hamilton cycle with marginals W and its entropy. No explicit threshold. The eight sorry of Challenge.lean are the
     statements to be proved; their proofs are in Solution.lean.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -127,14 +130,17 @@ automation:
     This work relies heavily on AI systems: Claude (Anthropic; mainly the models Opus 5.6 and Sonnet 5.6, used through Claude
     Code) and Astra (versions 6.2 and 6.3). They contributed to the search for the proof, including its main ideas, to the
     writing of the text and the figures, to the bibliography, to repeated critical readings of the argument, and to the Lean
-    formalization. The author directed the work. The written proof has not been reviewed by an independent expert. The main
-    theorem has been checked by the Lean kernel; its consequences have been checked only in part, as described in Section 16.
+    formalization. Section 16 of the article and its formalization were written with Claude Sonnet 5.6 and Opus 5.6. The author directed the
+    work. The written proof has not been reviewed by an independent expert. The main theorem and Theorems 16.1 and 16.4 have been
+    checked by the Lean kernel; the consequences of the main theorem have been checked only in part, as described in
+    Section 17.
 
 fidelity:
   divergences: >-
     Challenge.lean states part (i) of Theorem 1.3 only, not parts (ii) and (iii). The spectral gap (H3) and the norm condition
     (H5) are written as inequalities between finite sums (a Poincare inequality and a bound on a bilinear form; article,
-    Section 16.1). The counting statement is the lower bound for all oriented Hamiltonian circuits of the support. The
+    Section 17.1). For blocks, Challenge.lean states part (i) of Theorem 16.1 and the equivalence of Theorem 16.4, without the entropy
+    bound. The counting statement is the lower bound for all oriented Hamiltonian circuits of the support. The
     hypercube statement concerns the uniform weight. The product statements are existence criteria only. None other known.
 
 review:

@@ -1,0 +1,36 @@
+\section{Path covers with prescribed ends on fresh costs}\label{sec:fresh}
+
+A \emph{path cover} is a set of vertex-disjoint paths, each with at least one edge, containing every vertex. Its \emph{end pairs} are the pairs of ends of its paths.
+
+The next lemma turns an event of small probability into one which holds typically: the ends of the paths are fixed once and for all, and cheap path covers with these ends exist for almost all costs.
+
+\begin{lemma}\label{lem:fresh}
+Let $Z$ be bounded and satisfy~\eqref{eq:zero}, let $\eps>0$, and let $p\ge1$. For every large $D$ there is a fixed collection $\mathcal Q$ of at most $CUd^{-\tau}$ disjoint pairs of vertices of $Q_D$ such that the following holds. Let $J_D$ be the least cost of a path cover of $Q_D$ whose end pairs are exactly $\mathcal Q$, for independent costs with the law of $Z$. Then
+\[
+   \Bigl\lVert\frac{d^{1/s}}UJ_D\Bigr\rVert_p\le(1+\eps)(\beta_{2,s}+2\eps)+o(1).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Choosing the pairs.} In the $2$-factor of Lemma~\ref{lem:few} remove one edge from each cycle. We get a path cover whose end pairs are the pairs joined by the removed edges, at most $CUd^{-\tau}$ of them. The number of such sets of edges has logarithm $O(Ud^{-\tau}\log d)$. So there is one fixed collection $\mathcal Q$ such that with probability at least $\exp(-C'Ud^{-\tau}\log d)$ there is a path cover with end pairs $\mathcal Q$ and with the two bounds~\eqref{eq:few}; the factor $\e^{-C2^b}$ is absorbed since $2^b=U/V$ and $V\ge d^\tau$.
+
+\emph{Gaussian concentration.} Realize the marks as $Y_e=\lvert G_e\rvert^2/2$, where the $G_e$ are independent standard Gaussian vectors in $\R^2$. Let $\mathcal E$ be the set of values of $G=(G_e)_e$ for which there is a path cover as just described. It is closed and not empty. Let $\Delta$ be the Euclidean distance from $G$ to $\mathcal E$. The function $\Delta$ is $1$-Lipschitz, so by Gaussian concentration~\cite{Led01} it deviates from its mean by more than $t$ with probability at most $\e^{-t^2/2}$ on each side. The lower side applied with $t=\E\Delta$ gives $\E\Delta\le\sqrt{2\log(1/\PP(\mathcal E))}$, and the upper side then gives, for every $q\ge1$,
+\begin{equation}\label{eq:Delta}
+   \lVert\Delta\rVert_q\le\sqrt{2\log(1/\PP(\mathcal E))}+C_q .
+\end{equation}
+
+\emph{Comparing the costs.} Let $g(y)=F^{-1}(1-\e^{-y})$, so that the $g(Y_e)$ have distribution function $F$; then $g$ is bounded and $g(y)\sim y^{1/s}$ as $y\downarrow0$. Put $\gamma=\min(2,2/s)$. For all $x,y\ge0$,
+\begin{equation}\label{eq:scalar}
+   g(y^2)\le(1+\eps)x^{2/s}+C_\eps\bigl(x^{2a/s}+\lvert x-y\rvert^\gamma\bigr).
+\end{equation}
+Indeed suppose first that $x$ and $\lvert x-y\rvert$ are small. Then $g(y^2)\le(1+\eps')y^{2/s}$. If $\lvert x-y\rvert\le\eta x$, then $y^{2/s}\le(1+\eta)^{2/s}x^{2/s}$; otherwise $y\le(1+1/\eta)\lvert x-y\rvert$, and $\lvert x-y\rvert^{2/s}\le\lvert x-y\rvert^\gamma$. In all other cases $x$ or $\lvert x-y\rvert$ is bounded below, and $g$ is bounded.
+
+Take a point $G^*$ of $\mathcal E$ closest to $G$, and a path cover $\Pi$ witnessing $G^*\in\mathcal E$. Apply~\eqref{eq:scalar} on each edge of $\Pi$ with $x=\lvert G^*_e\rvert/\sqrt2$ and $y=\lvert G_e\rvert/\sqrt2$. The cover $\Pi$ has at most $U$ edges, $\lvert x-y\rvert\le\lvert G_e-G^*_e\rvert$, and $\gamma\le2$, so by H\"older's inequality and~\eqref{eq:few} for $G^*$,
+\[
+   J_D\le\sum_{e\in\Pi}g(\lvert G_e\rvert^2/2)\le(1+\eps)(\beta_{2,s}+2\eps)Ud^{-1/s}+C_\eps\eta_DUd^{-1/s}+C_\eps U^{1-\gamma/2}\Delta^\gamma .
+\]
+By~\eqref{eq:Delta}, the last term divided by $Ud^{-1/s}$ has $L^p$ norm
+\[
+   O\bigl(d^{1/s}(d^{-\tau}\log d)^{\gamma/2}\bigr)+o(1),
+\]
+which tends to zero: $\gamma/2=\min(1,1/s)$ and $\tau>\max(1,1/s)$ give $\tau\gamma/2>1/s$.
+\end{proof}

@@ -25,6 +25,9 @@ example : Statement.ProductCriterion := Statement.productCriterion
 
 example : Statement.DirectedProductCriterion := Statement.directedProductCriterion
 
+example : Statement.BlockTheorem := Statement.blockTheorem_holds
+example : Statement.DirectTheorem := Statement.directTheorem_holds
+
 example : Statement.H 2 = 1 := Statement.H_two
 
 example : Statement.H 3 = 6 := Statement.H_three
@@ -37,6 +40,7 @@ example : Statement.H 3 = 6 := Statement.H_three
 #print axioms Statement.cubeLowerBound
 #print axioms Statement.productCriterion
 #print axioms Statement.directedProductCriterion
+#print axioms Statement.blockTheorem_holds
 #print axioms Statement.admissible_cube
 #print axioms Statement.H_two
 #print axioms Statement.H_three
@@ -44,6 +48,14 @@ example : Statement.H 3 = 6 := Statement.H_three
 #print axioms Applications.Counting.cube_hamiltonian_cycles
 #print axioms Applications.Products.product_hamiltonian_iff
 #print axioms Applications.Products.product_isHamiltonian_iff
+#print axioms Blocks.block_theorem
+#print axioms Blocks.one_block
+#print axioms Blocks.glued
+#print axioms Blocks.nonvacuous
+#print axioms Statement.directTheorem_holds
+#print axioms Blocks.Direct.direct_theorem
+#print axioms Blocks.Direct.free_transition
+#print axioms Blocks.Direct.nonvacuous_direct
 
 /-! Every constant of every module of the repository: no axiom, no unsafe or opaque declaration, no `sorry`.
 Moreover, the modules whose name is a prefix of the name of another module contain no constant at all. They only import other
@@ -77,6 +89,15 @@ run_cmd do
       ``Statement.cubeLowerBound,
       ``Statement.productCriterion,
       ``Statement.directedProductCriterion,
+      ``Statement.blockTheorem_holds,
+      ``Blocks.block_theorem,
+      ``Blocks.one_block,
+      ``Blocks.glued,
+      ``Blocks.nonvacuous,
+      ``Statement.directTheorem_holds,
+      ``Blocks.Direct.direct_theorem,
+      ``Blocks.Direct.free_transition,
+      ``Blocks.Direct.nonvacuous_direct,
       ``Statement.admissible_cube,
       ``Statement.H_two,
       ``Statement.H_three,

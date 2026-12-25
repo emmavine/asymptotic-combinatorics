@@ -1,7 +1,7 @@
 \section{Formalization}\label{sec:formal}
 
-The proofs written above do not depend on any computer verification. Theorem~\ref{thm:main}, and part of its
-consequences, have also been formalized in Lean~4~\cite{Lean4} with the library Mathlib~\cite{mathlib20}, using
+The proofs written above do not depend on any computer verification. Theorems~\ref{thm:main}, \ref{thm:blocks} and~\ref{thm:direct}, and part of the
+consequences of the first one, have also been formalized in Lean~4~\cite{Lean4} with the library Mathlib~\cite{mathlib20}, using
 version 4.36.0 of both. The project is in the folder \lean{arc-marginals/lean} of the repository
 \url{https://github.com/emmavine/asymptotic-combinatorics}.
 
@@ -44,8 +44,30 @@ every $n\ge2$ (\lean{Statement.admissible_cube}). The definition of the number o
 (\lean{Applications.Counting.card_hamCircuits_regular}), and Hamiltonicity, a count and a uniform law for regular
 graphs (\lean{Applications.Counting.hamiltonian_of_admissible}).
 
+\subsection{Several blocks}
+Theorem~\ref{thm:blocks}, with the bound on pairs of arcs, is the proposition \lean{Blocks.BlockTheorem} of the file
+\lean{ArcMarginals/Blocks/Statement.lean}, and it is proved as \lean{Blocks.block_theorem} in
+\lean{ArcMarginals/Blocks/Theorem.lean}. There the maps $t$ and $h$ are called \lean{row} and \lean{col}, the size
+condition is asked block by block, as in \ref{B1}, and so is the local norm, as in \ref{B4}. Part (i) alone is also
+stated using Mathlib only, as \lean{Statement.BlockTheorem} in \lean{Audit/Statement.lean}, and proved as
+\lean{Statement.blockTheorem_holds}. The file \lean{ArcMarginals/Blocks/Examples.lean} tests the statement: with one
+block it gives back Theorem~\ref{thm:main} for $r=1$ (\lean{Blocks.one_block}), Example~\ref{ex:glued} satisfies the
+hypotheses (\lean{Blocks.glued}), and such matrices exist at all large scales (\lean{Blocks.nonvacuous}).
+
+Theorem~\ref{thm:direct} is the proposition \lean{Blocks.Direct.DirectTheorem} of
+\lean{ArcMarginals/Blocks/Direct/Statement.lean}, proved as \lean{Blocks.Direct.direct_theorem} in
+\lean{ArcMarginals/Blocks/Direct/Main.lean}; the imposable sets are \lean{Blocks.Direct.Imposable} and the condition on
+direct arcs is \lean{Blocks.Direct.DirectCondition}. The equivalence is also stated using Mathlib only, as
+\lean{Statement.DirectTheorem}, and proved as \lean{Statement.directTheorem_holds}; the entropy bound is not part of
+that statement. The formal proof does not quote Corollary~\ref{cor:removal} but repeats its proof with deleted
+entries, and it repeats that of Lemma~\ref{lem:convex} with prescribed entries. The theorem
+\lean{Blocks.Direct.nonvacuous_direct} shows that the hypotheses and the condition hold, at all large scales, for a
+matrix which has direct arcs.
+
 \subsection{What is not formalized}
 \begin{itemize}
+\item Corollaries~\ref{cor:dual}, \ref{cor:few} and~\ref{cor:three}, Lemma~\ref{lem:necklace},
+Proposition~\ref{prop:necklace} and the finite example of \S\ref{sec:open} are not formalized.
 \item Theorem~\ref{thm:approx} is obtained in the course of the formal proof but is not recorded as a
 separate theorem; its statement is the proposition \lean{Realization.ApproximateTheorem}.
 \item In Corollary~\ref{cor:count} only the lower bound for the number of all Hamilton cycles is formalized: not
@@ -60,11 +82,15 @@ Hamilton cycle with marginals $W$ and its entropy are \emph{not}.
 \end{itemize}
 
 \subsection{Axioms and third-party code}
-The project declares no axiom and uses neither \texttt{sorry}, \texttt{admit} nor \texttt{native\_decide}. The
+The file \lean{Challenge.lean} states the results to be proved, with Mathlib only; there the proofs are deliberately
+left as \texttt{sorry}, and they are given in \lean{Solution.lean}. Apart from this file, the project uses neither
+\texttt{sorry}, \texttt{admit} nor \texttt{native\_decide}, and it declares no axiom. The
 theorems named above use no axiom other than the three standard ones of Lean, \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. The compiled modules of the project have also been submitted
-to the kernel a second time, with the program \texttt{leanchecker}, Mathlib being taken as compiled; two modules
-which only import others were left out.
+\texttt{Classical.choice} and \texttt{Quot.sound}. The compiled modules of the folders
+\lean{ArcMarginals} and \lean{Audit} have also been submitted to the kernel a second time, with the program
+\texttt{leanchecker}, Mathlib being taken as compiled, and two modules which only import others being left out. For the
+second version, \texttt{leanchecker} was run again on the new or modified modules only, the others having been
+accepted for the first version.
 
 The formal proof follows the structure of this paper but not every argument; for instance, it replaces the witness
 trees of Lemma~\ref{lem:witness} by a computation on heaps of actions. The lower bound for the permanent of a

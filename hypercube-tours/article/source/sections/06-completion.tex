@@ -1,0 +1,111 @@
+\section{Completing the reserved edges}\label{sec:completion}
+
+\subsection{A local rule}
+We need a nearly optimal partial $2$-factor which depends on the marks in a local way. Here the marks are independent, $W_e=(dY_e)^{1/s}$, and for a partial $2$-factor $M$ of $Q_d$ put
+\[
+   \Phi(M)=W(M)+\lambda(V-|M|).
+\]
+
+The point of the next lemma is to replace the optimal partial $2$-factor, which may change a lot when a few costs change, by one which is almost as cheap and stable under such changes, so that concentration applies.
+
+\begin{lemma}\label{lem:rule}
+Fix $\lambda>0$ and $\eta>0$. There are a constant $D_0$ and, for every large $d$, a rule which associates with the marks a partial $2$-factor $M^0$ of $Q_d$ with the following properties.
+\begin{enumerate}
+\item All its edges have $W_e\le\lambda$, and $|d\,\PP(e\in M^0)-\alpha_\lambda|<\eta$ for every edge $e$.
+\item $\PP\bigl(\Phi(M^0)>(b_\lambda+\eta)V\bigr)\le\e^{-cV}$.
+\item Changing the marks of the $d$ edges at one vertex of even weight changes $M^0$ in at most $D_0$ edges.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix a depth $k$ and a bound $\Delta$, and call an edge open if $W_e\le\lambda$. First, every even vertex with more than $\Delta$ open edges erases them all. Then every odd vertex with more than $\Delta$ remaining open edges erases them all. The retained graph has all degrees at most $\Delta$. In it, for every ordered pair of neighbours $(v,u)$, compute the value $X_{v\to u}$ of $v$ towards $u$ by the recursion $\min\{L,\ord_2(W_{vw}-X_{w\to v})\}$ over the neighbours $w\ne u$ of $v$, performed $k$ times starting from the value $L$. Here $L=\lambda/2$, $\ord_2$ is infinite if there are fewer than two values, and all values lie in $[-L,L]$. Let $S_v$ consist of the at most two neighbours $u$ of $v$ with the smallest scores $W_{vu}-X_{u\to v}$ below $L$, ties being broken by a fixed rule. Let $M^0$ consist of the edges $uv$ with $u\in S_v$ and $v\in S_u$. It is a partial $2$-factor.
+
+(1) On the limit tree with a given root edge $uv$ of cost $w$, the exact relation is: $u$ is among the best two children of $v$ if and only if $w<X'+X''$, where $X',X''$ are the values at the ends computed without this edge; the same condition decides whether $v$ is among the best two of $u$. By the second fact recalled after Proposition~\ref{prop:local}, for $k$ large the two tests made at depth $k$ agree with this condition up to probability $\eta'$. For fixed $k$ and $\Delta$ large, no erasure takes place near the edge, up to probability $\eta'$. So by the local limit, $\PP(e\in M^0\mid e\text{ open})$ differs from $\PP(w<X'_\lambda+X''_\lambda)$ by at most $3\eta'$ for large $d$, and similarly for the expectation of $W_e\ind_{\{e\in M^0\}}$. Multiplying by $d\,\PP(e\text{ open})\to\lambda^s$ we get
+\[
+   d\,\PP(e\in M^0)\approx\alpha_\lambda,\qquad d\,\E\bigl[W_e\ind_{\{e\in M^0\}}\bigr]\approx\int_0^\lambda w\,\PP(X'_\lambda+X''_\lambda>w)\,\nus(\dif w),
+\]
+with errors as small as we like, uniformly in $e$. This gives (1).
+
+(3) Changing the marks at an even vertex changes at most $2\Delta$ retained edges at this vertex (those present before or after), and hence at most $O(\Delta^2)$ retained edges after the second erasure (a changed cost counts as a change). Since $S_v$ depends only on the retained graph within distance $k+1$ of $v$, and degrees are bounded, $S_v$ changes for at most $C_{\Delta,k}$ vertices $v$. This gives (3).
+
+(2) By the computation in (1) and $|E(Q_d)|=dV/2$,
+\[
+   \frac{\E\Phi(M^0)}V=\lambda+\frac d2\,\E\bigl[(W_e-\lambda)\ind_{\{e\in M^0\}}\bigr]
+\]
+averaged over $e$, which is within $\eta/2$ of $b_\lambda$ once the errors are small. Moreover $\Phi(M^0)=\lambda V-\sum_{e\in M^0}(\lambda-W_e)$, and by (3) and since at most two edges of $M^0$ are at a given vertex, changing the marks at an even vertex changes $\Phi(M^0)$ by at most $\lambda(D_0+2)$. There are $V/2$ such independent blocks of marks, and McDiarmid's inequality~\cite{McD89} gives (2).
+\end{proof}
+
+\subsection{The completion estimate}
+We now show that the reserved edges can be completed at the cost of an ordinary $2$-factor. The idea is to compare, through the dual prices, the exact completion with the set given by the local rule.
+
+\begin{lemma}\label{lem:completion}
+For every $\eps>0$ one can choose $L_0$ in~\eqref{eq:power} such that, with probability tending to one under the law conditioned on $\cB$, there is a completion $P$ of $R$ with $D(P)\le(\beta_{2,s}+\eps)V$. This is uniform in admissible $R$.
+\end{lemma}
+\begin{proof}
+We have to bound $C_{\mathrm{comp}}$. Let $u>0$ be small, take $B$ and $H$ from Lemma~\ref{lem:prices}, and let $f$ be optimal in~\eqref{eq:dual}. With probability tending to one, $g=(f_i-f_j)$ satisfies
+\begin{equation}\label{eq:opt}
+   \norm g\le6Bm,\qquad\sum_e\psi_e\pos{g_e-H}\le um .
+\end{equation}
+The difficulty is that $f$ depends on all the marks.
+
+\emph{Choice of constants.} Apply Lemma~\ref{lem:centres} with $\kappa=1/2$ (so $j=2$ will do). By Markov's inequality there are constants $C_5$ and $A$, with $A$ depending on $B$, such that for every $f$ with $\norm g\le6Bm$, with probability at least $1/2$,
+\begin{equation}\label{eq:map}
+   |\im\pi|\le C_5md^{-1/2},\qquad\sum_v|f_v-f_{\pi(v)}|\le Am .
+\end{equation}
+Choose an integer $J_0\ge64A/u$, put $\mathcal K=\{2^iH:0\le i<J_0\}$ and $K_*=\max\mathcal K$. Then choose $\lambda\ge2K_*$ so large that $4K_*|2-\alpha_\lambda|<u/4$ and $|b_\lambda-\beta_{2,s}|<u$, then $\eta\le u$ with $4K_*\eta<u/4$ in Lemma~\ref{lem:rule}, and finally $L_0\ge\lambda$.
+
+\emph{Tests.} Let $M^0$ be given by Lemma~\ref{lem:rule}. Fix a map $\pi$ with $|\im\pi|\le C_5md^{-1/2}$. For $z\in\R^{\im\pi}$ and $K\in\mathcal K$ put $q_{ij}=\clip_{4K}(z_{\pi(i)}-z_{\pi(j)})$, where $\clip_T$ truncates to $[-T,T]$. We claim that for independent marks, with probability at least $1-\e^{-cm}$,
+\begin{equation}\label{eq:tests}
+   \Bigl|\sum_e\Bigl(\ind_{\{e\in M^0\}}-\frac2d\Bigr)q_e\Bigr|\le um\qquad\text{for all }z\in\R^{\im\pi},\ K\in\mathcal K .
+\end{equation}
+For a fixed array $q$ with $|q_e|\le4K_*$ the mean of the sum is at most $um/2$ in absolute value by Lemma~\ref{lem:rule}(1) and the choices of $\lambda,\eta$, and by Lemma~\ref{lem:rule}(3) and McDiarmid's inequality the sum is within $um/4$ of its mean except with probability $\e^{-cm}$. Now cut $[-4K,4K]$ into intervals of length at most $\gamma=u/16$; which of these contains each $q_e$ is determined by the signs of $O_{K_*,\gamma}(md)$ affine functions of $z$. By Lemma~\ref{lem:faces} there are at most $\exp(O(md^{-1/2}\log d))=\e^{o(m)}$ patterns. Take one representative $z$ for each and apply the union bound. Within a pattern the sum varies by at most $\gamma\sum_e|\ind_{M^0}(e)-2/d|\le4\gamma m\le um/4$, since $|M^0|\le V=2m$. This proves~\eqref{eq:tests}.
+
+Since $\PP(\cB)\ge\exp(-CVd^{-1/2})=\e^{-o(m)}$, both~\eqref{eq:tests} and the bound of Lemma~\ref{lem:rule}(2) still hold under the conditioning, with probability $1-\e^{-c'm}$. (The rule is now applied to the marks $\bar Y$, including those on $R$.) Since a random map satisfies~\eqref{eq:map} with probability at least $1/2$, the same averaging as in the proof of Lemma~\ref{lem:prices} shows: with probability tending to one there is a map $\pi$ satisfying~\eqref{eq:map} for the optimal $f$ and satisfying~\eqref{eq:tests}. We fix such a map.
+
+\emph{Comparison.} Put $\delta_v=f_v-f_{\pi(v)}$. Since $\sum_{K\in\mathcal K}K\,\#\{v:|\delta_v|>K\}\le2\sum_v|\delta_v|\le2Am$, there is $K\in\mathcal K$ such that $X_K=\{v:|\delta_v|>K\}$ has $K|X_K|\le2Am/J_0$. Let
+\[
+   z_v=\delta_v\ind_{\{v\notin X_K\}},\quad h_{ij}=z_i-z_j,\quad k=g-h,\quad q=\clip_{4K}(k).
+\]
+Then $|h_e|\le2K$. On edges not meeting $X_K$, $q$ coincides with the test array obtained from the values of $f$ on $\im\pi$. The two arrays differ by at most $8K$ on the other edges, and $\sum_{e\text{ meets }X_K}(\ind_{M^0}(e)+2/d)\le4|X_K|$. So by~\eqref{eq:tests}
+\[
+   \Bigl|\sum_e\Bigl(\ind_{M^0}(e)-\frac2d\Bigr)q_e\Bigr|\le um+32K|X_K|\le2um .
+\]
+Let $M$ be $M^0$ with all edges meeting $S=V(R)$ removed. Then $M$ has no edge of $R$, degree at most $r_v$ at $v$, and at most $2|S|=o(V)$ edges fewer than $M^0$. With~\eqref{eq:flow} this gives
+\begin{equation}\label{eq:c1}
+   \Bigl|\sum_e(\ind_M(e)-\psi_e)q_e\Bigr|\le2um+o(V).
+\end{equation}
+Further, $k_e-q_e\le\pos{k_e-4K}\le\pos{g_e-2K}\le\pos{g_e-H}$, so by~\eqref{eq:opt}
+\begin{equation}\label{eq:c2}
+   \sum_e\psi_e(k_e-q_e)\le um .
+\end{equation}
+As $h$ is a difference of the $z_v$, $|z_v|\le K$ and $\sum_v(r_v-\deg_Mv)=2(V-|R|-|M|)$,
+\begin{equation}\label{eq:c3}
+   \sum_e(\ind_M(e)-\psi_e)h_e\ge-2K(V-|R|-|M|).
+\end{equation}
+Finally $D_e+\pos{g_e-D_e}\ge\max(0,g_e)\ge h_e+q_e$, the last inequality because $g=h+k$, $|h_e|\le2K$ and $q=\clip_{4K}(k)$. Summing over $e\in M$ and then using~\eqref{eq:c3}, \eqref{eq:c1}, \eqref{eq:c2},
+\begin{align*}
+   D(M)+\sum_{e\notin R}\pos{g_e-D_e}&\ge\sum_e\ind_M(e)(h_e+q_e)\\
+   &\ge\sum_e\psi_eg_e-2K(V-|R|-|M|)-3um-o(V).
+\end{align*}
+By~\eqref{eq:dual} and $\lambda\ge2K$, this says
+\[
+   C_{\mathrm{comp}}\le D(M)+\lambda(V-|R|-|M|)+3um+o(V).
+\]
+Edges of $M^0$ have $W_e\le\lambda\le L_0$, so $D_e=W_e$ on them, and therefore $D(M)+\lambda(V-|R|-|M|)\le\Phi(M^0)+o(V)$. By Lemma~\ref{lem:rule}(2), $\Phi(M^0)\le(\beta_{2,s}+2u)V$. So $C_{\mathrm{comp}}\le(\beta_{2,s}+2u)V+3um+o(V)$, and we take $u$ small.
+\end{proof}
+
+\subsection{What one layer delivers}\label{ss:layer}
+We go back to independent marks. Call an ordinary edge $e$ \emph{eligible} if $Y_e\le h_0$ and, for every $f\in\cN(e)$, at most $d^{2\theta}$ members $e'$ of $\cN(f)$ have $Y_{e'}\le h_0$ (reserved ones included). Then for \emph{every} edge $f$ at most $d^{2\theta}$ members of $\cN(f)$ are eligible. Let $\cP(R)$ be the set of $2$-factors $P\supseteq R$ of $Q_d$ such that $P$ has at most $Vd^{-\tau-3}$ cycles of length at most $\ell$ and at most $Vd^{-\tau-3}$ ordinary edges which are not eligible.
+
+The next lemma sums up Sections~\ref{sec:reservations} to~\ref{sec:completion}: it is all that the following section needs from a single layer.
+
+\begin{lemma}\label{lem:ready}
+For every $\eps>0$ there is $C$ such that for every admissible $R$, with probability tending to one (uniformly in $R$), there is $P\in\cP(R)$ with
+\begin{equation}\label{eq:moments}
+   \sum_{e\in P\setminus R}(dY_e)^{1/s}\le(\beta_{2,s}+\eps)V,\qquad\sum_{e\in P\setminus R}(dY_e)^{a/s}\le CV .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Couple $Y$ and $\bar Y$ as in Lemma~\ref{lem:cond}(3), and let $P$ be $R$ together with the completion of Lemma~\ref{lem:completion} for $\bar Y$. Since $D_e\ge W_e$ and $D_e\ge L_0^{1-a}W_e^a$, the bounds~\eqref{eq:moments} hold with $\bar Y$, with $C=L_0^{a-1}(\beta_{2,s}+\eps)$, hence also with $Y\le\bar Y$. An ordinary edge of $P$ with $\bar Y_e>h_0$ contributes more than $d^{a\theta/s}$ to the second sum, so there are at most $CVd^{-a\theta/s}\le Vd^{-\tau-5}$ such edges. By the definition of $\cB$ every cycle of $P$ of length at most $\ell$ contains one of them, and the cycles are disjoint. This bounds the number of short cycles.
+
+The other ordinary edges of $P$ have $Y_e\le\bar Y_e\le h_0$. Such an edge can fail to be eligible only because of an edge $f\in\cN(e)$ with more than $d^{2\theta}$ parallel neighbours of mark at most $h_0$; call such an $f$ crowded. The number of these neighbours is binomial with mean at most $d^\theta$, so $\PP(f\text{ crowded})\le(\e d^{-\theta})^{d^{2\theta}}$, which is smaller than every power of $d$. By Markov's inequality, with high probability there are at most $Vd^{-\tau-5}$ crowded edges, and each of them concerns at most $d-1$ edges $e$. So at most $Vd^{-\tau-5}+Vd^{-\tau-4}$ ordinary edges of $P$ are not eligible. Thus $P\in\cP(R)$; the existence of such a $P$ is an event concerning $Y$ only.
+\end{proof}

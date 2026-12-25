@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "== 1. No sorry, admit, axiom, native_decide or skipKernelTC in the sources"
-# Challenge.lean is left out: its six "sorry" are the statements to be proved.
+# Challenge.lean is left out: its eight "sorry" are the statements to be proved.
 # The word "axiom" occurs in comments of the third-party files, so only declarations are searched for.
 if grep -rnE '\b(sorry|admit|native_decide|skipKernelTC)\b|^[[:space:]]*(@\[[^]]*\][[:space:]]*)?((private|protected|noncomputable|unsafe)[[:space:]]+)*axiom[[:space:]]' \
     --include='*.lean' ArcMarginals Audit ArcMarginals.lean Audit.lean Solution.lean; then

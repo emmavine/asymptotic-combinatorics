@@ -1,0 +1,53 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\Lp}[1]{\lVert #1\rVert_p}
+\newcommand{\bet}{\beta_{r,s}}
+\newcommand{\nus}{\nu_s}
+\newcommand{\eqlaw}{\stackrel{\mathcal D}{=}}
+\newcommand{\Rec}{\mathcal{R}}
+\newcommand{\tree}{\mathbb{T}}
+\newcommand{\near}{\mathcal{A}}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\Exp}{Exp}
+\DeclareMathOperator{\ord}{ord}
+
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}_{\parallel}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\im}{im}
+\newtheorem{corollary}[lemma]{Corollary}
+
+% AI systems used for the original manuscript
+\newcommand{\originaltools}{Astra (versions~6.2 and~6.3)}

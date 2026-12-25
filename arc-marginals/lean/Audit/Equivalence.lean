@@ -5,6 +5,8 @@ public import ArcMarginals.Realization.Theorem
 public import ArcMarginals.Realization.CubeAdmissible
 public import ArcMarginals.Applications.Counting.Cube
 public import ArcMarginals.Applications.Products.Undirected
+public import ArcMarginals.Blocks.Theorem
+public import ArcMarginals.Blocks.Direct.Main
 
 @[expose] public section
 
@@ -133,5 +135,57 @@ theorem productCriterion : ProductCriterion := by
     ext x y; rfl
   rw [e]
   exact h n hn α G h2 hb hG
+
+theorem blockTheorem_holds : BlockTheorem := by
+  intro a B D ha ha1 hB hD nn
+  obtain ⟨C₀, h⟩ := Blocks.block_theorem a B D ha ha1 hB hD
+  obtain ⟨n₀, ε, -, h⟩ := h nn
+  refine ⟨n₀, fun n hn V S _ _ _ _ row col W hW => ?_⟩
+  obtain ⟨ν, hν⟩ := h n hn V S row col W
+    { nonneg := hW.nonneg, row_sum := hW.row_sum, col_sum := hW.col_sum, support := hW.support, size := hW.size,
+      gap := hW.gap, floor := hW.floor, localNorm := hW.localNorm, diag := hW.diag, connected := hW.connected,
+      noDirect := hW.noDirect }
+  refine ⟨ν, hν.law.nonneg, hν.law.sum_one, hν.law.supp, fun x y => ?_⟩
+  rw [← hν.marginal x y, sum_filter]
+  unfold marg Realization.prob
+  exact sum_congr rfl fun σ _ => by congr
+
+private lemma isChain_iff {V : Type} [Fintype V] [DecidableEq V] (F : Finset (V × V)) (u z : V) :
+    IsChain F u z ↔ Blocks.Direct.IsChain F u z :=
+  ⟨fun h => ⟨h.start, h.stop, h.path⟩, fun h => ⟨h.start, h.stop, h.path⟩⟩
+
+private lemma imposable_iff {V S : Type} [Fintype V] [DecidableEq V] (row col : V → S) (F : Finset (V × V)) :
+    Imposable row col F ↔ Blocks.Direct.Imposable row col F := by
+  have e : contractedGraph row col F = Blocks.Direct.contractedGraph row col F := by
+    unfold contractedGraph Blocks.Direct.contractedGraph
+    simp only [isChain_iff]
+  exact ⟨fun h => ⟨h.direct, h.matching, h.acyclic, e ▸ h.connected⟩,
+    fun h => ⟨h.direct, h.matching, h.acyclic, e.symm ▸ h.connected⟩⟩
+
+theorem directTheorem_holds : DirectTheorem := by
+  intro a a' B D ha ha1 ha' haa hB hD nn
+  obtain ⟨n₀, ε, -, h⟩ := Blocks.Direct.direct_theorem a a' B D ha ha1 ha' haa hB hD nn
+  refine ⟨n₀, fun n hn V S _ _ _ _ row col W hW => ?_⟩
+  have h1 := (h n hn V S row col W
+    { nonneg := hW.nonneg, row_sum := hW.row_sum, col_sum := hW.col_sum, support := hW.support, size := hW.size,
+      gap := hW.gap, floor := hW.floor, localNorm := hW.localNorm, diag := hW.diag, nonempty := hW.nonempty,
+      passages := hW.passages }).1
+  have hc : DirectCondition row col W ↔ Blocks.Direct.DirectCondition row col W := by
+    unfold DirectCondition Blocks.Direct.DirectCondition
+    simp only [imposable_iff]
+  have hr : (∃ ν : Equiv.Perm V → ℝ, IsRealization W ν) ↔ Blocks.Direct.Realizable W := by
+    constructor
+    · rintro ⟨ν, h0, hs, hsupp, hm⟩
+      refine ⟨ν, ⟨h0, hs, hsupp⟩, fun x y => ?_⟩
+      rw [← hm x y, sum_filter]
+      unfold marg Realization.prob
+      exact sum_congr rfl fun σ _ => by congr
+    · rintro ⟨ν, hlaw, hm⟩
+      refine ⟨ν, hlaw.nonneg, hlaw.sum_one, hlaw.supp, fun x y => ?_⟩
+      rw [← hm x y, sum_filter]
+      unfold marg Realization.prob
+      exact sum_congr rfl fun σ _ => by congr
+  rw [hr, hc]
+  exact h1
 
 end Statement

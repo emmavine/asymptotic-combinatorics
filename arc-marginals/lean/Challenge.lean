@@ -16,7 +16,7 @@ least `n ^ (-D)`; at most `n ^ D` cyclic classes of equal size, each block havin
 (written as a Poincaré inequality); and operator norm at most `n ^ (-a)` for every submatrix with at most `n ^ C` rows and
 columns, once `n ≥ nn C`. The number `n` is a parameter of these hypotheses, not the number of points.
 
-Six statements are proved, without any further hypothesis:
+Eight statements are proved, without any further hypothesis:
 
 * `theorem_holds`: the realization theorem, with exact arc marginals;
 * `countingTheorem`: the support of an admissible `W` on `N` points contains at least `exp (-∑ W log W - N - o(N))`
@@ -25,9 +25,13 @@ Six statements are proved, without any further hypothesis:
   oriented edge with probability exactly `1 / n`;
 * `cubeLowerBound`: `Q_n` has at least `((1 - ε) n / e) ^ (2 ^ n)` Hamiltonian cycles for large `n`;
 * `productCriterion`: which Cartesian products of many connected graphs of bounded order are Hamiltonian;
-* `directedProductCriterion`: the same for strongly connected digraphs, in terms of the periods of the factors.
+* `directedProductCriterion`: the same for strongly connected digraphs, in terms of the periods of the factors;
+* `blockTheorem_holds`: exact arc marginals for matrices made of any number of blocks, without direct arcs
+  (`BlockSystem`);
+* `directTheorem_holds`: with direct arcs and few passage vertices in each block, exact arc marginals exist if and
+  only if the direct arcs are the marginals of a random imposable set (`DirectSystem`, `DirectCondition`).
 
-All six are asymptotic: no explicit value of the thresholds is given, and nothing is said below them.
+All seven are asymptotic: no explicit value of the thresholds is given, and nothing is said below them.
 -/
 
 @[expose] public section
@@ -167,6 +171,112 @@ def DirectedProductCriterion : Prop :=
           (univ.filter fun x : ∀ i, α i =>
             ∑ i, ZMod.castHom (Finset.gcd_dvd (mem_univ i)) (ZMod (univ.gcd p)) (h i (x i)) = k').card)
 
+/-! ## Block matrices without direct arcs -/
+
+/-- The hypotheses for a matrix with several blocks. The out-arcs of `x` belong to the block `row x`, its in-arcs
+to the block `col x`, so that `W x y ≠ 0` forces `row x = col y`. The rows of the block `s` are the `x` with
+`row x = s`, its columns the `y` with `col y = s`. A vertex with `row x ≠ col x` goes from one block to another;
+a *direct arc* joins two such vertices. There is no bound on the number of blocks or of such vertices. -/
+structure BlockSystem {S : Type} [DecidableEq S] (a B D : ℝ) (nn : ℕ → ℕ) (n : ℕ) (row col : V → S)
+    (W : V → V → ℝ) : Prop where
+  /-- doubly stochastic, zero diagonal -/
+  nonneg : ∀ x y, 0 ≤ W x y
+  row_sum : ∀ x, ∑ y, W x y = 1
+  col_sum : ∀ y, ∑ x, W x y = 1
+  diag : ∀ x, W x x = 0
+  support : ∀ x y, W x y ≠ 0 → row x = col y
+  /-- at most `exp (n ^ D)` rows in each block -/
+  size : ∀ s, Real.log (univ.filter fun x => row x = s).card ≤ (n : ℝ) ^ D
+  /-- nonzero entries are at least `n ^ (-D)` -/
+  floor : ∀ x y, W x y ≠ 0 → (n : ℝ) ^ (-D) ≤ W x y
+  /-- each block has spectral gap `≥ n ^ (-B)` -/
+  gap : ∀ (s : S) (f g : V → ℝ), ∃ m : ℝ,
+    (n : ℝ) ^ (-B) * (∑ x ∈ univ.filter (fun x => row x = s), (f x - m) ^ 2 +
+        ∑ y ∈ univ.filter (fun y => col y = s), (g y - m) ^ 2) ≤
+      ∑ x ∈ univ.filter (fun x => row x = s), ∑ y ∈ univ.filter (fun y => col y = s), W x y * (f x - g y) ^ 2
+  /-- in each block, every submatrix on `≤ n ^ C` rows and columns has operator norm `≤ n ^ (-a)`, once
+  `n ≥ nn C` -/
+  localNorm : ∀ (s : S) (C : ℕ), nn C ≤ n → ∀ P Q : Finset V, (∀ x ∈ P, row x = s) → (∀ y ∈ Q, col y = s) →
+    (P.card : ℝ) ≤ (n : ℝ) ^ C → (Q.card : ℝ) ≤ (n : ℝ) ^ C → ∀ f g : V → ℝ,
+      (∑ x ∈ P, ∑ y ∈ Q, W x y * f x * g y) ^ 2 ≤
+        ((n : ℝ) ^ (-a)) ^ 2 * (∑ x ∈ P, f x ^ 2) * ∑ y ∈ Q, g y ^ 2
+  /-- the blocks, joined when a vertex goes from one to the other, form a connected graph -/
+  connected : (SimpleGraph.fromRel fun u v : S => ∃ y, col y = u ∧ row y = v).Preconnected
+  /-- no direct arc -/
+  noDirect : ∀ x y, col x ≠ row x → row y ≠ col y → W x y = 0
+
+/-- A block matrix without direct arcs, at a large enough rank, is the matrix of arc marginals of a random
+Hamiltonian circuit of its support. -/
+def BlockTheorem : Prop :=
+  ∀ a B D : ℝ, 0 < a → a < 1 → 1 ≤ B → 1 ≤ D → ∀ nn : ℕ → ℕ, ∃ n₀ : ℕ, ∀ n ≥ n₀,
+    ∀ (V S : Type) [Fintype V] [DecidableEq V] [Fintype S] [DecidableEq S] (row col : V → S) (W : V → V → ℝ),
+      BlockSystem a B D nn n row col W → ∃ ν : Equiv.Perm V → ℝ, IsRealization W ν
+
+/-! ## Block matrices with direct arcs: a criterion -/
+
+/-- The hypotheses: those of `BlockSystem` on each block, no connectivity and direct arcs allowed; every block is
+non-empty and has at most `n ^ a'` vertices entering it from another block. -/
+structure DirectSystem {S : Type} [DecidableEq S] (a a' B D : ℝ) (nn : ℕ → ℕ) (n : ℕ) (row col : V → S)
+    (W : V → V → ℝ) : Prop where
+  /-- doubly stochastic, zero diagonal -/
+  nonneg : ∀ x y, 0 ≤ W x y
+  row_sum : ∀ x, ∑ y, W x y = 1
+  col_sum : ∀ y, ∑ x, W x y = 1
+  diag : ∀ x, W x x = 0
+  support : ∀ x y, W x y ≠ 0 → row x = col y
+  /-- at most `exp (n ^ D)` rows in each block -/
+  size : ∀ s, Real.log (univ.filter fun x => row x = s).card ≤ (n : ℝ) ^ D
+  /-- nonzero entries are at least `n ^ (-D)` -/
+  floor : ∀ x y, W x y ≠ 0 → (n : ℝ) ^ (-D) ≤ W x y
+  /-- each block has spectral gap `≥ n ^ (-B)` -/
+  gap : ∀ (s : S) (f g : V → ℝ), ∃ m : ℝ,
+    (n : ℝ) ^ (-B) * (∑ x ∈ univ.filter (fun x => row x = s), (f x - m) ^ 2 +
+        ∑ y ∈ univ.filter (fun y => col y = s), (g y - m) ^ 2) ≤
+      ∑ x ∈ univ.filter (fun x => row x = s), ∑ y ∈ univ.filter (fun y => col y = s), W x y * (f x - g y) ^ 2
+  /-- in each block, every submatrix on `≤ n ^ C` rows and columns has operator norm `≤ n ^ (-a)`, once
+  `n ≥ nn C` -/
+  localNorm : ∀ (s : S) (C : ℕ), nn C ≤ n → ∀ P Q : Finset V, (∀ x ∈ P, row x = s) → (∀ y ∈ Q, col y = s) →
+    (P.card : ℝ) ≤ (n : ℝ) ^ C → (Q.card : ℝ) ≤ (n : ℝ) ^ C → ∀ f g : V → ℝ,
+      (∑ x ∈ P, ∑ y ∈ Q, W x y * f x * g y) ^ 2 ≤
+        ((n : ℝ) ^ (-a)) ^ 2 * (∑ x ∈ P, f x ^ 2) * ∑ y ∈ Q, g y ^ 2
+  /-- no empty block -/
+  nonempty : ∀ s, ∃ x, row x = s
+  /-- at most `n ^ a'` passage vertices entering each block -/
+  passages : ∀ s, ((univ.filter fun x => row x = s ∧ col x ≠ row x).card : ℝ) ≤ (n : ℝ) ^ a'
+
+/-- `x → y` is an arc of `F`. -/
+def Arc (F : Finset (V × V)) (x y : V) : Prop := (x, y) ∈ F
+
+/-- A maximal chain of `F`, from `u` to `z`; a vertex met by no arc of `F` is a chain by itself. -/
+structure IsChain (F : Finset (V × V)) (u z : V) : Prop where
+  start : ∀ w, ¬ Arc F w u
+  stop : ∀ w, ¬ Arc F z w
+  path : Relation.ReflTransGen (Arc F) u z
+
+/-- The graph on the blocks after contraction: a chain from `u` to `z` joins `col u` and `row z`. -/
+def contractedGraph {S : Type} (row col : V → S) (F : Finset (V × V)) : SimpleGraph S :=
+  SimpleGraph.fromRel fun s t => ∃ u z, IsChain F u z ∧ col u = s ∧ row z = t
+
+/-- The sets of direct arcs which a Hamiltonian circuit can use exactly. -/
+structure Imposable {S : Type} (row col : V → S) (F : Finset (V × V)) : Prop where
+  direct : ∀ x y, Arc F x y → col x ≠ row x ∧ row y ≠ col y ∧ row x = col y
+  matching : ∀ p ∈ F, ∀ q ∈ F, (p.1 = q.1 ↔ p.2 = q.2)
+  acyclic : ∀ x, ¬ Relation.TransGen (Arc F) x x
+  connected : (contractedGraph row col F).Preconnected
+
+/-- There is a random imposable set which contains each direct arc with probability its weight. -/
+def DirectCondition {S : Type} (row col : V → S) (W : V → V → ℝ) : Prop :=
+  ∃ ν : Finset (V × V) → ℝ, (∀ F, 0 ≤ ν F) ∧ ∑ F, ν F = 1 ∧ (∀ F, ν F ≠ 0 → Imposable row col F) ∧
+    ∀ x y, col x ≠ row x → row y ≠ col y → ∑ F ∈ univ.filter (fun F => (x, y) ∈ F), ν F = W x y
+
+/-- With few passage vertices per block, a block matrix at a large enough rank is the matrix of arc marginals of a
+random Hamiltonian circuit of its support if and only if the condition on direct arcs holds. -/
+def DirectTheorem : Prop :=
+  ∀ a a' B D : ℝ, 0 < a → a < 1 → 0 ≤ a' → a' < a → 1 ≤ B → 1 ≤ D → ∀ nn : ℕ → ℕ, ∃ n₀ : ℕ, ∀ n ≥ n₀,
+    ∀ (V S : Type) [Fintype V] [DecidableEq V] [Fintype S] [DecidableEq S] (row col : V → S) (W : V → V → ℝ),
+      DirectSystem a a' B D nn n row col W →
+        ((∃ ν : Equiv.Perm V → ℝ, IsRealization W ν) ↔ DirectCondition row col W)
+
 /-! ## The statements to be proved -/
 
 /-- Realization theorem: an admissible doubly stochastic matrix, at a large enough rank, is the matrix of arc marginals
@@ -194,6 +304,14 @@ theorem productCriterion : ProductCriterion := by
 
 /-- Hamiltonicity of Cartesian products of many strongly connected digraphs of bounded order. -/
 theorem directedProductCriterion : DirectedProductCriterion := by
+  sorry
+
+/-- Block matrices without direct arcs: any number of blocks, exact arc marginals. -/
+theorem blockTheorem_holds : BlockTheorem := by
+  sorry
+
+/-- Block matrices with direct arcs: the criterion for exact arc marginals. -/
+theorem directTheorem_holds : DirectTheorem := by
   sorry
 
 end Statement
