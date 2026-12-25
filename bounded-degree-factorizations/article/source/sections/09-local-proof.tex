@@ -9,7 +9,7 @@ We use the integral representation of \S\ref{ssec:loc-integral}, the pattern bou
 
 \subsection{Setting and the main estimate}\label{ss:lp-setting}
 
-\emph{Ranges and constants.} Throughout this section $1\le a\le\Delta$, $N\ge N_0$, $b\le j\le D$, and $Nj$ and $Na$ are even. For $N\ge N_0(\Delta)$ this implies $j\ge\max(4\Delta,N^{1/201})$, so that Sections~\ref{sec:local-setup}--\ref{sec:coefficients} apply, and $j\ge j_0$ for any threshold $j_0=j_0(\Delta)$ fixed in advance; we use this without further mention. We assume $\Delta\ge2$. This is no loss of generality: for $\Delta=1$ the hypotheses of Theorem~\ref{thm:local} imply those for $\Delta=2$, and the convention makes sure that the demand $a=2$, which is used in Section~\ref{sec:small}, is always covered; the arguments below do not use $\Delta\ge2$ otherwise. The constants $C,C',\dots$, $\kappa_0,\kappa_1,\dots>0$ and the thresholds $N_0,j_0$ depend only on $\Delta$ and on the constants fixed in Section~\ref{sec:local-setup}; the value of $C$ may change from line to line.
+\emph{Ranges and constants.} Throughout this section $1\le a\le\Delta$, $N\ge N_0$, $b\le j\le D$, and $Nj$ and $Na$ are even. For $N\ge N_0(\Delta)$ this implies $j\ge\max(4\Delta,N^{1/201})$, so that Sections~\ref{sec:local-setup}--\ref{sec:coefficients} apply, and $j\ge j_0$ for any threshold $j_0=j_0(\Delta)$ fixed in advance; we use this without further mention. We assume $\Delta\ge2$. This is no loss of generality: for $\Delta=1$ the hypotheses of Theorem~\ref{thm:local} imply those for $\Delta=2$, and the convention makes sure that the demand $a=2$, which is used in Section~\ref{sec:small}, is always covered; the arguments below do not use $\Delta\ge2$ otherwise. The constants $C,C',\dots$, $\kappa_0,\kappa_2,\kappa_3>0$ and the thresholds $N_0,j_0$ depend only on $\Delta$ and on the constants fixed in Section~\ref{sec:local-setup}; the value of $C$ may change from line to line.
 
 The notation $p=a/j\le\frac14$, $q=1-p$, $\sigma=\sqrt{aq}$, $\xi$, $\theta_0$, $\Lm$, $\psi$, $\Lm_x$ is that of \S\ref{ssec:loc-integral}; recall that $|\xi|\le4\sqrt a$ on the unit circle, $\theta_0\ge c_1(\Delta)$ and $\|\Lm\|\le C$ (Lemma~\ref{st:XIV.3}). As there, $\Lm$ and the measures $\Lm_v$ below are complex measures on the unit circle, given by their densities with respect to $\dif\phi$; we integrate against them functions of the variables $z_v$, and write $\xi_v=\xi(z_v)$. The constant $c_0=c_0(\Delta)$ of Lemma~\ref{st:XIV.3}, as decreased in Section~\ref{sec:coefficients}, is also the half-width of the interval which defines $I_0$ there. We decrease it once more, depending only on $\Delta$, so that $c_0\le\frac12$ and $c_0$ is small enough for Lemma~\ref{st:XVII.1}(b) below; by the convention on $c_0$ stated after Lemma~\ref{st:XIV.3}, the statements of Sections~\ref{sec:local-setup}--\ref{sec:coefficients} involving $c_0$ hold for this smaller value.
 
@@ -113,7 +113,7 @@ The three displays give \eqref{eq:lp-central}. Integrating it, and using Proposi
 
 Away from $x=0$ we use the cancellation at each site. Fix a constant $\bar x=\bar x(\Delta)\ge2\sqrt\Delta+1$, chosen in the proof of Proposition~\ref{st:XVII} below, and put
 \[
- \Xfar=\big\{x\in\R:\ c_0\le|x|\le\bar x,\ |x+2\sqrt a|\ge c_0\big\},\qquad Q_{v,x}=\e^{-x^2/2+x\xi}\,\Lm_v\quad(x\in\R),
+ \Xfar=\big\{x\in\R:\ c_0/2\le|x|\le\bar x,\ |x+2\sqrt a|\ge c_0/2\big\},\qquad Q_{v,x}=\e^{-x^2/2+x\xi}\,\Lm_v\quad(x\in\R),
 \]
 a complex measure on the circle. In the next three statements the constants depend on $\Delta$, $c_0$ and $\bar x$, that is, on $\Delta$ only.
 
@@ -136,54 +136,60 @@ Extracting the coefficient of $z^a$ by an integral over the unit circle, $|[z^a]
  \big|\e^{-x^2/2}\psi(x)-Q_\infty(x)\big|\le\frac Cj,\qquad Q_\infty(x)=\e^{-x^2/2-x\sqrt a}\Big(1+\frac x{\sqrt a}\Big)^a\qquad(|x|\le\bar x).
 \end{equation}
 
-\emph{The limit.} Put $w=1+x/\sqrt a$. Then $-x^2/2-x\sqrt a=-\frac a2(w^2-1)$, so $|Q_\infty(x)|=\exp\big(a[\log|w|-\frac{w^2-1}2]\big)$ (and $Q_\infty=0$ if $w=0$). For $u>0$, $\log u-\frac{u^2-1}2+\frac{(u-1)^2}2=\log u-(u-1)\le0$; with $u=|w|$ this gives $|Q_\infty(x)|\le\exp(-\frac12(\sqrt a\,||w|-1|)^2)$. Now $\sqrt a\,||w|-1|$ equals $x$ if $x\ge0$, $\min(|x|,|x+2\sqrt a|)$ if $-2\sqrt a\le x<0$, and $|x+2\sqrt a|$ if $x<-2\sqrt a$; on $\Xfar$ it is at least $c_0$. Define $\kappa_0$ by $6\kappa_0=1-\e^{-c_0^2/2}$. Then $|Q_\infty|\le1-6\kappa_0$ on $\Xfar$, and by \eqref{eq:s48}, $|\e^{-x^2/2}\psi(x)|\le1-3\kappa_0$ there, for $j\ge j_0$.
+\emph{The limit.} Put $w=1+x/\sqrt a$. Then $-x^2/2-x\sqrt a=-\frac a2(w^2-1)$, so $|Q_\infty(x)|=\exp\big(a[\log|w|-\frac{w^2-1}2]\big)$ (and $Q_\infty=0$ if $w=0$). For $u>0$, $\log u-\frac{u^2-1}2+\frac{(u-1)^2}2=\log u-(u-1)\le0$; with $u=|w|$ this gives $|Q_\infty(x)|\le\exp(-\frac12(\sqrt a\,||w|-1|)^2)$. Now $\sqrt a\,||w|-1|$ equals $x$ if $x\ge0$, $\min(|x|,|x+2\sqrt a|)$ if $-2\sqrt a\le x<0$, and $|x+2\sqrt a|$ if $x<-2\sqrt a$; on $\Xfar$ it is at least $c_0/2$. Define $\kappa_0$ by $6\kappa_0=1-\e^{-c_0^2/8}$. Then $|Q_\infty|\le1-6\kappa_0$ on $\Xfar$, and by \eqref{eq:s48}, $|\e^{-x^2/2}\psi(x)|\le1-3\kappa_0$ there, for $j\ge j_0$.
 
 \emph{Modified measures.} If $l_v=0$, Lemma~\ref{st:XVII.1}(a) gives $|Q_{v,x}[1]-\e^{-x^2/2}\psi(x)|=\e^{-x^2/2}|\Lm[(g_v-1)\e^{x\xi}]|\le C'\delta_v$, and $1-3\kappa_0+C'\delta_v\le(1-2\kappa_0)\e^{2C'\delta_v}$ because $1-2\kappa_0\ge\frac23$. If $l_v\ge1$, then $\delta_v\ge1$ and $|Q_{v,x}[1]|\le C_Q\le(1-2\kappa_0)\e^{C\delta_v}$ as soon as $\e^C\ge C_Q/(1-2\kappa_0)$.
 \end{proof}
 
 \begin{proposition}\label{st:XVII.5}
-There are $\kappa_1,\kappa_2>0$ with the following property. Let $x\in\Xfar$ and
+There is $\kappa_2>0$ with the following property. Let $x\in\Xfar$, $0\le s\le1$, and let $f$ be a measurable function on the unit circle with $|f|\le1$ and $v_0\in C$. Put $\zeta_v=\xi_v-s\chi(z_v)$, where
+\begin{equation}\label{eq:lp-chi}
+ \chi(z)=\xi(z)+\xi(-z)+2\sqrt a .
+\end{equation}
+Then, for $N\ge N_0$,
 \[
- \Psi=\sum_{v\in C}\varphi_v(z_v)+\sum_{\{u,v\}\subset C}\varphi_{uv}(z_u,z_v),
-\]
-where the $\varphi_v$ and $\varphi_{uv}$ are bounded measurable complex functions on the unit circle and on its square, the second sum running over the unordered pairs of distinct vertices of $C$, with $\|\varphi_{uv}\|_\infty\le1$ for every pair and $\sum_v\|\varphi_v\|_\infty+\sum_{\{u,v\}}\|\varphi_{uv}\|_\infty\le\kappa_1N$. Then, for $N\ge N_0$,
-\[
- \e^{-Nx^2/2}\,\Big|\bigotimes_{v\in C}\Lm_v\Big[\Pi_C\exp\Big(x\sum_{v\in C}\xi_v-\frac1{2N}\Big(\sum_{v\in C}\xi_v\Big)^2+\Psi\Big)\Big]\Big|\le\e^{-\kappa_2N}.
+ \e^{-Nx^2/2}\,\Big|\bigotimes_{v\in C}\Lm_v\Big[\Pi_C\,f(z_{v_0})\exp\Big(x\sum_{v\in C}\zeta_v-\frac1{2N}\Big(\sum_{v\in C}\zeta_v\Big)^2\Big)\Big]\Big|\le\e^{-\kappa_2N}.
 \]
 \end{proposition}
 
-For $\Psi=0$ the left-hand side is $\e^{-Nx^2/2}|\Wc_C(1,x;\Lm_v)|$.
+For $s=0$ and $f=1$ the left-hand side is $\e^{-Nx^2/2}|\Wc_C(1,x;\Lm_v)|$.
 
 \begin{proof}
-(i) Since $N=|C|+n_S$, $\e^{-Nx^2/2}\e^{x\sum_C\xi_v}=\e^{-{n_S}x^2/2}\prod_{v\in C}\e^{-x^2/2+x\xi_v}$, and $\e^{-{n_S}x^2/2}\le1$. So the left-hand side is at most $\big|\bigotimes_vQ_{v,x}[\Pi_C\e^{-(\sum_C\xi_v)^2/(2N)}\e^\Psi]\big|$.
+(i) \emph{The function $\chi$.} Putting the two fractions $\xi(\pm z)$ over the common denominator $(q+pz)(q-pz)$ gives $\chi(z)=2\sqrt a-2\sigma(q+pz^2)/(q^2-p^2z^2)$. On $|z|=1$, $\sigma=\sqrt a(1+O(p))$ and $(q+pz^2)/(q^2-p^2z^2)=1+O(p)$, so $|\chi|\le Ca^{3/2}/j$.
 
-(ii) As in the proof of Lemma~\ref{st:XIV.4}, $\Pi_C\e^{-(\sum_C\xi_v)^2/(2N)}=\e^{\xi^\T\Bm_C\xi/2}\prod_{uv\in G[C]}(1+R_{uv})$, where $1+R_{uv}=(1+y)\e^{-y}$ with $y=\xi_u\xi_v/j$. As $|y|\le16a/j$, $\|R_{uv}\|_\infty\le Ca^2/j^2$, and $\sum_{uv\in G[C]}\|R_{uv}\|_\infty\le CN/j$. Put $R_{uv}=0$ if $uv\notin G[C]$.
+(ii) Since $N=|C|+n_S$, $\e^{-Nx^2/2}\e^{x\sum_C\zeta_v}=\e^{-{n_S}x^2/2}\prod_{v\in C}\e^{-x^2/2+x\zeta_v}$, with $\e^{-{n_S}x^2/2}\le1$, and $\e^{-x^2/2+x\zeta_v}=\e^{-x^2/2+x\xi_v}\,\e^{\varphi(z_v)}$, where $\varphi=-sx\chi$ satisfies $|\varphi|\le C/j$. Moreover $\sum_{uv\in G[C]}\zeta_u\zeta_v/j-(\sum_C\zeta_v)^2/(2N)=\zeta^\T\Bm_C\zeta/2$. Hence the left-hand side is at most
+\[
+ \Big|\bigotimes_{v\in C}Q_{v,x}\Big[f(z_{v_0})\,\e^{\zeta^\T\Bm_C\zeta/2}\prod_{e\in E(G[C])}(1+\gamma_e)\,\e^{\sum_v\varphi(z_v)}\Big]\Big|,
+ \qquad 1+\gamma_{uv}=\Big(1+\frac{\xi_u\xi_v}j\Big)\e^{-\zeta_u\zeta_v/j}.
+\]
+As $\zeta_u\zeta_v=\xi_u\xi_v+O(a^2/j)$ and $(1+y)\e^{-y}=1+O(y^2)$ for bounded $y$, we have $\|\gamma_e\|_\infty\le C/j^2$. There are factors $\gamma_e$ only on the edges of $G[C]$, so $\sum_e\|\gamma_e\|_\infty\le CN/j$.
 
 (iii) \emph{Gaussian representation.} Put $\varkappa=j^{-\rho}$, so that $\|\Bm_C\|_\op\le\varkappa$ by \eqref{eq:lp-cleaning}. Let $\eta'$, $\eta''$ be independent centred real Gaussian vectors on $\R^C$ with covariance matrices $(2\varkappa I+\Bm_C)/2$ and $(2\varkappa I-\Bm_C)/2$; these are positive semidefinite, with norms at most $\frac32\varkappa$. Put $\eta=\eta'+i\eta''$. By Lemma~\ref{st:XX.5}(a) and independence, for every $\zeta\in\C^C$,
 \[
  \E\,\e^{\eta^\T\zeta}=\e^{\zeta^\T(2\varkappa I+\Bm_C)\zeta/4}\,\e^{-\zeta^\T(2\varkappa I-\Bm_C)\zeta/4}=\e^{\zeta^\T\Bm_C\zeta/2}.
 \]
-We apply this with $\zeta=(\xi_v)_{v\in C}$ inside the product measure; the exchange of $\E$ and $\bigotimes_vQ_{v,x}$ is allowed (Lemma~\ref{st:XX.10}), the integrand being bounded by a constant times $\e^{4\sqrt a\sum_v|\eta_v|}$.
+We apply this inside the product measure; the exchange of $\E$ and $\bigotimes_vQ_{v,x}$ is allowed (Lemma~\ref{st:XX.10}), the integrand being bounded by a constant times $\e^{5\sqrt a\sum_v|\eta_v|}$.
 
-(iv) \emph{Expansion.} For every unordered pair $e=\{u,v\}$ of distinct vertices of $C$ write $(1+R_{uv})\e^{\varphi_{uv}}=1+\gamma_e$. Since $|\e^y-1|\le(\e-1)|y|$ for $|y|\le1$ and $\|R_{uv}\|_\infty$ is small, $\|\gamma_e\|_\infty\le\e(\|R_{uv}\|_\infty+\|\varphi_{uv}\|_\infty)$. Expand $\prod_e(1+\gamma_e)=\sum_{E'}\prod_{e\in E'}\gamma_e$, over the sets $E'$ of pairs, and fix $\eta$ and $E'$. Put $u_v=4\sqrt a|\eta_v|+\|\varphi_v\|_\infty$, so that $|\e^{\eta_v\xi_v+\varphi_v}|\le\e^{u_v}$. A site $v\notin V(E')$ contributes exactly $Q_{v,x}[\e^{\eta_v\xi+\varphi_v}]$, and by Lemma~\ref{st:XVII.4}
+(iv) \emph{Expansion.} Expand $\prod_e(1+\gamma_e)=\sum_{E'}\prod_{e\in E'}\gamma_e$ over the sets $E'$ of edges of $G[C]$, and fix $\eta$ and $E'$. By (i), $|\zeta_v|\le5\sqrt a$ for $j\ge j_0$. Put $u_v=5\sqrt a|\eta_v|+\|\varphi\|_\infty$, so that $|\e^{\eta_v\zeta_v+\varphi(z_v)}|\le\e^{u_v}$. A site $v\ne v_0$ which is not an end of an edge of $E'$ contributes exactly $Q_{v,x}[\e^{\eta_v\zeta_v+\varphi(z_v)}]$, and by Lemma~\ref{st:XVII.4}
 \[
- \big|Q_{v,x}[\e^{\eta_v\xi+\varphi_v}]\big|\le|Q_{v,x}[1]|+C_Q(\e^{u_v}-1)\le\e^{C\delta_v}\big(1-2\kappa_0+C_Qu_v\e^{u_v}\big)\le(1-\kappa_0)\,\e^{C\delta_v+C''u_v},
+ \big|Q_{v,x}[\e^{\eta_v\zeta_v+\varphi}]\big|\le|Q_{v,x}[1]|+C_Q(\e^{u_v}-1)\le\e^{C\delta_v}\big(1-2\kappa_0+C_Qu_v\e^{u_v}\big)\le(1-\kappa_0)\,\e^{C\delta_v+C''u_v},
 \]
-where the last inequality holds for $C''\ge\max(\e C_Q/(1-\kappa_0),4C_Q+2)$. Indeed, if $C''u_v\le1$, then $C_Qu_v\e^{u_v}\le\e C_Qu_v\le(1-\kappa_0)C''u_v$, and $(1-\kappa_0)\e^{C''u_v}\ge1-\kappa_0+(1-\kappa_0)C''u_v$. If $y=C''u_v\ge1$, then $C_Qu_v\e^{u_v}\le\frac y4\e^{y/2}\le\frac1{2\e}\e^y$ (as $y\e^{-y/2}\le2/\e$), so that $1-2\kappa_0+C_Qu_v\e^{u_v}\le1+\frac1{2\e}\e^y\le\frac3{2\e}\e^y\le\frac56\e^y\le(1-\kappa_0)\e^y$. The sites of $V(E')$ are bounded with the total variation: each contributes at most $C_Q\e^{u_v}\le\frac{C_Q}{1-\kappa_0}(1-\kappa_0)\e^{C\delta_v+C''u_v}$, together with the factor $\prod_{e\in E'}\|\gamma_e\|_\infty$. Since $|V(E')|\le2|E'|$, summing over $E'$ gives, with $C_2=(C_Q/(1-\kappa_0))^2$,
+where the last inequality holds for $C''\ge\max(\e C_Q/(1-\kappa_0),4C_Q+2)$. Indeed, if $C''u_v\le1$, then $C_Qu_v\e^{u_v}\le\e C_Qu_v\le(1-\kappa_0)C''u_v$, and $(1-\kappa_0)\e^{C''u_v}\ge1-\kappa_0+(1-\kappa_0)C''u_v$. If $y=C''u_v\ge1$, then $C_Qu_v\e^{u_v}\le\frac y4\e^{y/2}\le\frac1{2\e}\e^y$ (as $y\e^{-y/2}\le2/\e$), so that $1-2\kappa_0+C_Qu_v\e^{u_v}\le1+\frac1{2\e}\e^y\le\frac3{2\e}\e^y\le\frac56\e^y\le(1-\kappa_0)\e^y$. The other sites, namely $v_0$ and the ends of the edges of $E'$, at most $2|E'|+1$ in all, are bounded with the total variation: each contributes at most $C_Q\e^{u_v}\le\frac{C_Q}{1-\kappa_0}(1-\kappa_0)\e^{C\delta_v+C''u_v}$, and we have the factor $\prod_{e\in E'}\|\gamma_e\|_\infty$. Summing over $E'$ gives, with $C_2=(C_Q/(1-\kappa_0))^2$,
+\begin{multline*}
+ \Big|\bigotimes_{v\in C}Q_{v,x}\Big[f(z_{v_0})\,\e^{\eta^\T\zeta}\prod_e(1+\gamma_e)\,\e^{\sum_v\varphi(z_v)}\Big]\Big|\\
+ \le C_2(1-\kappa_0)^{|C|}\exp\Big(C\sum_v\delta_v+C''\sum_vu_v\Big)\prod_e\big(1+C_2\|\gamma_e\|_\infty\big).
+\end{multline*}
+
+(v) \emph{Gaussian average.} Let $\lambda'>0$ and $\mu=\lambda'/\sqrt{3\varkappa}$. Since $\lambda'|\eta'_v|\le\frac{\lambda'^2}{2\mu}+\frac\mu2\eta_v'^2$, and, by Lemma~\ref{st:XX.5}(d) in an eigenbasis of the covariance (eigenvalues $s_k\le\frac32\varkappa$, so $\mu s_k\le\frac12$ when $\lambda'$ is bounded and $j\ge j_0$), $\E\,\e^{\mu|\eta'|^2/2}=\prod_k(1-\mu s_k)^{-1/2}\le\e^{\mu\sum_ks_k}\le\e^{3\mu N\varkappa/2}$ (using $-\frac12\log(1-y)\le y$ on $[0,\frac12]$), we get $\E\,\e^{\lambda'\sum_v|\eta'_v|}\le\e^{N\lambda'^2/(2\mu)+3\mu N\varkappa/2}=\e^{\lambda'N\sqrt{3\varkappa}}$. The same holds for $\eta''$; by independence and $|\eta_v|\le|\eta'_v|+|\eta''_v|$, with $\lambda'=5C''\sqrt a$,
 \[
- \Big|\bigotimes_{v\in C}Q_{v,x}\Big[\e^{\eta^\T\xi}\prod_e(1+\gamma_e)\,\e^{\sum_v\varphi_v}\Big]\Big|\le(1-\kappa_0)^{|C|}\exp\Big(C\sum_v\delta_v+C''\sum_vu_v\Big)\prod_e\big(1+C_2\|\gamma_e\|_\infty\big).
+ \E\exp\Big(5C''\sqrt a\sum_{v\in C}|\eta_v|\Big)\le\e^{CNj^{-\rho/2}} .
 \]
 
-(v) \emph{Gaussian average.} Let $\lambda'>0$ and $\mu=\lambda'/\sqrt{3\varkappa}$. Since $\lambda'|\eta'_v|\le\frac{\lambda'^2}{2\mu}+\frac\mu2\eta_v'^2$, and, by Lemma~\ref{st:XX.5}(d) in an eigenbasis of the covariance (eigenvalues $s_k\le\frac32\varkappa$, so $\mu s_k\le\frac12$ when $\lambda'$ is bounded and $j\ge j_0$), $\E\,\e^{\mu|\eta'|^2/2}=\prod_k(1-\mu s_k)^{-1/2}\le\e^{\mu\sum_ks_k}\le\e^{3\mu N\varkappa/2}$ (using $-\frac12\log(1-y)\le y$ on $[0,\frac12]$), we get $\E\,\e^{\lambda'\sum_v|\eta'_v|}\le\e^{N\lambda'^2/(2\mu)+3\mu N\varkappa/2}=\e^{\lambda'N\sqrt{3\varkappa}}$. The same holds for $\eta''$; by independence and $|\eta_v|\le|\eta'_v|+|\eta''_v|$, with $\lambda'=4C''\sqrt a$,
+(vi) \emph{Total.} By (ii)--(v), $1+C_2\|\gamma_e\|_\infty\le\e^{C_2\|\gamma_e\|_\infty}$, $\sum_v\delta_v\le2a{n_S}$, $\sum_v\|\varphi\|_\infty\le CN/j$ and $N-n_S\le|C|$, the left-hand side is at most
 \[
- \E\exp\Big(4C''\sqrt a\sum_{v\in C}|\eta_v|\Big)\le\e^{CNj^{-\rho/2}} .
+ C_2(1-\kappa_0)^{N-n_S}\exp\Big(Ca{n_S}+\frac{CN}j+CNj^{-\rho/2}\Big).
 \]
-
-(vi) \emph{Total.} By (i)--(v), $1+C_2\|\gamma_e\|_\infty\le\e^{C_2\|\gamma_e\|_\infty}$, $\sum_v\delta_v\le2a{n_S}$ and $|C|\ge N-n_S$, the left-hand side is at most
-\[
- (1-\kappa_0)^{N-n_S}\exp\Big(2Ca{n_S}+C''\kappa_1N+C_2\e\Big(\frac{CN}j+\kappa_1N\Big)+CNj^{-\rho/2}\Big).
-\]
-Choose $\kappa_1$ with $(C''+3C_2)\kappa_1\le\kappa_0/8$. As $n_S<Nj^{-60\rho}$, $j\ge b$ and $(1-\kappa_0)^{N-n_S}\le\e^{-\kappa_0(N-n_S)}$, this is at most $\e^{-\kappa_0N/4}$ for $N\ge N_0$; take $\kappa_2=\kappa_0/4$.
+As $n_S<Nj^{-60\rho}$, $j\ge b$ and $(1-\kappa_0)^{N-n_S}\le\e^{-\kappa_0(N-n_S)}$, this is at most $\e^{-\kappa_0N/2}$ for $N\ge N_0$; take $\kappa_2=\kappa_0/2$.
 \end{proof}
 
 \begin{proposition}\label{st:XVII.6}
@@ -198,37 +204,25 @@ Let $I_c=[-c_0,c_0]$ and $I_-=[-2\sqrt a-c_0,-2\sqrt a+c_0]$. Then, for $N\ge N_
 
 (ii) \emph{Symmetry.} The change of variables $z_v\mapsto-z_v$ for all $v$ (a rotation by $\pi$ of each circle) preserves $\prod(q+pz_uz_v)$ and $\prod\dif z_v/z_v$, and it preserves $\prod_vz_v^{-h_v}$ because $\sum_vh_v$ is even by \eqref{eq:lp-demands}. Reading (i) backwards, $J_C(I)=\bigotimes_v\Lm_v[\Pi_C\,\Gamma_I(\bar\xi^-)]$ with $\bar\xi^-(z)=\frac1N\sum_{v\in C}\xi(-z_v)$.
 
-(iii) With $x=-2\sqrt a-y$ we get $\Gamma_{I_-}(m)=\Gamma_{I_c}(-2\sqrt a-m)$, hence, by (ii), $J_C(I_-)=\bigotimes_v\Lm_v[\Pi_C\,\Gamma_{I_c}(\bar\xi+\Upsilon)]$, where
+(iii) With $x=-2\sqrt a-y$ we get $\Gamma_{I_-}(m)=\Gamma_{I_c}(-2\sqrt a-m)$, hence, by (ii), $J_C(I_-)=\bigotimes_v\Lm_v[\Pi_C\,\Gamma_{I_c}(\bar\xi+\Upsilon)]$, where, with $\chi$ as in \eqref{eq:lp-chi} and $k_S=2\sqrt a\,n_S$,
 \[
- \Upsilon=-2\sqrt a-\bar\xi^--\bar\xi=-\frac{2\sqrt a\,n_S}N-\frac1N\sum_{v\in C}\chi(z_v),\qquad \chi(z)=\xi(z)+\xi(-z)+2\sqrt a,
-\]
-and $\chi(z)=2\sqrt a-2\sigma(q+pz^2)/(q^2-p^2z^2)$,
-as one sees by putting the two fractions $\xi(\pm z)$ over the common denominator $(q+pz)(q-pz)$. On $|z|=1$, $\sigma=\sqrt a(1+O(p))$ and $(q+pz^2)/(q^2-p^2z^2)=1+O(p)$, so $|\chi|\le Ca^{3/2}/j$.
-
-(iv) \emph{Interpolation.} Let $F(s)=\bigotimes_v\Lm_v[\Pi_C\,\Gamma_{I_c}(\bar\xi+s\Upsilon)]$ for $s\in[0,1]$, so that $J_C(I_-)-J_C(I_c)=F(1)-F(0)=\int_0^1F'(s)\dif s$, the derivative being taken under the integral sign (Lemma~\ref{st:XX.10}). Since $\Gamma'_{I_c}(m)=\sqrt{N/(2\pi)}\big(\e^{-N(c_0+m)^2/2}-\e^{-N(c_0-m)^2/2}\big)$, $F'(s)$ is the sum of two terms $\pm\sqrt{N/(2\pi)}\bigotimes_v\Lm_v\big[\Pi_C\,\Upsilon\,\e^{-N(y_0-\bar\xi-s\Upsilon)^2/2}\big]$, with $y_0=-c_0$ and $y_0=c_0$; and
-\[
- \e^{-N(y_0-\bar\xi-s\Upsilon)^2/2}=\e^{-Ny_0^2/2}\exp\Big(y_0\sum_{v\in C}\xi_v-\frac1{2N}\Big(\sum_{v\in C}\xi_v\Big)^2\Big)\e^{\Psi_s},\qquad \Psi_s=Ns(y_0-\bar\xi)\Upsilon-\frac N2s^2\Upsilon^2 .
+ \Upsilon=-2\sqrt a-\bar\xi^--\bar\xi=-\frac{k_S}N-\frac1N\sum_{v\in C}\chi(z_v).
 \]
 
-(v) \emph{Structure of $\Psi_s$.} With $k_S=2\sqrt a\,n_S$, $H=\sum_{v\in C}\chi(z_v)$ and $\Theta_\xi=\sum_{v\in C}\xi_v$, we have $N\Upsilon=-(k_S+H)$ and
+(iv) \emph{Interpolation.} Let $F(s)=\bigotimes_v\Lm_v[\Pi_C\,\Gamma_{I_c}(\bar\xi+s\Upsilon)]$ for $s\in[0,1]$, so that $J_C(I_-)-J_C(I_c)=F(1)-F(0)=\int_0^1F'(s)\dif s$, the derivative being taken under the integral sign (Lemma~\ref{st:XX.10}). Since $\Gamma'_{I_c}(m)=\sqrt{N/(2\pi)}\big(\e^{-N(c_0+m)^2/2}-\e^{-N(c_0-m)^2/2}\big)$, $F'(s)$ is the sum of two terms $\pm\sqrt{N/(2\pi)}\bigotimes_v\Lm_v\big[\Pi_C\,\Upsilon\,\e^{-N(y_0-\bar\xi-s\Upsilon)^2/2}\big]$, with $y_0=-c_0$ and $y_0=c_0$. Now, with $\zeta_v=\xi_v-s\chi(z_v)$ as in Proposition~\ref{st:XVII.5},
 \[
- \Psi_s=-sy_0(k_S+H)+\frac sN\,\Theta_\xi\,(k_S+H)-\frac{s^2}{2N}(k_S+H)^2 .
+ y_0-\bar\xi-s\Upsilon=x'-\frac1N\sum_{v\in C}\zeta_v,\qquad x'=y_0+\frac{sk_S}N .
 \]
-Expanding, $\Psi_s$ is a constant of modulus at most $C(n_S+n_S^2/N)\le C{n_S}$; plus functions of one site, namely $-sy_0\chi(z_v)$, $sk_S\xi_v/N$, $s\xi_v\chi(z_v)/N$, $-s^2k_S\chi(z_v)/N$ and $-s^2\chi(z_v)^2/(2N)$, whose sup norms add up to $O(N/j+n_S)$; plus functions of two sites, $\frac sN(\xi_u\chi(z_v)+\xi_v\chi(z_u))$ and $-\frac{s^2}N\chi(z_u)\chi(z_v)$, each of sup norm at most $C/(Nj)\le1$, whose norms add up to $O(N/j)$. To handle the factor $\Upsilon$ we write, by Cauchy's formula (Lemma~\ref{st:XX.11}),
-\[
- \Upsilon\,\e^{\Psi_s}=\frac1{2\pi i}\oint_{|\varsigma|=1}\e^{\Psi_s+\varsigma\Upsilon}\,\frac{\dif\varsigma}{\varsigma^2},
-\]
-where $\varsigma\Upsilon$ is a constant of modulus at most $2\sqrt a$ plus functions of one site with norms adding up to $O(1/j)$.
-
-(vi) The points $y_0=\pm c_0$ belong to $\Xfar$, because $c_0<1\le\sqrt a$ gives $|2\sqrt a-c_0|\ge c_0$, and $\bar x\ge c_0$. For $N\ge N_0$ the sum of the norms of the non-constant parts of $\Psi_s+\varsigma\Upsilon$ is $O(N/j+Nj^{-60\rho})\le\kappa_1N$. Exchanging the $\varsigma$-integral with the product measure and applying Proposition~\ref{st:XVII.5} to $\Psi_s+\varsigma\Upsilon$ minus its constant part, we obtain $|F'(s)|\le2\sqrt N\,\e^{C{n_S}+C}\e^{-\kappa_2N}\le\e^{-\kappa_2N/2}$, because $n_S<Nj^{-60\rho}$.
+So $\e^{-N(y_0-\bar\xi-s\Upsilon)^2/2}=\e^{-Nx'^2/2}\exp\big(x'\sum_C\zeta_v-(\sum_C\zeta_v)^2/(2N)\big)$. For $N\ge N_0$ we have $0\le k_S/N\le2\sqrt a\,j^{-60\rho}\le c_0/2$, hence $x'\in\Xfar$, since $c_0\le\frac12$ and $a\ge1$. Finally $\Upsilon$ is the sum of the constant $-k_S/N$ and of the $|C|\le N$ functions of one site $-\chi(z_{v_0})/N$, where $|\chi|\le Ca^{3/2}/j\le1$. Applying Proposition~\ref{st:XVII.5} at the point $x'$, with $f=1$ for the constant and $f=\chi$ for the term of $v_0$, we get $|F'(s)|\le2\sqrt N\,(2\sqrt a\,n_S/N+1)\,\e^{-\kappa_2N}\le\e^{-\kappa_2N/2}$ for $N\ge N_0$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{st:XVII}]
-Since $\|\Lm_v\|\le C$, $|\xi|\le4\sqrt a$, $|(\sum_C\xi_v)^2/(2N)|\le8aN$ and $|\Pi_C|\le(1+16a/j)^{Nj/2}\le\e^{8aN}$, we have $|\Wc_C(1,x;\Lm_v)|\le\e^{N(C_T+4\sqrt a|x|)}$ for all real $x$, with $C_T=C_T(\Delta)$. Choose $\bar x\ge2\sqrt\Delta+1$ such that $x^2/4\ge C_T+4\sqrt\Delta|x|$ for $|x|\ge\bar x$. Then
+Since $\|\Lm_v\|\le C$, $|\xi|\le4\sqrt a$, $|(\sum_C\xi_v)^2/(2N)|\le8aN$ and $|\Pi_C|\le(1+16a/j)^{Nj/2}\le\e^{8aN}$, we have $|\Wc_C(1,x;\Lm_v)|\le\e^{N(C_T+4\sqrt a|x|)}$ for all real $x$, with $C_T=C_T(\Delta)$. Choose $\bar x\ge2\sqrt\Delta+1$ such that $x^2/4\ge C_T+4\sqrt\Delta|x|$ for $|x|\ge\bar x$.
+Let $X_1=\{x:\ c_0\le|x|\le\bar x,\ |x+2\sqrt a|\ge c_0\}$, a subset of $\Xfar$. Then
 \[
- \R=I_c\cup I_-\cup\Xfar\cup\{|x|>\bar x\},
+ \R=I_c\cup I_-\cup X_1\cup\{|x|>\bar x\},
 \]
-the four sets overlapping only at finitely many points: $I_c\cap I_-=\varnothing$ since $2\sqrt a>2c_0$, and $I_-\subset[-\bar x,\bar x]$. By \eqref{eq:lp-JI}, $J_C(l)$ is the sum of the four integrals $J_C(\cdot)$ over these sets. On $\Xfar$, Proposition~\ref{st:XVII.5} with $\Psi=0$ gives $|J_C(\Xfar)|\le2\bar x\sqrt N\e^{-\kappa_2N}$. On the tails, the integrand is at most $\sqrt{N/(2\pi)}\,\e^{-Nx^2/4}$, so $|J_C(\{|x|>\bar x\})|\le\e^{-N\bar x^2/8}$ for $N\ge N_0$. With Proposition~\ref{st:XVII.6},
+the four sets overlapping only at finitely many points: $I_c\cap I_-=\varnothing$ since $2\sqrt a>2c_0$, and $I_-\subset[-\bar x,\bar x]$. By \eqref{eq:lp-JI}, $J_C(l)$ is the sum of the four integrals $J_C(\cdot)$ over these sets. On $X_1$, Proposition~\ref{st:XVII.5} with $s=0$ and $f=1$ gives $|J_C(X_1)|\le2\bar x\sqrt N\e^{-\kappa_2N}$. On the tails, the integrand is at most $\sqrt{N/(2\pi)}\,\e^{-Nx^2/4}$, so $|J_C(\{|x|>\bar x\})|\le\e^{-N\bar x^2/8}$ for $N\ge N_0$. With Proposition~\ref{st:XVII.6},
 \[
  J_C(l)=2Z_0+E_0,\qquad |E_0|\le\e^{-\kappa_3N},
 \]

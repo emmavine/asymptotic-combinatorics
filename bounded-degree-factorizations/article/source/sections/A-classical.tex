@@ -1,6 +1,6 @@
 \section{Classical facts}\label{sec:classical}
 
-We state the classical facts used in the proof in the exact form in which they are used. Textbook facts are stated without proof: the inequalities of Hoeffding and Bernstein (Lemmas~\ref{st:XX.1} and~\ref{st:XX.2}), nets of the sphere (Lemma~\ref{st:XX.3}), the number of trees with given degrees (Lemma~\ref{st:XX.6}), the maximal coupling (Lemma~\ref{st:XX.7}), the elementary identities of entropy (Lemma~\ref{st:XX.9}), and Lemmas~\ref{st:XX.10}--\ref{st:XX.12} (the foundations of Lebesgue integration, Cauchy's integral formula and Stirling's formula). The other facts are given with a short proof, because they are used in a form which is less standard; the consequences of Cauchy's formula listed in Lemma~\ref{st:XX.11} are derived from it as indicated. Stirling's formula is used only in the introduction; the asymptotic formula for double factorials used in Sections~\ref{sec:small} and~\ref{sec:blocks} is proved in Lemma~\ref{lem:cl-dfact} without it.
+We state the classical facts used in the proof in the exact form in which they are used. Textbook facts are stated without proof: the inequalities of Hoeffding and Bernstein (Lemmas~\ref{st:XX.1} and~\ref{st:XX.2}), nets of the sphere (Lemma~\ref{st:XX.3}), the maximal coupling (Lemma~\ref{st:XX.7}), the elementary identities of entropy (Lemma~\ref{st:XX.9}), and Lemmas~\ref{st:XX.10}--\ref{st:XX.12} (the foundations of Lebesgue integration, Cauchy's integral formula and Stirling's formula). The other facts are given with a short proof, because they are used in a form which is less standard; the consequences of Cauchy's formula listed in Lemma~\ref{st:XX.11} are derived from it as indicated. Stirling's formula is used only in the introduction; the asymptotic formula for double factorials used in Sections~\ref{sec:small} and~\ref{sec:blocks} is proved in Lemma~\ref{lem:cl-dfact} without it.
 
 \begin{lemma}[Hoeffding's inequality]\label{st:XX.1}
 Let $X_1,\dots,X_n$ be independent real random variables with $X_i\in[a_i,a_i+c_i]$ almost surely, and $S=\sum_i(X_i-\E X_i)$. Then for $t\ge0$,
@@ -64,13 +64,6 @@ the sum running over the perfect matchings $\pi$ of $H$ (it is $0$ if $|H|$ is o
 
 Lemma~\ref{st:XX.5} is used in Sections~\ref{sec:blocks}, \ref{sec:zerofree} and~\ref{sec:local-proof}.
 
-\begin{lemma}[trees with given degrees]\label{st:XX.6}
-For $v\ge2$ and integers $d_1,\dots,d_v\ge1$ with $\sum_id_i=2v-2$, the number of trees on $[v]$ in which the vertex $i$ has degree $d_i$ for every $i$ is $\frac{(v-2)!}{\prod_i(d_i-1)!}$.
-\end{lemma}
-
-
-Lemma~\ref{st:XX.6} is used in Section~\ref{sec:zerofree}.
-
 \begin{lemma}[maximal coupling]\label{st:XX.7}
 For two probability laws $P,Q$ on a finite set $\Omega$ there is a pair $(X,Y)$ of random variables with laws $P$ and $Q$ such that $\PP(X\ne Y)=\TV(P,Q)=\frac12\sum_\omega|P(\omega)-Q(\omega)|$.
 \end{lemma}
@@ -126,7 +119,7 @@ Lemmas~\ref{st:XX.10} and~\ref{st:XX.11} are used in Sections~\ref{sec:blocks}--
 $\log m!=m\log m-m+\frac12\log(2\pi m)+\frac1{12m}+O(m^{-3})$ as $m\to\infty$.
 \end{lemma}
 
-This standard formula is used without proof, and only in the introduction, to compare Theorem~\ref{thm:main} for degree $2$ with \TF{Theorem~A}. The proof of Theorem~\ref{thm:main} uses instead the following elementary estimate, in which the value of the constant $\sqrt{2\pi}$ plays no role.
+This standard formula is used without proof, and only in the introduction, to compare Corollary~\ref{cor:bounded} for degree $2$ with \TF{Theorem~A}. The proof of Theorem~\ref{thm:main} uses instead the following elementary estimate, in which the value of the constant $\sqrt{2\pi}$ plays no role.
 
 \begin{lemma}[double factorials]\label{lem:cl-dfact}
 There are a constant $\kappa_0>0$ and numbers $\theta_m\in[0,1]$ such that, for every integer $m\ge1$,

@@ -16,7 +16,7 @@
 \keywords{Hypercube, random link model, travelling salesman problem, $2$-factor, Hamilton cycle, Gaussian concentration}
 
 \begin{abstract}
-Give the edges of the $n$-dimensional hypercube independent random costs whose distribution function behaves like $t^s$ near zero, and let $T(Q_n)$ be the least cost of a Hamilton cycle. We prove that $n^{1/s}2^{-n}T(Q_n)$ converges in $L^p$ to the constant $\beta_{2,s}$ which governs the random link travelling salesman problem on the complete graph, for every $s>0$, as soon as the costs have a finite $p$th moment. For exponential costs of mean one the limit is $\beta_{2,1}=2.0415\ldots$ The lower bound holds in every simple regular graph of large degree. For the upper bound, cheap $2$-factors are built in the layers of a subcube, their cycles are joined by switches along squares, and Gaussian concentration fixes the ends of the path covers from which the tour is finally assembled. We also give an example showing that the same limit does not hold in all connected regular graphs of large degree, even Hamiltonian ones. The results of this paper have not been formally verified.
+Give the edges of the $n$-dimensional hypercube independent random costs whose distribution function behaves like $t^s$ near zero, and let $T(Q_n)$ be the least cost of a Hamilton cycle. We prove that $n^{1/s}2^{-n}T(Q_n)$ converges in $L^p$ to the constant $\beta_{2,s}$ which governs the random link travelling salesman problem on the complete graph, for every $s>0$, as soon as the costs have a finite $p$th moment. For exponential costs of mean one the limit is $\beta_{2,1}=2.0415\ldots$ The lower bound holds in every simple regular graph of large degree. For the upper bound, cheap $2$-factors are built in the layers of a subcube, their cycles are joined by switches along squares, and Gaussian concentration fixes the ends of the path covers from which the tour is finally assembled. We also give an example showing that the same limit does not hold in all connected regular graphs of large degree, even Hamiltonian ones. The limit theorem, including the concentration bound, has been formally verified in Lean; the consequence on almost optimal tours and the example have not.
 \end{abstract}
 
 \maketitle
@@ -31,6 +31,7 @@ Give the edges of the $n$-dimensional hypercube independent random costs whose d
 \input{sections/08-fresh}
 \input{sections/09-assembly}
 \input{sections/10-regular}
+\input{sections/11-formal}
 
 \input{sections/declaration}
 

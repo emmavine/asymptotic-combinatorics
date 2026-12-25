@@ -1,37 +1,45 @@
-\section{Blocks of factors of one degree}\label{sec:blocks}
+\section{Lists of small total degree: the second moment}\label{sec:blocks}
 
-This section proves Proposition~\ref{prop:blocks}. Throughout, a block consists of $k\ge1$ colours, numbered $1,\dots,k$, of a common degree $\sigma\ge1$ with $N\sigma$ even; its total degree is $s=k\sigma$. For an $s$-regular graph $H$ on $[N]$, $T(H)$ is the number of ordered partitions of $E(H)$ into $k$ spanning $\sigma$-regular subgraphs, $T_0=c^{\,k-1}W(s)/W(\sigma)^k$ and $f=T/T_0$; for a block $E$ of colours of an admissible list this is the function $f_E$ of Section~\ref{sec:reduction}. By Corollary~\ref{st:V.4} with $a_1=\dots=a_k=\sigma$, $\E_{\mu_s}f=\sum_HT(H)/(\Nr_sT_0)=1+o(1)$ uniformly for $s\le4b$. The point is the second moment.
+This section proves Proposition~\ref{prop:blocks}. Throughout, $\mathbf a=(a_1,\dots,a_m)$ is a list of positive integers with every $Na_i$ even, of total $s=a_1+\dots+a_m$; no bound is assumed on $m$ or on the individual $a_i$, only on $s$. For an $s$-regular graph $H$ on $[N]$, $T(H)$ is the number of ordered partitions of $E(H)$ into spanning subgraphs $H_1,\dots,H_m$ with $H_i$ $a_i$-regular, $T_0=c^{\,m-1}W(s)/\prod_iW(a_i)$ and $f=T/T_0$; for a set $S$ of colours of an admissible list, with the list of their degrees, this is the function $f_S$ of Section~\ref{sec:reduction}. By Corollary~\ref{st:V.4}, $\E_{\mu_s}f=\sum_HT(H)/(\Nr_sT_0)=1+o(1)$ uniformly for $s\le N^{1/10}$. The point is the second moment.
 
-The sum $\sum_HT(H)^2$ counts pairs of ordered partitions of one graph. Such a pair can be described at each vertex by a permutation, and, if the graph is not required to be simple, these data are counted by a Gaussian integral (Proposition~\ref{st:XI.1}). The integral is evaluated by Laplace's method (Proposition~\ref{st:XI.4}); far from the maximum the integrand is controlled by an inequality of Hadamard type for the permanent (Lemma~\ref{st:XI.2}). Under the weights of the integral the permutations have a concentrated profile (Proposition~\ref{st:XI.5}), and the probability that the graph is simple is then given by Proposition~\ref{st:V.3}. The case $\sigma=1$ is treated in \OF{Section~4}.
+The sum $\sum_HT(H)^2$ counts pairs of ordered partitions of one graph. Such a pair can be described at each vertex by a permutation, and, if the graph is not required to be simple, these data are counted by a Gaussian integral (Proposition~\ref{st:XI.1}). The integral is evaluated by Laplace's method (Proposition~\ref{st:XI.4}); far from the maximum the integrand is controlled by an inequality of Hadamard type for the permanent (Lemma~\ref{st:XI.2}). Under the weights of the integral the permutations have a concentrated profile (Proposition~\ref{st:XI.5}), and the probability that the graph is simple is then given by Proposition~\ref{st:V.3}. When all the $a_i$ are equal, this is the computation of the first version of this paper, for blocks of factors of one degree; the general case is the same computation, because the map $Y$ below is still a linear isometry onto the matrices that are constant by blocks. The case $a_1=\dots=a_m=1$ is treated in \OF{Section~4}.
 
-In this section $\delta=N^{-2/5}$, $\|\cdot\|$ is the Frobenius norm of a matrix, $\langle\cdot,\cdot\rangle$ the corresponding inner product, $J_n$ the all-ones $n\times n$ matrix, and $\Sigma U$ the sum of the entries of a matrix $U$. The letter $C$ denotes absolute constants and $N\ge N_0$ with $N_0$ absolute; all estimates are uniform in $\sigma$ and $k$ in the stated ranges of $s$.
+In this section $\delta=N^{-2/5}$, $\|\cdot\|$ is the Frobenius norm of a matrix, $\langle\cdot,\cdot\rangle$ the corresponding inner product, $J_n$ the all-ones $n\times n$ matrix, and $\Sigma U$ the sum of the entries of a matrix $U$. The letter $C$ denotes absolute constants and $N\ge N_0$ with $N_0$ absolute; all estimates are uniform over the lists in the stated ranges of $s$, which are all contained in $s\le N^{1/100}$. We use repeatedly that $m\le s$, so that $m^2\le s^2\le N^{1/50}$.
 
 \subsection{Pairs of partitions and a Gaussian integral}\label{ss:bl-gauss}
 
-Fix a block with $s\ge3$. The \emph{places} of a vertex are the elements of $[s]$, split into $k$ classes of size $\sigma$; $\mathrm{cl}(p)\in[k]$ denotes the class of the place $p$. For $x\in\R^{k\times k}$ let $Y(x)\in\R^{s\times s}$ be given by $Y(x)_{pq}=x_{\mathrm{cl}(p)\mathrm{cl}(q)}/\sigma$, that is, $Y(x)=(x\otimes J_\sigma)/\sigma$. Since $\|Y(x)\|^2=\sum_{i,l}\sigma^2x_{il}^2/\sigma^2$, the map $x\mapsto Y(x)$ is a linear isometry from $\R^{k\times k}$ onto the space $V\subset\R^{s\times s}$ of matrices constant on each set $\{(p,q):\mathrm{cl}(p)=i,\ \mathrm{cl}(q)=l\}$; and $Y(\sigma J_k)=J_s$. Let $X$ be a $k\times k$ matrix of independent standard Gaussian variables and
+Fix a list with $s\ge3$. The \emph{places} of a vertex are the elements of $[s]$, split into $m$ classes, the class $i$ having $a_i$ elements; $\mathrm{cl}(p)\in[m]$ denotes the class of the place $p$. For $x\in\R^{m\times m}$ let $Y(x)\in\R^{s\times s}$ be given by
 \[
- I=\E\bigl(\per Y(X)\bigr)^N.
+ Y(x)_{pq}=\frac{x_{\mathrm{cl}(p)\mathrm{cl}(q)}}{\sqrt{a_{\mathrm{cl}(p)}a_{\mathrm{cl}(q)}}}.
+\]
+Since $\|Y(x)\|^2=\sum_{i,l}a_ia_l\,x_{il}^2/(a_ia_l)=\|x\|^2$, the map $x\mapsto Y(x)$ is a linear isometry from $\R^{m\times m}$ onto the space $V\subset\R^{s\times s}$ of matrices constant on each set $\{(p,q):\mathrm{cl}(p)=i,\ \mathrm{cl}(q)=l\}$. Let $x_0\in\R^{m\times m}$ be given by $(x_0)_{il}=\sqrt{a_ia_l}$; then $Y(x_0)=J_s$, $\|x_0\|=s$, and every entry of $x_0$ is at least $1$. Let $X$ be an $m\times m$ matrix of independent standard Gaussian variables, and put
+\[
+ I=\E\bigl(\per Y(X)\bigr)^N,\qquad A=\Bigl(\prod_{i=1}^ma_i^{a_i}\Bigr)^N.
 \]
 
-A \emph{cell} is a pair $\gamma=(i,l)\in[k]^2$. For a family $(\pi_v)_{v\in[N]}$ of permutations of $[s]$ put
+A \emph{cell} is a pair $\gamma=(i,l)\in[m]^2$. For a family $(\pi_v)_{v\in[N]}$ of permutations of $[s]$ put
 \[
  n_{v\gamma}=\#\{p\in[s]:\mathrm{cl}(p)=i,\ \mathrm{cl}(\pi_v(p))=l\},\qquad M_\gamma=\sum_vn_{v\gamma}.
 \]
 The \emph{half-edges} of the cell $\gamma$ are the pairs $(v,p)$ with $\mathrm{cl}(p)=i$ and $\mathrm{cl}(\pi_v(p))=l$; thus $v$ has $n_{v\gamma}$ half-edges in $\gamma$, and $\sum_\gamma n_{v\gamma}=s$. Let $\PP_*$ be the probability under which $(\pi_v)$ is chosen with probability proportional to $\prod_\gamma(M_\gamma-1)!!$, and then, independently in each cell, a uniform perfect matching of its half-edges, a matched pair $\{(v,p),(w,p')\}$ giving the edge $vw$. The families with an odd $M_\gamma$ have weight $0$; given $(\pi_v)$, the multigraph is that of Section~\ref{ss:sm-cells}, except that no lower bound on the $M_\gamma$ is assumed.
 
 \begin{proposition}\label{st:XI.1}
-$\sum_{(\pi_v)}\prod_\gamma(M_\gamma-1)!!=\sigma^{sN}I$, and
+$\sum_{(\pi_v)}\prod_\gamma(M_\gamma-1)!!=A\,I$, and
 \begin{equation}\label{eq:s13}
- \sum_HT(H)^2=\frac{\sigma^{sN}}{(\sigma!)^{2kN}}\;I\;\PP_*(\text{the multigraph is simple}).
+ \sum_HT(H)^2=\frac{A}{(\prod_ia_i!)^{2N}}\;I\;\PP_*(\text{the multigraph is simple}).
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-We have $\per Y(X)=\sum_{\pi\in S_s}\prod_pX_{\mathrm{cl}(p)\mathrm{cl}(\pi(p))}/\sigma=\sigma^{-s}\sum_\pi\prod_\gamma X_\gamma^{n_\gamma(\pi)}$, where $n_\gamma(\pi)$ is defined like $n_{v\gamma}$. Taking the $N$-th power, with one permutation $\pi_v$ for each $v$, and the expectation, the independence of the entries and $\E X_\gamma^M=(M-1)!!$ (Lemma~\ref{st:XX.5}(b); this is $0$ for odd $M$) give the first identity.
+For a permutation $\pi$ of $[s]$, $\prod_p\sqrt{a_{\mathrm{cl}(p)}a_{\mathrm{cl}(\pi(p))}}=\prod_pa_{\mathrm{cl}(p)}=\prod_ia_i^{a_i}$, because $\pi$ is a bijection. Hence
+\[
+ \per Y(X)=\sum_{\pi\in S_s}\prod_p\frac{X_{\mathrm{cl}(p)\mathrm{cl}(\pi(p))}}{\sqrt{a_{\mathrm{cl}(p)}a_{\mathrm{cl}(\pi(p))}}}=\Bigl(\prod_ia_i^{a_i}\Bigr)^{-1}\sum_\pi\prod_\gamma X_\gamma^{n_\gamma(\pi)},
+\]
+where $n_\gamma(\pi)$ is defined like $n_{v\gamma}$. Taking the $N$-th power, with one permutation $\pi_v$ for each $v$, and the expectation, the independence of the entries and $\E X_\gamma^M=(M-1)!!$ (Lemma~\ref{st:XX.5}(b); this is $0$ for odd $M$) give the first identity.
 
-A family $(\pi_v)$ together with perfect matchings in the cells (a \emph{datum}) defines a multigraph. Suppose it is simple, with edge set $E(H)$. Give an edge $vw$, coming from a pair in the cell $(i,l)$, the \emph{first colour} $i$ and the \emph{second colour} $l$. At each vertex, the half-edges of first colour $i$ are the $(v,p)$ with $\mathrm{cl}(p)=i$, which are $\sigma$ in number; and the half-edges of second colour $l$ are the $(v,p)$ with $\mathrm{cl}(\pi_v(p))=l$, also $\sigma$ in number. Hence $H$ is $s$-regular, and the first colours and the second colours define two ordered partitions of $E(H)$ into $k$ spanning $\sigma$-regular subgraphs.
+A family $(\pi_v)$ together with perfect matchings in the cells (a \emph{datum}) defines a multigraph. Suppose it is simple, with edge set $E(H)$. Give an edge $vw$, coming from a pair in the cell $(i,l)$, the \emph{first colour} $i$ and the \emph{second colour} $l$. At each vertex, the half-edges of first colour $i$ are the $(v,p)$ with $\mathrm{cl}(p)=i$, which are $a_i$ in number; and the half-edges of second colour $l$ are the $(v,p)$ with $\mathrm{cl}(\pi_v(p))=l$, which are $a_l$ in number. Hence $H$ is $s$-regular, and the first colours and the second colours define two ordered partitions of $E(H)$ into spanning subgraphs, the $i$-th one being $a_i$-regular.
 
-Conversely, let $H$ be $s$-regular with two such ordered partitions. The data producing them are obtained as follows: at each vertex $v$ choose a bijection from the $\sigma$ edges of first colour $i$ at $v$ to the places of class $i$, for each $i$ ($\sigma!^k$ choices), and a bijection from the $\sigma$ edges of second colour $l$ at $v$ to the places of class $l$, for each $l$ ($\sigma!^k$ choices); let $\pi_v$ send the first place of each edge at $v$ to its second place, and let each edge $vw$ match $(v,p)$ with $(w,p')$, where $p,p'$ are its first places at $v$ and $w$. Both half-edges lie in the cell given by the two colours of the edge. Conversely the datum determines the bijections (the first place of the edge $vw$ at $v$ is the $p$ such that $(v,p)$ is matched to a half-edge of $w$, and its second place is $\pi_v(p)$). So each pair of partitions has exactly $(\sigma!)^{2kN}$ representations, and the number of simple data is $(\sigma!)^{2kN}\sum_HT(H)^2$. On the other hand, given $(\pi_v)$ there are $\prod_\gamma(M_\gamma-1)!!$ data, so the number of simple data is $\sum_{(\pi_v)}\prod_\gamma(M_\gamma-1)!!\cdot\PP(\text{simple}\mid(\pi_v))=\sigma^{sN}I\,\PP_*(\text{simple})$.
+Conversely, let $H$ be $s$-regular with two such ordered partitions. The data producing them are obtained as follows: at each vertex $v$ choose a bijection from the $a_i$ edges of first colour $i$ at $v$ to the places of class $i$, for each $i$ ($\prod_ia_i!$ choices), and a bijection from the $a_l$ edges of second colour $l$ at $v$ to the places of class $l$, for each $l$ ($\prod_la_l!$ choices); let $\pi_v$ send the first place of each edge at $v$ to its second place, and let each edge $vw$ match $(v,p)$ with $(w,p')$, where $p,p'$ are its first places at $v$ and $w$. Both half-edges lie in the cell given by the two colours of the edge. Conversely the datum determines the bijections (the first place of the edge $vw$ at $v$ is the $p$ such that $(v,p)$ is matched to a half-edge of $w$, and its second place is $\pi_v(p)$). So each pair of partitions has exactly $(\prod_ia_i!)^{2N}$ representations, and the number of simple data is $(\prod_ia_i!)^{2N}\sum_HT(H)^2$. On the other hand, given $(\pi_v)$ there are $\prod_\gamma(M_\gamma-1)!!$ data, so the number of simple data is $\sum_{(\pi_v)}\prod_\gamma(M_\gamma-1)!!\cdot\PP(\text{simple}\mid(\pi_v))=A\,I\,\PP_*(\text{simple})$.
 \end{proof}
 
 \subsection{An inequality of Hadamard type}\label{ss:bl-hadamard}
@@ -60,12 +68,13 @@ For $n\ge3$ and $Z\in\R^{n\times n}$ put
 \[
  F_n(Z)=\log\frac{|\per Z|}{n!}-\frac{\|Z\|^2-n^2}{2n}\qquad(F_n(Z)=-\infty\text{ if }\per Z=0),
 \]
-and, for the block, $F(x)=F_s(Y(x))$ on $\R^{k\times k}$ and $x_0=\sigma J_k$, so that $Y(x_0)=J_s$. Let $\mathcal R\subset\R^{n\times n}$ be the space of matrices $(u_i+v_j)_{i,j}$, of dimension $2n-1$, and $\mathcal R^\perp$ its orthogonal complement, the matrices with all row and column sums zero.
+and, for the list, $F(x)=F_s(Y(x))$ on $\R^{m\times m}$, so that $F(x_0)=F_s(J_s)$. Let $\mathcal R\subset\R^{n\times n}$ be the space of matrices $(u_i+v_j)_{i,j}$, of dimension $2n-1$, and $\mathcal R^\perp$ its orthogonal complement, the matrices with all row and column sums zero.
 
 \begin{lemma}\label{st:XI.3}
+Let $3\le s\le N^{1/100}$.
 \begin{enumerate}
 \item[(a)] $F_n(J_n)=0$, the gradient of $F_n$ at $J_n$ vanishes, and $-\dif^2F_n(J_n)$ has the eigenvalue $\frac2n$ on $\mathcal R$ and $\frac{n-2}{n(n-1)}\ge\frac1{2n}$ on $\mathcal R^\perp$.
-\item[(b)] $H:=-\dif^2F(x_0)$ has the eigenvalue $\frac2s$ with multiplicity $2k-1$ and the eigenvalue $\frac{s-2}{s(s-1)}$ with multiplicity $(k-1)^2$.
+\item[(b)] $H:=-\dif^2F(x_0)$ has the eigenvalue $\frac2s$ with multiplicity $2m-1$ and the eigenvalue $\frac{s-2}{s(s-1)}$ with multiplicity $(m-1)^2$.
 \item[(c)] For $U\in\R^{s\times s}$ with $\|U\|\le\delta$, $|F_s(J_s+U)-\frac12\dif^2F_s(J_s)[U]|\le Cs^{3/2}\|U\|^3$. In particular $|F(x)+\frac12(x-x_0)^\T H(x-x_0)|\le Cs^{3/2}\|x-x_0\|^3$ for $\|x-x_0\|\le\delta$.
 \item[(d)] If $x\ge0$ (entrywise) and $t=\|x\|/s$, then $F(x)\le s(\log t-\frac{t^2-1}2)\le0$. If moreover $\|x-x_0\|>\delta$, then $F(x)\le-\delta^2/(8s)$.
 \item[(e)] For every $x$, $F(x)\le F(|x|)$, where $|x|$ is the matrix of absolute values. If $|x|$ lies in the ball $B(x_0,\delta)$ and the matrix of signs of $x$ is not of the form $(\alpha_i\beta_l)_{i,l}$, then $F(x)\le-1/s^2$.
@@ -79,21 +88,21 @@ and, for the block, $F(x)=F_s(Y(x))$ on $\R^{k\times k}$ and $x_0=\sigma J_k$, s
 \]
 On $\mathcal R^\perp$ this equals $\frac{\|U\|^2}{n(n-1)}-\frac{\|U\|^2}n=-\frac{n-2}{n(n-1)}\|U\|^2$. For $U=(u_i+v_j)$ with $\alpha=\sum_iu_i$, $\beta=\sum_jv_j$: $\Sigma U=n(\alpha+\beta)$, $\|U\ind\|^2=n^2\|u\|^2+2n\alpha\beta+n\beta^2$, $\|U^\T\ind\|^2=n\alpha^2+2n\alpha\beta+n^2\|v\|^2$ and $\|U\|^2=n\|u\|^2+n\|v\|^2+2\alpha\beta$. The first two terms of $\dif^2F_n(J_n)[U]$ add up to $-\|u\|^2-\|v\|^2-2\alpha\beta/n=-\|U\|^2/n$, so $\dif^2F_n(J_n)[U]=-\frac2n\|U\|^2$. The bilinear form of $\dif^2F_n(J_n)$ vanishes between $\mathcal R$ and $\mathcal R^\perp$, because each of its terms contains, for $W\in\mathcal R^\perp$, one of $\Sigma W$, $W\ind$, $W^\T\ind$, $\langle U,W\rangle$, which vanish when $U\in\mathcal R$. Finally $\frac{n-2}{n(n-1)}\ge\frac1{2n}$ if and only if $n\ge3$.
 
-(b) Since $F=F_s\circ Y$ with $Y$ a linear isometry onto $V$ and $Y(x_0)=J_s$, $\dif^2F(x_0)$ is the restriction of $\dif^2F_s(J_s)$ to $V$, transported by $Y$. The orthogonal projection onto $\mathcal R$ is $Z\mapsto(\text{row mean})+(\text{column mean})-(\text{total mean})$; it maps $V$ into $V$. Hence $V=(V\cap\mathcal R)\oplus(V\cap\mathcal R^\perp)$. A matrix $u_p+v_q$ of $V\cap\mathcal R$ has $u_p-u_{p'}=0$ when $\mathrm{cl}(p)=\mathrm{cl}(p')$, and similarly for $v$; so $V\cap\mathcal R=Y(\{(u_i+v_l)_{i,l}\})$, of dimension $2k-1$, and $V\cap\mathcal R^\perp$ has dimension $k^2-(2k-1)=(k-1)^2$. Apply (a) with $n=s$.
+(b) Since $F=F_s\circ Y$ with $Y$ a linear isometry onto $V$ and $Y(x_0)=J_s$, $\dif^2F(x_0)$ is the restriction of $\dif^2F_s(J_s)$ to $V$, transported by $Y$. The orthogonal projection onto $\mathcal R$ is $Z\mapsto(\text{row mean})+(\text{column mean})-(\text{total mean})$; if $Z\in V$, the mean of the row $p$ depends only on $\mathrm{cl}(p)$, and similarly for the columns, so this projection maps $V$ into $V$. Hence $V=(V\cap\mathcal R)\oplus(V\cap\mathcal R^\perp)$. A matrix $(u_p+v_q)$ of $V\cap\mathcal R$ has $u_p-u_{p'}=0$ when $\mathrm{cl}(p)=\mathrm{cl}(p')$ (compare two entries of one column), and similarly for $v$; so $V\cap\mathcal R$ is the set of matrices $(u_{\mathrm{cl}(p)}+v_{\mathrm{cl}(q)})_{p,q}$, with $u,v\in\R^m$, which has dimension $2m-1$, and $V\cap\mathcal R^\perp$ has dimension $m^2-(2m-1)=(m-1)^2$. Apply (a) with $n=s$.
 
-(c) Let $\|U\|\le\delta$ and $h(\tau)=\per(J_s+\tau U)/s!$ for $\tau\in[0,1]$, the average over $\pi$ of $\prod_p(1+\tau U_{p\pi(p)})$. For each $\pi$, $\sum_p|U_{p\pi(p)}|\le\sqrt s\,\|U\|\le\sqrt s\,\delta\le2N^{1/400-2/5}$. Hence each product lies in $[1-\sqrt s\delta,\e^{\sqrt s\delta}]$, and its $m$-th derivative in $\tau$ is at most $\e^{\sqrt s\delta}(\sqrt s\,\|U\|)^m$ in absolute value. So $h=1+o(1)$ and $|h^{(m)}|\le2(\sqrt s\,\|U\|)^m$ for $m\le3$, whence $|(\log h)'''|\le C(\sqrt s\,\|U\|)^3$ on $[0,1]$. The other term of $F_s(J_s+\tau U)$ is a polynomial of degree $2$ in $\tau$. Taylor's formula at order $2$ (Lemma~\ref{st:XX.11}(e)) and (a) give the first claim; the second follows with $U=Y(x-x_0)$, as $\|U\|=\|x-x_0\|$.
+(c) Let $\|U\|\le\delta$ and $h(\tau)=\per(J_s+\tau U)/s!$ for $\tau\in[0,1]$, the average over $\pi$ of $\prod_p(1+\tau U_{p\pi(p)})$. For each $\pi$, $\sum_p|U_{p\pi(p)}|\le\sqrt s\,\|U\|\le\sqrt s\,\delta\le N^{1/200-2/5}$. Hence each product lies in $[1-\sqrt s\delta,\e^{\sqrt s\delta}]$, and its $m'$-th derivative in $\tau$ is at most $\e^{\sqrt s\delta}(\sqrt s\,\|U\|)^{m'}$ in absolute value. So $h=1+o(1)$ and $|h^{(m')}|\le2(\sqrt s\,\|U\|)^{m'}$ for $m'\le3$, whence $|(\log h)'''|\le C(\sqrt s\,\|U\|)^3$ on $[0,1]$. The other term of $F_s(J_s+\tau U)$ is a polynomial of degree $2$ in $\tau$. Taylor's formula at order $2$ (Lemma~\ref{st:XX.11}(e)) and (a) give the first claim; the second follows with $U=Y(x)-J_s=Y(x-x_0)$, as $\|U\|=\|x-x_0\|$.
 
 (d) Lemma~\ref{st:XI.2} applied to $Y(x)\ge0$, with $\|Y(x)\|=\|x\|=st$, gives $\per Y(x)\le s!\,t^s$, hence $F(x)\le s\log t-\frac{s^2t^2-s^2}{2s}=s(\log t-\frac{t^2-1}2)=F_s(tJ_s)\le0$, as $\log t\le t-1\le\frac{t^2-1}2$. Extend the path of Lemma~\ref{st:XI.2}, from $Y(x)$ to $tJ_s$, by the segment from $tJ_s$ to $J_s$, along which $F_s(\tau J_s)=s(\log\tau-\frac{\tau^2-1}2)$ increases to $0$. Along the whole path $F_s$ does not decrease (on the first part the norm is constant and the permanent, which is nonnegative, does not decrease); the path may leave $V$, which does not matter. If $\|x-x_0\|=\|Y(x)-J_s\|>\delta$, the path meets the sphere $\{\|Z-J_s\|=\delta\}$ at some $Z$, and by (a) and (c) in $\R^{s\times s}$,
 \[
  F(x)\le F_s(Z)\le-\frac{\delta^2}{4s}+Cs^{3/2}\delta^3\le-\frac{\delta^2}{8s},
 \]
-since $s^{5/2}\delta\le32N^{1/80-2/5}\to0$.
+since $s^{5/2}\delta\le N^{1/40-2/5}\to0$.
 
-(e) Clearly $|\per Y(x)|\le\per Y(|x|)$ and $\|x\|=\||x|\|$. Let $|x|\in B(x_0,\delta)$; then all entries of $Y(|x|)$ lie in $[1-\delta,1+\delta]$, as $\sigma\ge1$, and all entries of $x$ are nonzero. If the signs $\epsilon_{il}$ of $x$ are not of the form $\alpha_i\beta_l$, there are $i\ne i'$ and $l\ne l'$ with $\epsilon_{il}\epsilon_{il'}\epsilon_{i'l}\epsilon_{i'l'}=-1$ (otherwise $\epsilon_{il}=\epsilon_{i1}\cdot\epsilon_{11}\epsilon_{1l}$ for all $i,l$). Choose places $p,p',q,q'$ of the classes $i,i',l,l'$. Pair each permutation $\pi$ with $\pi(p)=q$, $\pi(p')=q'$ with the permutation $\pi'$ that agrees with $\pi$ except that $\pi'(p)=q'$, $\pi'(p')=q$. The two products $A=\prod_rY(x)_{r\pi(r)}$ and $B=\prod_rY(x)_{r\pi'(r)}$ differ by the factors $Y_{pq}Y_{p'q'}$ and $Y_{pq'}Y_{p'q}$, whose signs have product $-1$; so $A$ and $B$ have opposite signs, and $|A+B|=|A|+|B|-2\min(|A|,|B|)$. There are $(s-2)!$ such pairs, and every product has modulus at least $(1-\delta)^s$, while $\per Y(|x|)\le s!(1+\delta)^s$. Hence
+(e) Clearly $|\per Y(x)|\le\per Y(|x|)$ and $\|x\|=\||x|\|$. Let $|x|\in B(x_0,\delta)$. Then $\bigl||x_{il}|-\sqrt{a_ia_l}\bigr|\le\delta$ for all $i,l$, so all entries $|x_{il}|/\sqrt{a_ia_l}$ of $Y(|x|)$ lie in $[1-\delta,1+\delta]$, as $a_ia_l\ge1$, and all entries of $x$ are nonzero. If the signs $\epsilon_{il}$ of $x$ are not of the form $\alpha_i\beta_l$, there are $i\ne i'$ and $l\ne l'$ with $\epsilon_{il}\epsilon_{il'}\epsilon_{i'l}\epsilon_{i'l'}=-1$ (otherwise $\epsilon_{il}=\epsilon_{i1}\cdot\epsilon_{11}\epsilon_{1l}$ for all $i,l$). Choose places $p,p',q,q'$ of the classes $i,i',l,l'$. Pair each permutation $\pi$ with $\pi(p)=q$, $\pi(p')=q'$ with the permutation $\pi'$ that agrees with $\pi$ except that $\pi'(p)=q'$, $\pi'(p')=q$. The two products $A'=\prod_rY(x)_{r\pi(r)}$ and $B'=\prod_rY(x)_{r\pi'(r)}$ differ by the factors $Y_{pq}Y_{p'q'}$ and $Y_{pq'}Y_{p'q}$, whose signs have product $-1$; so $A'$ and $B'$ have opposite signs, and $|A'+B'|=|A'|+|B'|-2\min(|A'|,|B'|)$. There are $(s-2)!$ such pairs, and every product has modulus at least $(1-\delta)^s$, while $\per Y(|x|)\le s!(1+\delta)^s$. Hence
 \[
  |\per Y(x)|\le\per Y(|x|)-2(s-2)!(1-\delta)^s\le\per Y(|x|)\Bigl(1-\frac2{s(s-1)}\Bigl(\frac{1-\delta}{1+\delta}\Bigr)^s\Bigr),
 \]
-and, as $s\delta\to0$, $F(x)\le F(|x|)-\frac{2-o(1)}{s(s-1)}\le-\frac1{s^2}$ by (d).
+and, as $s\delta\le N^{1/100-2/5}\to0$, $F(x)\le F(|x|)-\frac{2-o(1)}{s(s-1)}\le-\frac1{s^2}$ by (d).
 \end{proof}
 
 \subsection{The Gaussian integral}\label{ss:bl-integral}
@@ -103,17 +112,17 @@ For a standard Gaussian vector $G$ in $\R^n$ and $y\ge0$, Markov's inequality an
 \end{equation}
 
 \begin{proposition}\label{st:XI.4}
-Uniformly for $3\le s\le4b$,
+Uniformly over the lists with $3\le s\le N^{1/100}$,
 \begin{equation}\label{eq:s14}
- I=(1+o(1))\,s!^N\Bigl(\frac N{\e s}\Bigr)^{Ns/2}2^{k-1/2}\Bigl(1-\frac1{s-1}\Bigr)^{-(k-1)^2/2}.
+ I=(1+o(1))\,s!^N\Bigl(\frac N{\e s}\Bigr)^{Ns/2}2^{m-1/2}\Bigl(1-\frac1{s-1}\Bigr)^{-(m-1)^2/2}.
 \end{equation}
-Moreover, let $I_{\rm abs}=\E\bigl(\per Y(|X|)\bigr)^N$ and $\mathcal G=\{X:\ |X|\sqrt{s/N}\in B(x_0,\delta)\}$. Then $I_{\rm abs}\le2^{k^2}I$ and $\E\bigl[(\per Y(|X|))^N;\mathcal G^c\bigr]\le\e^{-N^{1/6}}I$.
+Moreover, let $I_{\rm abs}=\E\bigl(\per Y(|X|)\bigr)^N$ and $\mathcal G=\{X:\ |X|\sqrt{s/N}\in B(x_0,\delta)\}$. Then $I_{\rm abs}\le2^{m^2}I$ and $\E\bigl[(\per Y(|X|))^N;\mathcal G^c\bigr]\le\e^{-N^{1/6}}I$.
 \end{proposition}
 
 \begin{proof}
 The substitution $X=\sqrt{N/s}\,x$, the homogeneity of $\per$, and the identity $\e^{-N\|x\|^2/(2s)}=\e^{-Ns/2}\,\e^{-N(\|x\|^2-s^2)/(2s)}$ give
 \[
- I=P_0\,\Bigl(\frac N{2\pi s}\Bigr)^{k^2/2}\int_{\R^{k\times k}}\Theta(x)\,\dif x,\qquad P_0=s!^N\Bigl(\frac N{\e s}\Bigr)^{Ns/2},
+ I=P_0\,\Bigl(\frac N{2\pi s}\Bigr)^{m^2/2}\int_{\R^{m\times m}}\Theta(x)\,\dif x,\qquad P_0=s!^N\Bigl(\frac N{\e s}\Bigr)^{Ns/2},
 \]
 where
 \[
@@ -121,36 +130,40 @@ where
 \]
 and $|\Theta|=\e^{NF}$. Call $x$ \emph{good} if $|x|\in B(x_0,\delta)$ and the signs of $x$ have the form $(\alpha_i\beta_l)$. A good $x$ satisfies $\|x\|\le s+\delta\le4s$.
 
-\emph{The region $\|x\|>4s$.} By Lemma~\ref{st:XI.3}(d),(e), with $t=\|x\|/s\ge4$, $F(x)\le s(\log t-\frac{t^2-1}2)\le-\frac{st^2}4=-\frac{\|x\|^2}{4s}$, since $\log t+\frac12\le\frac{t^2}4$ for $t\ge4$. Substituting $x=\sqrt{2s/N}\,z$ and using \eqref{eq:bl-chi2}, the contribution of this region to $(N/(2\pi s))^{k^2/2}\int|\Theta|$ is at most $2^{k^2/2}\PP(\|G\|^2>8Ns)\le2^{k^2}\e^{-2Ns}\le\e^{-Ns}$, where $G$ is standard Gaussian in $\R^{k^2}$.
+\emph{The region $\|x\|>4s$.} By Lemma~\ref{st:XI.3}(d),(e), with $t=\|x\|/s\ge4$, $F(x)\le s(\log t-\frac{t^2-1}2)\le-\frac{st^2}4=-\frac{\|x\|^2}{4s}$, since $\log t+\frac12\le\frac{t^2}4$ for $t\ge4$. Substituting $x=\sqrt{2s/N}\,z$ and using \eqref{eq:bl-chi2}, the contribution of this region to $(N/(2\pi s))^{m^2/2}\int|\Theta|$ is at most $2^{m^2/2}\PP(\|G\|^2>8Ns)\le2^{m^2}\e^{-2Ns}\le\e^{-Ns}$, where $G$ is standard Gaussian in $\R^{m^2}$, because $m^2\le s^2\le Ns$.
 
-\emph{Points that are not good, with $\|x\|\le4s$.} By Lemma~\ref{st:XI.3}(d),(e), $F(x)\le-\delta^2/(8s)$ there: if $|x|\notin B(x_0,\delta)$, then $F(x)\le F(|x|)\le-\delta^2/(8s)$; otherwise the signs are not of product form and $F(x)\le-1/s^2\le-\delta^2/(8s)$. The normalisation and the volume of the ball of radius $4s$ in $\R^{k^2}$ are at most $\e^{Ck^2\log N}$, and $N\delta^2=N^{1/5}$; as $k^2\le s^2\le16N^{1/100}$, the contribution is at most $\exp(Ck^2\log N-N^{1/5}/(8s))\le\e^{-N^{1/5-1/100}}$.
+\emph{Points that are not good, with $\|x\|\le4s$.} By Lemma~\ref{st:XI.3}(d),(e), $F(x)\le-\delta^2/(8s)$ there: if $|x|\notin B(x_0,\delta)$, then $F(x)\le F(|x|)\le-\delta^2/(8s)$; otherwise the signs are not of product form and $F(x)\le-1/s^2\le-\delta^2/(8s)$. The normalisation $(N/(2\pi s))^{m^2/2}$ is at most $N^{m^2}$, and so is the volume of the ball of radius $4s$ in $\R^{m^2}$, which is at most $(8s)^{m^2}$. As $N\delta^2=N^{1/5}$, $m^2\le N^{1/50}$ and $s\le N^{1/100}$, the contribution is at most
+\[
+ \exp\Bigl(2m^2\log N-\frac{N^{1/5}}{8s}\Bigr)\le\exp\Bigl(2N^{1/50}\log N-\frac{N^{19/100}}8\Bigr)\le\e^{-N^{9/50}}.
+\]
 
-\emph{The good regions.} There are $2^{2k-1}$ sign matrices $(\alpha_i\beta_l)$, since $(\alpha,\beta)$ and $(-\alpha,-\beta)$ give the same one. The change of variables $x_{il}\mapsto\alpha_i\beta_lx_{il}$ preserves $F$, and $\per Y(x)=\prod_i\alpha_i^\sigma\prod_l\beta_l^\sigma\per Y(|x|)$, so $\Theta(x)=\Theta(|x|)$ because $N\sigma$ is even. The ball $B(x_0,\delta)$ lies in the open positive orthant ($\sigma\ge1>\delta$). Hence each good region contributes $\int_{B(x_0,\delta)}\e^{NF}$. By Lemma~\ref{st:XI.3}(c), on this ball $NF(x)=-\frac N2(x-x_0)^\T H(x-x_0)+O(Ns^{3/2}\delta^3)$, and $Ns^{3/2}\delta^3\le8N^{-1/5+3/400}\to0$. The Gaussian law with covariance $(NH)^{-1}\le\frac{2s}N\,\mathrm{Id}$ (by Lemma~\ref{st:XI.3}(b), all eigenvalues of $H$ are at least $\frac1{2s}$) gives to the complement of the ball a mass at most $\PP(\|G\|^2>N\delta^2/(2s))\le2^{k^2/2}\e^{-N^{1/5}/(8s)}=o(1)$, by \eqref{eq:bl-chi2}. Therefore, by Lemma~\ref{st:XX.5}(c),
+\emph{The good regions.} There are $2^{2m-1}$ sign matrices $(\alpha_i\beta_l)$, since $(\alpha,\beta)$ and $(-\alpha,-\beta)$ give the same one. The change of variables $x_{il}\mapsto\alpha_i\beta_lx_{il}$ preserves $F$, and $\per Y(x)=\prod_i\alpha_i^{a_i}\prod_l\beta_l^{a_l}\per Y(|x|)$, so $\Theta(x)=\Theta(|x|)$ because every $Na_i$ is even. The ball $B(x_0,\delta)$ lies in the open positive orthant, as the entries of $x_0$ are at least $1>\delta$. Hence each good region contributes $\int_{B(x_0,\delta)}\e^{NF}$. By Lemma~\ref{st:XI.3}(c), on this ball $NF(x)=-\frac N2(x-x_0)^\T H(x-x_0)+O(Ns^{3/2}\delta^3)$, and $Ns^{3/2}\delta^3\le N^{-1/5+3/200}\to0$. The Gaussian law with covariance $(NH)^{-1}\le\frac{2s}N\,\mathrm{Id}$ (by Lemma~\ref{st:XI.3}(b), all eigenvalues of $H$ are at least $\frac1{2s}$) gives to the complement of the ball a mass at most $\PP(\|G\|^2>N\delta^2/(2s))\le2^{m^2/2}\e^{-N^{1/5}/(8s)}\le2^{N^{1/50}}\e^{-N^{19/100}/8}=o(1)$, by \eqref{eq:bl-chi2}. Therefore, by Lemma~\ref{st:XX.5}(c),
 \[
- \int_{B(x_0,\delta)}\e^{NF}=(1+o(1))\int_{\R^{k\times k}}\e^{-\frac N2y^\T Hy}\dif y=(1+o(1))\Bigl(\frac{2\pi}N\Bigr)^{k^2/2}(\det H)^{-1/2}.
+ \int_{B(x_0,\delta)}\e^{NF}=(1+o(1))\int_{\R^{m\times m}}\e^{-\frac N2y^\T Hy}\dif y=(1+o(1))\Bigl(\frac{2\pi}N\Bigr)^{m^2/2}(\det H)^{-1/2}.
 \]
-By Lemma~\ref{st:XI.3}(b), $\det H=(\frac2s)^{2k-1}(\frac{s-2}{s(s-1)})^{(k-1)^2}$; since $-k^2+(2k-1)+(k-1)^2=0$, the powers of $s$ cancel in
+By Lemma~\ref{st:XI.3}(b), $\det H=(\frac2s)^{2m-1}(\frac{s-2}{s(s-1)})^{(m-1)^2}$; since $-m^2+(2m-1)+(m-1)^2=0$, the powers of $s$ cancel in
 \[
- \Bigl(\frac N{2\pi s}\Bigr)^{k^2/2}\Bigl(\frac{2\pi}N\Bigr)^{k^2/2}(\det H)^{-1/2}=2^{-(2k-1)/2}\Bigl(\frac{s-1}{s-2}\Bigr)^{(k-1)^2/2}=2^{-(2k-1)/2}\Bigl(1-\frac1{s-1}\Bigr)^{-(k-1)^2/2}.
+ \Bigl(\frac N{2\pi s}\Bigr)^{m^2/2}\Bigl(\frac{2\pi}N\Bigr)^{m^2/2}(\det H)^{-1/2}=2^{-(2m-1)/2}\Bigl(1-\frac1{s-1}\Bigr)^{-(m-1)^2/2},
 \]
-The $2^{2k-1}$ good regions together give $(1+o(1))\,2^{k-1/2}(1-\frac1{s-1})^{-(k-1)^2/2}\ge1$, which absorbs the contributions $\e^{-Ns}+\e^{-N^{1/5-1/100}}$ of the other regions. This proves \eqref{eq:s14}, and also $I\ge P_0$.
+as $\frac{s-1}{s-2}=(1-\frac1{s-1})^{-1}$.
+The $2^{2m-1}$ good regions together give $(1+o(1))\,2^{m-1/2}(1-\frac1{s-1})^{-(m-1)^2/2}\ge1$, which absorbs the contributions $\e^{-Ns}+\e^{-N^{9/50}}$ of the other regions. This proves \eqref{eq:s14}, and also $I\ge P_0$.
 
-For $I_{\rm abs}$ the same substitution gives the integrand $\e^{NF(|x|)}$. The set $\{|x|\in B(x_0,\delta)\}$ is the union of the $2^{k^2}$ images of $B(x_0,\delta)$ under the changes of signs of the entries, each contributing $\int_{B(x_0,\delta)}\e^{NF}$; on the rest, the bounds above apply to $F(|x|)$ (by Lemma~\ref{st:XI.3}(d) and the radial bound), and this rest is exactly $\mathcal G^c$. Hence, with $A=(N/(2\pi s))^{k^2/2}\int_{B(x_0,\delta)}\e^{NF}\ge2^{-k}$ and $\eta=\e^{-Ns}+\e^{-N^{1/5-1/100}}\le\frac12\e^{-N^{1/6}}$,
+For $I_{\rm abs}$ the same substitution gives the integrand $\e^{NF(|x|)}$. The set $\{|x|\in B(x_0,\delta)\}$ is the union of the $2^{m^2}$ images of $B(x_0,\delta)$ under the changes of signs of the entries, each contributing $\int_{B(x_0,\delta)}\e^{NF}$; on the rest, the bounds above apply to $F(|x|)$ (by Lemma~\ref{st:XI.3}(d) and the radial bound), and this rest is exactly $\mathcal G^c$. Hence, with $A_1=(N/(2\pi s))^{m^2/2}\int_{B(x_0,\delta)}\e^{NF}\ge2^{-m}$ and $\eta=\e^{-Ns}+\e^{-N^{9/50}}\le\frac12\e^{-N^{1/6}}$,
 \[
- \E\bigl[(\per Y(|X|))^N;\mathcal G^c\bigr]\le P_0\,\eta\le\e^{-N^{1/6}}I,\qquad I_{\rm abs}\le P_0(2^{k^2}A+\eta)\le2^{k^2}P_0(2^{2k-1}A-\eta)\le2^{k^2}I,
+ \E\bigl[(\per Y(|X|))^N;\mathcal G^c\bigr]\le P_0\,\eta\le\e^{-N^{1/6}}I,\qquad I_{\rm abs}\le P_0(2^{m^2}A_1+\eta)\le2^{m^2}I,
 \]
-because $2^{2k-1}A-\eta\ge2A-\eta\ge A+\eta(1+2^{-k^2})$, as $A\ge2^{-k}\ge2^{-4N^{1/200}}\ge3\eta$. The first bound also uses $I\ge P_0$.
+because $I\ge P_0(2^{2m-1}A_1-\eta)$ and $2^{2m-1}A_1-\eta\ge2A_1-\eta\ge A_1+\eta(1+2^{-m^2})$, as $A_1\ge2^{-m}\ge2^{-N^{1/100}}\ge3\eta$. The first bound also uses $I\ge P_0$.
 \end{proof}
 
 \subsection{Typical profiles}\label{ss:bl-profiles}
-We now allow one block or two blocks. In the second case the blocks have parameters $(\sigma_\iota,k_\iota)$, $\iota=1,2$, with $N\sigma_\iota$ even and $s_\iota=k_\iota\sigma_\iota\ge3$, and total degree $s=s_1+s_2$; in the first case $s=s_1$. At each vertex $v$ we take a permutation $\pi_v^\iota$ of the places $[s_\iota]$ of each block. The cells are the pairs $\gamma=(i,l)\in[k_\iota]^2$ of each block (the cells of the two blocks being distinct); $n_{v\gamma}$ and $M_\gamma$ are defined as before, inside the block of $\gamma$, so that $\sum_\gamma n_{v\gamma}=s$; and $\PP_*$ chooses the family $(\pi^\iota_v)$ with probability proportional to $\prod_\gamma(M_\gamma-1)!!$, then uniform perfect matchings in all cells. For cells $\gamma=(i,l)$ and $\gamma'=(i',l')$ put $\ell_\gamma=\sigma_\iota^2/s_\iota$ if $\gamma$ is in the block $\iota$, and
+We now allow one list or two lists. In the second case the lists $\mathbf a^\iota=(a^\iota_1,\dots,a^\iota_{m_\iota})$, $\iota=1,2$, have every $Na^\iota_i$ even, totals $s_\iota\ge3$, and $s=s_1+s_2$; in the first case $s=s_1$. At each vertex $v$ we take a permutation $\pi_v^\iota$ of the places $[s_\iota]$ of each list. The cells are the pairs $\gamma=(i,l)\in[m_\iota]^2$ of each list (the cells of the two lists being distinct); $n_{v\gamma}$ and $M_\gamma$ are defined as before, inside the list of $\gamma$, so that $\sum_\gamma n_{v\gamma}=s$; and $\PP_*$ chooses the family $(\pi^\iota_v)$ with probability proportional to $\prod_\gamma(M_\gamma-1)!!$, then uniform perfect matchings in all cells. For a cell $\gamma=(i,l)$ of the list $\iota$ put $\ell_\gamma=a^\iota_ia^\iota_l/s_\iota$; for cells $\gamma=(i,l)$ and $\gamma'=(i',l')$ put, writing $a_i$ for $a^\iota_i$,
 \[
- g_{\gamma\gamma'}=\frac{\sigma_\iota(\sigma_\iota-\ind_{i=i'})\,\sigma_\iota(\sigma_\iota-\ind_{l=l'})}{s_\iota(s_\iota-1)}\ \text{ if $\gamma,\gamma'$ are in the same block $\iota$},\qquad g_{\gamma\gamma'}=\ell_\gamma\ell_{\gamma'}\ \text{ otherwise.}
+ g_{\gamma\gamma'}=\frac{a_i(a_{i'}-\ind_{i=i'})\,a_l(a_{l'}-\ind_{l=l'})}{s_\iota(s_\iota-1)}\ \text{ if $\gamma,\gamma'$ are in the same list $\iota$},\qquad g_{\gamma\gamma'}=\ell_\gamma\ell_{\gamma'}\ \text{ otherwise.}
 \]
-These are the values of $\E n_{v\gamma}$ and $\E n_{v\gamma}(n_{v\gamma'}-\ind_{\gamma=\gamma'})$ for independent uniform permutations: the pairs of distinct places $p,p'$ of the classes $i,i'$ number $\sigma_\iota(\sigma_\iota-\ind_{i=i'})$, and each is sent into the classes $l,l'$ with probability $\sigma_\iota(\sigma_\iota-\ind_{l=l'})/(s_\iota(s_\iota-1))$ (for $\gamma\ne\gamma'$ the terms with $p=p'$ vanish).
+These are the values of $\E n_{v\gamma}$ and $\E n_{v\gamma}(n_{v\gamma'}-\ind_{\gamma=\gamma'})$ for independent uniform permutations: each of the $a_i$ places of the class $i$ is sent into the class $l$ with probability $a_l/s_\iota$; the pairs of distinct places $p,p'$ of the classes $i,i'$ number $a_i(a_{i'}-\ind_{i=i'})$, and each is sent into the classes $l,l'$ with probability $a_l(a_{l'}-\ind_{l=l'})/(s_\iota(s_\iota-1))$ (for $\gamma\ne\gamma'$ the terms with $p=p'$ vanish). Note that $\ell_\gamma\ge1/s$, and that $g_{\gamma\gamma'}\ge1/s^2$ when $g_{\gamma\gamma'}\ne0$.
 
 \begin{proposition}\label{st:XI.5}
-Let $s\le4b$. There is an event $\mathcal T$ of families with $\PP_*(\mathcal T^c)\le\exp(-N^{1/10})$ on which, for all cells $\gamma,\gamma'$,
+Let $s\le N^{1/100}$. There is an event $\mathcal T$ of families with $\PP_*(\mathcal T^c)\le\exp(-N^{1/10})$ on which, for all cells $\gamma,\gamma'$,
 \[
  M_\gamma=N\ell_\gamma\bigl(1+O(N^{-1/10})\bigr),\qquad\frac1N\sum_vn_{v\gamma}(n_{v\gamma'}-\ind_{\gamma=\gamma'})=g_{\gamma\gamma'}\bigl(1+O(N^{-1/10})\bigr),
 \]
@@ -158,31 +171,31 @@ both sides of the second relation being $0$ when $g_{\gamma\gamma'}=0$.
 \end{proposition}
 
 \begin{proof}
-\emph{Zeros.} $g_{\gamma\gamma'}=0$ exactly when $\gamma,\gamma'$ are in the same block, $\sigma_\iota=1$, and $i=i'$ or $l=l'$. If $i=i'$, then $n_{v\gamma}(n_{v\gamma'}-\ind_{\gamma=\gamma'})$ requires two distinct places of the class $i$, which has one element (for $\gamma\ne\gamma'$, the single place of the class $i$ cannot be sent into both classes $l\ne l'$). If $l=l'$, it requires two distinct preimages of the single place of the class $l$. So both sides vanish.
+\emph{Zeros.} $g_{\gamma\gamma'}=0$ exactly when $\gamma,\gamma'$ are in the same list and either $i=i'$ and $a_i=1$, or $l=l'$ and $a_l=1$. In the first case $n_{v\gamma}(n_{v\gamma'}-\ind_{\gamma=\gamma'})$ requires two distinct places of the class $i$, which has one element (for $\gamma\ne\gamma'$, the single place of the class $i$ cannot be sent into both classes $l\ne l'$). In the second case it requires two distinct preimages of the single place of the class $l$. So both sides vanish.
 
-\emph{Reduction to absolute values.} For a set $\mathcal E$ of families,
+\emph{Reduction to absolute values.} Let $A_\iota=(\prod_i(a^\iota_i)^{a^\iota_i})^N$. For a set $\mathcal E$ of families,
 \[
- \sum_{\mathcal E}\prod_\gamma(M_\gamma-1)!!=\sum_{\mathcal E}\E\prod_\gamma X_\gamma^{M_\gamma}\le\E\sum_{\mathcal E}\prod_\gamma|X_\gamma|^{M_\gamma}=\E\Bigl[\prod_\iota\bigl(\sigma_\iota^{s_\iota}\per Y_\iota(|X^\iota|)\bigr)^N\,Q_{|X|}(\mathcal E)\Bigr],
+ \sum_{\mathcal E}\prod_\gamma(M_\gamma-1)!!=\sum_{\mathcal E}\E\prod_\gamma X_\gamma^{M_\gamma}\le\E\sum_{\mathcal E}\prod_\gamma|X_\gamma|^{M_\gamma}=\E\Bigl[\prod_\iota A_\iota\bigl(\per Y_\iota(|X^\iota|)\bigr)^N\,Q_{|X|}(\mathcal E)\Bigr],
 \]
-where the $X^\iota$ are independent $k_\iota\times k_\iota$ standard Gaussian matrices, $X_\gamma$ is the entry of $X^\iota$ indexed by $\gamma$, $Y_\iota$ is the map $Y$ of the block $\iota$, and $Q_{|X|}$ is the law under which the $\pi^\iota_v$ are independent, $\pi^\iota_v$ having probability proportional to $\prod_{p\in[s_\iota]}Y_\iota(|X^\iota|)_{p\pi(p)}$. Indeed $\prod_\gamma|X_\gamma|^{M_\gamma}=\prod_{\iota,v}\prod_p|X^\iota_{\mathrm{cl}(p)\mathrm{cl}(\pi^\iota_v(p))}|$, whose sum over all families is $\prod_\iota(\sigma_\iota^{s_\iota}\per Y_\iota(|X^\iota|))^N$. By Proposition~\ref{st:XI.1} for each block (the cells of different blocks involve independent entries), the total weight is $\sum\prod_\gamma(M_\gamma-1)!!=\prod_\iota\sigma_\iota^{s_\iota N}I_\iota$, with $I_\iota$ the integral of the block $\iota$. Let $\mathcal G_\iota$ be the event $\mathcal G$ of Proposition~\ref{st:XI.4} for the block $\iota$, and $\mathcal G=\bigcap_\iota\mathcal G_\iota$. Bounding $Q_{|X|}(\mathcal E)$ by its supremum on $\mathcal G$ and by $1$ on $\mathcal G^c\subset\bigcup_\iota\mathcal G_\iota^c$, Proposition~\ref{st:XI.4} gives
+where the $X^\iota$ are independent $m_\iota\times m_\iota$ standard Gaussian matrices, $X_\gamma$ is the entry of $X^\iota$ indexed by $\gamma$, $Y_\iota$ is the map $Y$ of the list $\iota$, and $Q_{|X|}$ is the law under which the $\pi^\iota_v$ are independent, $\pi^\iota_v$ having probability proportional to $\prod_{p\in[s_\iota]}Y_\iota(|X^\iota|)_{p\pi(p)}$. Indeed $\prod_\gamma|X_\gamma|^{M_\gamma}=\prod_{\iota,v}\prod_p|X^\iota_{\mathrm{cl}(p)\mathrm{cl}(\pi^\iota_v(p))}|$, and, as in the proof of Proposition~\ref{st:XI.1}, $\prod_p|X_{\mathrm{cl}(p)\mathrm{cl}(\pi(p))}|$ is $\prod_ia_i^{a_i}$ times $\prod_pY(|X|)_{p\pi(p)}$; summing over the families gives $\prod_\iota A_\iota(\per Y_\iota(|X^\iota|))^N$. By Proposition~\ref{st:XI.1} for each list (the cells of different lists involve independent entries), the total weight is $\sum\prod_\gamma(M_\gamma-1)!!=\prod_\iota A_\iota I_\iota$, with $I_\iota$ the integral of the list $\iota$. Let $\mathcal G_\iota$ be the event $\mathcal G$ of Proposition~\ref{st:XI.4} for the list $\iota$, and $\mathcal G=\bigcap_\iota\mathcal G_\iota$. Bounding $Q_{|X|}(\mathcal E)$ by its supremum on $\mathcal G$ and by $1$ on $\mathcal G^c\subset\bigcup_\iota\mathcal G_\iota^c$, Proposition~\ref{st:XI.4} gives
 \[
- \PP_*(\mathcal E)\le2^{\sum_\iota k_\iota^2}\Bigl(\sup_{\mathcal G}Q_{|X|}(\mathcal E)+2\e^{-N^{1/6}}\Bigr).
+ \PP_*(\mathcal E)\le2^{\sum_\iota m_\iota^2}\Bigl(\sup_{\mathcal G}Q_{|X|}(\mathcal E)+2\e^{-N^{1/6}}\Bigr).
 \]
 
-\emph{On $\mathcal G$.} $Q_{|X|}$ does not change if $X^\iota$ is multiplied by $\sqrt{s_\iota/N}$; on $\mathcal G$ all entries of $Y_\iota(\sqrt{s_\iota/N}\,|X^\iota|)$ lie in $[1-\delta,1+\delta]$. So each permutation has its uniform probability up to a factor $((1+\delta)/(1-\delta))^{s}=1+O(s\delta)$, and the means of $n_{v\gamma}$ and of $n_{v\gamma}(n_{v\gamma'}-\ind_{\gamma=\gamma'})$ under $Q_{|X|}$ are $\ell_\gamma(1+O(s\delta))$ and $g_{\gamma\gamma'}(1+O(s\delta))$, the same for all $v$; for cells of different blocks we use the independence of $\pi_v^1$ and $\pi_v^2$. Fix one of these quantities with a nonzero mean $m_Q$; the mean is at least $\frac1{2s^2}$, since $\ell_\gamma\ge\frac1s$ and the nonzero $g_{\gamma\gamma'}$ are at least $\frac1{s^2}$. Under $Q_{|X|}$ it is a sum over $v$ of independent variables with values in $[0,s^2]$. By Lemma~\ref{st:XX.1} with the deviation $t=\frac12N^{9/10}m_Q$, it differs from $Nm_Q$ by more than $\frac12N^{-1/10}Nm_Q$ with probability at most $2\exp(-2t^2/(Ns^4))\le2\exp(-N^{4/5}/(8s^8))$. Since $s\delta\le4N^{1/200-2/5}\le\frac12N^{-1/10}$, outside this event the quantity is $N\ell_\gamma(1+O(N^{-1/10}))$, resp.\ $Ng_{\gamma\gamma'}(1+O(N^{-1/10}))$. There are at most $s^2$ cells and $s^4$ pairs of cells.
+\emph{On $\mathcal G$.} $Q_{|X|}$ does not change if $X^\iota$ is multiplied by $\sqrt{s_\iota/N}$; on $\mathcal G$ all entries of $Y_\iota(\sqrt{s_\iota/N}\,|X^\iota|)$ lie in $[1-\delta,1+\delta]$ (proof of Lemma~\ref{st:XI.3}(e)). So each permutation has its uniform probability up to a factor $((1+\delta)/(1-\delta))^{s}=1+O(s\delta)$, and the means of $n_{v\gamma}$ and of $n_{v\gamma}(n_{v\gamma'}-\ind_{\gamma=\gamma'})$ under $Q_{|X|}$ are $\ell_\gamma(1+O(s\delta))$ and $g_{\gamma\gamma'}(1+O(s\delta))$, the same for all $v$; for cells of different lists we use the independence of $\pi_v^1$ and $\pi_v^2$. Fix one of these quantities with a nonzero mean $m_Q$; then $m_Q\ge\frac1{2s^2}$. Under $Q_{|X|}$ it is a sum over $v$ of independent variables with values in $[0,s^2]$. By Lemma~\ref{st:XX.1} with the deviation $t=\frac12N^{9/10}m_Q$, it differs from $Nm_Q$ by more than $\frac12N^{-1/10}Nm_Q$ with probability at most $2\exp(-2t^2/(Ns^4))\le2\exp(-N^{4/5}/(8s^8))\le2\exp(-N^{18/25}/8)$, as $s^8\le N^{2/25}$. Since $s\delta\le N^{1/100-2/5}\le\frac12N^{-1/10}$, outside this event the quantity is $N\ell_\gamma(1+O(N^{-1/10}))$, resp.\ $Ng_{\gamma\gamma'}(1+O(N^{-1/10}))$. There are at most $s^2$ cells and $s^4$ pairs of cells.
 
-\emph{Conclusion.} Let $\mathcal E=\mathcal T^c$ be the set of families violating one of the relations. Since $\sum_\iota k_\iota^2\le s^2$ and $s\le4N^{1/200}$,
+\emph{Conclusion.} Let $\mathcal E=\mathcal T^c$ be the set of families violating one of the relations. Since $\sum_\iota m_\iota^2\le s^2\le N^{1/50}$,
 \[
- \PP_*(\mathcal T^c)\le2^{s^2}\bigl(4s^4\e^{-N^{4/5}/(8s^8)}+2\e^{-N^{1/6}}\bigr)\le\e^{-N^{1/10}}.\qedhere
+ \PP_*(\mathcal T^c)\le2^{s^2}\bigl(4s^4\e^{-N^{18/25}/8}+2\e^{-N^{1/6}}\bigr)\le\e^{-N^{1/10}}.\qedhere
 \]
 \end{proof}
 
 \subsection{The second moment}\label{ss:bl-second}
 
 \begin{proposition}\label{st:XI.6}
-Uniformly for blocks with $3\le s\le4b$, $\E_{\mu_s}f=1+o(1)$ and, with $m=s-1$,
+Uniformly over the lists with $3\le s\le N^{1/100}$, $\E_{\mu_s}f=1+o(1)$ and, with $q=s-1$,
 \begin{equation}\label{eq:s9}
- \log\E_{\mu_s}f^2=-\frac{(k-1)^2}2\Bigl(\log\Bigl(1-\frac1m\Bigr)+\frac1m+\frac1{2m^2}\Bigr)+o(1)\in\Bigl[o(1),\frac1{3m}+o(1)\Bigr].
+ \log\E_{\mu_s}f^2=-\frac{(m-1)^2}2\Bigl(\log\Bigl(1-\frac1q\Bigr)+\frac1q+\frac1{2q^2}\Bigr)+o(1)\in\Bigl[o(1),\frac1{3q}+o(1)\Bigr].
 \end{equation}
 In particular, if $s\to\infty$, then $\E_{\mu_s}f^2=1+o(1)$ and $\E_{\mu_s}|f-1|\le(\E_{\mu_s}f^2-2\E_{\mu_s}f+1)^{1/2}=o(1)$.
 \end{proposition}
@@ -190,38 +203,43 @@ In particular, if $s\to\infty$, then $\E_{\mu_s}f^2=1+o(1)$ and $\E_{\mu_s}|f-1|
 \begin{proof}
 The first claim was noted at the beginning of the section.
 
-\emph{Simplicity.} On the event $\mathcal T$ of Proposition~\ref{st:XI.5} (one block), every cell has $M_\gamma=N\sigma^2s^{-1}(1+O(N^{-1/10}))\ge N/(2s)$, and $M_\gamma$ is even $\PP_*$-almost surely. So, given $(\pi_v)\in\mathcal T$, we are in the setting of Section~\ref{ss:sm-cells} with $M_*=N/(2s)$, and Proposition~\ref{st:V.3} gives
+\emph{Simplicity.} On the event $\mathcal T$ of Proposition~\ref{st:XI.5} (one list), every cell has $M_\gamma=Na_ia_ls^{-1}(1+O(N^{-1/10}))\ge N/(2s)$, and $M_\gamma$ is even $\PP_*$-almost surely. So, given $(\pi_v)\in\mathcal T$, we are in the setting of Section~\ref{ss:sm-cells} with $M_*=N/(2s)$ (note $s\le N^{1/100}\le N^{1/10}$), and Proposition~\ref{st:V.3} gives
 \[
  \PP\bigl(\text{simple}\mid(\pi_v)\bigr)=\exp\bigl(-A_0+O(s^2N^{-1/10})+O(s^9/N)\bigr),\qquad A_0=\sum_\gamma\frac{g_{\gamma\gamma}}{2\ell_\gamma}+\frac14\sum_{\gamma,\gamma'}\frac{g_{\gamma\gamma'}^2}{\ell_\gamma\ell_{\gamma'}},
 \]
-since each term of \eqref{eq:s11} equals the corresponding term of $A_0$ up to a factor $1+O(N^{-1/10})$ (or both vanish), and $A_0\le s+s^2$ by the computation below. As $\PP_*(\mathcal T^c)\le\e^{-N^{1/10}}=o(\e^{-A_0})$, we get $\PP_*(\text{simple})=\e^{-A_0+o(1)}$. Now $g_{\gamma\gamma}/\ell_\gamma=(\sigma-1)^2/(s-1)$ for each of the $k^2$ cells, so the first sum of $A_0$ is $\frac{k^2(\sigma-1)^2}{2(s-1)}=\frac{(s-k)^2}{2(s-1)}$. Next $g_{\gamma\gamma'}^2/(\ell_\gamma\ell_{\gamma'})=(\sigma-\ind_{i=i'})^2(\sigma-\ind_{l=l'})^2/(s-1)^2$, and $\sum_{i,i'}(\sigma-\ind_{i=i'})^2=k^2\sigma^2-2k\sigma+k=s^2-2s+k$; so
+since each term of \eqref{eq:s11} equals the corresponding term of $A_0$ up to a factor $1+O(N^{-1/10})$ (or both vanish), and $A_0\le s+s^2$ by the computation below; here $s^2N^{-1/10}\le N^{-2/25}$ and $s^9/N\le N^{-91/100}$. As $\PP_*(\mathcal T^c)\le\e^{-N^{1/10}}=o(\e^{-A_0})$, because $A_0\le2N^{1/50}$, we get $\PP_*(\text{simple})=\e^{-A_0+o(1)}$. Now, for $\gamma=(i,l)$, $g_{\gamma\gamma}/\ell_\gamma=(a_i-1)(a_l-1)/(s-1)$, so the first sum of $A_0$ is $(\sum_i(a_i-1))^2/(2(s-1))=\frac{(s-m)^2}{2(s-1)}$. Next
 \[
- A_0=\frac{(s-k)^2}{2(s-1)}+\frac{(s^2-2s+k)^2}{4(s-1)^2}.
+ \frac{g_{\gamma\gamma'}^2}{\ell_\gamma\ell_{\gamma'}}=\frac1{(s-1)^2}\cdot\frac{a_i(a_{i'}-\ind_{i=i'})^2}{a_{i'}}\cdot\frac{a_l(a_{l'}-\ind_{l=l'})^2}{a_{l'}},
+\]
+and $\sum_{i,i'}a_i(a_{i'}-\ind_{i=i'})^2/a_{i'}=\sum_{i,i'}a_ia_{i'}-2\sum_ia_i+\sum_i1=s^2-2s+m$;
+so
+\[
+ A_0=\frac{(s-m)^2}{2(s-1)}+\frac{(s^2-2s+m)^2}{4(s-1)^2}.
 \]
 
 \emph{Assembly.} Since $\E_{\mu_s}f=\sum_HT/(\Nr_sT_0)$ and $\E_{\mu_s}f^2=\sum_HT^2/(\Nr_sT_0^2)$,
 \[
  \frac{\E_{\mu_s}f^2}{(\E_{\mu_s}f)^2}=\frac{\Nr_s\sum_HT(H)^2}{(\sum_HT(H))^2}.
 \]
-Insert \eqref{eq:s12} for $\Nr_s$ and for $\sum_HT$ (with $m$ replaced by $k$ and $a_i=\sigma$), \eqref{eq:s13} with $\PP_*(\text{simple})=\e^{-A_0+o(1)}$, and \eqref{eq:s14}. The factors $(\sigma!)^{2kN}$ and $s!^N$ cancel. By \eqref{eq:sm-dfact} and $k\sigma=s$, $(Ns-1)!!=\sqrt2\,(Ns/\e)^{Ns/2}(1+O(1/N))$ and $((N\sigma-1)!!)^{2k}=2^k(N\sigma/\e)^{Ns}(1+O(s/N))$; hence
+Insert \eqref{eq:s12} for $\Nr_s$ and for $\sum_HT$, \eqref{eq:s13} with $\PP_*(\text{simple})=\e^{-A_0+o(1)}$, and \eqref{eq:s14}. The factors $(\prod_ia_i!)^{2N}$ and $s!^N$ cancel. By \eqref{eq:sm-dfact} and $\sum_ia_i=s$, $(Ns-1)!!=\sqrt2\,(Ns/\e)^{Ns/2}(1+O(1/N))$ and $\prod_i((Na_i-1)!!)^2=2^m(N/\e)^{Ns}\prod_ia_i^{Na_i}(1+O(m/N))=2^m(N/\e)^{Ns}A\,(1+O(s/N))$; hence
 \[
- \frac{(Ns-1)!!\;\sigma^{sN}\,(N/(\e s))^{Ns/2}\,2^{k-1/2}}{((N\sigma-1)!!)^{2k}}=\frac{\sqrt2\cdot2^{k-1/2}}{2^k}\cdot\frac{(N/\e)^{Ns}\sigma^{Ns}}{(N\sigma/\e)^{Ns}}\,\bigl(1+O(s/N)\bigr)=1+O(s/N).
+ \frac{(Ns-1)!!\;A\,(N/(\e s))^{Ns/2}\,2^{m-1/2}}{\prod_i((Na_i-1)!!)^2}=\frac{\sqrt2\cdot2^{m-1/2}}{2^m}\cdot\frac{(N/\e)^{Ns}}{(N/\e)^{Ns}}\,\bigl(1+O(s/N)\bigr)=1+O(s/N).
 \]
 What remains is
 \[
- \frac{\E_{\mu_s}f^2}{(\E_{\mu_s}f)^2}=\exp\Bigl(-\frac{s^2-1}4-A_0+\frac{s^2-k}2+o(1)\Bigr)\Bigl(1-\frac1m\Bigr)^{-(k-1)^2/2}.
+ \frac{\E_{\mu_s}f^2}{(\E_{\mu_s}f)^2}=\exp\Bigl(-\frac{s^2-1}4-A_0+\frac{s^2-m}2+o(1)\Bigr)\Bigl(1-\frac1q\Bigr)^{-(m-1)^2/2}.
 \]
-Write $s=m+1$ and $k=n+1$. Then $s-k=m-n$ and $s^2-2s+k=m^2+n$, so
+Write $s=q+1$ and $m=n+1$. Then $s-m=q-n$ and $s^2-2s+m=q^2+n$, so
 \[
- A_0=\frac m2-n+\frac{n^2}{2m}+\frac{m^2}4+\frac n2+\frac{n^2}{4m^2},\qquad -\frac{m^2+2m}4-A_0+\frac{m^2+2m-n}2=-\frac{n^2}{2m}-\frac{n^2}{4m^2}.
+ A_0=\frac q2-n+\frac{n^2}{2q}+\frac{q^2}4+\frac n2+\frac{n^2}{4q^2},\qquad -\frac{q^2+2q}4-A_0+\frac{q^2+2q-n}2=-\frac{n^2}{2q}-\frac{n^2}{4q^2}.
 \]
-With $\E_{\mu_s}f=1+o(1)$ this gives the formula in \eqref{eq:s9}. Finally $\log(1-\frac1m)+\frac1m+\frac1{2m^2}=-\sum_{j\ge3}\frac1{jm^j}\in[-\frac2{3m^3},0]$ for $m\ge2$, and $n\le m$, which gives the interval. The last assertion follows, since $\E_{\mu_s}(f-1)^2=\E_{\mu_s}f^2-2\E_{\mu_s}f+1$.
+With $\E_{\mu_s}f=1+o(1)$ this gives the formula in \eqref{eq:s9}. Finally $\log(1-\frac1q)+\frac1q+\frac1{2q^2}=-\sum_{j\ge3}\frac1{jq^j}\in[-\frac2{3q^3},0]$ for $q\ge2$, and $n\le q$ since $m\le s$, which gives the interval. The last assertion follows, since $\E_{\mu_s}(f-1)^2=\E_{\mu_s}f^2-2\E_{\mu_s}f+1$.
 \end{proof}
 
-\subsection{Two blocks}\label{ss:bl-two}
+\subsection{Two lists}\label{ss:bl-two}
 
 \begin{proposition}\label{st:XI.7}
-Let $E_1,E_2$ be two blocks of distinct colours: $E_\iota$ consists of $k_\iota$ colours of degree $\sigma_\iota$, with $N\sigma_\iota$ even and $s_\iota=k_\iota\sigma_\iota\ge3$, and $s=s_1+s_2\le4b$. Let $\Qlaw$ be the uniform law on the lists of pairwise edge-disjoint spanning subgraphs of $K_N$, one for each colour of $E_1\cup E_2$, of the prescribed degrees, and let $f_\iota=f_{E_\iota}(G_{E_\iota})$. Then, uniformly,
+Let $E_1,E_2$ be two disjoint sets of colours, the colours of $E_\iota$ having degrees $a^\iota_1,\dots,a^\iota_{m_\iota}$, with every $Na^\iota_i$ even, total $s_\iota\ge3$, and $s=s_1+s_2\le N^{1/100}$. Let $\Qlaw$ be the uniform law on the lists of pairwise edge-disjoint spanning subgraphs of $K_N$, one for each colour of $E_1\cup E_2$, of the prescribed degrees, and let $f_\iota=f_{E_\iota}(G_{E_\iota})$. Then, uniformly,
 \begin{equation}\label{eq:s10}
  \E_\Qlaw(f_1f_2)=\frac{\E_{\mu_{s_1}}f_{E_1}^2}{\E_{\mu_{s_1}}f_{E_1}}\cdot\frac{\E_{\mu_{s_2}}f_{E_2}^2}{\E_{\mu_{s_2}}f_{E_2}}\,(1+o(1)).
 \end{equation}
@@ -234,21 +252,21 @@ Write $T_\iota=T_{E_\iota}$ and $T_{0\iota}=\Phi_{s_\iota}(E_\iota)$. Grouping t
 \]
 where $\sum'$ runs over these pairs.
 
-\emph{Denominator.} $\sum'T_1T_2$ is the number of lists of the colours of $E_1\cup E_2$, that is, $\sum_HT_{E_1\cup E_2}(H)$. By Corollary~\ref{st:V.4} for the list of the $k_1+k_2$ colours of $E_1\cup E_2$ (total degree $s$) and for $E_1$ and $E_2$ separately, the double factorials and factorials being the same on both sides,
+\emph{Denominator.} $\sum'T_1T_2$ is the number of lists of the colours of $E_1\cup E_2$, that is, $\sum_HT_{E_1\cup E_2}(H)$. By Corollary~\ref{st:V.4} for the list of the $m_1+m_2$ colours of $E_1\cup E_2$ (total degree $s\le N^{1/10}$) and for $E_1$ and $E_2$ separately, the double factorials and factorials being the same on both sides,
 \begin{align*}
- {\textstyle\sum'}T_1T_2&=\Bigl(\sum_{H_1}T_1\Bigr)\Bigl(\sum_{H_2}T_2\Bigr)\exp\Bigl(-\frac{s^2-k_1-k_2}4+\frac{s_1^2-k_1}4+\frac{s_2^2-k_2}4+o(1)\Bigr)\\
+ {\textstyle\sum'}T_1T_2&=\Bigl(\sum_{H_1}T_1\Bigr)\Bigl(\sum_{H_2}T_2\Bigr)\exp\Bigl(-\frac{s^2-m_1-m_2}4+\frac{s_1^2-m_1}4+\frac{s_2^2-m_2}4+o(1)\Bigr)\\
  &=\Bigl(\sum_{H_1}T_1\Bigr)\Bigl(\sum_{H_2}T_2\Bigr)\e^{-s_1s_2/2+o(1)}.
 \end{align*}
 
-\emph{Numerator.} Repeat the proof of Proposition~\ref{st:XI.1} with, at each vertex, one permutation of the places of each block, cells as in Section~\ref{ss:bl-profiles}, and two independent Gaussian matrices $X^1,X^2$. A datum is simple exactly when $H_1$ and $H_2$ are simple and edge-disjoint, and each pair $(H_1,H_2)$ with two ordered partitions of each graph has $(\sigma_1!)^{2k_1N}(\sigma_2!)^{2k_2N}$ representations. So
+\emph{Numerator.} Repeat the proof of Proposition~\ref{st:XI.1} with, at each vertex, one permutation of the places of each list, cells as in Section~\ref{ss:bl-profiles}, and two independent Gaussian matrices $X^1,X^2$. A datum is simple exactly when $H_1$ and $H_2$ are simple and edge-disjoint, and each pair $(H_1,H_2)$ with two ordered partitions of each graph has $(\prod_ia^1_i!)^{2N}(\prod_ia^2_i!)^{2N}$ representations. So
 \[
- {\textstyle\sum'}T_1^2T_2^2=\frac{\sigma_1^{s_1N}\sigma_2^{s_2N}}{(\sigma_1!)^{2k_1N}(\sigma_2!)^{2k_2N}}\,I_1I_2\,\PP_*(\text{simple}),
+ {\textstyle\sum'}T_1^2T_2^2=\frac{A_1A_2}{(\prod_ia^1_i!)^{2N}(\prod_ia^2_i!)^{2N}}\,I_1I_2\,\PP_*(\text{simple}),
 \]
-where $\PP_*$ is the law of Section~\ref{ss:bl-profiles} for the two blocks. On the event $\mathcal T$ of Proposition~\ref{st:XI.5}, Proposition~\ref{st:V.3} applies (degree $s$, $M_\gamma\ge N/(2s)$ for all cells, as $\ell_\gamma\ge1/s_\iota$). Its first sum is the sum of the first sums of $A_0^{1}$ and $A_0^{2}$, the values of $A_0$ for the two blocks, as there is no cross term. In its second sum, the pairs of cells of one block give the second sums of $A_0^1$ and $A_0^2$, and the pairs of cells of different blocks give
+with $A_\iota$ as in the proof of Proposition~\ref{st:XI.5} and $\PP_*$ the law of Section~\ref{ss:bl-profiles} for the two lists. On the event $\mathcal T$ of Proposition~\ref{st:XI.5}, Proposition~\ref{st:V.3} applies (degree $s$, $M_\gamma\ge N/(2s)$ for all cells, as $\ell_\gamma\ge1/s$). Its first sum is the sum of the first sums of $A_0^{1}$ and $A_0^{2}$, the values of $A_0$ for the two lists, as there is no cross term. In its second sum, the pairs of cells of one list give the second sums of $A_0^1$ and $A_0^2$, and the pairs of cells of different lists give
 \[
- \frac14\cdot2\sum_{\gamma\in E_1,\ \gamma'\in E_2}\frac{(\ell_\gamma\ell_{\gamma'})^2}{\ell_\gamma\ell_{\gamma'}}=\frac12\Bigl(\sum_{\gamma\in[k_1]^2}\ell_\gamma\Bigr)\Bigl(\sum_{\gamma'\in[k_2]^2}\ell_{\gamma'}\Bigr)=\frac{s_1s_2}2,
+ \frac14\cdot2\sum_{\gamma\in E_1,\ \gamma'\in E_2}\frac{(\ell_\gamma\ell_{\gamma'})^2}{\ell_\gamma\ell_{\gamma'}}=\frac12\Bigl(\sum_{\gamma\in[m_1]^2}\ell_\gamma\Bigr)\Bigl(\sum_{\gamma'\in[m_2]^2}\ell_{\gamma'}\Bigr)=\frac{s_1s_2}2,
 \]
-since $\sum_{\gamma\in[k_\iota]^2}\ell_\gamma=k_\iota^2\sigma_\iota^2/s_\iota=s_\iota$. As in the proof of Proposition~\ref{st:XI.6}, $\PP_*(\text{simple})=\exp(-A_0^1-A_0^2-s_1s_2/2+o(1))$. By \eqref{eq:s13} and the proof of Proposition~\ref{st:XI.6}, $\sum_{H_\iota}T_\iota^2=\sigma_\iota^{s_\iota N}(\sigma_\iota!)^{-2k_\iota N}I_\iota\,\e^{-A_0^\iota+o(1)}$; hence $\sum'T_1^2T_2^2=(\sum T_1^2)(\sum T_2^2)\e^{-s_1s_2/2+o(1)}$.
+since $\sum_{\gamma\in[m_\iota]^2}\ell_\gamma=\sum_{i,l}a^\iota_ia^\iota_l/s_\iota=s_\iota$. As in the proof of Proposition~\ref{st:XI.6}, $\PP_*(\text{simple})=\exp(-A_0^1-A_0^2-s_1s_2/2+o(1))$. By \eqref{eq:s13} and the proof of Proposition~\ref{st:XI.6}, $\sum_{H_\iota}T_\iota^2=A_\iota(\prod_ia^\iota_i!)^{-2N}I_\iota\,\e^{-A_0^\iota+o(1)}$; hence $\sum'T_1^2T_2^2=(\sum T_1^2)(\sum T_2^2)\e^{-s_1s_2/2+o(1)}$.
 
 \emph{Quotient.} The factors $\e^{-s_1s_2/2}$ cancel, and
 \[
@@ -259,9 +277,9 @@ since $\sum_{\gamma\in[k_\iota]^2}\ell_\gamma=k_\iota^2\sigma_\iota^2/s_\iota=s_
 \subsection{Proof of Proposition~\ref{prop:blocks}}\label{ss:bl-proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:blocks}]
-The colours of a block belong to an admissible list, so $N\sigma$ is even. For $N\ge N_0$ we have $b\ge3$.
+The colours belong to an admissible list, so every $Na_i$ is even. For $N\ge N_0$ we have $b\ge3$.
 
-(1) Let $b\le s\le4b$. By Proposition~\ref{st:XI.6}, $\log\E_{\mu_s}f^2\in[o(1),\frac1{3(s-1)}+o(1)]$, and $s-1\ge b-1\to\infty$; hence $\E_{\mu_s}f^2=1+o(1)$, and $\E_{\mu_s}|f-1|=o(1)$ by the last assertion of Proposition~\ref{st:XI.6}. All bounds are uniform.
+(1) Let $b\le s_S\le N^{1/100}$. By Proposition~\ref{st:XI.6}, $\log\E_{\mu_{s_S}}f_S^2\in[o(1),\frac1{3(s_S-1)}+o(1)]$, and $s_S-1\ge b-1\to\infty$; hence $\E_{\mu_{s_S}}f_S^2=1+o(1)$, and $\E_{\mu_{s_S}}|f_S-1|=o(1)$ by the last assertion of Proposition~\ref{st:XI.6}. All bounds are uniform.
 
-(2) Let $s_{E_1},s_{E_2}\ge b$ and $s_{E_1}+s_{E_2}\le4b$. By Proposition~\ref{st:XI.7} and part (1), together with $\E_{\mu_{s_\iota}}f_{E_\iota}=1+o(1)$, we get $\E_\Qlaw(f_{E_1}f_{E_2})=(1+o(1))^2(1+o(1))=1+o(1)$, uniformly.
+(2) Let $s_{S_1},s_{S_2}\ge b$ and $s_{S_1}+s_{S_2}\le N^{1/100}$. By Proposition~\ref{st:XI.7} and part (1), together with $\E_{\mu_{s_{S_\iota}}}f_{S_\iota}=1+o(1)$, we get $\E_\Qlaw(f_{S_1}f_{S_2})=(1+o(1))^2(1+o(1))=1+o(1)$, uniformly.
 \end{proof}

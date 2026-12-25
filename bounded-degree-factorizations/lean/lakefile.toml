@@ -1,0 +1,45 @@
+name = "boundedDegreeFactorizations"
+version = "1.0.0"
+description = "The asymptotic number of factorizations of the complete graph into regular factors of bounded degree"
+keywords = ["math", "combinatorics", "factorization", "regular graph", "asymptotic enumeration"]
+license = "Apache-2.0"
+defaultTargets = ["BoundedDegree"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Unmodified copies of the files of `one-factorizations/lean` of this repository which are used (see NOTICE).
+[[lean_lib]]
+name = "OneFactorizations"
+globs = ["OneFactorizations.+"]
+
+# The statements with Mathlib only (`BoundedDegree/Statement.lean`), the proofs, and tests.
+[[lean_lib]]
+name = "BoundedDegree"
+
+# The theorem on degrees of mixed sizes.
+[[lean_lib]]
+name = "MixedDegree"
+globs = ["MixedDegree.+"]
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

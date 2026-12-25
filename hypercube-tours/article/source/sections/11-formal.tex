@@ -1,0 +1,23 @@
+\section{Formal verification}\label{sec:formal}
+
+Theorem~\ref{thm:main} has been proved in Lean~4 with the library Mathlib (version 4.36.0 of both), without any hypothesis: the convergence in $L^p$ for tours and for $2$-factors, for all real $0<s<\infty$ and $1\le p<\infty$, the positivity of $\beta_{2,s}$, and the concentration bound for exponential and uniform costs. The constant is defined, as in Section~\ref{ss:constant}, from a solution of the equation; that there is exactly one solution is part of the formalization of~\cite{Vin26a}. The facts of Section~\ref{sec:setting} which the proof needs are proved in Lean, not assumed.
+
+The development is in the folder \texttt{hypercube-tours/lean} of the repository
+\begin{center}
+\url{https://github.com/emmavine/asymptotic-combinatorics}.
+\end{center}
+The file to read is \texttt{Challenge.lean}. It imports only Mathlib, defines the costs, the tours, the $2$-factors, the equation and the constant, and states the results as \texttt{hypercubeLimit} and \texttt{hypercubeConcentration}. The script \texttt{check.sh} builds the project, checks that these statements are those which are proved, and that the proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The statements of \texttt{Challenge.lean} were compared with Theorem~\ref{thm:main}, and the development was checked, by an AI agent which had not written the proofs. A fresh copy of the project was compiled and passed \texttt{check.sh}, and the program \texttt{leanchecker} accepted its $68$ modules, one at a time, Mathlib being taken as compiled. No human expert has reviewed the formalization.
+
+The formal proof does not always follow the text.
+\begin{itemize}
+\item Lemma~\ref{lem:faces} is replaced by a Sauer--Shelah count.
+\item The duality~\eqref{eq:dual} is replaced by a direct construction of potentials from an optimal integer solution.
+\item In Lemma~\ref{lem:rule}, the probability that some vertex near a given edge has large degree is bounded directly, along paths.
+\item In Lemma~\ref{lem:few} there is no change of measure: coordinates are resampled level by level, and the lower bound on the probability is $\exp(-C2^DD^{-\tau})$ instead of $\e^{-C2^b}$, which suffices.
+\item In Lemma~\ref{lem:fresh} the costs are normalized by $D^{1/s}$ instead of $d^{1/s}$, and Gaussian concentration is proved with a weaker constant.
+\end{itemize}
+So the lemmas of this paper have not all been checked as they are written.
+
+The following have \emph{not} been formally verified: Corollary~\ref{cor:unique}, which also relies on a theorem of~\cite{Vin26a} that has not been verified; Section~\ref{sec:regular}, in particular Proposition~\ref{prop:necklace}; the numerical value $2.0415\ldots$; and the statements about the literature. The formalization does not certify this text.

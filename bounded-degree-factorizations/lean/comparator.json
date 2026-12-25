@@ -1,0 +1,7 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["MixedDegree.theoremMain", "BoundedDegree.theoremA", "BoundedDegree.theoremB", "MixedDegree.corollaryC_main",
+    "MixedDegree.corollaryC_main_sharp", "BoundedDegree.corollaryDMean", "BoundedDegree.corollaryDCount"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

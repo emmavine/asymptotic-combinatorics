@@ -1,7 +1,7 @@
 # Programs for the numerical section
 
 These programs compute the numbers of Section 10 (Tables 3, 4, 5 and 6) of the article
-"Factorizations of the complete graph into regular factors of bounded degree".
+"Factorizations of the complete graph with at most two factors of unbounded degree".
 R(d_1, ..., d_r) is the number of ordered partitions of the edge set of K_N into spanning
 regular subgraphs of degrees d_1, ..., d_r (so d_1 + ... + d_r = N - 1). Every program prints,
 for each list, log R - log Phi and eps_num = log R - log Phi - (1/N) sum_i u(d_i), with

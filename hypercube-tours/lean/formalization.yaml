@@ -1,0 +1,63 @@
+version: "v0.4"
+
+project:
+  name: "Random link tours of the hypercube"
+  description: >-
+    Least cost of a tour of the hypercube Q_n whose edges have independent costs with distribution function F,
+    F(t)/t^s -> 1 at zero. For every s > 0, and costs with a finite pth moment, the rescaled cost converges in L^p to the
+    constant beta_{2,s} of the random link travelling salesman problem, and so does the least cost of a 2-factor. For
+    exponential and uniform costs there is exponential concentration. No hypothesis is assumed. The formal statements use
+    Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60C05", "05C45", "05C80", "90C27"]
+
+sources:
+  - title: "Random link tours of the hypercube"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25636268"
+    type: "original-proof"
+    relationship: "other"
+    location: "hypercube-tours/article/hypercube-tours.pdf in this repository"
+    note: >-
+      Version 2 of the article. Theorem 1 is formalized. The formal proof does not follow every argument of the
+      article.
+
+status:
+  scope: >-
+    Formalized: Theorem 1 (limit in L^p of the least cost of a tour and of a 2-factor of the hypercube, and concentration
+    for exponential and uniform costs). Not formalized: the corollary on essential uniqueness, the proposition on other
+    regular graphs, the numerical value of the constant. The two sorry of Challenge.lean are the statements to be proved;
+    their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.2", "Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code (for the Claude models)"
+      tool_setup: >-
+        Astra 6.2 and 6.3: original manuscript. Claude: preparation of the article, Lean formalization, preparation of the
+        Lean repository.
+  notes: >-
+    This work relies heavily on AI systems. The original manuscript was prepared with Astra (versions 6.2 and 6.3). Claude
+    (Anthropic; the models Opus 5.6 and Sonnet 5.6, used through Claude Code) was then used to prepare the article and the
+    formal proof. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states Theorem 1 of the article. Several proofs differ from those of the article: see README.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Checked by the Lean kernel, and the modules accepted one at a time by leanchecker. The work has not been reviewed by a
+    human expert.

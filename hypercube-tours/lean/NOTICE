@@ -1,0 +1,11 @@
+Random link tours of the hypercube
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The folder Tours/ and the file Tours.lean are a part of the formalization of the folder `random-tours` of the repository
+https://github.com/emmavine/asymptotic-combinatorics (same author, Apache License 2.0): the modules which are used here.
+Tours/LpTools.lean and Tours/Main.lean are shortened to the declarations which are used (and the uniform law, used by
+Audit/Sanity.lean); LpTools imports Tours.Statement, and Main imports Tours.Concentration and Tours.LpTools. The other files are unchanged.
+
+HyperTours/Prob/Borrowed.lean (counting of sign patterns and of integer vectors) and the first section of
+HyperTours/Prob/Matching.lean (potentials in a graph without negative cycles) are adapted from the formalization of the
+folder `random-assignment` of the same repository (same author, Apache License 2.0).

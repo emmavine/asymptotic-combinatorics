@@ -5,15 +5,18 @@
 \pdftrailerid{}
 \pdfsuppressptexinfo=-1
 
-\hypersetup{pdftitle={Factorizations of the complete graph into regular factors of bounded degree},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+% The title is defined here only; the line breaks are dropped in the PDF metadata.
+\newcommand{\papertitle}{Factorizations of the complete graph\texorpdfstring{\\}{} with at most two factors of unbounded degree}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
 
 \begin{document}
 
-\title[Factorizations into factors of bounded degree]{Factorizations of the complete graph\\ into regular factors of bounded degree}
+% amsart sets the title in capitals only if it receives the text itself, not the macro.
+\begingroup\edef\x{\endgroup\noexpand\title[Factorizations into factors of bounded degree]{\unexpanded\expandafter{\papertitle}}}\x
 \author{Emma Vine}
 \email{emma.vine000@gmail.com}
 \subjclass[2020]{Primary 05C70; Secondary 05A16, 05C80}
-\keywords{graph factorization, regular factor, random regular graph, asymptotic enumeration, entropy method, cluster expansion}
+\keywords{graph factorization, regular factor, random regular graph, asymptotic enumeration, entropy method, cluster expansion, second moment}
 
 \begin{abstract}
 \input{sections/00-abstract}

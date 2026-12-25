@@ -4,14 +4,14 @@ Recall from Section~\ref{ss:cube} that $Q_d$ has $V=2^d$ vertices, that $R$ is a
 
 Fix an admissible matching $R$ in $Q_d$. Call an ordinary edge \emph{cheap} if $Y_e\le h_0$, and let $\cB$ be the event that the graph formed by the cheap edges together with $R$ has no cycle of length at most $\ell$. The law of the marks conditioned on $\cB$ is used only as an auxiliary tool.
 
-The first lemma says that forbidding these short cycles is a mild conditioning: it has a probability which is not too small, it barely changes events depending on few edges, and it only increases the marks.
+The first lemma says that forbidding these short cycles is a mild conditioning: it has a probability which is not too small, it barely changes events depending on few edges, and it can only make decreasing events less likely. Here an event of the marks is \emph{increasing} if it remains true when marks are raised, and \emph{decreasing} if it remains true when they are lowered.
 
 \begin{lemma}\label{lem:cond}
 Uniformly over admissible $R$ the following holds.
 \begin{enumerate}
 \item $\PP(\cB)\ge\exp(-CVd^{-1/2})$.
 \item If an event $\mathcal D$ depends only on the marks on a fixed set $I$ of edges, then $\PP(\mathcal D\mid\cB)\le\PP(\mathcal D)\exp(C|I|d^{-3/2})$.
-\item One can construct on the same space independent marks $Y$ and marks $\bar Y$ with the law conditioned on $\cB$ so that $Y_e\le\bar Y_e$ for all $e$.
+\item If $\mathcal G$ is a decreasing event of the marks, then $\PP(\mathcal G)\ge\PP(\mathcal G\mid\cB)$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -29,7 +29,7 @@ The events $E_\gamma^{c}$ are decreasing functions of the independent indicators
 \]
 and by positive correlation $\PP(\cB_2\mid\cB_1)\ge\prod(1-\PP(E_\gamma))$ over the cycles meeting $I$ in an ordinary edge. Every $\PP(E_\gamma)$ is at most $1/2$ by~\eqref{eq:incident}, and $-\log(1-x)\le2x$ on $[0,1/2]$. This gives (2), and the same product over all cycles gives (1).
 
-For (3), reveal the indicators one after the other. Conditionally on $\cB$ and on the previous ones, the probability that the next edge is cheap is at most its unconditioned value, again by positive correlation. So the two indicator fields can be coupled, with the same uniform variables, in such a way that the conditioned one is the smaller. Then choose the marks inside each of the two classes, cheap and not cheap, with common randomness. The reserved marks do not enter $\cB$ and are taken equal.
+For (3), the event $\cB$ is increasing, since raising marks only removes cheap edges. Harris' inequality holds for any independent real variables, here the marks: increasing events are positively correlated, and an increasing and a decreasing event are negatively correlated. So $\PP(\mathcal G\cap\cB)\le\PP(\mathcal G)\,\PP(\cB)$.
 \end{proof}
 
 We now describe the degrees left to fill. A \emph{completion} of $R$ is a set of ordinary edges with degree $r_v=2-\ind_{\{v\in S\}}$ at every vertex $v$; together with $R$ it forms a $2$-factor. It has $V-|R|$ edges.

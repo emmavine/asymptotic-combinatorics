@@ -1,0 +1,24 @@
+Origin of the code
+==================
+
+OneFactorizations/
+
+These 12 files are unmodified copies of files of the library of the same name in the folder one-factorizations/lean of the
+repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0). Only the files needed to compile
+BoundedDegree/ were taken.
+
+BoundedDegree/
+
+BoundedDegree/Local/Bregman.lean is adapted (namespace and imports) from DenseHost/Reference/Bregman.lean of the folder
+dense-host-factorizations/lean of the same repository, by the same author, under the same license. Other files of
+BoundedDegree/ follow arguments of the libraries of that repository.
+
+MixedDegree/
+
+Several files of MixedDegree/ generalise files of BoundedDegree/Blocks/ and of the reduction to degrees of mixed sizes.
+
+No code from another formalization is included.

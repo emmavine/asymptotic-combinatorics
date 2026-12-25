@@ -2,13 +2,21 @@
 
 \subsection{Two tools}
 \begin{lemma}\label{lem:centres}
-Let $\kappa>0$ and let $j=2h$ with an integer $h>\kappa$. There is a random map $\pi$ of the vertices of $Q_d$ into themselves, independent of the marks, such that for every function $f$ on the vertices, with $g_{ij}=f_i-f_j$,
+Let $\kappa\ge1$ be an integer. For every large $d$ there is a random map $\pi$ of the vertices of $Q_d$ into themselves, independent of the marks, such that always $|\im\pi|\le Cmd^{-\kappa}$, and such that for every function $f$ on the vertices, with $g_{ij}=f_i-f_j$,
 \[
-   \E|\im\pi|\le Cmd^{-\kappa},\qquad\E\sum_v|f_v-f_{\pi(v)}|\le4j\norm g .
+   \E\sum_v|f_v-f_{\pi(v)}|\le2\kappa\norm g .
 \]
 \end{lemma}
 \begin{proof}
-Let $P^j$ be the $j$-step transition matrix of the simple random walk. By Cauchy--Schwarz and symmetry $P^{2h}(v,w)\le P^{2h}(v,v)$, and a walk of $2h$ steps returns only if every direction is used an even number of times, so $P^{2h}(v,v)=O_h(d^{-h})$. Mark every vertex independently with probability $p_0=d^{-\kappa}$, and let $\mu_v=\sum_wP^j(v,w)\ind_{\{w\text{ marked}\}}$, of mean $p_0$. The summands are bounded by $O(d^{-h})$ and $h>\kappa$, so by Chernoff's inequality $\PP(\mu_v<p_0/2)\le\exp(-cd^{h-\kappa})$. If $\mu_v<p_0/2$ put $\pi(v)=v$. Otherwise choose $\pi(v)=w$ among the marked vertices with probability $P^j(v,w)/\mu_v$. The number of images is at most the number of marks plus the number of exceptional vertices, which gives the first bound. By the second rule $\PP(\pi(v)=w)\le2P^j(v,w)/p_0\cdot\PP(w\text{ marked})=2P^j(v,w)$. Hence $\E\sum_v|f_v-f_{\pi(v)}|\le2\sum_{v,w}P^j(v,w)|f_v-f_w|$. By the triangle inequality along the walk and stationarity of the uniform law, this is at most $2j\sum_{v,w}P(v,w)|f_v-f_w|=4j\norm g$.
+We use the Hamming code on $\kappa$ disjoint blocks of coordinates. Let $k$ be the largest integer with $2^k\le d/\kappa$. Identify the coordinates with $\mathbb Z/d\mathbb Z$, and choose distinct coordinates $c_{i,b}$, for $1\le i\le\kappa$ and $b\in\mathbb F_2^k\setminus\{0\}$. Let $t$ be uniform in $\mathbb Z/d\mathbb Z$ and $z$ uniform among the vertices. The \emph{syndrome} of block $i$ at a vertex $u$ is $\sigma_i(u)=\sum b$, the sum in $\mathbb F_2^k$ over those $b$ with $u_{c_{i,b}+t}=1$. Define $\pi(v)$ by putting $u=v+z$ (addition modulo $2$) and changing in $v$, for each $i$ with $\sigma_i(u)\ne0$, the coordinate $c_{i,\sigma_i(u)}+t$.
+
+The same change applied to $u$ makes all syndromes zero. So $\pi(v)+z$ lies in the set of vertices with all syndromes zero. The map $u\mapsto(\sigma_1(u),\dots,\sigma_\kappa(u))$ is linear and onto $\mathbb F_2^{k\kappa}$, so this set, and hence $\im\pi$, has at most $2^{d-k\kappa}\le(2\kappa/d)^\kappa2^d$ elements.
+
+Go from $v$ to $\pi(v)$ by changing these coordinates one after the other, a path of at most $\kappa$ edges. For fixed $t$ and $v$, averaging over $z$ is the same as averaging over $u$. For fixed $t$ and $u$, the direction of the $i$th step is determined, and as $v$ runs over all vertices the starting points of this step run over all vertices. So if $G(c)=\sum_x|f(x)-f(x+1_c)|$, where $1_c$ is the word with a single one in position $c$, then the triangle inequality gives
+\[
+   \sum_v|f_v-f_{\pi(v)}|\ \text{ averaged over }z\ \le\ 2^{-d}\sum_u\sum_{i:\,\sigma_i(u)\ne0}G(c_{i,\sigma_i(u)}+t)=\sum_{i\le\kappa}2^{-k}\sum_{b\ne0}G(c_{i,b}+t),
+\]
+since $\sigma_i(u)$ is uniform on $\mathbb F_2^k$. The average over $t$ of $G(c+t)$ is $d^{-1}\sum_cG(c)=2\norm g$, and there are fewer than $2^k$ values of $b$. This gives the bound $2\kappa\norm g$.
 \end{proof}
 
 \begin{lemma}\label{lem:faces}
@@ -53,11 +61,11 @@ because $D_e\le\max(W_e,W_e^a)$ and so $D_e\le t/4$ as soon as $W_e\le\min(t/4,(
 \begin{equation}\label{eq:levelhyp}
    \norm g\le6Bm,\qquad\sum_{e\notin R}\pos{g_e-D_e}\le Bm .
 \end{equation}
-Let $\kappa$ be a large constant. We claim that for each $t\ge B/8\ge1$, except with probability at most $C\exp(-cmd^{-\kappa}\log d)$, all such $g$ satisfy
+Let $\kappa$ be a large integer. We claim that for each $t\ge B/8\ge1$, except with probability at most $C\exp(-cmd^{-\kappa}\log d)$, all such $g$ satisfy
 \begin{equation}\label{eq:level}
    \frac t{md}\,\#\{e\notin R:g_e\ge t\}\le C\,\frac{B\log(\e+t/B)+td^{-\kappa}\log d}{\min(t^\sigma,d)},
 \end{equation}
-with $C,c$ independent of $B$ and $t$. By Lemma~\ref{lem:centres} and Markov's inequality, for every fixed $g$ as in~\eqref{eq:levelhyp} the map $\pi$ satisfies with probability at least $1/2$
+with $C,c$ independent of $B$ and $t$. By Lemma~\ref{lem:centres} and Markov's inequality, for every fixed $g$ as in~\eqref{eq:levelhyp} the random map $\pi$ satisfies with probability at least $1/2$
 \begin{equation}\label{eq:good}
    |\im\pi|\le C_1md^{-\kappa},\qquad\sum_v|\delta_v|\le C_1Bm,\qquad\delta_v:=f_v-f_{\pi(v)},
 \end{equation}

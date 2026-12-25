@@ -1,0 +1,44 @@
+name = "hyperTours"
+version = "1.0.0"
+description = "Random link tours of the hypercube"
+keywords = ["math", "probability", "combinatorics", "travelling salesman problem", "random graph", "2-factor", "hypercube"]
+license = "Apache-2.0"
+defaultTargets = ["HyperTours", "Audit"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.unnecessarySimpa = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The part of the library `Tours` of the folder `random-tours` which is used here (see `NOTICE`).
+[[lean_lib]]
+name = "Tours"
+
+# The proof.
+[[lean_lib]]
+name = "HyperTours"
+
+# Checks of the definitions.
+[[lean_lib]]
+name = "Audit"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
