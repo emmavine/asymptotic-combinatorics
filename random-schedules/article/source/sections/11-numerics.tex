@@ -1,0 +1,43 @@
+\section{Numerical data}\label{sec:numerics}
+
+The programs are in the folder \texttt{program} which accompanies this paper. They are not part of the proofs, and nothing in this section is formally verified.
+
+\subsection{Exact values}
+For $N=6$ and $N=8$ all one-factorizations were enumerated: $6$ and $6240$, when the order of the rounds is forgotten. For $N=6$ the union of any two rounds is a Hamiltonian cycle, so $X=0$. For $N=8$ the values of $X$ are
+\[
+\begin{tabular}{l|rrrrrr}
+$X$ & $0$ & $6$ & $14$ & $18$ & $26$ & $42$\\
+\hline
+number of one-factorizations & $960$ & $1680$ & $2520$ & $420$ & $630$ & $30$
+\end{tabular}
+\]
+with mean $\frac{147}{13}\approx11.31$. For $N=10$ the exact mean is $\frac{26310}{2533}\approx10.387$. It was obtained by counting the one-factorizations which contain two given rounds, for the two possible cycle types; the same count gives the known total $1\,225\,566\,720$. These orders are too small to show the asymptotic behaviour.
+
+\subsection{Simulation}
+For larger $N$ we first ran the sequential construction. Each perfect matching was sampled with a Markov chain whose stationary law is exactly uniform. A move breaks an edge of the current matching and lets one of its ends walk randomly along alternating paths until the matching is complete again. We then corrected the bias by a Markov chain on one-factorizations which preserves $\U$: it resamples the way in which the union of three random rounds is divided into three perfect matchings. We have no bound for the mixing time of these chains, and we do not know whether the second one is irreducible. As a check, for $N=8$ we compared the frequencies of the values of $X$ with the exact law in four independent runs of $200000$ samples: the chi-square statistics, with five degrees of freedom, are $11.8$, $2.3$, $6.3$ and $3.9$, so we see no systematic deviation; for $N=10$ the simulated mean is $10.385\pm0.004$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r r r r r r r r}
+\toprule
+ & & \multicolumn{3}{c}{four-cycles $X$} & order $4$ & \multicolumn{2}{c}{six-cycles}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}
+$N$ & samples & mean${}-\frac{N(N-1)}8$ & $\frac{\text{variance}}{N^2/8}$ & skewness & $\frac{\text{mean}}{N/24}$ & $\frac{\text{variance}}{N^2/12}$ & correlation\\
+\midrule
+$6$ & exact & $-3.750$ & $0$ & & $0$ & $0$ & \\
+$8$ & exact & $+4.308$ & $7.440$ & $0.49$ & $4.846$ & $0$ & \\
+$10$ & exact mean & $-0.863$ & & & & & \\
+\midrule
+$12$ & $200000$ & $-0.069\pm0.011$ & $1.252$ & $0.51$ & $0.986$ & $1.640$ & $-0.165$\\
+$16$ & $150000$ & $-0.131\pm0.015$ & $1.099$ & $0.27$ & $0.989$ & $1.081$ & $+0.011$\\
+$24$ & $100000$ & $-0.187\pm0.028$ & $1.057$ & $0.16$ & $0.990$ & $1.007$ & $+0.006$\\
+$32$ & $60000$ & $-0.227\pm0.047$ & $1.034$ & $0.10$ & $0.988$ & $1.008$ & $+0.001$\\
+$40$ & $40000$ & $+0.048\pm0.072$ & $1.036$ & $0.09$ & $0.998$ & $0.995$ & $-0.001$\\
+$60$ & $15000$ & $-0.012\pm0.175$ & $1.020$ & $0.09$ & $1.002$ & $1.004$ & $-0.002$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Two-coloured four-cycles, sub-one-factorizations of order $4$ and two-coloured six-cycles. The numbers after $\pm$ are standard errors. The last column is the correlation between the numbers of six-cycles and of four-cycles. By Theorem~\ref{thm:clt} the third column is $o(N)$; the limit law suggests the limits $1$ and $0$ for the fourth and fifth columns.}\label{tab:data}
+\end{table}
+
+Table~\ref{tab:data} agrees with Theorem~\ref{thm:clt}, and also suggests that $\Var X\sim N^2/8$. The columns for six-cycles support the expectation stated in Section~\ref{sec:remarks}. For Hamiltonian pairs, the ratio of the variance to the mean of their number is $0.633$, $0.675$ and $0.726$ for $N=32$, $40$ and $60$, while the proportion of the other pairs is $0.626$, $0.667$ and $0.730$. This is close to what one would find if the pairs were uncorrelated. Finally, for $N=60$ one has $\rho_N=4$ in Theorem~\ref{thm:max}, and the largest $X_{ik}$ was $3$ or $4$ in $97\%$ of the samples.

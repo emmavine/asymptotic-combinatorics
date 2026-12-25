@@ -1,0 +1,118 @@
+\section{Unions of a fixed number of rounds}\label{sec:unions}
+
+We prove Theorems~\ref{thm:unions} and~\ref{thm:deficit}. The integer $r\ge3$ is fixed, and constants may depend on it. In this section $D$ always denotes a set of $r$ colours. Let $\kappa_r\in(0,\kappa]$ be a small constant, which depends only on $r$, and $\tau_r=\lfloor\kappa_rN\rfloor$. For a set $S$ of vertices let $\partial_DS$ be the set of the edges of $G_D$ between $S$ and its complement. Finally $I(x)=-x\log x-(1-x)\log(1-x)$ for $0<x<1$, and $I(0)=0$.
+
+\subsection{All sets of colours at the same time}
+Cut the colours into $K=\lceil2r/\kappa_r\rceil$ blocks of at most $\lceil d/K\rceil$ colours. Every set $D$ lies in the union of $r$ blocks, which contains at most $\tau_r$ colours. Let $\mathcal B$ be a property of $D$ which depends only on $G_D$. By exchangeability and Theorem~\ref{thm:input}, as in Section~\ref{sec:patterns},
+\begin{equation}\label{eq:alld}
+ \U(\text{some $D$ has }\mathcal B)\le\binom Kr\bigl(\Qlaw(\text{some }D\subset\{1,\dots,\tau_r\}\text{ has }\mathcal B)+o(1)\bigr).
+\end{equation}
+The number $K$ does not depend on $N$. So it is enough to consider $\Qlaw$ and the first $\tau_r$ rounds. There are at most $N^r$ sets $D$ of these colours, and a union bound over them is possible.
+
+\subsection{Edge expansion}
+
+\begin{lemma}\label{lem:leave}
+Let $S$ be a set of $s\le N/2$ vertices, let $0\le k\le s$ be of the parity of $s$, and $h=\frac{s-k}2$. For every history of $t<\tau_r$ rounds, the conditional probability under $\Qlaw$ that $M_{t+1}$ has exactly $k$ edges between $S$ and its complement is at most $\binom sk(1-6\kappa_r)^{-h}\binom nh^{-1}$.
+\end{lemma}
+\begin{proof}
+Choose the $k$ vertices of $S$ whose partners are outside $S$. The $2h$ other vertices of $S$ form a set which $M_{t+1}$ maps to itself. The probability of this was bounded by $(1-6\kappa)^{-h}\binom nh^{-1}$ in the proof of Theorem~\ref{thm:sub}, for colours at most $\kappa N$; use the same bound with $\kappa_r$ in place of $\kappa$.
+\end{proof}
+
+\begin{proposition}\label{prop:edges}
+Let $\delta=\frac1{8(3r+2)}$, and let $\kappa_r$ be small enough. Under $\Qlaw$, with probability $1-o(1)$, every $D\subset\{1,\dots,\tau_r\}$ satisfies
+\begin{equation}\label{eq:edgeexp}
+ |\partial_DS|\ge\delta|S|\qquad\text{for all sets $S$ of vertices with }1\le|S|\le N/2,
+\end{equation}
+except, if $r=3$, those for which $G_D$ has a connected component with $4$ or $6$ vertices.
+\end{proposition}
+\begin{proof}
+Let $D$ and $S$ violate \eqref{eq:edgeexp}, let $s=|S|$, and let $k_1,\dots,k_r$ be the numbers of edges of the $r$ colours in $\partial_DS$, so that $k=\sum k_i<\delta s$. If $s\le r$, every vertex of $S$ has a neighbour in $G_D$ outside $S$ and $k\ge s$. So $s\ge r+1$. Lemma~\ref{lem:leave} holds for every history, so the bounds for the $r$ colours may be multiplied.
+
+\emph{No edge leaves $S$.} Then $s=2h$ is even. Since $\binom{2n}{2h}\le(2h+1)\binom nh^2$, the mean number of pairs $(D,S)$ is at most
+\begin{equation}\label{eq:closedr}
+ N^r\sum_h(2h+1)(1-6\kappa_r)^{-rh}\binom nh^{-(r-2)}.
+\end{equation}
+If $r\ge4$, then $s\ge r+1$ and the parity give $h\ge3$. The term $h=3$ is $O(N^{r-3(r-2)})=O(N^{-2})$. For $4\le h\le n/2$ both $\binom n4$ and $2^h$ are lower bounds for $\binom nh$. Write $r-2=a+b$ with $a=\frac{r+1}4$ and $b=\frac{3r-9}4>0$. If $(1-6\kappa_r)^{-r}<2^{b}$, these terms add up to $O(N^{r-4a})=O(N^{-1})$. If $r=3$ the terms $h=2$ and $h=3$ correspond to the exceptions, because the vertex set of a component with $4$ or $6$ vertices is such a set $S$, and conversely a set $S$ of $4$ or $6$ vertices which no edge leaves is the vertex set of one component. For $h\ge4$ we use $\binom nh\ge\binom n4^{7/8}2^{h/8}$ and obtain $O(N^{-1/2})$.
+
+\emph{Some edge leaves $S$.} Then $1\le k<\delta s$, so $s>1/\delta$. Let $x=s/N\le\frac12$. We have $\binom Ns\le\e^{NI(x)}$ and $\binom n{h_i}\ge\frac1{n+1}\e^{nI(h_i/n)}$, where $h_i=\frac{s-k_i}2$ and $\frac{h_i}n=\frac{s-k_i}N\ge(1-\delta)x$. As $I$ is increasing on $[0,\frac12]$, concave, and $I(0)=0$, we get $I(h_i/n)\ge(1-\delta)I(x)$. Moreover $\prod_i\binom s{k_i}\le\binom{rs}k\le\e^{rsI(\delta/r)}$, and there are at most $(s+1)^r$ sequences $(k_i)$. So for given $s$ the mean number of pairs $(D,S)$ is at most $\e^{E(s)}$ with
+\[
+ E(s)=NI(x)\Bigl(1-\frac r2(1-\delta)\Bigr)+s\Bigl(rI\bigl(\tfrac\delta r\bigr)+\frac r2\log\frac1{1-6\kappa_r}\Bigr)+3r\log N .
+\]
+The first bracket is at most $-0.48$. As $rI(\delta/r)\le\delta(1+\log\frac r\delta)$ decreases with $r$ and is less than $0.075$ for $r=3$, the second bracket is at most $\frac18\log2$ if $\kappa_r$ is small. Since $NI(x)\ge s\log\frac Ns\ge s\log2$, it follows that $E(s)\le-\frac14NI(x)+3r\log N$. If $s\le\sqrt N$, then $NI(x)\ge\frac s2\log N\ge\frac1{2\delta}\log N$ and $E(s)\le(3r-\frac1{8\delta})\log N=-2\log N$. If $s>\sqrt N$, then $E(s)\le-\frac{\log2}4\sqrt N+3r\log N$. The sum of $\e^{E(s)}$ over $s$ tends to zero.
+\end{proof}
+
+\subsection{Distance from bipartite graphs}
+
+\begin{proposition}\label{prop:bip}
+Let $\rho=4\kappa_r$, with $\kappa_r$ small enough. Under $\Qlaw$, with probability $1-o(1)$, the following holds for all $D\subset\{1,\dots,\tau_r\}$ and all disjoint sets $B,C$ of vertices with $|B\cup C|\ge(1-\rho)N$: there are at least $\rho N$ pairs $(x,i)$ with $x\in B\cup C$ and $i\in D$ such that $M_i(x)$ is not in the other one of the two sets.
+\end{proposition}
+\begin{proof}
+Otherwise each $M_i$, $i\in D$, has at least $\frac12(N-2\rho N)$ edges between $B$ and $C$, hence contains a set of $h=\lfloor(\frac12-\rho)N\rfloor$ such edges. In particular $|B|,|C|\ge h$, and so $|B|,|C|\le(\frac12+\rho)N+1$. Below, $o_\kappa(1)$ is a quantity which is arbitrarily small if $\kappa_r$ is small and then $N$ is large. There are at most $\binom{|B|}h\binom{|C|}hh!=\e^{o_\kappa(1)N}h!$ sets of $h$ disjoint edges between $B$ and $C$. By Lemma~\ref{lem:crude}, applied $h$ times, a round contains a given one of them with conditional probability at most $\prod_{u<h}(N-2u-2-2\kappa_rN)^{-1}$. For $u<h$ we have $N-2u\ge2\rho N=8\kappa_rN$, so replacing the factors by $(N-2u)^{-1}$ costs at most
+\[
+ \exp\Bigl(\sum_{u<h}\frac{6\kappa_rN}{N-2u}\Bigr)=\e^{o_\kappa(1)N}.
+\]
+Since $\prod_{u<h}(N-2u)=2^h\frac{n!}{(n-h)!}$ and $h!\,(n-h)!\le n!$, a round has the required property for given $B,C$ with conditional probability at most $2^{-h}\e^{o_\kappa(1)N}=2^{-N/2}\e^{o_\kappa(1)N}$. There are at most $2^N\e^{o_\kappa(1)N}$ pairs $(B,C)$ and $N^r$ sets $D$. So the mean number of exceptions is at most $N^r2^{N(1-r/2)}\e^{o_\kappa(1)N}$, which tends to zero because $r\ge3$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:unions}(a)}
+Let $D$ satisfy \eqref{eq:edgeexp} and the conclusion of Proposition~\ref{prop:bip}. Consider the bipartite double cover $\widetilde G$ of $G_D$: its vertices are $(x,0)$ and $(x,1)$ for all vertices $x$ of $K_N$, and $(x,0)$ is joined to $(y,1)$ if $xy\in G_D$. It is $r$-regular with $2N$ vertices, and its eigenvalues are the numbers $\pm\lambda_l(G_D)$, $1\le l\le N$. So its second largest eigenvalue is $\max(\lambda_2(G_D),-\lambda_N(G_D))$. We bound its edge expansion.
+
+A set of vertices of $\widetilde G$ is of the form $L\times\{0\}\cup R\times\{1\}$. Let $1\le m=|L|+|R|\le N$. The number of edges which leave this set is
+\[
+ b=\#\{(x,i):x\in L,\ M_i(x)\notin R\}+\#\{(x,i):x\in R,\ M_i(x)\notin L\},
+\]
+where $i$ runs over $D$. Let $A=L\cap R$, $B=L\setminus R$, $C=R\setminus L$ and $Y=B\cup C$, so that $m=2|A|+|Y|$.
+\begin{itemize}
+\item If $x\in A$ and $M_i(x)\notin A$, then $(x,i)$ is counted in $b$. So $b\ge|\partial_DA|\ge\delta|A|$, since $|A|\le N/2$.
+\item Let $\beta$ be the number of pairs $(x,i)$ with $x\in Y$ such that $M_i(x)$ is not in the other one of the sets $B,C$. Then $\beta\le b$. Indeed let $x\in B$ and $y=M_i(x)\notin C$. If $y\notin R$, then $(x,i)$ is counted in the first term of $b$. Otherwise $y\in A$ and $M_i(y)=x\notin R$, so $(y,i)$ is counted in the first term. For $x\in C$ use the second term in the same way. Different pairs $(x,i)$ lead to different contributions. In particular $|\partial_DY|\le\beta\le b$.
+\end{itemize}
+If $|Y|\le N/2$, then $b\ge\delta\max(|A|,|Y|)\ge\frac\delta3m$. If $|Y|>N/2$ and $N-|Y|\ge\rho N$, then $b\ge|\partial_DY|\ge\delta(N-|Y|)\ge\delta\rho m$. If $|Y|\ge(1-\rho)N$, then $b\ge\beta\ge\rho N\ge\rho m$. In all cases $b\ge\delta\rho m$, as $\rho<\frac13$. By the discrete Cheeger inequality \cite[Theorem~2.4]{HLW}, the second eigenvalue of $\widetilde G$ is at most $r-\eps_r$ with $\eps_r=\frac{(\delta\rho)^2}{2r}$. For $r\ge4$, Propositions~\ref{prop:edges} and~\ref{prop:bip} and \eqref{eq:alld} complete the proof.\qed
+
+\subsection{Dense patterns}
+Let $F$ be a finite connected graph with minimum degree at least $2$ which is not a cycle. Its \emph{non-backtracking operator} acts on functions of the oriented edges by $(\mathsf B\varphi)(x\to y)=\sum\varphi(y\to z)$, where the sum is over the neighbours $z\ne x$ of $y$. It is irreducible. Let $\mu(F)$ be its spectral radius.
+
+\begin{lemma}\label{lem:tangle}
+Let $F$ be as above, of maximum degree at most $r$, with $\mu=\mu(F)>\sqrt{r-1}$. If an $r$-regular graph $G$ with $N$ vertices contains $F$, then $\lambda_2(G)\ge\mu+\frac{r-1}\mu-o(1)$, where $o(1)$ depends only on $F$, $r$ and $N$.
+\end{lemma}
+This is essentially contained in Theorems~3.13 and~4.2 of Friedman \cite{Fri}, who calls such subgraphs tangles. We include a proof.
+\begin{proof}
+Let $\varphi>0$ satisfy $\mathsf B\varphi=\mu\varphi$, and let $g(x)=\sum_y\varphi(x\to y)$, over the neighbours of $x$ in $F$. Then $g(y)=\mu\varphi(x\to y)+\varphi(y\to x)$ for every oriented edge. Exchanging $x$ and $y$ gives $\varphi(y\to x)=\frac1\mu(g(x)-\varphi(x\to y))$. Summing the first identity over the neighbours $y$ of $x$, we find
+\[
+ \sum_yg(y)=\mu g(x)+\frac{\deg_F(x)-1}\mu\,g(x).
+\]
+Let $T$ be the $r$-regular graph obtained from $F$ by attaching $r-\deg_F(x)$ infinite trees at each vertex $x$. Put $g(z)=g(x)\mu^{-l}$ if $z$ is at distance $l$ from $F$ in a tree attached at $x$. By the last identity, $g$ is an eigenfunction of the adjacency operator of $T$ with eigenvalue $\lambda=\mu+\frac{r-1}\mu$. It is square integrable because $r-1<\mu^2$.
+
+There is a covering map $\pi$ from $T$ to the component of $G$ which contains $F$. Let $g_l$ be the restriction of $g$ to the vertices at distance at most $l$ from $F$, and $f(v)=\bigl(\sum_{\pi(z)=v}g_l(z)^2\bigr)^{1/2}$. Then $\|f\|=\|g_l\|$. If $vw$ is an edge of $G$, the edges of $T$ above it match the vertices above $v$ with those above $w$. So by the Cauchy--Schwarz inequality the quadratic form of $G$ at $f$ is at least that of $T$ at $g_l$, which is $(\lambda-o(1))\|g_l\|^2$ as $l\to\infty$. For fixed $l$ the support of $f$ has a bounded number of vertices, so the projection of $f$ to the constant functions has norm $O(N^{-1/2})\|f\|$. Therefore $\lambda_2(G)\ge\lambda-o(1)$: let first $N\to\infty$, then $l\to\infty$.
+\end{proof}
+
+By the inequality of the means $\mu+\frac{r-1}\mu>2\sqrt{r-1}$ for $\mu\ne\sqrt{r-1}$. For the complete graph, $\mu(K_m)=m-2$.
+
+\begin{lemma}\label{lem:dense}
+\begin{enumerate}
+\item[(a)] Let $m\ge4$ and $\binom{m-1}2\le c\le\binom m2$. The graph $K_m$ has a proper colouring with $c$ colours for which $\ex(E')\ge1$ for every nonempty set $E'$ of edges.
+\item[(b)] For every $r\ge3$ there is a pattern $F$ with at most $r$ colours, of maximum degree at most $r$, such that $\ex(E')\ge1$ for every nonempty set $E'$ of edges and $\mu(F)>\sqrt{r-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) All colour classes will have one or two edges; we call the classes of two edges \emph{pairs}. If $E'$ has vertex set $T$ and $c'$ colours, then $|E'|-c'$ is at most the number of pairs contained in $T$. So it suffices that
+\begin{equation}\label{eq:pairs}
+ \text{every nonempty set $T$ of vertices contains at most $|T|-1$ pairs.}
+\end{equation}
+This property is preserved if some pairs are replaced by single edges of different colours, so it suffices to find $m-1=\binom m2-\binom{m-1}2$ pairs. For $m=4$ take the three pairs of $K_4$. For $m=5$ take four of the five classes of the proper colouring of $K_5$ with five colours. The class number $v$ misses only the vertex $v$, so a set of four vertices contains at most one pair. For $m\ge6$ start from the pairs in $K_{m-1}$. They use $2(m-2)<\binom{m-1}2$ edges, so there is an edge $f$ in no pair; add a pair formed by $f$ and an edge $ma$ with $a\notin f$. To check \eqref{eq:pairs}, map each of the added pairs contained in $T$ to its largest vertex, which is at least $6$. This map is injective. The other pairs in $T$ are at most $|T\cap\{1,\dots,5\}|-1$ if this set is not empty. If it is empty, the smallest vertex of $T$ is not the largest vertex of a pair contained in $T$.
+
+(b) If $\binom{m-1}2\le r\le(m-2)^2$ and $m\ge4$, take $K_m$ with $c=\min(r,\binom m2)$ colours as in (a); its degree $m-1$ is at most $r$. If $r<(m-2)^2+1$ then $m-2>\sqrt{r-1}$. The intervals are $[3,4]$, $[6,9]$, $[10,16]$, $[15,25]$ and so on. From $m=5$ on they leave no gap, because $(m-2)^2+1-\binom m2=\frac12(m-2)(m-5)\ge0$. There remains $r=5$. Take the proper colouring of $K_5$ with five colours and remove an edge; \eqref{eq:pairs} holds as before. This graph is connected with minimum degree $3$ and contains $K_4$ as a proper subgraph, so $\mu(F)>\mu(K_4)=2$ by the Perron--Frobenius theorem.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:unions}(b) and (c)}\label{ss:unionsbc}
+(b) Let first $r\ge4$, let $F$ be as in Lemma~\ref{lem:dense}(b), and $2\eta_r=\mu(F)+\frac{r-1}{\mu(F)}-2\sqrt{r-1}>0$. By Theorem~\ref{thm:patterns}(b) there is a copy of $F$ in $\Fac$ with probability $1-o(1)$. For a set $D$ which contains its colours, $G_D$ contains $F$ and $\lambda_2(G_D)\ge2\sqrt{r-1}+\eta_r$ for $N$ large, by Lemma~\ref{lem:tangle}. By (a) all the graphs $G_D$ are connected.
+
+Let now $r=3$. If $F=K_4$, then $F$ is a component of $G_D$. We use instead $F=K_4^-$, the graph $K_4$ without an edge, with the colouring induced by the one of $K_4$ with three colours. It has $4$ vertices, $5$ edges and $3$ colours, and all nonempty sets of its edges have excess at least $2$. It consists of three paths of lengths $1,2,2$ between two vertices, and $\mu=\mu(K_4^-)$ satisfies
+\[
+ \frac1{\mu+1}+\frac2{\mu^2+1}=1,\qquad\text{that is,}\qquad\mu^3=\mu+2 .
+\]
+So $\mu\approx1.5214>\sqrt2$, and $\mu+\frac2\mu\approx2.8360>2\sqrt2\approx2.8284$. We work under $\Qlaw$ with colours at most $\tau_3$. By Corollary~\ref{cor:lln} there are at least $cN^2$ copies of $K_4^-$, with probability $1-o(1)$ and some $c>0$. Let $D$ be the set of the colours of a copy, and suppose that $G_D$ has a component $Z$ with $4$ or $6$ vertices. Then $Z$ is a pattern with $3$ colours and $6$ or $9$ edges. If the copy is contained in $Z$, the excess of the union is $\ex(Z)=1$ or $0$. If not, it is disjoint from $Z$, and the excess of the union is $4+4+3-5-6=0$ or $4+6+3-5-9=-1$. By Lemma~\ref{lem:conf} the mean number of such copies is $O(N)$, so with probability $1-o(1)$ there are at most $N^{3/2}$ of them. By Proposition~\ref{prop:edges}, the graphs $G_D$ of the other copies are connected, with probability $1-o(1)$. So some $G_D$ is connected and contains $K_4^-$. By Theorem~\ref{thm:input} this is also true under $\U$, and Lemma~\ref{lem:tangle} applies.
+
+(c) Let $r=3$ and $\eps_3=\frac{(\delta\rho)^2}6$. By the proof of (a) and by \eqref{eq:alld}, with probability $1-o(1)$ under $\U$, every $D$ for which $G_D$ has no component with $4$ or $6$ vertices satisfies $\lambda_2(G_D)\le3-\eps_3$ and $\lambda_N(G_D)\ge-3+\eps_3$; in particular $G_D$ is then connected. So it suffices to count the sets $D$ for which $G_D$ has such a component. A component with $4$ vertices is a sub-one-factorization of order $4$, and there are $(1+o(1))N/24$ of these by Theorem~\ref{thm:sub}. Two of them with the same three colours would form a pattern of excess $8+3-12=-1$, which does not occur, with probability $1-o(1)$, by Theorem~\ref{thm:patterns}(a). For the components with $6$ vertices and colours at most $\tau_3$, the mean number under $\Qlaw$ is $O(1)$, by the term $h=3$ of \eqref{eq:closedr}. By exchangeability and Theorem~\ref{thm:input}, their number under $\U$ for the colours of three given blocks is at most $\log N$ with probability $1-o(1)$, and there are $\binom K3$ choices of the blocks.\qed
+
+\subsection{Proof of Theorem~\ref{thm:deficit}}
+The set $S$ of the $k$ vertices of a copy of $K_k$, properly coloured with $c$ colours, has deficit $\binom k2-c$, and the excess of this pattern is $k+c-\binom k2$. So a set of $k$ vertices has deficit $a$ if and only if it carries a pattern $K_k$ of excess $k-a$. If $a>k$ the excess is negative. There are finitely many such patterns, and by Theorem~\ref{thm:patterns}(a) none of them occurs, with probability $1-o(1)$. By Lemma~\ref{lem:dense}(a) with $m=k$ and $c=\binom{k-1}2$, there is a pattern $K_k$ of deficit $k-1$ in which all the excesses are positive. By Theorem~\ref{thm:patterns}(b) it occurs with probability $1-o(1)$.\qed

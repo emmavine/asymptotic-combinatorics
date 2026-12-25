@@ -1,0 +1,115 @@
+\section{Notation and the results we use}\label{sec:imported}
+
+\subsection{Notation}\label{ss:notation}
+Throughout, $\Delta\ge1$ and the function $\omega$ are fixed, $N\to\infty$, $D=N-1$ and $b=\lfloor N^{1/200}\rfloor$. We write $\omega$ for $\omega(N)$. Unless stated otherwise, constants and terms $o(1)$ depend only on $\Delta$, on the function $\omega$ and on $N$.
+
+A $j$-regular simple graph on $[N]$ exists if and only if $0\le j\le D$ and $Nj$ is even; for such $j$, $\mu_j$ is the uniform law on these graphs and $\Nr_j$ their number. The map $H\mapsto K_N\setminus H$ sends $\mu_j$ to $\mu_{D-j}$. For a graph $G$, $Z_a(G)$ is the number of $a$-factors of $G$ (spanning $a$-regular subgraphs). For $1\le a\le j-1$ put
+\begin{equation}\label{eq:B}
+ B(j,a)=c\,\frac{W(j)}{W(a)\,W(j-a)},\qquad X_{j,a}(G)=\frac{Z_a(G)}{B(j,a)\,\e^{u(a)/N}},
+\end{equation}
+as in \cite[(3.1)]{B2}. For an $s$-regular graph $H$ and $1\le d\le s-1$ we also write
+\begin{equation}\label{eq:XHd}
+ X(H,d)=\frac{Z_d(H)}{B(s,d)}=\e^{u(d)/N}X_{s,d}(H),\qquad \lambda=\frac ds,\qquad \Lambda=\lambda(1-\lambda),
+\end{equation}
+and $h(\lambda)=-\lambda\log\lambda-(1-\lambda)\log(1-\lambda)$. Since $W(s)/(W(d)W(s-d))=\binom sd^N\bigl(\lambda^\lambda(1-\lambda)^{1-\lambda}\bigr)^{sN/2}$,
+\begin{equation}\label{eq:Bentropy}
+ B(s,d)=c\,\binom sd^{N}\e^{-sNh(\lambda)/2}.
+\end{equation}
+The adjacency matrix $A_H$ of an $s$-regular graph $H$ has the eigenvalue $s$ on the vector $\ind$; its other eigenvalues, on $\ind^\perp$, are $\mu_2,\dots,\mu_N$, and $\rho(H)=\max_{i\ge2}\abs{\mu_i}$ is the norm of $A_H$ on $\ind^\perp$. The \emph{codegree} of two distinct vertices is their number of common neighbours.
+
+Let $\dd=(d_1,\dots,d_r)$ be admissible; its \emph{colours} are the elements of $[r]$. For $S\subset[r]$ put $s_S=\sum_{i\in S}d_i$ and
+\[
+ \Phi_{s_S}(S)=c^{\,|S|-1}\,\frac{W(s_S)}{\prod_{i\in S}W(d_i)},
+\]
+so that $\Phi(\dd)=\Phi_D([r])$, $\Phi_{d_i}(\{i\})=1$ and $\Phi_s(\{i,i'\})=B(s,d_i)$ for $s=d_i+d_{i'}$. For an $s_S$-regular graph $H$, $T_S(H)$ is the number of lists $(H_i)_{i\in S}$ of edge-disjoint spanning subgraphs of $H$ with union $H$ and $H_i$ regular of degree $d_i$, and $f_S(H)=T_S(H)/\Phi_{s_S}(S)$. For a factorization $(G_1,\dots,G_r)$ and $J\subset[r]$, $G_J=\bigcup_{i\in J}G_i$ is $s_J$-regular. We put
+\[
+ R_0=\Phi(\dd)\exp\Bigl(\frac1N\sum_{i=1}^ru(d_i)\Bigr),
+\]
+and, when $R(\dd)>0$, we let $\U$ be the uniform law on the factorizations of type $\dd$ and put
+\[
+ v=\log\frac{R(\dd)}{R_0},\qquad D_I=\KL\bigl(\mathcal L_\U(G_I)\,\Vert\,\mu_{s_I}\bigr)\quad(I\subset[r],\ 1\le s_I\le D-1),
+\]
+where $\mathcal L_\U(G_I)$ is the law of $G_I$ under $\U$ and $\KL$ is the relative entropy. Since complementation sends $\mu_{s}$ to $\mu_{D-s}$ and $G_I$ to $G_{[r]\setminus I}$, we have $D_I=D_{[r]\setminus I}$. Note that $\abs{u(s)}\le\frac14$ for every $s\ge1$.
+
+\subsection{Results of the previous article}\label{ss:B2}
+We use the following results of \cite{B2} (version~2), with the numbering of that version. We write $\epsilon_0$ and $\omega_0$ for the absolute constants called $\epsilon$ and $\omega$ in \cite{B2}, to avoid a clash with our function $\omega$, and $p_j=j^{1+\epsilon_0}$ for the exponent called $\lambda(j)$ there.
+
+\begin{lemma}[{\cite[Lemma~3.1]{B2}}]\label{lem:telescope}
+Let $S\subset J\subset[r]$ and $J\setminus S=\{i_1,\dots,i_m\}$. Put $j_0=s_J$ and $j_t=j_{t-1}-d_{i_t}$, so that $j_m=s_S$. Then
+\[
+ \prod_{t=1}^mB(j_{t-1},d_{i_t})\cdot\Phi_{s_S}(S)=\Phi_{s_J}(J),\qquad B(D,s_J)\,\Phi_{s_J}(J)\,\Phi_{D-s_J}([r]\setminus J)=\Phi(\dd).
+\]
+\end{lemma}
+
+Both identities follow from the definitions by cancellation; the powers of $c$ add up correctly because $B$ carries one factor $c$.
+
+\begin{theorem}[local estimate, {\cite[Theorem~3.2]{B2}}]\label{thm:local}
+There are absolute constants $0<\epsilon_0<\omega_0<\frac14$, and constants $C$ and $N_0$ depending only on $\Delta$, such that for $N\ge N_0$, all $b\le j\le D$ and all $1\le a\le\Delta$ with $Nj$ and $Na$ even, the variable $X=X_{j,a}$ satisfies
+\[
+ \E_{\mu_j}\abs{X-1}\le C\,j^{-1-\omega_0},\qquad \E_{\mu_j}X^{p_j}\le1+C\,p_j\,j^{-1-\omega_0},\qquad p_j=j^{1+\epsilon_0}.
+\]
+\end{theorem}
+
+\begin{proposition}[number of regular graphs, {\cite[Proposition~3.3]{B2}}]\label{prop:regular}
+Uniformly for $1\le s\le D-1$ with $Ns$ even, $\Nr_s=(1+o(1))\,B(D,s)$.
+\end{proposition}
+
+\begin{proposition}[lists of small total degree, {\cite[Proposition~3.4]{B2}}]\label{prop:smalllists}
+Uniformly over $s\le N^{1/10}$ and lists $(a_1,\dots,a_m)$ of positive integers with $a_1+\dots+a_m=s$ and every $Na_i$ even, the number of lists of edge-disjoint spanning subgraphs of $K_N$ of degrees $a_1,\dots,a_m$ is
+\[
+ (1+o(1))\,B(D,s)\,c^{\,m-1}\frac{W(s)}{\prod_iW(a_i)}.
+\]
+\end{proposition}
+
+For a set $S$ of colours with $s_S\le N^{1/10}$, this number is $(1+o(1))B(D,s_S)\Phi_{s_S}(S)$, and the law of $G_S$ under the uniform law on such lists has density $f_S/\E_{\mu_{s_S}}f_S$ with respect to $\mu_{s_S}$.
+
+\begin{proposition}[second moment, {\cite[Proposition~3.5]{B2}}]\label{prop:blocks}
+The colours below may have any degrees; only their total is bounded.
+\begin{enumerate}
+\item Uniformly over the admissible lists and the sets $S$ of their colours with $b\le s_S\le N^{1/100}$: $\E_{\mu_{s_S}}f_S^2=1+o(1)$ and $\E_{\mu_{s_S}}\abs{f_S-1}=o(1)$.
+\item Let $S_1,S_2$ be disjoint sets of colours with $s_{S_1},s_{S_2}\ge b$ and $s_{S_1}+s_{S_2}\le N^{1/100}$, and let $\Qlaw$ be the uniform law on the lists of edge-disjoint factors of the colours of $S_1\cup S_2$ in $K_N$. Then $\E_\Qlaw\bigl(f_{S_1}(G_{S_1})f_{S_2}(G_{S_2})\bigr)=1+o(1)$, uniformly.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[{\cite[Theorem~A]{B2}}]\label{thm:B2main}
+Fix $\Delta\ge1$. As $N\to\infty$, \eqref{eq:main} holds uniformly over the admissible lists that satisfy one of the following conditions: (i) at most two degrees are larger than $\Delta$, whatever their values; (ii) the degrees larger than $\Delta$, the largest one excepted, add up to at most $2N^{1/150}$. The term $o(1)$ depends only on $\Delta$ and $N$.
+\end{theorem}
+
+Theorem~\ref{thm:B2main} is the result verified in Lean in \cite[Section~1.1]{B2}: the statement is \leanname{MixedDegree.TheoremMain}, and its proof is \leanname{MixedDegree.theoremMain}. The formal proof of Theorem~\ref{thm:A} (Section~\ref{ss:formal}) uses formal versions of the other results above, proved in the formalisation of \cite{B2}; their formal statements may differ in details from the statements above, and the proofs written in this article rely on the written proofs of \cite{B2}.
+
+\subsection{Classical facts}\label{ss:classical}
+We use the following facts, stated without proof when they are textbook material.
+
+\emph{Entropy} \cite[Lemma~A.8]{B2}. For random variables with finitely many values, $\Ent(X,Y)=\Ent(X)+\Ent(Y\mid X)$ and $\Ent(Y\mid X)\le\E\log\abs{\operatorname{supp}(Y\mid X)}$, where $\operatorname{supp}(Y\mid X)$ is the support of the conditional law of $Y$ given $X$. If $\mu$ is the uniform law on a finite set $\Omega$ and $P$ a law on $\Omega$, then $\Ent(P)=\log\abs\Omega-\KL(P\Vert\mu)$.
+
+\emph{Maximal coupling} \cite[Lemma~A.6]{B2}. For two laws $P,Q$ on a finite set there is a pair $(X,Y)$ with laws $P$ and $Q$ and $\PP(X\ne Y)=\TV(P,Q)=\frac12\sum_\omega\abs{P(\omega)-Q(\omega)}$. Consequently, given a random variable $Y$ with law $Q$, one can construct, with additional randomness, a variable $X$ with law $P$ such that $\PP(X\ne Y)=\TV(P,Q)$.
+
+\emph{Hoeffding's inequality} \cite[Lemma~A.1]{B2}. If $X_1,\dots,X_n$ are independent, $X_i\in[a_i,a_i+c_i]$, and $S=\sum_i(X_i-\E X_i)$, then $\PP(\abs S\ge t)\le2\exp(-2t^2/\sum_ic_i^2)$.
+
+\emph{Hoeffding's lemma.} If a real random variable $X$ has $\E X=0$ and takes values in an interval of length $c$, then $\E\e^{tX}\le\e^{t^2c^2/8}$ for every real $t$. Hoeffding's inequality above follows from it.
+
+\emph{Nets} \cite[Lemma~A.3]{B2}. The unit sphere of $\R^N$ contains a set $\mathcal X$ of at most $9^N$ points such that every unit vector is at distance at most $\frac14$ from $\mathcal X$. For a real symmetric matrix $M$, if $x$ is a unit vector with $\abs{x^\T Mx}=\norm M$ and $y\in\mathcal X$ with $\norm{x-y}\le\frac14$, then $\abs{x^\T Mx-y^\T My}\le\abs{(x-y)^\T Mx}+\abs{y^\T M(x-y)}\le\frac12\norm M$; hence $\norm M\le2\max_{y\in\mathcal X}\abs{y^\T My}$.
+
+\emph{Mode of the binomial law} \cite[Lemma~A.4]{B2}. If $m=np$ is an integer, $0<p<1$, then $\binom nm p^m(1-p)^{n-m}\ge\frac1{n+1}$. Also $\binom nm\le\e^{nh(m/n)}$ for $0\le m\le n$, since $\binom nmp^m(1-p)^{n-m}\le1$ with $p=m/n$.
+
+\emph{Stirling's formula.} For $m\ge1$, $\log m!=m\log m-m+\frac12\log(2\pi m)+r_m$ with $\frac1{12m}-\frac1{360m^3}<r_m<\frac1{12m}$.
+
+The next two inequalities are elementary; we include their proofs.
+
+\begin{lemma}\label{lem:KL}
+Let $P\ll Q$ be laws on a finite set.
+\begin{enumerate}
+\item If $g\ge0$ and $g>0$ $P$-almost surely, then $\E_P\log g\le\KL(P\Vert Q)+\log\E_Qg$.
+\item For every event $\mathcal A$ with $0<Q(\mathcal A)<1$, $P(\mathcal A)\le\bigl(\KL(P\Vert Q)+\log2\bigr)/\log\bigl(1/Q(\mathcal A)\bigr)$.
+\item If $P$ has the density $g/\E_Qg$ with respect to $Q$, where $g\ge0$ and $m=\E_Qg>0$, then $\TV(P,Q)=\frac12\E_Q\abs{g/m-1}\le\E_Q\abs{g-1}/m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) This is \cite[Lemma~3.7]{B2}: by Jensen's inequality under $P$, $\E_P\log(g\,\dif Q/\dif P)\le\log\E_P(g\,\dif Q/\dif P)\le\log\E_Qg$.
+(2) Put $p=P(\mathcal A)$ and $q=Q(\mathcal A)$. By the data-processing inequality applied to the indicator of $\mathcal A$,
+\[
+ \KL(P\Vert Q)\ge p\log\frac pq+(1-p)\log\frac{1-p}{1-q}\ge p\log\frac1q+p\log p+(1-p)\log(1-p)\ge p\log\frac1q-\log2 .
+\]
+(3) $\frac12\E_Q\abs{g/m-1}=\frac1{2m}\E_Q\abs{g-m}\le\frac1{2m}\bigl(\E_Q\abs{g-1}+\abs{1-m}\bigr)\le\E_Q\abs{g-1}/m$, since $\abs{1-m}\le\E_Q\abs{g-1}$.
+\end{proof}

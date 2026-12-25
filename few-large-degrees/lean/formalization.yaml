@@ -1,0 +1,84 @@
+version: "v0.4"
+
+project:
+  name: "Factorizations of the complete graph into many small and a few large regular factors"
+  description: >-
+    The number R(d) of partitions of the edges of K_N into numbered regular spanning subgraphs of degrees d_i:
+    R(d) = Phi(d) exp((1/N) sum u(d_i) + o(1)), uniformly when every degree is bounded or at least N/w(N) with
+    w(N) = o(log N), or when at most two degrees are that large and the other unbounded ones add up to at most
+    N^(1/100)/2 (Theorem A); the conjecture of Hasheminezhad and McKay for these lists (Corollary B); the number of
+    d-factors of a regular graph of small spectral norm. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C70", "05A16", "05C80"]
+
+sources:
+  - title: "Factorizations of the complete graph into many small and a few large regular factors"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25642092"
+    type: "original-proof"
+    relationship: "other"
+    location: "few-large-degrees/article/few-large-degrees.pdf in this repository"
+    note: >-
+      Theorem A and Corollary B are formal statements. Theorem C is formalized only in a weaker form (theoremP,
+      theoremPRate). The formal proof need not follow every argument of the article.
+  - title: "Factorizations of the complete graph with at most two factors of unbounded degree"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25636158"
+    type: "original-proof"
+    relationship: "background"
+    note: >-
+      The part of its formal proof which is used is included (BoundedDegree/, MixedDegree/ and part of
+      OneFactorizations/, unmodified copies of files of bounded-degree-factorizations/lean of this repository).
+  - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25580271"
+    type: "original-proof"
+    relationship: "background"
+    note: >-
+      The part of its formal proof which is used is included (OneFactorizations/, unmodified copies of files of
+      one-factorizations/lean of this repository).
+  - title: "Factorisation of the complete graph into spanning regular factors"
+    authors: ["Mahdieh Hasheminezhad", "Brendan D. McKay"]
+    id: "arXiv:2206.12792"
+    type: "paper"
+    relationship: "background"
+    note: "Source of the conjecture of which Corollary B is a case."
+
+status:
+  scope: >-
+    Theorem A (LargeDegrees.theoremA) and Corollary B (LargeDegrees.corollaryB) of the article; a weaker form of its
+    Theorem C (LargeDegrees.theoremP, theoremPRate: spectral norm at most sqrt(N) log N instead of 2 N^(3/4), weaker
+    error). The examples and remarks of the introduction are not formalized. No explicit threshold. The four sorry of
+    Challenge.lean are the statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Opus 5.5", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The results, the proofs, the article and the Lean formalization were produced with these models.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Theorem C of the article is formalized only in the weaker form theoremP, theoremPRate. In Lean the bound of
+    condition (b) is written sum + sum <= N^(1/100). No other difference known between Challenge.lean and Theorem A and
+    Corollary B. The proofs differ in several places, listed in README.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements and their definitions were audited by a separate AI agent. The work has not been reviewed by an
+    independent human expert.

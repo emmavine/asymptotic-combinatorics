@@ -1,0 +1,48 @@
+name = "fewLargeDegrees"
+version = "1.0.0"
+description = "The asymptotic number of factorizations of the complete graph into regular factors, with any number of large factors"
+keywords = ["math", "combinatorics", "factorization", "regular graph", "asymptotic enumeration"]
+license = "Apache-2.0"
+defaultTargets = ["LargeDegrees"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Unmodified copies of the files of other folders of this repository which are used (see NOTICE).
+[[lean_lib]]
+name = "OneFactorizations"
+globs = ["OneFactorizations.+"]
+
+[[lean_lib]]
+name = "BoundedDegree"
+globs = ["BoundedDegree.+"]
+
+[[lean_lib]]
+name = "MixedDegree"
+globs = ["MixedDegree.+"]
+
+# The statements with Mathlib only (`LargeDegrees/Statement.lean`) and the proofs.
+[[lean_lib]]
+name = "LargeDegrees"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

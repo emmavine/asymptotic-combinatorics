@@ -1,0 +1,111 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The object}
+Let $N=2n$ be even and $d=N-1$. A \emph{one-factorization} of the complete graph $K_N$ is a list $\Fac=(M_1,\dots,M_d)$ of perfect matchings such that every edge of $K_N$ lies in exactly one of them. In the language of tournaments, $N$ teams meet once each in $d$ rounds. We call $M_i$ the $i$-th \emph{round} and $i$ its \emph{colour}. Let $\U$ be the uniform law on one-factorizations. What does a typical one look like?
+
+Dotan and Linial wrote in 2017 that ``we know essentially nothing about the typical properties of one-factorizations for large $n$'' \cite[abstract]{DL}. Some properties have been established since. Gould, Kelly, K\"uhn and Osthus \cite{GKKO} proved that almost every one-factorization of $K_N$ has a rainbow Hamilton path and a rainbow cycle using all the colours; their method applies to properties which fail with probability at most $\exp(-\Omega(N^2))$ in a model that is easier to analyse. Traverso Gianini \cite{TG} announces a large deviation principle for the proportions of edges of each type when the vertices and the colours are divided into classes; this concerns macroscopic proportions, not local patterns such as four-cycles. We are interested here in finer questions: the law of the fluctuations of a statistic, or the existence of a rare substructure.
+
+\subsection{Results}
+The union of two rounds is a disjoint union of cycles of even length at least $4$, on which the two colours alternate. For $i\ne k$ let $X_{ik}$ be the number of cycles of length four in $M_i\cup M_k$, and
+\[
+ X=X(\Fac)=\sum_{1\le i<k\le d}X_{ik}.
+\]
+These two-coloured four-cycles are the smallest places where a one-factorization can be modified: exchanging the two colours on one of them gives another one-factorization. They are the analogue of the intercalates ($2\times2$ subsquares) of a Latin square.
+
+\begin{maintheorem}\label{thm:clt}
+Let $\Fac$ be a uniformly random one-factorization of $K_N$. As $N\to\infty$ through even integers,
+\[
+ \E X=\frac{N(N-1)}8+o(N)\qquad\text{and}\qquad \frac{X-N(N-1)/8}{N}\Longrightarrow\mathcal N\bigl(0,\tfrac18\bigr),
+\]
+where $\Longrightarrow$ denotes convergence in law.
+\end{maintheorem}
+
+So the mean is known up to an error which is small compared with the standard deviation $N/\sqrt8$ of the limit law. We do not prove that $\Var X\sim N^2/8$; convergence in law gives only $\liminf N^{-2}\Var X\ge\frac18$, by Fatou's lemma (see Section~\ref{sec:remarks}).
+
+A \emph{sub-one-factorization} of order $m\ge2$ is a set $W$ of $m$ vertices such that the edges inside $W$ carry only $m-1$ colours; these colours then form a one-factorization of the complete graph on $W$. Every edge is one of order $2$. It is \emph{proper} if $m<N$.
+
+\begin{maintheorem}\label{thm:sub}
+With probability $1-o(1)$, a uniformly random one-factorization of $K_N$ has no proper sub-one-factorization of any order $m\notin\{2,4\}$, and the number of those of order $4$ is $(1+o(1))N/24$.
+\end{maintheorem}
+
+The order $m$ may depend on $N$ in any way.
+
+Next we consider the unions of a fixed number $r$ of rounds. For a set $D$ of $r$ colours let $G_D=\bigcup_{i\in D}M_i$, an $r$-regular graph, and let $r=\lambda_1(G_D)\ge\lambda_2(G_D)\ge\dots\ge\lambda_N(G_D)$ be its eigenvalues, with multiplicity.
+
+\begin{maintheorem}\label{thm:unions}
+Let $r\ge3$ be fixed.
+\begin{enumerate}
+\item[(a)] If $r\ge4$, there is $\eps_r>0$ such that with probability $1-o(1)$
+\[
+ \lambda_2(G_D)\le r-\eps_r\quad\text{and}\quad\lambda_N(G_D)\ge-r+\eps_r\qquad\text{for all sets $D$ of $r$ colours}.
+\]
+\item[(b)] For every $r\ge3$ there is $\eta_r>0$ such that with probability $1-o(1)$ there is a set $D$ of $r$ colours for which $G_D$ is connected and $\lambda_2(G_D)\ge2\sqrt{r-1}+\eta_r$.
+\item[(c)] If $r=3$, the conclusion of \textup{(a)} fails with probability $1-o(1)$. For some $\eps_3>0$, with probability $1-o(1)$ the sets $D$ which violate it are those for which $G_D$ is not connected, and their number is $(1+o(1))N/24$.
+\end{enumerate}
+\end{maintheorem}
+
+This answers the last question, on almost all one-factorizations, of a series of questions of Dotan and Linial \cite[Section~4.4.1, p.~9]{DL}. They ask whether for every $r\ge3$ and every large even $N$ there is a one-factorization of $K_N$ such that the union of \emph{any} $r$ rounds is a Ramanujan graph (Problem~6), or at least has all its nontrivial eigenvalues between $-2\sqrt{r-1}-\eps$ and $2\sqrt{r-1}+\eps$, for a given $\eps>0$ (Problem~7). They add that much weaker statements would be of great interest, for example with the interval $[-r+\eps,r-\eps]$, and they wonder whether the phenomena of the two problems ``hold for asymptotically almost all one-factorizations''. By (b) they do not, for any $r\ge3$, if in Problem~7 the number $\eps$ is smaller than $\eta_r$. The weaker statement, with some $\eps=\eps_r>0$, holds for almost all one-factorizations if and only if $r\ge4$; in particular, for $r\ge4$ and $N\ge N_0(r)$ even there is a one-factorization with this property. (It cannot hold for every $\eps>0$, since $\max(\lambda_2,-\lambda_N)\ge2\sqrt{r-1}-o(1)$ for all $r$-regular graphs \cite[Theorem~2.7]{HLW}.) As far as we know, Problem~6 and, for small $\eps$, Problem~7, which concern existence, remain open, and so does the existence in the weaker statement for $r=3$.
+
+\begin{maintheorem}\label{thm:two}
+Let $i\ne k$ be fixed colours.
+\begin{enumerate}
+\item[(a)] The total variation distance between the law of $(M_i,M_k)$ under $\U$ and the law of two independent uniform perfect matchings conditioned to be disjoint tends to zero.
+\item[(b)] For every fixed $L$ the numbers of cycles of lengths $4,6,\dots,2L$ in $M_i\cup M_k$ converge jointly to independent Poisson variables of means $\frac14,\frac16,\dots,\frac1{2L}$.
+\item[(c)] The number of cycles of $M_i\cup M_k$ is $(\frac12+o(1))\log N$ with probability $1-o(1)$.
+\end{enumerate}
+\end{maintheorem}
+
+For the next statement, a \emph{pattern} $P$ is a finite simple graph without isolated vertices, whose edges are properly coloured by a finite set of colours, all of them used. A \emph{copy} of $P$ in $\Fac$ is the image of $P$ by a pair of injections, of its vertices into $[N]$ and of its colours into $[d]$, such that every edge receives the right colour. For a nonempty set $E'$ of edges of $P$, incident with $v'$ vertices and carrying $c'$ colours, the \emph{excess} is
+\[
+ \ex(E')=v'+c'-|E'| .
+\]
+Let $\ex(P)$ be the excess of the set of all edges, $\aut(P)$ the number of automorphisms of $P$ (pairs of permutations of the vertices and of the colours), and $X_P$ the number of copies of $P$ in $\Fac$.
+
+\begin{maintheorem}\label{thm:patterns}
+Let $P$ be a fixed pattern.
+\begin{enumerate}
+\item[(a)] If $\ex(E')<0$ for some $E'$, then $X_P=0$ with probability $1-o(1)$.
+\item[(b)] If $\ex(E')>0$ for all $E'$, then $X_P\big/\bigl(N^{\ex(P)}/\aut(P)\bigr)\to1$ in probability.
+\item[(c)] If $\ex(P)=0$ and $\ex(E')>0$ for every other $E'$, then $X_P$ converges in law to a Poisson variable of mean $1/\aut(P)$.
+\end{enumerate}
+\end{maintheorem}
+
+The case where no excess is negative, but some proper subset $E'$ has excess $0$, is not covered.
+
+For example, a two-coloured cycle of length $2l$ has excess $2$ and $4l$ automorphisms: there are $(1+o(1))N^2/(4l)$ of them, with high probability. The complete bipartite graph $K_{3,3}$, coloured by three colours like a Latin square of order $3$, has excess $0$ and $36$ automorphisms, and the number of its copies is asymptotically $\Poi(1/36)$.
+
+Dotan and Linial \cite[Section~4.4.2]{DL} define the \emph{deficit} of a set $S$ of vertices as $\binom{|S|}2$ minus the number of colours of the edges inside $S$. Theorem~\ref{thm:patterns} determines the largest deficit of a set of fixed size, up to one unit.
+
+\begin{maintheorem}\label{thm:deficit}
+Let $k\ge4$ be fixed. With probability $1-o(1)$ the largest deficit of a set of $k$ vertices in $\Fac$ is $k-1$ or $k$.
+\end{maintheorem}
+
+For $k=4$ it is $3$, because a proper colouring of $K_4$ has at least three colours. In every one-factorization of $K_N$, for $4\le k\le N$, some set of $k$ vertices has deficit at least $k-3$ \cite[Theorem~4]{DL}. Problem~8 of \cite{DL} asks for which $N$, $k$ and $a$ every one-factorization of $K_N$ has a set of $k$ vertices of deficit at least $a$. So for fixed $k$ and large $N$ this is true for $a\le k-3$ and false for $a\ge k+1$. For $k=4$ it is false for $a\ge2$ as well: a set of four vertices has deficit at least $2$ if and only if it carries a two-coloured four-cycle, and Meszka \cite{Mes} constructed one-factorizations without such cycles for all even $N\ge6$. For $k\ge5$ we do not know the answer for $k-2\le a\le k$.
+
+The last result concerns extreme pairs of rounds.
+
+\begin{maintheorem}\label{thm:max}
+Let $\mu_r=\binom d2\PP(\Poi(\frac14)\ge r)$ and let $\rho_N$ be the least $r$ such that $\mu_r\le\sqrt{\log N}$. With probability $1-o(1)$,
+\[
+ \max_{i<k}X_{ik}\in\{\rho_N-1,\rho_N\},\qquad\text{and}\qquad \rho_N\sim\frac{2\log N}{\log\log N}.
+\]
+\end{maintheorem}
+
+This is the behaviour of the maximum of $\binom d2$ independent Poisson variables of mean $\frac14$.
+
+\subsection{Latin squares}\label{ss:latin}
+A Latin square of order $n$ is a one-factorization of the complete bipartite graph $K_{n,n}$. Random Latin squares have been studied much more than random one-factorizations, and several of our questions come from there. Kwan, Sah and Sawhney \cite[Theorem~1.1]{KSS} proved that the number of intercalates is $(1+o(1))n^2/4$ with high probability. They ask for a better understanding of its mean and of its law, and expect a Gaussian limit with a standard deviation of order $n$ \cite[Section~1.1, p.~3]{KSS}. Kopfov\'a, Kwan, Montgomery and Petrova \cite{KKMP} recently obtained the asymptotic probability that a fixed partial Latin square is contained in a random one, with the analogues of Theorems~\ref{thm:two} and~\ref{thm:patterns}; they also obtain the asymptotic value of $\E X_P$, which we do not. They state that the law of the fluctuations of the number of intercalates is not known, that it is presumably Gaussian with variance $(\frac14+o(1))n^2$, and that their method would need a relative precision $o(n^{-2})$ in the probabilities of small configurations \cite[Section~1.5, p.~5]{KKMP}. In an update on the same page they report that an AI model seems to be able to answer the questions of their list, and that they plan to verify these proofs and to explore how to disseminate the ideas; we have not seen them. These questions concern Latin squares; none of them is answered here. For subsquares of order at least $4$, the analogue of Theorem~\ref{thm:sub} is a theorem of Allsop and Wanless \cite{AW}.
+
+We found no earlier result on the statistics above for one-factorizations of $K_N$. The method of this paper does not need precise probabilities of small configurations under the uniform law. Section~\ref{ss:latinremark} explains what it would give for Latin squares, under a hypothesis that we have not verified.
+
+\subsection{The input}\label{ss:input}
+Our results rest on one theorem from our earlier paper \cite{OF}. Let $\Qlaw$ be the law of the \emph{sequential construction}: $M_{t+1}$ is chosen uniformly at random among the perfect matchings of the graph $G_t$ formed by the edges which are not in $M_1\cup\dots\cup M_t$. If $G_t$ has no perfect matching the construction fails, and we put a failure symbol in place of the remaining rounds; for $N$ large this cannot happen in the range of $t$ in which we use $\Qlaw$ (Section~\ref{ss:conventions}). Let $b=\lfloor N^{1/200}\rfloor$ and let $\Ent=\Ent_N$ be the relative entropy of the law of $(M_1,\dots,M_{d-b})$ under $\U$ with respect to its law under $\Qlaw$.
+
+\begin{theorem}[\cite{OF}]\label{thm:input}
+As $N\to\infty$, $\Ent_N\to0$. Consequently, for every fixed $\eta<1$ the total variation distance between the laws of $(M_1,\dots,M_{\lfloor\eta N\rfloor})$ under $\U$ and under $\Qlaw$ tends to zero.
+\end{theorem}
+
+The first assertion is proved in \cite[Section~12]{OF}, and the second, which follows from it by Pinsker's inequality, is a part of \cite[Theorem~B]{OF}. No rate of convergence is used in this paper. \leanstatus
+
+\subsection{Organisation}
+Section~\ref{sec:idea} explains the idea on Theorem~\ref{thm:clt}. Sections~\ref{sec:matchings} and~\ref{sec:process} contain the tools: uniform perfect matchings of a nearly complete graph, and the first rounds of the sequential construction. Sections~\ref{sec:opposite} to~\ref{sec:blocks} prove a central limit theorem for these first rounds. The limit law of Theorem~\ref{thm:clt} is proved in Section~\ref{sec:limit} and the formula for the mean in Section~\ref{sec:mean}. Theorems~\ref{thm:sub}, \ref{thm:two}, \ref{thm:patterns} and~\ref{thm:max} are proved in Section~\ref{sec:patterns}. Their proofs need only Section~\ref{sec:matchings} up to Lemma~\ref{lem:first}, Section~\ref{ss:conf} and, for Theorem~\ref{thm:patterns}(c), the truncation argument of Section~\ref{sec:limit}. Theorems~\ref{thm:unions} and~\ref{thm:deficit} are proved in Section~\ref{sec:unions}, with the same tools and with Theorems~\ref{thm:sub} and~\ref{thm:patterns}. Section~\ref{sec:numerics} compares the results with exact and simulated data, and Section~\ref{sec:remarks} discusses what is not proved.

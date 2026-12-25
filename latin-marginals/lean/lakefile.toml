@@ -1,0 +1,36 @@
+name = "latinMarginals"
+version = "1.0.0"
+description = "Prescribed marginals of random Latin squares and one-factorizations"
+keywords = ["math", "combinatorics", "probability", "Latin square", "one-factorization", "marginals"]
+license = "Apache-2.0"
+defaultTargets = ["Marginals"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedDecidableInType = false
+weak.linter.unusedFintypeInType = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The statements with Mathlib only (`Marginals/Statement.lean`) and the proofs.
+[[lean_lib]]
+name = "Marginals"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

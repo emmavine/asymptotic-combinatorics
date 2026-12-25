@@ -1,0 +1,100 @@
+\section{An upper bound from the spectral gap}\label{sec:spectral}
+
+\emph{Purpose and idea.} This section gives two upper bounds for $X(H,d)$ that hold on every host. The crude bound of Lemma~\ref{lem:crude} is used in Section~\ref{sec:random}, on the rare hosts without a spectral gap. Lemma~\ref{lem:UB} bounds $X(H,d)$ on every host with a spectral gap, and for every $d$. It is not needed for Theorem~\ref{thm:A}, since Theorem~\ref{thm:C} asks no condition on the codegrees; we keep it because it is used in the discussion of Section~\ref{sec:open}, and because it may be of independent interest. Its proof writes $Z_d(H)$ as a Fourier integral over the torus $[-\pi,\pi]^N$. Bounding the quadratic form of $A_H$ on $\ind^\perp$ by $\rho$ (a mean-field bound) leaves an integrand that depends on $\theta$ only through the mean $m$ of the numbers $\e^{\mathrm i\theta_v}$. A Gaussian linearisation of $\abs m^2$ turns the integral into a one-dimensional integral of a power of the Bessel function $I_0$, which Laplace's method evaluates; Stirling's formula then compares the result with $B(s,d)$.
+
+\begin{lemma}\label{lem:UB}
+Let $H$ be an $s$-regular graph on $[N]$ with $\rho=\rho(H)\le s/2$, let $1\le d\le s-1$ with $Nd$ even, $\Lambda=\frac ds(1-\frac ds)$, and assume that $\kappa=\Lambda(s-\rho)\ge40$. Then
+\[
+ X(H,d)\le3\sqrt{\kappa N}\,\exp\Bigl(\frac{N\rho}s+\frac{4N}\kappa\Bigr).
+\]
+\end{lemma}
+
+The bound is useful when $\rho$ is much smaller than $s$; for a uniform random regular graph of degree at least $N/\omega$, Lemma~\ref{lem:spectral-random} below gives $\rho\le2N^{3/4}$ with very high probability, and the bound is then $\e^{O(\omega N^{3/4})}$. We use it only for $\rho\le2N^{3/4}$.
+
+\begin{proof}
+Put $\lambda=d/s$ and $E=E(H)$.
+
+\emph{Step 1: Fourier representation.} For $\theta\in[-\pi,\pi]^N$ write $z_v=\e^{\mathrm i\theta_v}$. Expanding the product, the coefficient of $\prod_vz_v^d$ in $\prod_{uv\in E}\bigl((1-\lambda)+\lambda z_uz_v\bigr)$ is $\lambda^{dN/2}(1-\lambda)^{(s-d)N/2}Z_d(H)=\e^{-sNh(\lambda)/2}Z_d(H)$, because a $d$-factor has $dN/2$ edges. Since $\sum_{uv\in E}(\theta_u+\theta_v)=s\sum_v\theta_v$, the factor $\e^{-\mathrm id\sum_v\theta_v}$ that extracts this coefficient is $\prod_{uv\in E}\e^{-\mathrm i\lambda(\theta_u+\theta_v)}$, and
+\[
+ Z_d(H)=\e^{sNh(\lambda)/2}\,(2\pi)^{-N}\int_{[-\pi,\pi]^N}\prod_{uv\in E}\phi(\theta_u+\theta_v)\,\dif\theta,\qquad \phi(t)=\bigl(1-\lambda+\lambda\e^{\mathrm it}\bigr)\e^{-\mathrm i\lambda t}.
+\]
+Here $\abs{\phi(t)}^2=1-2\Lambda(1-\cos t)\le\exp\bigl(-2\Lambda(1-\cos t)\bigr)$.
+
+\emph{Step 2: a mean-field bound.} Let $m=\frac1N\sum_vz_v$ and $A=A_H=\frac sNJ+R$, where $J$ is the all-ones matrix; then $R$ is symmetric, $R\ind=0$ and $\norm R=\rho$. With $z=(z_v)$ and the bilinear form $z^\T Az=\sum_{u,v}A_{uv}z_uz_v$,
+\[
+ \sum_{uv\in E}\cos(\theta_u+\theta_v)=\operatorname{Re}\tfrac12z^\T Az=\tfrac12\operatorname{Re}\bigl(sNm^2\bigr)+\tfrac12\operatorname{Re}\bigl(z^\T Rz\bigr).
+\]
+Put $w=z-m\ind$, so that $\ind^\T w=0$ and $z^\T Rz=w^\T Rw$. Writing $R=\sum_i\mu_iq_iq_i^\T$ with real orthonormal eigenvectors $q_i\perp\ind$ and $\abs{\mu_i}\le\rho$, we get $\abs{w^\T Rw}\le\sum_i\abs{\mu_i}\abs{q_i^\T w}^2\le\rho\sum_v\abs{w_v}^2=\rho N(1-\abs m^2)$. Since $\operatorname{Re}(m^2)\le\abs m^2$,
+\[
+ \sum_{uv\in E}\bigl(1-\cos(\theta_u+\theta_v)\bigr)\ge\frac{sN}2-\frac{sN}2\abs m^2-\frac{\rho N}2(1-\abs m^2)=\frac{(s-\rho)N}2(1-\abs m^2),
+\]
+and therefore
+\[
+ \prod_{uv\in E}\abs{\phi(\theta_u+\theta_v)}\le\exp\Bigl(-\frac{\kappa N}2\bigl(1-\abs{m}^2\bigr)\Bigr).
+\]
+Hence $X(H,d)\le\e^{sNh(\lambda)/2}V/B(s,d)$, where
+\[
+ V=(2\pi)^{-N}\int_{[-\pi,\pi]^N}\exp\Bigl(-\frac{\kappa N}2\bigl(1-\abs{m(\theta)}^2\bigr)\Bigr)\dif\theta .
+\]
+
+\emph{Step 3: linearisation.} Let $\zeta$ be a standard complex Gaussian variable, with density $\pi^{-1}\e^{-\abs\zeta^2}$ on $\C$. For $a\in\C$, $\operatorname{Re}(\bar\zeta a)$ is a centred Gaussian variable of variance $\abs a^2/2$, so $\E\exp\bigl(2\operatorname{Re}(\bar\zeta a)\bigr)=\e^{\abs a^2}$. With $a=\sqrt{\kappa N/2}\,m$ and $\alpha=\sqrt{2\kappa/N}$ this gives $\e^{\kappa N\abs m^2/2}=\E\exp\bigl(\alpha\sum_v\operatorname{Re}(\bar\zeta z_v)\bigr)$. By Fubini's theorem and $(2\pi)^{-1}\int_{-\pi}^\pi\e^{x\cos\theta}\dif\theta=I_0(x)$, where $I_0$ is the modified Bessel function,
+\[
+ V=\e^{-\kappa N/2}\,\E\,I_0(\alpha\abs\zeta)^N=\e^{-\kappa N/2}\int_0^\infty2r\e^{-r^2}I_0(\alpha r)^N\dif r,
+\]
+since $\abs\zeta^2$ has the exponential law of mean $1$.
+
+\emph{Step 4: a bound on $I_0$.} For $x>0$,
+\begin{equation}\label{eq:bessel}
+ \e^{-x}I_0(x)\le(2\pi x)^{-1/2}\bigl(1+x^{-1}\bigr),\qquad\text{and always }I_0(x)\le\e^x.
+\end{equation}
+Indeed, substituting $\tau=1-\cos\theta$, $\e^{-x}I_0(x)=\frac1\pi\int_0^\pi\e^{-x(1-\cos\theta)}\dif\theta=\frac1\pi\int_0^2\e^{-x\tau}\frac{\dif\tau}{\sqrt{\tau(2-\tau)}}$. On $[1,2]$ we bound $\e^{-x\tau}\le\e^{-x}$ and use $\int_1^2\frac{\dif\tau}{\sqrt{\tau(2-\tau)}}=\frac\pi2$. On $[0,1]$, the convexity of $y\mapsto(1-y)^{-1/2}$ on $[0,\frac12]$ gives $(2-\tau)^{-1/2}\le2^{-1/2}\bigl(1+(\sqrt2-1)\tau\bigr)$. Hence
+\[
+ \e^{-x}I_0(x)\le\frac1{\pi\sqrt2}\int_0^\infty\e^{-x\tau}\bigl(\tau^{-1/2}+(\sqrt2-1)\tau^{1/2}\bigr)\dif\tau+\frac{\e^{-x}}2=(2\pi x)^{-1/2}\Bigl(1+\frac{\sqrt2-1}{2x}\Bigr)+\frac{\e^{-x}}2 .
+\]
+Finally $\frac12\e^{-x}\le(2\pi x)^{-1/2}x^{-1}\bigl(1-\frac{\sqrt2-1}2\bigr)$, because $x^{3/2}\e^{-x}\le(3/2)^{3/2}\e^{-3/2}<0.42$ and $\frac2{\sqrt{2\pi}}\bigl(1-\frac{\sqrt2-1}2\bigr)>0.63$.
+
+\emph{Step 5: Laplace's method.} Put $r_*=\sqrt{\kappa N/2}$, so that $\alpha N=2r_*$, $\alpha r_*=\kappa$ and $\e^{-\kappa N/2}=\e^{-r_*^2}$.
+
+On $[0,r_*/2]$ we use $I_0(\alpha r)\le\e^{\alpha r}$: the integrand is at most $2r\exp(-r_*^2-r^2+2r_*r)=2r\exp(-(r_*-r)^2)\le2r\e^{-r_*^2/4}$, and this part of $V$ is at most $\frac{r_*^2}4\e^{-r_*^2/4}=\frac{\kappa N}8\e^{-\kappa N/8}$.
+
+On $[r_*/2,\infty)$ we have $\alpha r\ge\kappa/2\ge20$, and \eqref{eq:bessel} gives $I_0(\alpha r)^N\le\e^{N\alpha r}(2\pi\alpha r)^{-N/2}\e^{2N/\kappa}$. So this part of $V$ is at most
+\[
+ 2\,\e^{2N/\kappa}(2\pi\alpha)^{-N/2}\e^{-r_*^2}\int_{r_*/2}^\infty\e^{g(r)}\dif r,\qquad g(r)=-r^2+2r_*r+\Bigl(1-\frac N2\Bigr)\log r .
+\]
+For $r\ge r_*/2$, $g''(r)=-2+(\frac N2-1)r^{-2}\le-2+2N/r_*^2=-2+4/\kappa\le-1.9$. Moreover $g'(r_*/2)=r_*-(N-2)/r_*>0$, since $r_*^2=\kappa N/2>N$, and $g'(r_*)<0$; so $g$ has a unique maximum $\hat r$ on $[r_*/2,\infty)$, with $r_*/2<\hat r<r_*$ and $2(r_*-\hat r)=(\frac N2-1)/\hat r\le N/r_*$. Hence $\hat r\ge r_*(1-N/(2r_*^2))=r_*(1-1/\kappa)$ and $\log\hat r\ge\log r_*-2/\kappa$, which gives
+\[
+ g(\hat r)=r_*^2-(r_*-\hat r)^2-\Bigl(\frac N2-1\Bigr)\log\hat r\le r_*^2-\Bigl(\frac N2-1\Bigr)\log r_*+\frac N\kappa .
+\]
+As $g(r)\le g(\hat r)-0.95(r-\hat r)^2$ on $[r_*/2,\infty)$, the integral is at most $\sqrt{\pi/0.95}\,\e^{g(\hat r)}$, and this part of $V$ is at most
+\[
+ 2\sqrt{\pi/0.95}\;r_*\,\e^{3N/\kappa}(2\pi\alpha r_*)^{-N/2}\le3.7\,r_*\,\e^{3N/\kappa}(2\pi\kappa)^{-N/2}\le2.62\sqrt{\kappa N}\,\e^{3N/\kappa}(2\pi\kappa)^{-N/2}.
+\]
+For the first part, put $f(\kappa)=\frac\kappa8-\frac12\log(2\pi\kappa)$, which is increasing for $\kappa\ge4$, with $f(40)>2.2$. Then
+\[
+ \frac{\kappa N}8\e^{-\kappa N/8}(2\pi\kappa)^{N/2}=\sqrt{\kappa N}\cdot\frac{\sqrt{\kappa N}}8\e^{-Nf(\kappa)}\le\sqrt{\kappa N}\cdot\frac{\sqrt{2\pi}\,\kappa\,\e^{-\kappa/8}}8\cdot\sqrt N\e^{-(N-1)f(\kappa)}\le0.1\sqrt{\kappa N},
+\]
+since $\sqrt{\kappa}\,\e^{-f(\kappa)}=\sqrt{2\pi}\,\kappa\e^{-\kappa/8}\le\sqrt{2\pi}\cdot40\e^{-5}<0.7$ for $\kappa\ge40$, and $\sqrt N\e^{-2.2(N-1)}\le1$. Altogether
+\begin{equation}\label{eq:Vbound}
+ V\le2.75\sqrt{\kappa N}\,\e^{3N/\kappa}(2\pi\kappa)^{-N/2}.
+\end{equation}
+
+\emph{Step 6: comparison with $B(s,d)$.} By Stirling's formula with $0<r_m<\frac1{12m}$,
+\[
+ \log\binom sd\ge s\,h(\lambda)-\frac12\log(2\pi\Lambda s)-\frac1{12d}-\frac1{12(s-d)}=s\,h(\lambda)-\frac12\log(2\pi\Lambda s)-\frac1{12\Lambda s},
+\]
+so that, by \eqref{eq:Bentropy}, $B(s,d)\ge c\,\e^{sNh(\lambda)/2}(2\pi\Lambda s)^{-N/2}\e^{-N/(12\Lambda s)}$. With \eqref{eq:Vbound},
+\[
+ X(H,d)\le\frac{2.75}{c}\sqrt{\kappa N}\,\e^{3N/\kappa}\Bigl(\frac{\Lambda s}\kappa\Bigr)^{N/2}\e^{N/(12\Lambda s)} .
+\]
+Now $\Lambda s/\kappa=(1-\rho/s)^{-1}\le\e^{2\rho/s}$ since $\rho/s\le\frac12$, $N/(12\Lambda s)\le N/(12\kappa)$, and $2.75/c<1.6\le3$. This proves the lemma.
+\end{proof}
+
+We also use the following crude bound, valid for every host.
+
+\begin{lemma}\label{lem:crude}
+For every $s$-regular graph $H$ on $[N]$ and $1\le d\le s-1$ with $Nd$ even, $X(H,d)\le(s+1)^N/c\le N^N$.
+\end{lemma}
+
+\begin{proof}
+A $d$-factor of $H$ is a set of $dN/2$ of its $sN/2$ edges, so $Z_d(H)\le\binom{sN/2}{dN/2}\le\e^{sNh(\lambda)/2}$. By \eqref{eq:Bentropy} and the mode of the binomial law, $B(s,d)=c\bigl(\binom sd\lambda^d(1-\lambda)^{s-d}\bigr)^N\e^{sNh(\lambda)/2}\ge c(s+1)^{-N}\e^{sNh(\lambda)/2}$; indeed $\binom sd\lambda^d(1-\lambda)^{s-d}=\binom sd\e^{-sh(\lambda)}$. As $c>1$ and $s+1\le N$, the lemma follows.
+\end{proof}

@@ -1,0 +1,45 @@
+\section{The limit law}\label{sec:limit}
+
+We prove the second assertion of Theorem~\ref{thm:clt}. Fix an integer $K\ge100/\kappa$ and cut $\{1,\dots,d\}$ into $K$ blocks $J_1,\dots,J_K$ of sizes $\lfloor d/K\rfloor$ or $\lceil d/K\rceil$. For $1\le a\le b\le K$ let $X[a,b]$ be the sum of $X_{ik}$ over the pairs of one colour of $J_a$ and one of $J_b$ (two different colours of $J_a$ if $a=b$), so that
+\[
+ X=\sum_{1\le a\le b\le K}X[a,b].
+\]
+
+\subsection{Few blocks}
+Let $\mathcal J$ be a set of at most $\kappa K/2$ blocks. Under $\U$ the joint law of the $X[a,b]$, $a,b\in\mathcal J$, does not change if the colours are permuted so that the blocks of $\mathcal J$ come first, in any order. They then occupy colours at most $\tau$, and by Theorem~\ref{thm:input} the law of these rounds under $\U$ is within $o(1)$ of their law under $\Qlaw$. So Proposition~\ref{prop:blocks} applies to $\U$, with centres which may depend on the order chosen. But two centres $c,c'$ for the same variable $X[a,b]$, with $a<b$ or $a=b$, are such that $(X[a,b]-c)/N$ and $(X[a,b]-c')/N$ converge in law, under $\U$, to the same nondegenerate Gaussian law; so $c-c'=o(N)$. We fix the centres once and for all: $c[a,b]$ is the centre obtained when $J_a,J_b$ are the first two blocks, and $c[a,a]$ the one obtained when $J_a$ is the first block. We have shown:
+\begin{equation}\label{eq:few}
+\begin{minipage}{0.85\textwidth}
+for every set $\mathcal J$ of at most $\kappa K/2$ blocks, the variables $(X[a,b]-c[a,b])/N$, $a\le b$ in $\mathcal J$, converge jointly under $\U$ to independent centred Gaussian variables $Z_{ab}$ with variances $\frac1{4K^2}$ if $a<b$ and $\frac1{8K^2}$ if $a=b$.
+\end{minipage}
+\end{equation}
+In \eqref{eq:centres} we have $\tau'\le2\lceil d/K\rceil$. Summing over all pairs of blocks, the total centre is
+\[
+ m^{(K)}=\sum_{a\le b}c[a,b]=\frac14\Bigl(1+\frac2N\Bigr)\binom d2+O\Bigl(K^2\cdot\frac N{K^3}\Bigr)+o_K(N),
+\]
+and $\frac14(1+\frac2N)\binom d2=\frac{(N-1)(N^2-4)}{8N}=\frac{N(N-1)}8+O(1)$. Hence
+\begin{equation}\label{eq:mK}
+ m^{(K)}=\frac{N(N-1)}8+\eps_{K,N},\qquad\limsup_{N\to\infty}\frac{|\eps_{K,N}|}N\le\frac CK .
+\end{equation}
+
+\subsection{Truncated moments}
+For $L>0$ let $\cut_L(x)=\max(-L,\min(L,x))$ and
+\[
+ \Xi_{K,L}=\sum_{1\le a\le b\le K}\cut_L\Bigl(\frac{X[a,b]-c[a,b]}N\Bigr).
+\]
+Let $k(K)=2\lfloor\kappa K/8\rfloor$ and $k\le k(K)$. Expand $\Xi_{K,L}^k$ into products of $k$ factors. The number of products depends only on $K$, and each product involves at most $2k\le\kappa K/2$ blocks. Since $\cut_L$ is bounded and continuous, \eqref{eq:few} gives
+\begin{equation}\label{eq:moments}
+ \lim_{N\to\infty}\E_\U \Xi_{K,L}^k=\E\Bigl(\sum_{1\le a\le b\le K}\cut_L(Z_{ab})\Bigr)^k\qquad(k\le k(K)),
+\end{equation}
+where now $(Z_{ab})_{1\le a\le b\le K}$ is a family of independent variables indexed by \emph{all} pairs. This is the step where a small number of rounds determines the whole. The sum $\Xi_{K,L}$ differs from $(X-m^{(K)})/N$ only if one of the variables is truncated, so
+\begin{equation}\label{eq:trunc}
+ \limsup_{N\to\infty}\U\Bigl(\frac{X-m^{(K)}}N\ne \Xi_{K,L}\Bigr)\le\sum_{a\le b}\PP(|Z_{ab}|\ge L)=:\delta(K,L),\qquad\lim_{L\to\infty}\delta(K,L)=0 .
+\end{equation}
+
+\subsection{Conclusion}
+Let $\widetilde X=(X-\frac{N(N-1)}8)/N$. By \eqref{eq:mK}, \eqref{eq:moments} with $k=2$, and \eqref{eq:trunc}, the laws of $\widetilde X$ under $\U$ are tight. Let $\nu$ be the limit of a subsequence. Passing to a further subsequence, we may assume that for all integers $K\ge100/\kappa$ and $L\ge1$ the ratio $\eps_{K,N}/N$ converges to some $\eps_K$, with $|\eps_K|\le C/K$, and that $\Xi_{K,L}$ converges in law, to $\mu_{K,L}$ say. Let $\nu_K$ be the law of $x-\eps_K$ when $x$ has law $\nu$; it is the limit of the law of $(X-m^{(K)})/N$. By \eqref{eq:trunc}, $|\int f\dif\nu_K-\int f\dif\mu_{K,L}|\le2\|f\|_\infty\delta(K,L)$ for every bounded continuous $f$. So $\mu_{K,L}\to\nu_K$ weakly as $L\to\infty$, for fixed $K$.
+
+The variables $\Xi_{K,L}$ are bounded for fixed $K,L$, so the moments of $\mu_{K,L}$ of order $k\le k(K)$ are given by \eqref{eq:moments}. As $L\to\infty$ they converge to those of $\sum_{a\le b}Z_{ab}$, a centred Gaussian variable of variance
+\[
+ \binom K2\frac1{4K^2}+K\cdot\frac1{8K^2}=\frac18 .
+\]
+Since the moment of even order $k(K)$ stays bounded, the moments of order less than $k(K)$ pass to the limit, and $\nu_K$ has the same moments as $\mathcal N(0,\frac18)$ up to this order. In particular, when $K$ is large $\nu_K$ has mean zero, so $\int x\dif\nu(x)=\eps_K$. The left side does not depend on $K$, and $\eps_K\to0$ as $K\to\infty$. So $\eps_K=0$ and $\nu_K=\nu$ for all large $K$, and all the moments of $\nu$ are those of $\mathcal N(0,\frac18)$. A Gaussian law is determined by its moments, hence $\nu=\mathcal N(0,\frac18)$. As the subsequence was arbitrary, $\widetilde X$ converges in law to $\mathcal N(0,\frac18)$.\qed

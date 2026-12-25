@@ -1,0 +1,81 @@
+\section{The first rounds of the sequential construction}\label{sec:process}
+
+In this section and the next three, probabilities and expectations refer to the sequential law $\Qlaw$, for the rounds up to $\tau=\lfloor\kappa N\rfloor$.
+
+\subsection{Regularity}
+
+\begin{lemma}\label{lem:reg}
+For $N$ large, $\Reg(t)$ holds for all $t\le\tau$ with probability at least $1-\exp(-N^{0.05})$.
+\end{lemma}
+\begin{proof}
+Let $u\ne v$, $M=M_{t+1}$ and $F=F_t$. The partners $M(u)$ and $M(v)$ are different, so
+\[
+ \codeg_{t+1}(u,v)-\codeg_t(u,v)=\ind[M(u)\in N_F(v)]+\ind[M(v)\in N_F(u)].
+\]
+There are $t-\codeg_t(u,v)-\ind_F(uv)$ vertices $x\in N_F(v)$ with $ux\in G_t$, and each edge of $G_t$ has probability $j^{-1}(1+O(1/N))$ by Lemma~\ref{lem:first}. Let $g_t=t^2/N$ and $z_t=\codeg_t(u,v)-g_t$. Since $2(t-g_t)/j=2t/N+O(1/N)=g_{t+1}-g_t+O(1/N)$,
+\[
+ \E[z_{t+1}|\past_t]=\Bigl(1-\frac2j\Bigr)z_t+O\Bigl(\frac1N\Bigr),
+\]
+and $|z_{t+1}-z_t|\le4$. After multiplication by $\prod_{s<t}(1-2/(d-s))^{-1}$, which lies in $[1,C]$, this is a martingale with bounded increments up to a total error $O(1)$. By Azuma's inequality $|z_t|\le N^{0.55}$ except with probability $2\exp(-cN^{0.1})$.
+
+For three vertices, $\codeg_{t+1}(u,v,w)-\codeg_t(u,v,w)$ is the sum of the indicators of the events $M(u)\in N_F(v)\cap N_F(w)$, $M(v)\in N_F(u)\cap N_F(w)$ and $M(w)\in N_F(u)\cap N_F(v)$, with conditional mean
+\[
+ \frac{1+O(1/N)}j\bigl(\codeg_t(v,w)+\codeg_t(u,w)+\codeg_t(u,v)-3\codeg_t(u,v,w)+O(1)\bigr).
+\]
+Let $g_t=t^3/N^2$. Then $3(q^2-q^3)N/j=3q^2+O(1/N)=g_{t+1}-g_t+O(1/N)$. As long as the codegrees of pairs are within $N^{0.55}$ of $q^2N$, the difference $z_t=\codeg_t(u,v,w)-g_t$ satisfies $\E[z_{t+1}|\past_t]=(1-3/j)z_t+O(N^{-0.45})$. The errors add up to $O(N^{0.55})$, and Azuma's inequality gives $|z_t|\le N^{0.6}$. Take a union bound over the vertices and over $t$.
+\end{proof}
+
+\subsection{Coloured configurations}\label{ss:conf}
+A \emph{coloured configuration} is a finite set $H$ of distinct edges of $K_N$, each with a colour in $\{1,\dots,\tau\}$. It is \emph{compatible} if two edges of the same colour are always disjoint. We say that $H$ \emph{occurs} if every edge of $H$ belongs to the round given by its colour. An incompatible configuration does not occur.
+
+\begin{lemma}\label{lem:conf}
+Let $C_0$ and $k_0$ be fixed. If $H$ is a compatible configuration of $r\le C_0\log N$ edges with at most $k_0$ colours, then
+\[
+ \Qlaw(H\text{ occurs})=N^{-r}\Bigl(1+O\Bigl(\frac{r^2}N\Bigr)\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $H_s$ be the set of edges of $H$ with a colour larger than $s$, and suppose that $H_s\subset G_s$. We compute the probability, given $\past_s$, that $M_{s+1}$ contains the $h$ edges of $H$ of colour $s+1$ and none of $H_{s+1}$. Let $j=d-s$. If $h=0$ it is
+\[
+ 1-\frac{|H_s|}j+O\Bigl(\frac{r^2}{N^2}\Bigr),
+\]
+by Lemma~\ref{lem:first} for one edge and Lemma~\ref{lem:crude} for two. If $h\ge1$ it is $j^{-h}(1+O(hr/N))$: use Lemma~\ref{lem:first} successively in graphs with at most $2h$ vertices removed, and Lemma~\ref{lem:crude} for the event that $M_{s+1}$ contains in addition an edge of $H_{s+1}$. Multiply over $s$. The first formula is $\prod_{e\in H_s}(1-\frac1j)$ up to a factor $1+O(r^2/N^2)$. So an edge of colour $s$ contributes
+\[
+ \prod_{i=0}^{s-2}\Bigl(1-\frac1{d-i}\Bigr)\cdot\frac1{d-s+1}=\frac1d ,
+\]
+and the errors multiply to $1+O(r^2/N)$.
+\end{proof}
+
+Thus an edge has any given colour with probability about $1/N$, and different edges behave as if they were independent. The next consequence gives laws of large numbers.
+
+\begin{corollary}\label{cor:lln}
+Let $P$ be a pattern, and let $\Phi$ be the number of pairs of injections of the vertices of $P$ into $[N]$ and of the colours of $P$ into $\{1,\dots,\tau\}$, where each colour is restricted to a given subset, such that the image of $P$ occurs. Then $\E\Phi=\Lambda N^{-e}(1+O(1/N))$, where $e$ is the number of edges of $P$ and $\Lambda$ the number of the pairs of injections. If $\ex(E')\ge1$ for all nonempty sets $E'$ of edges of $P$, then
+\[
+ \Var\Phi\le CN^{2\ex(P)-1}.
+\]
+The same holds if some vertices of $P$ are sent to prescribed vertices of $K_N$, no edge of $P$ joining two of them, provided that these vertices are not counted in $\ex(P)$ and in $\ex(E')$.
+\end{corollary}
+\begin{proof}
+The first assertion is Lemma~\ref{lem:conf}. For the second, expand $\E\Phi^2$ over pairs of images. The union of two images occurs with probability zero if some edge has two colours in it, or if two different edges with a common vertex have the same colour. Otherwise it is a compatible configuration and Lemma~\ref{lem:conf} applies. In the following, a common vertex means a common vertex which is not prescribed. Pairs without a common vertex or colour contribute at most $\Lambda^2N^{-2e}(1+O(1/N))=(\E\Phi)^2(1+O(1/N))$, and $(\E\Phi)^2=O(N^{2\ex(P)})$. For pairs which have a common vertex or colour but no common coloured edge, the number of choices is smaller by a factor $O(1/N)$ and the probability is still $O(N^{-2e})$. If the set of common coloured edges corresponds to $E'\ne\varnothing$, with $v'$ vertices, not counting the prescribed ones, and $c'$ colours, the number of choices is smaller by a factor $O(N^{-v'-c'})$ and the probability is larger by a factor $N^{|E'|}$. So these pairs contribute $O(N^{2\ex(P)-\ex(E')})$. The prescribed vertices play no other role.
+\end{proof}
+
+\subsection{Linear recursions}
+Several quantities will be followed with the next lemma.
+
+\begin{lemma}\label{lem:rec}
+Let $Z_t$, $0\le t\le\tau$, be $\past_t$-measurable with $|Z_t|\le N^{C}$ and $Z_0$ deterministic. Suppose that when $\Reg(t)$ holds
+\[
+ \E[Z_{t+1}|\past_t]=(1-\lambda_t)Z_t+\delta_t+\eps_t ,
+\]
+where $\lambda_t\in[0,C/N]$ and $\delta_t$ are deterministic, $\E[|\eps_t|\ind_{\Reg(t)}]\le\bar\eps$ and $\E[\Var(Z_{t+1}|\past_t)\ind_{\Reg(t)}]\le\bar v$. Let $z_0=Z_0$ and $z_{t+1}=(1-\lambda_t)z_t+\delta_t$. Then, for $t\le\tau$,
+\[
+ \E|Z_t-z_t|\le C\bigl(N\bar\eps+\sqrt{N\bar v}+N^{-10}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $D_{s+1}=Z_{s+1}-\E[Z_{s+1}|\past_s]$, let $\gamma_t=\prod_{s<t}(1-\lambda_s)^{-1}\in[1,C]$, and let $\chi_s$ be the indicator that $\Reg(s')$ holds for all $s'\le s$. On the event $\chi_{\tau}=1$,
+\[
+ \gamma_t(Z_t-z_t)=\sum_{s<t}\gamma_{s+1}\chi_s(\eps_s+D_{s+1}).
+\]
+Since $\chi_s$ is $\past_s$-measurable, the variables $\chi_sD_{s+1}$ are martingale differences, and the right side has mean absolute value at most $C(N\bar\eps+\sqrt{N\bar v})$. The complementary event has probability at most $\exp(-N^{0.05})$ by Lemma~\ref{lem:reg}, and there $|Z_t-z_t|\le N^{C}$. (The $z_t$ are polynomially bounded, because $\Reg(t)$ occurs with positive probability and so $\delta_t$ is polynomially bounded.)
+\end{proof}

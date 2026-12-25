@@ -1,0 +1,127 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}\label{ss:problem}
+Let $N\ge2$ and $D=N-1$. A list $\dd=(d_1,\dots,d_r)$ of positive integers is \emph{admissible} if
+\begin{equation}\label{eq:admissible}
+ d_1+\dots+d_r=D\qquad\text{and}\qquad Nd_i\ \text{is even for every } i .
+\end{equation}
+Let $R(\dd)$ be the number of lists $(G_1,\dots,G_r)$ of spanning subgraphs of the complete graph $K_N$ which partition its edges, with $G_i$ regular of degree $d_i$; the vertices are labelled and the factors are numbered. Put
+\begin{equation}\label{eq:Phi}
+ W(s)=\Bigl(\frac{s!}{s^{s/2}}\Bigr)^{N},\qquad c=\sqrt2\,\e^{1/4},\qquad \Phi(\dd)=c^{\,r-1}\,\frac{W(D)}{\prod_{i=1}^rW(d_i)},\qquad u(s)=-\frac14+\frac1{12s}.
+\end{equation}
+The quantity $\Phi(\dd)$ is the approximation proposed by Hasheminezhad and McKay \cite{HM}, written as in \cite[(1.2)]{B2}. Our previous article \cite{B2} proved
+\begin{equation}\label{eq:main}
+ R(\dd)=\Phi(\dd)\exp\Bigl(\frac1N\sum_{i=1}^ru(d_i)+o(1)\Bigr)
+\end{equation}
+for every fixed $\Delta\ge1$, uniformly over the admissible lists in which at most two degrees are larger than $\Delta$, whatever their values, and over the lists in which the degrees larger than $\Delta$, the largest one excepted, add up to at most $2N^{1/150}$ (Theorem~\ref{thm:B2main} below). It left open, in particular, the lists with three or more factors of large degree together with many factors of bounded degree \cite[Remark~3.12]{B2}. This article treats some of them.
+
+\subsection{The result}\label{ss:result}
+Throughout, $\omega:\mathbb N\to[1,\infty)$ is a function with $\omega(N)=o(\log N)$; it may be bounded. A degree is \emph{large} if it is at least $N/\omega(N)$, and \emph{small} if it is at most $\Delta$.
+
+\begin{maintheorem}\label{thm:A}
+Fix $\Delta\ge1$ and a function $\omega$ with $1\le\omega(N)=o(\log N)$. As $N\to\infty$, \eqref{eq:main} holds uniformly over the admissible lists $\dd$ that satisfy one of the following conditions:
+\begin{enumerate}
+\item[(a)] every degree is at most $\Delta$ or at least $N/\omega(N)$;
+\item[(b)] at most two degrees are at least $N/\omega(N)$, and the degrees that lie in the interval $(\Delta,N/\omega(N))$ add up to at most $\frac12N^{1/100}$.
+\end{enumerate}
+The term $o(1)$ depends only on $\Delta$, on the function $\omega$ and on $N$.
+\end{maintheorem}
+
+In case (a) the number of small factors is arbitrary, from $0$ to about $N$, and so is the number of large factors, which is automatically less than $\omega(N)$; no condition is put on the largest degree. For instance, with $N$ even, (a) covers three factors of degrees differing by at most one together with $k$ perfect matchings, whenever $N-1-k\ge3N/\omega(N)+3$, and it covers $\lfloor\log\log N\rfloor$ factors of degree about $N/(2\log\log N)$ together with factors of degree~$2$ of total degree about $N/2$. In case (b) there may be no, one or two large factors, of any degrees at least $N/\omega(N)$, and the intermediate factors, of degrees in $(\Delta,N/\omega(N))$, may be up to $\frac12N^{1/100}/(\Delta+1)$ in number. The constant $\frac12$ is for convenience (Remark~\ref{rem:proof-b}).
+
+The lists covered by Theorem~\ref{thm:A} and not by \cite[Theorem~A]{B2} are those that satisfy (a) or (b) and have at least three degrees larger than $\Delta$ which, the largest one excepted, add up to more than $2N^{1/150}$. In case (a) these are the lists with at least three large degrees and no intermediate one. In case (b) they include the lists with two large degrees and at least one intermediate degree, those with one large degree and at least two intermediate degrees adding up to more than $2N^{1/150}$, and those with no large degree and at least three intermediate degrees which, the largest one excepted, add up to more than $2N^{1/150}$. These lists belong to cases~($\alpha$), ($\beta$) and~($\gamma$) of \cite[Remark~3.12]{B2}; about case~($\gamma$) it is observed there that several factors of large degree that are not kept until the end of the argument require an estimate of the number of $d$-factors of a random regular graph when $d$ is large. Such an estimate is the main new ingredient here (Sections~\ref{sec:spectral}--\ref{sec:random}). Table~\ref{tab:regimes} in Section~\ref{ss:table} summarizes what is known.
+
+As in \cite{B2}, the statement is asymptotic: no rate of convergence and no explicit range of $N$ is claimed.
+
+\subsection{The conjecture of Hasheminezhad and McKay}\label{ss:HM}
+In our notation, Conjecture~1.2 of \cite{HM} reads as follows, as recalled in \cite[Section~1.3]{B2}: if $\dd$ is admissible and $r=o(N)$, then $R(\dd)\sim\Phi(\dd)$, with no condition on the degrees. Since $u(s)\in[-\frac14,-\frac16]$ for $s\ge1$, the correction in \eqref{eq:main} satisfies $\abs{\frac1N\sum_iu(d_i)}\le r/(4N)$. Hence:
+
+\begin{maincorollary}\label{cor:HM}
+Fix $\Delta\ge1$, a function $\omega$ with $1\le\omega(N)=o(\log N)$, and a sequence $\tau_N\to0$. Uniformly over the admissible lists with $r\le\tau_NN$ that satisfy condition~(a) or~(b) of Theorem~\ref{thm:A},
+\[
+ R(\dd)=(1+o(1))\,\Phi(\dd).
+\]
+\end{maincorollary}
+
+The cases of this conjecture known before, as listed in \cite[Section~1.3]{B2}, are: two factors \cite{MWdense,MW,LW}; the lists covered by Theorems~3.6 and~3.7 of \cite{HM}, which require that all factors but one have total degree $o(N^{1/3})$ (with a further condition), or that all factors but two, $d_0$ and $d_1$ in the notation of \cite{HM}, have total degree $O(N^{\eps})$ for a sufficiently small $\eps>0$, with $\min\{d_1,N-1-d_1\}\ge cN/\log N$ for a constant $c>\frac23$; perfect matchings together with one factor, by a theorem of McLeod \cite{McLeod}, as explained in \cite[Section~3]{HM}; three factors, two of them of degrees $d$ with $d\log N/N\to\infty$, by \cite[Theorem~1.7]{ISMZ}; any fixed number of factors, in \cite{RF}, conditionally on \cite[Theorem~1.2]{IM}; and the lists of \cite[Theorem~A]{B2} with $r=o(N)$. Corollary~\ref{cor:HM} adds, for example, the following lists.
+\begin{itemize}
+\item Three factors of degree about $N/3$ and $k$ perfect matchings ($N$ even), for every $1\le k=o(N)$; more generally, at least three large factors together with any number $k=o(N)$ of factors of degree at most $\Delta$. In \cite[Theorem~3.6]{HM} the total degree of all factors but one is at least $2N/\omega(N)$; \cite[Theorem~3.7]{HM} needs all factors but two to have small total degree; McLeod's theorem allows one factor besides the perfect matchings; \cite[Theorem~1.7]{ISMZ} concerns three factors; \cite{RF} is conditional and needs a bounded number of factors; and \cite{B2} allows at most two degrees larger than $\Delta$, apart from a set of total degree at most $2N^{1/150}$.
+\item With $N$ even and $k=\lfloor N/\log N\rfloor$: $k$ perfect matchings, one factor of any degree $d'$ with $N^{1/200}\le d'\le\frac12N^{1/100}$, and two factors of degrees $\lfloor(D-k-d')/2\rfloor$ and $\lceil(D-k-d')/2\rceil$ (case (b) with $\Delta=1$). Theorem~3.7 of \cite{HM} needs the factors other than the two largest to have total degree $O(N^{\eps})$ for a small $\eps$, which fails since $k+d'\ge N/\log N$; \cite[Theorem~A]{B2} does not apply, since $d'\to\infty$ and the degrees larger than any fixed $\Delta$, the largest one excepted, add up to more than $N/3$; the other results fail for the reasons above. (For bounded $d'$, this list is covered by \cite[Theorem~A]{B2}.)
+\item With $N$ even: $k$ perfect matchings with $N^{1/3}\le k=o(N)$, $m=\lfloor N^{1/200}\rfloor$ factors of degree $2\lfloor N^{1/300}\rfloor$, and one factor of the remaining degree (case (b) with $\Delta=1$ and one large factor). The factors other than the largest have total degree at least $N^{1/3}$, which excludes \cite[Theorems~3.6 and~3.7]{HM}; \cite[Theorem~A]{B2} does not apply, since at least three degrees exceed any fixed $\Delta$ and the intermediate degrees add up to about $2N^{1/120}>2N^{1/150}$; the other results fail for the reasons above.
+\end{itemize}
+If instead $k/N\to x\in(0,1)$ in the first example, Theorem~\ref{thm:A}(a) still applies, with $\omega$ constant, and gives $R(\dd)/\Phi(\dd)\to\e^{-x/6}$, since $u(1)=-\frac16$.
+
+These statements of novelty rest on a search of arXiv (keywords, authors and recent listings), of the works citing the main references, and of a few other repositories of preprints. We did not consult MathSciNet, zbMATH, Google Scholar or MathOverflow, nor the published version of \cite{HM}. Not finding a result is not a proof that it is new.
+
+\subsection{Factors of a regular graph with a spectral gap}\label{ss:C}
+For an $s$-regular graph $H$ on $[N]$ and $1\le d\le s-1$, let $Z_d(H)$ be the number of $d$-factors of $H$ (spanning $d$-regular subgraphs), and let $\rho(H)$ be the norm of its adjacency matrix on the space $\ind^\perp$ of vectors with zero sum. Put
+\[
+ B(s,d)=c\,\frac{W(s)}{W(d)\,W(s-d)},\qquad X(H,d)=\frac{Z_d(H)}{B(s,d)},
+\]
+where $B(s,d)$ is the value of $Z_d(H)$ predicted by \eqref{eq:main}. The proof of Theorem~\ref{thm:A} rests on the following estimate, which may be of independent interest.
+
+\begin{maintheorem}\label{thm:C}
+Let $\omega$ be a function with $1\le\omega(N)=o(\log N)$. There is $N_0$, depending only on the function $\omega$, such that the following holds for $N\ge N_0$. Let $H$ be an $s$-regular graph on $[N]$ with $\rho(H)\le2N^{3/4}$, and let $d$ be an integer with $Nd$ even and $\min\{d,s-d\}\ge N/\omega(N)$. Then
+\begin{equation}\label{eq:epsN}
+ \abs{\log X(H,d)}\le\eps_N:=2N^{-1/6}.
+\end{equation}
+\end{maintheorem}
+
+Theorem~\ref{thm:box} gives more: $Z_d(H)$ up to an error $O(N^{-1/5})$ in a main term made of a determinant and two Gaussian moments. A uniform random $s$-regular graph satisfies $\rho\le2N^{3/4}$ with probability at least $1-\e^{-N^{3/2}/5}$ (Lemma~\ref{lem:spectral-random}).
+
+Isaev, McKay, Southwell and Zhukovskii \cite[Theorem~3.1]{ISMZ}, building on a general theorem of Gao, Isaev and McKay \cite{GIM}, proved the formula of Theorem~\ref{thm:box} with the sharper error $O(N^{-1/2+\eps})$. Their hosts are the regular graphs whose codegrees are all of order $s^2/N$, with no spectral assumption; in this respect their theorem, and that of \cite{GIM}, are more general. Theorem~\ref{thm:C} asks no condition on the codegrees.
+
+We prove it because its hypotheses are those that the entropy argument provides (Section~\ref{sec:typical}), and because its proof is self-contained; a slightly weaker form of it has been verified in Lean (Section~\ref{ss:formal}). We have not searched the literature specifically for spectral versions of the theorem of \cite{ISMZ}.
+
+\subsection{Summary of the known regimes}\label{ss:table}
+For an admissible list, let $\ell$ be the number of large degrees and $\sigma$ the total degree of the factors of degree in $(\Delta,N/\omega(N))$, called \emph{intermediate}. The regimes are read along sequences of lists, for some fixed $\Delta$ and some function $\omega=o(\log N)$. A degree that stays bounded can be counted as small by increasing $\Delta$. Similarly, if some degrees $d_i$ satisfy $\min_id_i\log N/N\to\infty$ along the sequence, they can be counted as large by taking $\omega=N/\min_id_i=o(\log N)$. So the rows are read for the best choice of $\Delta$ and $\omega$, and the intermediate degrees that matter are those that tend to infinity and are $O(N/\log N)$ along a subsequence.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.3cm}}
+\toprule
+Lists & Verified in Lean & Proved here & Conditional only & Open \\
+\midrule
+At most two degrees $>\Delta$; or the degrees $>\Delta$ other than the largest add up to $\le2N^{1/150}$ & yes, \cite[Theorem~A]{B2} & --- & --- & --- \\
+Outside the first row, $\sigma=0$ (then $\ell\ge3$) & yes, Section~\ref{ss:formal} & yes, Theorem~\ref{thm:A}(a) & --- & --- \\
+Outside the first row, $\ell\le2$, $0<\sigma\le\frac12N^{1/100}$ & yes, Section~\ref{ss:formal} & yes, Theorem~\ref{thm:A}(b) & --- & --- \\
+Outside the first row, $\ell\ge3$, $0<\sigma\le\frac12N^{1/100}$ & no & no & $r$ bounded \cite{RF} & yes \\
+Outside the first row, $\sigma>\frac12N^{1/100}$ & no & no & $r$ bounded \cite{RF} & yes \\
+\bottomrule
+\end{tabular}
+\caption{Status of \eqref{eq:main} for the admissible lists. ``Proved here'' means proved in this article from \cite{B2} and classical facts. ``Conditional only'' refers to \cite{RF}, whose main theorem, for a fixed number of factors and all degrees, is conditional on \cite[Theorem~1.2]{IM}; for a bounded number of factors the correction in \eqref{eq:main} is $O(1/N)$. ``Open'' means not covered unconditionally by the results above, except that, for $r=o(N)$, some of these lists are covered by \cite[Theorems~3.6 and~3.7]{HM} or \cite[Theorem~1.7]{ISMZ} (Section~\ref{ss:HM}).}
+\label{tab:regimes}
+\end{table}
+
+The open rows are discussed in Section~\ref{sec:open}. With three large factors and intermediate ones, the argument of Section~\ref{sec:proof-b} lacks a bound on the spectral norm of partial unions of factors. The proof of (b) extends up to $\sigma\le N^{1/100}-2b-2\Delta$ (Remark~\ref{rem:proof-b}); beyond $N^{1/100}$, the intermediate degrees, in the sense above, can neither be kept together until the end, since the second-moment estimate of \cite{B2} needs a total degree at most $N^{1/100}$, nor be removed one at a time, which is beyond both the local estimate of \cite{B2} and the range of Theorem~\ref{thm:C}.
+
+\subsection{Ideas of the proof}\label{ss:ideas}
+We follow the entropy method of \cite{B2}. The lower bound comes from a random process that builds a factorization by removing factors one at a time from a random regular graph, coupled with a sequence of uniform random regular graphs. The upper bound comes from the chain rule for the entropy of the uniform factorization, revealing the factors in a suitable order, and from a bound on the relative entropy of the unions of factors with respect to the uniform regular graphs of the same degree. The factors of bounded degree are handled by the local estimate of \cite{B2} (Theorem~\ref{thm:local}), as there.
+
+The new ingredient concerns a factor of large degree. We need $\log X(H,d)\to0$ for a random $s$-regular graph $H$ when $s$, $d$ and $s-d$ are at least $N/\omega(N)$, with an error that can be summed over up to $2\omega(N)$ steps. We also need a bound on $\E_P\log X$ for laws $P$ of small relative entropy with respect to the uniform law. Two facts give this.
+\begin{itemize}
+\item Theorem~\ref{thm:C}: $\abs{\log X(H,d)}\le2N^{-1/6}$ whenever $\rho(H)\le2N^{3/4}$. Its proof (Section~\ref{sec:typical}) proceeds as follows.
+\begin{itemize}
+\item It writes $Z_d(H)$ as a Fourier integral and localises the integral near two points.
+\item It passes to independent Gaussian coordinates. The cubic part of the phase is treated by an exact Hoeffding decomposition, and the quartic real part by the bounded-differences inequality.
+\item It computes the resulting Gaussian moments and determinant from the spectrum of $H$.
+\end{itemize}
+\item The uniform $s$-regular graph has $\rho\le2N^{3/4}$ with probability at least $1-\e^{-N^{3/2}/5}$ (Lemma~\ref{lem:spectral-random}, a special case of \cite[Lemma~5.1]{RF}). This probability is close enough to $1$ to absorb the crude bound $X\le N^N$ (Lemma~\ref{lem:crude}) in the entropy argument, where an event $\mathcal A$ costs up to $(\KL+\log2)/\log(1/\mu(\mathcal A))$ times the bound on $\log X$.
+\end{itemize}
+With these estimates, the large factors can be removed one at a time in the lower bound, and revealed one at a time in the upper bound, like the small ones in \cite{B2}. This gives case (a). In case (b) the intermediate factors are grouped with a block of small factors into a list of total degree at most $N^{1/100}$, kept until the end of the argument and controlled by the second-moment estimate of \cite{B2} (Proposition~\ref{prop:blocks}), while the large factors are kept together on the other side: one large factor costs nothing, and two amount to a single large factor of a random regular graph; with no large factor, a second block takes their place, as in \cite{B2}.
+
+The restriction to two large factors in (b) is discussed in Section~\ref{sec:open}. Section~\ref{sec:spectral} also gives an upper bound for $X(H,d)$ on every host with a spectral gap (Lemma~\ref{lem:UB}). It is not needed for Theorem~\ref{thm:A}, but it is used in the discussion of Section~\ref{sec:open}. It is elementary, and similar mean-field bounds may be known; we have not searched the literature for it specifically.
+
+\subsection{Sources and verification}\label{ss:sources}
+The proofs use the following results, stated in Section~\ref{sec:imported} in the form in which they are used, with the version read:
+\begin{itemize}
+\item from our previous article \cite{B2} (version~2): the telescoping identity, the local estimate for factors of bounded degree, the number of regular graphs, the number of lists of factors of small total degree, the second moment for such lists, and the main theorem;
+\item classical facts on entropy, couplings, concentration and Stirling's formula.
+\end{itemize}
+A spectral estimate for random regular graphs, which is a special case of \cite[Lemma~5.1]{RF}, is proved again in Lemma~\ref{lem:spectral-random}. The proofs do not use the preprint \cite{IM}, on which the main theorem of \cite{RF} is conditional, nor any result of \cite{ISMZ} or \cite{GIM}, which we cite for comparison.
+
+\leanstatus{} \auditstatus{} The details are in Section~\ref{ss:formal}.
+
+The main theorem of \cite{B2} has been verified in Lean~4 with Mathlib, without any hypothesis \cite[Section~1.1]{B2}. The formal proof of Theorem~\ref{thm:A} uses formal versions of results of \cite{B2}, proved in its formalisation; the proofs written in this article rely on the written proofs of \cite{B2}.

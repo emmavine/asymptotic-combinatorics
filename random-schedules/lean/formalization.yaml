@@ -1,0 +1,66 @@
+version: "v0.4"
+
+project:
+  name: "A uniform one-factorization and the sequential random construction"
+  description: >-
+    The first rounds of a uniformly random numbered one-factorization of K_N, up to all but the last N^(1/200), are close
+    in relative entropy and in total variation to the sequential random construction, which survives them with high
+    probability. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C70", "05B15", "60C05"]
+
+sources:
+  - title: "Limit theorems for uniformly random one-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25642094"
+    type: "original-proof"
+    relationship: "other"
+    location: "random-schedules/article/random-schedules.pdf in this repository"
+    note: >-
+      Only the input of the article (its Theorem 1.1, taken from the article below) is formalized. The theorems of the
+      article are not.
+  - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25580271"
+    type: "original-proof"
+    relationship: "background"
+    note: >-
+      The part of its formal proof which is used is included (OneFactorizations/, unmodified copies of files of
+      one-factorizations/lean of this repository).
+
+status:
+  scope: >-
+    Sequential.theoremEntropy, theoremTV, theoremTVLinear, theoremSurvival. The theorems of the article on the statistics
+    of random one-factorizations are not formalized. No explicit threshold or rate. The four sorry of Challenge.lean are
+    the statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The results, their proofs and the Lean formalization were produced with these models.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The total variation distance of the formal statements does not count the probability that the sequential
+    construction fails; theoremSurvival shows that it tends to zero.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements and their definitions were audited by a separate AI agent. The work has not been reviewed by an
+    independent human expert.

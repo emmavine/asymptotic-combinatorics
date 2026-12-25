@@ -1,0 +1,51 @@
+\section{A central limit theorem for the first rounds}\label{sec:blocks}
+
+\subsection{Martingales}
+We use the following standard form of the central limit theorem, with a short proof.
+
+\begin{lemma}\label{lem:clt}
+For each $N$ let $\xi_1,\dots,\xi_m$ be martingale differences with respect to $(\past_s)$, with finite fourth moments, let $v_s=\E[\xi_s^2|\past_{s-1}]$ and $\Sigma_s=v_1+\dots+v_s$. If $\Sigma_m\to\sigma^2$ in probability, where $\sigma\ge0$ is a constant, and $\sum_s\E\xi_s^4\to0$, then $\xi_1+\dots+\xi_m$ converges in law to $\mathcal N(0,\sigma^2)$.
+\end{lemma}
+\begin{proof}
+Replacing $\xi_s$ by $\xi_s\ind[\Sigma_s\le2\sigma^2+1]$ preserves the hypotheses, since $\Sigma_s$ is $\past_{s-1}$-measurable, and changes nothing with probability $1-o(1)$. So we may assume $\Sigma_m\le2\sigma^2+1$. Let $u\in\mathbb R$, $T_s=\xi_1+\dots+\xi_s$ and $\Phi_s=\exp(\mathrm iuT_s+\frac12u^2\Sigma_s)$, a bounded variable. Then
+\begin{align*}
+ \E[\Phi_s-\Phi_{s-1}|\past_{s-1}]&=\Phi_{s-1}\bigl(\e^{u^2v_s/2}\,\E[\e^{\mathrm iu\xi_s}|\past_{s-1}]-1\bigr),\\
+ \E[\e^{\mathrm iu\xi_s}|\past_{s-1}]&=1-\tfrac12u^2v_s+O_u\bigl(\E[|\xi_s|^3|\past_{s-1}]\bigr).
+\end{align*}
+Let $w_s=\E[\xi_s^4|\past_{s-1}]$. By the Cauchy--Schwarz inequality $v_s^2\le w_s$ and $\E[|\xi_s|^3|\past_{s-1}]\le(v_sw_s)^{1/2}$. Hence
+\[
+ |\E\Phi_m-1|\le C_u\,\E\sum_s\bigl(w_s+(v_sw_s)^{1/2}\bigr)\le C_u\Bigl(\E\sum_sw_s+\Bigl(\E\sum_sv_s\Bigr)^{1/2}\Bigl(\E\sum_sw_s\Bigr)^{1/2}\Bigr)\to0.
+\]
+As $\exp(\frac12u^2\Sigma_m)\to\exp(\frac12u^2\sigma^2)$ in $L^1$, it follows that $\E\e^{\mathrm iuT_m}\to\e^{-u^2\sigma^2/2}$.
+\end{proof}
+
+\subsection{Blocks}
+Let $l$ be fixed and let $I_1,\dots,I_l$ be consecutive intervals of colours with union $\{1,\dots,\tau'\}$, $\tau'\le\tau$, and with sizes $\ell_1,\dots,\ell_l$ such that $\ell_a/N\to x_a>0$. For $a\le b$ let
+\[
+ X[a,b]=\sum X_{ik}\quad\text{over the unordered pairs }\{i,k\},\ i\ne k,\ i\in I_a,\ k\in I_b .
+\]
+
+\begin{proposition}\label{prop:blocks}
+Let $c[a,b]=\sum_{t+1\in I_b}b_{I_a}(t)$ for $a\le b\le l$. Under $\Qlaw$, the variables $(X[a,b]-c[a,b])/N$ converge jointly in law to independent centred Gaussian variables $Z_{ab}$ with
+\[
+ \Var Z_{ab}=\frac{x_ax_b}4\quad(a<b),\qquad\Var Z_{aa}=\frac{x_a^2}8 .
+\]
+Moreover
+\begin{equation}\label{eq:centres}
+\begin{aligned}
+ c[a,b]&=\Bigl(1+\frac2N\Bigr)\frac{\ell_a\ell_b}4+O\Bigl(\frac{\ell_a\ell_b\tau'}{N^2}\Bigr)+o(N)\qquad(a<b),\\
+ c[a,a]&=\Bigl(1+\frac2N\Bigr)\frac{\ell_a(\ell_a-1)}8+O\Bigl(\frac{\ell_a^2\tau'}{N^2}\Bigr)+o(N).
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+We have $X[a,b]=\sum_{t+1\in I_b}Y_{I_a}(t+1)$. For real numbers $\lambda_{ab}$, $a\le b$, and for $t+1\in I_b$ put
+\[
+ \xi_{t+1}=\frac1N\sum_{a\le b}\lambda_{ab}\bigl(Y_{I_a}(t+1)-B_{I_a}(t)\bigr)
+\]
+if $\Reg(s)$ holds for all $s\le t$, and $\xi_{t+1}=0$ otherwise. These are martingale differences. By Proposition~\ref{prop:cov} the sum of the conditional variances converges in $L^1$ to
+\[
+ \sigma^2=\sum_{a<b}\lambda_{ab}^2\frac{x_ax_b}4+\sum_a\lambda_{aa}^2\frac{x_a^2}8 ,
+\]
+with an error $O(N\cdot N^{0.6}/N^2)$ from the proposition; note that $\sum_{t+1\in I_a}|I_a\cap\{1,\dots,t\}|=\ell_a(\ell_a-1)/2$. By Proposition~\ref{prop:fourth} the fourth moments add up to $O(N\cdot N^{2.6}/N^4)$. Lemma~\ref{lem:clt} gives $\sum_t\xi_{t+1}\Rightarrow\mathcal N(0,\sigma^2)$ for all $(\lambda_{ab})$, that is, the joint convergence, for the centring by $\sum_{t+1\in I_b}B_{I_a}(t)$. By Proposition~\ref{prop:mean} this random centring differs from $c[a,b]$ by $O(N\cdot N^{-0.2})$ in mean, which is $o(N)$. Finally \eqref{eq:centres} is the sum of the values in Proposition~\ref{prop:mean}.
+\end{proof}

@@ -1,0 +1,35 @@
+\section{The corollary and the open cases}\label{sec:open}
+
+\subsection{Proof of Corollary~\ref{cor:HM}}
+Since $u(s)\in[-\frac14,-\frac16]$ for $s\ge1$, $\abs{\frac1N\sum_iu(d_i)}\le r/(4N)\le\tau_N/4$ for the lists of the corollary. So \eqref{eq:main} gives $R(\dd)/\Phi(\dd)=\exp(o(1))$, uniformly. \qed
+
+\subsection{Three large factors and intermediate factors}\label{ss:open-three}
+Let $\dd$ have at least three large colours and a nonempty set $E$ of intermediate colours, of total degree at most $\frac12N^{1/100}$. We discuss the upper bound, which is the main obstacle. (The lower bound also needs care: a large colour removed from a graph whose complement has degree less than $N/\omega$ is not covered by Lemma~\ref{lem:step}(3).) In Section~\ref{sec:proof-b}, the chain rule has two sides, each ending with a group of colours kept until the end: the mixed list $E\cup E_b$ on one side, controlled by Proposition~\ref{prop:blocks}, which requires a total degree at most $N^{1/100}$; and the set $\Gamma$ of large colours on the other side. A large colour cannot be put on the side of $E\cup E_b$: it could not be kept in the final list, whose total degree would be too large, and its removal from a union $G_{J'}$ with $J'\supset E\cup E_b$ would leave a remainder that need not be of degree at least $N/\omega$ when it is the last large colour of that side, so that Lemma~\ref{lem:K} does not apply. So all the large colours must lie in $\Gamma$, and the argument needs
+\[
+ \E_\U\log f_\Gamma(G_\Gamma)\le o(1)(1+M_\flat)\qquad\text{with }\abs\Gamma\ge3 .
+\]
+For $\abs\Gamma=2$ this is Lemma~\ref{lem:K}, because $f_\Gamma(H)=X(H,d_{L'})$. For $\abs\Gamma\ge3$, $f_\Gamma(H)$ is an average, over a uniform factor $F$ of $H$ of the first large degree, of $X(H,d)\,f_{\Gamma'}(H\setminus F)$ with $\abs{\Gamma'}=\abs\Gamma-1$; but the law of $H\setminus F$, for a fixed typical $H$, is not known to be close to a uniform law, and Lemma~\ref{lem:spectral-random} gives no information on its spectral norm. Theorem~\ref{thm:C} needs no codegree condition, so what is missing is a spectral statement of the following kind: for a typical host $H$ and a uniform $d$-factor $F$ of $H$, with $d$ and the degree of $H\setminus F$ at least $N/\omega$, the graph $H\setminus F$ has $\rho\le2N^{3/4}$ with a probability close enough to $1$ to absorb the bounds of Lemmas~\ref{lem:UB} and~\ref{lem:crude} on the other hosts. We expect that the general form of \cite[Lemma~5.1]{RF}, which applies to factors of any host, gives such a statement, but we have not written this argument.
+
+\subsection{Intermediate degrees of larger total degree}
+When the intermediate degrees add up to more than $\frac12N^{1/100}$ (last row of Table~\ref{tab:regimes}), the proof of Section~\ref{sec:proof-b} still applies up to $N^{1/100}-2b-2\Delta$ (Remark~\ref{rem:proof-b}). Beyond $N^{1/100}$, the intermediate colours can neither be kept in a final list, since Proposition~\ref{prop:blocks} requires a total degree at most $N^{1/100}$, nor be removed one at a time: Theorem~\ref{thm:local} concerns demands at most $\Delta$, and Theorem~\ref{thm:C} requires $\min\{d,s-d\}\ge N/\omega$ with $\omega=o(\log N)$, which fails for a demand $d=O(N/\log N)$. This is the obstruction described for case~($\beta$) in \cite[Remark~3.12]{B2}. For a bounded number of factors, the main theorem of \cite{RF} covers all degrees, conditionally on \cite[Theorem~1.2]{IM}.
+
+\subsection{The threshold \texorpdfstring{$N/\omega$}{N/omega}}
+The hypothesis $\omega=o(\log N)$ is used in the proof of Theorem~\ref{thm:C}, mainly through $\e^{O(\omega)}=N^{o(1)}$: the main term $\e^\Xi$ of Theorem~\ref{thm:box} may be as small as $\e^{-1.7\omega}$, and it must dominate an absolute error $N^{-1/5}$. It is also used to sum the errors $\eps_N$ and $\eta_N$ over fewer than $2\omega$ large removals. Degrees between $\frac12N^{1/100}$ and $N/\omega$ are treated by Theorem~\ref{thm:A} only through Theorem~\ref{thm:B2main}: in case (b) each intermediate degree is at most $\frac12N^{1/100}$.
+
+\subsection{Formal verification}\label{ss:formal}
+\leanstatus{} \auditstatus{} The code is in the folder \texttt{few-large-degrees/lean} of the repository \url{https://github.com/emmavine/asymptotic-combinatorics}.
+
+The formal statements and their proofs are:
+\begin{itemize}
+\item for Theorem~\ref{thm:A}, \leanname{LargeDegrees.TheoremA} and \leanname{LargeDegrees.theoremA};
+\item for Corollary~\ref{cor:HM}, \leanname{LargeDegrees.CorollaryB} and \leanname{LargeDegrees.corollaryB}, stated for every $\Delta\ge0$;
+\item for Theorem~\ref{thm:C}, in the form described above, \leanname{LargeDegrees.TheoremPRate} and \leanname{LargeDegrees.theoremPRate}, together with the form $\abs{X(H,d)-1}\le\eps/\omega(N)$ for $N\ge N_0(\omega,\eps)$, \leanname{LargeDegrees.theoremP}, used in the proof of Theorem~\ref{thm:A}.
+\end{itemize}
+These proofs depend only on the three standard axioms \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound}. The formal proofs follow the written ones, with the following differences.
+\begin{itemize}
+\item The spectral estimate for random regular graphs is formalised with the threshold $\sqrt N\log N$, which matches the formal form of Theorem~\ref{thm:C}.
+\item In the proof of Theorem~\ref{thm:box}, the formal proof bounds $\PP(g\notin\mathsf C)$ by Markov's inequality instead of a Gaussian tail. It also uses its own explicit constants.
+\item Lemma~\ref{lem:UB} is proved formally, but no formal proof above uses it, just as no written proof of these results does.
+\item The removal chains of Sections~\ref{sec:proof-a} and~\ref{sec:proof-b} are formalised with sub-probabilities in place of the maximal couplings of Lemma~\ref{lem:chain}.
+\end{itemize}
+The results of \cite{B2} used in the formal proof are theorems of the formalisation of \cite{B2}, not hypotheses (Section~\ref{ss:B2}).

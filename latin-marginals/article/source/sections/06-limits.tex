@@ -1,0 +1,47 @@
+\section{The lower bound on the entries, and two consequences}\label{sec:sharp}
+
+\subsection{Counterexamples}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}\textup{(a)}]
+Let $N=2h$ with $h$ odd, and split the vertices into two sets $S,S'$ of size $h$. Fix a colour $\gamma_*$, and put $\delta'=\delta\frac{h-1}h$. For the colour $\gamma_*$ let $(N-1)w$ be equal to $1+\delta$ on the edges inside $S$ or $S'$ and to $1-\delta'$ on the edges between $S$ and $S'$. For each of the $N-2$ other colours let these values be $1-\frac\delta{N-2}$ and $1+\frac{\delta'}{N-2}$. The sum over the colours is $1$ for each edge. A vertex has $h-1$ neighbours on its side and $h$ on the other side, and $(h-1)\delta=h\delta'$, so the sum over the edges at a vertex is $1$ for each colour. Moreover $\abs{w-\frac1{N-1}}\le\frac\delta{N-1}$.
+
+Since $h$ is odd, every perfect matching has an edge between $S$ and $S'$. If $w$ were given by a random one-factorization, the expected number of such edges in $F_{\gamma_*}$ would be at least $1$. So $1\le h^2\frac{1-\delta'}{N-1}=\frac{h(h-\delta(h-1))}{2h-1}$,
+which is equivalent to $\delta\le\frac{h-1}h=1-\frac2N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}\textup{(b)}]
+Let $y$ be the array \eqref{eq:vertex}. We first show that $y$ is the \emph{only} tristochastic array whose support is contained in that of $y$. Let $z$ be such an array and put $z_{111}=\xi$. In row $1$, the cell $(1,1)$ gives $z_{113}=1-\xi$ and the symbol $1$ gives $z_{131}=1-\xi$. In column $1$, the symbol $1$ gives $z_{311}=1-\xi$, so $z_{312}=\xi$, and the symbol $3$ gives $z_{213}=\xi$, so $z_{212}=1-\xi$. In row $2$, the symbol $2$ gives $z_{232}=\xi$, so $z_{231}=1-\xi$, and the symbol $1$ gives $z_{221}=\xi$.
+In row $3$, the symbol $1$ gives $z_{321}=\xi$. Finally in column $2$ the symbol $1$ gives $z_{221}+z_{321}=1$, that is, $\xi=\frac12$, and the other entries are determined as well.
+
+Let $s$ be odd. Divide the rows, the columns and the symbols of an array of order $3s$ into three classes of size $s$, and put $w_{ijk}=\frac1sy_{[i][j][k]}$, where $[i]$ is the class of $i$. This array is tristochastic, with entries at most $\frac1s$. If a Latin square is contained in its support, let $N_{abc}$ be the number of its cells in the rows of class $a$ and
+the columns of class $b$ which contain a symbol of class $c$. Then $N_{abc}/s^2$ is a tristochastic array contained in the support of $y$. So it is equal to $y$, and $N_{111}=\frac{s^2}2$, which is impossible because $s$ is odd. For $n=3sm$, take a Latin square of order $m$ and replace each cell by an array of order $3s$ as above, on the corresponding rows, columns and symbols. A Latin square in the support of the resulting array $w$ would contain, in each of these blocks, a Latin square of order $3s$ in the support of the array above.
+
+Finally put $w'=(1-\eta)w+\frac\eta n$ with $\eta=\frac1{10s^2}$. Its entries lie between $\frac1{10s^2n}$ and $\frac1s$. If $w'$ is given by a random Latin square, then one of the blocks above, which has $9s^2$ cells, always contains a cell whose symbol lies outside the support of $w$ in that cell. But the expected number of such cells is
+at most $9s^2\eta<1$, a contradiction.
+\end{proof}
+
+Let $\kappa_0>0$. Taking $s\ge1/\kappa_0$ odd and $c=\frac1{10s^2}$ in part (b), we see that for infinitely many $n$ there are arrays with $\frac cn\le w\le\kappa_0$ which are not realizable. So in Theorem~\ref{thm:latin} the bound $\kappa/\log n$ cannot be replaced by a constant which does not depend on $c$. Similarly, taking $n=3sm$ with $s$ odd of order $n^\beta$, we see that the exponent $\kappa'$ in Theorem~\ref{thm:small} is at most $2\beta$.
+
+\subsection{Two direct consequences}\label{sec:cons}
+The following statements contain no new idea. For a single matrix the first one is the theorem of Birkhoff and von Neumann.
+
+\begin{corollary}\label{cor:birkhoff}
+Let $0<c<1$, and let $\kappa$ and $n_0$ be as in Theorem~\ref{thm:latin}. If $n$ is large, $1\le k\le(1-c)n$, and $W_1,\dots,W_k$ are doubly stochastic $n\times n$ matrices with entries in $[\frac cn,\frac\kappa{\log n}]$ and with $\sum_iW_i\le1-c$ entry by entry, then there are random permutations $\sigma_1,\dots,\sigma_k$ of $[n]$ with $\Prob(\sigma_i(x)=y)=W_i(x,y)$ for all $i,x,y$, such that always $\sigma_i(x)\ne\sigma_j(x)$ for all $x$ and all $i\ne j$.
+\end{corollary}
+
+\begin{proof}
+For $k<i\le n$ let $W_i=\frac1{n-k}\bigl(1-\sum_{j\le k}W_j\bigr)$. This matrix is doubly stochastic, with entries between $\frac c{n-k}\ge\frac cn$ and $\frac1{n-k}\le\frac1{cn}$. Apply Theorem~\ref{thm:latin} to $w_{ixy}=W_i(x,y)$ and take the first $k$ rows of the Latin square.
+\end{proof}
+
+\begin{corollary}\label{cor:density}
+Let $0<c\le C$, and let $W\colon[0,1]^3\to[c,C]$ be a measurable function whose integral is $1$ on almost every line parallel to a coordinate axis. For $n$ large there is a random Latin square $L_n$ of order $n$ with
+\[
+\Prob\bigl(L_n(i,j)=k\bigr)=n^2\int_{I_i\times I_j\times I_k}W\quad\text{for all }i,j,k,\qquad I_i=\bigl[\tfrac{i-1}n,\tfrac in\bigr],
+\]
+such that $\sup_R\bigl|\frac1{n^2}\#\{(i,j):(\frac in,\frac jn,\frac{L_n(i,j)}n)\in R\}-\int_RW\bigr|\to0$ in probability, where $R$ runs over the boxes contained in $[0,1]^3$.
+\end{corollary}
+
+\begin{proof}
+The right side is a tristochastic array with entries between $\frac cn$ and $\frac Cn$. Apply Theorem~\ref{thm:entropy} with $\eta$ tending slowly to $0$; a box differs from a union of cells $I_i\times I_j\times I_k$ by $O(\frac1n)$, both for the count and for the integral.
+\end{proof}
+
+The hypothesis $W\ge c>0$ cannot be dropped: for the density $3y_{abc}$ on the boxes of side $\frac13$, where $y$ is the array \eqref{eq:vertex}, and $n=3s$ with $s$ odd, there is no such $L_n$, by the proof of Theorem~\ref{thm:sharp}(b).

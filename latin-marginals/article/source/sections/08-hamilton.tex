@@ -1,0 +1,180 @@
+\section{Hamilton decompositions, and smaller entries}\label{sec:ham}
+
+We do not know how to draw a random Hamilton cycle with exactly prescribed conditional probabilities. For Theorem~\ref{thm:hamilton} we therefore proceed differently: all the early colours are treated at the same time, first approximately, by a theorem on hypergraph matchings, and then completed with a small \emph{reserve} of edges. The last colours are treated as before.
+
+\subsection{The theorem of Ehard, Glock and Joos}
+The \emph{codegree} of two distinct vertices of a hypergraph is the number of edges that contain both. For a set $M$ of edges and a function $\omega$ on the edges, $\omega(M)=\sum_{e\in M}\omega(e)$.
+
+\begin{theorem}[Ehard, Glock and Joos {\cite[Theorem~1.2]{EGJ20}}]\label{thm:egj}
+Suppose $\delta\in(0,1)$ and $R\in\mathbb N$ with $R\ge2$, and let $\eps:=\delta/50R^2$. Then there exists $\Delta_0$ such that for all $\Delta\ge\Delta_0$ the following holds. Let $\Hyp$ be an $R$-uniform hypergraph with maximum degree at most $\Delta$ and maximum codegree at most $\Delta^{1-\delta}$, and with $e(\Hyp)\le\exp(\Delta^{\eps^2})$. Suppose
+that $\mathcal W$ is a set of at most $\exp(\Delta^{\eps^2})$ functions $E(\Hyp)\to[0,\infty)$. Then there exists a matching $\Mat$ in $\Hyp$ such that
+$\omega(\Mat)=(1\pm\Delta^{-\eps})\,\omega(E(\Hyp))/\Delta$ for all $\omega\in\mathcal W$ with $\omega(E(\Hyp))\ge\Delta^{1+\delta}\max_{e\in E(\Hyp)}\omega(e)$.
+\end{theorem}
+
+We have used version~1 of arXiv:1907.09946. We also use McDiarmid's inequality~\cite{McD89}: if $X$ is a function of independent variables and changing the $i$th variable changes $X$ by at most $c_i$, then $\Prob(X\le\E X-t)\le\exp(-2t^2/\sum c_i^2)$. Sums over a random subset of given size satisfy the usual exponential inequalities, by a theorem of Hoeffding~\cite[Theorem~4]{Hoe63}.
+
+\subsection{Parameters and random choices}\label{ss:hparam}
+Let $N$ be odd, and let $\col$ be a set of $r=\frac{N-1}2$ colours. By Lemma~\ref{lem:approx} with $\delta=\frac12$ it is enough to prove the following. Let $a=\frac c2$, let $Y$ satisfy the equations of Theorem~\ref{thm:hamilton}, and let $\frac aN\le Y\le2N^{-\beta}$. If $N$ is large, there is a random Hamilton decomposition
+$(H_\gamma)$ with $\abs{p-Y}\le\frac14Y$, where $p(e,\gamma)=\Prob(e\in H_\gamma)$. Note that $a\le3$, because the sum of $Y(e,\gamma)$ over the $N-1$ edges $e$ at a vertex is $2$; so $\eps<\frac1{200}$ below.
+
+The constants are chosen in the following order: $\eps_-=\frac a{1600}$ and $\rho_-=\frac{\eps_-}3$; then $\chi\le\frac12$ given by Theorem~\ref{thm:ko} for $\alpha'=\frac{\eps_-}2$, and $\nu=\frac{\chi\rho_-^2}{28}$, given by Lemma~\ref{lem:robust} for $\alpha=\frac{\rho_-^2}4$; then an integer $k\ge4$, large enough depending on $a$; finally
+$N$ is large. Let $q$ be an integer with $\eps:=\frac qr\in[\eps_-,2\eps_-]$, let $\rho:=\frac\eps3\ge\rho_-$, and
+\begin{gather*}
+\theta:=N^{-\beta/4},\qquad\Delta:=N^3,\qquad\theta_1:=N^{-3\beta/3200},\qquad\eps_0:=N^{-\beta/2000},\\
+B:=\frac N{\sqrt k},\qquad K:=\frac{\rho^4aN}{10},\qquad\zeta:=\frac{8N}{kK}=\frac{80}{k\rho^4a} .
+\end{gather*}
+So $2\theta_1+20\theta\le\eps_0$ for $N$ large, and $\zeta$ is as small as we like by the choice of $k$.
+
+The random choices are independent of each other. The \emph{reserve} $\Gamma\subset E(K_N)$ contains each edge with probability $\rho$. The set $\final\subset\col$ of the \emph{final colours} is uniformly random of size $q$; the colours of $\early=\col\setminus\final$ are \emph{early}. For each $\gamma\in\col$ and each vertex $v$ a \emph{level} $\pi_\gamma(v)$ is uniform in $[k]$. An edge $uv$ is
+\emph{allowed} for $\gamma$ if $\abs{\pi_\gamma(u)-\pi_\gamma(v)}=1$, which has probability $\frac{2(k-1)}{k^2}$. The pair $(v,\gamma)$ has an \emph{upper slot} if $\pi_\gamma(v)<k$ and a \emph{lower slot} if $\pi_\gamma(v)>1$; they will receive the edge of colour $\gamma$ from $v$ to the next level and to the previous one. Let $\Good$ be the event that the following
+hold.
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item\label{H1} For every slot of a pair $(v,\gamma)$, the sum of $\frac k2Y(uv,\gamma)$ over the vertices $u$ of the corresponding level with $uv\notin\Gamma$ is $1-\rho\pm\theta$.
+\item\label{H2} For every edge $e$, the sum of $\frac k2Y(e,\gamma)$ over the colours $\gamma\in\early$ for which $e$ is allowed is $(1-\frac1k)(1-\eps)\pm2\theta$.
+\item\label{H3} For all $x\ne y$ and all $\gamma$ there are at least $\frac{\rho^4N^2}{4k}$ edges $uv\notin\Gamma$ allowed for $\gamma$, with $u,v\notin\{x,y\}$, such that $xu,xv,yu,yv\in\Gamma$. We call them the \emph{$\gamma$-switches} of $x,y$.
+\item\label{H4} For every $\gamma$, at most $\frac{3N}k$ vertices $v$ have $\pi_\gamma(v)\in\{1,k\}$; for every $v$, at most $\frac{3N}k$ colours $\gamma$ have $\pi_\gamma(v)\in\{1,k\}$. Any two vertices have at least $\frac{\rho^2}2N$ common neighbours in $\Gamma$.
+\end{enumerate}
+
+We have $\Prob(\Good)\ge1-\eta_0$ with $\eta_0\le\exp(-N^{\beta/3})$. For \ref{H1}, condition on $\pi_\gamma(v)$: the terms are independent, in $[0,kN^{-\beta}]$, and the mean is $\frac k2\cdot\frac1k(1-\rho)\cdot2=1-\rho$; by Bernstein's inequality the sum deviates by more than $\theta$ with probability at most $2\exp(-N^{\beta/2}/C_k)$. For \ref{H2}, in the same way, $\sum_{\gamma\in\final}Y(e,\gamma)=\eps\pm\theta$, and then, given $\final$, the mean is
+$\frac k2\cdot\frac{2(k-1)}{k^2}(1-\eps\pm\theta)$. For \ref{H3} the mean is $\binom{N-2}2\rho^4(1-\rho)\frac{2(k-1)}{k^2}\ge\frac{\rho^4N^2}{2k}$. The number of $\gamma$-switches is changed by at most $N$ by each of the $3N$ variables
+$\1[xz\in\Gamma]$, $\1[yz\in\Gamma]$, $\pi_\gamma(z)$, and by at most $1$ by the variables $\1[uv\in\Gamma]$, so McDiarmid's inequality applies. \ref{H4} follows from Chernoff's inequality.
+
+\subsection{Long paths}
+Fix a value of $(\Gamma,\final,\pi)$ for which $\Good$ holds. For $\gamma\in\early$ and $e\notin\Gamma$ allowed for $\gamma$ put
+\[
+Y'(e,\gamma)=\frac{1-4\theta}{1-\rho}\cdot\frac k2\,Y(e,\gamma),\qquad\mu(e,\gamma)=\lfloor\Delta Y'(e,\gamma)\rfloor,
+\]
+and $Y'=\mu=0$ for the other pairs. We want a random family of path systems. Theorem~\ref{thm:egj} gives only one matching, so we introduce a \emph{time} $t\in[\Delta]$ and ask for one family at each time. Let $\Hyp$ be the hypergraph whose vertices are the \emph{copies} $(e,\gamma,j)$ with $1\le j\le\mu(e,\gamma)$, the pairs $(e,t)$, and the pairs (slot of $(v,\gamma)$, $t$), for $\gamma\in\early$ and $t\in[\Delta]$. For every copy $(uv,\gamma,j)$, with $\pi_\gamma(v)=\pi_\gamma(u)+1$, and every $t$, it has the edge of
+\emph{type} $(uv,\gamma)$ and time $t$ which consists of
+\[
+(uv,\gamma,j),\quad(uv,t),\quad(\text{upper slot of }(u,\gamma),t),\quad(\text{lower slot of }(v,\gamma),t).
+\]
+We apply Theorem~\ref{thm:egj} with $R=4$ and $\delta=\frac\beta4$, so that $\Delta^\delta=N^{3\beta/4}$ and the error is $\Delta^{-\beta/3200}=\theta_1$. The degree of a copy is $\Delta$. By \ref{H1} the degree of a slot is at most $\Delta\frac{(1-4\theta)(1-\rho+\theta)}{1-\rho}\le\Delta$, and at least $(1-8\theta)\Delta$. By \ref{H2} the degree of $(e,t)$ is at most $\Delta\frac{(1-\frac1k)(1-\eps)+2\theta}{1-\rho}\le\Delta$. A copy and another vertex determine $t$, and two vertices of
+the other kinds determine the type and $t$; so the codegrees are at most $\max(1,\max\mu)\le4k\Delta N^{-\beta}\le\Delta^{1-\delta}$. Moreover $e(\Hyp)\le N^3\Delta^2$, a power of $N$. We use the indicators $\omega$ of the following sets of edges; there are polynomially many, and each must have at least $\Delta N^{3\beta/4}$ elements.
+\begin{itemize}
+\item The edges of type $(e,\gamma)$: there are $\Delta\mu(e,\gamma)\ge\Delta N^{3/2}$ of them.
+\item The edges of time $t$ and colour $\gamma$: at least $(N-\frac{3N}k)(1-8\theta)\Delta$, by \ref{H4}.
+\item The edges of time $t$ which contain a slot of $v$, for some colour: at least $(2\abs\early-\frac{3N}k)(1-8\theta)\Delta$.
+\item For $x\ne y$, the edges of time $t$ and type $(uv,\gamma)$ with $uv$ a $\gamma$-switch of $x,y$: by \ref{H3}, at least $\frac{\rho^4N^2}{4k}\bigl((1-4\theta)\frac k2\cdot\frac{a\Delta}N-1\bigr)\ge\frac19\rho^4aN\Delta$.
+\end{itemize}
+Let $\Mat$ be the resulting matching, and let $M_t^\gamma$ be the set of edges $e$ such that $\Mat$ contains an edge of type $(e,\gamma)$ and time $t$. For given $t$ the sets $M_t^\gamma\subset E(K_N)\setminus\Gamma$, $\gamma\in\early$, are disjoint. In $M_t^\gamma$ every vertex has at most one
+edge to the next level and at most one to the previous level. So $M_t^\gamma$ is a union of vertex-disjoint paths along which the level increases; vertices without edges are regarded as paths with one vertex. Let $d_t^\gamma(v)=2-\deg_{M_t^\gamma}(v)$ be the \emph{deficit} of $v$, and let $\tm$ be uniform in $[\Delta]$. For $\gamma\in\early$ we obtain:
+\begin{enumerate}[label=\textup{(N\arabic*)}]
+\item\label{N1} $\Prob(e\in M_\tm^\gamma)=(1\pm\eps_0)\frac k{2(1-\rho)}Y(e,\gamma)$ if $e\notin\Gamma$ is allowed for $\gamma$, since each copy of $(e,\gamma)$ is used at most once, and at most one copy at each time.
+\item\label{N2} $\abs{M_t^\gamma}\ge N-\frac{3N}k-\eps_0N$, so that $M_t^\gamma$ has at most $\frac{4N}k$ paths. For every $v$, $\sum_{\gamma'\in\early}d_t^{\gamma'}(v)\le\frac{4N}k$. Moreover $\E d_\tm^\gamma(v)\le\1[\pi_\gamma(v)\in\{1,k\}]+\eps_0$, since each slot is used at time $\tm$ with probability at least $(1-\theta_1)(1-8\theta)$.
+\item\label{N3} For all $x\ne y$, at least $K$ of the $\gamma$-switches of $x,y$ belong to $M_t^\gamma$.
+\end{enumerate}
+
+\subsection{Joining the paths}
+Fix also $t$. We treat the colours $\gamma\in\early$ one after the other. The current edges of colour $\gamma$ always form a union of vertex-disjoint paths covering all vertices; at the beginning this is $M_t^\gamma$. As long as there are at least two paths, take two of them, $P$ and $Q$, by some fixed rule, an end $x$ of $P$ and an end $y$ of $Q$; the end of a path with one vertex is this vertex.
+When only one path remains, it is a Hamilton path, and $x\ne y$ are its two ends. Let $U\subset\Gamma$ be the set of the reserve edges used so far, and let the \emph{load} $\ell(v)$ be the number of edges of $U$ at $v$. The \emph{candidates} are the $\gamma$-switches $uv\in M_t^\gamma$ of $x,y$ which have not been removed before and which satisfy $xu,xv,yu,yv\notin U$ and $\ell(u),\ell(v)\le B$. We choose a candidate uniformly at random and remove it. Then we name its ends
+$u$ and $v$ in the order given below, and add the edges $xu$ and $yv$ to the colour $\gamma$ and to $U$ (Figure~\ref{fig:switch}).
+\begin{itemize}
+\item If $uv$ lies in a third path, the order is arbitrary. The two parts of this path are joined to $P$ and to $Q$. Three paths have become two.
+\item If $uv$ lies in $P$, let $u$ be the end of $uv$ which is closer, on $P$, to the end of $P$ other than $x$. After removing $uv$ and adding $xu$, the vertices of $P$ form a path that ends at $v$, and the edge $yv$ joins it to $Q$. Two paths have become one. If $uv$ lies in $Q$, exchange the roles of $(P,x,u)$ and $(Q,y,v)$.
+\item If there is only one path, let $u$ be the end of $uv$ closer to $y$. After removing $uv$ and adding $xu$ we have a Hamilton path from $y$ to $v$, and $yv$ closes it to a Hamilton cycle.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.85cm]
+\node[pt] (p0) at (0,1.6) {}; \node[pt,label=above:$u$] (u) at (2,1.6) {}; \node[pt,label=above:$v$] (v) at (2.9,1.6) {}; \node[pt,label=above:$x$] (x) at (5,1.6) {};
+\node[pt,label=below:$y$] (y) at (2.9,0.3) {}; \node[pt] (q0) at (5,0.3) {};
+\draw[old] (p0)--(u); \draw[old] (v)--(x); \draw[old] (y)--(q0); \draw[gone] (u)--(v);
+\draw[new] (u) to[out=40,in=140] (x); \draw[new] (v)--(y);
+\node[left] at (p0) {$P$}; \node[right] at (q0) {$Q$};
+\end{tikzpicture}
+\caption{Two paths become one. The dashed edge is removed; the two blue edges, taken from the reserve, are added.}\label{fig:switch}
+\end{figure}
+
+The number of paths decreases by one at each step, and the last step gives a Hamilton cycle $H_\gamma$. So there are at most $\frac{4N}k$ steps in each colour, and at most $\frac{2N^2}k$ in total. The cycles $H_\gamma$, $\gamma\in\early$, are disjoint, because each edge of $\Gamma$ is used at most once.
+
+\begin{lemma}\label{lem:choices}
+If $k$ is large enough, there are always at least $K/2$ candidates, and $\ell(z)\le\frac{4N}k+B+1$ for every $z$ at every moment.
+\end{lemma}
+
+\begin{proof}
+A step in which $z$ is one of the two ends $x,y$ increases by one the degree of $z$ in the colour $\gamma$; a step in which $z$ is one of $u,v$ does not change it. At the end this degree is $2$. So $z$ is one of the ends in at most $d_t^\gamma(z)$ steps of the colour $\gamma$, hence in at most $\frac{4N}k$ steps in total, by \ref{N2}. As $u$ or $v$ it is used only while its load is at most $B$. This gives the bound on $\ell(z)$.
+
+By \ref{N3} at least $K$ $\gamma$-switches of $x,y$ belong to $M_t^\gamma$. At most $\frac{4N}k$ of them have been removed. The sum of the loads is at most $\frac{8N^2}k$, so at most $\frac{8N}{\sqrt k}$ vertices have load greater than $B$; each lies in at most two edges of $M_t^\gamma$. Each edge of $U$ at $x$ or $y$ excludes at most two edges of $M_t^\gamma$. So at most
+\[
+\frac{4N}k+\frac{16N}{\sqrt k}+4\Bigl(\frac{4N}k+\frac N{\sqrt k}+1\Bigr)\le\frac{50N}{\sqrt k}\le\frac K2
+\]
+edges are excluded, if $\sqrt k\ge1000/(\rho_-^4a)$ and $N$ is large.
+\end{proof}
+
+\subsection{The final colours and the marginals}
+The graph $D'=K_N\setminus\bigcup_{\gamma\in\early}H_\gamma$ is regular of degree $N-1-2(r-q)=2q$, which is even and at least $\frac{\eps_-}2N$. It contains $\Gamma\setminus U$, and by Lemma~\ref{lem:choices} the maximum degree of $U$ is at most $\frac{2N}{\sqrt k}\le\frac{\rho_-^2}8N$ if $k$ is large. By \ref{H4} any two vertices have at least $\frac{\rho_-^2}4N$ common neighbours in $D'$. By Lemma~\ref{lem:robust} and Theorem~\ref{thm:ko}, $D'$ has a partition into $q$ Hamilton cycles. We assign them to the colours of
+$\final$ by a uniformly random bijection. If $\Good$ fails, we use a fixed Hamilton decomposition obtained for a good value of $(\Gamma,\final,\pi)$. It remains to estimate $p(e,\gamma)$.
+
+\emph{Early colours, edges outside the reserve.} When $\Good$ holds, $\gamma\in\early$ and $e\in M_\tm^\gamma$, the edge $e$ is removed with probability at most $\frac{4N}k\cdot\frac2K=\zeta$. The edges $e\notin\Gamma$ which are not allowed for $\gamma$ are not in $H_\gamma$. The probability that $\gamma\in\early$, $e\notin\Gamma$ and $e$ is allowed for $\gamma$
+is $(1-\eps)(1-\rho)\frac{2(k-1)}{k^2}$. With \ref{N1}, this case contributes $(1-\eps)(1-\frac1k)Y(e,\gamma)$ to $p(e,\gamma)$,
+up to a factor between $(1-\zeta)(1-\eps_0)$ and $1+\eps_0$, and up to an error $O_k(\eta_0)$, which is much smaller than $\frac1N$.
+
+\emph{Early colours, edges of the reserve.} Let $e=zz'\in\Gamma$. In each step in which $z$ is one of the two ends, the chosen edge contains $z'$ with probability at most $2\cdot\frac2K$, given the past. There are at most $d_\tm^\gamma(z)$ such steps, so when $\Good$ holds, $e\in H_\gamma$ has conditional probability at most $\frac4K\E[d_\tm^\gamma(z)+d_\tm^\gamma(z')\mid\Gamma,\final,\pi]$. By
+\ref{N2}, and since the levels are independent of $(\Gamma,\final)$, the contribution of this case is at most
+\[
+\frac4K\cdot2\Bigl(\frac2k+\eps_0\Bigr)\le\frac{24}{kK}=\frac{240}{k\rho^4aN}\le\frac a{100N}\le\frac{Y(e,\gamma)}{100},
+\]
+if $k$ is large and then $N$ is large.
+
+\emph{Final colours.} Let $e\notin\Gamma$. When $\Good$ holds, \ref{H2}, \ref{N1} and the bound on the removals give
+\[
+\Prob(e\in D'\mid\Gamma,\final,\pi)\le1-(1-\zeta)(1-\eps_0)\frac{(1-\frac1k)(1-\eps)-2\theta}{1-\rho}\le\eps+\frac1k+\zeta+\eps_0+2\theta\le2\eps .
+\]
+For $e\in\Gamma$ we bound this probability by $1$. Given $D'$, an edge of $D'$ receives each final colour with probability $\frac1q$. Since $\Gamma$ and $\final$ are independent, the contribution of the final colours is at most $\frac1q\cdot\eps(2\eps+\rho)\le\frac{3\eps^2}q=\frac{3\eps}r\le\frac{7\eps}N\le\frac{7a}{800N}\le\frac{Y(e,\gamma)}{100}$.
+
+Adding the three contributions, and $\eta_0$ for the case where $\Good$ fails, we obtain $\abs{p-Y}\le\bigl(\eps+\frac1k+\zeta+2\eps_0+\frac2{100}\bigr)Y+\frac{o(1)}N\le\frac14Y$
+for $k$ and then $N$ large. This proves Theorem~\ref{thm:hamilton}. \qed
+
+\subsection{Latin squares with smaller entries}\label{ss:small}
+We prove Theorem~\ref{thm:small} by the same method. Now the rows of the Latin square are the colours. A \emph{pair} is a pair (column, symbol), that is, an edge of $K_{n,n}$, and a \emph{vertex} is a column or a symbol. Each row must receive a perfect matching between columns and symbols, so levels are not needed. K\"onig's theorem, that a regular bipartite graph is a union of disjoint perfect matchings, replaces Theorem~\ref{thm:ko}; this is why the parameters may tend to $0$.
+
+\emph{Parameters.} Let $\kappa'=\frac\beta{20000}$ and $a=\frac12n^{-\kappa'}$. By Lemma~\ref{lem:approx} with $\delta=\frac12$ it is enough to find, for every tristochastic $Y$ with $\frac an\le Y\le2n^{-\beta}$, a random Latin square with $\abs{p-Y}\le\frac14Y$. Let $q$ be an integer with $\eps:=\frac qn\in[\frac a{1200},\frac a{600}]$, let
+\[
+\rho:=\frac\eps3,\qquad B:=\sqrt{\eps_0}\,n,\qquad K:=\frac{\rho^2an}{10},
+\]
+and define $\theta,\Delta,\theta_1,\eps_0$ as in \S\ref{ss:hparam}, with $n$ in place of $N$. We write $C$ for constants, which may change from line to line. Since $a,\eps,\rho\ge n^{-\kappa'}/C$ and $K\ge n^{1-3\kappa'}/C$, we have for $n$ large
+\begin{equation}\label{eq:smallpar}
+\theta\le\rho,\qquad\theta+\eps_0+\frac{\eps_0n}K=o(\eps),\qquad\frac{\eps_0n}{aK}=o(1),\qquad10\sqrt{\eps_0}\,n\le\frac K2 .
+\end{equation}
+Indeed $\frac{\eps_0n}K\le Cn^{3\kappa'-\beta/2000}$, where $4\kappa'=\frac\beta{5000}<\frac\beta{2000}$, and $3\kappa'<\frac\beta{4000}$ gives the last inequality.
+
+\emph{Random choices.} The reserve $\Gamma$ contains each pair with probability $\rho$, independently, and the set $\final$ of the $q$ final rows is uniformly random. A \emph{switch} of a column $x$ and a symbol $y$ is a pair $uv$ (symbol $u\ne y$, column $v\ne x$) with $xu,yv\in\Gamma$ and $uv\notin\Gamma$. Let $\Good$ be the event that
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+\item\label{S1} $\sum_{e\ni z,\,e\notin\Gamma}Y(e,\gamma)=1-\rho\pm\theta$ for every vertex $z$ and every row $\gamma$;
+\item\label{S2} $\sum_{\gamma\in\early}Y(e,\gamma)=1-\eps\pm\theta$ for every pair $e$;
+\item\label{S3} every column $x$ and symbol $y$ have at least $\frac14\rho^2n^2$ switches.
+\end{enumerate}
+The terms of the sums in \ref{S1} and \ref{S2} are at most $2n^{-\beta}$, so by Bernstein's inequality each condition fails with probability at most $2\exp(-\frac18n^{\beta/2})$. The mean number of switches is $(n-1)^2\rho^2(1-\rho)\ge\frac12\rho^2n^2$. It is changed by at most $n$ by each of the $2n$ variables $\1[xu\in\Gamma]$, $\1[yv\in\Gamma]$, and by at most $1$ by the others. By McDiarmid's inequality \ref{S3} fails for given $x,y$ with probability at most $\exp(-\frac1{24}\rho^4n)$, and
+$\rho^4n\ge n^{1-4\kappa'}/C$. So $\Good$ fails with probability at most $\exp(-n^{\beta/3})$. In that case we take a fixed Latin square; this changes each probability by at most $\exp(-n^{\beta/3})=o(\frac an)$. From now on we fix $(\Gamma,\final)$ for which $\Good$ holds.
+
+\emph{Almost all of the early rows.} For $\gamma\in\early$ and $e\notin\Gamma$ let $Y'(e,\gamma)=\frac{1-4\theta}{1-\rho}Y(e,\gamma)$ and $\mu(e,\gamma)=\lfloor\Delta Y'(e,\gamma)\rfloor$. The hypergraph has the vertices $(e,\gamma,j)$ with $1\le j\le\mu(e,\gamma)$, $(e,t)$ and $(z,\gamma,t)$, for vertices $z$ and times $t\in[\Delta]$, and its edges, of type $(xy,\gamma)$ and time $t$, are $\{(xy,\gamma,j),(xy,t),(x,\gamma,t),(y,\gamma,t)\}$. We apply Theorem~\ref{thm:egj} as before, with $R=4$ and $\delta=\frac\beta4$.
+By \ref{S1} the degree of $(z,\gamma,t)$ is between $(1-8\theta)\Delta$ and $\Delta$. By \ref{S2} the degree of $(e,t)$ is at most $\Delta\frac{1-\eps+\theta}{1-\rho}\le\Delta$, since $\eps-\rho=2\rho\ge\theta$. The codegrees are at most $4\Delta n^{-\beta}\le\Delta n^{-3\beta/4}$. Moreover $e(\Hyp)\le n^2\Delta^2=n^8$, and there are polynomially many weights. The indicators of the following sets of edges are used as weights; each set must have at least $\Delta n^{3\beta/4}$ elements.
+\begin{itemize}
+\item The edges of type $(e,\gamma)$: there are $\Delta\mu(e,\gamma)$, and $\mu(e,\gamma)\ge\frac{a\Delta}{2n}\ge n^{2-\kappa'}/C$.
+\item The edges of time $t$ and row $\gamma$, at least $n(1-8\theta)\Delta$, and the edges of time $t$ which contain a vertex $(z,\gamma,t)$ for a given $z$ and some $\gamma\in\early$, at least $(n-q)(1-8\theta)\Delta$.
+\item The edges of time $t$ and type $(uv,\gamma)$ with $uv$ a switch of $x,y$. By \ref{S3} there are at least $\frac14\rho^2n^2\bigl((1-4\theta)\frac{a\Delta}n-1\bigr)\ge\frac15\rho^2an\Delta\ge\Delta n^{1-3\kappa'}/C$. This is enough, because $1-3\kappa'>\frac34>\frac{3\beta}4$.
+\end{itemize}
+We obtain, for each time $t$, matchings $M_t^\gamma$ of pairs outside $\Gamma$, disjoint for the different $\gamma\in\early$. If $\tm$ is a uniformly random time, then for $\gamma\in\early$:
+\begin{enumerate}[label=\textup{(Q\arabic*)}]
+\item\label{Q1} $\Prob(e\in M_\tm^\gamma)=(1\pm\eps_0)\frac{Y(e,\gamma)}{1-\rho}$ for every pair $e\notin\Gamma$;
+\item\label{Q2} $M_t^\gamma$ leaves at most $\eps_0n$ columns and as many symbols uncovered; a given vertex is uncovered in at most $\eps_0n$ early rows, and it is not covered by $M_\tm^\gamma$ with probability at most $\eps_0$;
+\item\label{Q3} $M_t^\gamma$ contains at least $K$ switches of every column $x$ and symbol $y$.
+\end{enumerate}
+
+\emph{Completing the early rows.} Fix $t$. For each $\gamma\in\early$ we match the uncovered columns with the uncovered symbols arbitrarily, and we treat the resulting triples $(\gamma;x,y)$ one after the other. With $U$ and $\ell$ as before, the candidates are the switches $uv\in M_t^\gamma$ of $x,y$ which have not been removed from the row $\gamma$, with $xu,yv\notin U$ and $\ell(u),\ell(v)\le B$. We choose one of them uniformly at random, remove $uv$ from the row $\gamma$, and add $xu$ and $yv$ to it and to $U$. This covers $x$ and $y$ and keeps $u$ and $v$ covered.
+
+\emph{There are always at least $\frac K2$ candidates.} A vertex is treated as $x$ or $y$ at most $\eps_0n$ times, so all loads are at most $\eps_0n+B+1$. There are at most $\eps_0n$ steps in each row and $\eps_0n^2$ in total, so the sum of the loads is at most $4\eps_0n^2$, and at most $4\sqrt{\eps_0}\,n$ vertices have load greater than $B$. Each of them lies in at most one element of $M_t^\gamma$. Each edge of $U$ at $x$ or $y$ excludes at most one switch. So at most
+$\eps_0n+4\sqrt{\eps_0}\,n+2(\eps_0n+B+1)\le10\sqrt{\eps_0}\,n\le\frac K2$ switches are excluded.
+
+At the end each early row $\gamma$ has a perfect matching $F_\gamma$, and these matchings are disjoint. A pair $e\in M_\tm^\gamma$ is removed with probability at most $\eps_0n\cdot\frac2K=o(\eps)$, by \eqref{eq:smallpar}. A pair $e=zz'\in\Gamma$ enters $F_\gamma$ only if one of its ends is uncovered by $M_\tm^\gamma$ and the other one is chosen in the corresponding step. Hence, given $(\Gamma,\final)$,
+\[
+\Prob(e\in F_\gamma)=(1\pm o(\eps))\frac{Y(e,\gamma)}{1-\rho}\quad(e\notin\Gamma),\qquad\Prob(e\in F_\gamma)\le2\eps_0\cdot\frac2K=o\Bigl(\frac an\Bigr)\quad(e\in\Gamma).
+\]
+
+\emph{The final rows.} The pairs which are not used by the early rows form a $q$-regular bipartite graph, a union of $q$ perfect matchings by K\"onig's theorem. We give them to the rows of $\final$ by a uniformly random bijection. By the last formula and \ref{S2}, a pair $e\notin\Gamma$ is unused with probability at most $1-(1-o(\eps))(1-\eps-\theta)\le2\eps$. As $\Gamma$ and $\final$ are independent, the final rows contribute to $p(e,\gamma)$ at most
+\[
+\frac1q\cdot\eps(2\eps+\rho)\le\frac{3\eps^2}q=\frac{3\eps}n\le\frac a{200n}\le\frac{Y(e,\gamma)}{200}.
+\]
+The early rows contribute $\Prob(\gamma\in\early,e\notin\Gamma)\,(1\pm o(\eps))\frac{Y(e,\gamma)}{1-\rho}=(1-\eps)(1\pm o(\eps))Y(e,\gamma)$ for $e\notin\Gamma$, and $o(\frac an)$ for $e\in\Gamma$. Altogether $\abs{p-Y}\le\frac14Y$ for $n$ large. This proves Theorem~\ref{thm:small}. \qed

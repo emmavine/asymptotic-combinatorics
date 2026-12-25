@@ -1,0 +1,114 @@
+\section{Proof of Theorem~\ref{thm:A}(b)}\label{sec:proof-b}
+
+\emph{Notation and plan.} Recall that a degree is large if it is at least $N/\omega$, small if it is at most $\Delta$, and intermediate if it lies in $(\Delta,N/\omega)$; $f_S=T_S/\Phi_{s_S}(S)$ measures the number of ways to split an $s_S$-regular graph into factors of the colours of $S$; $D_I$ is the relative entropy of the union $G_I$ under $\U$ with respect to $\mu_{s_I}$, and $v=\log(R/R_0)$. In case (b), the intermediate colours have total degree at most $\frac12N^{1/100}$, so that, with a block of small colours, they form a list to which the second-moment estimate (Proposition~\ref{prop:blocks}) applies; this list is kept until the end on one side of the argument. On the other side we keep the at most two large colours: one large colour costs nothing, and two large colours amount to the factors of one large degree of a random regular graph, controlled by Lemma~\ref{lem:K}. When there is no large colour, a second block takes its place, as in \cite[Sections~3.3--3.5]{B2}.
+
+\subsection{Reduction and notation}
+Let $\dd$ be an admissible list with at most two large degrees, in which the intermediate degrees add up to at most $\frac12N^{1/100}$. If no degree is intermediate, at most two degrees are larger than $\Delta$, and Theorem~\ref{thm:B2main}(i) applies.
+
+We assume from now on that the set $E$ of intermediate colours is nonempty, and put $\sigma=s_E\le\frac12N^{1/100}$; then $\abs E\le\sigma$. Let $\Gamma$ be the set of large colours, with $\abs\Gamma\le2$, let $S$ be the set of small colours, and, if $\Gamma\ne\varnothing$, put $g=s_\Gamma\ge N/\omega$ and $s'=D-g=\sigma+s_S$.
+
+\emph{Blocks.} When $s_S\ge N^{1/10}/2$, we define blocks as in \cite[Section~3.3]{B2}. For $1\le a\le\Delta$ let $n_a$ be the number of small colours of degree $a$, and let $s^*$ maximise $an_a$. Then $s^*n_{s^*}\ge s_S/\Delta$, so $n_{s^*}\ge N^{1/10}/(2\Delta^2)$. Put $k=\lceil b/s^*\rceil$ and $\beta=ks^*\in[b,b+\Delta)$; since $k\le b$, for $N$ large $3k\le3b\le n_{s^*}$. A \emph{block} is a set of $k$ small colours of degree $s^*$; its total degree is $\beta$, and $N\beta$ is even; since $n_{s^*}\ge3k$, any two disjoint blocks can be completed by a third block disjoint from both. A \emph{mixed list} is the union of $E$ and a block. For $N$ large,
+\begin{equation}\label{eq:mixed}
+ b\le\sigma+\beta\le\sigma+2\beta\le\tfrac12N^{1/100}+2b+2\Delta\le N^{1/100}.
+\end{equation}
+
+Three facts are used repeatedly.
+\begin{enumerate}
+\item[(P1)] If $\Gamma=\{L\}$, then $T_\Gamma=1=\Phi_g(\Gamma)$, so $f_\Gamma=1$. If $\Gamma=\{L,L'\}$, then for a $g$-regular graph $H$, $T_\Gamma(H)=Z_{d_{L'}}(H)$, since the factor of colour $L$ is the complement in $H$ of the factor of colour $L'$; and $\Phi_g(\Gamma)=B(g,d_{L'})$. Hence $f_\Gamma(H)=X(H,d_{L'})$.
+\item[(P2)] For every set $E'$ of at most $3b$ colours, $\frac1N\sum_{i\in\Gamma\cup E\cup E'}\abs{u(d_i)}\le(2+\sigma+3b)/(4N)=o(1)$. This applies to the colours of at most three blocks.
+\item[(P3)] By \eqref{eq:mixed}, Proposition~\ref{prop:blocks}(1) applies to $f_{E'}$ for every block or mixed list $E'$, and Proposition~\ref{prop:blocks}(2) to a mixed list and a block disjoint from it; Proposition~\ref{prop:smalllists} applies to the colours of a mixed list, alone or together with a disjoint block.
+\end{enumerate}
+
+\subsection{One or two large colours, few small colours}
+Assume $\Gamma\ne\varnothing$ and $s'\le N^{1/10}$. A factorization of type $\dd$ is a list of edge-disjoint factors of the colours of $[r]\setminus\Gamma$ in $K_N$, with union an $s'$-regular graph $H$, followed by a splitting of $K_N\setminus H$ into the factors of the colours of $\Gamma$. Hence
+\[
+ R(\dd)=\sum_HT_{[r]\setminus\Gamma}(H)\,T_\Gamma(K_N\setminus H),
+\]
+the sum being over the $s'$-regular graphs $H$ on $[N]$. We show that $T_\Gamma(K_N\setminus H)=(1+o(1))\Phi_g(\Gamma)$, uniformly in $H$. If $\abs\Gamma=1$ this holds with equality by (P1). Let $\Gamma=\{L,L'\}$, fix $H$ and let $G=K_N\setminus H$, which is $g$-regular with $g\ge D-N^{1/10}$.
+\begin{itemize}
+\item On $\ind^\perp$, $A_G=J-I-A_H$ acts as $-I-A_H$, whose eigenvalues are $-1-\mu_i(H)$; hence $\rho(G)\le s'+1\le2N^{1/10}\le2N^{3/4}$.
+\item Theorem~\ref{thm:C} applies, since $\min\{d_{L'},g-d_{L'}\}=\min\{d_{L'},d_L\}\ge N/\omega$. So $T_\Gamma(G)=Z_{d_{L'}}(G)=(1+o(1))B(g,d_{L'})=(1+o(1))\Phi_g(\Gamma)$.
+\end{itemize}
+By Proposition~\ref{prop:smalllists}, applied to the degrees of the colours of $[r]\setminus\Gamma$, which are positive, with every $Nd_i$ even and total $s'\le N^{1/10}$, the number of lists of edge-disjoint factors of these colours is $\sum_HT_{[r]\setminus\Gamma}(H)=(1+o(1))B(D,s')\Phi_{s'}([r]\setminus\Gamma)$. By the second identity of Lemma~\ref{lem:telescope} for $J=[r]\setminus\Gamma$,
+\[
+ R(\dd)=(1+o(1))\,B(D,s')\,\Phi_{s'}([r]\setminus\Gamma)\,\Phi_g(\Gamma)=(1+o(1))\,\Phi(\dd).
+\]
+Finally $r\le s'+2$, so $\abs{\frac1N\sum_iu(d_i)}\le(s'+2)/(4N)=o(1)$, and \eqref{eq:main} holds. This case uses neither Proposition~\ref{prop:blocks} nor Lemmas~\ref{lem:hosts} and~\ref{lem:K}.
+
+\subsection{One or two large colours, many small colours}
+Assume $\Gamma\ne\varnothing$ and $s'>N^{1/10}$. Then $s_S=s'-\sigma\ge N^{1/10}-\frac12N^{1/100}\ge N^{1/10}/2$, so blocks are defined.
+
+\emph{Family.} Let
+\[
+ \Ib=\bigl\{I\subset[r]:\ \Gamma\subset I,\ I\cap E=\varnothing,\ [r]\setminus I\text{ contains a block}\bigr\},\qquad M_\flat=\max_{I\in\Ib}D_I .
+\]
+The family is nonempty: it contains $\Gamma$ and $[r]\setminus(E\cup E')$ for every block $E'$. For $I\in\Ib$, $g\le s_I\le D-\sigma-\beta$, so $b\le s_I\le D-b$. If $J\in\Ib$ or $[r]\setminus J\in\Ib$, then $D_J\le M_\flat$.
+
+\emph{Lower bound.} Fix a block $E_1$ and the mixed list $\tilde E_1=E\cup E_1$. Consider the following process, which is that of \cite[Proposition~3.6]{B2} with $\tilde E_1$ as initial list and $\Gamma$ as final list.
+\begin{enumerate}
+\item[(0)] Choose a uniform list of edge-disjoint factors of the colours of $\tilde E_1$ in $K_N$. By (P3), there are $n_0=(1+o(1))B(D,\sigma+\beta)\Phi_{\sigma+\beta}(\tilde E_1)$ such lists. Let $G_0=K_N\setminus G_{\tilde E_1}$, of degree $j_0=D-\sigma-\beta$.
+\item[(1)] Remove from $G_0$ the colours of $S\setminus E_1$, which are small, one at a time, as in Lemma~\ref{lem:chain}; let $e_t$ be the degree removed at step $t$ and $G_t$, of degree $j_t$, the graph after step $t$.
+\item[(2)] The final graph $G_m$ is $g$-regular; it is split into the factors of the colours of $\Gamma$ in $T_\Gamma(G_m)$ ways.
+\end{enumerate}
+Let $Y=n_0\prod_{t=1}^mZ_{e_t}(G_{t-1})\cdot T_\Gamma(G_m)$, and $Y=0$ on failure. Each trajectory has probability $1/(n_0\prod_tZ_{e_t}(G_{t-1}))$ and is completed into $T_\Gamma(G_m)$ factorizations, each factorization arising exactly once; so $\E Y=R(\dd)$. By Lemma~\ref{lem:telescope} with $J=[r]\setminus\tilde E_1$ and $S=\Gamma$, then its second identity with $J=\tilde E_1$, and by (P2),
+\[
+ \frac Y{R_0}=(1+o(1))\prod_{t=1}^mX_t\cdot f_\Gamma(G_m),\qquad X_t=X_{j_{t-1},e_t}(G_{t-1}),
+\]
+the factor $1+o(1)$ being deterministic.
+
+The law of $G_{\tilde E_1}$ has density $f_{\tilde E_1}/\E_{\mu_{\sigma+\beta}}f_{\tilde E_1}$ with respect to $\mu_{\sigma+\beta}$; by (P3), Proposition~\ref{prop:blocks}(1) and Lemma~\ref{lem:KL}(3) give $\TV(\mathcal L(G_{\tilde E_1}),\mu_{\sigma+\beta})=o(1)$, and by complementation $\TV(\mathcal L(G_0),\mu_{j_0})=o(1)$. At each step, $e_t\le\Delta$, $j_{t-1}\ge g+e_t\ge b$ and $D-j_t\ge\sigma+\beta\ge b$, because the complement of $G_t$ contains $G_{\tilde E_1}$; the degrees $j_{t-1}$ are pairwise distinct, and so are the $D-j_t$. By Lemma~\ref{lem:step}(2), $\sum_t\delta(j_{t-1},e_t)\le2C\sum_t\bigl(j_{t-1}^{-1-\omega_0}+(D-j_t)^{-1-\omega_0}\bigr)\le4C\sum_{j\ge b}j^{-1-\omega_0}=o(1)$. By Lemma~\ref{lem:chain}, there are graphs $R_t$ of law $\mu_{j_t}$ such that the event $\mathcal E$ that the process does not fail and $G_t=R_t$ for all $t$ has probability $1-o(1)$.
+
+On $\mathcal E$, as in Section~\ref{sec:proof-a}, $\sum_t\abs{X_t-1}\to0$ in probability, uniformly. If $\abs\Gamma=1$, then $f_\Gamma(G_m)=1$. If $\Gamma=\{L,L'\}$, then $G_m=R_m$ has law $\mu_g$ and $f_\Gamma(G_m)=X(R_m,d_{L'})$ by (P1); as $g\ge N/\omega$ and $\min\{d_{L'},g-d_{L'}\}\ge N/\omega$, Lemma~\ref{lem:hosts}(1),(4) shows that $\abs{\log X(R_m,d_{L'})}\le\eps_N$ with probability at least $1-\e^{-N^{3/2}/5}-\e^{-\psi N/\log^6N}$. Hence $\abs{\log(Y/R_0)}=o(1)$ with probability $1-o(1)$, and as in Section~\ref{sec:proof-a}, $R(\dd)\ge(1-o(1))R_0$, that is, $v\ge-o(1)$.
+
+\emph{Upper bound.} Let $I\in\Ib$, let $E_b\subset[r]\setminus I$ be a block, and $E_2=E\cup E_b\subset[r]\setminus I$. Apply Lemma~\ref{lem:chainrule} with $S_1=\Gamma$ and $S_2=E_2$, removing the colours of $I\setminus\Gamma$ inside $G_I$, and those of $([r]\setminus I)\setminus E_2$ inside $G_{[r]\setminus I}$, in any order. All these colours are small, because $I\cap E=\varnothing$, $E\subset E_2$ and $\Gamma\subset I$.
+\begin{itemize}
+\item The current unions $J_t$ satisfy $\Gamma\subset J_t\subset I$; then $J_t\cap E=\varnothing$ and $[r]\setminus J_t\supset E_b$, so $J_t\in\Ib$, and $s_{J_t}\ge g+1\ge b$. The current unions $J'_t$ satisfy $E_2\subset J'_t\subset[r]\setminus I$; their complements contain $\Gamma$, are disjoint from $E$, and have complement $J'_t\supset E_b$, so $[r]\setminus J'_t\in\Ib$; and $s_{J'_t}\ge\sigma+\beta+1\ge b$. By Lemma~\ref{lem:smallterm} and \eqref{eq:sumsmall}, the terms $\E_\U\log X$ add up to at most $o(1)(1+M_\flat)$.
+\item The terms $u$ of $S_1\cup S_2=\Gamma\cup E\cup E_b$ contribute $o(1)$ by (P2).
+\item If $\abs\Gamma=1$, then $\log f_\Gamma=0$. If $\Gamma=\{L,L'\}$: the set $\Gamma$ belongs to $\Ib$, since $[r]\setminus\Gamma\supset E\cup E_b$; so $\mathcal L_\U(G_\Gamma)$ has relative entropy $D_\Gamma\le M_\flat$ with respect to $\mu_g$, and by (P1) and Lemma~\ref{lem:K}, with $s=g$ and $d=d_{L'}$,
+\[
+ \E_\U\log f_\Gamma(G_\Gamma)=\E_\U\log X(G_\Gamma,d_{L'})\le\eps_N+(M_\flat+\log2)\eta_N=o(1)(1+M_\flat).
+\]
+\item The set $[r]\setminus E_2$ belongs to $\Ib$: it contains $\Gamma$, is disjoint from $E$, and its complement $E_2$ contains the block $E_b$. Hence $D_{E_2}=D_{[r]\setminus E_2}\le M_\flat$. By Lemma~\ref{lem:KL}(1) with $P=\mathcal L_\U(G_{E_2})$, $Q=\mu_{\sigma+\beta}$ and, as the function of that lemma, $f_{E_2}^2$, which is positive under $\U$, and by Proposition~\ref{prop:blocks}(1),
+\[
+ \E_\U\log f_{E_2}(G_{E_2})=\tfrac12\E_\U\log f_{E_2}^2\le\tfrac12\bigl(D_{E_2}+\log\E_{\mu_{\sigma+\beta}}f_{E_2}^2\bigr)\le\tfrac12M_\flat+o(1).
+\]
+\end{itemize}
+Lemma~\ref{lem:chainrule} gives $v+D_I\le\frac12M_\flat+o(1)(1+M_\flat)$ for every $I\in\Ib$. Taking for $I$ a set that attains $M_\flat$, we get $\frac12M_\flat(1-o(1))\le-v+o(1)\le o(1)$. Hence $M_\flat=o(1)$, and then $v\le o(1)$. With the lower bound, $v=o(1)$.
+
+\subsection{No large colour}
+Assume $\Gamma=\varnothing$. Then $s_S=D-\sigma\ge D/2$, so blocks are defined. We follow \cite[Sections~3.3--3.5]{B2}, with the set $E$ of intermediate colours in the place of the set of colours of degree in $(\Delta,b)$ there; only \eqref{eq:mixed} is needed. Let
+\[
+ \mathcal I=\bigl\{I\subset[r]:\ I\text{ and }[r]\setminus I\text{ each contain a block, and }E\subset I\text{ or }E\subset[r]\setminus I\bigr\},\qquad M=\max_{I\in\mathcal I}D_I .
+\]
+This family is nonempty and stable under complementation, and $b\le\beta\le s_I\le D-\beta$ for $I\in\mathcal I$.
+
+\emph{Lower bound.} Fix two disjoint blocks $E_1,E_2$, and the mixed list $\tilde E_1=E\cup E_1$. Run the process of the previous subsection with $E_2$ in the place of $\Gamma$: step~(0) chooses a uniform list of edge-disjoint factors of the colours of $\tilde E_1$, among $n_0=(1+o(1))B(D,\sigma+\beta)\Phi_{\sigma+\beta}(\tilde E_1)$; step~(1) removes the colours of $S\setminus(E_1\cup E_2)$, which are small, one at a time from $G_0=K_N\setminus G_{\tilde E_1}$; the final graph $G_m$ is $\beta$-regular, and is split into the factors of the colours of $E_2$ in $T_{E_2}(G_m)$ ways. With $Y=n_0\prod_tZ_{e_t}(G_{t-1})\cdot T_{E_2}(G_m)$, we have $\E Y=R(\dd)$, and, by Lemma~\ref{lem:telescope} with $J=[r]\setminus\tilde E_1$ and $S=E_2$, then its second identity with $J=\tilde E_1$, and by (P2), $Y/R_0=(1+o(1))\prod_tX_t\cdot f_{E_2}(G_m)$, deterministically. The steps satisfy $j_{t-1}\ge\beta+e_t\ge b$ and $D-j_t\ge\sigma+\beta\ge b$, and the $j_{t-1}$, as well as the $D-j_t$, are pairwise distinct; so $\sum_t\delta(j_{t-1},e_t)=o(1)$ as in the previous subsection. As there, $\TV(\mathcal L(G_0),\mu_{j_0})=o(1)$ by (P3), Proposition~\ref{prop:blocks}(1) and Lemma~\ref{lem:KL}(3), and by Lemma~\ref{lem:chain} there are graphs $R_t$ of law $\mu_{j_t}$ such that, with probability $1-o(1)$, the process does not fail, $G_t=R_t$ for all $t$, and $\sum_t\abs{X_t-1}$ is small; moreover $G_m=R_m$ has law $\mu_\beta$, and $\E_{\mu_\beta}\abs{f_{E_2}-1}=o(1)$ by (P3), so $f_{E_2}(G_m)\to1$ in probability. Hence $v\ge-o(1)$.
+
+\emph{Upper bound, first order of revelation.} Let $I\in\mathcal I$ attain $M$. Since $\mathcal I$ is stable under complementation and $D_I=D_{[r]\setminus I}$, we may assume $E\subset I$. Let $E_1\subset I$ and $E_2\subset[r]\setminus I$ be blocks, and $\tilde E_1=E\cup E_1\subset I$. Apply Lemma~\ref{lem:chainrule} with $S_1=\tilde E_1$ and $S_2=E_2$; the removed colours are small, since $E\subset\tilde E_1$. The current unions $J_t$ satisfy $\tilde E_1\subset J_t\subset I$, so $J_t$ contains $E$ and a block, and $[r]\setminus J_t\supset E_2$; the current unions $J'_t$ satisfy $E_2\subset J'_t\subset[r]\setminus I$, and $[r]\setminus J'_t\supset I\supset\tilde E_1$. So all of them belong to $\mathcal I$, with degrees in $[b,D-1]$. By Lemma~\ref{lem:smallterm}, \eqref{eq:sumsmall} and (P2),
+\begin{equation}\label{eq:first-order}
+ v+M\le\E_\U\log f_{\tilde E_1}(G_{\tilde E_1})+\E_\U\log f_{E_2}(G_{E_2})+o(1)(1+M).
+\end{equation}
+
+\emph{Upper bound, second order of revelation.} Let $E_3$ be a block disjoint from $\tilde E_1\cup E_2$; it exists since $n_{s^*}\ge3k$. Let $\mathcal L$ be the list of the factors of the colours of $\tilde E_1\cup E_2$ under $\U$, let $\Qlaw$ be the uniform law on the lists of edge-disjoint factors of these colours in $K_N$, and $K=\KL(\mathcal L_\U(\mathcal L)\Vert\Qlaw)$. Reveal $\mathcal L$; then the colours of $[r]\setminus(\tilde E_1\cup E_2\cup E_3)$, which are small, one at a time inside $K_N\setminus G_{\tilde E_1\cup E_2}$; and finally the list of the factors of $E_3$ inside $G_{E_3}$. The entropy of $\mathcal L$ is $\log n_1-K$, where, by (P3), $n_1=(1+o(1))B(D,\sigma+2\beta)\Phi_{\sigma+2\beta}(\tilde E_1\cup E_2)$ is the number of such lists. The current unions $G_J$ satisfy $E_3\subset J$ and $[r]\setminus J\supset\tilde E_1\cup E_2$, so $J\in\mathcal I$, and their degrees lie in $[\beta+1,D-1]$. As in the proof of Lemma~\ref{lem:chainrule}, using Lemma~\ref{lem:telescope} with $J=[r]\setminus(\tilde E_1\cup E_2)$ and $S=E_3$, then its second identity with $J=\tilde E_1\cup E_2$, and (P2), Lemma~\ref{lem:smallterm} and \eqref{eq:sumsmall}, we get
+\[
+ v\le-K+\E_\U\log f_{E_3}(G_{E_3})+o(1)(1+M).
+\]
+The set $E_3$ belongs to $\mathcal I$, since its complement contains $\tilde E_1$; so $D_{E_3}\le M$, and as in the previous subsection, Lemma~\ref{lem:KL}(1) with $f_{E_3}^2$ and Proposition~\ref{prop:blocks}(1) give $\E_\U\log f_{E_3}(G_{E_3})\le\frac12M+o(1)$. Hence
+\begin{equation}\label{eq:second-order}
+ K\le-v+\tfrac12M+o(1)(1+M).
+\end{equation}
+
+\emph{Conclusion.} The product $f_{\tilde E_1}(G_{\tilde E_1})f_{E_2}(G_{E_2})$ is a function of $\mathcal L$, positive under $\U$. By Lemma~\ref{lem:KL}(1) with $P=\mathcal L_\U(\mathcal L)$ and $\Qlaw$, and by Proposition~\ref{prop:blocks}(2), which applies by (P3) since $s_{\tilde E_1},s_{E_2}\ge b$,
+\[
+ \E_\U\log f_{\tilde E_1}(G_{\tilde E_1})+\E_\U\log f_{E_2}(G_{E_2})\le K+\log\E_\Qlaw\bigl(f_{\tilde E_1}(G_{\tilde E_1})f_{E_2}(G_{E_2})\bigr)=K+o(1).
+\]
+With \eqref{eq:first-order} and \eqref{eq:second-order}, $v+M\le-v+\frac12M+o(1)(1+M)$, that is, $2v+\frac12M\le o(1)(1+M)$. As $v\ge-o(1)$, we get $\frac12M(1-o(1))\le o(1)$, so $M=o(1)$, and then $v\le o(1)$. With the lower bound, $v=o(1)$.
+
+\medskip
+In all cases $v=o(1)$, and the terms $o(1)$ depend only on $\Delta$, $\omega$ and $N$. Together with the reduction, this proves Theorem~\ref{thm:A}(b), and Theorem~\ref{thm:A} is proved. \qed
+
+\begin{remark}\label{rem:proof-b}
+(1) The hypothesis $\sigma\le\frac12N^{1/100}$ is used only through \eqref{eq:mixed} and through the weaker bound $\sigma\le N^{1/100}$ (in (P2) and to bound $s_S$ from below), so the proof gives Theorem~\ref{thm:A}(b) with $N^{1/100}-2b-2\Delta$ in place of $\frac12N^{1/100}$. The exponent $1/100$ is that of Proposition~\ref{prop:blocks}.
+
+(2) For one large colour, the family $\Ib$ and the order of revelation are those of \cite[Section~3.6]{B2}; for no large colour, the argument is that of \cite[Sections~3.3--3.5]{B2}. In both cases all the intermediate colours, whatever their degrees, are kept in the mixed lists, and the argument needs only \eqref{eq:mixed}, that is, Proposition~\ref{prop:blocks} for lists of total degree at most $N^{1/100}$. For two large colours, the new point is the term $\E_\U\log f_\Gamma(G_\Gamma)$, the logarithm of the normalised number of $d_{L'}$-factors of $G_\Gamma$, which Lemma~\ref{lem:K} controls.
+\end{remark}

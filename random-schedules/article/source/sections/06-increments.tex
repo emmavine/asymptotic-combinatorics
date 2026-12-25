@@ -1,0 +1,54 @@
+\section{The new four-cycles at each step}\label{sec:increments}
+
+\begin{proposition}[conditional mean]\label{prop:mean}
+For $A\subset\{1,\dots,\tau\}$ there are deterministic numbers $b_A(t)$ such that, for $t\le\tau$,
+\[
+ \E|B_A(t)-b_A(t)|\le CN^{-0.2},\qquad
+ b_A(t)=\frac{a_t}4\Bigl(1+\frac2N\Bigr)+O\Bigl(\frac{a_t(t+1)}{N^2}\Bigr)+O(N^{-0.2}).
+\]
+\end{proposition}
+\begin{proof}
+Suppose first that $\Reg(t)$ holds. For $p=\{xy,zw\}$ with $xz,yw\in M_i$, the correction in Lemma~\ref{lem:second}(b) is $2(1+q)-e_F(p)=2q-\ind_F(xw)-\ind_F(yz)$. Hence
+\[
+ B_A(t)=\frac{R_A(t)}{j^2}\Bigl(1+\frac{2q}j\Bigr)-\frac{U_A(t)}{j^3}+O(N^{-0.4}),
+\]
+where $U_A(t)$ is the sum of $\ind_F(xw)+\ind_F(yz)$ over $i\in A_t$ and over the pairs $p\subset G_t$. Equivalently,
+\[
+ U_A(t)=\sum_{i\in A_t}\#\bigl\{xw\in F_t\setminus M_i:\ xM_i(w)\in G_t,\ wM_i(x)\in G_t\bigr\}.
+\]
+Writing $\ind_{G_t}=1-\ind_{F_t}$ for the last two conditions, $U_A(t)$ is a combination of numbers of images of patterns. They have two edges of colour $i$ and one to three edges with colours at most $t$; all nonempty sets of edges have excess at least $1$, and the whole patterns have excess at most $3$. By Corollary~\ref{cor:lln}, $\E|U_A(t)-\E U_A(t)|\le CN^{2.5}$. By \eqref{eq:RV} and Proposition~\ref{prop:VA}, $R_A(t)$ is within $O(N^{1.8})$ of a deterministic number in mean. This gives the first bound, with an error $O(N^{-0.2}+N^{-0.5}+N^{-0.4})$; when $\Reg(t)$ fails we use $B_A(t)\le N^3$ and Lemma~\ref{lem:reg}.
+
+For the value, \eqref{eq:Bcrude} holds for every history. By \eqref{eq:RV} and Proposition~\ref{prop:VA},
+\[
+ \E R_A(t)=a_t\Bigl(n^2-nt+\frac{t^2}4\Bigr)+O(a_t(t+1))=\frac{a_t}4(N-t)^2+O(a_t(t+1)),
+\]
+and $(N-t)^2/j^2=(1+1/j)^2=1+\frac2N+O(\frac{t+1}{N^2})$. Finally $|b_A(t)-\E B_A(t)|\le CN^{-0.2}$.
+\end{proof}
+
+\begin{proposition}[conditional covariance]\label{prop:cov}
+Let $A,A'\subset\{1,\dots,\tau\}$ be equal or disjoint. For $t\le\tau$,
+\[
+ \E\Bigl|\Cov\bigl(Y_A(t+1),Y_{A'}(t+1)\bigm|\past_t\bigr)-\ind_{A=A'}\frac{a_t}4\Bigr|\le CN^{0.6}.
+\]
+\end{proposition}
+\begin{proof}
+We use \eqref{eq:LQ}. By Lemmas~\ref{lem:linear} and~\ref{lem:cA}, $\E\Var(L_A|\past_t)\le CN^{-2}N^{-1}N^3=C$. Also $|\E[Q_A|\past_t]|\le N^3\cdot CN^{-3}$. By Lemma~\ref{lem:varall} and the Cauchy--Schwarz inequality, the covariances between linear and quadratic parts are $O(\sqrt N)$ in mean. There remains $\E[Q_AQ_{A'}|\past_t]$, a sum over $(i,p)$ and $(i',p')$ with $i\in A_t$ and $i'\in A'_t$. Suppose that $\Reg(t)$ holds, since the complementary event has a negligible contribution.
+\begin{itemize}
+\item \emph{$p=p'$ and $i=i'$}, which requires $A=A'$. Here $\E[\cz_e^2\cz_{e'}^2|\past_t]=j^{-2}(1+O(\frac1N))$, and the sum is $j^{-2}R_A(t)(1+O(\frac1N))$. By Proposition~\ref{prop:VA}, $R_A(t)$ is $\frac{a_t}4(N-t)^2$ up to an error which is $O(N^2)$ in mean. So this part is $\frac{a_t}4+O(1)$ in mean.
+\item \emph{$p=p'$ and $i\ne i'$.} The four vertices of $p$ span a four-cycle with colours $i,i'$. The mean number of four-cycles with two colours at most $t$ is $O(N^2)$, by Corollary~\ref{cor:lln}. The contribution is $O(1)$ in mean.
+\item \emph{Exactly one common edge $e=xy$}, so $i\ne i'$. If $\opp_i(e)$ and $\opp_{i'}(e)$ are disjoint, two edges are isolated and occur once: $O(N^4\cdot N^{-4})$. Otherwise $M_i(x)=M_{i'}(y)$ or $M_i(y)=M_{i'}(x)$, and $i'$ is one of at most two colours: $O(N^3\cdot N^{-3})$.
+\item \emph{No common vertex.} Now $\omega(4)=1.4$, and the contribution is $O(N^6\cdot N^{-5.4})=O(N^{0.6})$.
+\item \emph{No common edge, but common vertices.} These are the last two cases in the proof of Lemma~\ref{lem:varall}: $O(1)$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[fourth moment]\label{prop:fourth}
+If $\Reg(t)$ holds, $\E\bigl[(Y_A(t+1)-B_A(t))^4\bigm|\past_t\bigr]\le CN^{2.6}$.
+\end{proposition}
+\begin{proof}
+It suffices to bound the fourth moments of $L_A$ and $Q_A$, whose conditional means are $O(1)$.
+
+$\E[Q_A^4|\past_t]$ is a sum over four elements $(i_1,p_1),\dots,(i_4,p_4)$. Join two of the indices $1,\dots,4$ if the corresponding pairs $p$ have a common vertex, and let $c$ be the number of components. We construct each component one element at a time. The first element has $O(N^3)$ choices and brings two edges. Each later element contains a vertex already present. If it brings two new edges it has $O(N^2)$ choices; if it brings one new edge, the other one is present and only $i$ is free, which gives $O(N)$ choices; if it brings none it has $O(1)$ choices. So the number of choices times $N^{-r}$, where $r$ is the number of distinct edges, is $O(N)$ for each component and $O(N^c)$ in all. If $c\ge3$, at least two components consist of one element, so at least four edges are isolated and occur once, and Lemma~\ref{lem:centred} gives the additional factor $N^{-1.4}$. The total is $O(N^{4-1.4}+N^2)$.
+
+For $L_A$ the weights $a_t-c_A(e)$ lie in $[0,N]$, so $\E[L_A^4|\past_t]\le C\sum|\E[\cz_{e_1}\cz_{e_2}\cz_{e_3}\cz_{e_4}|\past_t]|$ over all quadruples of edges. With the same components, now for single edges, the number of choices times $N^{-r}$ is again $O(N^c)$. For $c=4$ we have $s=4$ and gain $N^{-1.4}$; for $c=3$, $s\ge2$ and we gain $N^{-1}$. The total is $O(N^{2.6}+N^2)$.
+\end{proof}

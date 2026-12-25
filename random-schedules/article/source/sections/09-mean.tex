@@ -1,0 +1,80 @@
+\section{The mean}\label{sec:mean}
+
+Convergence in law does not determine $\E_\U X$. We compute it separately, with the relative entropy. Let
+\[
+ \alpha=\E_\U X_{12},\qquad\text{so that}\qquad\E_\U X=\binom d2\alpha .
+\]
+We need $\alpha$ with an error $o(1/N)$. Let $a=\lfloor\eps N\rfloor$ with $0<\eps\le\kappa$, and let $Y(t+1)=\sum_{i\le t}X_{i,t+1}$ and $B(t)=\E_\Qlaw[Y(t+1)|\past_t]$; this is the case $A=\{1,\dots,\tau\}$ of the previous sections, with $a_t=t$. Then $\sum_{t<a}\E_\U Y(t+1)=\binom a2\alpha$.
+
+\subsection{Exponential moments for every history}
+
+\begin{lemma}\label{lem:exp}
+There are constants $\theta_0>0$ and $C$ such that for $|\theta|\le\theta_0$, $t\le\tau$ and every history
+\[
+ \log\E_\Qlaw\Bigl[\exp\Bigl(\frac{\theta(Y(t+1)-B(t))}N\Bigr)\Bigm|\past_t\Bigr]\le\frac{C\theta^2}N .
+\]
+\end{lemma}
+\begin{proof}
+Fix the history, let $M=M_{t+1}$ and $Y=Y(t+1)$. All expectations are conditional.
+
+(i) \emph{$\E\e^{\theta Y/N}\le C$ for $0\le\theta\le1$.} For $e\in M$ let $h(e)=\#\{i\le t:\opp_i(e)\in M\}$. Then $Y=\frac12\sum_{e\in M}h(e)$, and since $M$ has $N/2$ edges, Jensen's inequality gives
+\[
+ \e^{\theta Y/N}\le\frac1n\sum_{e\in M}\e^{\theta h(e)/4}.
+\]
+Given $e\in M$, the rest of $M$ is uniform on the perfect matchings of $G_t-e$. The edges $\opp_i(e)$, $i\le t$, form a set of at most $t$ edges, each obtained for at most two values of $i$. Let $h'$ be the number of those which are in $M$. For $r\le t$, applying Lemma~\ref{lem:crude} $r$ times,
+\[
+ \E\Bigl[\binom{h'}r\Bigm|e\in M\Bigr]\le\binom tr\Bigl(\frac3N\Bigr)^r\le\frac{(3\kappa)^r}{r!} .
+\]
+As $h(e)\le2h'$, we get $\E[\e^{h(e)/4}|e\in M]\le C$. Sum over $e\in G_t$ with $\PP(e\in M)\le3/N$.
+
+(ii) \emph{$\PP(Y>10N)\le10^{-\lfloor\sqrt N/10\rfloor}$.} Let $k\le\sqrt N/10$, and let $H$ be a set of at most $2k$ disjoint edges of $G_t$. Given $H\subset M$, the mean of $Y$ is at most
+\[
+ \frac{tN^2}4\Bigl(\frac{1.1}N\Bigr)^2+2kt\,\frac{1.1}N+4k^2\le N .
+\]
+The three terms bound the contributions of the pairs $\{e,\opp_i(e)\}$ with zero, one and two edges in $H$; we used Lemma~\ref{lem:crude}, and the fact that a pair belongs to at most two colours. Expanding $Y^k$ as a sum over $k$ pairs and summing over them one after the other, $\E Y^k\le N^k$. Take $k=\lfloor\sqrt N/10\rfloor$ and use Markov's inequality.
+
+(iii) Let $\lambda=\theta/N$ and $Z=Y-B(t)$, where $0\le B(t)\le N$ by \eqref{eq:Bcrude}. From $\e^x\le1+x+\frac12x^2\e^{|x|}$ we get $\log\E\e^{\lambda Z}\le\frac12\lambda^2\E[Z^2\e^{|\lambda Z|}]$. On $\{Y\le10N\}$ we have $|\lambda Z|\le10$, and this part is at most $C\lambda^2\Var Y\le C\lambda^2N$ by Lemma~\ref{lem:varall}. On $\{Y>10N\}$ we have $|Z|\le Y\le N^2$, and by the Cauchy--Schwarz inequality this part is at most $\lambda^2N^4(\E\e^{2\theta_0Y/N})^{1/2}\PP(Y>10N)^{1/2}\le\lambda^2$ for $N$ large, by (i) and (ii), if $\theta_0\le\frac12$.
+\end{proof}
+
+\subsection{Change of law}
+For a function $f$ of the round $t+1$ and of the past, and $\lambda>0$, the variational formula for the relative entropy gives
+\[
+ \lambda\,\E_\U[f|\past_t]\le\KL_t+\log\E_\Qlaw[\e^{\lambda f}|\past_t],
+\]
+where $\KL_t$ is the relative entropy of the conditional law of $M_{t+1}$ under $\U$ with respect to the one under $\Qlaw$. By the chain rule, $\sum_{t<a}\E_\U\KL_t$ is the relative entropy of the first $a$ rounds, at most $\Ent$. We take $f=\pm(Y(t+1)-B(t))$ and $\lambda=\theta/N$ with $0<\theta\le\theta_0$. By Lemma~\ref{lem:exp},
+\begin{equation}\label{eq:change}
+ \Bigl|\sum_{t<a}\E_\U\bigl[Y(t+1)-B(t)\bigr]\Bigr|\le\frac{N\Ent}\theta+Ca\theta .
+\end{equation}
+
+\subsection{The mean of \texorpdfstring{$B(t)$}{B(t)} under the uniform law}
+Here exchangeability gives an exact formula. For $i\le t$, consider the pairs $\{e,\opp_i(e)\}\subset F_t\setminus M_i$. Those of one colour $k$ are the four-cycles of $M_i\cup M_k$, and their mean number is $\alpha$ for each $k$. For two different colours $k,l$ the mean number of pairs with these colours is a number $\beta$ which does not depend on $i,k,l$. So
+\[
+ \E_\U V_i(t)=(t-1)\alpha+\binom{t-1}2\beta,\qquad n(n-1)=(d-1)\alpha+\binom{d-1}2\beta,
+\]
+where the second equation counts all pairs $\{e,\opp_i(e)\}$. We eliminate $\beta$ and use $\frac{n(n-1)}{(d-1)(d-2)}=\frac14+O(\frac1N)$:
+\[
+ \E_\U V_i(t)=\frac{t^2}4+O\bigl((1+\alpha)(t+1)\bigr).
+\]
+Now \eqref{eq:Bcrude} holds for every history. With \eqref{eq:RV}, and the same computation as at the end of the proof of Proposition~\ref{prop:mean},
+\[
+ \E_\U B(t)=\frac t4\Bigl(1+\frac2N\Bigr)+O\Bigl((1+\alpha)\frac{(t+1)^2}{N^2}\Bigr).
+\]
+
+\subsection{Conclusion}
+Summing over $t<a$ and using \eqref{eq:change},
+\[
+ \binom a2\alpha=\binom a2\,\frac14\Bigl(1+\frac2N\Bigr)+O\Bigl((1+\alpha)\frac{a^3}{N^2}+\frac{N\Ent}\theta+a\theta\Bigr).
+\]
+Since $a^3/N^2$ is much smaller than $a^2$, this shows first that $\alpha=O(1)$, and then that
+\[
+ \alpha=\frac14\Bigl(1+\frac2N\Bigr)+\frac1N\,O\Bigl(\eps+\frac{\Ent}{\theta\eps^2}+\frac\theta\eps\Bigr).
+\]
+Take $\theta=\eps^2$ with $\eps$ small, let $N\to\infty$, so that $\Ent\to0$ by Theorem~\ref{thm:input}, and then let $\eps\to0$. We obtain $\alpha=\frac14(1+\frac2N)+o(\frac1N)$, and
+\[
+ \E_\U X=\binom d2\alpha=\frac{(N-1)(N^2-4)}{8N}+o(N)=\frac{N(N-1)}8+o(N).
+\]
+This completes the proof of Theorem~\ref{thm:clt}.\qed
+
+\begin{remark}
+The value $\frac14(1+\frac2N)$ is, up to $O(N^{-2})$, the mean number of four-cycles in the union of two uniformly random disjoint perfect matchings. So the means of $X_{12}$ under $\U$ and under $\Qlaw$ differ by $o(1/N)$, although Theorem~\ref{thm:input} gives no rate.
+\end{remark}

@@ -1,0 +1,62 @@
+\section{Random hosts}\label{sec:random}
+
+\emph{Notation and purpose.} Recall that $\mu_s$ is the uniform law on the $s$-regular graphs on $[N]$, that $\rho(H)$ is the norm of $A_H$ on $\ind^\perp$, and that $X(H,d)=Z_d(H)/B(s,d)$. This section combines Theorem~\ref{thm:C} and Lemma~\ref{lem:crude} with a spectral property of uniform random regular graphs (Lemma~\ref{lem:spectral-random}). It gives the two statements used in the proofs, for $s$, $d$ and $s-d$ at least $N/\omega$: $X(\cdot,d)$ is close to $1$ in $L^1(\mu_s)$ (Lemma~\ref{lem:hosts}(4)), and $\E_P\log X(\cdot,d)\le o(1)(1+\mathfrak D)$ for every law $P$ at relative entropy at most $\mathfrak D$ from $\mu_s$ (Lemma~\ref{lem:K}).
+
+We first show that a uniform random regular graph has a large spectral gap, with a probability close enough to $1$ to absorb the crude bound of Lemma~\ref{lem:crude}.
+
+\begin{lemma}\label{lem:spectral-random}
+For $N$ large and every $1\le s\le D$ with $Ns$ even, $\mu_s\bigl(\rho>2N^{3/4}\bigr)\le\e^{-N^{3/2}/5}$.
+\end{lemma}
+
+This is the case of two factors of \cite[Lemma~5.1]{RF}, combined with Proposition~\ref{prop:regular}; we give the proof.
+
+\begin{proof}
+For $s=D$ the graph is $K_N$ and $\rho=1$. Let $1\le s\le D-1$ and $p=s/D$. Colour each edge of $K_N$ red with probability $p$, independently, let $F$ be the red graph and $\widetilde A=A_F-p(J-I)$. For a unit vector $x$, $x^\T\widetilde Ax=\sum_{uv}2x_ux_v(\ind_{uv\text{ red}}-p)$ is a sum of independent centred variables with ranges of length $2\abs{x_ux_v}$, and $\sum_{uv}4x_u^2x_v^2\le2(\sum_ux_u^2)^2=2$; by Hoeffding's inequality, $\PP(\abs{x^\T\widetilde Ax}\ge t)\le2\e^{-t^2}$. With the net $\mathcal X$ of Section~\ref{ss:classical},
+\[
+ \PP\bigl(\norm{\widetilde A}>N^{3/4}\bigr)\le\sum_{y\in\mathcal X}\PP\bigl(\abs{y^\T\widetilde Ay}\ge N^{3/4}/2\bigr)\le2\cdot9^N\e^{-N^{3/2}/4}.
+\]
+Each $s$-regular graph is the red graph with probability $p_0=p^{sN/2}(1-p)^{(D-s)N/2}$, so the number of $s$-regular graphs $F$ with $\norm{A_F-p(J-I)}>N^{3/4}$ is at most $2\cdot9^N\e^{-N^{3/2}/4}/p_0$. By \eqref{eq:Bentropy} and the mode of the binomial law,
+\[
+ p_0\,\frac{B(D,s)}c=\Bigl(\binom Ds p^s(1-p)^{D-s}\Bigr)^N\ge(D+1)^{-N}=N^{-N}.
+\]
+Dividing by $\Nr_s=(1+o(1))B(D,s)$ (Proposition~\ref{prop:regular}), the $\mu_s$-probability of this event is at most $3\cdot9^NN^N\e^{-N^{3/2}/4}/c\le\e^{-N^{3/2}/5}$ for $N$ large, uniformly in $s$. Outside the event, for a unit vector $x\perp\ind$, $\abs{x^\T A_Fx}=\abs{x^\T\widetilde Ax-p}\le N^{3/4}+1$; as $A_F$ maps $\ind^\perp$ into itself, $\rho(F)\le N^{3/4}+1\le2N^{3/4}$.
+\end{proof}
+
+\begin{definition}\label{def:typical}
+Let $N/\omega\le s\le D$ with $Ns$ even. An $s$-regular graph $H$ on $[N]$ is in $\Asp(s)$ if $\rho(H)>2N^{3/4}$, and \emph{typical} otherwise.
+\end{definition}
+
+\begin{lemma}\label{lem:hosts}
+There is $N_0$, depending only on the function $\omega$, such that the following holds for $N\ge N_0$, all $N/\omega\le s\le D$ with $Ns$ even, all $s$-regular graphs $H$ and all $d$ with $Nd$ even and $\min\{d,s-d\}\ge N/\omega$:
+\begin{enumerate}
+\item if $H$ is typical, then $\abs{\log X(H,d)}\le\eps_N$, with $\eps_N=2N^{-1/6}$ as in \eqref{eq:epsN};
+\item $X(H,d)\le N^N$;
+\item $\mu_s(\Asp(s))\le\e^{-N^{3/2}/5}$;
+\item $\E_{\mu_s}\abs{X(\cdot,d)-1}\le\theta_N:=2\eps_N+\e^{-N^{3/2}/5+N\log N}+\e^{-N^{3/2}/5}\longrightarrow0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) This is Theorem~\ref{thm:C}. (2) This is Lemma~\ref{lem:crude}. (3) This is Lemma~\ref{lem:spectral-random}.
+
+(4) Split $\E_{\mu_s}\abs{X-1}$ according to the typical hosts, where $\abs{X-1}\le\e^{\eps_N}-1\le2\eps_N$, and the set $\Asp$, where $\abs{X-1}\le N^N+1$ by (2). With (3), this gives the bound.
+\end{proof}
+
+The next lemma is the form in which Lemma~\ref{lem:hosts} enters the entropy argument. The probability of the hosts without a spectral gap is small enough to absorb the crude bound (2) on them.
+
+\begin{lemma}\label{lem:K}
+Let $N\ge N_0$, $N/\omega\le s\le D$ and $d$ be as in Lemma~\ref{lem:hosts}, and let $P$ be a law on the $s$-regular graphs with $\KL(P\Vert\mu_s)\le\mathfrak D<\infty$ and $X(\cdot,d)>0$ $P$-almost surely. Then
+\[
+ \E_P\log X(H,d)\le\eps_N+(\mathfrak D+\log2)\,\eta_N,\qquad \eta_N=\frac{5\log N}{N^{1/2}} .
+\]
+\end{lemma}
+
+Note that $\omega\eps_N\to0$ and $\omega\eta_N\to0$.
+
+\begin{proof}
+By Lemma~\ref{lem:hosts}(1) and~(2), pointwise,
+\[
+ \log X(H,d)\le\eps_N+N\log N\,\ind_{\Asp}(H).
+\]
+By Lemma~\ref{lem:KL}(2) and Lemma~\ref{lem:hosts}(3), $P(\Asp)\le5(\mathfrak D+\log2)N^{-3/2}$ (if $\mu_s(\Asp)=0$ then $P(\Asp)=0$, as $P\ll\mu_s$). Taking expectations gives the claim.
+\end{proof}

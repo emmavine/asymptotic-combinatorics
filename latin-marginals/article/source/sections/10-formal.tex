@@ -1,0 +1,8 @@
+\section{Formal verification}\label{sec:formal}
+
+{\emergencystretch=6em \leanstatus\par}
+
+In the formal statements a random Latin square is a nonnegative function with sum $1$ on the finite set of Latin squares of order $n$. The formal proof of Theorem~\ref{thm:latin} has the same steps as Section~\ref{sec:latin}, with the constants of \S\ref{ss:const} for $\eps=\frac a{100}$, but it does not use a random process. For a given linear form $\lambda$ it follows the conditional expectation of $\lambda(L)$, and at each step it chooses, in the support of Birkhoff's distribution, a permutation for which this quantity, minus a multiple of the potential $\Phi$, is at least its mean. A separation argument, used twice, then gives the
+distribution. So the statement of the theorem is verified, but \S\ref{ss:marg} and Lemma~\ref{lem:approx} as written here, which are also used for the other theorems, are not. The formal proof of Theorem~\ref{thm:ball} follows Section~\ref{sec:ball}.
+
+The formal proof of Theorem~\ref{thm:onefact} uses neither Edmonds' theorem nor that of K\"uhn and Osthus. The vertex set is divided once and for all into two halves. The weights of the first colours are changed slightly, so that the graph left for the last colours has far fewer edges inside the halves than between them. At each step a random partition of the vertices into two sets of equal size is drawn, and Birkhoff's theorem is applied to the edges between these two sets. At the end a few colours absorb the edges inside the halves, with the help of Hall's theorem, and the remaining graph is regular and bipartite. We do not reproduce this proof here; an outline is given with the code.

@@ -1,0 +1,59 @@
+\section{One-factorizations of complete graphs}\label{sec:fact}
+
+\emph{Sections~\ref{sec:fact} and~\ref{sec:ham} form the second part of the paper. They use published theorems which we quote without proof. The statement of Theorem~\ref{thm:onefact} has been verified in Lean, but by a different proof (Section~\ref{sec:formal}); nothing else in these two sections has been verified formally.}
+
+We prove Theorem~\ref{thm:onefact}. The construction is that of Section~\ref{sec:latin}: the colours are treated one after the other, in a random order, and each receives a random perfect matching with exactly prescribed conditional probabilities. Two theorems replace that of Birkhoff: a theorem of Edmonds for the drawing of the matchings, and a theorem of K\"uhn and Osthus for the last colours.
+
+\begin{theorem}[Edmonds~\cite{Edm65}]\label{thm:edmonds}
+Let $N$ be even and let $X\colon E(K_N)\to[0,\infty)$ satisfy $\sum_{e\ni v}X(e)=1$ for every vertex $v$, and $\sum_{e\in\partial W}X(e)\ge1$ for every set $W$ of vertices of odd size, where $\partial W$ is the set of the edges with exactly one end in $W$. Then there is a random perfect matching which contains each edge $e$ with probability $X(e)$.
+\end{theorem}
+
+For $0<\nu\le\chi<1$, a graph $G$ on $N$ vertices is a \emph{robust $(\nu,\chi)$-expander} if for every set $S$ of vertices with $\chi N\le\abs S\le(1-\chi)N$, at least $\abs S+\nu N$ vertices of $G$ have at least $\nu N$ neighbours in $S$.
+
+\begin{theorem}[K\"uhn and Osthus {\cite[Theorem~1.2]{KO14}}]\label{thm:ko}
+For every $\alpha'>0$ there exists $\chi>0$ such that for every $\nu>0$ there exists $N_1=N_1(\alpha',\nu,\chi)$ for which the following holds. Suppose that $G$ is an $r$-regular graph on $N\ge N_1$ vertices, where $r\ge\alpha'N$ is even, and that $G$ is a robust $(\nu,\chi)$-expander. Then $G$ has a Hamilton
+decomposition, that is, a partition of its edges into Hamilton cycles.
+\end{theorem}
+
+We have used version~2 of arXiv:1203.0659. No value is given for $N_1$. We may always suppose that $\chi\le\frac12$, since a robust $(\nu,\chi)$-expander is also a robust $(\nu,\chi')$-expander for $\chi'\ge\chi$.
+
+\begin{lemma}\label{lem:robust}
+Let $0<\chi\le\frac12$, $0<\alpha\le1$ and $\nu=\frac{\chi\alpha}7$. A regular graph $G$ on $N$ vertices in which any two distinct vertices have at least $\alpha N$ common neighbours is a robust $(\nu,\chi)$-expander.
+\end{lemma}
+
+\begin{proof}
+Let $r$ be the degree, let $\chi N\le\abs S\le(1-\chi)N$, let $S^c$ be the complement of $S$, and let $R$ be the set of the vertices with at least $\nu N$ neighbours in $S$. Suppose that $\abs R<\abs S+\nu N$. Write $d_S(z)$ for the number of neighbours of $z$ in $S$. Counting the triples $(x,y,z)$ with $x\in S$, $y\in S^c$ and $z$ adjacent to both, we get
+\[
+\tfrac12\chi\alpha N^3\le\alpha N\abs S\abs{S^c}\le\sum_zd_S(z)\,d_{S^c}(z)\le\nu N^3+N\sum_{z\in R}d_{S^c}(z).
+\]
+As $\sum_{z\in R}d_S(z)\ge r\abs S-\nu N^2$, the last sum is at most $r\abs R-r\abs S+\nu N^2\le2\nu N^2$. So $\frac12\chi\alpha\le3\nu$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onefact}]
+We describe the changes with respect to Section~\ref{sec:latin}. By Lemma~\ref{lem:approx} it is enough to prove the analogue of Proposition~\ref{prop:latin}: if $\frac aN\le Y\le\frac\kappa{\log N}$ and $Y$ satisfies \eqref{eq:factsums}, there is a random one-factorization with marginals $p$ such that $\abs{p-Y}\le\frac{2\eps}aY$, where $\eps=\frac a{100}$. The constants are those of \S\ref{ss:const} with $N$ in place of $n$, except that $q$ is the smallest even integer $\ge\eps N$, and $m=N-1-q$.
+
+\emph{Notation.} The colours are ranked, $Y(uv,k)$ is the weight of the edge $uv$ for the colour of rank $k$, $A_k(uv)=\sum_{j\ge k}Y(uv,j)$, and an edge is free at time $k$ if it belongs to none of the matchings $M_0,\dots,M_{k-1}$. We define $h_k(uv)$ as before, and
+\[
+S_k(v,c)=\sum_{u\ne v}Y(uv,c)\,h_k(uv),\qquad T_k(v,v')=\sum_{u\ne v,v'}h_k(uv)\,h_k(uv').
+\]
+At time $0$ these are $1$ and $N-2$. The state is good if $\abs{S_k-1}\le E_k$ and $T_k(v,v')\ge\frac N2$ for all $v\ne v'$ and $c$.
+
+\emph{Correction.} Let $D$ be a graph on the $N$ vertices in which any two vertices have at least $\alpha N$ common neighbours and all degrees are at least $\delta N$, and let $\abs{b_v}\le t$. Then there is a function $f$ on $E(D)$ with $\sum_{e\ni v}f(e)=b_v$ for all $v$ and $\abs f\le\frac{3t}{\delta\alpha N}$. Indeed, for a vertex $v$ let $\mathcal P_v$ be the set of the ordered pairs $(u,u')$ such that $vuu'$ is a triangle of $D$; it has at least $\delta\alpha N^2$ elements. On each such triangle the function equal to
+$\frac12$ on $vu$ and $vu'$ and to $-\frac12$ on $uu'$ has sum $1$ at $v$ and $0$ at $u$ and $u'$. Let $f$ be the sum over $v$ and $(u,u')\in\mathcal P_v$ of these functions, multiplied by $b_v/\abs{\mathcal P_v}$. For an edge $xy$, the terms with $v=x$, those with $v=y$ and those with $v\notin\{x,y\}$ contribute at most $\frac{Nt}{\delta\alpha N^2}$ each.
+
+\emph{One step.} As in \S\ref{ss:draw}, in a good state at time $k<m$ two vertices have at least $\frac{s^2}2N$ common neighbours in the graph of free edges, and $\zeta(uv)=Y(uv,k)h_k(uv)$ can be corrected to $X=\zeta+f$, with $\abs f\le\frac{\varphi_k}N$, zero outside the free edges, such that all the sums of $X$ at the vertices are $1$. On free edges $X\ge\frac{a-\varphi}N\ge\frac a{2N}$, and everywhere $X\le\frac{2\omega}s$ for $N$ large.
+
+We check the second condition of Theorem~\ref{thm:edmonds}. Let $W$ have odd size. Since $N$ is even we may suppose $\abs W\le\frac N2$, and also $\abs W\ge3$. If $\abs W\le\frac s{4\omega}$, then $X(\partial W)\ge\abs W-\abs W^2\frac{2\omega}s\ge\frac{\abs W}2>1$. Suppose that $\abs W>\frac s{4\omega}$. For $x\in W$, $y\notin W$ and each common free neighbour $z$ of $x$ and $y$, one of the edges $xz$, $yz$ is in $\partial W$. A given free edge of $\partial W$ is obtained at most $N$ times in this way. So $\partial W$ contains at least
+$\frac1N\abs W\cdot\frac N2\cdot\frac{s^2}2N=\frac{s^2}4\abs WN$ free edges, and
+\[
+X(\partial W)\ge\frac a{2N}\cdot\frac{s^2}4\abs WN\ge\frac{as^3}{32\omega}\ge1
+\]
+for $N$ large, since $\omega\to0$. So there is a random perfect matching $M_k$ with $\Prob_k(e\in M_k)=X(e)$ for every edge $e$.
+
+\emph{Statistics.} For a vertex $v$ let $M_k(v)$ be its partner in $M_k$; so $\Prob_k(M_k(v)=u)=X(uv)$. With $M_k(v)$ in place of $\tau(x)$, \eqref{eq:update} and the proof of Lemma~\ref{lem:rows} hold without change. In Lemma~\ref{lem:codeg}, the vertices $M_k(v)$ and $M_k(v')$ are different, and we put $G(v)=G(v')=0$, which takes care of the case $vv'\in M_k$. At time $0$ we have $T_0=N-2$ instead of $N$, which adds only $\frac{2\Lambda}N$ to the exponent. The potential has at most $3N^2$ terms, and a bad state occurs with probability at most $5N^{-2}$, as in \eqref{eq:bad}.
+
+\emph{The last colours.} Suppose that no bad state has occurred up to time $m$. The graph $D_m$ of free edges is $q$-regular, $q\ge\eps N$ is even, and any two vertices have at least $\frac{s^2}2N$ common neighbours in it. Let $\chi$ be given by Theorem~\ref{thm:ko} for $\alpha'=\eps$. By Lemma~\ref{lem:robust}, $D_m$ is a robust $(\nu,\chi)$-expander with $\nu=\frac{\chi s^2}{14}$, which depends only on $a$. So for $N$ large $D_m$ has a Hamilton decomposition. As $N$ is even, each Hamilton cycle is a union of two perfect matchings. We assign the resulting $q$ perfect matchings of $D_m$ to the last $q$ colours
+by a uniformly random bijection. If a bad state occurs, we discard everything and take a fixed one-factorization of $K_N$.
+
+\emph{Marginals.} Given $D_m$, without a bad state, every edge of $D_m$ receives each of the last colours with probability $\frac1q$. So Lemma~\ref{lem:early} holds, up to an additional error of at most $5N^{-2}$, and the end of the proof is the same, with $N-1$ colours instead of $n$ symbols.
+\end{proof}

@@ -1,0 +1,455 @@
+\section{Factors of a regular graph with a spectral gap}\label{sec:typical}
+
+\emph{Purpose and idea.} This section proves Theorem~\ref{thm:C}. Theorem~\ref{thm:box} below gives $Z_d(H)$ up to an absolute error $\frac12N^{-1/5}$ in the factor $\e^\Xi$, and Lemma~\ref{lem:box-compare} compares the main term with $B(s,d)$.
+
+Isaev, McKay, Southwell and Zhukovskii \cite[Theorem~3.1]{ISMZ}, building on a general theorem of Gao, Isaev and McKay \cite{GIM} on spanning subgraphs with given degrees of dense graphs, proved the formula of Theorem~\ref{thm:box} with the sharper error $O(N^{-1/2+\eps})$, for every fixed $\eps>0$. Their theorem applies when $\Lambda s\log N/N\to\infty$, which holds in our range, and to the regular hosts whose codegrees all lie between $\gamma s^2/N$ and $s^2/(\gamma N)$ for a fixed $\gamma\in(0,1)$, without any spectral assumption. The theorem of \cite{GIM} is more general still. Our hypotheses are of another kind: we ask nothing of the codegrees, but we require $\rho(H)\le2N^{3/4}$.
+
+These are the hypotheses that the entropy argument provides. A uniform random regular graph satisfies $\rho\le2N^{3/4}$ with probability at least $1-\e^{-N^{3/2}/5}$ (Lemma~\ref{lem:spectral-random}); this bound absorbs the crude bound $X\le N^N$ of Lemma~\ref{lem:crude}. The known bound for the codegree condition is weaker: by \cite[Lemma~3.8]{ISMZ}, it fails with probability at most $\e^{-f(N)}$ for some $f$ with $f(N)\log^6N/N\to\infty$, which does not absorb $N^N$.
+
+We give a self-contained proof. A slightly weaker form of Theorem~\ref{thm:C}, proved along the same lines, has been verified in Lean: hosts with $\rho\le\sqrt N\log N$, other explicit constants, and the error $N^{-1/10}$ (Section~\ref{ss:formal}).
+\begin{itemize}
+\item The first steps are standard: Fourier inversion, localisation near the two points where the integrand has modulus $1$, and comparison with a Gaussian integral.
+\item In the central region, the cubic term of the phase has variance of order $N/(\Lambda s)$, which may tend to infinity with $\omega$. We pass to independent Gaussian coordinates. We treat the phase by an exact Hoeffding decomposition and a one-variable estimate, and the real quartic part by the bounded-differences inequality on a product box.
+\item Since the main term is at least $\e^{-1.7\omega}=N^{-o(1)}$, absolute errors $N^{-c}$ suffice.
+\end{itemize}
+
+\emph{Notation and standing assumptions.} Throughout this section, $N\ge N_0$, where $N_0$ depends only on the function $\omega$; ``for $N$ large'' has the same meaning. Let $H$ be an $s$-regular graph on $[N]$ with $\rho=\rho(H)\le2N^{3/4}$, and let $d$ be an integer with $Nd$ even and $\min\{d,s-d\}\ge N/\omega$. Let $\lambda$, $\Lambda$ and $h$ be as in Section~\ref{ss:notation}. We write:
+\begin{itemize}
+\item $E=E(H)$ and $A=A_H$;
+\item $Q=sI+A$, $L=sI-A$, $\Pi=J/N$ and $R=A-\frac sNJ$, so that $\norm R=\rho$;
+\item $\mathsf B$ for the $E\times[N]$ incidence matrix, whose row $b_e$ is $\mathbf e_u+\mathbf e_v$ for $e=uv$, so that $\mathsf B^\T\mathsf B=Q$;
+\item $P=\mathsf BQ^{-1}\mathsf B^\T$, $p_e=P_{ee}$, and
+\[
+ S_1=\sum_ep_e^2,\qquad S_2=\sum_{e,f}p_ep_fP_{ef},\qquad S_3=\sum_{e,f}P_{ef}^3;
+\]
+\item $\phi(t)=(1-\lambda+\lambda\e^{it})\e^{-i\lambda t}$, $c_3=\Lambda(1-2\lambda)/6$ and $c_4=\Lambda(1-6\Lambda)/24$;
+\item $G_Q=\int_{\R^N}\e^{-\frac\Lambda2\theta^\T Q\theta}\dif\theta=(2\pi/\Lambda)^{N/2}(\det Q)^{-1/2}$;
+\item $\Xi=\frac{1-6\Lambda}{8\Lambda}S_1-\frac{1-4\Lambda}{24\Lambda}(3S_2+2S_3)$.
+\end{itemize}
+As $s\ge2N/\omega$, we have $\Lambda s=d(s-d)/s\ge\frac12\min\{d,s-d\}\ge N/(2\omega)$, $\Lambda\ge1/(2\omega)$ and $\rho/s\le\omega N^{-1/4}\le\frac18$ for $N$ large. We fix
+\[
+ m=N^{1/40},\qquad\varkappa=\tfrac52+\sqrt N(\rho/s)^2\le3+\omega^2,\qquad\delta=\varkappa m(\Lambda s)^{-1/2} .
+\]
+
+\begin{theorem}\label{thm:box}
+Under these assumptions,
+\[
+ Z_d(H)=\frac{2\,\e^{sNh(\lambda)/2}}{(2\pi\Lambda)^{N/2}(\det Q)^{1/2}}\bigl(\e^{\Xi}+\mathcal E\bigr),\qquad\abs{\mathcal E}\le\tfrac12N^{-1/5},\qquad\abs\Xi\le1.7\,\omega .
+\]
+\end{theorem}
+
+\begin{remark}\label{rem:box-ISMZ}
+Let $\xi$ be a centred Gaussian vector of covariance $(2Q)^{-1}$, and put $\mathsf u(x)=c_4\sum_{uv\in E}(x_u+x_v)^4$ and $\mathsf v(x)=c_3\sum_{uv\in E}(x_u+x_v)^3$. By Lemma~\ref{lem:box-wick} below, applied to $\theta=(2/\Lambda)^{1/2}\xi$, we get $\Xi=4\E\mathsf u(\xi)/\Lambda^2-4\E\mathsf v(\xi)^2/\Lambda^3$. In our notation, \cite[Theorem~3.1]{ISMZ}, read in the arXiv version 2309.00190v2, states that $Z_d(H)$ equals\[\frac{2\,\e^{sNh(\lambda)/2}}{(2\pi\Lambda)^{N/2}(\det Q)^{1/2}}\exp\Bigl(\frac{4\E\mathsf u(\xi)}{\Lambda^2}-\frac{4\E\mathsf v(\xi)^2}{\Lambda^3}+O(N^{-1/2+\eps})\Bigr)\] under its hypotheses; we used $(\lambda^\lambda(1-\lambda)^{1-\lambda})^{-sN/2}=\e^{sNh(\lambda)/2}$, and their coefficient $\frac1{24}\lambda(1-\lambda)(1-6\lambda+6\lambda^2)$ is our $c_4$. So the main term of Theorem~\ref{thm:box} is theirs.
+
+That theorem is deduced in \cite{ISMZ} from Theorem~11 of the published version of \cite{GIM} (Theorem~7.1 of the arXiv version 1906.02886v5). A published correction \cite{GIMcorr} replaces $(2\pi)$ by $(4\pi)$ in the prefactor of that theorem; the arXiv versions of \cite{GIM} predate the correction. The prefactor of \cite{ISMZ} is consistent with the corrected form.
+
+As a check of the normalisation, for $H=K_N$ we have $\rho=1$, and Theorem~\ref{thm:C} gives $Z_d(K_N)=(1+o(1))B(D,d)$ for $\min\{d,D-d\}\ge N/\omega$, in agreement with Proposition~\ref{prop:regular}.
+\end{remark}
+
+\subsection{Linear algebra and Gaussian coordinates}
+
+\begin{lemma}\label{lem:box-linalg}
+\begin{enumerate}
+\item The spectrum of $Q$ is $\{2s\}\cup\{s+\mu_i\}\subset[s-\rho,2s]$. Moreover $L\succeq0$ and $L\ind=0$. The matrix $P$ is the orthogonal projector onto the column space of $\mathsf B$, of rank $N$. We have $\sum_ep_e=\sum_{e,f}P_{ef}^2=N$, $\abs{P_{ef}}\le\sqrt{p_ep_f}$, $p_e\le2/(s-\rho)\le2.3/s$, and $S_1,S_2,S_3\le2.3N/s$.
+\item Let $T=(I+A/s)^{-1/2}$. Then $T$ is symmetric, $T^2=sQ^{-1}$, $TQT=sI$, $\norm T\le1.07$ and $\norm{T^{-1}}\le\sqrt2$.
+\item One can write $T=I+(2^{-1/2}-1)\Pi+T_1$, where $T_1\ind=0$ and $\norm{T_1}\le0.62\rho/s$. Moreover $\max_a\sum_b\abs{T_{ab}}\le\varkappa$.
+\item Let $g$ be a standard Gaussian vector in $\R^N$, and put $\ell_e=(\Lambda s)^{-1/2}Tb_e$. For every bounded measurable $\vartheta:\R^N\to\C$,
+\[
+ \int_{\R^N}\e^{-\frac\Lambda2\theta^\T Q\theta}\vartheta(\theta)\,\dif\theta=G_Q\,\E\,\vartheta\bigl((\Lambda s)^{-1/2}Tg\bigr).
+\]
+The variables $Y_e=\theta_u+\theta_v=\ell_e\cdot g$ (for $e=uv$) satisfy:
+\begin{itemize}
+\item $\langle\ell_e,\ell_f\rangle=P_{ef}/\Lambda$, so that $\sigma_e^2:=\abs{\ell_e}^2\le2.3/(\Lambda s)$ and $\sum_e\sigma_e^2=N/\Lambda$;
+\item $\abs{\ell_{ea}}\le2.14(\Lambda s)^{-1/2}$;
+\item $\sum_e\abs{\ell_{ea}}\le\varkappa s(\Lambda s)^{-1/2}$ for every $a$.
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The spectrum follows from $A\ind=s\ind$ and $\abs{\mu_i}\le\rho$. Moreover $\tr P=\tr(Q^{-1}Q)=N$, and $P^2=P$ since\[P^2=\mathsf BQ^{-1}(\mathsf B^\T\mathsf B)Q^{-1}\mathsf B^\T=\mathsf BQ^{-1}\mathsf B^\T.\] Then $p_e=b_e^\T Q^{-1}b_e\le\abs{b_e}^2/(s-\rho)$, and $2/(s-\rho)\le16/(7s)$ since $\rho\le s/8$. Hence:
+\begin{itemize}
+\item $S_1\le\max_ep_e\sum_ep_e$;
+\item $S_2=p^\T Pp\le\abs p^2=S_1$;
+\item $S_3\le\max_{e,f}\abs{P_{ef}}\sum_{e,f}P_{ef}^2$.
+\end{itemize}
+
+(2)--(3) Put $\mathsf r(x)=(1+x)^{-1/2}$. Since $A/s=\Pi+R/s$ with $\Pi R=R\Pi=0$, we have $T=\mathsf r(1)\Pi+\mathsf r(R/s)(I-\Pi)=I+(\mathsf r(1)-1)\Pi+T_1$, with $T_1=\mathsf r(R/s)-I$.
+\begin{itemize}
+\item The spectrum of $R/s$ lies in $[-\frac18,\frac18]$. Hence $\norm{T_1}\le\frac12(7/8)^{-3/2}\rho/s$.
+\item Moreover $T_1=-R/(2s)+E_2$ with $\norm{E_2}\le0.53(\rho/s)^2$.
+\item For the row sums: $(1-2^{-1/2})\Pi$ contributes at most $0.3$, and $R/(2s)$ at most $1$, since $\sum_b\abs{A_{ab}-s/N}=2s(1-s/N)$. Also $E_2$ contributes at most $0.53\sqrt N(\rho/s)^2$, since $\max_a\sum_b\abs{X_{ab}}\le\sqrt N\norm X$ for every matrix $X$. With the identity, the total is at most $\varkappa$.
+\end{itemize}
+Points~(2) are read on the eigenvalues.
+
+(4) Substitute $\theta=(\Lambda s)^{-1/2}Tg$. Then $\frac\Lambda2\theta^\T Q\theta=\frac12\abs g^2$, and $(\Lambda s)^{-N}(\det T)^2=\Lambda^{-N}(\det Q)^{-1}$. The Gram relation follows from $T^2=sQ^{-1}$. Next, $\abs{\ell_{ea}}=(\Lambda s)^{-1/2}\abs{T_{ua}+T_{va}}\le2\norm T(\Lambda s)^{-1/2}$. The last bound follows from $\sum_{e=uv}(\abs{T_{ua}}+\abs{T_{va}})=s\sum_u\abs{T_{ua}}$.
+\end{proof}
+
+\begin{lemma}\label{lem:box-wick}
+Let $\theta$ be a centred Gaussian vector of covariance $(\Lambda Q)^{-1}$, for instance $\theta=(\Lambda s)^{-1/2}Tg$. Put $Y_e=\theta_u+\theta_v$ for $e=uv$, $f_4=c_4\sum_eY_e^4$ and $\Psi_3=-c_3\sum_eY_e^3$. Then
+\[
+ \E f_4=\frac{1-6\Lambda}{8\Lambda}S_1,\qquad\E\Psi_3^2=\frac{c_3^2}{\Lambda^3}(9S_2+6S_3),\qquad\Xi=\E f_4-\tfrac12\E\Psi_3^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The vector $(Y_e)$ is centred Gaussian with covariance $P/\Lambda$. For centred jointly Gaussian variables with variances $a,a'$ and covariance $c'$, we have $\E Y^4=3a^2$ and $\E Y^3Y'^3=9aa'c'+6c'^3$. Finally $c_3^2=\Lambda^2(1-4\Lambda)/36$, since $(1-2\lambda)^2=1-4\Lambda$.
+\end{proof}
+
+\subsection{Fourier representation and localisation}
+
+Expanding $\prod_{uv\in E}\bigl((1-\lambda)+\lambda\e^{i(\theta_u+\theta_v)}\bigr)$ and extracting the coefficient of $\prod_v\e^{id\theta_v}$ gives, with $\lambda^{\lambda\abs E}(1-\lambda)^{(1-\lambda)\abs E}=\e^{-sNh(\lambda)/2}$,
+\begin{equation}\label{eq:box-fourier}
+ Z_d(H)=\e^{sNh(\lambda)/2}(2\pi)^{-N}\mathcal J,\qquad\mathcal J=\int_{\mathcal C}F(\theta)\,\dif\theta,\qquad F(\theta)=\prod_{uv\in E}\phi(\theta_u+\theta_v),
+\end{equation}
+where $\mathcal C=(-\pi,\pi]^N$.
+
+The integrand has two symmetries.
+\begin{itemize}
+\item Since $\phi(t+2\pi)=\e^{-2\pi i\lambda}\phi(t)$ and $\lambda s=d$ is an integer, $F$ is $2\pi$-periodic in each variable.
+\item Since $\lambda\abs E=Nd/2$ is an integer, $F(\theta+\pi\ind)=F(\theta)$.
+\end{itemize}
+
+Put $w_v=\e^{i\theta_v}$, $\bar w=\frac1N\sum_vw_v$ and $\mathcal D=\sum_v\abs{w_v-\bar w}^2$. We use three elementary facts.
+\begin{itemize}
+\item $\abs{\phi(t)}^2=1-2\Lambda(1-\cos t)$. Hence $\abs{\phi(t)}\le\e^{-\Lambda(1-\cos t)}$. Since $\Lambda\le\frac14$, also $\abs{\phi(t)}\ge\abs{\cos(t/2)}$.
+\item $2(1-\cos(\theta_u+\theta_v))=\abs{w_uw_v-1}^2=\abs{w_v-\overline{w_u}}^2$.
+\item Writing $x=\cos\theta$, $y=\sin\theta$ (coordinatewise) and decomposing $x$ and $y$ along $\ind$ and $\ind^\perp$, we get
+\begin{equation}\label{eq:box-meanfield}
+ \sum_{uv\in E}\bigl(1-\cos(\theta_u+\theta_v)\bigr)=\tfrac12x^\T Lx+\tfrac12y^\T Qy\ \ge\ \tfrac12(s-\rho)\mathcal D+sN(\operatorname{Im}\bar w)^2 .
+\end{equation}
+\end{itemize}
+
+\begin{lemma}[localisation]\label{lem:box-loc0}
+Let $0<\eps\le\frac14$ and $a=N^{-1/2+\eps}$. Put $B_0=[-a,a]^N$ and $B_\pi=\{\theta\in\mathcal C:\abs{\theta_v}\ge\pi-a\text{ for all }v\}$. For $N$ large, depending on $\omega$ and $\eps$,
+\[
+ \int_{\mathcal C\setminus(B_0\cup B_\pi)}\abs F\le\e^{-N^\eps}G_Q,\qquad\text{hence}\qquad\Bigl|\mathcal J-2\int_{B_0}F\Bigr|\le\e^{-N^\eps}G_Q .
+\]
+\end{lemma}
+
+\begin{proof}
+The second claim follows from the first, since $\int_{B_\pi}F=\int_{B_0}F$ by the two symmetries. Put $f=\abs F$, $k_0=N^{\eps/8}$ and, for $k>0$,
+\[
+ R_\pm(k)=\Bigl\{\theta\in\mathcal C:\sum_v\abs{w_v\mp1}^2\le k\Bigr\},\qquad\mathcal J_+(k)=\int_{R_+(k)}f .
+\]
+Note that $(2\pi)^N\le\e^{N\log N}G_Q$, because $\det Q\le(2s)^N$ and $\Lambda s\le N/4$.
+
+\emph{Step 1: far from both points.} We have $\sum_v\abs{w_v\mp1}^2=\mathcal D+N\abs{\bar w\mp1}^2$. If $\mathcal D\le k_0/8$ and $N(\operatorname{Im}\bar w)^2\le k_0/8$, then $\abs{\bar w}^2=1-\mathcal D/N$, so the real part $\alpha$ of $\bar w$ satisfies $1-\abs\alpha\le k_0/(4N)$. Hence $\theta\in R_+(k_0)\cup R_-(k_0)$. Otherwise \eqref{eq:box-meanfield} gives $f\le\e^{-\Lambda(s-\rho)k_0/16}$. So
+\[
+ \int_{\mathcal C\setminus(R_+(k_0)\cup R_-(k_0))}f\le\e^{N\log N-N^{1+\eps/8}/(64\omega)}G_Q .
+\]
+
+\emph{Step 2: one vertex.} Let $\eps/4\le\eta\le\eps$, $\beta=N^{-1/2+\eta}$ and $k_0\le k\le4k_0$. Fix a vertex $v$ and the angles $\theta_u$, $u\ne v$, with $\sum_{u\ne v}\abs{w_u-1}^2\le k$. We show that, for $N$ large,
+\begin{equation}\label{eq:box-onevertex}
+ \int_{\abs{w_v-1}\ge\beta/2}f\,\dif\theta_v\le\chi(\beta)\int_{\abs{w_v-1}<\beta/2}f\,\dif\theta_v,\qquad\chi(\beta)=\e^{-N^{2\eta}/(256\omega)} .
+\end{equation}
+Only the $s$ factors of $f$ at $v$ depend on $\theta_v$. Call a neighbour $u$ of $v$ \emph{good} if $\abs{w_u-1}<\frac12$. There are at most $4k\le16k_0\le s/2$ bad neighbours, so the number $n$ of good ones is at least $s/2$. Let $z$ be the mean of the $\overline{w_u}$ over the good neighbours. By the Cauchy--Schwarz inequality,
+\[
+ \abs{z-1}\le\sqrt{k/n}\le\sqrt{8k_0/s}\le2\sqrt\omega\,N^{\eps/16-1/2}\le\beta/4 .
+\]
+
+\emph{The tail.} If $\abs{w_v-1}\ge\beta/2$, then $\abs{w_v-z}\ge\beta/4$. The first two facts give
+\[
+ \prod_{u\text{ good}}\abs{\phi(\theta_u+\theta_v)}\le\exp\Bigl(-\frac\Lambda2\sum_{u\text{ good}}\abs{w_v-\overline{w_u}}^2\Bigr)\le\e^{-\Lambda n\beta^2/32}\le\e^{-\Lambda s\beta^2/64}.
+\]
+The other factors are at most $1$. So the left-hand side of \eqref{eq:box-onevertex} is at most $2\pi\e^{-\Lambda s\beta^2/64}$, times the factors that do not depend on $\theta_v$.
+
+\emph{The centre.} Let $\bar\theta$ be the mean of the $\theta_u$ over the good neighbours, with $\theta_u\in(-\pi,\pi]$. Let $I=[-\bar\theta-N^{-1},-\bar\theta+N^{-1}]$.
+\begin{itemize}
+\item Since $\abs{w-1}\ge2\abs\theta/\pi$ for $\abs\theta\le\pi$, we have $\abs{\theta_u}<\pi/4$ for good $u$ and $\abs{\bar\theta}\le\frac\pi2\sqrt{k/n}\le\pi\beta/8$. So $I$ lies in $\{\abs{w_v-1}<\beta/2\}$.
+\item For $\theta_v\in I$ we have $\abs{\theta_u+\theta_v}\le2$ for good $u$, and
+\[
+ \sum_{u\text{ good}}(\theta_u+\theta_v)^2\le2\sum_{u\text{ good}}\theta_u^2+2s/N^2\le\tfrac{\pi^2}2k+1 .
+\]
+Since $-\log\cos x\le0.62x^2$ for $\abs x\le1$, the good factors have product at least $\e^{-k-1}$ on $I$.
+\item Each bad factor is at least $\abs{\cos((\theta_u+\theta_v)/2)}\ge\upsilon$, except on a set of $\theta_v\in I$ of measure at most $2\pi\upsilon$. With $\upsilon=1/(8\pi kN)$, this leaves a subset of $I$ of measure at least $N^{-1}$ where all the factors at $v$ have product at least $\e^{-k-1}\upsilon^{4k}\ge\e^{-20k_0\log N}$, for $N$ large.
+\end{itemize}
+So the right-hand integral in \eqref{eq:box-onevertex} is at least $\e^{-21k_0\log N}$, times the same factors.
+
+Finally $\Lambda s\beta^2\ge N^{2\eta}/(2\omega)$ and $k_0\log N=o(N^{2\eta}/\omega)$; this gives \eqref{eq:box-onevertex}.
+
+\emph{Step 3: iteration.} Integrating \eqref{eq:box-onevertex} over the other angles gives, for $k_0\le k\le4k_0$,
+\[
+ \int_{R_+(k)\cap\{\abs{w_v-1}\ge\beta/2\}}f\le\chi(\beta)\,\mathcal J_+(k+\beta^2/4).
+\]
+Take $\beta_0=N^{-1/2+\eps/4}$, $q=N\chi(\beta_0)$ and $B_{\beta_0}=\{\abs{w_v-1}<\beta_0/2\text{ for all }v\}$. A point of $R_+(k)$ is in $B_{\beta_0}$, or has some $\abs{w_v-1}\ge\beta_0/2$. Hence
+\[
+ \mathcal J_+(k)\le\int_{B_{\beta_0}}f+q\,\mathcal J_+(k+\beta_0^2/4).
+\]
+Iterating $n_1=\lfloor N^{1-3\eps/8}\rfloor$ times from $k=2k_0$, the threshold stays below $2k_0+n_1\beta_0^2/4\le3k_0$. As $q\le\frac12$,
+\[
+ \mathcal J_+(2k_0)\le2\int_{B_{\beta_0}}f+q^{n_1}(2\pi)^N .
+\]
+On $B_{\beta_0}$ every $\abs{\theta_v}<\beta_0$, and $1-\cos t\ge t^2/2-t^4/24$ gives
+\[
+ f\le\exp\Bigl(-\frac\Lambda2\theta^\T Q\theta+\frac\Lambda{24}\sum_{uv\in E}(\theta_u+\theta_v)^4\Bigr)\le\e^{N^\eps/12}\e^{-\frac\Lambda2\theta^\T Q\theta},
+\]
+because $\sum_E(\theta_u+\theta_v)^4\le\frac{sN}2(2\beta_0)^4\le8N^\eps$. So $\int_{B_{\beta_0}}f\le\e^{N^\eps/12}G_Q$. Also $q^{n_1}\le\e^{-N^{1+\eps/8}/(1024\omega)}$.
+
+\emph{Step 4: conclusion.} If $\theta\in R_+(k_0)\setminus B_0$, some $\abs{\theta_v}>a$, and then $\abs{w_v-1}\ge2a/\pi\ge a/2$. Step~3 with $\beta=a$ gives
+\[
+ \int_{R_+(k_0)\setminus B_0}f\le N\chi(a)\,\mathcal J_+(2k_0)\le N\e^{-N^{2\eps}/(256\omega)}\bigl(2\e^{N^\eps/12}+1\bigr)G_Q .
+\]
+The map $\theta\mapsto\theta+\pi\ind$ (modulo $2\pi$) preserves $f$ and sends $R_-(k_0)\setminus B_\pi$ onto $R_+(k_0)\setminus B_0$. Adding Step~1, and using $\omega=o(\log N)$, gives the claim for $N$ large.
+\end{proof}
+
+We apply Lemma~\ref{lem:box-loc0} with $\eps=\frac1{100}$, and then pass to a box adapted to the Gaussian coordinates.
+
+\begin{lemma}\label{lem:box-loc}
+Let $B'=\{\theta:\abs{((\Lambda s)^{1/2}T^{-1}\theta)_a}\le m\text{ for all }a\}$. Then $B'\subseteq[-\delta,\delta]^N$, and for $N$ large
+\[
+ \Bigl|\mathcal J-2\int_{B'}F\Bigr|\le4\e^{-N^{1/100}}G_Q .
+\]
+\end{lemma}
+
+\begin{proof}
+The inclusion follows from Lemma~\ref{lem:box-linalg}(3), and $\delta\le N^{-1/2+1/40+o(1)}<\frac\pi2$. Let $a=N^{-1/2+1/100}$ and $B_0=[-a,a]^N$.
+\begin{itemize}
+\item The set $B'\setminus B_0$ lies in $\mathcal C\setminus(B_0\cup B_\pi)$. By Lemma~\ref{lem:box-loc0}, the integral of $\abs F$ over it is at most $\e^{-N^{1/100}}G_Q$.
+\item On $B_0$, as in Step~3 above, $\abs F\le\e^{N^{1/25}/12}\e^{-\frac\Lambda2\theta^\T Q\theta}$. By Lemma~\ref{lem:box-linalg}(4), the integral of $\abs F$ over $B_0\setminus B'$ is at most $\e^{N^{1/25}/12}G_Q\,\PP(g\notin[-m,m]^N)\le2N\e^{N^{1/25}/12-N^{1/20}/2}G_Q$.
+\end{itemize}
+Conclude with Lemma~\ref{lem:box-loc0}.
+\end{proof}
+
+\subsection{The integrand on the box}
+
+Let $v(t)=\log\phi(t)+\frac\Lambda2t^2+ic_3t^3$, with the principal logarithm.
+
+\begin{lemma}\label{lem:box-taylor}
+For real $\abs t\le\frac12$:
+\[
+ \abs{v(t)}\le5.2\Lambda t^4,\qquad\abs{v(t)-c_4t^4}\le5.2\Lambda\abs t^5,\qquad\abs{v'(t)}\le26\Lambda\abs t^3 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $X$ be the centred variable equal to $1-\lambda$ with probability $\lambda$ and to $-\lambda$ otherwise. Then $\abs X\le1$, $\E X^2=\Lambda$ and $\phi(z)=\E\e^{izX}$. So $\abs{\phi(z)-1}\le\frac\e2\Lambda\le0.34$ for $\abs z\le1$. Hence $w=\log\phi+\frac\Lambda2z^2$ is holomorphic on a neighbourhood of the closed unit disc, with $\abs w\le2.56\Lambda$ there.
+
+Its Taylor series starts with $-ic_3z^3+c_4z^4$, given by the third and fourth cumulants of $X$. By the Cauchy estimates, its coefficients are at most $2.56\Lambda$ in modulus. Sum the series for $\abs t\le\frac12$.
+\end{proof}
+
+On $B'$ we have $\abs{Y_e}\le2\delta\le\frac12$. By Lemma~\ref{lem:box-linalg}(4), with $\mathsf C=[-m,m]^N$,
+\begin{equation}\label{eq:box-rep}
+ \int_{B'}F=G_Q\,\E\bigl[\ind_{\mathsf C}(g)\,\e^{i\Psi_3+V}\bigr],\qquad\Psi_3=-c_3\sum_eY_e^3,\quad V=\sum_ev(Y_e),
+\end{equation}
+where $Y_e=\ell_e\cdot g$. Moreover $\Psi_3=\sum_{a,b,c}\mathsf F_{abc}g_ag_bg_c$, with the symmetric tensor $\mathsf F_{abc}=-c_3\sum_e\ell_{ea}\ell_{eb}\ell_{ec}$. Also $\E\Psi_3=0$.
+
+\subsection{The cubic phase}
+
+\begin{lemma}\label{lem:box-hoeffding}
+Put $\alpha_a=\mathsf F_{aaa}$, $\beta_a=3\sum_{b\ne a}\mathsf F_{abb}$ and $\varphi_a(t)=\alpha_at^3+\beta_at$. Then $\varphi_a(g_a)=\E[\Psi_3\mid g_a]$, and $\mathrm{Rest}=\Psi_3-\sum_a\varphi_a(g_a)$ is orthogonal to every function of a single coordinate. For $N$ large,
+\[
+ \E\,\mathrm{Rest}^2=6\sum_{(a,b,c)\text{ not all equal}}\mathsf F_{abc}^2\le\frac N{6\Lambda s^2}\Bigl(4.5+\frac{24\rho}{\sqrt s}\Bigr)^2\le200\,\omega^3N^{-1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $g_ag_b^2=g_a(g_b^2-1)+g_a$. Then
+\[
+ \mathrm{Rest}=3\sum_{a\ne b}\mathsf F_{abb}\,g_a(g_b^2-1)+\sum_{a,b,c\text{ distinct}}\mathsf F_{abc}\,g_ag_bg_c .
+\]
+These terms are orthogonal to each other and to the functions of one coordinate. Their squared norms are $2$ and $1$, which gives the identity.
+
+For the bound, write $\ell_e=q_e+\zeta\ind+k_e$, using Lemma~\ref{lem:box-linalg}(3). Here:
+\begin{itemize}
+\item $q_e=(\Lambda s)^{-1/2}b_e$;
+\item $\zeta=2(2^{-1/2}-1)(\Lambda s)^{-1/2}/N$;
+\item $k_e=(\Lambda s)^{-1/2}T_1b_e$.
+\end{itemize}
+Expand $\sum_e\ell_e^{\otimes3}$ into $27$ terms, and put $\nu=\sqrt N\Lambda^{-3/2}s^{-1}$. We bound the norm of the off-diagonal part of each term.
+\begin{itemize}
+\item The term $\sum_eq_e^{\otimes3}$ has off-diagonal entries $(\Lambda s)^{-3/2}$ at $3Ns$ triples; its contribution is $\sqrt3\,\nu$.
+\item Each of the $19$ terms containing some $k_e$ has norm at most $1.25(\rho/\sqrt s)\nu$. Indeed, $\norm{\sum_ek_e\otimes w_e}\le\norm{(k_e)_e}_{\mathrm{op}}\,(\sum_e\abs{w_e}^2)^{1/2}$, and $\norm{(k_e)_e}_{\mathrm{op}}^2=(\Lambda s)^{-1}\norm{T_1QT_1}\le0.77\rho^2/(\Lambda s^2)$.
+\item The $7$ terms with $\zeta\ind$ and no $k_e$ contribute at most $2.6\,\nu$, since $\sum_eq_e\otimes q_e=Q/(\Lambda s)$ and $\norm Q_F^2\le2Ns^2$.
+\end{itemize}
+Finally $c_3^2\le\Lambda^2/36$, $\rho/\sqrt s\le\sqrt{2\omega}N^{1/4}$ and $N/(\Lambda s^2)\le\omega^2/N$.
+\end{proof}
+
+\begin{lemma}\label{lem:box-phase}
+For $N$ large, $\bigl|\E\e^{i\Psi_3}-\e^{-\E\Psi_3^2/2}\bigr|\le\eps_{\mathrm{ph}}:=14.3\,\omega^{3/2}N^{-1/4}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:box-linalg}(4), $\abs{\alpha_a}\le\frac{2.14^2}6\varkappa(\Lambda s)^{-1/2}$ and $\abs{\beta_a}\le1.15\varkappa(\Lambda s)^{-1/2}$. So both are at most $\tau:=1.2\varkappa(\Lambda s)^{-1/2}$.
+
+Let $\varphi=\alpha g^3+\beta g$ with $g$ standard Gaussian, $\abs\alpha,\abs\beta\le\tau$ and $v_\varphi=\E\varphi^2\le22\tau^2$. Since $\varphi$ is odd, Taylor's formula gives
+\[
+ \abs{\E\e^{i\varphi}-\e^{-v_\varphi/2}}\le\frac{\E\varphi^4}{24}+\frac{v_\varphi^2}8\le680\tau^4,
+\]
+because $\E(\abs g^3+\abs g)^4=14868$.
+
+Next, $\abs{\E\e^{i\Psi_3}-\E\e^{i\sum_a\varphi_a(g_a)}}\le\E\abs{\mathrm{Rest}}$. By independence, $\E\e^{i\sum_a\varphi_a(g_a)}=\prod_a\E\e^{i\varphi_a(g_a)}$, and $\abs{\prod z_a-\prod w_a}\le\sum\abs{z_a-w_a}$ for complex numbers of modulus at most $1$. By orthogonality, $\sum_a\E\varphi_a(g_a)^2=\E\Psi_3^2-\E\,\mathrm{Rest}^2$.
+
+Altogether the error is at most $(\E\,\mathrm{Rest}^2)^{1/2}+\frac12\E\,\mathrm{Rest}^2+680N\tau^4$. Here $680N\tau^4\le5641\varkappa^4\omega^2/N$. Conclude by Lemma~\ref{lem:box-hoeffding}.
+\end{proof}
+
+\subsection{The real part}
+
+\begin{lemma}[bounded differences]\label{lem:box-mcd}
+Let $\mu=\bigotimes_{a\le N}\mu_a$ be a product of probability measures, and let $G$ be a bounded measurable real function. Suppose that $\abs{G(x)-G(x')}\le c_a$ whenever $x$ and $x'$ differ only in the coordinate $a$. Put $\bar G=\int G\,\dif\mu$. Then, for every real $t$,
+\[
+ \int\e^{t(G-\bar G)}\dif\mu\le\exp\Bigl(\frac{t^2}8\sum_ac_a^2\Bigr),\qquad\int(G-\bar G)^2\dif\mu\le\frac\e4\sum_ac_a^2 .
+\]
+\end{lemma}
+
+This is McDiarmid's form of the bounded-differences inequality; we include the proof.
+
+\begin{proof}
+Integrate first in $x_1$. For fixed $x'=(x_2,\dots,x_N)$, the function $x_1\mapsto G(x_1,x')-\int G(\cdot,x')\dif\mu_1$ is centred and takes values in an interval of length $c_1$. By Hoeffding's lemma (Section~\ref{ss:classical}), its exponential moment is at most $\e^{t^2c_1^2/8}$. The function $x'\mapsto\int G(\cdot,x')\dif\mu_1$ has bounded differences $c_2,\dots,c_N$, so the first claim follows by induction on $N$. For the second, use $x^2\le(\e^{tx}+\e^{-tx})/t^2$ with $t^2=8/\sum_ac_a^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:box-D}
+If $x,x'\in\mathsf C$ differ only in the coordinate $a$, then $\abs{V(x)-V(x')}\le c_a:=416\varkappa^4m^4/(\Lambda s)$. Hence
+\[
+ \mathcal S:=\sum_ac_a^2\le7\cdot10^5\,\varkappa^8\omega^2N^{-4/5}.
+\]
+\end{lemma}
+
+\begin{proof}
+On the segment $[x,x']$, $\abs{Y_e}\le2\delta\le\frac12$ and $\partial_aV=\sum_ev'(Y_e)\ell_{ea}$. Lemmas~\ref{lem:box-taylor} and~\ref{lem:box-linalg}(4) give
+\[
+ \abs{\partial_aV}\le26\Lambda(2\delta)^3\varkappa s(\Lambda s)^{-1/2}=208\varkappa^4m^3/(\Lambda s).
+\]
+Multiply by $\abs{x_a-x'_a}\le2m$. Finally $(\Lambda s)^{-2}\le4\omega^2/N^2$ and $m^8=N^{1/5}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:box}}
+Put $p_c=\PP(g\notin\mathsf C)\le2N\e^{-m^2/2}$. Let $\mu$ be the law of $g$ conditioned on $\mathsf C$; it is a product of truncated Gaussian laws. Put $D_V=V-\E_\mu V$. Then
+\[
+ \E\bigl[\ind_{\mathsf C}(g)\e^{i\Psi_3+V}\bigr]=(1-p_c)\,\e^{\E_\mu V}\,\E_\mu\bigl[\e^{i\Psi_3}\e^{D_V}\bigr].
+\]
+
+\emph{The real part.} Lemmas~\ref{lem:box-mcd} and~\ref{lem:box-D}, applied to $\operatorname{Re}V$ and to $\operatorname{Im}V$, give $\E_\mu\abs{D_V}^2\le\frac\e2\mathcal S$ and $\E_\mu\e^{2\operatorname{Re}D_V}\le\e^{\mathcal S/2}$. Since $\abs{\e^{D_V}-1}\le\abs{D_V}(1+\e^{\operatorname{Re}D_V})$ and $\abs{\e^{i\Psi_3}}=1$, the Cauchy--Schwarz inequality gives
+\[
+ \bigl|\E_\mu[\e^{i\Psi_3}(\e^{D_V}-1)]\bigr|\le\sqrt{\e\mathcal S/2}\,(1+\e^{\mathcal S/4})\le2.7\sqrt{\mathcal S}.
+\]
+
+\emph{The phase.} $\abs{\E_\mu\e^{i\Psi_3}-\E\e^{i\Psi_3}}\le2p_c/(1-p_c)\le4p_c$; then apply Lemma~\ref{lem:box-phase}.
+
+\emph{The mean of $V$.}
+\begin{itemize}
+\item On $\mathsf C$, Lemma~\ref{lem:box-taylor} gives
+\[
+ \abs{V-f_4}\le5.2\Lambda\sum_e\abs{Y_e}^5\le5.2\Lambda\frac{sN}2(2\delta)^5\le\eta_1:=84\varkappa^5m^5(2\omega)^{3/2}N^{-1/2}.
+\]
+\item By Lemma~\ref{lem:box-wick} and Lemma~\ref{lem:box-linalg}(1), $\abs{\E f_4}\le S_1/(8\Lambda)\le0.58\,\omega$.
+\item By Minkowski's inequality, $(\E f_4^2)^{1/2}\le\abs{c_4}\sum_e(\E Y_e^8)^{1/2}=\sqrt{105}\,\abs{c_4}S_1/\Lambda^2\le2\,\omega$.
+\end{itemize}
+Hence, using $\E[f_4\ind_{\mathsf C}]=\E f_4-\E[f_4\ind_{\mathsf C^c}]$ and the Cauchy--Schwarz inequality,
+\[
+ \abs{\E_\mu V-\E f_4}\le\eps_V:=\eta_1+2\bigl(2\omega\,p_c^{1/2}+0.58\,\omega\,p_c\bigr).
+\]
+
+\emph{Assembly.} By Lemmas~\ref{lem:box-wick} and~\ref{lem:box-linalg}(1), $\E\Psi_3^2\le\frac{15\cdot2.3}{36}\frac N{\Lambda s}\le1.92\,\omega$, since $c_3^2\le\Lambda^2/36$. Hence
+\[
+ \abs\Xi\le\abs{\E f_4}+\tfrac12\E\Psi_3^2\le1.7\,\omega .
+\]
+Since $\e^\Xi=\e^{\E f_4}\e^{-\E\Psi_3^2/2}$ and $\abs{\e^x-1}\le2\abs x$ for $\abs x\le1$, the three estimates above give
+\[
+ \Bigl|\E\bigl[\ind_{\mathsf C}(g)\e^{i\Psi_3+V}\bigr]-\e^\Xi\Bigr|\le\e^{0.58\omega}\bigl(2\eps_{\mathrm{ph}}+5.4\sqrt{\mathcal S}+2\eps_V+10p_c\bigr)\le\tfrac14N^{-1/5}
+\]
+for $N$ large. Indeed:
+\begin{itemize}
+\item $\e^{\omega}=N^{o(1)}$ and $\varkappa\le3+\omega^2$;
+\item $\eps_{\mathrm{ph}}=N^{-1/4+o(1)}$, $\sqrt{\mathcal S}=N^{-2/5+o(1)}$ and $\eta_1=N^{-3/8+o(1)}$;
+\item $p_c\le\e^{-N^{1/20}/3}$.
+\end{itemize}
+
+By \eqref{eq:box-rep} and Lemma~\ref{lem:box-loc}, $\mathcal J=2G_Q(\e^\Xi+\mathcal E)$ with $\abs{\mathcal E}\le\frac14N^{-1/5}+2\e^{-N^{1/100}}\le\frac12N^{-1/5}$. The theorem follows from~\eqref{eq:box-fourier} and $(2\pi)^{-N}G_Q=(2\pi\Lambda)^{-N/2}(\det Q)^{-1/2}$.
+\qed
+
+\subsection{Comparison with \texorpdfstring{$B(s,d)$}{B(s,d)}}
+
+\emph{Purpose and idea.} Lemma~\ref{lem:box-compare} shows that the main term of Theorem~\ref{thm:box} is $B(s,d)$, up to errors bounded in terms of $\rho$. When $\rho$ is small compared with $s$, the eigenvalues of $Q$ on $\ind^\perp$ are close to $s$. So the entries of $P$ are close to $b_e^\T b_f/s$; three exact identities and one bound, (F1)--(F4) below, make this precise. Then:
+\begin{itemize}
+\item the sums $S_1$, $S_2$, $S_3$ are close to $2N/s$, $2N/s$ and $N/s$;
+\item the determinant is computed from the spectrum of $A$;
+\item the remaining main terms coincide with those of Stirling's formula for $B(s,d)$.
+\end{itemize}
+
+\begin{lemma}\label{lem:box-compare}
+Let $H$ be an $s$-regular graph on $[N]$ with $s\ge4$ and $\rho=\rho(H)\le s/2$, and let $1\le d\le s-1$. Put $m_*=\frac2N+\frac{4\rho}s$ and
+\[
+ M_d(H)=\frac{2\,\e^{sNh(\lambda)/2}}{(2\pi\Lambda)^{N/2}(\det Q)^{1/2}}\,\e^\Xi .
+\]
+Then
+\[
+ \abs{\log M_d(H)-\log B(s,d)}\le\frac{Nm_*^2}{8\Lambda s}+\frac{3N}{4\Lambda s^2}+\frac{Nm_*}{3\Lambda s}+\frac{\rho N}{3s^2}+\frac N{120\min\{d,s-d\}^3}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: four facts.} Put $K=sQ^{-1}-I$ and $\epsilon_{ef}=b_e^\T Kb_f$. Since $b_e^\T b_f=\abs{e\cap f}$, which is $2$ if $e=f$,
+\[
+ sP_{ef}=\abs{e\cap f}+\epsilon_{ef}.
+\]
+\begin{enumerate}
+\item[(F1)] $\sum_eP_{ee}=\tr P=N$.
+\item[(F2)] $P\ind_E=\ind_E$, because $\ind_E=\frac12\mathsf B\ind$ lies in the column space of $\mathsf B$.
+\item[(F3)] $\sum_{e,f}\epsilon_{ef}^2=\tr(\mathsf BK\mathsf B^\T\mathsf BK\mathsf B^\T)=\tr(KQKQ)=\tr(A^2)=sN$, because $KQ=sI-Q=-A$.
+\item[(F4)] $\abs{\epsilon_{ef}}\le m_*$ for all $e,f$. Indeed $Q/s=2\Pi+(I-\Pi)+R/s$, so
+\[
+ K=(Q/s)^{-1}-I=-\frac{\Pi}2+\sum_{j\ge1}\Bigl(-\frac Rs\Bigr)^j,
+\]
+and the series has norm at most $(\rho/s)/(1-\rho/s)\le2\rho/s$. Since $b_e^\T\Pi b_f=4/N$ and $\norm{b_e}=\sqrt2$, $\abs{\epsilon_{ef}}\le2/N+2\cdot2\rho/s$.
+\end{enumerate}
+
+\emph{Step 2: the sums $S_1$, $S_2$, $S_3$.} Put $\delta_e=\frac s2P_{ee}-1=\frac12\epsilon_{ee}$. By (F1), $\sum_e\delta_e=\frac s2N-\abs E=0$. By (F4), $\sum_e\delta_e^2\le\abs Em_*^2/4=sNm_*^2/8$. Hence
+\[
+ S_1=\frac4{s^2}\sum_e(1+\delta_e)^2=\frac{2N}s+\frac4{s^2}\sum_e\delta_e^2,\qquad 0\le S_1-\frac{2N}s\le\frac{Nm_*^2}{2s}.
+\]
+With $p=\frac2s(\ind_E+\delta)$, (F2) gives $S_2=p^\T Pp=\frac4{s^2}\bigl(\abs E+2\ind_E^\T\delta+\delta^\T P\delta\bigr)=\frac{2N}s+\frac4{s^2}\delta^\T P\delta$. Since $0\le\delta^\T P\delta\le\norm\delta^2$, we get $0\le S_2-\frac{2N}s\le\frac{Nm_*^2}{2s}$.
+
+For $S_3$, expand $s^3S_3=\sum_{e,f}(\abs{e\cap f}+\epsilon_{ef})^3$. Two distinct edges share at most one vertex, and there are $Ns(s-1)$ ordered pairs of distinct edges sharing a vertex. Hence
+\[
+ \sum_{e,f}\abs{e\cap f}^3=Ns^2+3Ns,\qquad\sum_{e,f}\abs{e\cap f}^2\le Ns^2+Ns.
+\]
+By (F3) and (F4),
+\[
+ \sum_{e,f}\abs{e\cap f}^2\abs{\epsilon_{ef}}\le m_*(Ns^2+Ns),\qquad \sum_{e,f}\abs{e\cap f}\epsilon_{ef}^2\le2sN,\qquad \sum_{e,f}\abs{\epsilon_{ef}}^3\le m_*sN .
+\]
+Therefore $\abs{s^3S_3-Ns^2}\le3Ns+3m_*(Ns^2+Ns)+6sN+m_*sN$. As $s\ge4$,
+\[
+ \Bigl|S_3-\frac Ns\Bigr|\le\frac{9N}{s^2}+\frac{4Nm_*}s .
+\]
+
+\emph{Step 3: the exponent.} Replacing $S_1,S_2,S_3$ by $\frac{2N}s,\frac{2N}s,\frac Ns$ gives $\frac{(1-6\Lambda)N}{4\Lambda s}-\frac{(1-4\Lambda)N}{3\Lambda s}=-\frac{(1+2\Lambda)N}{12\Lambda s}$. As $0<\Lambda\le\frac14$, we have $\abs{1-6\Lambda}\le1$ and $0\le1-4\Lambda\le1$. So Step~2 gives
+\[
+ \Xi=-\frac{(1+2\Lambda)N}{12\Lambda s}+e_\Xi,\qquad \abs{e_\Xi}\le\frac{Nm_*^2}{8\Lambda s}+\frac{3N}{4\Lambda s^2}+\frac{Nm_*}{3\Lambda s}.
+\]
+
+\emph{Step 4: the determinant.} The eigenvalues of $Q/s$ are $2$ and $1+\mu_i/s$, $i\ge2$, with $\abs{\mu_i/s}\le\frac12$. Moreover $\sum_{i\ge2}\mu_i=\tr A-s=-s$ and $\sum_{i\ge2}\mu_i^2=\tr A^2-s^2=sN-s^2$. Using $\abs{\log(1+x)-x+\frac{x^2}2}\le\frac23\abs x^3$ for $\abs x\le\frac12$,
+\[
+ \log\det(Q/s)=\log2-\frac12-\frac N{2s}+E_4,\qquad \abs{E_4}\le\frac{2\rho}{3s^3}\sum_{i\ge2}\mu_i^2\le\frac{2\rho N}{3s^2}.
+\]
+
+\emph{Step 5: the normalisation.} By Stirling's formula with the bounds of Section~\ref{ss:classical}, and $\frac1d+\frac1{s-d}=\frac1{\Lambda s}$,
+\[
+ \log\binom sd=s\,h(\lambda)-\frac12\log(2\pi\Lambda s)+\frac1{12s}\Bigl(1-\frac1\Lambda\Bigr)+e_6,\qquad\abs{e_6}\le\frac1{120\min\{d,s-d\}^3}.
+\]
+By \eqref{eq:Bentropy} and $\log c=\frac12\log2+\frac14$,
+\[
+ \log B(s,d)=\frac12\log2+\frac14+\frac{sN}2h(\lambda)-\frac N2\log(2\pi\Lambda s)+\frac N{12s}\Bigl(1-\frac1\Lambda\Bigr)+Ne_6 .
+\]
+
+\emph{Step 6: assembly.} Since $\log\det Q=N\log s+\log\det(Q/s)$, Steps~3 and~4 give
+\[
+ \log M_d(H)=\frac12\log2+\frac14+\frac{sN}2h(\lambda)-\frac N2\log(2\pi\Lambda s)+\frac N{4s}-\frac{(1+2\Lambda)N}{12\Lambda s}+e_\Xi-\frac{E_4}2 .
+\]
+Moreover $\frac N{4s}-\frac{(1+2\Lambda)N}{12\Lambda s}=\frac N{12s}\bigl(1-\frac1\Lambda\bigr)$. So $\log M_d(H)-\log B(s,d)=e_\Xi-\frac12E_4-Ne_6$.
+\end{proof}
+
+\begin{remark}\label{rem:typical}
+The term of order $N/(\Lambda s)$ in $\Xi$ and the term of order $N/s$ in $-\frac12\log\det Q$ add up exactly to the term $\frac N{12s}(1-\frac1\Lambda)$ of Stirling's formula. This is why $B(s,d)$, with the constant $c=\sqrt2\e^{1/4}$, is the right normalisation. The constant comes from the eigenvalue $2s$ of $Q$, through the factor $2^{-1/2}$ of $(\det Q)^{-1/2}$ against the factor $2$ of Theorem~\ref{thm:box}, and from the term $-\frac12$ of Step~4.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+Under the standing assumptions, $m_*\le4.1\,\omega N^{-1/4}$, $N/(\Lambda s)\le2\omega$, $N/s\le\omega/2$ and $\min\{d,s-d\}\ge N/\omega$. So the bound of Lemma~\ref{lem:box-compare} is at most
+\[
+ 4.21\,\omega^3N^{-1/2}+\frac{0.75\,\omega^2}N+2.74\,\omega^2N^{-1/4}+0.17\,\omega^2N^{-1/4}+\frac{\omega^3}{120N^2}\le3\,\omega^2N^{-1/4}
+\]
+for $N$ large. By Theorem~\ref{thm:box}, $Z_d(H)=M_d(H)(1+x)$ with $\abs x=\abs{\mathcal E}\e^{-\Xi}\le\frac12N^{-1/5}\e^{1.7\omega}\le\frac14N^{-1/6}$. As $\abs{\log(1+x)}\le1.2\abs x$ for $\abs x\le\frac14$,
+\[
+ \abs{\log X(H,d)}\le0.3\,N^{-1/6}+3\,\omega^2N^{-1/4}\le2N^{-1/6}=\eps_N .
+\]
+\qed

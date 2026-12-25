@@ -1,0 +1,5 @@
+Prescribing the marginals of a random Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The Lean files of this folder were written for this project, on top of Mathlib. No code from another formalization is
+included.

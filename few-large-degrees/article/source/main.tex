@@ -1,0 +1,41 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+% The title is defined here only; the line breaks are dropped in the PDF metadata.
+\newcommand{\papertitle}{Factorizations of the complete graph\texorpdfstring{\\}{} into many small and a few large regular factors}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+
+\begin{document}
+
+% amsart sets the title in capitals only if it receives the text itself, not the macro.
+\begingroup\edef\x{\endgroup\noexpand\title[Many small and a few large factors]{\unexpanded\expandafter{\papertitle}}}\x
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05C70; Secondary 05A16, 05C80}
+\keywords{graph factorization, regular factor, random regular graph, asymptotic enumeration, entropy method, spectral gap}
+
+\begin{abstract}
+\input{sections/00-abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-imported}
+\input{sections/03-spectral}
+\input{sections/04-typical}
+\input{sections/05-random-hosts}
+\input{sections/06-chains}
+\input{sections/07-proof-a}
+\input{sections/08-proof-b}
+\input{sections/09-open}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

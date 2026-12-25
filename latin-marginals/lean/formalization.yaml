@@ -1,0 +1,65 @@
+version: "v0.4"
+
+project:
+  name: "Prescribing the marginals of a random Latin square"
+  description: >-
+    For every c > 0 there is k > 0 such that, for n large, every n x n x n array with line sums one and with entries
+    between c/n and k/log n is exactly the array of probabilities P(L(i,j) = k) of a random Latin square L (Theorem 1.1).
+    The same for the probabilities that an edge of K_N, N even, has a given colour in a random one-factorization (Theorem
+    1.4). An elementary version with an explicit constant for Latin squares of even order and for one-factorizations of K_N,
+    N divisible by 4, near the constant array (Theorem 1.8). No hypothesis is assumed. The formal statements use Mathlib
+    only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05B15", "05C70", "60C05"]
+
+sources:
+  - title: "Prescribing the marginals of a random Latin square"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25642089"
+    type: "original-proof"
+    relationship: "other"
+    location: "latin-marginals/article/latin-marginals.pdf in this repository"
+    note: >-
+      Theorems 1.1, 1.4 and 1.8 are formalized. The formal proof of Theorem 1.1 has the steps of Section 3 of the article,
+      but follows one linear form at a time instead of a random process. The formal proof of Theorem 1.4 is not that of the
+      article; it is outlined in PROOF_ONE_FACTORIZATIONS.md.
+
+status:
+  scope: >-
+    Formalized: Theorem 1.1 (latin_marginals_interior), its two consequences for the upper bounds n^(-b) and C/n,
+    Theorem 1.4 (factorization_marginals_interior), and Theorem 1.8 with the larger bounds of the end of Section 5. Not
+    formalized: Theorem 1.2 (entropy, concentration), Theorems 1.5 to 1.7 (Hamilton decompositions, small entries,
+    counterexamples), the corollaries, the written proof of Theorem 1.4. No explicit value of the constants of Theorems 1.1
+    and 1.4. The ten sorry of Challenge.lean are the statements to be proved; their proofs are reached through
+    Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The results, the proofs, the article and the Lean formalization were produced with this model.
+  notes: >-
+    This work relies heavily on an AI system. The author directed the work.
+
+fidelity:
+  divergences: >-
+    No difference known between Challenge.lean and Theorems 1.1, 1.4 and 1.8 of the article. The proof of Theorem 1.1
+    differs in places, listed in README.md. The proof of Theorem 1.4 is a different one.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements and their definitions were audited by a separate AI agent. The work has not been reviewed by an
+    independent human expert.

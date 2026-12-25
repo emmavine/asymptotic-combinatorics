@@ -1,0 +1,114 @@
+\section{Latin squares: entropy}\label{sec:entropy}
+
+We prove Theorem~\ref{thm:entropy} and Corollary~\ref{cor:count}. This section has not been verified formally. For a nonnegative matrix or array $X$ we write $\Ent(X)=-\sum X\log X$, with $0\log0=0$.
+
+\subsection{Random permutations with large entropy}
+
+\begin{lemma}\label{lem:perm}
+Let $X$ be a doubly stochastic $n\times n$ matrix. There is a random permutation $\tau$ with $\Prob(\tau(x)=u)=X(x,u)$ for all $x,u$ and $\Ent(\tau)\ge\Ent(X)-n$.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the support of $X$, and let $\mathcal S$ be the set of the permutations contained in $E$. For a probability distribution $\pi$ on $\mathcal S$ and $\ell\in\R^E$ let
+\[
+F(\pi,\ell)=\Ent(\pi)+\sum_{\tau\in\mathcal S}\pi(\tau)\sum_x\ell(x,\tau(x))-\sum_EX\ell .
+\]
+This function is concave and continuous in $\pi$, which varies in a compact convex set, and affine in $\ell$. By Sion's minimax theorem~\cite{Sion58}, $\max_\pi\inf_\ell F=\inf_\ell\max_\pi F$. On the left, the infimum is $-\infty$ unless $\pi$ has the marginals $X$, and such $\pi$ exist by Birkhoff's theorem. So the left side is the maximal entropy that we are looking for. On the right,
+$\max_\pi F(\pi,\ell)=\log\per(y)-\sum_EX\log y$, where $y=\mathrm e^\ell$ on $E$ and $y=0$ elsewhere.
+
+It remains to show that $\log\per(y)-\sum_EX\log y\ge\Ent(X)-n$ for every matrix $y$ which is positive exactly on $E$. Every element of $E$ lies in a permutation contained in $E$, by Birkhoff's theorem for $X$. So by a theorem of Sinkhorn and Knopp~\cite{SK67} there are positive numbers $\alpha_x,\beta_u$ such that $B=(\alpha_xy(x,u)\beta_u)$ is doubly stochastic. Replacing $y$ by $B$ does not change the left side,
+since the line sums of $X$ are $1$. Now $\per(B)\ge\frac{n!}{n^n}\ge\mathrm e^{-n}$ by van der Waerden's inequality, proved by Egorychev~\cite{Ego81} and Falikman~\cite{Fal81}, and $-\sum X\log B\ge-\sum X\log X$ by the nonnegativity of the relative entropy in each row.
+\end{proof}
+
+\subsection{The lower bound}
+In the construction of Section~\ref{sec:latin} we only used the marginals of the permutations $\tau_k$. So we may choose each $\tau_k$, conditionally on the past, as in Lemma~\ref{lem:perm}.
+
+\begin{proposition}\label{prop:entropy}
+In Proposition~\ref{prop:latin} the random Latin square $L$ can be chosen such that moreover
+\[
+\Ent(L)\ge-\sum p\log Y-\bigl(2+\eta_1\bigr)n^2,\qquad\eta_1=2\eps\log\frac{\mathrm e}{a\eps} .
+\]
+\end{proposition}
+
+\begin{proof}
+Conditioning does not increase the entropy, so it is enough to bound $\Ent(L)$ for a fixed order of the symbols, and then to take the average over the order; $p$ is the average of the corresponding arrays $(p_k)$. By the chain rule and Lemma~\ref{lem:perm}, $\Ent(L)\ge\sum_k\E\Ent(X_k)-n^2$. We write $Y_k=Y(\cdot,\cdot,k)$ and claim that
+\begin{equation}\label{eq:entclaim}
+\sum_k\E\Ent(X_k)\ge-\sum_k\sum_{x,u}p_k\log Y_k-(1+\eta_1)n^2 .
+\end{equation}
+
+\emph{Early symbols, $k<m$.} Without a bad state up to time $k$, on the free cells $X_k\le(1+\frac\varphi a)\frac{Y_k}{A_k}$, so
+\[
+\Ent(X_k)\ge-\sum X_k\log Y_k+\sum X_k\log A_k-\frac\varphi an .
+\]
+After a bad state we use $\Ent(X_k)\ge0\ge-\sum X_k\log Y_k-n\log\frac na$. Since $\log A_k\le0$ and $\E X_k=p_k\le(1+\frac\eps{10})Y_k$, we get
+\[
+\sum_{k<m}\E\Ent(X_k)\ge-\sum_{k<m}\sum p_k\log Y_k+\Bigl(1+\frac\eps{10}\Bigr)\sum_{x,u}\sum_{k<m}Y_k\log A_k-\frac\varphi an^2-5\log\frac na .
+\]
+For a given cell the intervals $[A_{k+1},A_k]$ are disjoint, contained in $[0,1]$, and have lengths $Y_k$. As $\log$ is increasing, $\sum_{k<m}Y_k\log A_k\ge\int_0^1\log t\,dt=-1$. So the second sum is at least $-(1+\frac\eps{10})n^2$.
+
+\emph{Last symbols, $k\ge m$.} By \eqref{eq:uniform}, $\Ent(X_k)=n\log(n-k)$, and $\sum_{k\ge m}\Ent(X_k)=n\log q!\ge nq\log\frac q{\mathrm e}$. On the other hand $-\sum p_k\log Y_k\le n\log\frac na$ for each $k$. Hence
+\[
+\sum_{k\ge m}\E\Ent(X_k)\ge-\sum_{k\ge m}\sum p_k\log Y_k-nq\log\frac{\mathrm en}{aq},\qquad nq\log\frac{\mathrm en}{aq}\le\Bigl(\eps+\frac1n\Bigr)n^2\log\frac{\mathrm e}{a\eps} .
+\]
+Adding up, and using $\frac\eps{10}+\frac\varphi a\le\frac\eps5$, we obtain \eqref{eq:entclaim} for $n$ large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}, \textup{(i)} and \textup{(ii)}]
+We may suppose $c\le1$. Let $a=\frac c2$, let $\eps\le\frac a{100}$ be small, to be chosen depending on $c$ and $\eta$, and let $\delta=\frac{4\eps}a\le\frac12$. As in the proof of Theorem~\ref{thm:latin}, $w$ is the mean of a limit $\nu$ of mixtures of the distributions $\pi_Y$ of Proposition~\ref{prop:entropy}, with $\abs{Y-w}\le\delta w$. For a distribution $\pi$ on the Latin squares let
+\[
+\mathcal D(\pi)=\sum_L\pi(L)\log\pi(L)-\sum_L\pi(L)\sum_{i,j}\log w_{i,j,L(i,j)} .
+\]
+This is a convex and continuous function of $\pi$. If $\pi$ has marginals $p$, then $\mathcal D(\pi)=-\Ent(\pi)-\sum p\log w$. For $\pi=\pi_Y$ the proposition gives
+\[
+\mathcal D(\pi_Y)\le\sum p\log\frac Yw+(2+\eta_1)n^2\le(\delta+2+\eta_1)n^2 .
+\]
+So $\mathcal D(\nu)\le(2+\delta+\eta_1)n^2$. As $\nu$ has marginals $w$, this says that $\Ent(\nu)\ge\Ent(w)-(2+\delta+\eta_1)n^2$. We choose $\eps$ such that $\delta+\eta_1\le\eta$.
+\end{proof}
+
+\subsection{The upper bound and the concentration}
+
+\begin{lemma}\label{lem:upper}
+Let $L$ be a random Latin square with array of probabilities $p$, and let $r$ be a nonnegative array which is positive where $p$ is positive and satisfies $\sum_ur(x,u,c)\le1$ for every row $x$ and symbol $c$. Then
+\[
+\Ent(L)\le-\sum p\log r+\sum p\,g(r),\qquad g(z)=\int_0^1\!\!\int_0^1\log(z+st)\,ds\,dt .
+\]
+For $0\le z\le1$ we have $g(z)\le-2+4\sqrt z$ and $g(z)\le1$.
+\end{lemma}
+
+\begin{proof}
+This is Radhakrishnan's entropy proof of Br\`egman's theorem~\cite{Rad97}, in the form used by Linial and Luria~\cite{LL13}; for $r=p$ the result is in substance \cite[(7.3)--(7.3a)]{TG26}. Let $\sigma_c(x)$ be the column of the symbol $c$ in row $x$. Give the symbols and the rows independent uniform labels $t_c,s_x\in[0,1]$, independent of $L$, and reveal the values $\sigma_c(x)$ in decreasing order of $t_c$, and for given $c$ in decreasing order of $s_x$. When $\sigma_c(x)$ is revealed, let $\mathcal A$ be the set of the columns $u$ such that no symbol already
+treated is in the cell $(x,u)$ and $c$ is not yet known to be in the column $u$. Then $\sigma_c(x)\in\mathcal A$, and $\mathcal A$ is determined by the past. By the nonnegativity of the relative entropy, the conditional entropy of $\sigma_c(x)$ given the past and the labels is at most the mean of $-\log r(x,\sigma_c(x),c)+\log\sum_{u\in\mathcal A}r(x,u,c)$. Now fix $L$ and the labels $t=t_c$ and $s=s_x$. A column $u\ne\sigma_c(x)$ is in $\mathcal A$ if and only if the symbol $L(x,u)$ has a label smaller than $t$ and the row which contains $c$ in the column $u$ has a label smaller than
+$s$. This has probability $st$. By Jensen's inequality the mean of the last logarithm is at most $\log(r(x,\sigma_c(x),c)+st)$. Integrate over $s$ and $t$, and sum over $x$ and $c$.
+
+Finally $\int\!\!\int\log(st)=-2$ and $\log(1+\frac z{st})\le\sqrt{\frac z{st}}$, whose integral is $4\sqrt z$; and $z+st\le2$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:entropy}]
+Let $\omega_n=\frac\kappa{\log n}$. The lemma with $r=p=w$ gives $\Ent(L)\le\Ent(w)-(2-4\sqrt{\omega_n})n^2$, which proves the last statement of the theorem.
+
+For (iii) we may suppose $\eta\le1$. Let $\nu$ be a distribution with marginals $w$ and $\Ent(\nu)\ge\Ent(w)-(2+\eta')n^2$, where $\eta'=\frac{\eta^3}3$; we apply (ii) with $\eta'$ in place of $\eta$. For each Latin square for which the property in (iii) fails, choose sets $I,J,K$ and a sign for which it fails. This divides the Latin squares into at most $2\cdot8^n+1$ classes: one for each choice of $(I,J,K)$ and of the sign, and the class of the squares with the property.
+Let $\alpha_i>0$ be the probability of the class $i$ under $\nu$, $\nu_i$ the conditional distribution and $p_i$ its array of probabilities. Then $\sum_i\alpha_ip_i=w$ and
+\begin{equation}\label{eq:classes}
+\Ent(\nu)\le\log(2\cdot8^n+1)+\sum_i\alpha_i\Ent(\nu_i).
+\end{equation}
+Let $\varkappa_i=\sum p_i\log\frac{p_i}w=\sum(p_i\log\frac{p_i}w-p_i+w)$. The terms of the second sum are nonnegative. Let $P_i$ be the sum of the entries of $p_i$ which are larger than $\sqrt{\omega_n}$. For these entries $\log\frac{p_i}w\ge\frac12\log\frac1{\omega_n}$, so $\varkappa_i\ge P_i(\frac12\log\frac1{\omega_n}-1)\ge6P_i$ for $n$ large. Lemma~\ref{lem:upper} with $r=p=p_i$ gives
+\[
+\Ent(\nu_i)\le-\sum p_i\log p_i-2n^2+4\omega_n^{1/4}n^2+3P_i\le-\sum p_i\log w-\frac{\varkappa_i}2-(2-4\omega_n^{1/4})n^2 .
+\]
+Insert this into \eqref{eq:classes}. Since $\sum\alpha_ip_i=w$, comparison with the lower bound for $\Ent(\nu)$ yields
+\[
+\sum_i\alpha_i\varkappa_i\le2\bigl(\eta'+4\omega_n^{1/4}+\tfrac3n\bigr)n^2 .
+\]
+In a class where the property fails, $p_i$ and $w$ differ by more than $\eta n^2$ on a set $I\times J\times K$, and Pinsker's inequality, for the probability measures $p_i/n^2$ and $w/n^2$, gives $\varkappa_i\ge2\eta^2n^2$. So these classes have total probability at most $(\eta'+4\omega_n^{1/4}+\frac3n)/\eta^2\le\eta$ for $n$ large.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:count}]
+(a) Let $\mathcal Z$ be the sum, and let $w(L)$ be its term for $L$. For every distribution $\nu$ on the Latin squares $\log\mathcal Z\ge\Ent(\nu)+\sum_L\nu(L)\log w(L)$, by Jensen's inequality, with equality for $\nu(L)=w(L)/\mathcal Z$. The distribution of Theorem~\ref{thm:entropy} gives the lower bound $\Ent(w)-(2+\eta)n^2+\sum w\log w=-(2+\eta)n^2$. For the distribution which gives equality, Lemma~\ref{lem:upper} with $r=w$ gives the upper bound $\sum p\,g(w)\le-(2-4\sqrt{\omega_n})n^2$.
+
+(b) Let $\nu$ be as in Theorem~\ref{thm:entropy}, for a small $\eta''\le\eta$ in place of $\eta$. Let $\nu_1$, $\nu_2$ be the conditional distributions given that (iii) holds, respectively fails, $p_1,p_2$ their arrays of probabilities, and $\alpha\le\eta''$ the probability of failure. Then $\Ent(\nu)\le\log2+(1-\alpha)\Ent(\nu_1)+\alpha\Ent(\nu_2)$, and $\Ent(\nu_2)\le-\sum p_2\log w-(2-4\sqrt{\omega_n})n^2$ by Lemma~\ref{lem:upper} with $r=w$. As $w=(1-\alpha)p_1+\alpha p_2$, it follows that
+$\Ent(\nu_1)\ge-\sum p_1\log w-(2+3\eta'')n^2$ for $n$ large. Finally $\sum p_1=\sum w$ and $\abs{\log(nw)}\le C'$, with $C'=\log\frac{\max(C,1)}{\min(c,1)}$, so
+\[
+-\sum p_1\log w=\Ent(w)-\sum(p_1-w)\log(nw)\ge\Ent(w)-C'\sum\abs{p_1-w}\ge\Ent(w)-4\eta''C'n^2 ,
+\]
+because $p_1-w=\frac{\alpha}{1-\alpha}(w-p_2)$. Take $\eta''$ with $(3+4C')\eta''\le\eta$. A distribution of entropy $h$ has at least $\mathrm e^h$ values.
+\end{proof}

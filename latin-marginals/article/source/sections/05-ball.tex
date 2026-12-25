@@ -1,0 +1,56 @@
+\section{The elementary version near the constant array}\label{sec:ball}
+
+We prove Theorem~\ref{thm:ball}. In the setting of Lemma~\ref{lem:approx}, regard $\lambda\in\R^E$ as the linear form $\lambda(x)=\sum_e\lambda_ex_e$, let $Z^\perp$ be the set of the $g\in\R^E$ with $g(x)=0$ on $Z$, and put $\norm\lambda_*=\min_{g\in Z^\perp}\sum_e\abs{\lambda_e-g_e}$.
+
+\begin{lemma}[Duality]\label{lem:dual}
+If $\max_{\obj}\lambda\ge\lambda(u)+\varrho\,\norm\lambda_*$ for every $\lambda\in\R^E$, then $u+F\in\conv\obj$ for every $F\in Z$ with $\max_e\abs{F_e}\le\varrho$.
+\end{lemma}
+
+\begin{proof}
+Otherwise some $\lambda$ strictly separates $u+F$ from $\conv\obj$, so that $\lambda(u)+\lambda(F)>\lambda(u)+\varrho\norm\lambda_*$. But $\lambda(F)=(\lambda-g)(F)\le\varrho\sum_e\abs{\lambda_e-g_e}$ for $g\in Z^\perp$, hence $\lambda(F)\le\varrho\norm\lambda_*$.
+\end{proof}
+
+\subsection{Random names and independent switches}
+Let $G$ be a group acting transitively on $E$. Suppose that the objects are subsets of $E$ of the same size, permuted by $G$, and let $u$ be the constant vector $\abs L/\abs E$. Suppose that an object $L$ contains disjoint subsets
+$T_1,\dots,T_q$, and that replacing $T_i$ by another set $T_i'$, for any set of indices $i$, always gives an object. Let $\sigma\in G$ be uniformly random. Then for every $\lambda\in\R^E$
+\begin{equation}\label{eq:gain}
+\max_{\obj}\lambda\ \ge\ \lambda(u)+\frac12\sum_{i=1}^q\E\bigl|\lambda(\sigma T_i)-\lambda(\sigma T_i')\bigr| .
+\end{equation}
+Indeed, for each of the $2^q$ fixed choices the image under $\sigma$ of the corresponding object has mean $u$, because $G$ is transitive. For each $\sigma$, the best choice exceeds the average over all choices by $\frac12\sum_i\abs{\lambda(\sigma T_i)-\lambda(\sigma T'_i)}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ball}\textup{(a)}]
+Here $E=[n]^3$, $G$ is the product of the symmetric groups of the rows, columns and symbols, $u=\frac1n$, and $Z$ is the space of arrays with all line sums zero. A function of only two of the three indices belongs to $Z^\perp$. Take a Latin square of order $n/2$ and replace each cell by a $2\times2$ Latin square, using two new symbols for each old one. We obtain a Latin square which is the union of $q=n^2/4$ disjoint $2\times2$ subsquares, in which
+the two symbols can be exchanged independently. After the renaming $\sigma$, the difference in \eqref{eq:gain} is, up to sign,
+\[
+D(i,i';j,j';k,k')=\sum_{\epsilon\in\{0,1\}^3}(-1)^{\abs\epsilon}\lambda(\text{vertex $\epsilon$ of the cube }\{i,i'\}\times\{j,j'\}\times\{k,k'\}),
+\]
+where the vertex $0$ is $(i,j,k)$ and the six indices are uniformly distributed subject to $i\ne i'$, $j\ne j'$, $k\ne k'$. For fixed $i',j',k'$, seven of the eight terms depend on at most two of the variables $i,j,k$. So $\sum_{i,j,k}\abs D\ge\norm\lambda_*$. The terms with $i=i'$, $j=j'$ or $k=k'$ vanish, so
+$\E\abs D\ge\norm\lambda_*/(n-1)^3$. By \eqref{eq:gain}
+\[
+\max_\obj\lambda-\lambda(u)\ge\frac q2\cdot\frac{\norm\lambda_*}{(n-1)^3}=\frac{n^2}{8(n-1)^3}\norm\lambda_*\ge\frac1{8n}\norm\lambda_* ,
+\]
+and Lemma~\ref{lem:dual} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ball}\textup{(b)}]
+Here $E=E(K_N)\times\col$, $G$ is the product of the symmetric groups of the vertices and of the colours, and $u=\frac1{N-1}$. Functions of the form $(ab,\gamma)\mapsto\phi(a,\gamma)+\phi(b,\gamma)+\psi(ab)$ belong to
+$Z^\perp$. Take a one-factorization of $K_{N/2}$ and replace each vertex by two twins. An edge $ab$ of colour $\gamma$ becomes a $4$-cycle, which we cut into two matchings of colours $(\gamma,0)$ and $(\gamma,1)$; the pairs of twins form the last colour. This one-factorization of $K_N$ has
+$q=\binom{N/2}2=\frac{N(N-2)}8$ edge-disjoint $4$-cycles coloured alternately with two colours, which can be exchanged independently.
+
+After the renaming, such a cycle is $abxy$, with $ab,xy$ of colour $\gamma$ and $bx,ya$ of colour $\gamma'$, and $(a,b,x,y;\gamma,\gamma')$ is uniformly distributed subject to $a,b,x,y$ distinct and $\gamma\ne\gamma'$. The difference is, up to sign, $D=D_\gamma-D_{\gamma'}$ with
+$D_\gamma=\lambda(ab,\gamma)+\lambda(xy,\gamma)-\lambda(bx,\gamma)-\lambda(ya,\gamma)$. Fix $a,b,\gamma$, and average over $x,y$. Put $S(v)=\sum_{f\ni v}\lambda(f,\gamma)$ and $S=\sum_f\lambda(f,\gamma)$. The average of $D_\gamma$ is
+\[
+h(ab,\gamma)=\lambda(ab,\gamma)+\frac{S-S(a)-S(b)+\lambda(ab,\gamma)}{\binom{N-2}2}-\frac{S(a)+S(b)-2\lambda(ab,\gamma)}{N-2} .
+\]
+The total coefficient of $\lambda(ab,\gamma)$ is $\frac{N-1}{N-3}$, and the rest belongs to $Z^\perp$. Averaging also over $\gamma'\ne\gamma$ we get $\E[D\mid ab,\gamma]=\frac{N-1}{N-2}h(ab,\gamma)-\psi(ab)$ for some function $\psi$. Sum the absolute values over the $\frac12N(N-1)^2$ pairs $(ab,\gamma)$ to obtain
+\[
+\tfrac12N(N-1)^2\,\E\abs D\ge\frac{(N-1)^2}{(N-2)(N-3)}\norm\lambda_* .
+\]
+By \eqref{eq:gain} the gain is at least $\frac q2\E\abs D\ge\frac1{8(N-3)}\norm\lambda_*\ge\frac1{8(N-1)}\norm\lambda_*$.
+\end{proof}
+
+The proofs give the slightly larger bounds
+\begin{equation}\label{eq:radii}
+\frac{n^2}{8(n-1)^3}\qquad\text{and}\qquad\frac1{8(N-3)}
+\end{equation}
+for the deviations.

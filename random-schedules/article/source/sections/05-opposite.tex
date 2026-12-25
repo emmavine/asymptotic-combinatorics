@@ -1,0 +1,131 @@
+\section{Opposite edges}\label{sec:opposite}
+
+\subsection{Four-cycles as pairs of edges}
+Regard $M_i$ as an involution of the vertices. For an edge $e=xy\notin M_i$ let
+\[
+ \opp_i(e)=M_i(x)M_i(y).
+\]
+This is an involution without fixed points on the edges of $K_N\setminus M_i$, and $e$ and $\opp_i(e)$ are disjoint. If $M$ is a perfect matching disjoint from $M_i$, the four-cycles of $M\cup M_i$ correspond to the pairs $\{e,\opp_i(e)\}\subset M$: the vertices of the pair are joined by two edges of $M_i$. For $i\le t$ put
+\[
+ R_i(t)=\#\bigl\{\{e,\opp_i(e)\}\subset G_t\bigr\},\qquad V_i(t)=\#\bigl\{\{e,\opp_i(e)\}\subset F_t\setminus M_i\bigr\}.
+\]
+There are $n(n-1)$ pairs $\{e,\opp_i(e)\}$ in all, and $F_t\setminus M_i$ has $(t-1)n$ edges, so by inclusion and exclusion
+\begin{equation}\label{eq:RV}
+ R_i(t)=n(n-1)-(t-1)n+V_i(t)=n(n-t)+V_i(t).
+\end{equation}
+
+For a set $A\subset\{1,\dots,\tau\}$ of colours let $A_t=A\cap\{1,\dots,t\}$, $a_t=|A_t|$, and $R_A(t)=\sum_{i\in A_t}R_i(t)$, $V_A(t)=\sum_{i\in A_t}V_i(t)$. The number of four-cycles which the round $t+1$ forms with the rounds of $A_t$, and its conditional mean, are
+\[
+ Y_A(t+1)=\sum_{i\in A_t}X_{i,t+1},\qquad B_A(t)=\E[Y_A(t+1)|\past_t].
+\]
+A pair $p=\{xy,zw\}$ with $xz,yw\in M_i$ satisfies $e_F(p)=2+\ind_F(xw)+\ind_F(yz)$. By Lemma~\ref{lem:second}(a), for every history,
+\begin{equation}\label{eq:Bcrude}
+ B_A(t)=\frac{R_A(t)}{j^2}+O\Bigl(\frac{a_t(t+1)}{N^2}\Bigr).
+\end{equation}
+Indeed the correction $k(k-1)-e_F(p)=-\ind_F(xw)-\ind_F(yz)$ is nonzero for at most $tN$ pairs $p$ for each $i$. We expand in the centred indicators of Lemma~\ref{lem:centred}:
+\begin{equation}\label{eq:LQ}
+ Y_A(t+1)=\frac{R_A(t)}{j^2}+L_A+Q_A,\qquad
+ L_A=\frac1j\sum_{e\in G_t}\bigl(a_t-c_A(e)\bigr)\cz_e,\qquad
+ Q_A=\sum_{i\in A_t}\ \sum_{p=\{e,\opp_i(e)\}\subset G_t}\cz_e\cz_{\opp_i(e)},
+\end{equation}
+where, for $e\in G_t$,
+\[
+ c_A(e)=\#\{i\in A_t:\opp_i(e)\in F_t\}.
+\]
+
+\begin{lemma}\label{lem:varall}
+For every history, $\Var(Y_A(t+1)|\past_t)\le CN$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:linear}, $\Var(L_A|\past_t)\le CN^{-2}\cdot N^{-1}\cdot N^2a_t^2\le CN$. We bound $\E[Q_A^2|\past_t]$, a sum over two elements $(i,p)$ and $(i',p')$, by Lemma~\ref{lem:centred} with $\omega(s)=1$ for $s\ge1$. There are at most $N^3$ elements $(i,p)$.
+\begin{itemize}
+\item $p=p'$. A pair $p$ belongs to at most two colours. The contribution is $O(N^3\cdot N^{-2})$.
+\item $p$ and $p'$ have exactly one common edge. There are $O(N^4)$ choices (the edge, $i$ and $i'$), and three distinct edges: $O(N^4\cdot N^{-3})$.
+\item $p$ and $p'$ have no common vertex: $O(N^6\cdot N^{-5})$.
+\item $p$ and $p'$ have no common edge and exactly one common vertex. Given $(i,p)$ there are $O(N)$ choices for $i'$ and $O(N)$ for the edge of $p'$ at the common vertex; the other edge of $p'$ is then determined. Two of the four edges are isolated: $O(N^5\cdot N^{-5})$.
+\item $p$ and $p'$ have no common edge and at least two common vertices $v_1,v_2$. In the graph formed by $p'$ and the two edges of $M_{i'}$ which join its edges, a four-cycle, $v_1$ and $v_2$ are joined by an edge of $p'$, or by an edge of $M_{i'}$, or are opposite. In the second case $i'$ is determined and one vertex is free. In the first and third cases $i'$ is free, and then $p'$ is determined. So there are $O(N)$ choices for $(i',p')$: $O(N^4\cdot N^{-4})$.\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Pairs of new edges closed by old ones}
+We need a second statistic of the new round $M=M_{t+1}$. Let $V^*=V^*(t+1)$ be the number of four-cycles with two opposite edges in $M$ and the two others in $F=F_t$ (of any colours). This is also $V_{t+1}(t+1)$. Such a cycle is given by four vertices $(x,y,a,b)$ with $xy,ab\in F$ and $xa,yb\in M$, and by four such quadruples. Let
+\[
+ \Omega=\#\{(x,y,a,b):\ xy,ab\in F,\ xa,yb\in G_t\}.
+\]
+If $\A$ denotes the adjacency matrix of $F$, inclusion and exclusion on the conditions $xa\in G_t$ and $yb\in G_t$ gives
+\begin{equation}\label{eq:W}
+ \Omega=t^2N^2-2t^2(t+1)N+\tr\A^4+2\tr\A^3+tN .
+\end{equation}
+Here $t^2(t+1)N$ counts the quadruples with $a=x$ or $xa\in F$, and $\tr(\A(\A+I)\A(\A+I))$ those which violate both conditions.
+
+\begin{lemma}\label{lem:Vstar}
+Suppose that $\Reg(t)$ holds. Then $\Var(V^*|\past_t)\le CN^{2.6}$ and
+\[
+ \E[V^*|\past_t]=\frac{\Omega}{4j^2}\Bigl(1+\frac{2q}j\Bigr)-\frac{\Omega'}{2j^3}+O(N^{0.6}),\qquad \Omega'=\sum_{(x,b):\,xb\in F}\bigl(t-1-\codeg_t(x,b)\bigr)^2 .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Mean.} For $S=\{xa,yb\}$ we have $e_F(S)=2+\ind_F(xb)+\ind_F(ya)$. Apply Lemma~\ref{lem:second}(b) with $k=2$ to the $\Omega/4$ cycles, and note that $\Omega=O(N^4)$. By symmetry the sums of $\ind_F(xb)$ and of $\ind_F(ya)$ over the quadruples are equal. The first is the number of quadruples with $xy,ab,xb\in F$ and $xa,yb\in G_t$: for given $x,b$ the vertex $y$ runs over $N_F(x)\setminus(N_F(b)\cup\{b\})$ and $a$ over $N_F(b)\setminus(N_F(x)\cup\{x\})$. So it is $\Omega'$.
+
+\emph{Variance.} Expanding as in \eqref{eq:LQ}, $V^*=h_t+\frac1j\sum_ew_e\cz_e+\sum\cz_e\cz_{e'}$, where $h_t$ is a function of the history, the last sum is over the $\Omega/4$ cycles, $e,e'$ being their two edges in $G_t$, and $w_e$ is the number of the cycles which contain $e$. For $e=xa$,
+\begin{align*}
+ w_e&=\#\{(y,b):y\in N_F(x),\ b\in N_F(a),\ yb\in G_t\}\\
+ &=t^2-\codeg_t(x,a)-\sum_{y\in N_F(x)}\codeg_t(y,a)=t^2-tq^2N+O(N^{1.6}).
+\end{align*}
+By Lemma~\ref{lem:linear} the linear part has variance $O(N^{-2}\cdot N^{-1}\cdot N^2\cdot N^{3.2})=O(N^{2.2})$. The second moment of the quadratic part is a sum over two cycles, with edges $e,e'$ and $f,f'$ in $G_t$. We use Lemma~\ref{lem:centred}. If the two pairs of edges coincide: $O(N^4\cdot N^{-2})$. If they have exactly one common edge: $O(N^6\cdot N^{-4})$ when the two other edges are disjoint, and $O(N^5\cdot N^{-3})$ when they meet. If they have no common edge: $O(N^8\cdot N^{-5.4})$ when the four edges are disjoint, $O(N^7\cdot N^{-5})$ when there is exactly one common vertex, and $O(N^6\cdot N^{-4})$ otherwise. The largest of these bounds is $N^{2.6}$.
+\end{proof}
+
+\subsection{All four-cycles of \texorpdfstring{$F_t$}{F\_t}}
+
+\begin{lemma}\label{lem:squares}
+Let $S_t$ be the number of four-cycles in $F_t$, whatever their colours. There are deterministic numbers $s_t$ such that $\E|S_t-s_t|\le CN^{2.6}$ for $t\le\tau$.
+\end{lemma}
+\begin{proof}
+Let $p_3(x,y)$ be the number of paths with three edges of $F=F_t$ from $x$ to $y$. A new four-cycle contains one or two edges of $M=M_{t+1}$, so
+\[
+ S_{t+1}=S_t+\sum_{xy\in M}p_3(x,y)+V^* .
+\]
+Suppose that $\Reg(t)$ holds. Counting the paths by their middle edge, and removing those whose ends are joined in $F$,
+\[
+ \sum_{xy\in G_t}p_3(x,y)=\sum_{xy\in F}\bigl((t-1)^2-\codeg_t(x,y)\bigr)-4S_t=\dett-4S_t+O(N^{2.6}).
+\]
+As $p_3\le t^2$ and every edge of $G_t$ has probability $j^{-1}+O(N^{-2.4})$, the conditional mean of $\sum_{xy\in M}p_3(x,y)$ is $\dett-\frac4jS_t+O(N^{1.6})$. In \eqref{eq:W}, $\tr\A^4=t^2N+\sum_{x\ne y}\codeg_t(x,y)^2=\dett+O(N^{3.6})$ and $\tr\A^3=O(N^3)$, so $\E[V^*|\past_t]=\dett+O(N^{1.6})$ by Lemma~\ref{lem:Vstar}.
+
+For the variance, if $xy\in G_t$ then $p_3(x,y)=\sum_{a\in N_F(x)}\codeg_t(a,y)=tq^2N+O(N^{1.6})$. By Lemma~\ref{lem:linear} the first sum has conditional variance $O(N^{-1}\cdot N^2\cdot N^{3.2})=O(N^{4.2})$, and $\Var(V^*|\past_t)=O(N^{2.6})$. Lemma~\ref{lem:rec} applies with $\lambda_t=4/j$, $\bar\eps=CN^{1.6}$ and $\bar v=CN^{4.2}$.
+\end{proof}
+
+\subsection{Pairs of opposite edges in \texorpdfstring{$F_t$}{F\_t}}
+
+\begin{lemma}\label{lem:cA}
+$\displaystyle \E\sum_{e\in G_t}\bigl(c_A(e)-a_tq\bigr)^2\le CN^3$ for all $t\le\tau$ and $A\subset\{1,\dots,\tau\}$.
+\end{lemma}
+\begin{proof}
+For $x\ne y$, $c_A(xy)$ is the number of quadruples $(i,k,z,w)$ with $i\in A_t$, $k\le t$, $xz,yw\in M_i$ and $zw\in M_k$. This is a count of images of a pattern with two prescribed vertices $x,y$, for which the excess is $1$ for all three edges and at least $1$ for every nonempty subset. By Corollary~\ref{cor:lln} its mean is $a_t(t-1)N^2\cdot N^{-3}(1+O(\frac1N))=a_tq+O(1)$ and its variance is $O(N)$. Sum over $x,y$.
+\end{proof}
+
+\begin{proposition}\label{prop:VA}
+For $A\subset\{1,\dots,\tau\}$ there are deterministic numbers $v_A(t)$ such that, for $t\le\tau$,
+\[
+ \E|V_A(t)-v_A(t)|\le CN^{1.8}.
+\]
+Moreover $\E V_A(t)=\frac14a_tt^2+O(a_t(t+1))$.
+\end{proposition}
+\begin{proof}
+\emph{Second assertion.} $V_i(t)$ is a quarter of the number of $(x,y,z,w)$ with $xz,yw\in M_i$ and $xy,zw\in F_t\setminus M_i$. There are $N^4(1+O(\frac1N))$ quadruples of distinct vertices and $(t-1)^2$ pairs of colours for $xy$ and $zw$, and each configuration has probability $N^{-4}(1+O(\frac1N))$.
+
+\emph{Recursion.} When the round $M=M_{t+1}$ is added, a pair $\{e,\opp_i(e)\}$ with $i\in A_t$ may be completed by one edge of $M$ or consist of two edges of $M$, and if $t+1\in A$ there is a new term $V_{t+1}(t+1)=V^*$. So
+\[
+ V_A(t+1)=V_A(t)+\sum_{e\in M}c_A(e)+Y_A(t+1)+\ind_{t+1\in A}V^* .
+\]
+Suppose that $\Reg(t)$ holds. We compute the conditional means.
+
+(i) Each $i\in A_t$ gives $|F_t\setminus M_i|-2V_i(t)$ edges $e\in G_t$ with $\opp_i(e)\in F_t$. Hence $\sum_{e\in G_t}c_A(e)=a_t(t-1)n-2V_A(t)$, and by Lemma~\ref{lem:second}(b) with $k=1$ the first sum has conditional mean $\frac1j(a_t(t-1)n-2V_A(t))+O(N^{0.6})$.
+
+(ii) By \eqref{eq:Bcrude} and \eqref{eq:RV}, $\E[Y_A(t+1)|\past_t]=j^{-2}(a_tn(n-t)+V_A(t))+O(1)$.
+
+(iii) In Lemma~\ref{lem:Vstar}, $\Omega'=\dett+O(N^{3.6})$. In \eqref{eq:W}, $\tr\A^3=\sum_{(x,y):xy\in F}\codeg_t(x,y)=\dett+O(N^{2.6})$, and $\tr\A^4=8S_t+2t^2N-tN$, the closed walks of length four being those around a four-cycle and the degenerate ones. By Lemma~\ref{lem:squares}, $\E|\Omega-\dett|\ind_{\Reg(t)}\le CN^{2.6}$. So $\E[V^*|\past_t]=\dett+\eps$ with $\E|\eps|\ind_{\Reg(t)}\le CN^{0.6}$.
+
+Altogether the hypothesis of Lemma~\ref{lem:rec} holds with $\lambda_t=\frac2j-\frac1{j^2}$ and $\bar\eps=CN^{0.6}$. As for the variances, the first sum has conditional variance at most $\frac CN\sum_{e\in G_t}(c_A(e)-a_tq)^2$ by Lemma~\ref{lem:linear}, which is $O(N^2)$ in mean by Lemma~\ref{lem:cA}; $\Var(Y_A(t+1)|\past_t)=O(N)$ by Lemma~\ref{lem:varall}; and $\Var(V^*|\past_t)=O(N^{2.6})$ by Lemma~\ref{lem:Vstar}. So $\bar v=CN^{2.6}$, and $N\bar\eps+\sqrt{N\bar v}\le CN^{1.8}$.
+\end{proof}
+
+The typical value of $V_A(t)$ is of order $N^3$. The precision $N^{1.8}$, better than $N^2$, is what the central limit theorem needs.

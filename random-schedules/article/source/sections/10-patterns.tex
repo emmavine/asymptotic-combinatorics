@@ -1,0 +1,59 @@
+\section{Patterns, subsystems, two rounds and the maximum}\label{sec:patterns}
+
+The proofs of this section use exchangeability in the same way, and moments under $\Qlaw$. We cut the colours into a fixed number $K$ of blocks as in Section~\ref{sec:limit}. If $l$ is fixed and $l\lceil d/K\rceil\le\tau$, an event or a variable which depends only on the rounds of $l$ given blocks has the same law under $\U$ as if these blocks came first, and then Theorem~\ref{thm:input} allows us to compute it under $\Qlaw$ up to $o(1)$ in total variation.
+
+\subsection{Proof of Theorem~\ref{thm:patterns}}
+Let $P$ have $v$ vertices, $c$ colours and $e$ edges. We fix $K$ with $c\lceil d/K\rceil\le\tau$; in (c), $K$ will be arbitrarily large. The \emph{type} of a copy of $P$ tells which block contains each colour, up to the automorphisms of $P$. There are finitely many types $T$, a number depending on $P$ and $K$, and $X_P=\sum_TX_{P,T}$, where $X_{P,T}$ is the number of copies of type $T$. Each $X_{P,T}$ depends on at most $c$ blocks.
+
+(a) Let $\ex(E')<0$. A copy of $P$ contains a copy of the pattern formed by $E'$. Under $\Qlaw$ the mean number of copies of this pattern with colours in given first blocks is $O(N^{\ex(E')})=o(1)$ by Corollary~\ref{cor:lln}. So under $\U$ there is no such copy in a given set of $c$ blocks with probability $1-o(1)$. Take a union bound over the sets of $c$ blocks.
+
+(b) By Corollary~\ref{cor:lln}, placing the blocks of $T$ first, $X_{P,T}/\E_\Qlaw X_{P,T}\to1$ in probability under $\Qlaw$, hence under $\U$. The deterministic numbers $\E_\Qlaw X_{P,T}$ add up, over the types, to $(1+o(1))N^vd^cN^{-e}/\aut(P)$. So $X_P$ is $(1+o(1))N^{\ex(P)}/\aut(P)$ with probability $1-o(1)$.
+
+(c) Let $\mathcal T$ be a finite set of types which involve only a set of blocks of total size at most $\tau$, placed first. We claim that under $\Qlaw$ the $X_{P,T}$, $T\in\mathcal T$, converge jointly to independent Poisson variables with means $\lambda_T=\lim\E_\Qlaw X_{P,T}$. It suffices to show that the joint factorial moments converge to $\prod\lambda_T^{r_T}$. Such a moment is a sum over the lists of $r=\sum r_T$ distinct copies. The lists of copies without common vertices or colours give $\prod\lambda_T^{r_T}+o(1)$, by Lemma~\ref{lem:conf}. We show that the other lists contribute $O(1/N)$. A list in which an edge receives two colours, or in which two different edges with a common vertex have the same colour, never occurs, and we discard it. Add the copies one at a time and follow the exponent of $N$ in the number of choices times the probability. If a new copy has the set $E'$ of coloured edges in common with the previous ones, with $E'$ neither empty nor equal to the set of all edges of the copy, the exponent decreases by at least $\ex(E')\ge1$, because $\ex(P)=0$. If the new copy has only vertices or colours in common with the previous ones, it decreases by at least $1$. If all its edges are present already, the exponent does not change; but then, the copies being distinct, these edges come from at least two previous copies, which divide the set of edges into nonempty parts $E_1,\dots,E_h$, $h\ge2$. If these previous copies had pairwise no common vertex and no common colour, the excess would be additive and $0=\ex(P)=\sum\ex(E_i)>0$. So two of them meet, and the exponent has decreased before. As it never increases, the claim follows.
+
+By Theorem~\ref{thm:input} and exchangeability the same joint convergence holds under $\U$ for every set $\mathcal T$ of types which involve at most $\frac12\kappa K$ blocks. We conclude as in Section~\ref{sec:limit}. Let $\Xi=\sum_T\min(X_{P,T},L)$, over all types. A moment of order $k$ of $\Xi$ involves at most $kc$ blocks at a time, so for $kc\le\frac12\kappa K$ it converges to the moment of $\sum_T\min(\Pi_T,L)$, where the $\Pi_T$ are independent Poisson variables of means $\lambda_T$. The probability that $\Xi\ne X_P$ is at most $\sum_T\PP(\Pi_T>L)+o(1)$. As $L\to\infty$, every limit in law of $X_P$ has the same moments of order less than $\lfloor\kappa K/(2c)\rfloor-1$ as $\sum_T\Pi_T$, a Poisson variable of mean $\sum_T\lambda_T=1/\aut(P)$. This holds for arbitrarily large $K$, and a Poisson law is determined by its moments.\qed
+
+\subsection{Proof of Theorem~\ref{thm:sub}}
+A sub-one-factorization of order $4$ is a copy of the pattern $K_4$ with its one-factorization. This pattern has $4$ vertices, $3$ colours, $6$ edges and $24$ automorphisms; its excess is $1$, and every proper nonempty set of edges has excess at least $2$. So Theorem~\ref{thm:patterns}(b) gives the number $(1+o(1))N/24$.
+
+Let now $W$ be a sub-one-factorization of order $m$ with $6\le m<N$; the order is even. Its $m-1$ colours map $W$ to itself. As $m-1<d$ there is another colour, whose edges join $W$ to its complement, so $m\le N/2$. We only retain the following: there are five different colours $s_1,\dots,s_5$ and a set $W$ of even size, $6\le|W|\le N/2$, which is mapped to itself by each of the rounds $M_{s_1},\dots,M_{s_5}$, regarded as involutions. Call this a \emph{closed set}. Take $K=\lceil10/\kappa\rceil$ blocks. The five colours lie in at most five blocks, and there are $\binom K5$ sets of five blocks. So it suffices to show that under $\Qlaw$ there is no closed set with colours at most $\tau$, with probability $1-o(1)$.
+
+Fix $W$ with $|W|=2h$ and a colour $s\le\tau$. Given the previous rounds, we apply Lemma~\ref{lem:crude} $h$ times, with $\nu\le\kappa N$ and at least $N/2$ remaining vertices. There are at most $(2h-1)!!$ perfect matchings of $W$, so the probability that $M_s$ maps $W$ to itself is at most
+\[
+ (2h-1)!!\prod_{i=0}^{h-1}\frac1{N-2i-2-2\kappa N}\le(1-6\kappa)^{-h}\prod_{i=1}^h\frac{2i-1}{N-2i+1}\le(1-6\kappa)^{-h}\binom nh^{-1}.
+\]
+Here we used $N-2i-2-2\kappa N\ge(1-6\kappa)(N-2i)$ and $\frac{2i-1}{N-2i+1}\le\frac{i}{n-i+1}$. The number of sets $W$ is $\binom{2n}{2h}\le(2h+1)\binom nh^2$, by Vandermonde's identity. Treating the five colours in their order, the mean number of closed sets with five given colours, summed over the choices of the colours, is at most
+\[
+ N^5\sum_{h=3}^{\lfloor n/2\rfloor}(2h+1)(1-6\kappa)^{-5h}\binom nh^{-3}.
+\]
+The term $h=3$ is $O(N^{5-9})$. For $4\le h\le n/2$ we have $\binom nh\ge\binom n4$ and $\binom nh\ge2^h$, so $\binom nh^{-3}\le\binom n4^{-5/2}2^{-h/2}$, and if $\kappa$ is small enough these terms add up to $O(N^{5-10})$. The mean is $O(N^{-4})$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:two}}
+(a) Under $\Qlaw$ the pair $(M_1,M_2)$ consists of two uniform perfect matchings conditioned to be disjoint: $M_1$ is uniform, and $M_2$ is uniform among the perfect matchings disjoint from $M_1$, whose number does not depend on $M_1$. By exchangeability the law of $(M_i,M_k)$ under $\U$ is that of $(M_1,M_2)$. Apply Theorem~\ref{thm:input}.
+
+(b) It suffices to consider $\Qlaw$ and the rounds $1$ and $2$. The cycles of length $2l$ of $K_N$ with a proper colouring by the colours $1,2$ number $\frac{N^{2l}}{2l}(1+O(\frac1N))$, and different cycles of $M_1\cup M_2$ have no common vertex. By Lemma~\ref{lem:conf} the joint factorial moments of the numbers of cycles of lengths $4,\dots,2L$ converge to those of independent Poisson variables with means $\frac1{2l}$, $2\le l\le L$.
+
+(c) Let $M,M'$ be independent uniform perfect matchings. Follow the cycle of $M\cup M'$ which contains a given vertex, by revealing the partners under $M'$ one at a time, and start again from a new vertex each time a cycle closes. When $2k$ vertices have no revealed partner, the partner of the current end is uniform among $2k-1$ vertices, and exactly one of them closes the cycle. So the number of cycles, where a common edge counts as a cycle, is a sum of independent Bernoulli variables of parameters $\frac1{2k-1}$, $1\le k\le n$. Its mean is $\frac12\log N+O(1)$ and its variance is smaller than its mean, so it is $(\frac12+o(1))\log N$ with probability $1-o(1)$ by Chebyshev's inequality. The probability that $M$ and $M'$ are disjoint is bounded below: the number of common edges converges to $\Poi(\frac12)$, by its factorial moments. So the same estimate holds conditionally on this event, and by (a) for $(M_i,M_k)$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:max}}
+Let $p_r=\PP(\Poi(\frac14)\ge r)$. We first work under $\Qlaw$ with colours at most $\tau$.
+
+\emph{One pair.} Let $i\ne k$. A four-cycle with colours $i,k$ is given by $(x,y,z,w)$ with $xy,zw\in M_i$ and $yz,wx\in M_k$, and by four such quadruples. So there are $\frac1{s!}(\frac{N^4}4)^s(1+O(\frac{s^2}N))$ possible sets of $s$ such cycles without common vertices, with $4s$ edges each. By Lemma~\ref{lem:conf},
+\begin{equation}\label{eq:binmom}
+ \E_\Qlaw\binom{X_{ik}}s=\frac{4^{-s}}{s!}\Bigl(1+O\Bigl(\frac{\log^2N}N\Bigr)\Bigr)\qquad\text{uniformly for }s\le C\log N .
+\end{equation}
+We use the inclusion--exclusion formula
+\[
+ \ind[X\ge r]=\sum_{s\ge r}(-1)^{s-r}\binom{s-1}{r-1}\binom Xs ,
+\]
+whose partial sums are alternately upper and lower bounds. By \eqref{eq:binmom} the mean of the term $s=r+u$ is at most $\frac{4^{-r}}{r!}\cdot\frac{4^{-u}}{u!}(1+o(1))$. Truncating at $u=u_N\to\infty$ slowly, we get $\Qlaw(X_{ik}\ge r)=(1+o(1))p_r$ uniformly for $1\le r\le3\log N/\log\log N$.
+
+\emph{Two pairs.} Let $\{i,k\}\ne\{i',k'\}$, possibly with a common colour. Then $\Qlaw(X_{ik}\ge r,\,X_{i'k'}\ge r)\le(1+o(1))p_r^2$, uniformly in the same range. Indeed the product of the two indicators is at most $U(X_{ik})U(X_{i'k'})$, where $U$ is a truncated sum which is an upper bound, and it suffices that $\E\binom{X_{ik}}s\binom{X_{i'k'}}{s'}$ be the product of the means up to a factor $1+O(\log^2N/N)$. The left side is a sum over two sets, of $s$ cycles with colours $i,k$ and of $s'$ cycles with colours $i',k'$. For the sets without common vertices the claim follows from Lemma~\ref{lem:conf}. We bound the contribution of the others, relative to the product of the means.
+\begin{itemize}
+\item \emph{No common colour.} If the two sets have $u\ge1$ common vertices, the number of choices is multiplied by at most $(C\log^2N/N)^u$. An edge which belongs to both sets would have two colours, so either the configuration does not occur, or all its edges are different and its probability is unchanged. The sum over $u\ge1$ is $O(\log^2N/N)$.
+\item \emph{One common colour,} say $i=i'$ and $k\ne k'$. At a common vertex there is an edge of colour $i$ in each set. If these edges are different the configuration does not occur. So the common vertices are the ends of $u\ge1$ common edges of colour $i$. The number of choices is multiplied by at most $(C\log^2N/N^2)^u$ and the probability by $O(N^u)$. The sum over $u\ge1$ is again $O(\log^2N/N)$.
+\end{itemize}
+
+\emph{Conclusion.} Consider the pairs $\{i,k\}$ with one colour in each of two given blocks, or both in one block, placed first. Their number is $\Theta(N^2)$. If $\mu_r\to0$, none of them has $X_{ik}\ge r$, with probability $1-o(1)$ under $\Qlaw$, hence under $\U$. If $\mu_r\to\infty$, the number of those with $X_{ik}\ge r$ has a mean tending to infinity, and a second moment at most $1+o(1)$ times the square of its mean; so it is positive with probability $1-o(1)$. By a union bound over the $\binom{K+1}2$ choices of the blocks for the first case, and with one choice for the second, $\max_{i<k}X_{ik}<r$ with probability $1-o(1)$ if $\mu_r\to0$, and $\max_{i<k}X_{ik}\ge r$ with probability $1-o(1)$ if $\mu_r\to\infty$.
+
+Since $p_{r+1}/p_r\sim\frac1{4r}$ as $r\to\infty$ and $\log p_r=-(1+o(1))r\log r$, we have $\rho_N\sim2\log N/\log\log N$. By definition $\mu_{\rho_N-1}>\sqrt{\log N}\to\infty$, and $\mu_{\rho_N+1}\le C\sqrt{\log N}/\rho_N\to0$. So the maximum is $\rho_N-1$ or $\rho_N$.\qed

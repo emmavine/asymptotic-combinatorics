@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Marginals.Full.mainTheorem",
+    "Marginals.Full.latin_marginals_interior",
+    "Marginals.Full.powerTheorem",
+    "Marginals.Full.boundedTheorem",
+    "Marginals.Factor.factorMainTheorem",
+    "Marginals.Factor.factorization_marginals_interior",
+    "Marginals.latin_marginals",
+    "Marginals.latin_marginals_radius",
+    "Marginals.factorization_marginals",
+    "Marginals.factorization_marginals_radius"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

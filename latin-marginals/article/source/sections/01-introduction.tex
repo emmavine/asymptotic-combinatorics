@@ -1,0 +1,144 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+A \emph{Latin square} of order $n$ is an $n\times n$ array $L$ with entries in $[n]=\{1,\dots,n\}$ in which every symbol appears once
+in each row and once in each column. Let $L$ be a random Latin square, with any distribution, and put
+\[
+w_{ijk}=\Prob\bigl(L(i,j)=k\bigr)\qquad(i,j,k\in[n]).
+\]
+These numbers are nonnegative, and since each symbol appears once in each row and column,
+\begin{equation}\label{eq:tri}
+\sum_{k}w_{ijk}=1,\qquad\sum_{j}w_{ijk}=1,\qquad\sum_iw_{ijk}=1 .
+\end{equation}
+A nonnegative array satisfying \eqref{eq:tri} is called \emph{tristochastic}. We ask for the converse. When is a tristochastic array
+$w$ \emph{realizable}, that is, when is there a random Latin square with $\Prob(L(i,j)=k)=w_{ijk}$ for all $i,j,k$? Equivalently, when
+is $w$ a convex combination of Latin squares, regarded as arrays of zeros and ones?
+
+One dimension lower, the theorem of Birkhoff and von Neumann says that every doubly stochastic matrix is the matrix of
+probabilities $\Prob(\sigma(i)=j)$ of a random permutation $\sigma$. For Latin squares this fails already for $n=3$. In the array
+\begin{equation}\label{eq:vertex}
+\begin{array}{|c|c|c|}\hline
+\{1,3\}&2&\{1,3\}\\\hline
+\{2,3\}&\{1,3\}&\{1,2\}\\\hline
+\{1,2\}&\{1,3\}&\{2,3\}\\\hline
+\end{array}
+\end{equation}
+each symbol of a cell with two symbols has weight $\frac12$, and the single symbol has weight $1$. This array is tristochastic, but no Latin square is contained
+in it (Section~\ref{sec:sharp}). We show that failures of this kind disappear for large $n$ as soon as the entries are neither too small nor
+too large.
+
+\subsection{Latin squares}
+
+\begin{theorem}\label{thm:latin}
+For every $c>0$ there are $\kappa>0$ and $n_0$, depending only on $c$, such that for $n\ge n_0$ every tristochastic array $w$ of order $n$ with
+\[
+\frac cn\le w_{ijk}\le\frac\kappa{\log n}\qquad\text{for all }i,j,k
+\]
+is realizable.
+\end{theorem}
+
+The average entry is $1/n$, so the entries may be a constant factor below the average, and much larger than the average: for fixed $\beta>0$ and $C$, the upper bounds
+$n^{-\beta}$ and $C/n$ are allowed when $n$ is large. In particular, for every $\delta<1$ and $n\ge n_0(\delta)$, all tristochastic arrays whose entries differ from $1/n$ by at most
+$\delta/n$ are realizable. The probabilities are exactly $w_{ijk}$, with no error term. Theorem~\ref{thm:latin} has been verified in Lean~4 (Section~\ref{sec:formal}). Its proof uses only Birkhoff's theorem and elementary estimates.
+
+The upper bound $\kappa/\log n$ cannot be replaced by a constant which is independent of $c$; this follows from Theorem~\ref{thm:sharp}(b) below. We do not know whether it can be replaced by a constant $\kappa(c)$.
+
+The random Latin square can also be chosen almost as random as its probabilities permit. Logarithms are natural, $\Ent(L)$ is the entropy of the random variable $L$, and
+\[
+\Ent(w)=-\sum_{i,j,k}w_{ijk}\log w_{ijk} .
+\]
+
+\begin{theorem}\label{thm:entropy}
+For all $c,\eta>0$ there are $\kappa>0$ and $n_0$ such that for $n\ge n_0$ and every tristochastic $w$ with $c/n\le w\le\kappa/\log n$ there is a random Latin square $L$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Prob(L(i,j)=k)=w_{ijk}$ for all $i,j,k$.
+\item $\Ent(L)\ge\Ent(w)-(2+\eta)n^2$.
+\item With probability at least $1-\eta$, for all $I,J,K\subset[n]$ the number of $(i,j)\in I\times J$ with $L(i,j)\in K$ differs from $\sum_{I\times J\times K}w_{ijk}$ by at most $\eta n^2$.
+\end{enumerate}
+Moreover every random Latin square with property \textup{(i)} satisfies $\Ent(L)\le\Ent(w)-(2-\eta)n^2$.
+\end{theorem}
+
+For $w=\frac1n$ the statement (ii) says that there are at least $(n/\mathrm e^{2+\eta})^{n^2}$ Latin squares, which is the right order; see for instance \cite[Theorem~1.8]{Kee18}, for two-dimensional permutations. In general we obtain the following.
+
+\begin{corollary}\label{cor:count}
+Let $c,\eta>0$, let $\kappa$ be as in Theorem~\ref{thm:entropy}, let $n$ be large and let $w$ be tristochastic of order $n$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $c/n\le w\le\kappa/\log n$, then $\displaystyle\sum_L\prod_{i,j}w_{i,j,L(i,j)}=\mathrm e^{-(2\pm\eta)n^2}$, where $L$ runs over all Latin squares of order $n$.
+\item Let $C>0$. If $c/n\le w\le C/n$ and $n\ge n_1(c,C,\eta)$, then there are at least $\exp(\Ent(w)-(2+\eta)n^2)$ Latin squares which satisfy the property in \textup{(iii)}.
+\end{enumerate}
+\end{corollary}
+
+Part (b) is a theorem of Traverso Gianini \cite[Theorem~3.1]{TG26}; see \S\ref{ss:related}.
+
+\subsection{Tournaments and Hamilton decompositions}
+A \emph{one-factorization} of the complete graph $K_N$, with $N$ even, is a partition of its edges into $N-1$ perfect matchings. These are the rounds of a round-robin tournament between $N$ teams: every two teams meet once, and every team plays once in
+each round. We number the rounds by a set $\col$ of $N-1$ \emph{colours}.
+
+\begin{theorem}\label{thm:onefact}
+For every $c>0$ there are $\kappa>0$ and $N_0$ such that the following holds for every even $N\ge N_0$. Let $w(e,\gamma)$, for $e\in E(K_N)$ and
+$\gamma\in\col$, be numbers in $[\frac cN,\frac\kappa{\log N}]$ with
+\begin{equation}\label{eq:factsums}
+\sum_{\gamma\in\col}w(e,\gamma)=1\quad\text{for every edge }e,\qquad\sum_{e\ni v}w(e,\gamma)=1\quad\text{for every vertex $v$ and colour }\gamma .
+\end{equation}
+Then there is a random one-factorization $(F_\gamma)_{\gamma\in\col}$ of $K_N$ with $\Prob(e\in F_\gamma)=w(e,\gamma)$ for all $e$ and $\gamma$.
+\end{theorem}
+
+So one can prescribe, for each match, the probability that it takes place in each round, subject to the two obvious conditions and to the bounds on the entries. Theorem~\ref{thm:onefact} has been verified in Lean as well, by a proof which differs from the one of Section~\ref{sec:fact} and depends on no published theorem outside Mathlib (Section~\ref{sec:formal}). If $N$ is odd, $K_N$ can be partitioned into $(N-1)/2$ Hamilton cycles.
+
+\begin{theorem}\label{thm:hamilton}
+Let $c>0$ and $0<\beta<1$. There is $N_0$ such that the following holds for every odd $N\ge N_0$. Let $\col$ be a set of $(N-1)/2$ colours and let
+$w(e,\gamma)\in[c/N,N^{-\beta}]$ be such that $\sum_\gamma w(e,\gamma)=1$ for every edge $e$ of $K_N$ and $\sum_{e\ni v}w(e,\gamma)=2$ for every
+vertex $v$ and colour $\gamma$. Then there is a random partition of $E(K_N)$ into Hamilton cycles $(H_\gamma)_{\gamma\in\col}$ with
+$\Prob(e\in H_\gamma)=w(e,\gamma)$ for all $e$ and $\gamma$.
+\end{theorem}
+
+The method of this last proof also gives a smaller lower bound for Latin squares, at the price of a smaller upper bound.
+
+\begin{theorem}\label{thm:small}
+For every $0<\beta<1$ there are $\kappa'>0$ and $n_0$ such that for $n\ge n_0$ every tristochastic array of order $n$ with $n^{-1-\kappa'}\le w\le n^{-\beta}$ is realizable.
+\end{theorem}
+
+These three theorems form the second part of the paper (Sections~\ref{sec:fact} and~\ref{sec:ham}). The proofs given there depend on published theorems which we quote and do not prove. Of these three theorems, \emph{only Theorem~\ref{thm:onefact} has been verified formally}, by a different proof (Section~\ref{sec:formal}).
+
+\subsection{Limits, and an elementary version}
+Some lower bound on the entries is necessary, and one cannot come too close to zero.
+
+\begin{theorem}\label{thm:sharp}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $N\ge6$ with $N\equiv2\pmod4$, and let $1-\frac2N<\delta\le1$. There are weights $w$ which satisfy \eqref{eq:factsums} and $\abs{w-\frac1{N-1}}\le\frac{\delta}{N-1}$, but which are not the probabilities of a random one-factorization.
+\item Let $s$ be odd, $m\ge1$ and $n=3sm$. There is a tristochastic array of order $n$ with entries at most $1/s$ whose support contains no Latin square.
+There is also a tristochastic array of order $n$ with all entries between $\frac1{10s^2n}$ and $\frac1s$ which is not realizable.
+\end{enumerate}
+\end{theorem}
+
+Close to the constant array there is a much simpler argument, with an explicit constant and for all sizes.
+
+\begin{theorem}\label{thm:ball}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $n$ be even. Every tristochastic array of order $n$ with $\abs{w_{ijk}-\frac1n}\le\frac1{8n}$ for all $i,j,k$ is realizable.
+\item Let $N$ be divisible by $4$. If $w$ satisfies \eqref{eq:factsums} and
+$\abs{w(e,\gamma)-\frac1{N-1}}\le\frac1{8(N-1)}$ for all $e,\gamma$, then there is a random one-factorization of $K_N$ with
+$\Prob(e\in F_\gamma)=w(e,\gamma)$ for all $e,\gamma$.
+\end{enumerate}
+\end{theorem}
+
+This theorem has also been verified in Lean. Section~\ref{sec:cons} contains two direct consequences of the main theorems, on pairwise disjoint random permutations and on random Latin squares with a given density. Section~\ref{sec:questions} contains two questions, one of them on Steiner triple systems.
+
+\subsection{Related work}\label{ss:related}
+\emph{Filling the square row by row.} The recent preprint of Traverso Gianini~\cite{TG26} proves a large deviation principle for uniform Latin squares, and for this a lower bound for the number of Latin squares close to a given profile, that is, Corollary~\ref{cor:count}(b). There too the square is filled row by row: at each step the conditional profile is corrected
+to a doubly stochastic matrix, a random permutation is drawn from it, the last rows are filled uniformly, and the entropy is computed as in our Section~\ref{sec:entropy}. The upper bound for the entropy in Theorem~\ref{thm:entropy} is also there in substance \cite[(7.3)--(7.3a)]{TG26}. These parts of our argument are therefore not new. That preprint announces a formalization in Lean as well. Its estimates for the construction concern sums of absolute errors over the whole matrix, and they do not give the probability
+of a single event $L(i,j)=k$. What is new here, as far as we know, is that the probability of every single entry is prescribed, and exactly, for entries up to $\kappa/\log n$ and with an entropy which is optimal up to $\eta n^2$, and that there are analogues for $K_N$.
+
+\emph{Arrays that are constant on blocks.} Partition the rows, the columns and the symbols into classes $R_a$, $C_b$, $S_c$, and let $w$ be
+constant on each block $R_a\times C_b\times S_c$. If all the numbers $M_{abc}=\sum_{R_a\times C_b\times S_c}w$ are integers, then by a theorem of Hilton~\cite{Hil87}, quoted as Theorem~4 in~\cite{CV12}, there is
+a Latin square with exactly $M_{abc}$ cells of $R_a\times C_b$ containing a symbol of $S_c$. Permuting the rows, the columns and the symbols at random inside their classes, one obtains
+a random Latin square with $\Prob(L(i,j)=k)=w_{ijk}$, without any bound on the entries. For a bounded number of classes, Traverso Gianini~\cite{TG26b} counts the Latin squares with given numbers $M_{abc}$, and the one-factorizations and Steiner triple systems with similar exact statistics. Theorem~\ref{thm:latin} requires no such structure.
+
+\emph{Other work.} The tristochastic arrays form the linear relaxation of the \emph{planar three-index assignment problem}. For three-way tables with prescribed line sums and few admissible cells on each line, Yu~\cite{Yu26} shows that it is NP-complete to decide whether an integer solution exists, even when a
+fractional one, with values $\frac13$ and $\frac23$, is given. Garbe, Hancock, Hladk\'y and Sharifzadeh~\cite{GHHS23} developed a limit theory of Latin squares; they write (Remark~3.4) that they do not think that there is a sensible notion of a random Latin square associated with a limit object.
+The spread distributions used for threshold problems, see Jain and Pham~\cite{JP24}, bound the marginals from above up to a constant. The analogous question for one random Hamilton cycle in a sparse digraph is treated in~\cite{Vin26}.
+
+We have not found Theorems~\ref{thm:latin}, \ref{thm:onefact}, \ref{thm:hamilton} or~\ref{thm:ball}, nor the exact marginals in Theorem~\ref{thm:entropy}, in the literature; nor have we found a published question which they answer.
+
+\subsection{Conventions}
+Graphs are finite and simple. We write $x=a\pm b$ for $\abs{x-a}\le b$. A pair $\{u,v\}$ is written $uv$. For a function $f$ on a set and a subset $T$, $f(T)$ is the sum of $f$ over $T$. ``For $n$ large'' means: for $n$ larger than a number that depends only on the constants fixed before.

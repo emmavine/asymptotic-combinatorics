@@ -1,0 +1,174 @@
+\section{Latin squares: proof of Theorem~\ref{thm:latin}}\label{sec:latin}
+
+\subsection{From approximate to exact marginals}
+Let $E$ be a finite set, $\obj\subset\R^E$ a finite set of points (Latin squares, one-factorizations, \dots), $Z\subset\R^E$ a linear subspace, and $u$ a point with $\obj\subset u+Z$.
+
+\begin{lemma}\label{lem:approx}
+Let $w\in u+Z$ with $w_e>0$ for all $e$, and let $0<\delta\le\frac12$. Suppose that for every $Y\in u+Z$ with $\abs{Y-w}\le\delta w$ (entry by entry) there is a probability distribution $\pi_Y$ on $\obj$ whose mean $p(Y)$ satisfies
+$\abs{p(Y)-Y}\le\frac\delta2Y$. Then $w$ is the mean of a limit of mixtures of the distributions $\pi_Y$.
+\end{lemma}
+
+\begin{proof}
+If $Z=\{0\}$ there is nothing to prove. Otherwise give $Z$ the norm $\norm F=\max_e\abs{F_e}/w_e$. Let $\lambda$ be a nonzero linear form on $Z$, let $\norm\lambda'$ be its dual norm, and choose $F\in Z$ with $\norm F=1$ and $\lambda(F)=\norm\lambda'$. Put
+$Y=w+\delta F$. Then $p(Y)-Y\in Z$, and $\abs{p(Y)-Y}\le\frac\delta2Y\le\frac\delta2(1+\delta)w$. Therefore
+\[
+\lambda\bigl(p(Y)-w\bigr)=\delta\norm\lambda'+\lambda\bigl(p(Y)-Y\bigr)\ge\Bigl(\delta-\frac\delta2(1+\delta)\Bigr)\norm\lambda'>0 .
+\]
+So no linear form separates $0$ from the closed convex hull of the points $p(Y)-w$, which consequently contains $0$. Hence $w$ is a limit of means of mixtures of the $\pi_Y$. Since $\obj$ is finite, these mixtures have a convergent subsequence.
+\end{proof}
+
+\begin{proposition}\label{prop:latin}
+Let $0<a\le\frac12$ and $0<\eps\le\frac a{100}$. There are $\kappa>0$ and $n_0$ such that for $n\ge n_0$ and every tristochastic array $Y$ of order $n$ with
+$\frac an\le Y\le\frac\kappa{\log n}$ there is a random Latin square whose array of probabilities $p$ satisfies $\abs{p-Y}\le\frac{2\eps}a\,Y$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:latin}]
+We may suppose $c\le1$, since the average entry is $\frac1n$. Let $a=\frac c2$, $\eps=\frac a{100}$ and $\delta=\frac{4\eps}a=\frac1{25}$, let $\kappa_1$ be the constant of the proposition for $(a,\eps)$, and let $\kappa=\frac{\kappa_1}2$. If $w$ is as in the theorem and $Y$ is tristochastic with $\abs{Y-w}\le\delta w$, then $\frac an\le Y\le\frac{\kappa_1}{\log n}$. The proposition gives the hypothesis of Lemma~\ref{lem:approx}, where $\obj$ is the set of Latin squares and $Z$ is the space of arrays with
+all line sums zero. So $w$ is realizable.
+\end{proof}
+
+The rest of this section proves Proposition~\ref{prop:latin}.
+
+\subsection{Constants and notation}\label{ss:const}
+Let
+\begin{gather*}
+q=\lceil\eps n\rceil,\quad m=n-q,\quad s=\eps a,\quad K=\frac{54}{\eps s^2},\quad\varphi=\frac{s^2}{100},\quad\theta=\frac{\varphi\eps s^2}{18\,\mathrm e^K},\\
+\Lambda=\frac{8\log n}\theta,\qquad\omega=\frac\kappa{\log n}\quad\text{with}\quad\kappa=\frac{\theta^2s^3}{256}.
+\end{gather*}
+For $\eps=\frac a{100}$ these are the constants of the formal proof. All of them except $q,m,\Lambda,\omega$ depend only on $a$ and $\eps$. (The constant $\kappa$ is extremely small, and $n_0$ is extremely large: $K$ is of order $\eps^{-3}a^{-2}$ and $\theta$ contains $\mathrm e^{-K}$.)
+
+Fix an order of the symbols; it will be random, but it does not matter until \S\ref{ss:marg}. We call the symbol of rank $k\in\{0,\dots,n-1\}$ simply $k$, and we write $Y(x,u,k)$ for the entry in row $x$, column $u$ and symbol $k$. For $0\le k\le n$ let
+\[
+A_k(x,u)=\sum_{j\ge k}Y(x,u,j).
+\]
+So $A_0=1$. For $k\le m$ at least $q$ terms remain, and $s\le A_k\le1$. Suppose that the permutations $\tau_0,\dots,\tau_{k-1}$ of the first $k$ symbols have been chosen, using different cells. A cell $(x,u)$ is \emph{free at time $k$} if $\tau_j(x)\ne u$ for all $j<k$. Every row and every column has $n-k$ free cells. Put
+\[
+h_k(x,u)=\frac{1}{A_k(x,u)}\ \text{ if $(x,u)$ is free at time $k$,}\qquad h_k(x,u)=0\ \text{ otherwise.}
+\]
+For $k\le m$ we have $0\le h_k\le\frac1s$, and $h_k\ge1$ on free cells. We follow the quantities
+\begin{gather*}
+S_k(x,c)=\sum_uY(x,u,c)h_k(x,u),\qquad S'_k(u,c)=\sum_xY(x,u,c)h_k(x,u),\\
+T_k(x,x')=\sum_uh_k(x,u)h_k(x',u),
+\end{gather*}
+for all rows $x\ne x'$, columns $u$ and symbols $c$. At time $0$ they are equal to $1$, $1$ and $n$. The deviations which we allow grow slowly with time:
+\[
+E_k=\theta\Bigl(1+\frac Kn\Bigr)^k\le\theta\mathrm e^K,\qquad\varphi_k=\frac{18E_k}{\eps s^2}\le\varphi .
+\]
+The state at time $k\le m$ is \emph{good} if $\abs{S_k-1}\le E_k$ and $\abs{S'_k-1}\le E_k$ for all $x,u,c$, and $T_k(x,x')\ge\frac n2$ for all $x\ne x'$. In a good state $S_k,S_k'\le\frac32$, because $E_k\le\frac{\varphi}{18}$.
+
+\subsection{Exact correction of the line sums}
+
+\begin{lemma}\label{lem:correction}
+Let $D$ be a set of cells of an $n\times n$ array such that any two rows, equal or not, have at least $\alpha n$ columns in common (a column $u$ is common to $x$ and $x'$ if $(x,u),(x',u)\in D$), and every column contains at least $\delta n$ cells of $D$. Let $b,b'\in[-t,t]^n$ with $\sum_xb_x=\sum_ub'_u$. There is a matrix $f$, zero outside $D$, with row sums $b_x$ and column sums $b'_u$, such that $\abs f\le\frac{9t}{\delta\alpha n}$.
+\end{lemma}
+
+\begin{proof}
+For a row $x$ and a column $y$ let $N(x,y)$ be the number of pairs (column $u$, row $v$) with $(x,u),(v,u),(v,y)\in D$. There are at least $\delta n$ choices of $v$ and then $\alpha n$ choices of $u$, so $N(x,y)\ge\delta\alpha n^2$. Let $\beta=\sum_xb_x$ and $M(x,y)=\frac{b_x+b'_y}n-\frac{\beta}{n^2}$. Then $M$ has row sums $b_x$ and column sums $b'_y$, and $\abs M\le\frac{3t}n$. For each $(x,y)$ divide $M(x,y)$ equally among the $N(x,y)$ paths $x,u,v,y$, and on each path add this
+share to the cell $(x,u)$, subtract it from $(v,u)$ and add it to $(v,y)$. The contributions cancel in the row $v$ and in the column $u$, so the resulting matrix $f$ has the required sums. A given cell is the first cell of at most $n^2$ pairs (path, $(x,y)$), and similarly the second or the third. So $\abs f\le3\cdot n^2\cdot\frac{3t}n\cdot\frac1{\delta\alpha n^2}$.
+\end{proof}
+
+\subsection{One step}\label{ss:draw}
+Let $k<m$, suppose that the state at time $k$ is good, and let $n$ be large, so that $\omega\le\frac s2$. Put $\zeta(x,u)=Y(x,u,k)\,h_k(x,u)$. This matrix has row sums $S_k(x,k)$ and column sums $S'_k(u,k)$, and $0\le\zeta\le\frac\omega s\le\frac12$. Let $D$ be the set of free cells. Two different rows have at least $s^2T_k(x,x')\ge\frac{s^2}2n$ common free columns, because each of them contributes at most $s^{-2}$ to $T_k$. A row or a column has
+$n-k\ge\eps n\ge\frac{s^2}2n$ free cells. Lemma~\ref{lem:correction}, with $\alpha=\frac{s^2}2$, $\delta=\eps$ and $t=E_k$, gives a matrix $f$, zero outside the free cells, such that all line sums of
+\[
+X=\zeta+f
+\]
+are equal to $1$, and $\abs f\le\frac{18E_k}{\eps s^2n}=\frac{\varphi_k}n$. On a free cell $\zeta\ge\frac an\ge\frac{\varphi_k}n$. So $X\ge0$, and $X$ is doubly stochastic. By Birkhoff's theorem there is a random permutation $\tau$ with $\Prob(\tau(x)=u)=X(x,u)$ for all $x,u$, and it uses only free cells. We let $\tau_k$ have such a distribution, conditionally on the past. Then, since $A_{k+1}=A_k(1-\zeta)$ on the free cells,
+\begin{equation}\label{eq:update}
+h_{k+1}(x,u)=\frac{h_k(x,u)}{1-\zeta(x,u)}\,\1[\tau_k(x)\ne u] .
+\end{equation}
+
+Let $\E_k$ and $\Prob_k$ denote conditional expectation and probability given the past up to time $k$. The only probabilistic inequality that we need is the following: if $\abs X\le1$, then $\mathrm e^X\le1+X+X^2$, hence
+\begin{equation}\label{eq:exp}
+\E\mathrm e^X\le\exp(\E X+\E X^2).
+\end{equation}
+
+\begin{lemma}[Rows and columns]\label{lem:rows}
+In a good state at time $k<m$, for every row $x$, every symbol $c$ and each sign $\pm$, the quantity
+\begin{gather*}
+R^{\pm}_k(x,c)=\exp\Bigl(\Lambda\bigl(\pm(S_k(x,c)-1)-E_k\bigr)+\Lambda^2V_k(x,c)\Bigr),\\
+V_k(x,c)=\frac{10}{s^3}\sum_uA_k(x,u)Y(x,u,c)^2+\frac{6\varphi\omega(n-k)}{sn},
+\end{gather*}
+satisfies $\E_kR^\pm_{k+1}(x,c)\le R^\pm_k(x,c)$. The same holds for the quantities defined with the columns.
+\end{lemma}
+
+\begin{proof}
+Let $g(u)=\frac{Y(x,u,c)h_k(x,u)}{1-\zeta(x,u)}$ and $\tau=\tau_k$. By \eqref{eq:update}, $S_{k+1}(x,c)=\sum_ug(u)-g(\tau(x))$, while $S_k(x,c)=\sum_ug(u)(1-\zeta(x,u))$. So
+\[
+\Delta:=S_{k+1}(x,c)-S_k(x,c)=\sum_u\zeta(x,u)g(u)-g(\tau(x)).
+\]
+We have $0\le g\le\frac{2\omega}s$, $\sum_ug\le2S_k(x,c)\le3$ and $\sum_u\zeta(x,u)\le\frac32$. Hence $\abs\Delta\le\frac{3\omega}s$, and $\Lambda\abs\Delta\le\frac{24\kappa}{\theta s}\le1$. Since $\tau(x)=u$ has probability $\zeta(x,u)+f(x,u)$,
+\[
+\abs{\E_k\Delta}=\Bigl|\sum_uf(x,u)g(u)\Bigr|\le\frac{3\varphi_k}n .
+\]
+As $\Delta$ is a difference of two nonnegative numbers, $\Delta^2\le(\sum\zeta g)^2+g(\tau(x))^2$, and with the Cauchy--Schwarz inequality
+\begin{align*}
+\E_k\Delta^2&\le\frac32\sum_u\zeta g^2+\sum_u(\zeta+f)g^2\le\frac52\sum_u\zeta(x,u)g(u)^2+\frac{\varphi}n\cdot\frac{2\omega}s\cdot3\\
+&\le\frac{10}{s^3}\sum_uY(x,u,k)Y(x,u,c)^2+\frac{6\varphi\omega}{sn}.
+\end{align*}
+The last expression is $V_k(x,c)-V_{k+1}(x,c)$. Moreover $E_{k+1}-E_k=\frac{KE_k}n=\frac{3\varphi_k}n$. Now \eqref{eq:exp}, applied to $\pm\Lambda\Delta$, gives the claim. For the columns, replace $\tau(x)$ by $\tau^{-1}(u)$; again $\Prob_k(\tau^{-1}(u)=x)=X(x,u)$.
+\end{proof}
+
+\begin{lemma}[Common free columns]\label{lem:codeg}
+Let $\eta=\frac\Lambda n\bigl(\frac{4\omega}{s^4}+\frac{8\varphi}{s^2}\bigr)+\frac{144\Lambda^2}{s^4n^2}$. If $n$ is large, then in a good state at time $k<m$, for all rows $x\ne x'$, the quantity $Q_k(x,x')=\exp\bigl(\Lambda(\frac12-\frac{T_k(x,x')}n)+(n-k)\eta\bigr)$ satisfies $\E_kQ_{k+1}(x,x')\le Q_k(x,x')$.
+\end{lemma}
+
+\begin{proof}
+Write $\zeta,\zeta'$ and $f,f'$ for the rows $x$ and $x'$ of $\zeta$ and $f$, and let $G=\frac{h_k(x,\cdot)h_k(x',\cdot)}{(1-\zeta)(1-\zeta')}\le\frac4{s^2}$. Since $\tau(x)\ne\tau(x')$, \eqref{eq:update} gives
+\[
+T_{k+1}-T_k=\sum_uG(\zeta+\zeta'-\zeta\zeta')-G(\tau(x))-G(\tau(x')).
+\]
+The sum is between $0$ and $\frac4{s^2}\cdot3$, so $\abs{T_{k+1}-T_k}\le\frac{12}{s^2}$. Taking the expectation,
+\[
+\E_k(T_{k+1}-T_k)=-\sum_uG\zeta\zeta'-\sum_uG(f+f')\ge-\frac{4\omega}{s^4}-\frac{8\varphi}{s^2},
+\]
+because $\sum_uY(x,u,k)Y(x',u,k)\le\omega$. Apply \eqref{eq:exp} to $-\frac\Lambda n(T_{k+1}-T_k)$, which is at most $1$ in absolute value for $n$ large.
+\end{proof}
+
+\subsection{The process stays good}
+Let $\Phi_k$ be the sum of all the quantities $R^\pm_k(x,c)$, of the corresponding quantities for the columns, and of $Q_k(x,x')$ for $x\ne x'$. There are at most $5n^2$ of them.
+
+\begin{itemize}
+\item \emph{If $\Phi_k\le1$, then the state is good.} All exponents are then nonpositive. Since $V_k\ge0$ and $\eta\ge0$, this gives $\pm(S_k-1)\le E_k$, the same for the columns, and $T_k\ge\frac n2$.
+\item \emph{At the start $\Phi_0\le5n^{-2}$.} Indeed $S_0=1$ and $E_0=\theta$, and $V_0\le\frac{10\omega}{s^3}+\frac{6\varphi\omega}s\le\frac{16\omega}{s^3}$. By the choice of $\kappa$ we have $\Lambda\cdot\frac{16\omega}{s^3}=\frac\theta2$. So the exponents for rows and columns are at most $-\Lambda\theta+\frac{\Lambda\theta}2=-4\log n$. Moreover $T_0=n$, and $n\eta\le\frac\Lambda4$ for $n$ large, since $\frac{8\varphi}{s^2}=\frac8{100}$ and $\omega\to0$. So the last exponents are at most $-\frac\Lambda4\le-4\log n$.
+\end{itemize}
+
+We now define the random process for all times. As long as the state is good and $k<m$, we choose $\tau_k$ as in \S\ref{ss:draw}. If for the first time the state is not good at some time $k\leq m$, or if $k=m$, then from this time on we choose $\tau_k$ according to the matrix
+\begin{equation}\label{eq:uniform}
+X(x,u)=\frac1{n-k}\,\1[(x,u)\text{ is free at time }k],
+\end{equation}
+which is doubly stochastic; again Birkhoff's theorem gives such a permutation. At time $n$ all the cells are filled, and we have a random Latin square $L$. Let $\mathcal B$ be the event that a bad state occurs at some time $k\le m$. Up to the first bad time $\Phi$ is a supermartingale, by Lemmas~\ref{lem:rows} and~\ref{lem:codeg}, and $\Phi>1$ at the first bad time. So
+\begin{equation}\label{eq:bad}
+\Prob(\mathcal B)\le\Phi_0\le5n^{-2}.
+\end{equation}
+
+\subsection{The marginals}\label{ss:marg}
+Let $X_k$ be the doubly stochastic matrix used at time $k$; it is random, and $\Prob_k(\tau_k(x)=u)=X_k(x,u)$. For a fixed order of the symbols let $p_k=\E X_k$, so that $p_k(x,u)$ is the probability that the symbol of rank $k$ is in the cell $(x,u)$.
+
+\begin{lemma}\label{lem:early}
+If $n$ is large, then $\abs{p_k-Y(\cdot,\cdot,k)}\le\frac\eps{10}Y(\cdot,\cdot,k)$ for $k<m$, and
+\[
+p_k(x,u)=\frac1q\,\Prob\bigl((x,u)\text{ is free at time }m\bigr)\le\frac1q\Bigl(\bigl(1+\tfrac\eps{10}\bigr)A_m(x,u)+5n^{-2}\Bigr)\qquad(k\ge m).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a cell. Before the first bad time, \eqref{eq:update} gives $\E_kh_{k+1}=h_k\frac{1-X_k}{1-\zeta}=h_k-\frac{h_kf}{1-\zeta}$, and the last term is at most $\frac{2\varphi}{sn}$ in absolute value. So the mean of $h$, stopped at time $k$ or at the first bad time, is $1\pm\frac{2\varphi}s$. Since $h\le\frac1s$, the expectation of $h_k\1[\text{no bad state up to time }k]$ is $1\pm(\frac{2\varphi}s+\frac{5}{sn^2})$, by \eqref{eq:bad}.
+Without a bad state, $X_k=Y(\cdot,\cdot,k)h_k+f$ with $\abs f\le\frac\varphi n\le\frac\varphi aY$. In all cases $X_k\le1$. Therefore
+\[
+\abs{p_k-Y(\cdot,\cdot,k)}\le\Bigl(\frac{2\varphi}s+\frac5{sn^2}+\frac\varphi a\Bigr)Y(\cdot,\cdot,k)+\frac5{n^2}\le\frac\eps{10}Y(\cdot,\cdot,k),
+\]
+for $n$ large, since $\frac{2\varphi}s=\frac{\eps a}{50}$, $\frac\varphi a=\frac{\eps^2a}{100}$ and $Y\ge\frac an$.
+
+From time $m$ on we use \eqref{eq:uniform}. If a cell is free at time $k\ge m$, it is free at time $k+1$ with conditional probability $1-\frac1{n-k}$, so that its entry $\frac1{n-k}\1[\text{free at time }k]$ in \eqref{eq:uniform} is a martingale. This gives the formula for $k\ge m$. A cell free at time $m$ satisfies $1=A_mh_m$. So it is free at time $m$, without a bad state, with probability at most $A_m(1+\frac{2\varphi}s+\frac5{sn^2})$.
+\end{proof}
+
+\begin{proof}[End of the proof of Proposition~\ref{prop:latin}]
+Let the order of the symbols be uniformly random, independent of all other choices; then everything above holds conditionally on the order. Consider a cell and a symbol, let $y$ be the corresponding entry of $Y$, and let $r$ be the rank of the symbol. Then $\Prob(r\ge m)=\frac qn$. Given $r\ge m$, each other symbol has a rank $\ge m$ with probability $\frac{q-1}{n-1}\le\frac qn$, so the mean of the entry of $A_m$ in our cell is at most $y+\frac qn$. By Lemma~\ref{lem:early} the
+probability $p$ of the symbol in this cell satisfies, for $n$ large,
+\begin{align*}
+p&\le\Bigl(1+\frac\eps{10}\Bigr)y+\frac1n\Bigl(\bigl(1+\tfrac\eps{10}\bigr)\bigl(y+\tfrac qn\bigr)+5n^{-2}\Bigr)\le\Bigl(1+\frac\eps{10}+\frac{3\eps}{2a}\Bigr)y\le\Bigl(1+\frac{2\eps}a\Bigr)y,\\
+p&\ge\Bigl(1-\frac qn\Bigr)\Bigl(1-\frac\eps{10}\Bigr)y\ge\Bigl(1-\frac{2\eps}a\Bigr)y .
+\end{align*}
+We used $\frac1n\le\frac ya$, $\frac qn\le\eps+\frac1n$ and $a\le\frac12$.
+\end{proof}

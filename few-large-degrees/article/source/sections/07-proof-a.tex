@@ -1,0 +1,47 @@
+\section{Proof of Theorem~\ref{thm:A}(a)}\label{sec:proof-a}
+
+\emph{Plan.} We fix two large colours $L$ and $L'$. For the lower bound, we take a uniform factor of colour $L'$ and remove the other colours one at a time from its complement, the small ones first, the factor of colour $L$ being what remains; Lemma~\ref{lem:chain} couples this process with uniform random regular graphs, on which Theorem~\ref{thm:local} and Lemma~\ref{lem:hosts} show that the removals multiply the count by $1+o(1)$ in total. For the upper bound, the chain rule (Lemma~\ref{lem:chainrule}), with $L$ and $L'$ kept until the end on the two sides, Lemma~\ref{lem:smallterm} for the small colours and Lemma~\ref{lem:K} for the large ones bound $v$ in terms of the largest relative entropy $M$ of the unions involved; comparing with the lower bound gives $M=o(1)$, then $v\le o(1)$. Recall that $R_0=\Phi(\dd)\exp(\frac1N\sum_iu(d_i))$ and $v=\log(R(\dd)/R_0)$.
+
+Let $\dd$ be an admissible list in which every degree is at most $\Delta$ or at least $N/\omega$. If at most two degrees are larger than $\Delta$, \eqref{eq:main} holds by Theorem~\ref{thm:B2main}(i). We assume from now on that the set $\mathcal G$ of large colours has $\ell=\abs{\mathcal G}\ge3$ elements; then $\ell N/\omega\le D$, so $\ell<\omega$. All other colours are small. Fix two distinct large colours $L$ and $L'$, and let $N$ be large, depending only on $\Delta$ and $\omega$.
+
+\subsection{Lower bound}
+Consider the following process.
+\begin{enumerate}
+\item[(0)] Choose a uniform $d_{L'}$-factor $F_{L'}$ of $K_N$, among $n_0=\Nr_{d_{L'}}=(1+o(1))B(D,d_{L'})$ (Proposition~\ref{prop:regular}). The graph $G_0=K_N\setminus F_{L'}$ has exactly the law $\mu_{D-d_{L'}}$.
+\item[(1)] Remove from $G_0$ the small colours one at a time, then the large colours of $\mathcal G\setminus\{L,L'\}$ one at a time, each time taking a uniform factor of the required degree of the current graph, as in Lemma~\ref{lem:chain}. Let $i_1,\dots,i_m$ be the colours in the order of removal, $e_t=d_{i_t}$, and $G_t$, of degree $j_t$, the graph after step $t$.
+\item[(2)] The final graph $G_m$ is $d_L$-regular; it is taken as the factor of colour $L$.
+\end{enumerate}
+Let $Y=n_0\prod_{t=1}^mZ_{e_t}(G_{t-1})$, and $Y=0$ if the process fails. Every factorization of type $\dd$ is produced by exactly one trajectory, whose probability is $1/Y$; hence $\E Y=R(\dd)$. By Lemma~\ref{lem:telescope} with $J=[r]\setminus\{L'\}$ and $S=\{L\}$, then its second identity with $J=\{L'\}$, and since $\Phi_{d_L}(\{L\})=\Phi_{d_{L'}}(\{L'\})=1$ and $\abs{u(d_L)+u(d_{L'})}/N\le1/(2N)$,
+\begin{equation}\label{eq:Ya}
+ \frac Y{R_0}=(1+o(1))\prod_{t=1}^mX_t,\qquad X_t=X_{j_{t-1},e_t}(G_{t-1}),
+\end{equation}
+the factor $1+o(1)$ being deterministic.
+
+\emph{The steps.} At a small step, $j_{t-1}\ge s_{\mathcal G\setminus\{L'\}}+e_t\ge b$ and $D-j_t\ge d_{L'}\ge b$. At a large step, $e_t\ge N/\omega$, $j_{t-1}-e_t\ge d_L\ge N/\omega$ and $D-j_{t-1}\ge d_{L'}\ge N/\omega$. The current degrees $j_{t-1}$ are pairwise distinct, and so are the degrees $D-j_t$. By Lemma~\ref{lem:step}, the sum of $\delta(j_{t-1},e_t)$ over the small steps is at most $4C\sum_{j\ge b}j^{-1-\omega_0}=o(1)$, and over the at most $\omega$ large steps it is at most $4\omega\theta_N=o(1)$; indeed $\omega\theta_N\to0$, because $\omega\eps_N=C_1\omega^3N^{-1/4}\to0$ and $\omega$ times each exponential term of $\theta_N$ tends to $0$. Since $G_0$ has law $\mu_{j_0}$, Lemma~\ref{lem:chain} provides graphs $R_t$ of law $\mu_{j_t}$ such that the event $\mathcal E$ that the process does not fail and $G_t=R_t$ for all $t$ has probability $1-o(1)$.
+
+\emph{Typical value of $Y$.} On $\mathcal E$, $X_t=X_{j_{t-1},e_t}(R_{t-1})$ for every $t$. For the small steps, $\E\sum_t\abs{X_{j_{t-1},e_t}(R_{t-1})-1}\le C\sum_{j\ge b}j^{-1-\omega_0}=o(1)$ by Theorem~\ref{thm:local}. For each large step, $R_{t-1}$ is typical (Definition~\ref{def:typical}) with probability at least $1-\e^{-N^{3/2}/5}-\e^{-\psi N/\log^6N}$ by Lemma~\ref{lem:hosts}(4), and then $\abs{\log X_t}\le\eps_N+\frac1{4N}$ by Lemma~\ref{lem:hosts}(1). Hence there is $\delta_N\to0$, depending only on $\Delta$, $\omega$ and $N$, such that with probability at least $1-\delta_N$: $\mathcal E$ holds, $\sum_{\text{small }t}\abs{X_t-1}\le\delta_N$, and every large step has $\abs{\log X_t}\le\eps_N+\frac1{4N}$. On this event, by \eqref{eq:Ya} and the elementary fact of Section~\ref{sec:chains},
+\[
+ \Bigl|\log\frac Y{R_0}\Bigr|\le o(1)+2\delta_N+\omega\Bigl(\eps_N+\frac1{4N}\Bigr)=o(1).
+\]
+Therefore $R(\dd)/R_0=\E[Y/R_0]\ge\E\min(Y/R_0,1)\ge1-o(1)$, that is, $v\ge-o(1)$. In particular $R(\dd)>0$.
+
+\subsection{Upper bound}
+Let
+\[
+ \Fa=\bigl\{I\subset[r]:\ L\in I,\ L'\notin I\bigr\},\qquad M=\max_{I\in\Fa}D_I .
+\]
+The family $\Fa$ is nonempty, and for $I\in\Fa$ we have $1\le s_I\le D-1$. If $J\in\Fa$ or $[r]\setminus J\in\Fa$, then $D_J\le M$, because $D_J=D_{[r]\setminus J}$.
+
+Let $I\in\Fa$. Apply Lemma~\ref{lem:chainrule} with $S_1=\{L\}$ and $S_2=\{L'\}$, removing inside $G_I$ first the small colours of $I$ and then its large colours other than $L$, and inside $G_{[r]\setminus I}$ first the small colours of $[r]\setminus I$ and then its large colours other than $L'$. The current unions $J_t$ satisfy $L\in J_t\subset I$, so $J_t\in\Fa$; the current unions $J'_t$ satisfy $L'\in J'_t\subset[r]\setminus I$, so $[r]\setminus J'_t\in\Fa$. Hence all of them have $D_J\le M$, and degree at least $\min\{d_L,d_{L'}\}\ge b$. Since $T_{\{L\}}=T_{\{L'\}}=1=\Phi_{d_L}(\{L\})=\Phi_{d_{L'}}(\{L'\})$, the terms $f_{S_1}$ and $f_{S_2}$ vanish in the logarithm.
+\begin{itemize}
+\item For the small removals, Lemma~\ref{lem:smallterm} and \eqref{eq:sumsmall}, applied to each of the two sequences, give a total at most $o(1)(1+M)$.
+\item At a large removal of a colour of degree $e$ from $G_J$, $J$ of degree $j$, we have $N/\omega\le j\le D$ and $\min\{e,j-e\}\ge N/\omega$, because the remaining set contains $L$ or $L'$. Since $\mathcal L_\U(G_J)$ has relative entropy $D_J\le M$ with respect to $\mu_j$, Lemma~\ref{lem:K} gives $\E_\U\log X_{j,e}(G_J)\le\eps_N+\frac1{4N}+(M+\log2)\eta_N$. There are fewer than $2\omega$ large removals, and $\omega(\eps_N+\eta_N+\frac1N)\to0$; so their total is $o(1)(1+M)$.
+\item The terms $u$ of $L$ and $L'$ contribute at most $1/(2N)$.
+\end{itemize}
+Lemma~\ref{lem:chainrule} gives $v+D_I\le o(1)(1+M)$ for every $I\in\Fa$. Taking for $I$ a set that attains $M$, we get $M(1-o(1))\le-v+o(1)\le o(1)$, by the lower bound. Hence $M=o(1)$, and then $v\le o(1)$.
+
+With the lower bound, $v=o(1)$, which is \eqref{eq:main}. All the terms $o(1)$ depend only on $\Delta$, $\omega$ and $N$. Together with Theorem~\ref{thm:B2main}, this proves Theorem~\ref{thm:A}(a). \qed
+
+\begin{remark}\label{rem:proof-a}
+The proof uses Theorem~\ref{thm:B2main} only for the lists with at most two degrees larger than $\Delta$. For these lists the argument above also works, with no large removal, when two large colours exist; this is the argument of \cite[Section~3.6]{B2} for two large colours.
+\end{remark}

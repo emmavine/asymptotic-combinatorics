@@ -1,0 +1,50 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\Qlaw}{\mathbb{Q}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Ent}{\mathsf{H}}
+\newcommand{\Fac}{\mathcal{F}}          % a one-factorization
+\newcommand{\past}{\mathcal{G}}         % the past of the process
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\A}{\mathsf{A}}             % adjacency matrix of F_t
+\newcommand{\opp}{\iota}                % opposite edge
+\newcommand{\cz}{\zeta}                 % centred indicator of an edge
+\newcommand{\codeg}{\mathrm{c}}
+\newcommand{\dett}{\mathrm{const}}      % an unspecified deterministic quantity
+\newcommand{\cut}{\vartheta}            % truncation
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\aut}{aut}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\KL}{KL}
+\newcommand{\TV}{d_{\mathrm{TV}}}

@@ -1,0 +1,59 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage[top=1in,left=1in,right=1in,bottom=0.83in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,decorations.pathreplacing}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\def\UrlBreaks{\do\.\do\_\do\/\do\-}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\col}{\mathcal{C}}        % set of colours
+\newcommand{\early}{\mathcal{C}'}     % early colours
+\newcommand{\final}{\mathcal{C}''}    % final colours
+\newcommand{\Good}{\mathcal{G}}       % good event
+\newcommand{\Hyp}{\mathcal{H}}
+\newcommand{\Mat}{\mathcal{M}}
+\newcommand{\Pol}{\mathcal{P}}
+\newcommand{\obj}{\mathcal{L}}
+\newcommand{\tm}{\mathbf{t}}          % random time
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Ent}{H}
+\DeclareMathOperator{\per}{per}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+% Status of the formalization: this is the only place where it is stated.
+\newcommand{\leanstatus}{Theorems~\ref{thm:latin}, \ref{thm:onefact} and~\ref{thm:ball} have been verified in Lean~4 with the library Mathlib (version 4.36.0 of both), without any additional hypothesis. The code is in the folder \lean{latin-marginals/lean} of the repository \url{https://github.com/emmavine/asymptotic-combinatorics}. The statements are \lean{Marginals.Full.latin_marginals_interior}, \lean{Marginals.Factor.factorization_marginals_interior}, \lean{Marginals.latin_marginals} and \lean{Marginals.factorization_marginals}; the bounds \eqref{eq:radii} have been verified as well. The formal proofs depend only on the three standard axioms of Lean. Nothing else in this paper has been verified formally: neither Theorem~\ref{thm:entropy} on the entropy, nor Theorems~\ref{thm:hamilton}, \ref{thm:small} and~\ref{thm:sharp}, nor the corollaries.}
+
+\tikzset{
+  pt/.style={circle,draw,fill=black,inner sep=0pt,minimum size=4pt},
+  old/.style={very thick},
+  gone/.style={dashed,thick,red!70!black},
+  new/.style={very thick,blue!65!black},
+}

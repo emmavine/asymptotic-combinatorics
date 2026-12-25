@@ -1,0 +1,59 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+% ---------------------------------------------------------------- general
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\Qlaw}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{H}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+% ---------------------------------------------------------------- objects of the paper
+\newcommand{\dd}{\mathbf{d}}          % list of degrees
+\newcommand{\Nr}{\mathcal{N}}         % number of regular graphs
+\newcommand{\Asp}{\mathcal{A}_{\mathrm{sp}}}  % hosts with a large spectral norm
+\newcommand{\Ib}{\mathcal{I}_{\flat}}  % family of Section 8
+\newcommand{\Fa}{\mathcal{F}}          % family of Section 7
+
+% Status of the formal verification and of the audit: these sentences are written here only.
+\newcommand{\leanstatus}{The main theorem, its corollary on the conjecture of Hasheminezhad and McKay, and the estimate for the number of $d$-factors of a regular graph with a spectral gap have been verified in Lean~4 with Mathlib, without any hypothesis; the last one is verified in a slightly weaker form, for adjacency norms at most $\sqrt N\log N$ on the vectors of zero sum instead of $2N^{3/4}$, and with relative error at most $N^{-1/10}$ instead of $\e^{2N^{-1/6}}-1$.}
+\newcommand{\auditstatus}{The formalisation has been checked by a separate AI agent, which did not write it and also prepared the public version of the code: fresh compilation, comparison of the formal statements with the text, and all modules accepted one by one by \texttt{leanchecker}, an independent checker of Lean proofs. No human expert has reviewed the proofs or the article.}
+
+% Lean names
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
