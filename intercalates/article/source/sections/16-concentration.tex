@@ -1,0 +1,95 @@
+\section{Concentration of the number of perfect matchings}\label{sec:conc}
+
+\subsection{The variance of the subgraph counts}
+
+\begin{proposition}\label{prop:countvar}
+Let $F$ be a graph with $v$ vertices, $e$ edges, $\chi$ components and $v+1\le e+\chi$, and let $|c|\le C_1n^{1-\chi}j^{-e}$. Then $\Var_{\mu_j}(c\,\inj(F,G))\le Cj^{-3}$ for $1\le j\le n-1$. Consequently $\Var_{\mu_j}\Lambda_G\le Cj^{-3}$.
+\end{proposition}
+
+The last statement follows from Lemma~\ref{lem:shape}. For a set $T$ of edges on the vertex set of $F$ let $S_T=\sum_{\varphi}\prod_{f\in T}a_{\varphi f}$, the sum over the injective maps $\varphi$ from the vertices of $F$ to those of $K_{n,n}$ which preserve the sides. Say that $T$ has \emph{excess at most $k$} if $|S|\le|V(S)|+k$ for all $S\subset T$, where $V(S)$ is the set of ends of the edges of $S$.
+
+\begin{lemma}\label{lem:centredcount}
+Let $1\le j\le n-1$. If $v$ and $t=|T|$ are bounded and $T$ has excess at most $k\ge0$, then $\Var S_T\le Cn^{2v+k}p^{2t}j^{-3}$.
+\end{lemma}
+\begin{proof}
+If $t\le2$, then $S_T$ is the same number for all $G\in\regs_j$, and its variance is $0$. This is clear for $t=0$, and for $t=1$ it holds because $\sum_ea_e=0$. For $t=2$, $S_T$ is a multiple of the sum of $a_ea_{e'}$ over the ordered pairs of distinct edges of $K_{n,n}$ which meet in $V_1$, or which meet in $V_2$, or which are disjoint. As the rows and columns of $\mathbf V$ sum to zero, these three sums are $-\Sigma$, $-\Sigma$ and $\Sigma$, where $\Sigma=\sum_ea_e^2=n^2pq$.
+
+Let $t\ge3$. Expand $\E_jS_T^2$ over pairs $\varphi,\varphi'$. Let the two images of $T$ have $\sigma$ common edges and the two images of the vertices $w$ common vertices. By Lemma~\ref{lem:repeated} the expectation is at most $Cp_*^{2t-\sigma}j_*^{-(t-\sigma)}\le Cp^{2t-\sigma}j^{-(t-\sigma)}$; for $p>\frac12$ use $(1-p)/(n-j)=1/n=p/j$. There are $O(n^{2v-w})$ such pairs. Since $1/p=n/j$, their total is $O(n^{2v+\sigma-w}p^{2t}j^{-t})$. Finally $\sigma-w\le k$, because the common edges span at most $w$ vertices, and $j^{-t}\le j^{-3}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:countvar}]
+We have $\inj(F,G)=\sum_{T\subset F}p^{e-|T|}S_T$. Every $T\subset F$ has excess at most $k=e+\chi-1-v\ge0$: for a nonempty $S\subset T$ the number $|S|-|V(S)|$ is the cyclomatic number of $S$ minus its number of components, so at most $(e-v+\chi)-1$. Hence
+\[
+ \Var\bigl(c\,p^{e-|T|}S_T\bigr)\le Cn^{2-2\chi}j^{-2e}p^{2e}n^{2v+k}j^{-3}=C\,n^{1-\chi+v-e}j^{-3}\le Cj^{-3}.\qedhere
+\]
+\end{proof}
+
+\subsection{The main estimate}
+
+\begin{proposition}\label{prop:conc}
+Uniformly for $b\le j\le n$,
+\begin{equation}\label{eq:conc}
+ \E_j\Bigl|\frac Z{z_j}-1\Bigr|\le C\bigl(j^{-3/2}+n^{-2}\bigr).
+\end{equation}
+If moreover $4j\ge n$, then $\E_j(Z/z_j-1)^2\le Cn^{-3}$.
+\end{proposition}
+
+So the sum of the left side of \eqref{eq:conc} over $b\le j\le n$ tends to $0$. For the proof put $\bar\Lambda_j=\E_j\Lambda_G$ and $\Delta=\Delta(G)=\Lambda_G-\bar\Lambda_j$.
+
+\begin{proof}[Dense degrees: $4j\ge n$]
+For $j=n$ there is nothing to prove. By \eqref{eq:tpl}, $|c_i|\inj(F_i,G)\le Cn^{1-\chi}j^{-e}\cdot n^\chi j^{v-\chi}\le Cn/j\le4C$ for every $G\in\regs_j$, so $\Delta$ is bounded on \emph{all} of $\regs_j$. Put $\Upsilon=Z/(n!\,p^n\e^{\bar\Lambda_j})$. If $\|\mathbf V\|_{\op}\le\frac12j^{2/3}$, then $\|B\|_{\op}\le\frac12j^{-1/3}$ and Lemma~\ref{lem:zero} gives $\Upsilon=\exp(\Delta+O(n^{-4}))$, whence $|\Upsilon-1-\Delta|\le C(\Delta^2+n^{-4})$. By Lemma~\ref{lem:hoeffding} the other graphs have probability at most $\exp(-cn^{4/3})$, while $\Upsilon\le p^{-n}\e^{-\bar\Lambda_j}\le\e^{Cn}$ always, so they are negligible. As $\E_j\Delta=0$ and $\E_j\Delta^2\le Cn^{-3}$ by Proposition~\ref{prop:countvar}, we get $\E_j\Upsilon=1+O(n^{-3})$ and $\E_j(\Upsilon-1)^2=O(n^{-3})$. Finally $Z/z_j=\Upsilon/\E_j\Upsilon$.
+\end{proof}
+
+\begin{proof}[Sparse degrees: $b\le j$ and $4j<n$]
+Put $\alpha_j=z_j/(n!\,p^n\e^{\bar\Lambda_j})$ and $\xi=Z/z_j$. Since $\E_j\xi=1$ we have $\E_j|\xi-1|=2\E_j(1-\xi)^+$. Under the norm bound, $\log\xi=\Delta-\log\alpha_j+O(n^{-4})$. As $(1-\xi)^+\le\min(1,(-\log\xi)^+)$ and $(-\log\xi)^+\le|\Delta|+(\log\alpha_j)^++Cn^{-4}$, by Proposition~\ref{prop:countvar} and Lemma~\ref{lem:norm} it remains to prove
+\begin{equation}\label{eq:alpha}
+ \log\alpha_j\le C\bigl(j^{-3/2}+n^{-2}\bigr).
+\end{equation}
+Jensen's inequality only gives a bound in the other direction. Call $G\in\regs_j$ \emph{exceptional} if $\|B_G\|_{\op}>2j^{-1/3}$ or $|\Delta|>1$, and let $\nu=\E_j[Z\,\ind_{\{G\text{ exceptional}\}}]/z_j$. On the other graphs, by Lemma~\ref{lem:zero} and since $\e^x\le1+x+x^2$ for $|x|\le1$,
+\[
+ Z\le n!\,p^n\,\e^{\bar\Lambda_j+Cn^{-4}}(1+\Delta+\Delta^2).
+\]
+The last factor is positive for every $\Delta$, so we may average over all graphs: $(1-\nu)z_j\le n!\,p^n\e^{\bar\Lambda_j+Cn^{-4}}(1+\Var_{\mu_j}\Lambda_G)$. Hence, if $\nu\le\frac12$, $\log\alpha_j\le Cn^{-4}+Cj^{-3}+2\nu$. So it is enough to show that $\nu\le C(j^{-3/2}+n^{-2})$; then $\nu\le\frac12$ for $n$ large, because $j\ge b$.
+
+\emph{Seeing $G$ through a perfect matching.} The map $(G,M)\mapsto(G'=G\setminus M,M)$ is a bijection from the pairs ($G\in\regs_j$, $M\subset G$) to the pairs ($G'\in\regs_{j-1}$, $M\subset G'^c$). Let $r(G')$ be the proportion of the perfect matchings $M$ of $G'^c$ for which $G'\cup M$ is exceptional. The graph $G'^c$ is uniform in $\regs_{n-j+1}$, and $n-j+1\ge\frac{3n}4$. By the Cauchy--Schwarz inequality, $0\le r\le1$ and the dense case,
+\[
+ \nu=\frac{\E_{j-1}[Z(G'^c)\,r(G')]}{\E_{j-1}Z(G'^c)}\le\Bigl(\frac{\E_{n-j+1}Z^2}{z_{n-j+1}^2}\Bigr)^{1/2}\bigl(\E_{j-1}r^2\bigr)^{1/2}\le\bigl(2\,\E_{j-1}r\bigr)^{1/2}.
+\]
+It remains to show that $\E_{j-1}r\le C(n^{-4}+j^{-3})$. Let $G=G'\cup M$, and let $\Pi$ be the matrix of $M$.
+
+(i) \emph{Norm.} We have $Y_G=(1-\frac1j)Y_{G'}-\frac1j\J+\frac1p\Pi$. So if $\|B_{G'}\|_{\op}\le(j-1)^{-1/3}$ then $\|B_G\|_{\op}\le(1-\frac1j)(j-1)^{-1/3}+\frac2j\le2j^{-1/3}$. By Lemma~\ref{lem:norm} this fails with probability $O(n^{-4})$.
+
+(ii) \emph{Counts.} We have $\inj(F_i,G)=\inj(F_i,G')+\new_i(G',M)$, where $\new_i$ counts the embeddings of $F_i$ into $G$ which use an edge of $M$. With the coefficients $c_i$ of degree $j$,
+\[
+ \Delta(G)=\Delta'(G')+\varsigma+\sum_{i\in\mathcal I}c_i\,\new_i,\qquad\Delta'=\sum_ic_i\bigl(\inj(F_i,G')-\E_{j-1}\inj(F_i,\cdot)\bigr),
+\]
+where $\varsigma=\sum_ic_i(\E_{j-1}-\E_j)\inj(F_i,\cdot)=O(1/j)$ by Lemma~\ref{lem:incprob} and \eqref{eq:tpl}. So $|\Delta(G)|>1$ forces $|\Delta'|>\frac13$ or $|c_i|\,\new_i>1/(3|\mathcal I|)$ for some $i$, and
+\[
+ \E_{j-1}r\le O(n^{-4})+9\,\E_{j-1}\Delta'^2+C\sum_ic_i^4\,\E_{j-1}\E_M\new_i^4,
+\]
+where $\E_M$ is the mean over the perfect matchings of $G'^c$. As $j^{-e}\le(j-1)^{-e}$, Proposition~\ref{prop:countvar} applies at the degree $j-1$, and the second term is $O(j^{-3})$. By \eqref{eq:tpl} and Lemma~\ref{lem:new} below, the last one is $O(j^{-4})$.
+\end{proof}
+
+\begin{lemma}\label{lem:matchprob}
+Let $H\in\regs_D$ with $D\ge\frac{3n}4$, let $S$ be a bounded set of edges, and let $n$ be large. A uniform perfect matching of $H$ contains $S$ with probability at most $(4/n)^{|S|}$.
+\end{lemma}
+\begin{proof}
+Add the edges one at a time. If $S\cup\{uv\}\subset M$, at least $n-2(n-D)-|S|-1\ge\frac n4$ edges $xy$ of $M\setminus(S\cup\{uv\})$ satisfy $uy,xv\in H$. Replace $uv,xy$ by $uy,xv$. The new matching contains $S$ and determines the old one.
+\end{proof}
+
+\begin{lemma}\label{lem:new}
+Let $F$ be as in Proposition~\ref{prop:countvar} and $4j<n$. Then $\E_{j-1}\E_M\,\new^4\le Cj^{4(e-1)}n^{4(\chi-1)}$, where $\new$ counts the embeddings of $F$ into $G'\cup M$ which use an edge of $M$.
+\end{lemma}
+\begin{proof}
+First, for a bounded set $\mathcal E$ of edges of $K_{n,n}$,
+\begin{equation}\label{eq:weightsum}
+ \sum_{\varphi}n^{-|\varphi F\setminus \mathcal E|}\le Cn^{\chi-1},
+\end{equation}
+the sum over the injective maps $\varphi$ of the vertices of $F$ which preserve the sides. Let $U$ be the set of vertices of $F$ which $\varphi$ sends outside the ends of $\mathcal E$. For a given $U$ there are $O(n^{|U|})$ maps, and $\varphi F\setminus\mathcal E$ contains the images of all edges of $F$ meeting $U$. There are at least $|U|+1-\chi$ of these: if $U$ is everything this is $e\ge v+1-\chi$; otherwise at most $\chi-1$ components lie inside $U$, and a component $\mathcal C$ has at least $|\mathcal C\cap U|$ edges meeting $U$ if it is not contained in $U$, and at least $|\mathcal C|-1$ if it is.
+
+Now expand $\new^4$ over four embeddings $\varphi_1,\dots,\varphi_4$, and let $F^{\cup}=\bigcup_i\varphi_iF$. For a nonzero term, $S=F^{\cup}\cap M$ meets every $\varphi_iF$, and $F^{\cup}\setminus S\subset G'$. There are boundedly many possible sets $S$, and by Lemmas~\ref{lem:matchprob} and~\ref{lem:crudeincl}
+\[
+ \E\,\ind_{\{S\subset M,\ F^{\cup}\setminus S\subset G'\}}\le C n^{-|S|}\Bigl(\frac jn\Bigr)^{|F^{\cup}\setminus S|}=Cj^{|F^{\cup}\setminus S|}n^{-|F^{\cup}|}.
+\]
+Here $|F^{\cup}\setminus S|\le 4(e-1)$. Finally $\sum_{\varphi_1,\dots,\varphi_4}n^{-|F^{\cup}|}\le Cn^{4(\chi-1)}$, by applying \eqref{eq:weightsum} to one embedding after the other, with $\mathcal E$ the union of the previous images.
+\end{proof}

@@ -1,0 +1,38 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\Qlaw}{\mathbb{Q}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\past}{\mathcal{G}}         % the past of the process
+\newcommand{\Good}{\mathcal{E}}         % good event
+\newcommand{\net}{\mathcal{S}}          % the net
+\newcommand{\form}{\Lambda}             % the centred trilinear form
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\dev}{\Delta}               % deviation of a box
+\newcommand{\lev}[1]{[#1]}              % 4^a if a>0, else 0
+\newcommand{\cost}{\mathrm{cost}}

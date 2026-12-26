@@ -1,0 +1,71 @@
+== exact laws
+n=4 mode=0 squares=576  E X = 6/1 = 6.000000  n(n-1)/4 = 3.0000  Var X = 12.000000  Var X/(n^2/4) = 3.0000  skewness = 1.155
+ 4:432 12:144
+n=5 mode=0 squares=161280  E X = 25/7 = 3.571429  n(n-1)/4 = 5.0000  Var X = 1.530612  Var X/(n^2/4) = 0.2449  skewness = -2.540
+ 0:17280 4:144000
+n=6 mode=1 squares=9408  E X = 405/49 = 8.265306  n(n-1)/4 = 7.5000  Var X = 20.307164  Var X/(n^2/4) = 2.2564  skewness = 1.118
+ 0:40 4:1080 5:3240 7:1620 9:600 11:1080 15:1188 19:540 27:20
+n=7 mode=1 squares=16942080  E X = 11613/1103 = 10.528558  n(n-1)/4 = 10.5000  Var X = 13.692974  Var X/(n^2/4) = 1.1178  skewness = 0.531
+ 0:17760 1:14112 2:141120 3:70560 4:194040 5:846720 6:830550 7:1270080 8:1940400 9:917280 10:3501540 11:705600 12:2593080 13:70560 14:1781640 15:141120 16:1044288 18:561540 20:105840 22:171990 26:13230 30:8820 42:210
+== exact checks
+identities: all exact checks passed
+centred second moments: ok
+cells n=2 k=2: sum Col^2 = 4, I_k = 12
+cells n=3 k=2: sum Col^2 = 24, I_k = 144
+cells n=4 k=2: sum Col^2 = 576, I_k = 2880
+cells n=3 k=3: sum Col^2 = 144, I_k = 8784
+two blocks n=4 b=1: P e^{b^2} in [1.019, 1.019]
+two blocks n=4 b=2: P e^{b^2} in [0.758, 0.758]
+two blocks n=5 b=1: P e^{b^2} in [0.997, 0.997]
+two blocks n=5 b=2: P e^{b^2} in [0.303, 0.455]
+two blocks n=6 b=1: P e^{b^2} in [1.000, 1.000]
+two blocks n=6 b=2: P e^{b^2} in [0.379, 0.425]
+polynomial and Gamma identities: ok
+Theta(J), k=3, n=10: ratio to the Gaussian value 0.9536
+Theta(J), k=3, n=20: ratio to the Gaussian value 0.9759
+Theta(J), k=3, n=40: ratio to the Gaussian value 0.9877
+Theta(J), k=3, n=80: ratio to the Gaussian value 0.9938
+variance and determinant: ok
+== relative entropies and product of means
+n=3 j=1 N_j=6 z_j=1.000000 E|Z/z-1|=0.00000 E f_j=1.00000 E f_j^2=1.00000
+n=3 j=2 N_j=6 z_j=2.000000 E|Z/z-1|=0.00000 E f_j=1.00000 E f_j^2=1.00000
+n=3 j=3 N_j=1 z_j=6.000000 E|Z/z-1|=0.00000 E f_j=1.00000 E f_j^2=1.00000
+identity N_j z_j = N_{j-1} z_{n-j+1}, all j: ok
+Latin squares L=12  L/P_n=1.000000
+check L=12  H_t: 0.000000 0.000000 0.000000
+n=4 j=1 N_j=24 z_j=1.000000 E|Z/z-1|=0.00000 E f_j=1.00000 E f_j^2=1.00000
+n=4 j=2 N_j=90 z_j=2.400000 E|Z/z-1|=0.26667 E f_j=1.00000 E f_j^2=1.11111
+n=4 j=3 N_j=24 z_j=9.000000 E|Z/z-1|=0.00000 E f_j=1.11111 E f_j^2=1.23457
+n=4 j=4 N_j=1 z_j=24.000000 E|Z/z-1|=0.00000 E f_j=1.11111 E f_j^2=1.23457
+identity N_j z_j = N_{j-1} z_{n-j+1}, all j: ok
+Latin squares L=576  L/P_n=1.111111
+check L=576  H_t: 0.000000 0.058892 0.058892 0.058892
+n=5 j=1 N_j=120 z_j=1.000000 E|Z/z-1|=0.00000 E f_j=1.00000 E f_j^2=1.00000
+n=5 j=2 N_j=2040 z_j=2.588235 E|Z/z-1|=0.32086 E f_j=1.00000 E f_j^2=1.12397
+n=5 j=3 N_j=2040 z_j=12.705882 E|Z/z-1|=0.03268 E f_j=0.98737 E f_j^2=1.00255
+n=5 j=4 N_j=120 z_j=44.000000 E|Z/z-1|=0.00000 E f_j=0.92883 E f_j^2=0.86273
+n=5 j=5 N_j=1 z_j=120.000000 E|Z/z-1|=0.00000 E f_j=0.92883 E f_j^2=0.86273
+identity N_j z_j = N_{j-1} z_{n-j+1}, all j: ok
+Latin squares L=161280  L/P_n=0.928834
+check L=161280  H_t: 0.000000 0.019494 0.057847 0.057847 0.057847
+n=6 j=1 N_j=720 z_j=1.000000 E|Z/z-1|=0.00000 E f_j=1.00000 E f_j^2=1.00000
+n=6 j=2 N_j=67950 z_j=2.807947 E|Z/z-1|=0.36586 E f_j=1.00000 E f_j^2=1.18263
+n=6 j=3 N_j=297200 z_j=18.339166 E|Z/z-1|=0.03750 E f_j=1.00112 E f_j^2=1.03140
+n=6 j=4 N_j=67950 z_j=80.211921 E|Z/z-1|=0.00472 E f_j=1.00846 E f_j^2=1.02064
+n=6 j=5 N_j=720 z_j=265.000000 E|Z/z-1|=0.00000 E f_j=1.03140 E f_j^2=1.06378
+n=6 j=6 N_j=1 z_j=720.000000 E|Z/z-1|=0.00000 E f_j=1.03140 E f_j^2=1.06378
+identity N_j z_j = N_{j-1} z_{n-j+1}, all j: ok
+Latin squares L=812851200  L/P_n=1.031396
+check L=812851200  H_t: 0.000000 0.002955 0.017496 0.091997 0.091997 0.091997
+== simulations (exact values for n = 5, 6: means 25/7 and 405/49)
+n= 5 samples=200000 seed=5  mean - n(n-1)/4 = -1.430 +- 0.003   variance/(n^2/4) = 0.246 +- 0.001   skewness -2.53   excess kurtosis +4.41   Kolmogorov distance 0.5793   lag-one autocorrelation -0.002
+n= 6 samples=200000 seed=6  mean - n(n-1)/4 = +0.766 +- 0.009   variance/(n^2/4) = 2.257 +- 0.008   skewness +1.12   excess kurtosis +0.39   Kolmogorov distance 0.2117   lag-one autocorrelation -0.001
+n= 8 samples=1000000 seed=8  mean - n(n-1)/4 = +0.071 +- 0.004   variance/(n^2/4) = 1.209 +- 0.002   skewness +0.65   excess kurtosis +1.32   Kolmogorov distance 0.0298   lag-one autocorrelation -0.000
+n=10 samples=800000 seed=10  mean - n(n-1)/4 = +0.031 +- 0.006   variance/(n^2/4) = 1.109 +- 0.002   skewness +0.30   excess kurtosis +0.14   Kolmogorov distance 0.0203   lag-one autocorrelation -0.001
+n=12 samples=500000 seed=12  mean - n(n-1)/4 = +0.025 +- 0.010   variance/(n^2/4) = 1.090 +- 0.002   skewness +0.23   excess kurtosis +0.07   Kolmogorov distance 0.0172   lag-one autocorrelation +0.002
+n=16 samples=200000 seed=16  mean - n(n-1)/4 = +0.043 +- 0.017   variance/(n^2/4) = 1.069 +- 0.004   skewness +0.16   excess kurtosis +0.01   Kolmogorov distance 0.0124   lag-one autocorrelation -0.002
+n=20 samples=120000 seed=20  mean - n(n-1)/4 = +0.002 +- 0.034   variance/(n^2/4) = 1.054 +- 0.004   skewness +0.12   excess kurtosis +0.04   Kolmogorov distance 0.0108   lag-one autocorrelation -0.004
+n=24 samples=70000 seed=24  mean - n(n-1)/4 = +0.054 +- 0.041   variance/(n^2/4) = 1.045 +- 0.005   skewness +0.10   excess kurtosis +0.01   Kolmogorov distance 0.0088   lag-one autocorrelation -0.005
+n=32 samples=25000 seed=32  mean - n(n-1)/4 = +0.191 +- 0.104   variance/(n^2/4) = 1.030 +- 0.009   skewness +0.06   excess kurtosis +0.02   Kolmogorov distance 0.0071   lag-one autocorrelation -0.002
+n=40 samples=20000 seed=40  mean - n(n-1)/4 = -0.063 +- 0.136   variance/(n^2/4) = 1.029 +- 0.010   skewness +0.05   excess kurtosis -0.05   Kolmogorov distance 0.0061   lag-one autocorrelation -0.004
+n=40 samples=10000 seed=41  mean - n(n-1)/4 = +0.062 +- 0.213   variance/(n^2/4) = 1.031 +- 0.014   skewness +0.05   excess kurtosis +0.01   Kolmogorov distance 0.0076   lag-one autocorrelation +0.008

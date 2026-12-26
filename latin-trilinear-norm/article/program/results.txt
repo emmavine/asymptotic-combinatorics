@@ -1,0 +1,15 @@
+== trilinear.cpp
+n=8 random squares=20 starts=400  trilinear: max 2.203 mean 2.147 | sigma2(X)/sqrt x: x=2:1.41 x=4:1.54
+n=16 random squares=20 starts=400  trilinear: max 2.444 mean 2.378 | sigma2(X)/sqrt x: x=2:1.41 x=4:1.78 x=8:1.67
+n=32 random squares=10 starts=400  trilinear: max 2.591 mean 2.548 | sigma2(X)/sqrt x: x=2:1.41 x=4:1.76 x=8:1.89 x=16:1.62
+n=64 random squares=5 starts=600  trilinear: max 2.729 mean 2.678 | sigma2(X)/sqrt x: x=2:1.41 x=4:1.77 x=8:1.86 x=16:1.91 x=32:1.58
+n=128 random squares=3 starts=600  trilinear: max 2.759 mean 2.755 | sigma2(X)/sqrt x: x=2:1.41 x=4:1.76 x=8:1.91 x=16:1.90 x=32:1.85 x=64:1.59
+n=8 cyclic squares=1 starts=200  trilinear: max 2.828 mean 2.828 | sigma2(X)/sqrt x: x=2:1.41 x=4:2.00
+n=16 cyclic squares=1 starts=200  trilinear: max 4.000 mean 4.000 | sigma2(X)/sqrt x: x=2:1.41 x=4:2.00 x=8:2.83
+n=32 cyclic squares=1 starts=200  trilinear: max 5.657 mean 5.657 | sigma2(X)/sqrt x: x=2:1.41 x=4:2.00 x=8:2.83 x=16:4.00
+n=64 cyclic squares=1 starts=200  trilinear: max 8.000 mean 8.000 | sigma2(X)/sqrt x: x=2:1.41 x=4:2.00 x=8:2.83 x=16:4.00 x=32:4.00
+n=128 cyclic squares=1 starts=200  trilinear: max 11.314 mean 11.314 | sigma2(X)/sqrt x: x=2:1.41 x=4:2.00 x=8:2.83 x=16:4.00 x=32:5.66 x=64:5.66
+== check_three_rows.py
+form 10624  squared norms 3738  quotient 5312/1869 = 2.8421615837346175
+max |P'|/v(P') over the nonempty subsets: 14/15
+ok

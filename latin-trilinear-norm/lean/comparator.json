@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Discrepancy.theorem_discrepancy",
+    "Discrepancy.theorem_emptyBoxes",
+    "Discrepancy.theorem_existence",
+    "Spectre.theoremTrilinear",
+    "Spectre.theoremSections",
+    "DiscrepancyKN.theorem_discrepancy",
+    "DiscrepancyKN.theorem_emptyBoxes",
+    "DiscrepancyKN.theorem_existence",
+    "SpectreKN.trilinear",
+    "SpectreKN.sections"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

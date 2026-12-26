@@ -1,0 +1,45 @@
+\section{The new intercalates at each step}\label{sec:increments}
+
+\begin{proposition}[conditional mean]\label{prop:mean}
+For $A\subset\{1,\dots,\tau\}$ there are deterministic numbers $b_A(t)$ such that, for $t\le\tau$,
+\[
+ \E|B_A(t)-b_A(t)|\le Cn^{-0.2},\qquad
+ b_A(t)=\frac{a_t}2+O\Bigl(\frac{a_t(t+1)}{n^2}\Bigr)+O(n^{-0.2}).
+\]
+\end{proposition}
+\begin{proof}
+Suppose first that $\Reg(t)$ holds. For $p=\{e,\opp_i(e)\}\subset G_t$ we have $e_F(p)=2$, and Lemma~\ref{lem:second}(b) gives $\PP(p\subset M_{t+1}|\past_t)=j^{-2}(1-\frac1n+O(n^{-1.4}))$. There are at most $a_tn^2$ such pairs, so
+\[
+ B_A(t)=\frac{R_A(t)}{j^2}\Bigl(1-\frac1n\Bigr)+O(n^{-0.4}).
+\]
+By \eqref{eq:RV} and Proposition~\ref{prop:VA}, $R_A(t)$ is within $O(n^{1.8})$ of a deterministic number in mean. This gives the first bound; when $\Reg(t)$ fails we use $B_A(t)\le n^2$ and Lemma~\ref{lem:reg}.
+
+For the value, \eqref{eq:Bcrude} holds for every history. By \eqref{eq:RV} and Proposition~\ref{prop:VA},
+\[
+ \E R_A(t)=\frac{a_t}2\bigl(n^2-2tn+n+t^2\bigr)+O(a_t(t+1))=\frac{a_t}2(j^2+n)+O(a_t(t+1)),
+\]
+and $j^{-2}(j^2+n)(1-\frac1n)=1+O(\frac{t+1}{n^2})$, because $n/j^2=\frac1n+O(\frac t{n^2})$. Finally $|b_A(t)-\E B_A(t)|\le Cn^{-0.2}$.
+\end{proof}
+
+\begin{proposition}[conditional covariance]\label{prop:cov}
+Let $A,A'\subset\{1,\dots,\tau\}$ be equal or disjoint. For $t\le\tau$,
+\[
+ \E\Bigl|\Cov\bigl(Y_A(t+1),Y_{A'}(t+1)\bigm|\past_t\bigr)-\ind_{A=A'}\frac{a_t}2\Bigr|\le Cn^{0.6}.
+\]
+\end{proposition}
+\begin{proof}
+We use \eqref{eq:LQ}. By Lemmas~\ref{lem:linear} and~\ref{lem:cA}, $\E\Var(L_A|\past_t)\le Cn^{-2}n^{-1}n^3=C$. Also $|\E[Q_A|\past_t]|\le n^3\cdot Cn^{-3}$. By Lemma~\ref{lem:varall} and the Cauchy--Schwarz inequality, the covariances between linear and quadratic parts are $O(\sqrt n)$ in mean. There remains $\E[Q_AQ_{A'}|\past_t]$, a sum over $(i,p)$ and $(i',p')$ with $i\in A_t$ and $i'\in A'_t$. Suppose that $\Reg(t)$ holds, since the complementary event has a negligible contribution.
+
+If $p=p'$ then $i=i'$ by \eqref{eq:unique}, which requires $A=A'$. Here $\E[\cz_e^2\cz_{e'}^2|\past_t]=j^{-2}(1+O(\frac1n))$, and the sum is $j^{-2}R_A(t)(1+O(\frac1n))$. By Proposition~\ref{prop:VA} and \eqref{eq:RV}, $R_A(t)$ is $\frac12a_tj^2$ up to an error which is $O(n^2)$ in mean. So this part is $\frac{a_t}2+O(1)$ in mean. If $p$ and $p'$ have no common vertex, then $\omega(4)=1.4$, and the contribution is $O(n^6\cdot n^{-5.4})=O(n^{0.6})$. The other cases are those of the proof of Lemma~\ref{lem:varall}, and contribute $O(1)$.
+\end{proof}
+
+\begin{proposition}[fourth moment]\label{prop:fourth}
+If $\Reg(t)$ holds, $\E\bigl[(Y_A(t+1)-B_A(t))^4\bigm|\past_t\bigr]\le Cn^{2.6}$.
+\end{proposition}
+\begin{proof}
+It suffices to bound the fourth moments of $L_A$ and $Q_A$, whose conditional means are $O(1)$.
+
+$\E[Q_A^4|\past_t]$ is a sum over four elements $(i_1,p_1),\dots,(i_4,p_4)$. Join two of the indices $1,\dots,4$ if the corresponding pairs $p$ have a common vertex, and let $c$ be the number of components. We construct each component one element at a time. The first element has $O(n^3)$ choices and brings two edges. Each later element contains a vertex already present. If it brings two new edges it has $O(n^2)$ choices; if it brings one new edge, the other one is present and only $i$ is free, which gives $O(n)$ choices; if it brings none it has $O(1)$ choices. So the number of choices times $n^{-r}$, where $r$ is the number of distinct edges, is $O(n)$ for each component and $O(n^c)$ in all. If $c\ge3$, at least two components consist of one element, so at least four edges are isolated and occur once, and Lemma~\ref{lem:centred} gives the additional factor $n^{-1.4}$. The total is $O(n^{4-1.4}+n^2)$.
+
+For $L_A$ the weights $(a_t-c_A(e))/j$ lie in $[0,1]$, so $\E[L_A^4|\past_t]\le \sum|\E[\cz_{e_1}\cz_{e_2}\cz_{e_3}\cz_{e_4}|\past_t]|$ over all quadruples of edges. With the same components, now for single edges, the number of choices times $n^{-r}$ is again $O(n^c)$. For $c=4$ we have $s=4$ and gain $n^{-1.4}$; for $c=3$, $s\ge2$ and we gain $n^{-1}$. The total is $O(n^{2.6}+n^2)$.
+\end{proof}

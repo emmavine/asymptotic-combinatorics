@@ -1,0 +1,104 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The form}
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with the symbols $1,\dots,n$, such that every symbol occurs exactly once in each row and in each column. We identify it with the set $L$ of the $n^2$ triples $(r,c,s)$ such that the cell in row $r$ and column $c$ contains the symbol $s$. Any two coordinates of a triple of $L$ determine the third one, and can be prescribed; rows, columns and symbols play the same role. For $x,y,z\in\R^n$, indexed by rows, columns and symbols, let
+\[
+ \form_L(x,y,z)=\sum_{(r,c,s)\in L}x_ry_cz_s-\frac1n\sum_rx_r\sum_cy_c\sum_sz_s .
+\]
+If the triples were spread evenly over $[n]^3$, where $[n]=\{1,\dots,n\}$, this would be zero. We write $\norm\cdot$ for the Euclidean norm.
+
+\begin{maintheorem}\label{thm:main}
+There is a constant $C$ such that, with probability $1-o(1)$ as $n\to\infty$, a uniformly random Latin square $L$ of order $n$ satisfies
+\begin{equation}\label{eq:main}
+ |\form_L(x,y,z)|\le C\,\norm x\,\norm y\,\norm z\qquad\text{for all }x,y,z\in\R^n .
+\end{equation}
+\end{maintheorem}
+
+By the Cauchy--Schwarz inequality, over the cells, \emph{every} Latin square satisfies \eqref{eq:main} with $\sqrt n$ in place of $C$. For the addition table of $\mathbb Z/n$ this is the true order: if all three vectors are $(\cos\frac{2\pi j}n)_j$ and $n\ge3$, then $\form_L(x,y,z)=\sqrt{n/2}\,\norm x\norm y\norm z$. A bounded constant is the best that one can hope for, since three unit coordinate vectors which meet in an entry of $L$ give $1-\frac1n$.
+
+\subsection{Sums of rows}
+Let $M_r$ be the permutation matrix of the row $r$: its entry in position $(c,s)$ is $1$ if $(r,c,s)\in L$ and $0$ otherwise. For a set $X$ of rows, $\sum_{r\in X}M_r$ is the biadjacency matrix of an $|X|$-regular bipartite graph with $n+n$ vertices. Its largest singular value is $|X|$. Let $\sigma_2$ denote the second one, which is the norm of the matrix on the space of vectors with sum zero.
+
+\begin{maincorollary}\label{cor:sections}
+\begin{enumerate}
+\item[(a)] With probability $1-o(1)$, a uniformly random Latin square of order $n$ has the following property: for all $x\in\R^n$ and all $z\in\R^n$ with sum zero, $\norm{\sum_rx_rM_rz}\le C\norm x\norm z$. In particular, for every set $X$ of $k$ rows, $0<k<n$,
+\[
+ \sigma_2\Bigl(\sum_{r\in X}M_r\Bigr)\le C\sqrt{\min(k,n-k)} .
+\]
+\item[(b)] For every Latin square of order $n$ and every set $X$ of $k$ rows, $0<k<n$, we have $\sigma_2\bigl(\sum_{r\in X}M_r\bigr)\ge\sqrt{\frac{k(n-k)}{n-1}}$.
+\end{enumerate}
+\end{maincorollary}
+
+So in almost every Latin square the bipartite graph of \emph{every} set of rows is an expander of the best possible quality, up to a constant factor. Part (a) also covers sums with signs: for all $2^n$ choices of signs at the same time, $\sum_r\pm M_r$ has norm at most $C\sqrt n$ on the vectors with sum zero. The same statements hold for columns and for symbols.
+
+\subsection{Discrepancy}
+For sets $X,Y,Z\subset[n]$ of rows, columns and symbols let $L(X,Y,Z)$ be the number of triples of $L$ in the \emph{box} $X\times Y\times Z$. A box is \emph{empty} if $L(X,Y,Z)=0$.
+
+\begin{maincorollary}\label{cor:disc}
+\begin{enumerate}
+\item[(a)] With probability $1-o(1)$, a uniformly random Latin square $L$ of order $n$ satisfies
+\begin{equation}\label{eq:disc}
+ \Bigl|L(X,Y,Z)-\frac{|X||Y||Z|}n\Bigr|\le A\sqrt{|X||Y||Z|}\qquad\text{for all }X,Y,Z\subset[n],
+\end{equation}
+where $A$ is a constant. One can take $A=2600$.
+\item[(b)] With probability $1-o(1)$, every empty box of a uniformly random Latin square of order $n$ has volume $|X||Y||Z|\le A^2n^2$.
+\item[(c)] For every large $n$ there is a Latin square of order $n$ which satisfies \eqref{eq:main}, and one which satisfies \eqref{eq:disc}, with absolute constants.
+\end{enumerate}
+\end{maincorollary}
+
+This was conjectured by Linial and Luria \cite{LL}. Conjecture~1.1 there is the existence of arbitrarily large Latin squares with \eqref{eq:disc}, for permutations of any dimension; that almost every Latin square has this property is stated in the abstract of the paper, and Conjecture~1.4 is part (b). The order $n^2$ in (b) cannot be improved, for any Latin square \cite[Section~1]{LL}.
+
+\subsection{One-factorizations}
+Let $N$ be even. A \emph{one-factorization} of the complete graph $K_N$ is a list $(M_1,\dots,M_{N-1})$ of perfect matchings, called \emph{rounds}, such that every edge of $K_N$ is in exactly one of them. We also write $M_i$ for the adjacency matrix of the round $M_i$.
+
+\begin{maintheorem}\label{thm:factor}
+There is a constant $C'$ such that, with probability $1-o(1)$ as $N\to\infty$ through even integers, a uniformly random one-factorization of $K_N$ satisfies
+\[
+ \Bigl|\sum_{i=1}^{N-1}x_i\,y^{\T}M_iz-\frac1N\sum_ix_i\sum_vy_v\sum_wz_w\Bigr|\le C'\norm x\,\norm y\,\norm z\qquad\text{for all }x\in\R^{N-1},\ y,z\in\R^N .
+\]
+In particular, for every set $X$ of rounds, all the eigenvalues of the graph $\bigcup_{i\in X}M_i$, except the eigenvalue $|X|$ counted once, are at most $C'\sqrt{|X|}$ in absolute value.
+\end{maintheorem}
+
+Dotan and Linial \cite[Section~4.4.1]{DL} ask for one-factorizations in which the union of any $k$ rounds has all its nontrivial eigenvalues in $[-2\sqrt{k-1},2\sqrt{k-1}]$ (Problem~6), or in this interval enlarged on both sides by any given $\eps>0$ (Problem~7), for every fixed $k\ge3$ and all large $N$. They add that much weaker statements would be of great interest, for instance with the interval $[-k+\eps,k-\eps]$, which we understand with some $\eps>0$ depending only on $k$; and they ask what is true for almost all one-factorizations. Theorem~\ref{thm:factor} gives for almost all of them, and for all $k$ at the same time, the interval $[-C'\sqrt k,C'\sqrt k]$. For $k\le\frac N2$ this is the right order, as one sees from the trace of the square of the adjacency matrix, but we do not control the constant. So the theorem solves neither problem, and it gives the weaker statement for $k>C'^2$. In \cite[Theorem~C]{RS} the weaker statement was proved, for almost all one-factorizations, for each fixed $k\ge4$; it was also shown there that it fails for $k=3$, and that for each fixed $k\ge3$ almost no one-factorization has the property of Problem~6, nor that of Problem~7 for small $\eps$. The two results together give a gap which is uniform in $k$, also when $k$ grows with $N$.
+
+\begin{maincorollary}\label{cor:gap}
+There is a constant $c>0$ such that, with probability $1-o(1)$, a uniformly random one-factorization of $K_N$ has the following property: for every set $X$ of at least four rounds, all the eigenvalues of the graph $\bigcup_{i\in X}M_i$, except the eigenvalue $|X|$ counted once, are at most $(1-c)|X|$ in absolute value.
+\end{maincorollary}
+
+\subsection{A sharp form of a problem of Linial and Luria}
+At the end of \cite[Section~5]{LL} the discrepancy conjecture is placed in a wider problem. Let $f$ be a parameter of $k$-regular bipartite graphs with $n+n$ vertices, and let $F(k,n)$ be its optimal value. Are there Latin squares in which $f=(1+o(1))F(k,n)$ for \emph{every} set of $k$ rows? For which $f$ is this true for almost every Latin square? One of the examples given there is the largest nontrivial eigenvalue, that is, $\sigma_2$, to be minimised. Part (b) of Corollary~\ref{cor:sections} is valid for every $k$-regular bipartite graph, so the corollary gives a positive answer up to a constant factor, for almost every Latin square and for all $k$ at the same time. With the factor $1+o(1)$ the answer is negative for almost every Latin square, already for $k=3$.
+
+\begin{maintheorem}\label{thm:three}
+With probability $1-o(1)$, a uniformly random Latin square of order $n$ has three rows such that the second singular value of the sum of their permutation matrices is larger than $2.842$. The least second singular value of a $3$-regular bipartite graph with $n+n$ vertices is at most $2\sqrt2+o(1)$, and $2\sqrt2<2.829$.
+\end{maintheorem}
+
+We do not know whether exceptional Latin squares with the sharp property exist.
+
+\subsection{What was known, and credits}\label{ss:credit}
+\emph{The form.} Eberhard, Manners and Mrazovi\'c \cite{EMM} study the same trilinear form, on functions with mean zero. In our normalisation, their inequality (7.1) with $m=1$ reads $|\form_L(x,y,z)|\le\sqrt{\rho n}\,\norm x\norm y\norm z$, for a parameter $\rho$ of $L$, a spectral radius, which they define; and they prove that $\rho=o(1)$ for almost every Latin square \cite[Theorem~1.3]{EMM}. So the bound \eqref{eq:main} with $o(\sqrt n)$ in place of $C$ was known. They also remark that their inequality (7.1) may be the more natural notion of quasirandomness \cite[Remark~7.5]{EMM}. Theorem~\ref{thm:main} gives its best possible order for $m=1$; it says nothing on $\rho$ itself.
+
+\emph{Discrepancy.} Linial and Luria proved that in almost every Latin square the empty boxes have volume $O(n^2\log^2n)$, and that there are infinitely many Latin squares in which they have volume $O(n^2)$ \cite[Theorems~1.2 and~1.3]{LL}. Kwan and Sudakov \cite[Theorem~2]{KS} proved \eqref{eq:disc} for almost every Latin square with $O(\sqrt{|X||Y||Z|}\log n+n\log^2n)$ on the right. Kopfov\'a, Kwan, Montgomery and Petrova come back to the conjecture for almost every Latin square, which they compare with the expander mixing lemma \cite[Section~1.5]{KKMP}. In an update on the same page they report that an AI model seems to be able to answer all the questions of their list, this one included, and that they plan to verify these proofs. We have not seen them and know of no published version. We claim no priority over them.
+
+\emph{Random sets of rows.} Christofides and Markstr\"om \cite[Theorem~10]{CM} consider an arbitrary Latin square and $k$ symbols chosen independently and uniformly. With probability tending to one, the nontrivial eigenvalues of the sum of the $k$ permutation matrices of these symbols and of their transposes are $O(\sqrt{k\log n})$. For groups this is, with slightly better bounds, a theorem of Alon and Roichman, which we know only through \cite{CM}. Their theorem holds for every Latin square, but only for most sets of symbols. Lubotzky and Meshulam \cite{LM} prove that the union of a bounded number of independent random Latin squares gives two-dimensional expanders; their notion, coboundary expansion, is a different one.
+
+\emph{Method.} The proof of Theorem~\ref{thm:main} follows the method of Kahn and Szemer\'edi \cite{FKS} for the second eigenvalue of random regular graphs: a net, and a different treatment of light and heavy terms. For sparse tensors with independent entries, bounds of this kind without logarithmic losses were proved recently by Zhou and Zhu \cite{ZZ} and, when the entries vanish with probability at least $1-n^{-1-\eps}$, by Lucca and Pesenti \cite[Theorem~1.4]{LP}; related work of other authors is discussed in \cite[Section~1]{ZZ}. In particular Zhou and Zhu bound the heavy terms of all scales jointly \cite[Lemma~A.5 and Proposition~A.6]{ZZ}, which avoids a loss of logarithms; this idea is theirs, and we use it in Section~\ref{ss:heavy} in a form adapted to Latin squares. Their theorems do not apply directly: the entries are not independent here, and for independent entries with one expected nonzero entry on each line the norm is not bounded \cite[Table~1]{ZZ}. A Latin square has exactly one entry on each line, and this is used in Section~\ref{ss:heavy}.
+
+\emph{Comparison.} We write a Latin square as the list $(M_1,\dots,M_n)$ of its rows. Let $\U$ be the uniform law on the Latin squares of order $n$. Let $\Qlaw$ be the law of the \emph{row by row construction}: given $M_1,\dots,M_t$, the row $M_{t+1}$ is uniform among the permutations which agree nowhere with $M_1,\dots,M_t$; they exist by Hall's theorem. The total variation distance between two laws $P,P'$ on a finite set is $\max_S|P(S)-P'(S)|$.
+
+\begin{maintheorem}[\cite{Int}, \comparisonthm]\label{thm:input}
+For every fixed $\kappa<1$ the total variation distance between the laws of $(M_1,\dots,M_{\lfloor\kappa n\rfloor})$ under $\U$ and under $\Qlaw$ tends to zero as $n\to\infty$.
+\end{maintheorem}
+
+We only need it for $\kappa=\frac1{1000}$. A stronger statement in total variation was announced before by Mira \cite[Corollary~5.3]{Mira}; according to its page, that preprint is mainly AI-generated and has not been verified by a human. We use the proof given in \cite{Int}, which owes several ideas to \cite{Mira}, as explained there. Apart from Theorem~\ref{thm:input} the proof of Theorem~\ref{thm:main} is self-contained. For Theorem~\ref{thm:factor} the input is the analogous theorem for one-factorizations \cite[Theorem~B]{OF}. Corollary~\ref{cor:gap} also uses \cite[Theorem~C(a)]{RS}, and Theorem~\ref{thm:three} uses \cite[Theorem~1.4]{KKMP} and \cite[Theorem~4]{BDH}.
+
+\emph{What we have read.} We have read the statements quoted from \cite{LL,KS,KKMP,EMM,ZZ,LP,BDH,CM,LM,DL,Mira} in these papers, but we have not checked their proofs. We have not consulted \cite{FKS} and \cite{JM}, which we know through \cite{ZZ} and \cite{KS}. We looked for earlier results on arXiv and on the web, and among the papers listed as citing \cite{LL}, \cite{EMM}, \cite{ZZ} or \cite{DL}, mostly by their titles. We found no bound $O(1)$ for the form, and no bound $O(\sqrt{|X|})$ for all sets $X$ of rows or of rounds. This search was not exhaustive: some queries failed, and we have not examined the papers which cite \cite{KS} or \cite{KKMP}.
+
+\emph{Formal verification.} \leanstatus\ The proofs have not been checked by a human expert; see the declaration at the end.
+
+\subsection{The idea}\label{ss:idea}
+Suppose that the triples were chosen independently, with probability $\frac1n$ each, and fix three unit vectors. The variance of the sum in \eqref{eq:main} is about $\frac1n$. If all the products $x_ry_cz_s$ are $O(\frac1n)$, the sum deviates by $C$ with probability at most $\e^{-c(C)n}$, where $c(C)$ grows with $C$, and this is enough for a union bound over a net of $\e^{O(n)}$ triples of vectors. The larger products are rare. Their coordinates are large, so few of them must be specified, and one can afford another union bound, over the sets of coordinates of each size.
+
+For a random Latin square, probabilities as small as $\e^{-Cn}$ were out of reach: the comparisons with simpler models which come from estimates of permanents lose factors like $\e^{O(n\log^2n)}$. We use Theorem~\ref{thm:input}, which has no such loss, but only for the first rows and with an error $o(1)$. This error would be useless for each triple of vectors separately. But all the union bounds can be made \emph{before} the comparison, under $\Qlaw$, and then a single event is compared. As the rows of a random Latin square are exchangeable, and as the form is additive in $x$, the result for the first $\kappa n$ rows extends to the whole square.
+
+\subsection{Conventions}
+$\log$ is the natural logarithm. Statements are for $n$ large. In Sections~\ref{sec:row} and~\ref{sec:proof} and in Appendix~\ref{sec:constant}, $\kappa=\frac1{1000}$ and $T=\lfloor\kappa n\rfloor$. We identify a permutation with a perfect matching between the set of columns and the set of symbols. Two vertices of a bipartite graph which are on different sides and not adjacent are called \emph{non-neighbours}. For a function $F$ on a finite set, $\Sigma F$ is the sum of its values, $\norm F^2=\Sigma F^2$, and $\norm F_\infty=\max|F|$.

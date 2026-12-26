@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Sequential.theoremEntropy", "Sequential.theoremTV", "Sequential.theoremTVLinear", "Sequential.theoremSurvival"],
+  "theorem_names": ["Sequential.theoremEntropy", "Sequential.theoremTV", "Sequential.theoremTVLinear", "Sequential.theoremSurvival", "Schedules.theoremNormal", "Schedules.theoremMean", "Schedules.theoremNoSubfactorization", "Schedules.theoremOrderFour", "Schedules.theoremUnionsExpand", "Schedules.theoremUnionsThree", "Schedules.theoremUnionsExist", "Schedules.theoremTwoRounds", "Schedules.theoremTwoRoundsCycles"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

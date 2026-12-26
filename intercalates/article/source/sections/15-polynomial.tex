@@ -1,0 +1,84 @@
+\section{A polynomial and its zero-free disc}\label{sec:polynomial}
+
+The number of perfect matchings of a regular graph is the value at $1$ of a polynomial whose logarithm is, up to a negligible error, the sum of a bounded number of its Taylor coefficients. These are combinations of counts of small subgraphs. This section makes this precise.
+
+\subsection{The polynomial}
+Let $H\in\regs_j$, $Y=Y_H$ and $B=B_H$. Let $\sigma$ be a uniformly random bijection from $V_1$ to $V_2$ and
+\[
+ W_H(z)=\E_\sigma\prod_{x\in V_1}\bigl(1+zY_{x\sigma(x)}\bigr).
+\]
+Then $W_H(0)=1$ and $W_H(1)=Z(H)/(n!\,p^n)$. Let also $R_B(z)=\sum_S\prod_{e\in S}zB_e$, the sum over all sets $S$ of disjoint edges of $K_{n,n}$, the empty set included. We write $[z^i]f$ for the coefficient of $z^i$ in $f$, and $(n)_i=n(n-1)\cdots(n-i+1)$.
+
+The next lemma expresses $W_H$ through $R_B$ and a Gamma variable. The same representation is used in \cite[Appendix~A]{Mira}.
+
+\begin{lemma}[{\cite[Lemma~3.4]{DW}}]\label{lem:gamma}
+Let $\mathbf g$ have the Gamma law with shape $n+1$ and rate $n$. Then $W_H(z)=\E\,R_B(z/\mathbf g)$, in the sense that $[z^i]W_H=\E[\mathbf g^{-i}]\,[z^i]R_B$ for $0\le i\le n$, and $\E\mathbf g^{-i}=n^i/(n)_i\le\e^i$.
+\end{lemma}
+\begin{proof}
+A set of $i$ disjoint edges is contained in $\sigma$ with probability $1/(n)_i$, so $[z^i]W_H=\frac{n^i}{(n)_i}[z^i]R_B$, while $\E\mathbf g^{-i}=n^i\,\Gamma(n+1-i)/\Gamma(n+1)$. The last inequality follows from $-\sum_{l<i}\log(1-\frac ln)\le i$.
+\end{proof}
+
+\subsection{Sets of disjoint edges with small weights}\label{ss:gas}
+The next proposition is a general fact on symmetric matrices. It is \cite[Lemmas~7.2 and~7.3]{OF}, in a slightly more general form. The proof follows \cite[Appendix~A]{Mira}; we give it in full in Appendix~\ref{app:disc}, because everything else depends on it. The Gaussian identity \eqref{eq:wick} used there is due to Divoux and Wang \cite[Lemma~3.5 and proof of Proposition~3.8]{DW}. The interpolation formula \eqref{eq:tree} is a classical tool of cluster expansions, see Abdesselam and Rivasseau \cite{AR}. The statements of this section are purely asymptotic: with the constants chosen here they become effective only for extremely large $n$, since they need for instance that $b^{10^{-5}}$ be large.
+
+\begin{proposition}\label{prop:disc}
+Let $\eta=10^{-5}$. Let $\mathfrak B$ be a real symmetric $N\times N$ matrix with zero diagonal, whose rows sum to zero and have absolute sums at most $2$, and suppose that $\|\mathfrak B\|_{\op}\le2D^{-1/3}$ for some $D\ge\frac12N^{1/200}$. Let $R(z)=\sum_S\prod_{e\in S}z\mathfrak B_e$, the sum over all sets $S$ of disjoint edges of the complete graph on $\{1,\dots,N\}$. If $N$ is large, then for $|z|\le D^{2\eta}$ we have $R(z)\ne0$, and $\log R(z)=o(N)$ for the branch vanishing at $z=0$, uniformly in $z$ and $\mathfrak B$.
+\end{proposition}
+
+\subsection{Perfect matchings}
+
+\begin{lemma}\label{lem:zero}
+Let $L$ be a fixed integer with $\eta(L+1)>1200$. For $n$ large, $j\ge b$ and every $H\in\regs_j$ with $\|B_H\|_{\op}\le 2j^{-1/3}$, $W_H$ has no zero on $|z|\le j^{\eta}$ and $\log W_H(z)=O(n)$ there, for the branch vanishing at $0$. Consequently
+\begin{equation}\label{eq:finite}
+ \log W_H(1)=\Lambda_H+O(n^{-4}),\qquad \Lambda_H:=\sum_{i=1}^{L}[z^i]\log W_H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The matrix $\mathfrak B=\left(\begin{smallmatrix}0&B\\B^{\T}&0\end{smallmatrix}\right)$, of size $N=2n$, satisfies the hypotheses of Proposition~\ref{prop:disc} with $D=j$: its rows sum to zero, the absolute row sums are $2(n-j)/n$, its norm is that of $B$, and $j\ge b\ge\frac12(2n)^{1/200}$. The corresponding function $R$ is $R_B$. So $R_B(z)\ne0$ and $\log R_B(z)=o(n)$ for $|z|\le j^{2\eta}$. Let $|z|\le j^\eta$.
+
+\emph{The part of $\E R_B(z/\mathbf g)$ with $|\mathbf g-1|\ge\frac14$ is exponentially small.} By Cauchy's estimate $|[z^i]R_B|\le\e^{o(n)}j^{-2\eta i}$. For $i\le n/32$ the law of $\mathbf g$ weighted by $\mathbf g^{-i}$ is the Gamma law with shape $n+1-i$ and rate $n$, whose mean is between $\frac{31}{32}$ and $1+\frac1n$; it puts an exponentially small mass on $|\mathbf g-1|\ge\frac14$. For $i>n/32$ the factor $\e^{i}j^{-\eta i}$ suffices.
+
+\emph{The central part.} Up to a factor independent of $z$ it is $\int_{3/4}^{5/4}\e^{n\Phi_z(x)}\dif x$, where
+\[
+ \Phi_z(x)=\log x-x+1+\frac1n\log R_B(z/x).
+\]
+For complex $x$ with $|x-1|\le\frac12$ we have $|z/x|\le2j^\eta\le j^{2\eta}$, and the last term is $o(1)$ uniformly; its derivatives are $o(1)$ for $|x-1|\le0.3$. By Rouch\'e's theorem there is a unique critical point $x_z=1+o(1)$, analytic in $z$. Shift the segment of integration to $x_z+[-\frac14,\frac14]$; the two connecting pieces are exponentially small. On the new segment $\Re\Phi_z''$ is at most a negative constant, so by Laplace's method the integral is
+\[
+ (1+o(1))\,\e^{n\Phi_z(x_z)}\Bigl(\frac{2\pi}{-n\Phi_z''(x_z)}\Bigr)^{1/2},\qquad\Phi_z(x_z)=o(1).
+\]
+Hence the exponentially small parts are negligible. Divide by the same expression at $z=0$, where $W_H(0)=1$: $W_H(z)\ne0$ and $\log W_H(z)=o(n)$ on $|z|\le j^\eta$. By Cauchy's estimate $|[z^i]\log W_H|\le Cnj^{-\eta i}$, and these numbers add up to $O(nj^{-1200})=O(n^{-4})$ over $i>L$, since $j\ge b$.
+\end{proof}
+
+\subsection{Shape of the Taylor coefficients}
+
+\begin{lemma}\label{lem:invcumulant}
+For fixed $\chi$ and bounded integers $k_1,\dots,k_\chi\ge1$, the joint cumulant of $\mathbf g^{-k_1},\dots,\mathbf g^{-k_\chi}$ is $O(n^{1-\chi})$.
+\end{lemma}
+\begin{proof}
+For $\chi=1$ the cumulant is $\E\mathbf g^{-k_1}=O(1)$. Let $\chi\ge2$. For bounded $m$,
+\[
+ \log\E\mathbf g^{-m}=-\sum_{i<m}\log\Bigl(1-\frac in\Bigr)=\sum_{\nu\ge1}n^{-\nu}p_\nu(m),\qquad p_\nu(m)=\frac1\nu\sum_{i<m}i^\nu ,
+\]
+where $p_\nu$ is a polynomial of degree $\nu+1$ without constant term. For a set $S\subset\{1,\dots,\chi\}$ take $m=\sum_{s\in S}k_s$, and group the monomials of $p_\nu(\sum_{s\in S}k_s)$ according to the set $U$ of the variables $k_s$ which they involve. This gives $\log\E\prod_{s\in S}\mathbf g^{-k_s}=\sum_{\emptyset\ne U\subset S}\psi(U)$, where $\psi(U)$ does not depend on $S$, and has a term in $n^{-\nu}$ only if $|U|\le\nu+1$. So $\psi(U)=O(n^{-\max(1,|U|-1)})$, and $\phi=\e^\psi-1$ has the same order. As $\E\prod_{s\in S}\mathbf g^{-k_s}=\prod_{U\subset S}(1+\phi(U))$, the joint cumulant of all $\chi$ variables is the sum of the products $\prod\phi(U)$ over the families of sets $U$ which cover $\{1,\dots,\chi\}$ and form a connected hypergraph. Such a family satisfies $\sum_U(|U|-1)\ge\chi-1$.
+\end{proof}
+
+For graphs $F,H$ with two sides let $\inj(F,H)$ be the number of injective maps from the vertices of $F$ to those of $H$ which preserve the sides and send edges to edges.
+
+\begin{lemma}\label{lem:shape}
+There are finitely many graphs $F_i$, $i\in\mathcal I$, not depending on $n$ or $j$, each with a cycle, such that for every $H\in\regs_j$, $1\le j\le n$,
+\[
+ \Lambda_H=c_0+\sum_{i\in\mathcal I}c_i\inj(F_i,H),
+\]
+where $c_0$ and the $c_i$ depend only on $n$ and $j$. If $F_i$ has $v$ vertices, $e$ edges and $\chi$ components (isolated vertices included), then
+\begin{equation}\label{eq:tpl}
+ |c_i|\le Cn^{1-\chi}j^{-e}\qquad\text{and}\qquad v+1\le e+\chi .
+\end{equation}
+Moreover $|c_0|\le Cn$, and $|\Lambda_H|\le Cn$ for all $H\in\regs_j$.
+\end{lemma}
+\begin{proof}
+We have $[z^i]R_B=\frac1{i!}\sum\prod_{l\le i}B_{x_ly_l}$, over distinct $x_1,\dots,x_i\in V_1$ and distinct $y_1,\dots,y_i\in V_2$. The two conditions can be removed by M\"obius inversion over a pair of partitions of $\{1,\dots,i\}$, with the multiplier $\prod_U(-1)^{|U|-1}(|U|-1)!$ over their blocks. This expresses $[z^i]R_B$ through bipartite multigraphs $F$, whose vertices are the blocks and whose edges are the $i$ pairs $x_ly_l$, and the sums $\homm(F,B)$ of $\prod_{uv\in F}B_{\varphi(u)\varphi(v)}$ over all maps $\varphi$ which preserve the sides. A vertex of degree one gives zero, since the rows and columns of $B$ sum to zero. The weights and multipliers factorise over the components, so $\ell_i=[z^i]\log R_B$ is the sum of the connected terms. By Lemma~\ref{lem:gamma}, $W_H(z)=\E\exp(\sum_i\ell_iz^i\mathbf g^{-i})$ up to the order $n$. Hence $[z^i]\log W_H$ is a combination of products $\ell_{k_1}\cdots\ell_{k_\chi}$ with $\sum k_s=i$, with the joint cumulants of $\mathbf g^{-k_1},\dots,\mathbf g^{-k_\chi}$ as coefficients. By Lemma~\ref{lem:invcumulant} it is a fixed finite combination of numbers $\homm(F,B)$, where the components of $F$ have minimum degree at least two; if there are $\chi_0$ of them, the coefficient is $O(n^{1-\chi_0})$ and does not depend on $H$.
+
+In $\homm(F,B)$ write $B_{xy}=\frac1j(A_H)_{xy}-\frac1n$, expand, and split according to which vertices of $F$ have equal images. We obtain a combination of numbers $\inj(F',H)$ of simple graphs $F'$, formed by the edges which received $A_H$ after identifying the vertices with equal images and suppressing repeated edges. If $\mu$ edges received the constant and $m$ edges the matrix $A_H$, and $F'$ has $\chi$ components, $v$ vertices and $e$ edges, then the coefficient is $O(n^{1-\chi_0-\mu}j^{-m})$, and $\chi\le\chi_0+\mu$, $e\le m$. So it is $O(n^{1-\chi}j^{-e})$.
+
+If $F'$ is a forest, $\inj(F',H)$ is the number $n^\chi j^e$ of all homomorphisms, which is the same for every $H\in\regs_j$, minus the numbers $\inj$ of the proper quotients of $F'$. These have fewer vertices, no more components and no more edges, so the bound on the coefficient is preserved. By induction on the number of vertices we may assume that $F'$ has a cycle, the constants being collected in $c_0$; they are $O(n^{1-\chi}j^{-e}\cdot n^\chi j^e)=O(n)$. If $F'$ has a cycle, $v-e\le\chi-1$, and $|c_i|\inj(F_i,H)=O(n^{1-\chi}j^{-e}\cdot n^{\chi}j^{v-\chi})=O(n)$.
+\end{proof}

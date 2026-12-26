@@ -10,6 +10,8 @@ Ordered Hamiltonian decompositions of $K_N$ exist (Walecki): take the vertex set
 The sums of consecutive vertices along the path from $i$ to $i+n$ are alternately $2i+1$ and $2i$, so for different $i$ the paths are disjoint; together with the edges at $\infty$ they cover $K_N$.
 
 \subsection{Comparison of logarithms}
+This subsection repeats \TF{Section~9}, which transposes \cite[Section~2.2 and Lemma~2.1]{Mira}: the decomposition of the inclusion probabilities according to equal colours, the cyclic words and the treatment of letters which occur once are taken from there.
+
 Fix an ordered Hamiltonian decomposition $\Fac$ of $K_N$ and let $\Fac_j$ be the union of $j$ colours chosen uniformly. For a cyclic word $w$ let $X_w(\Fac)$ be as in \TF{\S9}: the average, over the assignments of distinct colours to the distinct letters, of the number of closed sequences of distinct vertices whose edges have the colours prescribed by $w$.
 
 \begin{proposition}\label{prop:comp}
@@ -23,7 +25,7 @@ This is the proof of \TF{Proposition~9.1}. It uses: the finite expansion of $\lo
 \end{proof}
 
 \subsection{Coupling and typical paths}
-Let $\delta_j=\frac12\E_{2j}|Z/z_{2j}-1|$, the total variation distance between $\mu_{2j}$ and its version biased by $Z/z_{2j}$. By Proposition~\ref{prop:conc}, $\sum_{j\ge b}^n\delta_j=o(1)$.
+Let $\delta_j=\frac12\E_{2j}|Z/z_{2j}-1|$, the total variation distance between $\mu_{2j}$ and its version biased by $Z/z_{2j}$. By Proposition~\ref{prop:conc}, $\sum_{j\ge b}^n\delta_j=o(1)$. The next lemma is the thinning of marked incidences of \cite[Appendix~B]{Mira}, written as a coupling as in \OF{Lemma~10.1}; Proposition~\ref{prop:typical} corresponds to \cite[Section~5.2]{Mira}.
 
 \begin{lemma}\label{lem:coupling}
 Let $1\le k_0<k_1<n$. There are graphs $H_j\sim\mu_{2j}$ $(k_0\le j\le k_1)$ on the same space as a construction $G_{k_1},\dots,G_{k_0}$ started from $G_{k_1}=H_{k_1}$, removing a uniform Hamilton cycle at each step, such that $\PP(\exists j:H_j\ne G_j)\le\sum_{j=k_0}^{k_1-1}(\delta_{j+1}+\delta_{n-j})$.
@@ -42,6 +44,8 @@ For the first $b$ steps Lemma~\ref{lem:nearcomplete} applies to every graph: the
 \end{proof}
 
 \subsection{Two early blocks}
+Paying for the last steps by early blocks, using the exchangeability of the colours, is an idea of \cite{Mira}, where special blocks of two and three rows are placed first to handle the last three rows. The use of two disjoint blocks in an entropy inequality is that of \cite{OF}; relative entropy is also used in \cite[Section~5.3]{Mira}, where it is shown to be bounded for a modified construction. Randomizing the labels in order to separate two blocks is an idea of \cite[Lemma~5.1]{Mira}.
+
 Let $G^{(1)}$, $G^{(2)}$ be the unions of the first $b$ and of the next $b$ cycles.
 
 \begin{proposition}\label{prop:two}

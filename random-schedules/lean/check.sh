@@ -7,13 +7,13 @@ cd "$(dirname "$0")"
 echo "== 1. No sorry, admit, axiom, native_decide or skipKernelTC in the sources"
 # Challenge.lean is left out: its "sorry" is the statement to be proved.
 if grep -rnE '\b(sorry|admit|native_decide|skipKernelTC)\b|^[[:space:]]*(@\[[^]]*\][[:space:]]*)?((private|protected|noncomputable|unsafe)[[:space:]]+)*axiom[[:space:]]' \
-    --include='*.lean' OneFactorizations Sequential Sequential.lean Solution.lean; then
+    --include='*.lean' OneFactorizations Sequential Sequential.lean Schedules Schedules.lean Solution.lean; then
   echo "FAILED: see the lines above"; exit 1
 fi
 
 echo "== 2. Build"
 log=$(mktemp)
-lake build Sequential Challenge Solution 2>&1 | tee "$log"
+lake build Sequential Schedules Challenge Solution 2>&1 | tee "$log"
 if grep "declaration uses .sorry" "$log" | grep -v "Challenge.lean" | grep -q .; then echo "FAILED: sorry"; exit 1; fi
 rm -f "$log"
 

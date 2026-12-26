@@ -1,0 +1,51 @@
+\section{The limit law}\label{sec:limit}
+
+We deduce the limit law of Theorem~\ref{thm:clt} from Theorem~\ref{thm:comparison}, which is proved in the second part of the paper. Fix an integer $K\ge100/\kappa$ and cut $\{1,\dots,n\}$ into $K$ blocks $J_1,\dots,J_K$ of sizes $\lfloor n/K\rfloor$ or $\lceil n/K\rceil$. For $1\le a\le b\le K$ let $X[a,b]$ be the sum of $X_{ik}$ over the pairs of one row of $J_a$ and one of $J_b$ (two different rows of $J_a$ if $a=b$), so that
+\[
+ X=\sum_{1\le a\le b\le K}X[a,b].
+\]
+
+\subsection{Few blocks}
+Let $\mathcal J$ be a set of at most $\kappa K/2$ blocks. Under $\U$ the joint law of the $X[a,b]$, $a,b\in\mathcal J$, does not change if the rows are permuted so that the blocks of $\mathcal J$ come first, in any order. They then occupy rows with numbers at most $\tau$, and by Theorem~\ref{thm:comparison} the law of these rows under $\U$ is within $o(1)$ of their law under $\Qlaw$. So Proposition~\ref{prop:blocks} applies to $\U$, with centres which may depend on the order chosen. But two centres $c,c'$ for the same variable $X[a,b]$ are such that $(X[a,b]-c)/n$ and $(X[a,b]-c')/n$ converge in law, under $\U$, to the same law; so $c-c'=o(n)$. We fix the centres once and for all: $c[a,b]$ is the centre obtained when $J_a,J_b$ are the first two blocks, and $c[a,a]$ the one obtained when $J_a$ is the first block. We have shown:
+\begin{equation}\label{eq:few}
+\begin{minipage}{0.85\textwidth}
+for every set $\mathcal J$ of at most $\kappa K/2$ blocks, the variables $(X[a,b]-c[a,b])/n$, $a\le b$ in $\mathcal J$, converge jointly under $\U$ to independent centred Gaussian variables $Z_{ab}$ with variances $\frac1{2K^2}$ if $a<b$ and $\frac1{4K^2}$ if $a=b$.
+\end{minipage}
+\end{equation}
+In \eqref{eq:centres} we have $\tau'\le2\lceil n/K\rceil$. The main terms add up to $\frac12\binom n2$, so the total centre is
+\begin{equation}\label{eq:mK}
+ m^{(K)}=\sum_{a\le b}c[a,b]=\frac{n(n-1)}4+\eps_{K,n},\qquad\limsup_{n\to\infty}\frac{|\eps_{K,n}|}n\le\frac CK .
+\end{equation}
+
+\subsection{Truncated moments}
+Let $(Z_{ab})_{1\le a\le b\le K}$ be independent centred Gaussian variables indexed by \emph{all} pairs of blocks, with the variances of \eqref{eq:few}. Their sum $S_K$ is a centred Gaussian variable of variance
+\[
+ \binom K2\frac1{2K^2}+K\cdot\frac1{4K^2}=\frac14 .
+\]
+For $L>0$ let $\cut_L(x)=\max(-L,\min(L,x))$ and
+\[
+ \Xi_{K,L}=\sum_{1\le a\le b\le K}\cut_L\Bigl(\frac{X[a,b]-c[a,b]}n\Bigr),\qquad S_{K,L}=\sum_{1\le a\le b\le K}\cut_L(Z_{ab}).
+\]
+Let $k=2\lfloor\kappa K/8\rfloor$. For $r\le k$ expand $\Xi_{K,L}^r$ into products of $r$ factors. The number of products depends only on $K$, and each product involves at most $2k\le\kappa K/2$ blocks. Since $\cut_L$ is bounded and continuous, \eqref{eq:few} gives
+\begin{equation}\label{eq:moments}
+ \lim_{n\to\infty}\E_\U \Xi_{K,L}^r=\E S_{K,L}^r\qquad(r\le k).
+\end{equation}
+This is the step where a small number of rows determines the whole. The sum $\Xi_{K,L}$ differs from $(X-m^{(K)})/n$ only if one of the variables is truncated, so
+\begin{equation}\label{eq:trunc}
+ \limsup_{n\to\infty}\U\Bigl(\frac{X-m^{(K)}}n\ne \Xi_{K,L}\Bigr)\le\delta(K,L):=\sum_{a\le b}\PP(|Z_{ab}|\ge L),\qquad\lim_{L\to\infty}\delta(K,L)=0 .
+\end{equation}
+
+\subsection{Conclusion}
+We compare characteristic functions. Let $u\in\mathbb R$. For real $x$ and even $k$ we have $|\e^{\ii x}-\sum_{r<k}(\ii x)^r/r!|\le x^k/k!$. We apply this to $x=u\Xi_{K,L}$ under $\U$ and to $x=uS_{K,L}$. By \eqref{eq:moments} the sums over $r<k$ have the same limit, so
+\[
+ \limsup_{n\to\infty}\bigl|\E_\U\e^{\ii u\Xi_{K,L}}-\E\e^{\ii uS_{K,L}}\bigr|\le\frac{2u^k}{k!}\,\E S_{K,L}^k\le\frac{2u^k}{k!}\,\E S_K^k=\frac{2(u^2/8)^{k/2}}{(k/2)!}=:\rho_K(u).
+\]
+For the second inequality, expand both moments: the $Z_{ab}$ are symmetric, and $\cut_L$ is odd with $|\cut_L(x)|\le|x|$, so every term of the first one lies between $0$ and the corresponding term of the second one. The equality is the formula $\E S_K^k=2^{-k}k!/(2^{k/2}(k/2)!)$. Also $|\E\e^{\ii uS_{K,L}}-\e^{-u^2/8}|\le2\delta(K,L)$. With \eqref{eq:trunc} we obtain
+\[
+ \limsup_{n\to\infty}\Bigl|\E_\U\exp\Bigl(\ii u\,\frac{X-m^{(K)}}n\Bigr)-\e^{-u^2/8}\Bigr|\le\rho_K(u)+4\delta(K,L).
+\]
+Let $L\to\infty$: the last term disappears. By \eqref{eq:mK}, replacing $m^{(K)}$ by $\frac{n(n-1)}4$ costs at most $C|u|/K$. Hence
+\[
+ \limsup_{n\to\infty}\Bigl|\E_\U\exp\Bigl(\ii u\,\frac{X-n(n-1)/4}n\Bigr)-\e^{-u^2/8}\Bigr|\le\rho_K(u)+\frac{C|u|}K .
+\]
+The left side does not depend on $K$, and the right side tends to $0$ as $K\to\infty$, because $k\to\infty$. By L\'evy's theorem $(X-\frac{n(n-1)}4)/n$ converges in law to $\mathcal N(0,\frac14)$.\qed

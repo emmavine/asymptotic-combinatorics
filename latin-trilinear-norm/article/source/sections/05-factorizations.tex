@@ -1,0 +1,82 @@
+\section{One-factorizations}\label{sec:factor}
+
+We prove Theorem~\ref{thm:factor} by the same method, and we indicate the changes. We do not follow the constants: $C$ denotes absolute constants, which do not depend on $\kappa$, and $\kappa$ is a small absolute constant, chosen after them. The constant $C'$ of the theorem is chosen last. Let $N$ be even, $d=N-1$ and $T=\lfloor\kappa N\rfloor$. We regard the rounds $M_i$ of a one-factorization of $K_N$ as involutions of the set of vertices.
+
+\subsection{Input and reductions}
+Under $\Qlaw$ the round $M_{t+1}$ is now uniform among the perfect matchings of the graph $G_t$ formed by the edges of $K_N$ which are in none of $M_1,\dots,M_t$. For $t\le T$ this graph has a perfect matching by Dirac's theorem. By \cite[Theorem~B]{OF} the total variation distance between the laws of $(M_1,\dots,M_T)$ under $\Qlaw$ and for a uniformly random one-factorization tends to zero.
+
+A triple is now $(i,v,w)$, where $i$ is a round and $v\ne w$ are vertices, and $L$ is the set of the triples with $M_i(v)=w$; so an edge of the round $i$ gives two triples. Let
+\[
+ \form(x,y,z)=\sum_{(i,v,w)\in L}x_iy_vz_w-\frac1d\sum_{(i,v,w)}x_iy_vz_w ,
+\]
+where the last sum is over all triples. This differs from the form of Theorem~\ref{thm:factor} by
+\[
+ \Bigl(\frac1d-\frac1N\Bigr)\Sigma x\,\Sigma y\,\Sigma z-\frac1d\,\Sigma x\sum_vy_vz_v ,
+\]
+which is at most $\frac2{\sqrt d}\norm x\norm y\norm z$ in absolute value. So it is enough to bound $\form$. The rounds of a uniformly random one-factorization are exchangeable. So the reduction of Section~\ref{ss:red} is valid, with the residue classes of the rounds modulo a fixed integer $K>\frac1\kappa$. Lemma~\ref{lem:net} is used in dimensions $d$ and $N$. A triple is light if $|x_iy_vz_w|\le\frac{16}N$, and \eqref{eq:split} holds with $\frac1d$ in place of $\frac1n$.
+
+\subsection{One round}
+Let $\Gamma$ be a graph with an even number $m$ of vertices, in which every vertex has at most $\nu$ non-neighbours other than itself, and suppose that $m>2+2\nu$ and that $\Gamma$ has a perfect matching. In the proof of Lemma~\ref{lem:crude} there are now $m-2$ oriented edges $(u',v')$ of $M\setminus\{uv\}$, and the bound is $\pi_\Gamma(e)\le(m-2-2\nu)^{-1}$. The proof of Lemma~\ref{lem:regular} remains valid with the following changes. One removes sets of $2i$ vertices, so that all degrees are between $D=j-2i$ and $D+2i$; the removal of the two ends of an edge replaces $D$ by $D-2$. The vertices $v$ and $v'$, which may now be adjacent, are not counted in $S$ and $S'$; still $|S'|-|S|=\deg(v')-\deg(v)$. The recursion becomes $\eta_i\le C\frac iN+C\kappa\,\eta_{i+1}$. So if $\Gamma$ is $j$-regular on $N$ vertices with $N-1-j\le\kappa N$, then $\pi_\Gamma(e)=\frac1j(1+O(\frac1N))$.
+
+\begin{lemma}\label{lem:removeK}
+Let $\Gamma$ be a graph with an odd number of vertices, at least $\frac N2$, in which every vertex has at most $\kappa N$ non-neighbours other than itself, and let $e$ be an edge of $\Gamma$. For a vertex $w$ let $p_w$ be the probability that $e\in M$, where $M$ is a uniform perfect matching of $\Gamma-w$; so $p_w=0$ if $w$ is an end of $e$. Then $p_w\le\frac CN$ for all $w$, and $|p_w-p_{w'}|\le\frac C{N^2}$ if $w$ and $w'$ are not ends of $e$.
+\end{lemma}
+\begin{proof}
+We follow the proof of Lemma~\ref{lem:remove}. Let $a_i$ be the largest value of $|p_w-p_{w'}|$ over all graphs with an odd number of vertices, at least $\frac N2-2i$, and at most $\kappa N$ non-neighbours of each vertex, all edges $e$, and all $w,w'$ which are not ends of $e$. The graph $\Gamma-w-w'$ has an odd number of vertices, so no mirror version is needed. Now $g_u=0$ for the two ends $u$ of $e$. Let $u_0$ be a vertex which is not an end of $e$. Then
+\[
+ |p_w-p_{w'}|\le\sum_u|q_u-q'_u|\,|g_u-g_{u_0}|\le2\cdot\frac CN\cdot\frac CN+C\kappa\,a_{i+1}\qquad(i\le\log N),
+\]
+and we conclude as before.
+\end{proof}
+
+For a function $F$ on the ordered pairs of distinct vertices let $Z_i[F]=\sum_vF(v,M_i(v))$, and let $\xi_i[F]$ be the difference between $Z_i[F]$ and its conditional mean given the previous rounds.
+
+\begin{lemma}\label{lem:bernsteinK}
+There are absolute constants $C$ and $\lambda_0>0$ such that for $1\le i\le T$, $\norm F_\infty\le1$ and $|\lambda|\le\lambda_0$, for every history,
+\[
+ \E_\Qlaw\bigl[\e^{\lambda\xi_i[F]}\bigm|\past_{i-1}\bigr]\le\exp\Bigl(C\lambda^2\,\frac{\norm F^2}N\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Cut the set of vertices into $9$ sets of at most $\frac N8$ elements, and $F$ into $9$ functions, according to the set which contains $v$. By H\"older's inequality it is enough to treat each of them. So let $F(v,w)=0$ unless $v\in V_1$, where $|V_1|\le\frac N8$. Go through the vertices $v$ of $V_1$ in a fixed order; if the partner of $v$ is not yet known, reveal it. At every time at most $\frac N4$ vertices have a known partner, and the rest of the round is a uniform perfect matching of the graph induced on the set $R$ of the other vertices. If $w$ is the partner of $v$, the conditional mean of $Z_i[F]$ becomes $a+f(w)$ with
+\[
+ f(w)=F(v,w)+F(w,v)+h(w),\qquad h(w)=\sum_{v'\ne w'\text{ in }R\setminus\{v,w\}}F(v',w')\,p_w(v'w'),
+\]
+where $p_w$ is the probability of Lemma~\ref{lem:removeK} for the graph induced on $R\setminus\{v\}$. Let $\tau(u)=\sum_{u'}(|F(u,u')|+|F(u',u)|)$. The lemma gives
+\[
+ |h(w)-h(w')|\le C\Bigl(\frac{\tau(w)+\tau(w')}N+\frac{\Sigma|F|}{N^2}\Bigr).
+\]
+As in the proof of Lemma~\ref{lem:bernstein}, by comparison with the mean of $h$ over $R\setminus\{v\}$, the increment $\zeta_v$ of the conditional mean satisfies $|\zeta_v|\le C$ and
+\[
+ \E\zeta_v^2\le\frac CN\sum_w\bigl(F(v,w)^2+F(w,v)^2\bigr)+\frac C{N^3}\sum_u\tau(u)^2+\frac C{N^4}(\Sigma|F|)^2 .
+\]
+Since $\sum_u\tau(u)^2\le4N\norm F^2$ and $(\Sigma|F|)^2\le N^2\norm F^2$, these bounds add up to at most $C\norm F^2/N$ over $v\in V_1$. Conclude as before.
+\end{proof}
+
+\begin{lemma}\label{lem:momentK}
+Let $L_T$ be the set of the triples of $L$ with $i\le T$, and let $w\ge0$ be a function of the triples $(i,v,v')$, $i\le T$, which vanishes unless $v$ is in a fixed set $Y$ of at most $\frac N{16}$ vertices. Then
+\[
+ \E_\Qlaw\exp\Bigl(\frac12\sum_{(i,v,v')\in L_T}w(i,v,v')\Bigr)\le\exp\Bigl(\frac CN\sum_{i,v,v'}\bigl(\e^{w(i,v,v')}-1\bigr)\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Given the previous rounds, reveal the partners in the round $i$ of the vertices $v\in Y$, in a fixed order, as in the last proof. If $v'$ is the partner of $v$, this edge contributes the factor
+\[
+ \e^{\frac12w(i,v,v')+\frac12w(i,v',v)}\le1+\tfrac12\bigl(\e^{w(i,v,v')}-1\bigr)+\tfrac12\bigl(\e^{w(i,v',v)}-1\bigr),
+\]
+and each $v'$ has conditional probability at most $\frac CN$. Multiply the resulting bounds over the vertices of $Y$ and over the rounds; each triple is counted at most twice.
+\end{proof}
+
+\subsection{Conclusion}
+\emph{Light triples.} Section~\ref{ss:light} remains valid with $d-t$ in place of $n-t$ and $\frac1d\Sigma F$ in place of $\frac1n\Sigma F$. Indeed the graph $G_t$ is $(d-t)$-regular, and the sum of $F$ over the ordered pairs $(v,w)$ such that $vw\in G_t$ is $\Sigma F-\sum_{i\le t}Z_i[F]$, since an edge which is used removes its two ordered pairs. In \eqref{eq:step} the bound for $\eps_{t+1}[F]$ is multiplied by a constant $C$. The constants $\frac1{60}$ and $4200$ are replaced by those of Lemma~\ref{lem:bernsteinK}, and $C_1$ is chosen after them.
+
+\emph{Heavy triples.} The first reduction is valid, because an ordered pair $(v,w)$ of vertices, a pair $(i,v)$ and a pair $(i,w)$ are each contained in at most one triple of $L$. The levels of the three vectors and the weights are defined as before, with $N$ in place of $n$, also for $x\in\R^d$; the inequalities up to \eqref{eq:pointwise} do not change. There are at most $\frac{4N}{4^4}$ vertices $v$ with level at least $4$. So Lemma~\ref{lem:momentK} replaces \eqref{eq:moment} by
+\[
+ \E_\Qlaw\exp\Bigl(\frac12\sum_{(i,v,v')\in L_T}w_j(i,v,v')\Bigr)\le\exp\bigl(C(1+j)N_j\bigr)
+\]
+for the level $j$. Define $B_j$ by the inequality $\frac12\sum w_j>R_j$, where the constant $64$ in $R_j$ is replaced by $C$. If no event $B_j$ occurs, the sum of $|x_iy_vz_w|$ over the remaining triples is at most $2\sum_j\theta_jR_j$, and the rest of Section~\ref{ss:heavy} does not change, except for the constants.
+
+\emph{Eigenvalues.} Let $X$ be a set of rounds and $S=\sum_{i\in X}M_i$. This is a symmetric matrix, with the eigenvalue $|X|$ for the constant vectors. By the first part of the theorem, with $x=\ind_X$, its norm on the space of vectors with sum zero is at most $C'\sqrt{|X|}$. This proves Theorem~\ref{thm:factor}.\qed
+
+\smallskip
+\emph{Proof of Corollary~\ref{cor:gap}.} If $|X|\ge4C'^2$, then $C'\sqrt{|X|}\le\frac12|X|$, and Theorem~\ref{thm:factor} applies to all these sets at the same time. For each of the finitely many integers $k$ with $4\le k<4C'^2$, \cite[Theorem~C(a)]{RS} gives $\eps_k>0$ such that, with probability $1-o(1)$, the eigenvalues in question are at most $k-\eps_k$ in absolute value for all sets $X$ of $k$ rounds. Let $c$ be the smallest of the numbers $\frac12$ and $\frac{\eps_k}k$.\qed

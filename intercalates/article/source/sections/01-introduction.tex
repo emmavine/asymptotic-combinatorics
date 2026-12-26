@@ -1,0 +1,65 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with $n$ symbols, such that every symbol occurs exactly once in each row and in each column. An \emph{intercalate} is a $2\times2$ subsquare: two rows and two columns whose four cells contain only two symbols. Intercalates are the smallest places where a Latin square can be modified, since exchanging the two symbols of an intercalate gives another Latin square. Let $X$ be the number of intercalates of a uniformly random Latin square of order $n$.
+
+McKay and Wanless \cite{MW} proved that $X\ge n^{3/2-o(1)}$ with probability $1-o(1)$, and conjectured that $X=(1+o(1))n^2/4$ with probability $1-o(1)$ (see \cite[p.~1]{KSS}). This is now known. The lower bound is due to Kwan and Sudakov \cite{KS}, and the upper bound to Kwan, Sah and Sawhney \cite[Theorem~1.1]{KSS}, who also give nearly optimal bounds for the probability of large deviations. For the mean, what was known is $\E X=(\frac14+o(1))n^2$: this is contained in a result of Allsop and Wanless \cite{AW} on Latin rectangles with any number of rows, and in \cite[Theorem~1.4]{KKMP}.
+
+How does $X$ fluctuate? Kwan, Sah and Sawhney ask for a better understanding of the mean and of the law of $X$; they note that even the variance is not easy to estimate, and they expect a Gaussian limit with a standard deviation of order $n$ \cite[Section~1.1, p.~3]{KSS}. Kopfov\'a, Kwan, Montgomery and Petrova \cite{KKMP} come back to the question: ``we do not yet know the distribution of the fluctuations'' \cite[Section~1.5, p.~5]{KKMP}. They expect a Gaussian limit with variance $(\frac14+o(1))n^2$, and explain that their method would need the probabilities of small configurations with a relative error $o(n^{-2})$. In an update on the same page they report that an AI model seems to be able to answer all the questions of their list, this one included, and that they plan to verify these proofs and to explore how to disseminate the ideas. We have not seen these proofs and know of no published version of them; we claim no priority over them. Theorem~\ref{thm:clt} below gives the limit law, the variance and the mean up to $o(n)$.
+
+\subsection{Results}
+Our main result is the following.
+\begin{maintheorem}\label{thm:clt}
+Let $X$ be the number of intercalates of a uniformly random Latin square of order $n$. As $n\to\infty$,
+\[
+ \E X=\frac{n(n-1)}4+o(n),\qquad\Var X=\Bigl(\frac14+o(1)\Bigr)n^2\qquad\text{and}\qquad\frac{X-n(n-1)/4}n\Longrightarrow\mathcal N\bigl(0,\tfrac14\bigr),
+\]
+where $\Longrightarrow$ denotes convergence in law.
+\end{maintheorem}
+
+The centring matters: the difference between $n(n-1)/4$ and $n^2/4$ is half the standard deviation of the limit law. The mean and the variance do not follow from the convergence in law, and need a separate argument.
+
+Let $\U$ be the uniform law on Latin squares of order $n$. We write a Latin square as the list $(M_1,\dots,M_n)$ of its rows. Let $\Qlaw$ be the law of the \emph{row by row construction}: $M_{t+1}$ is chosen uniformly at random among the permutations which agree nowhere with $M_1,\dots,M_t$. Such permutations exist as long as $t<n$, by Hall's theorem, so the construction always produces a Latin square; but it does not produce all of them with the same probability, already for $n=4$. Let $b=\lfloor n^{1/200}\rfloor$ and let $\Ent_n$ be the relative entropy of the law of $(M_1,\dots,M_{n-b})$ under $\U$ with respect to its law under $\Qlaw$.
+
+\begin{maintheorem}\label{thm:comparison}
+\begin{enumerate}
+\item[(a)] There is an absolute constant $c_*>0$ such that $\Ent_n=O(n^{-c_*})$ as $n\to\infty$. Consequently the total variation distance between the laws of $(M_1,\dots,M_t)$ under $\U$ and under $\Qlaw$ tends to zero, uniformly in $t\le n-b$.
+\item[(b)] If $k=k(n)=o(n^{1/3})$, the law of the first $k$ rows of a uniformly random Latin square is within $o(1)$, in total variation, of the uniform law on $k\times n$ Latin rectangles.
+\end{enumerate}
+\end{maintheorem}
+
+A $k\times n$ \emph{Latin rectangle} is a $k\times n$ array of $n$ symbols in which no symbol is repeated in a row or in a column. Our proof of (a) gives $c_*=\frac1{800}$, which is not optimised. The second assertion of (a) follows from the first: relative entropy decreases when the last rows are forgotten, and Pinsker's inequality bounds the distance by $\sqrt{\Ent_n/2}$.
+
+As an illustration of the method we also give a short proof of a theorem of Allsop and Wanless \cite{AW}. They prove more: their result holds for Latin rectangles, with the bound $O(1/n)$ for the probability of the exceptional event. A \emph{subsquare} of order $m$ is a set of $m$ rows and $m$ columns whose cells contain only $m$ symbols; it is proper if $m<n$.
+
+\begin{maintheorem}[Allsop and Wanless]\label{thm:sub}
+With probability $1-o(1)$ a uniformly random Latin square of order $n$ has no proper subsquare of any order $m\ge4$.
+\end{maintheorem}
+
+\subsection{What was known about the comparison, and what is new}\label{ss:credit}
+Statements of the type of Theorem~\ref{thm:comparison} have appeared before, in the following order.
+\begin{itemize}
+\item Kopfov\'a, Kwan, Montgomery and Petrova \cite[Theorem~1.2]{KKMP} proved the case $k=2$ of (b): the first two rows are close in total variation to two uniformly random permutations which agree nowhere. This resolves a conjecture essentially due to Cameron, and stated in this form, it seems, by Cavenagh, Greenhill and Wanless \cite{CGW}, who studied the cycles formed by two rows (see \cite[p.~2]{KKMP}). The authors of \cite{KKMP} ask for the case of an arbitrary constant $k$, and for pointwise versions \cite[Section~1.5]{KKMP}.
+\item Mineev and Devin \cite[Corollary~5.7]{Mineev} announce that for $d\le n^{3/5}/4-25\log n$ and large $n$ the number of ways to complete a $d\times n$ Latin rectangle to a Latin square does not depend on the rectangle, up to a factor which is $1+O(n^{-1/4})$ if $d\le n^{0.55}$. This means that the first $d$ rows have, up to this factor, the same probability as in a uniform rectangle, pointwise. It is much stronger than (b), but concerns fewer rows than (a).
+\item Mira \cite[Corollary~5.3]{Mira} announces that for every $h$ with $n-h\to\infty$ the first $h$ rows are within $o(1)$ in total variation of the row by row construction, and that for $h\le(1-\eps)n$, with $\eps>0$ fixed, they are also close to a uniform Latin rectangle. In total variation this is stronger than Theorem~\ref{thm:comparison}, since it covers more rows. According to its page, this preprint is mainly AI-generated and has not been verified by a human.
+\end{itemize}
+We have not verified the last two proofs, and we do not use the results. So what is new in Theorem~\ref{thm:comparison} is not the comparison in total variation; it is the convergence to zero of the relative entropy, with a polynomial rate, which our proof for the variance requires. As far as we know, Theorem~\ref{thm:clt} is new, with the reservation made above about the unpublished answers mentioned in \cite{KKMP}.
+
+Our proof of Theorem~\ref{thm:comparison} owes much to \cite{Mira}, more than a general plan. The following is taken from there, sometimes with a different proof:
+\begin{itemize}
+\item the comparison of the last rows with the first ones after a random ordering, and the idea of paying for the last rows by early blocks (there, blocks of two and three rows for the last three rows; our use of two disjoint blocks of $b$ rows in an entropy inequality is different);
+\item the comparison of $\log Z$ for $j$ rows of a fixed Latin square and for a random $j$-regular graph, through words in which every row is repeated (Proposition~\ref{prop:comp}, see \cite[Section~2.2 and Lemma~2.1]{Mira});
+\item the expansion by trees of Appendix~\ref{app:disc}, the passage to perfect matchings by a Gamma variable and the reduction of $\log Z$ to finitely many subgraph counts (Section~\ref{sec:polynomial}), which follow \cite[Appendix~A and Section~2.2]{Mira} closely;
+\item the comparison of consecutive degrees (Lemma~\ref{lem:coupling}, see \cite[Appendix~B]{Mira}) and the relabelling of a block of rows (Lemma~\ref{lem:pack}, see \cite[Lemma~5.1]{Mira});
+\item essentially, the concentration statement of Section~\ref{sec:conc}: \cite[Proposition~B.1]{Mira} shows that $\E_j\lvert Z/z_j-1\rvert$ has a small sum over the degrees, for the same graphs. Our proof is different and gives the rate $O(j^{-3/2}+n^{-2})$ for $j\ge b$;
+\item the formula \eqref{eq:Lsim} for the number of Latin squares, as the product of the mean numbers of perfect matchings \cite[Section~5]{Mira}. Mira also evaluates the product, as $(1+o(1))\,\e^{5/6-n/2}(n!)^{3n}/(n^2)!$; we do not. This value is also announced by Mineev and Devin \cite{Mineev}, with a formal proof in Lean; for Latin rectangles with $o(n/\log^2n)$ rows see also Leckey, Liebenau and Wormald \cite{LLW}.
+\end{itemize}
+Lemma~\ref{lem:gamma} and the identity \eqref{eq:wick} are due to Divoux and Wang \cite{DW}. What we have not found in \cite{Mira} is the proof that the relative entropy tends to zero (there the relative entropy of a modified construction is shown to be bounded), the second moment of Section~\ref{sec:few} and the centred moments of Section~\ref{sec:moments}. The first part of the paper, Sections~\ref{sec:matchings} to~\ref{sec:subsquares}, is independent of \cite{Mira}.
+
+Except for Section~\ref{sec:few} and the comparison of two blocks of rows in Section~\ref{ss:two}, the proof of Theorem~\ref{thm:comparison} is the transposition to complete bipartite graphs of the proof given in \cite{OF}, with the same debts, for one-factorizations of complete graphs; these are the analogue of Latin squares when $K_{n,n}$ is replaced by $K_{2n}$.
+
+\subsection{How the paper has been checked}\label{ss:status}
+The paper is self-contained: it can be read without \cite{OF} and without the formal proof, and uses only standard results. We claim no rate of convergence in Theorem~\ref{thm:clt}. \leanstatus\ No human expert has checked the paper; see the declaration at the end.
+
+\subsection{Organisation}
+After Section~\ref{sec:idea}, which explains the idea, the paper has two parts. In the first one, Sections~\ref{sec:matchings} to~\ref{sec:subsquares}, we deduce Theorems~\ref{thm:clt} and~\ref{thm:sub} from Theorem~\ref{thm:comparison}: Sections~\ref{sec:matchings} to~\ref{sec:blocks} prove a central limit theorem for the first $\kappa n$ rows of the construction, where $\kappa$ is a small constant; the limit law follows in Section~\ref{sec:limit}, the variance and the mean in Section~\ref{sec:variance} and Theorem~\ref{thm:sub} in Section~\ref{sec:subsquares}. The second part, Sections~\ref{sec:counting} to~\ref{sec:entropy}, proves Theorem~\ref{thm:comparison}; it uses nothing from the first part except the elementary Lemma~\ref{lem:crude}. An overview is given in Section~\ref{ss:overview}, and three long computations are placed in Appendices~\ref{app:few} to~\ref{app:disc}. The last sections describe the formal verification (Section~\ref{sec:formal}), numerical data (Section~\ref{sec:numerics}) and what is not proved (Section~\ref{sec:remarks}).

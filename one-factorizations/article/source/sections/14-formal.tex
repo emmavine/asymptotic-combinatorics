@@ -1,5 +1,6 @@
 \section{Formal verification}\label{sec:formal}
 
+\subsection{The formula}
 Theorem~\ref{thm:main} has been proved in Lean~4 (version \leanversion) with the library Mathlib (same version), in both of its forms: for numbered matchings and for unnumbered ones. The formal theorems have no hypothesis: apart from Mathlib, everything which they use is proved in the development.
 
 The development is available at
@@ -23,6 +24,22 @@ The general theorems of these authors are not formalised here.\par}
 
 {\sloppy The script \leanfilecheck{} builds the project and checks that the statements depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In addition, the \leanmodules{} modules of the proof have been rechecked by the kernel, one at a time, with the program \texttt{leanchecker}, Mathlib being taken as compiled. As a check of the definitions, Lean also proves that $K_4$ has $1$ and $K_6$ has $6$ one-factorizations with unnumbered matchings.\par}
 
-The formal proof follows the general architecture of this paper, but not every argument. For instance, the zero-free disc is obtained there without the forest formula, the lower bound without the coupling of Lemma~\ref{lem:coupling}, and several error terms are weaker than the ones stated here (for example in Lemma~\ref{lem:incprob} and in \eqref{eq:densez}), which is sufficient for Theorem~\ref{thm:main}. The following have \emph{not} been formally verified: Theorem~\ref{thm:tv}; Corollary~\ref{cor:union}; the sharper error terms of this text; and the theorem of Gao. Apart from Mathlib, the development imports no third-party code.
+The formal proof follows the general architecture of this paper, but not every argument. For instance, the zero-free disc is obtained there without the forest formula, the lower bound without the coupling of Lemma~\ref{lem:coupling}, and several error terms are weaker than the ones stated here (for example in Lemma~\ref{lem:incprob} and in \eqref{eq:densez}), which is sufficient for Theorem~\ref{thm:main}. Apart from Mathlib, the development imports no third-party code.
 
 The correspondence between the formal statements and Theorem~\ref{thm:main} can be checked by reading \leanfilestatement{} alone; the correctness of the proofs is checked by Lean.
+
+\subsection{The comparison with the random construction}
+Theorem~\ref{thm:tv} has been proved in Lean for $h\ge b=\lfloor N^{1/200}\rfloor$, in a separate development, with the same versions of Lean and Mathlib and without any hypothesis. It is in the folder \leanseqfolder{} of the same repository. The definitions and the statements are in the file \leanseqstatement{} (library \leanseqlibrary), which imports only Mathlib. The theorems are the following.
+{\sloppy
+\begin{itemize}
+\raggedright
+\item \leanseqtv: the total variation distance between the laws of the first $t$ rounds in the random construction and in a uniformly random numbered schedule tends to zero, uniformly in $t\le d-b$.
+\item \leanseqtvlinear: the same for $t\le\kappa N$, for every fixed $\kappa<1$.
+\item \leanseqsurvival: the random construction survives the first $t$ rounds with probability $1-o(1)$, uniformly in $t\le d-b$.
+\item \leanseqentropy: the relative entropy $\Ent$ of Section~\ref{sec:entropy} tends to zero.
+\end{itemize}
+\par}
+In the formal definition of the total variation distance the probability that the construction fails is not counted; by the third theorem it tends to zero. The proof takes the estimate of the relative entropy from the development described above and adds Pinsker's inequality. No rate of convergence is stated.
+
+\subsection{What has not been verified}
+The following have \emph{not} been formally verified: Theorem~\ref{thm:tv} for $h<b$; Corollary~\ref{cor:union}; the sharper error terms of this text; and the theorem of Gao.

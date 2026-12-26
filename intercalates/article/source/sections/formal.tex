@@ -1,0 +1,28 @@
+\section{Formal verification}\label{sec:formal}
+
+Theorems~\ref{thm:clt}, \ref{thm:comparison} and~\ref{thm:sub} have been proved in Lean~4 (version \leanversion) with the library Mathlib (same version). The formal theorems have no hypothesis: apart from Mathlib, everything which they use is proved in the development, which is available at
+\begin{center}
+\leanrepository
+\end{center}
+and uses parts of our earlier developments, in the same repository. The formal proofs were written with the AI models Claude Opus~5.6 and, for a part of them, Claude Sonnet~5.6; see the declaration at the end.
+
+\subsection{What is proved}
+{\sloppy The file to read is \leanname{Challenge.lean}. It imports only Mathlib, and contains the definitions and the statements; the proofs are given under the same names in the modules imported by \leanname{Solution.lean}. A Latin square is defined there as a list of $n$ permutations, its rows, such that every symbol occurs exactly once in every column. The total variation distance is half the sum of the absolute differences. The theorems are the following, with $b=\lfloor n^{1/200}\rfloor$.
+\begin{itemize}
+\item Theorem~\ref{thm:clt}, limit law: \leanname{Intercalates.theoremNormal}. For every real $x$, the probability that $(X-\frac{n(n-1)}4)/n\le x$ tends to the value at $x$ of the distribution function of $\mathcal N(0,\frac14)$.
+\item Theorem~\ref{thm:clt}, mean: \leanname{Intercalates.theoremMean}. $(\E X-\frac{n(n-1)}4)/n\to0$.
+\leanvarianceitem
+\item Theorem~\ref{thm:comparison}(a): \leanname{LatinSeq.theoremEntropy} and \leanname{LatinSeq.theoremTV}. For every $\eps>0$ there is $n_0$ such that for all $n\ge n_0$ and all $t\le n-b$ the relative entropy of the first $t$ rows under $\U$ with respect to $\Qlaw$ is at most $\eps$; and the same for the total variation distance.
+\leanrateitem
+\item Theorem~\ref{thm:comparison}(b): \leanname{Intercalates.Extra.theoremRows}. For every sequence $k(n)$ with $k(n)/n^{1/3}\to0$, the total variation distance tends to $0$.
+\item Theorem~\ref{thm:sub}: \leanname{Intercalates.Extra.theoremSubsquares}. The probability that there is a subsquare of some order $m$ with $4\le m<n$ tends to $0$.
+\item The relation \eqref{eq:Lsim}: \leanname{LatinSeq.numLatin_div_Pz}. It is not in this file; read also the definitions \leanname{Z}, \leanname{regs}, \leanname{Emu}, \leanname{zbar} and \leanname{Pz} in the file \leanname{Defs.lean} of the folder \leanname{LatinSeq}: they are $Z$, $\regs_j$, $\E_j$, $z_j$ and $P_j$.
+\end{itemize}
+These theorems depend only on the three standard axioms \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound}. As a test of the definitions, Lean also computes the numbers $1,2,12,576$ of Latin squares of order $1,2,3,4$, and the law of $X$ for $n=4$ given in Section~\ref{sec:numerics}.\par}
+
+\subsection{What is not verified}
+The following are \emph{not} formally verified: the value $c_*=\frac1{800}$ given by our proof of Theorem~\ref{thm:comparison}(a), and the error terms of our intermediate statements, except in the form needed for the theorems above; everything in Section~\ref{sec:remarks}; the numerical data of Section~\ref{sec:numerics}, except the law of $X$ for $n=4$; and what we say about the literature.
+
+The formal proof has the same architecture as this paper, but some arguments differ. For instance, \eqref{eq:lower} is proved without the coupling of Lemma~\ref{lem:coupling}, by following the law of $\Gamma_j$ weighted by $(1-|Z/z_j-1|)^+$, and the mean is obtained without the variance, by applying the variational formula row by row. In the other direction, Section~\ref{sec:variance} follows the formal proof, and the last step of Section~\ref{sec:limit} and the proof of Lemma~\ref{lem:centredcount} were simplified during the formalisation, and we give the simpler version.
+
+Apart from Mathlib, the only code by others is a proof of the weak form $Z_j\ge(j/\e)^n$ of the van der Waerden bound, from Gurvits's lower bound for permanents, which is derived from \url{https://github.com/nimaanari/formalization-beyond-bethe} by Nima Anari (2026, Apache License~2.0) and was first ported for the folder \leanname{gray-codes} of our repository; Br\`egman's bound, by Schrijver's induction, is taken from the same folder.

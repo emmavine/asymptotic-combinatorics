@@ -30,9 +30,9 @@ hypothesis beyond those above, and `#print axioms` shows the three standard axio
 `Classical.choice`, `Quot.sound`.
 
 - Article: Emma Vine, *One-factorizations of dense pseudorandom regular graphs: an asymptotic formula*
-  ([`../article/dense-host-factorizations.pdf`](../article/dense-host-factorizations.pdf)). DOI: [10.5281/zenodo.25616601](https://doi.org/10.5281/zenodo.25616601).
+  ([`../article/dense-host-factorizations.pdf`](../article/dense-host-factorizations.pdf)). DOI: [10.5281/zenodo.25650718](https://doi.org/10.5281/zenodo.25650718).
 - Article on the complete graph, on which the proofs rest:
-  [doi:10.5281/zenodo.25580271](https://doi.org/10.5281/zenodo.25580271).
+  [doi:10.5281/zenodo.25650699](https://doi.org/10.5281/zenodo.25650699).
 
 For degrees `g ≤ N^(1/10)`, Theorem C follows from a theorem of Portier (arXiv:2610.28395, Theorem 1.2); see the article.
 

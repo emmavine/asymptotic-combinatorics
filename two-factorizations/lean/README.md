@@ -52,9 +52,9 @@ Also:
 - The work has not been reviewed by an independent human expert.
 
 The article is Emma Vine, *An asymptotic formula for the number of 2-factorizations of the complete graph*
-([`../article/two-factorizations.pdf`](../article/two-factorizations.pdf), [doi:10.5281/zenodo.25601442](https://doi.org/10.5281/zenodo.25601442)). The method is that of the article on
-one-factorizations, [doi:10.5281/zenodo.25580271](https://doi.org/10.5281/zenodo.25580271), whose plan for the upper
-bound follows ideas of Mira, *Counting and exact uniform generation of labeled Latin squares*, preprint
+([`../article/two-factorizations.pdf`](../article/two-factorizations.pdf), [doi:10.5281/zenodo.25650709](https://doi.org/10.5281/zenodo.25650709)). The method is that of the article on
+one-factorizations, [doi:10.5281/zenodo.25650699](https://doi.org/10.5281/zenodo.25650699), many of whose arguments go back to
+Mira, *Counting and exact uniform generation of labeled Latin squares*, preprint
 [hexagon:2612.02237v1](https://hexagonmath.org/pdf/2612.02237v1), 14 December 2026.
 
 ## The statement

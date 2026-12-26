@@ -1,0 +1,89 @@
+version: "v0.4"
+
+project:
+  name: "The trilinear norm of a random Latin square"
+  description: >-
+    For a uniformly random Latin square of order n, with probability 1 - o(1), the centred trilinear form of its triples
+    is at most a constant times the product of the Euclidean norms; hence the discrepancy conjecture of Linial and Luria
+    for almost every Latin square. The same for uniformly random one-factorizations of complete graphs. The formal
+    statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05B15", "05C50", "60C05"]
+
+sources:
+  - title: "The trilinear norm of a random Latin square"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25650768"
+    type: "original-proof"
+    relationship: "other"
+    location: "latin-trilinear-norm/article/trilinear-norm.pdf in this repository"
+    note: >-
+      The trilinear bound, the bound for unions of rows and the discrepancy are formalized, without the values of the constants.
+  - title: "Discrepancy of high-dimensional permutations"
+    authors: ["Nathan Linial", "Zur Luria"]
+    id: "arXiv:1512.04123"
+    type: "paper"
+    relationship: "background"
+    note: "Source of the question (Conjectures 1.1 and 1.4). No priority is claimed with respect to answers reported by others."
+  - title: "Counting and exact uniform generation of labeled Latin squares"
+    authors: ["Mira"]
+    id: "https://hexagonmath.org/pdf/2612.02237v1"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Preprint hexagon:2612.02237v1, 14 December 2026. Its Corollary 5.3 announces the comparison in total variation which is used,
+      for more rows. Several steps of the proof of the comparison are taken from it; see README.md. It is not used
+      as a hypothesis.
+  - title: "The maximum number of Hamiltonian cycles in tournaments"
+    authors: ["Alexander Divoux", "Shouda Wang"]
+    id: "arXiv:2610.23755"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The Gaussian and Gamma identities used for the number of perfect matchings are those of this paper (Lemmas 3.4 and 3.5,
+      proof of Proposition 3.8).
+  - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25650699"
+    type: "original-proof"
+    relationship: "background"
+    note: >-
+      The part of its formal proof which is used is included (OneFactorizations/, unmodified copies of files of
+      one-factorizations/lean of this repository).
+
+status:
+  scope: >-
+    The theorems of Challenge.lean. Not formalized: the theorem on three rows; the corollary on the spectral gap of all
+    unions of at least four rounds; the bound for weighted sums of rows with general weights and with min(k, n-k) in place
+    of k; the lower bound for unions of rows; the existence of a Latin square with the trilinear bound; the values of the
+    constants and the appendix on the direct proof with the constant 2600; the numerical data and the remarks. The ten sorry of Challenge.lean are the
+    statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The results, their proofs and the Lean formalization were produced with these models.
+  notes: >-
+    This work relies heavily on an AI system. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The constant is not explicit in the formal statements. The formal proofs follow the article with other constants.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    The work has not been reviewed by an independent human expert.

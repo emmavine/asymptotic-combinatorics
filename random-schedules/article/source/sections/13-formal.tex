@@ -1,0 +1,31 @@
+\section{Formal verification}\label{sec:formal}
+
+A part of the results has been proved in Lean~4 (version \leanversion) with the library Mathlib (same version). The formal theorems have no hypothesis: apart from Mathlib, everything which they use is proved in the development, which is in the folder \leanname{random-schedules/lean} of the repository
+\begin{center}
+\leanrepository
+\end{center}
+{\sloppy The file to read is \leanname{Challenge.lean}. It imports only Mathlib, and contains the definitions and thirteen statements, whose proofs are left open in this file; they are given under the same names in \leanname{Solution.lean}. A one-factorization is defined there as a list of $d$ perfect matchings such that every edge of $K_N$ is in exactly one of them, and probabilities are proportions of one-factorizations.\par}
+
+\subsection{What is verified}
+{\raggedright
+\begin{itemize}
+\item Theorem~\ref{thm:input}: \leanname{Sequential.theoremEntropy} for the relative entropy; \leanname{Sequential.theoremTV} and \leanname{Sequential.theoremTVLinear} for the total variation distance, for all $t\le d-b$ and for $t\le\kappa N$, where $\kappa<1$ is fixed. The formal distance does not count the probability that the sequential construction fails; \leanname{Sequential.theoremSurvival} says that this probability tends to zero.
+\item Theorem~\ref{thm:clt}: \leanname{Schedules.theoremMean}, and \leanname{Schedules.theoremNormal}, which states the convergence of the distribution functions at every point.
+\item Theorem~\ref{thm:sub}: \leanname{Schedules.theoremNoSubfactorization} for all orders $m$ with $6\le m<N$ (an odd order greater than $1$ is impossible, since the colours of a sub-one-factorization are perfect matchings of its vertices), and \leanname{Schedules.theoremOrderFour} for the number of those of order $4$.
+\item Theorem~\ref{thm:two}(a) and (b): \leanname{Schedules.theoremTwoRounds} and \leanname{Schedules.theoremTwoRoundsCycles}, uniformly in the two rounds.
+\item A form of Theorem~\ref{thm:unions}(a), \leanname{Schedules.theoremUnionsExpand}: for every $r\ge4$ there is $h_r>0$ such that, with probability $1-o(1)$, for every set $D$ of $r$ colours and every set $S$ of at most $N/2$ vertices, at least $h_r|S|$ edges of $G_D$ join $S$ to its complement. Its consequence that for $r\ge4$ and all large even $N$ there is a one-factorization with this property is \leanname{Schedules.theoremUnionsExist}.
+\item A part of Theorem~\ref{thm:unions}(c), \leanname{Schedules.theoremUnionsThree}: with probability $1-o(1)$ there are three rounds whose union is not connected.
+\end{itemize}
+\par}
+These theorems depend only on the three standard axioms \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound}. The formal statements and definitions have been compared with this paper by a separate AI agent, not by a human expert.
+
+\subsection{What is not verified}
+The following are \emph{not} formally verified:
+\begin{itemize}
+\item Theorem~\ref{thm:unions} as it is stated, in terms of eigenvalues. Edge expansion implies the bound for $\lambda_2$ in part (a), by the discrete Cheeger inequality \cite[Theorem~2.4]{HLW}, but this step has not been formalised; and it does not imply the bound for $\lambda_N$. Nothing has been verified about part (b), nor, in part (c), about the description and the number of the exceptional sets $D$;
+\item Theorem~\ref{thm:two}(c), on the number of cycles;
+\item Theorems~\ref{thm:patterns}, \ref{thm:deficit} and~\ref{thm:max}, on patterns, on the deficit and on the maximum;
+\item the error terms of our intermediate statements, except in the form needed for the theorems above;
+\item the lower bound for $\Var X$ stated after Theorem~\ref{thm:clt}, the data of Section~\ref{sec:numerics}, the remarks of Section~\ref{sec:remarks}, and what we say about the literature.
+\end{itemize}
+The formal proofs follow the same general plan as this paper, but they differ from the written proofs in several places. So they confirm the statements listed above, not the text of the proofs.

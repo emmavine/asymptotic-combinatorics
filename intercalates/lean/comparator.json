@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["LatinSeq.theoremEntropy",
+    "LatinSeq.theoremEntropyLinear",
+    "LatinSeq.theoremTV",
+    "LatinSeq.theoremTVLinear",
+    "Intercalates.theoremNormal",
+    "Intercalates.theoremMean",
+    "Intercalates.Extra.theoremRows",
+    "Intercalates.Extra.theoremSubsquares",
+    "Variance.theoremSecondMoment",
+    "Variance.theoremVariance",
+    "Variance.Rate.entropyRate"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

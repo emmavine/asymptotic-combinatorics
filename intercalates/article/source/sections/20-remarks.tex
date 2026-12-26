@@ -1,0 +1,12 @@
+\section{Remarks}\label{sec:remarks}
+
+\subsection{Higher moments}
+We have not proved that the moments of $(X-\frac{n(n-1)}4)/n$ of order larger than $2$ converge. For large $u$ the variational formula \eqref{eq:DV} bounds the probability under $\U$ that a normalised block variable exceeds $u$ essentially by $\Ent_n/u^2$, up to a small power of $n$. So the method would need a better rate for the entropy, or a pointwise comparison of the two laws.
+
+\subsection{Fewer rows, and other cycles}
+For fixed $c\in(0,1)$ let $k=\lfloor cn\rfloor$ and let $X^{(k)}$ be the number of intercalates in the first $k$ rows of a uniformly random Latin square. Theorem~\ref{thm:comparison} and the argument of Section~\ref{sec:limit}, with the blocks which divide these $k$ rows, show that $(X^{(k)}-\frac{k(k-1)}4)/n$ converges in law to $\mathcal N(0,\frac{c^2}4)$.
+
+For $l\ge2$ let $X_l$ be the number of cycles of length $2l$ in the unions of two rows, over all pairs of rows, so that $X_2=X$. We expect that $X_2,\dots,X_L$ are asymptotically independent Gaussian variables, with variances $n^2/(2l)$. The scheme of this paper reduces this to an analogue of Proposition~\ref{prop:VA} for closed alternating walks of length $2l$, which we have not carried out.
+
+\subsection{The last rows}\label{ss:last}
+The number $b=\lfloor n^{1/200}\rfloor$ of rows left out in Theorem~\ref{thm:comparison}(a) is not optimised, and by \cite[Corollary~5.3]{Mira} it should be possible to replace it by any number tending to infinity. For a bounded number of remaining rows we do not expect $\Ent_n\to0$: heuristically, the number of choices for one of the last rows fluctuates by a factor which does not tend to $1$, because it depends on the short cycles of a sparse regular graph.

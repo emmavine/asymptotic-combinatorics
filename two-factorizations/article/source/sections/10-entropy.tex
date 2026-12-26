@@ -3,7 +3,7 @@
 In this section we prove $\Col(K_N)\sim P_n$. Let $\delta_j=\frac12\E_{2j}|Z/z_{2j}-1|$, the total variation distance between $\mu_{2j}$ and its version biased by $Z/z_{2j}$. By Proposition~\ref{prop:conc}, $\sum_{j\ge b}^n\delta_j=o(1)$.
 
 \subsection{Coupling and typical paths}
-The following is the analogue of \OF{Lemma~10.1}.
+The following is the analogue of \OF{Lemma~10.1}. The argument is the thinning of marked incidences of \cite[Appendix~B]{Mira}, written as a coupling; Proposition~\ref{prop:typical} corresponds to \cite[Section~5.2]{Mira}.
 \begin{lemma}\label{lem:coupling}
 Let $1\le k_0<k_1<n$. There are graphs $H_j\sim\mu_{2j}$ $(k_0\le j\le k_1)$ on the same space as a construction $G_{k_1},\dots,G_{k_0}$ started from $G_{k_1}=H_{k_1}$, removing a uniform $2$-factor at each step, such that $\PP(\exists j:H_j\ne G_j)\le\sum_{j=k_0}^{k_1-1}(\delta_{j+1}+\delta_{n-j})$.
 \end{lemma}
@@ -21,6 +21,8 @@ For the first $b$ steps Lemma~\ref{lem:nearcomplete} applies to every graph, wit
 \end{proof}
 
 \subsection{Two early blocks}
+Paying for the last steps by early blocks, using the exchangeability of the colours, is an idea of \cite{Mira}, where special blocks of two and three rows are placed first to handle the last three rows. The use of two disjoint blocks in an entropy inequality is that of \cite{OF}; relative entropy is also used in \cite[Section~5.3]{Mira}, where it is shown to be bounded for a modified construction. Randomizing the labels in order to separate two blocks is an idea of \cite[Lemma~5.1]{Mira}.
+
 Let $G^{(1)}$, $G^{(2)}$ be the unions of the first $b$ and of the next $b$ factors.
 
 \begin{proposition}\label{prop:two}

@@ -23,6 +23,7 @@ and evaluating $P_d$ is a computation (Section~\ref{sec:evaluation}). The diffic
 We therefore cut the schedule at the degree $b=\lfloor N^{1/200}\rfloor$. In the proof of Theorem~\ref{thm:main} the last $b$ colours are never separated: they enter only through the \emph{total} number $\Col(G_b)=P_bf_b(G_b)$. A feature of ordinary graphs which has no bipartite analogue makes this necessary: a regular graph need not have a perfect matching at all.
 
 \subsection{Three estimates}
+The concentration in~(b), the coupling of consecutive degrees and the comparison~(c) have counterparts in \cite{Mira} for Latin squares; the details are in Section~\ref{ss:borrowed}.
 \begin{itemize}
 \item[(a)] \emph{The small block is typical} (Section~\ref{sec:block}). For a uniform $k$-regular graph with $k\to\infty$, $k\le 2b$, we have $\E(f_k-1)^2=o(1)$. The second moment of $\Col$ counts pairs of colourings of one graph; dropping the condition that the graph be simple, it becomes a Gaussian integral of a power of a $k\times k$ permanent, which can be evaluated by Laplace's method.
 \item[(b)] \emph{Perfect matching counts are concentrated} (Sections~\ref{sec:moments} to~\ref{sec:concentration}). Uniformly for $b\le j\le d$,
@@ -41,7 +42,7 @@ The proof of \eqref{eq:concoverview} has four steps.
 \item[(c)] \emph{Logarithms can be compared} (Sections~\ref{sec:zerofree} and~\ref{sec:comparison}). Under the uniform law the graph $G_j$ is the union of $j$ colours of a random schedule, and the concentration under $\mu_j$ says nothing about it. Let $\Fac_j$ be the union of $j$ colours chosen at random from a \emph{fixed} schedule $\Fac$. Then $\sum_{j>b}(\E\log Z(\Fac_j)-\log z_j)\le o(1)+\frac Cb\sum_wX_w(\Fac)$, where the finitely many quantities $X_w(\Fac)$ count short cycles with prescribed repeated colours. The colours matter only through repetitions: a fixed subgraph with $e$ edges which uses $\sigma<e$ colours lies in $\Fac_j$ with probability about $p^{\sigma}$ instead of $p^{e}$, where $p=j/d$. A single repetition is compensated, on average, by the inclusion probabilities under $\mu_j$; the remaining excess adds up to $o(1)$ over $j>b$, except for the contribution of short cycles all of whose colours are repeated, which a particular schedule may contain in large number. This rests again on the fact that $\log Z(H)$ is, up to a negligible error, a finite combination of small subgraph counts of $H$.
 \end{itemize}
 
-\subsection{How they combine}
+\subsection{How they combine}\label{ss:combine}
 Let $\Qlaw$ be the law of the random construction and $\U$ the uniform law on numbered schedules. Summing over the first $d-b$ rounds gives the exact identity
 \[
  \frac{\Col(K_N)}{P_d}=\E_{\Qlaw}\Bigl[f_b(G_b)\prod_{j>b}\frac{Z(G_j)}{z_j}\Bigr]
@@ -56,7 +57,7 @@ The first term is at most $\Ent/2+o(1)$. Indeed, under $\U$ the colours are exch
 \[
  2\,\E_{\U}\log f_b(G_b)=\E_{\U}\log f_b(G^{(1)})f_b(G^{(2)})\le\Ent+\log\E_{\Qlaw}f_b(G^{(1)})f_b(G^{(2)})=\Ent+o(1).
 \]
-(The use of two early blocks is taken from \cite{Mira}; the entropy argument is ours.) The second term is controlled by (c) with $\Fac$ random: it is at most $o(1)+C\Ent/b$. Hence
+(Paying for the last rounds by early blocks, using the exchangeability of the colours, is an idea of \cite{Mira}, where special blocks of two and three rows are placed first to handle the last three rows, and relative entropy is also used there \cite[Section~5.3]{Mira}. The use of two disjoint copies of the block, which produces the factor $\frac12$, is how we implement it.) The second term is controlled by (c) with $\Fac$ random: it is at most $o(1)+C\Ent/b$. Hence
 \[
  \Ent+\log\frac{\Col(K_N)}{P_d}\le\frac{\Ent}{2}+O\Bigl(\frac{\Ent}{b}\Bigr)+o(1),
 \]
@@ -82,24 +83,38 @@ $L$ & fixed, $\eta(L+1)>1200$ & number of Taylor coefficients kept\\
 \end{table}
 
 \subsection{What is taken from Mira, and what is specific to the complete graph}\label{ss:borrowed}
-The overall plan of the proof of the upper bound follows ideas of \cite{Mira}, and we give complete arguments for the versions we need (Table~\ref{tab:borrowed}).
+Our proof owes much to Mira \cite{Mira}, who treats Latin squares, the bipartite analogue of our problem. The general structure is the same, and several steps are transpositions of arguments of \cite{Mira}; we give complete proofs of the versions we need (Table~\ref{tab:borrowed}). We have not checked the proofs of \cite{Mira}, and we do not use any of its statements.
 
 \begin{table}[H]
 \centering
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}}
 \toprule
-Ideas taken from \cite{Mira} & Ingredients specific to this paper\\
+In this paper & Counterpart in earlier work \\
 \midrule
-comparison of the first and the last rounds after a random ordering of the colours; the use of two early blocks to compensate for the last rounds & second moment of the number of schedules of a small regular graph, through $\E(\per X)^N$; approximate disjointness of two such graphs\\
+the asymptotic formula $\Col(K_N)\sim P_d$ & $\lvert L_n\rvert\sim\prod_d m_d$, where $\lvert L_n\rvert$ is the number of Latin squares of order $n$ and $m_d$ the mean number of perfect matchings of a random $d$-regular bipartite graph \cite[Section~5 and Theorem~1.2]{Mira}\\
 \addlinespace
-the role of repeated colours on short cycles & the implementation of this compensation through an entropy inequality\\
+Theorem~\ref{thm:tv} & \cite[Corollary~5.3]{Mira}\\
 \addlinespace
-Gaussian representation of a matching polynomial and forest interpolation (\cite[Appendix~A]{Mira}; the Gaussian identity is that of Divoux and Wang \cite{DW}) & a zero-free disc of radius a power of the degree, and the passage from all matchings to perfect matchings\\
+Lemma~\ref{lem:coupling} and Proposition~\ref{prop:typical} & the thinning of marked incidences \cite[Appendix~B]{Mira} and \cite[Section~5.2]{Mira}; the same argument\\
 \addlinespace
- & a bound for the mean deviation of the number of perfect matchings of a random regular graph, uniform over all degrees $\ge N^{1/200}$, through centred moments proved by switchings (for small degrees Gao \cite{Gao} gives the variance); evaluation of the product of expectations and of the constant\\
+summability of the mean deviation of $Z$ (Proposition~\ref{prop:conc}) & \cite[Proposition~B.1]{Mira} for bipartite graphs; our proof is different and gives a uniform rate\\
+\addlinespace
+Proposition~\ref{prop:comp} (repeated colours) & \cite[Section~2.2 and Lemma~2.1]{Mira}; the same statement and essentially the same proof\\
+\addlinespace
+Gaussian representation, tree expansion, finite expansion of $\log Z$ in subgraph counts (Section~\ref{sec:zerofree}) & \cite[Appendix~A and Section~2.2]{Mira}, followed closely; the Gaussian identity is that of \cite[Lemma~3.5 and proof of Proposition~3.8]{DW}\\
+\addlinespace
+passage from all matchings to perfect matchings by a Gamma variable & \cite[Appendix~A]{Mira}, \cite[Lemma~3.4]{DW}\\
+\addlinespace
+relabelling to separate two blocks (Lemma~\ref{lem:pack}) & idea of \cite[Lemma~5.1]{Mira}; different proof\\
+\addlinespace
+paying for the last rounds by early blocks & idea of \cite[Sections~3 and~4]{Mira}\\
+\addlinespace
+evaluation of the product (Section~\ref{sec:evaluation}) & same scheme as \cite[Lemma~2.2]{Mira}; the computation of the dense means is different\\
 \bottomrule
 \end{tabular}
 \medskip
 \caption{Origin of the ingredients.}\label{tab:borrowed}
 \end{table}
+
+As far as we know, the following is specific to this paper: the second moment for the number of schedules of a small regular graph (Section~\ref{sec:block}); the centred moments of random regular graphs proved by switchings, and the resulting norm, variance and concentration estimates (Sections~\ref{sec:moments} to~\ref{sec:concentration}; for small degrees \cite{Gao} gives the variance); a zero-free disc whose radius is a power of the degree; the use of two disjoint copies of the early block in an entropy inequality, which shows that the relative entropy tends to $0$ (in \cite{Mira} the relative entropy of a modified construction is shown to be bounded); and the constant for $K_N$.
 

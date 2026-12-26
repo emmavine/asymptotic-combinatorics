@@ -49,7 +49,7 @@ sequence, and the degree sequence of a random graph*, J. Eur. Math. Soc. 26 (202
 - The work has not been reviewed by an independent human expert.
 
 The article is Emma Vine, *An asymptotic formula for the number of one-factorizations of the complete graph*,
-[doi:10.5281/zenodo.25580271](https://doi.org/10.5281/zenodo.25580271).
+[doi:10.5281/zenodo.25650699](https://doi.org/10.5281/zenodo.25650699).
 
 ## Credit
 
@@ -58,19 +58,17 @@ B. D. McKay, *Factorisation of the complete graph into spanning regular factors*
 [doi:10.1016/j.aam.2023.102487](https://doi.org/10.1016/j.aam.2023.102487). They state neither a theorem nor a conjecture in
 this case.
 
-The overall plan of the proof of the upper bound follows ideas of Mira, *Counting and exact uniform generation of labeled
-Latin squares*, preprint [hexagon:2612.02237v1](https://hexagonmath.org/pdf/2612.02237v1), 14 December 2026 (described on
-its page as mainly AI-generated and not verified by a human).
+The structure of the proof, and several of its arguments, go back to Mira, *Counting and exact uniform generation of
+labeled Latin squares*, preprint [hexagon:2612.02237v1](https://hexagonmath.org/pdf/2612.02237v1), 14 December 2026
+(described on its page as mainly AI-generated and not verified by a human): the comparison with a product of mean
+numbers of perfect matchings, the comparison of consecutive degrees, the decomposition according to repeated colours,
+the Gaussian representation and cluster expansion, the idea of paying for the last rounds by early blocks, and the
+scheme of the evaluation. The Gaussian identity is due to Divoux and Wang
+([arXiv:2610.23755](https://arxiv.org/abs/2610.23755)). Section 2.6 of version 3 of the article says, ingredient by
+ingredient, what is taken and what is specific to the complete graph.
 
-| Ideas taken from Mira | Ingredients specific to the complete graph |
-|---|---|
-| comparison of the first and the last rounds after a random ordering of the colours; the use of two early blocks to compensate for the last rounds | second moment of the number of schedules of a small regular graph, through `E (per X)^N`; approximate disjointness of two such graphs |
-| the role of repeated colours on short cycles | the implementation of this compensation through an entropy inequality |
-| Gaussian representation of a matching polynomial and forest interpolation (Appendix A there; the Gaussian identity is that of Divoux and Wang, [arXiv:2610.23755](https://arxiv.org/abs/2610.23755)) | a zero-free disc of radius a power of the degree, and the passage from all matchings to perfect matchings |
-| | a bound for the mean deviation of the number of perfect matchings of a random regular graph, uniform over all degrees `≥ N^(1/200)`, through centred moments proved by switchings (for small degrees Gao gives the variance); evaluation of the product of expectations and of the constant |
-
-The Lean proof does not use the forest interpolation. It uses the last bound of the table only summed over the degrees from
-`N^(1/200)` to `d − N^(1/200)`.
+The Lean proof does not use the forest interpolation. It uses the bound on the mean deviation of the number of perfect
+matchings only summed over the degrees from `N^(1/200)` to `d − N^(1/200)`.
 
 ## The statement
 

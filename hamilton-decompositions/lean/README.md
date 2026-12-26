@@ -15,8 +15,8 @@ states the equivalent for ordered decompositions; it has no hypothesis, and `#pr
 axioms of Lean only: `propext`, `Classical.choice`, `Quot.sound`. The division by `n!` is not a separate formal statement.
 
 - Article: Emma Vine, *An asymptotic formula for the number of Hamiltonian decompositions of the complete graph*
-  ([`../article/hamilton-decompositions.pdf`](../article/hamilton-decompositions.pdf)). [doi:10.5281/zenodo.25601588](https://doi.org/10.5281/zenodo.25601588).
-- Companion article on 2-factorizations, on which it depends. [doi:10.5281/zenodo.25601442](https://doi.org/10.5281/zenodo.25601442).
+  ([`../article/hamilton-decompositions.pdf`](../article/hamilton-decompositions.pdf)). [doi:10.5281/zenodo.25650712](https://doi.org/10.5281/zenodo.25650712).
+- Companion article on 2-factorizations, on which it depends. [doi:10.5281/zenodo.25650709](https://doi.org/10.5281/zenodo.25650709).
 
 ## What is verified, and what is not
 
@@ -58,7 +58,7 @@ Also:
 - The work has not been reviewed by an independent human expert.
 
 The method is that of the article on one-factorizations,
-[doi:10.5281/zenodo.25580271](https://doi.org/10.5281/zenodo.25580271), whose plan for the upper bound follows ideas of
+[doi:10.5281/zenodo.25650699](https://doi.org/10.5281/zenodo.25650699), many of whose arguments go back to
 Mira, *Counting and exact uniform generation of labeled Latin squares*, preprint
 [hexagon:2612.02237v1](https://hexagonmath.org/pdf/2612.02237v1), 14 December 2026.
 

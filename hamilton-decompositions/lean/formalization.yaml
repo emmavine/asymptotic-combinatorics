@@ -19,7 +19,7 @@ classification:
 sources:
   - title: "An asymptotic formula for the number of Hamiltonian decompositions of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25601588"
+    id: "doi:10.5281/zenodo.25650712"
     type: "original-proof"
     relationship: "other"
     location: "hamilton-decompositions/article/hamilton-decompositions.pdf in this repository"
@@ -28,7 +28,7 @@ sources:
       not every lemma of the article is verified.
   - title: "An asymptotic formula for the number of 2-factorizations of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25601442"
+    id: "doi:10.5281/zenodo.25650709"
     type: "original-proof"
     relationship: "background"
     location: "two-factorizations/article/two-factorizations.pdf in this repository"
@@ -37,7 +37,7 @@ sources:
       files of two-factorizations/lean of this repository); nothing is assumed from it.
   - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25580271"
+    id: "doi:10.5281/zenodo.25650699"
     type: "original-proof"
     relationship: "background"
     note: >-
@@ -49,8 +49,8 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      Preprint hexagon:2612.02237v1, 14 December 2026. The overall plan of the upper bound follows its ideas, through the
-      article on one-factorizations.
+      Preprint hexagon:2612.02237v1, 14 December 2026. The structure of the proof, and several of its arguments, go back to it, through the article on
+      one-factorizations; the article says where each is used.
   - title: "The number of Hamiltonian decompositions of regular graphs"
     authors: ["Roman Glebov", "Zur Luria", "Benny Sudakov"]
     id: "doi:10.1007/s11856-017-1583-y"

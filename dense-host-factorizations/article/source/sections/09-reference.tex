@@ -18,11 +18,11 @@ $\|A_H/j-\Pi\|^{2\ell}\le\tr(A_H/j)^{2\ell}-1=\sum_\sigma\inj(Q_\sigma,H)\,j^{-2
 Let $H_j$ be the union of $j\ge b$ colours chosen at random from a \emph{fixed} ordered one-factorization of $G$. For every $K$, $\PP(\|A_{H_j}/j-\Pi\|>2j^{-\rho})=O(N^{-K})$, uniformly in the factorization.
 \end{lemma}
 \begin{proof}
-This is the argument of Lemma~\ref{lem:OF62}. Let $\Pi_c$ be the colour classes and $\xi_c$ independent Bernoulli of parameter $j/g$. In $\E\tr(\sum(\xi_c-j/g)\Pi_c)^{2s}$ a word of colours contributes only if each letter occurs twice at least, and then at most $N(j/g)^{\sigma}$, $\sigma$ the number of distinct letters; the total is at most $C_sNj^s$. Conditioning on exactly $j$ colours costs at most $g+1$. Markov's inequality gives $\PP(\|A_{H_j}-\frac jgA_*\|>j^{2/3})=O(N^2j^{-s/3})$, and $\|A_*/g-\Pi\|\le N^{-\delta}$.
+This is the argument of Lemma~\ref{lem:OF62}; choosing the colours independently and conditioning on their number is done in the same way in the proof of \cite[Lemma~2.1]{Mira}. Let $\Pi_c$ be the colour classes and $\xi_c$ independent Bernoulli of parameter $j/g$. In $\E\tr(\sum(\xi_c-j/g)\Pi_c)^{2s}$ a word of colours contributes only if each letter occurs twice at least, and then at most $N(j/g)^{\sigma}$, $\sigma$ the number of distinct letters; the total is at most $C_sNj^s$. Conditioning on exactly $j$ colours costs at most $g+1$. Markov's inequality gives $\PP(\|A_{H_j}-\frac jgA_*\|>j^{2/3})=O(N^2j^{-s/3})$, and $\|A_*/g-\Pi\|\le N^{-\delta}$.
 \end{proof}
 
 \subsection{Concentration on the complete graph from degree $N^\kappa$}
-The next proposition is \cite[Proposition~9.1]{OF} with the threshold $N^{1/200}$ lowered to $N^\kappa$. There the statement reads: uniformly for $b\le j\le d$, $\E_{\mu_j}|Z/z_j-1|\le C(j^{-3/2}+N^{-2})$, and for $2j\ge n$, $\E_{\mu_j}(Z/z_j-1)^2\le CN^{-3}$ and $\log z_j=\log(\pmk p^n)+\E_{\mu_j}\Lambda_G+O(N^{-3})$. We repeat the proof with the changes. Here $p=j/d$, $b=\lceil N^\kappa\rceil$, $\bar\Lambda_j=\E_j\Lambda_G$.
+The next proposition is \cite[Proposition~9.1]{OF} with the threshold $N^{1/200}$ lowered to $N^\kappa$. There the statement reads: uniformly for $b\le j\le d$, $\E_{\mu_j}|Z/z_j-1|\le C(j^{-3/2}+N^{-2})$, and for $2j\ge n$, $\E_{\mu_j}(Z/z_j-1)^2\le CN^{-3}$ and $\log z_j=\log(\pmk p^n)+\E_{\mu_j}\Lambda_G+O(N^{-3})$. We repeat the proof with the changes. (For bipartite regular graphs, the summability of $\E_{\mu_j}|Z/z_j-1|$ over the degrees is \cite[Proposition~B.1]{Mira}, with a different proof.) Here $p=j/d$, $b=\lceil N^\kappa\rceil$, $\bar\Lambda_j=\E_j\Lambda_G$.
 
 \begin{proposition}\label{prop:conc}
 Uniformly for $b\le j\le d$:

@@ -41,6 +41,8 @@ There are $C$ and $N_0$, depending only on $\Delta$, such that for $N\ge N_0$, a
 In particular $\frac1\lambda\log\E_{\mu_j}X^\lambda\le Cj^{-1-\omega}$.
 \end{theorem}
 
+For perfect matchings of bipartite regular graphs, the fact that the mean deviations of their number have a small sum over the degrees is \cite[Proposition~B.1]{Mira}, with a different proof.
+
 For $N$ large, $a\le\Delta\le j/2$ in this range. Theorem~\ref{thm:local} is proved in Section~\ref{ss:proof-local}, after the preparations of Sections~\ref{sec:local-setup}--\ref{sec:coefficients}.
 
 \begin{proposition}[number of regular graphs]\label{prop:regular}
@@ -111,7 +113,7 @@ Let $Y=n_0\prod_{t=1}^mZ_{d_{i_t}}(G_{t-1})\cdot T_{E_2}(G_m)$, and $Y=0$ on fai
 \]
 the factor $1+o(1)$ being deterministic.
 
-\emph{Coupling.} Let $\nu^{(t)}$ be the uniform law on pairs $(G,F)$, $G$ a $j_{t-1}$-regular graph and $F$ a $d_{i_t}$-factor of $G$. Its marginal in $G$ has density $X/\E_{\mu_{j_{t-1}}}X$ with respect to $\mu_{j_{t-1}}$, where $X=X_{j_{t-1},d_{i_t}}$; since $\frac12\E|X/m-1|\le\E|X-1|/m$ and $m=\E X\ge1-\E|X-1|$, its total variation distance to $\mu_{j_{t-1}}$ is at most $\E|X-1|/(1-\E|X-1|)=O(j_{t-1}^{-1-\omega})$ by Theorem~\ref{thm:local}. The pairs $(G,F)$ are in bijection with the pairs $(G\setminus F,F)$ where $F$ is a $d_{i_t}$-factor of the complement of $G\setminus F$, which is $(D-j_t)$-regular. Hence the marginal of $G\setminus F$ has density proportional to $Z_{d_{i_t}}(K_N\setminus(G\setminus F))$ with respect to $\mu_{j_t}$; as the complement of a $\mu_{j_t}$-graph has law $\mu_{D-j_t}$, Theorem~\ref{thm:local} at degree $D-j_t\ge s_{E_1}\ge b$ with demand $d_{i_t}$ bounds its distance to $\mu_{j_t}$ by $O((D-j_t)^{-1-\omega})$. Finally the law of $G_{E_1}$ has density $f_{E_1}/\E_{\mu_{s_{E_1}}}f_{E_1}$ with respect to $\mu_{s_{E_1}}$; by Proposition~\ref{prop:blocks}(1), as $b\le s_{E_1}\le N^{1/100}$, the law of $G_0$ (its complement) is at distance $\frac12\E_{\mu_{s_{E_1}}}|f_{E_1}/\E f_{E_1}-1|=o(1)$ from $\mu_{j_0}$.
+\emph{Coupling.} This comparison of consecutive degrees is the thinning of marked incidences of \cite[Appendix~B]{Mira}, written as a coupling as in \OF{Lemma~10.1}. Let $\nu^{(t)}$ be the uniform law on pairs $(G,F)$, $G$ a $j_{t-1}$-regular graph and $F$ a $d_{i_t}$-factor of $G$. Its marginal in $G$ has density $X/\E_{\mu_{j_{t-1}}}X$ with respect to $\mu_{j_{t-1}}$, where $X=X_{j_{t-1},d_{i_t}}$; since $\frac12\E|X/m-1|\le\E|X-1|/m$ and $m=\E X\ge1-\E|X-1|$, its total variation distance to $\mu_{j_{t-1}}$ is at most $\E|X-1|/(1-\E|X-1|)=O(j_{t-1}^{-1-\omega})$ by Theorem~\ref{thm:local}. The pairs $(G,F)$ are in bijection with the pairs $(G\setminus F,F)$ where $F$ is a $d_{i_t}$-factor of the complement of $G\setminus F$, which is $(D-j_t)$-regular. Hence the marginal of $G\setminus F$ has density proportional to $Z_{d_{i_t}}(K_N\setminus(G\setminus F))$ with respect to $\mu_{j_t}$; as the complement of a $\mu_{j_t}$-graph has law $\mu_{D-j_t}$, Theorem~\ref{thm:local} at degree $D-j_t\ge s_{E_1}\ge b$ with demand $d_{i_t}$ bounds its distance to $\mu_{j_t}$ by $O((D-j_t)^{-1-\omega})$. Finally the law of $G_{E_1}$ has density $f_{E_1}/\E_{\mu_{s_{E_1}}}f_{E_1}$ with respect to $\mu_{s_{E_1}}$; by Proposition~\ref{prop:blocks}(1), as $b\le s_{E_1}\le N^{1/100}$, the law of $G_0$ (its complement) is at distance $\frac12\E_{\mu_{s_{E_1}}}|f_{E_1}/\E f_{E_1}-1|=o(1)$ from $\mu_{j_0}$.
 
 We now build, on one probability space, the process and reference graphs $R_t\sim\mu_{j_t}$, $0\le t\le m$. Couple $R_0$ maximally with $G_0$ (Lemma~\ref{st:XX.7}). For $t=1,\dots,m$: given everything so far, take $\hat G$ with the $G$-marginal of $\nu^{(t)}$, maximally coupled with $R_{t-1}$; take $F$ uniform among the $d_{i_t}$-factors of $\hat G$, with fresh randomness, so that $(\hat G,F)\sim\nu^{(t)}$; and take $R_t\sim\mu_{j_t}$ maximally coupled with $\hat G\setminus F$. If $G_{t-1}=R_{t-1}=\hat G$, the process uses $F_t=F$; this respects the law of the process, since conditionally on the past $F$ is uniform among the $d_{i_t}$-factors of $G_{t-1}$. After the first disagreement the process continues independently. By the distances above and (F1), the probability of a disagreement at some step is at most $o(1)+\sum_tO(j_{t-1}^{-1-\omega}+(D-j_t)^{-1-\omega})=o(1)$.
 
@@ -153,6 +155,8 @@ First, $\Ent(G_I)=\log\Nr_{s_I}-D_I$, since $\mu_{s_I}$ is uniform. Next, a cond
  \log R(\dd)\le\log R_0-D_I+\E_\U\bigl(\log f_{E_1}+\log f_{E_2}\bigr)+o(1)(1+M). \qedhere
 \]
 \end{proof}
+
+The next proposition pays for the final lists by means of early blocks. This idea, which uses that the factors can be revealed in any order, comes from \cite{Mira}, through \cite{OF}.
 
 \begin{proposition}\label{st:XII.4}
 For a mixed list $E_1$ and a block $E_2$ disjoint from it,

@@ -1,0 +1,97 @@
+\section{One row}\label{sec:row}
+
+\subsection{Uniform perfect matchings}
+Let $\Gamma$ be a bipartite graph with two sides of the same size which has a perfect matching, let $M$ be uniform among its perfect matchings, and let $\pi_\Gamma(e)=\PP(e\in M)$. If $e=uv$, then given $e\in M$ the rest of $M$ is a uniform perfect matching of $\Gamma-u-v$.
+
+\begin{lemma}\label{lem:crude}
+Suppose that $\Gamma$ has sides of size $m$, that every vertex has at most $\nu$ non-neighbours, and that $m>1+2\nu$. Then $\Gamma$ has a perfect matching, and $\pi_\Gamma(e)\le(m-1-2\nu)^{-1}$ for every edge $e$.
+\end{lemma}
+\begin{proof}
+All degrees are at least $m-\nu>m/2$, so Hall's condition holds. Let $e=uv$ and let $M$ be a perfect matching which contains $uv$. There are at least $m-1-2\nu$ edges $u'v'\in M\setminus\{uv\}$, with $u'$ on the side of $u$, such that $uv'$ and $u'v$ are edges of $\Gamma$. For each of them, $M-uv-u'v'+uv'+u'v$ is a perfect matching, and it determines $u'$ and $v'$, the partners of $v$ and $u$, hence $M$. So $m-1-2\nu$ times the number of perfect matchings which contain $uv$ is at most the number of all perfect matchings.
+\end{proof}
+
+\begin{lemma}\label{lem:regular}
+Let $\Gamma$ be a $j$-regular bipartite graph with sides of size $n$, where $n-j\le\kappa n$. For $n$ large, $|j\,\pi_\Gamma(e)-1|\le\frac1n$ for every edge $e$.
+\end{lemma}
+\begin{proof}
+Let $i_*=\lceil\log n\rceil$. For $0\le i\le i_*$ let $\mathcal C_i$ be the class of the graphs $\Gamma'$ obtained from a $j$-regular bipartite graph with sides of size $n$, for some $j\ge(1-\kappa)n$, by removing $i$ vertices on each side; put $D=j-i$. All degrees of $\Gamma'$ lie between $D$ and $D+i$, and every vertex has at most $\kappa n$ non-neighbours. By Lemma~\ref{lem:crude}, $\pi_{\Gamma'}\le\frac2n$. Let $\eta_i$ be the maximum of $|D\,\pi_{\Gamma'}(e)-1|$ over $\mathcal C_i$ and over the edges, so $\eta_i\le3$.
+
+Let $v\ne v'$ be neighbours of a vertex $u$ in $\Gamma'\in\mathcal C_i$, $i<i_*$. Let $S$ be the set of the neighbours of $v$ which are not neighbours of $v'$, and define $S'$ by exchanging $v$ and $v'$. If $M\ni uv$, the partner $w$ of $v'$ is in $S'$ or is a common neighbour of $v$ and $v'$. In the second case $M-uv-wv'+uv'+wv$ is a perfect matching which contains $uv'$, and in which the partner of $v$ is a common neighbour of $v$ and $v'$. This is a bijection. Hence
+\[
+ \pi_{\Gamma'}(uv)(1-\sigma')=\pi_{\Gamma'}(uv')(1-\sigma),\qquad\sigma'=\sum_{w\in S'}\pi_{\Gamma'-u-v}(wv'),\quad\sigma=\sum_{w\in S}\pi_{\Gamma'-u-v'}(wv).
+\]
+Here $|S|,|S'|\le\kappa n$ and $\bigl||S'|-|S|\bigr|\le i$, so $\sigma,\sigma'\le2\kappa$. The graphs $\Gamma'-u-v$ and $\Gamma'-u-v'$ are in $\mathcal C_{i+1}$, with $D-1$ in place of $D$, so
+\[
+ |\sigma'-\sigma|\le\frac{i+2\kappa n\,\eta_{i+1}}{D-1}\le\frac{2i}n+3\kappa\,\eta_{i+1},\qquad\Bigl|\frac{\pi_{\Gamma'}(uv)}{\pi_{\Gamma'}(uv')}-1\Bigr|\le\frac{3i}n+4\kappa\,\eta_{i+1}.
+\]
+Multiply by $\pi_{\Gamma'}(uv')$ and sum over the neighbours $v'$ of $u$: since $\sum_{v'}\pi_{\Gamma'}(uv')=1$, the number $\deg(u)\pi_{\Gamma'}(uv)$ differs from $1$ by at most $\frac{3i}n+4\kappa\eta_{i+1}$. As $|\deg(u)-D|\le i$ we get $\eta_i\le\frac{5i}n+4\kappa\,\eta_{i+1}$. Therefore $\eta_0\le\sum_{i\ge1}(4\kappa)^i\frac{5i}n+3(4\kappa)^{i_*}\le\frac1n$.
+\end{proof}
+
+\subsection{Removing a vertex}
+We need to know how the probability of an edge depends on the graph.
+
+\begin{lemma}\label{lem:remove}
+Let $\Gamma$ be a bipartite graph with sides $V$ and $W$, $|W|=|V|+1$ and $|V|\ge\frac n2-1$, in which every vertex has at most $\kappa n$ non-neighbours. Let $v\in V$ and $s\in W$. For $w\in W$ let $p_w$ be the probability that $vs\in M$, where $M$ is a uniform perfect matching of $\Gamma-w$; so $p_s=0$. For $n$ large, $p_w\le\frac4n$ for all $w$, and $|p_w-p_{w'}|\le\frac{17}{n^2}$ for all $w,w'\ne s$.
+\end{lemma}
+\begin{proof}
+All the graphs below have sides of size at least $\frac n3$, so $\pi\le\frac4n$ by Lemma~\ref{lem:crude}. We prove the second assertion together with its mirror image, in which $|V|=|W|+1$ and a vertex of $V$ other than $v$ is removed. For $i\ge0$ let $a_i$ be the largest value of $|p_w-p_{w'}|$, $w,w'\ne s$, in both versions, over all graphs whose smaller side has at least $\frac n2-1-i$ vertices; so $a_i\le1$. We show that
+\begin{equation}\label{eq:rec}
+ a_i\le\frac{16}{n^2}+12\kappa\,a_{i+1}\qquad(0\le i\le\log n).
+\end{equation}
+This proves the lemma: iterating $\lceil\log n\rceil$ times, $a_0\le\frac{16}{1-12\kappa}\cdot\frac1{n^2}+(12\kappa)^{\log n}$, where $12\kappa<\e^{-4}$, so the last term is at most $n^{-4}$.
+
+By symmetry it is enough to treat the first version. Let $w\ne w'$ be in $W\setminus\{s\}$. For $u\in V$ let $m_u$ be the number of perfect matchings of $\Gamma-w-w'-u$, and let $g_u$ be the probability that $vs\in M$ for a uniform perfect matching $M$ of this graph; so $g_v=0$. Classify the perfect matchings of $\Gamma-w$ according to the partner $u$ of $w'$, and those of $\Gamma-w'$ according to the partner $u$ of $w$. If $N(\cdot)$ denotes the set of neighbours in $\Gamma$, then
+\[
+ p_w=\sum_uq_ug_u,\quad p_{w'}=\sum_uq'_ug_u,\qquad q_u=\frac{m_u\ind[u\in N(w')]}{\sum_{u'\in N(w')}m_{u'}},\quad q'_u=\frac{m_u\ind[u\in N(w)]}{\sum_{u'\in N(w)}m_{u'}} .
+\]
+Since $q_u$ is the probability that $u$ is the partner of $w'$, we have $q_u\le\frac4n$, and also $q'_u\le\frac4n$. At most $\kappa n$ vertices are in $N(w')\setminus N(w)$, and their total weight under $q$ is at most $4\kappa$; the same holds for $N(w)\setminus N(w')$ and $q'$. On $N(w)\cap N(w')$ the vectors $q$ and $q'$ are proportional, with sums between $1-4\kappa$ and $1$. So $\sum_u|q_u-q'_u|\le12\kappa$.
+
+The graph $\Gamma-w-w'$ has sides of sizes $|V|$ and $|V|-1$, so by the mirror version $|g_u-g_{u_0}|\le a_{i+1}$ for $u,u_0\ne v$. Fix $u_0\ne v$. As $\sum_u(q_u-q'_u)=0$,
+\[
+ |p_w-p_{w'}|\le\sum_u|q_u-q'_u|\,|g_u-g_{u_0}|\le|q_v-q'_v|\,g_{u_0}+12\kappa\,a_{i+1}\le\frac4n\cdot\frac4n+12\kappa\,a_{i+1}.\qedhere
+\]
+\end{proof}
+
+\subsection{A Bernstein inequality}
+We work under $\Qlaw$. Let $\past_t$ be the $\sigma$-field generated by $M_1,\dots,M_t$, and for $t<T$ let $G_t$ be the bipartite graph of the pairs (column, symbol) which are not used in the first $t$ rows. It is $(n-t)$-regular, every vertex has $t\le\kappa n$ non-neighbours, and given $\past_t$ the row $M_{t+1}$ is a uniform perfect matching of $G_t$. For a function $F$ on $[n]^2$, that is on the pairs (column, symbol), let
+\[
+ Z_i[F]=\sum_cF(c,M_i(c)),\qquad\xi_i[F]=Z_i[F]-\E_\Qlaw\bigl[Z_i[F]\bigm|\past_{i-1}\bigr].
+\]
+
+\begin{lemma}\label{lem:bernstein}
+Let $n$ be large, $1\le i\le T$, $\norm F_\infty\le1$ and $|\lambda|\le\frac1{60}$. For every history
+\[
+ \E_\Qlaw\bigl[\e^{\lambda\xi_i[F]}\bigm|\past_{i-1}\bigr]\le\exp\Bigl(4200\,\lambda^2\,\frac{\norm F^2}n\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Write $F=F_1+F_2$, where each $F_j$ vanishes outside a set of at most $\lceil\frac n2\rceil$ columns, and these two sets are disjoint. By the Cauchy--Schwarz inequality it is enough to prove that, if $F$ vanishes outside the columns $c_1,\dots,c_m$ with $m\le\lceil\frac n2\rceil$, then for $|\lambda|\le\frac1{30}$ the left side is at most $\exp(2100\lambda^2\norm F^2/n)$.
+
+Reveal the symbols $M_i(c_1),\dots,M_i(c_m)$ one after the other. Before the step $l$, the rest of the row is a uniform perfect matching of a graph $\Gamma'$ with sides of size $n-l+1\ge\frac n2$, in which every vertex has at most $\kappa n$ non-neighbours. Let $W$ be the set of unrevealed symbols. If $M_i(c_l)=w$, the conditional mean of $Z_i[F]$ becomes $a+f(w)$, where $a$ does not depend on $w$ and
+\[
+ f(w)=F(c_l,w)+h(w),\qquad h(w)=\sum_{l'>l}\sum_{s\in W}F(c_{l'},s)\,p_w(c_{l'},s);
+\]
+here $p_w(c,s)$ is the probability of Lemma~\ref{lem:remove} for $\Gamma=\Gamma'-c_l$ and the edge $cs$. Let $\tau(s)=\sum_c|F(c,s)|\le n$. The lemma gives, for $w,w'\in W$,
+\begin{equation}\label{eq:h}
+ |h(w)-h(w')|\le\frac4n\bigl(\tau(w)+\tau(w')\bigr)+\frac{17}{n^2}\Sigma|F| .
+\end{equation}
+Let $\bar h$ be the mean of $h$ over $W$. As $|W|\ge\frac n2$, we get $|h(w)-\bar h|\le\frac4n\tau(w)+\frac{25}{n^2}\Sigma|F|$. Let $\zeta_l$ be the difference between the conditional means after and before the step. A variance is at most the mean square of the distance to any fixed number, here $a+\bar h$, and $\PP(w=s)\le\frac4n$ for each $s$. So
+\begin{align*}
+ \E\zeta_l^2&\le3\,\E F(c_l,w)^2+\frac{48}{n^2}\E\tau(w)^2+\frac{1875}{n^4}(\Sigma|F|)^2\\
+ &\le\frac{12}n\sum_sF(c_l,s)^2+\frac{192}{n^3}\sum_s\tau(s)^2+\frac{1875}{n^4}(\Sigma|F|)^2,
+\end{align*}
+where the expectations are conditional on the previous steps. By the Cauchy--Schwarz inequality $\sum_s\tau(s)^2\le n\norm F^2$ and $(\Sigma|F|)^2\le n^2\norm F^2$. Hence the bounds for $\E\zeta_l^2$ add up to at most $(12+192+1875)\norm F^2/n$. Moreover $|\zeta_l|\le\max f-\min f\le2+8+17\le30$. Since $\e^u\le1+u+u^2$ for $|u|\le1$ and $\E\zeta_l=0$, we have $\E\e^{\lambda\zeta_l}\le\exp(\lambda^2\E\zeta_l^2)$ for $|\lambda|\le\frac1{30}$. After the $m$ steps $Z_i[F]$ is known, so $\xi_i[F]=\sum_l\zeta_l$. Multiply the $m$ bounds.
+\end{proof}
+
+\subsection{An exponential moment}
+The next lemma replaces the variables of the first $T$ rows by independent ones, for nonnegative weights and up to a constant factor in the means. We write $L_T$ for the set of the triples $(r,c,s)$ with $r\le T$ and $M_r(c)=s$.
+
+\begin{lemma}\label{lem:moment}
+Let $n$ be large and let $w\ge0$ be a function on $[T]\times[n]\times[n]$ which vanishes outside a set of at most $\frac n2$ columns. Then
+\[
+ \E_\Qlaw\exp\Bigl(\sum_{(r,c,s)\in L_T}w(r,c,s)\Bigr)\le\exp\Bigl(\frac4n\sum_{r,c,s}\bigl(\e^{w(r,c,s)}-1\bigr)\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Given $\past_{r-1}$, reveal the entries of the row $r$ in the at most $\frac n2$ columns in question. By Lemma~\ref{lem:crude} each symbol has conditional probability at most $\frac4n$ at every step, so the step of the column $c$ multiplies the expectation by at most $1+\frac4n\sum_s(\e^{w(r,c,s)}-1)$. Multiply over the columns, and then over the rows $r=T,T-1,\dots,1$.
+\end{proof}

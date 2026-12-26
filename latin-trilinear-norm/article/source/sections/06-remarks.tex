@@ -1,0 +1,30 @@
+\section{Numerical data and remarks}\label{sec:remarks}
+
+\subsection{Data}
+\programsplace\ They are not part of the proofs. We searched for large values of $|\form_L(x,y,z)|$ on unit vectors by alternating maximisation: when two of the vectors are fixed, the best third one is known, and this is repeated from many starting points. So Table~\ref{tab:data} contains lower bounds for the norm of $\form_L$. The random squares were produced with the Markov chain of Jacobson and Matthews \cite{JM}, by $n^3$ steps from the cyclic square for the first one, and $n^3/2$ further steps for each of the next ones; the mixing time of this chain is not known.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r c c c c}
+\toprule
+ & \multicolumn{3}{c}{random squares} & cyclic square\\
+\cmidrule(lr){2-4}
+$n$ & number & mean & largest & \\
+\midrule
+$8$ & $20$ & $2.147$ & $2.203$ & $2.828$\\
+$16$ & $20$ & $2.378$ & $2.444$ & $4.000$\\
+$32$ & $10$ & $2.548$ & $2.591$ & $5.657$\\
+$64$ & $5$ & $2.678$ & $2.729$ & $8.000$\\
+$128$ & $3$ & $2.755$ & $2.759$ & $11.314$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Lower bounds for the norm of $\form_L$ found by local search. The cyclic square is the addition table of $\mathbb Z/n$.}\label{tab:data}
+\end{table}
+
+For the cyclic squares in the table the value found is $\sqrt n$, the largest possible one. A similar search over the sets $X$ of rows, for $|X|=2,4,8,\dots,\frac n2$, always gave $\sigma_2(\sum_{r\in X}M_r)\le1.92\sqrt{|X|}$ in the random squares. These orders are far too small to distinguish a bounded norm from a slowly growing one. A second program checks the pattern of Theorem~\ref{thm:three} in exact arithmetic.
+
+\subsection{What is not proved}
+We have not tried to find good constants. The proof gives a very large $C$, and the data suggest that a small one is sufficient.
+
+Linial and Luria state their conjecture for permutations of every dimension. In dimension three and more we know of no comparison like Theorem~\ref{thm:input}, and our method says nothing. Eberhard, Manners and Mrazovi\'c expect that their inequality (7.1) holds with $\rho=o(1)$ for random Steiner triple systems \cite[Remark~7.5]{EMM}. This is not covered either, for the same reason. The method gives no explicit construction, which is the first question in \cite[Section~5]{LL}.

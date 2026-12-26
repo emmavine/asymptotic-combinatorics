@@ -12,7 +12,7 @@ Since $b\gamma\to0$ and $\gamma\to0$, $R_*=(1+o(1))P_g(Z(G)/z_g)^{g-1}$; we must
 \end{equation}
 
 \subsection{Lower bound}
-Let $\Qlaw$ be the law of the process which starts from $G_g=G$ and removes a uniform perfect matching at each step, down to degree $b$. Then $\Col(G)/R_*=\E_{\Qlaw}\bigl[f_b(G_b)\prod_{b<j\le g}X_j(G_j)\bigr]$, a failed process contributing $0$.
+Let $\Qlaw$ be the law of the process which starts from $G_g=G$ and removes a uniform perfect matching at each step, down to degree $b$. Then $\Col(G)/R_*=\E_{\Qlaw}\bigl[f_b(G_b)\prod_{b<j\le g}X_j(G_j)\bigr]$, a failed process contributing $0$. The comparison of consecutive degrees in the second and third points below is the thinning of marked incidences of \cite[Appendix~B]{Mira}, written as a coupling as in \cite[Lemma~10.1]{OF}; the conclusion corresponds to \cite[Section~5.2]{Mira}.
 \begin{itemize}
 \item By \eqref{eq:init} the first $b$ matchings have density $1+o(1)$ with respect to a uniform $b$-tuple of disjoint matchings. So $\prod_{j>g-b}X_j\to1$, and, their union having density proportional to $f_b$ with respect to $\nu_b$, \eqref{eq:B1} shows that the law of $G_{g-b}$ is within $o(1)$ in total variation of $\nu_{g-b}$.
 \item Starting from $H\sim\nu_j$ and removing a uniform matching $M$ of $H$ gives a law of $H\setminus M$ within $(e_j+e_{g-j+1})/2$ of $\nu_{j-1}$: the law of $(H,M)$ has density $z^*_j/Z(H)$ with respect to the uniform law on pairs, which gives $e_j/2$; and the second marginal of the uniform law on pairs has density proportional to $Z(G\setminus H')$, where $G\setminus H'\sim\nu_{g-j+1}$, which gives $e_{g-j+1}/2$.
@@ -30,7 +30,7 @@ Let $\U$ be the uniform law on ordered one-factorizations of $G$, $G_J$ the unio
 \end{equation}
 On $\mathcal G=\{\|A_{G_J}/j-\Pi\|\le2j^{-\rho}\}$ Lemma~\ref{lem:ratio} gives $\log X_j\le\eps_j+C\Delta$, and by \eqref{eq:dv} and Proposition~\ref{prop:motifs}, $C\,\E_{\U}\Delta\le(D_j+\log\E_{\nu_j}\e^{C\lambda\Delta})/\lambda\le(D_j+C')/\lambda$. Off $\mathcal G$, $\log X_j\le CN\log N$, and $\U(\mathcal G^c)=O(N^{-10})$ by Lemma~\ref{lem:colours}. Summing \eqref{eq:alpha} over $j$ gives $o(1)(1+\mathsf D)$.
 
-\emph{($\beta$) Blocks.} By \eqref{eq:dv} with $h=2\log f_b$ and \eqref{eq:B1}, for $|J|=b$: $\E_{\U}\log f_b(G_J)\le(D_b+\log\E_{\nu_b}f_b^2)/2\le\mathsf D/2+o(1)$. Let $\mathsf T$ be the relative entropy of the law under $\U$ of the first $2b$ matchings from the uniform law on $2b$-tuples of disjoint matchings, and $F_1,F_2$ the two blocks. By symmetry, \eqref{eq:dv} and Proposition~\ref{prop:two},
+\emph{($\beta$) Blocks.} Paying for the last steps by early blocks, using the symmetry of the colours, is an idea of \cite{Mira}; the use of two disjoint blocks comes from \cite{OF} (see Section~\ref{ss:origin}). By \eqref{eq:dv} with $h=2\log f_b$ and \eqref{eq:B1}, for $|J|=b$: $\E_{\U}\log f_b(G_J)\le(D_b+\log\E_{\nu_b}f_b^2)/2\le\mathsf D/2+o(1)$. Let $\mathsf T$ be the relative entropy of the law under $\U$ of the first $2b$ matchings from the uniform law on $2b$-tuples of disjoint matchings, and $F_1,F_2$ the two blocks. By symmetry, \eqref{eq:dv} and Proposition~\ref{prop:two},
 \[
  2\,\E_{\U}\log f_b(G_J)=\E_{\U}\log f_b(F_1)f_b(F_2)\le\mathsf T+o(1).
 \]

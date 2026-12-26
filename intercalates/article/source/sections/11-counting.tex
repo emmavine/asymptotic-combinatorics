@@ -1,0 +1,72 @@
+\section{Elementary counting}\label{sec:counting}
+
+We now begin the proof of Theorem~\ref{thm:comparison}, which is independent of Sections~\ref{sec:process} to~\ref{sec:subsquares}.
+
+\subsection{Notation for the second part}\label{ss:notation}
+For $0\le j\le n$ let $\regs_j$ be the set of $j$-regular graphs with sides $V_1,V_2$, let $\Nreg_j$ be their number, and let $\mu_j$ be the uniform law on $\regs_j$, with expectation $\E_j$. We recall that $Z(G)$ is the number of perfect matchings of $G$ and $\Col(G)$ the number of ordered lists of disjoint perfect matchings with union $G$. Put
+\[
+ z_j=\E_jZ,\qquad P_j=\prod_{i=1}^jz_i,\qquad f_j=\frac{\Col}{P_j},\qquad p=\frac jn,\qquad q=1-p,\qquad L_n=\Col(K_{n,n}).
+\]
+So $L_n$ is the number of Latin squares of order $n$. A regular bipartite graph of positive degree has a perfect matching, hence $Z(G)\ge1$ and $\Col(G)\ge1$ for all $G\in\regs_j$, $j\ge1$. The bipartite complement $G^c=K_{n,n}\setminus G$ of a graph of law $\mu_j$ has law $\mu_{n-j}$. A \emph{relabelling} is a pair of permutations, of $V_1$ and of $V_2$. We always use $b=\lfloor n^{1/200}\rfloor$, and $n$ is large; in particular $b\ge3$. In statements which are made for all $n$, small values of $n$ are absorbed in the constants. Some letters have different meanings in the two parts of the paper:
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\toprule
+ & first part & second part and appendices\\
+\midrule
+$c$ & $c[a,b]$: centre of $X[a,b]$; $\codeg_t(u,v)$: codegree; $c_A(e)$: see \eqref{eq:LQ} & $c$, $c_i$: coefficients of subgraph counts\\
+$p$ & $p=\{e,\opp_i(e)\}$: pair of opposite edges; $\mathsf P_i$, $\mathsf P_A$: numbers of such pairs & $p=j/n$: density\\
+$K$ & number of blocks of rows & a fixed exponent, or an auxiliary graph\\
+$L$ & level of truncation; $L_A$: linear part of $Y_A$ & $L_n$: number of Latin squares; $L$: order of the expansion of $\log W_H$\\
+$H$ & set of edges, coloured or not & set of edges, or regular graph; $\Ent_n$ is always the relative entropy\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Matchings avoiding a sparse graph}
+
+\begin{lemma}\label{lem:avoid}
+In the complete bipartite graph $K_{m,m}$ let a graph of maximum degree at most $l$ be forbidden, with $8(l+1)\le m$.
+\begin{enumerate}
+\item[(a)] For every allowed edge $xy$, a uniform allowed perfect matching contains $xy$ with probability $\frac1m(1+O(\frac{l+1}m))$.
+\item[(b)] If $m_0$ edges are forbidden, a uniform perfect matching of $K_{m,m}$ avoids them with probability $\exp\bigl(-\frac{m_0}m+O(\frac{m_0(l+1)}{m^2})\bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The upper bound is Lemma~\ref{lem:crude}. For the lower bound, let $M$ be an allowed perfect matching with $xy\notin M$, let $y'$ and $x'$ be the partners of $x$ and $y$, and replace $xy',x'y$ by $xy,x'y'$. The result is allowed unless $x'y'$ is forbidden, and each matching which contains $xy$ is obtained at most $m-1$ times. Given $y'$, at most $l$ values of $x'$ make $x'y'$ forbidden, and each has probability $O(1/m)$ by the upper bound in the graph without $x$ and $y'$. So $1-O(\frac{l+1}m)\le m\,\PP(xy\in M)$. (b) Exclude the forbidden edges one after the other, and apply (a) each time.
+\end{proof}
+
+\begin{lemma}\label{lem:near}
+For $0\le i\le n^{1/3}$ and every $G\in\regs_{n-i}$, $Z(G)=n!\,\exp\bigl(-i+O(\frac{i(i+1)}n)\bigr)$. Hence $|Z(G)/z_{n-i}-1|\le Ci(i+1)/n$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:avoid}(b) with $m=n$, $m_0=ni$ and $l=i$.
+\end{proof}
+
+\begin{lemma}\label{lem:inc}
+For $1\le j\le n$, $\Nreg_jz_j=\Nreg_{j-1}z_{n-j+1}$. Hence $\Nreg_jP_j=\prod_{i=1}^jz_{n-i+1}$.
+\end{lemma}
+\begin{proof}
+Count the pairs ($G\in\regs_j$, a perfect matching $M\subset G$). Removing $M$ gives the pairs ($G'\in\regs_{j-1}$, $M\subset G'^c$), and $G'^c$ runs over $\regs_{n-j+1}$. The second assertion follows by induction, since $\Nreg_0=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:smallcounts}
+Let $\mathcal T_k$ be the set of ordered lists of $k$ disjoint perfect matchings, that is, of $k\times n$ Latin rectangles, and $C_k=|\mathcal T_k|=\sum_{G\in\regs_k}\Col(G)$. Uniformly for $k\le n^{1/3}$,
+\[
+ C_k=(n!)^k\exp\Bigl(-\frac{k(k-1)}2+O\Bigl(\frac{k^3}n\Bigr)\Bigr),\qquad \Nreg_kP_k=C_k\Bigl(1+O\Bigl(\frac{k^3}n\Bigr)\Bigr),
+\]
+and $\Qlaw(M_1=x_1,\dots,M_k=x_k)=(1+O(\frac{k^3}n))\,C_k^{-1}$ for every $(x_1,\dots,x_k)\in\mathcal T_k$.
+\end{lemma}
+\begin{proof}
+When $i$ rows have been chosen, the next one has $n!\exp(-i+O(\frac{i(i+1)}n))$ possible values by Lemma~\ref{lem:near}, whatever the past. Multiply over $i<k$. The same estimate holds for the product $\prod_{i<k}z_{n-i}$, which is $\Nreg_kP_k$ by Lemma~\ref{lem:inc}.
+\end{proof}
+
+Theorem~\ref{thm:comparison}(b) follows from Theorem~\ref{thm:comparison}(a) and the last assertion of Lemma~\ref{lem:smallcounts}: for $k=o(n^{1/3})$ the law of the first $k$ rows under $\Qlaw$ is within $o(1)$ of the uniform law on $\mathcal T_k$.
+
+\subsection{Regular graphs of small degree}
+The asymptotic number of regular bipartite graphs of small degree is known, see \cite{LW} and the references given there. We need only the following upper bound; a short proof by switchings is given in Appendix~\ref{app:sparse}.
+
+\begin{proposition}\label{prop:sparse}
+Uniformly for $1\le k\le2b$,
+$\displaystyle\ \Nreg_k\le\bigl(1+O(n^{-1/2})\bigr)\,\frac{(nk)!}{(k!)^{2n}}\,\e^{-(k-1)^2/2}.$
+\end{proposition}

@@ -21,7 +21,11 @@ if it is at least `N/w(N)`.
 > `N` large, and also `<= N^(-1/10)` for `N` large; `B(s,d) = c W(s)/(W(d) W(s-d))`.
 
 - Article: Emma Vine, *Factorizations of the complete graph into many small and a few large regular factors*
-  ([`../article/few-large-degrees.pdf`](../article/few-large-degrees.pdf)). DOI: [doi:10.5281/zenodo.25642092](https://doi.org/10.5281/zenodo.25642092).
+  ([`../article/few-large-degrees.pdf`](../article/few-large-degrees.pdf)). DOI: [doi:10.5281/zenodo.25650707](https://doi.org/10.5281/zenodo.25650707).
+
+The structure of the proof goes back to Mira, *Counting and exact uniform generation of labeled Latin squares*,
+preprint [hexagon:2612.02237v1](https://hexagonmath.org/pdf/2612.02237v1), 14 December 2026, through the two earlier
+articles of this repository.
 
 No explicit threshold is stated. A formal proof of a theorem does not certify the text of the article, which has to be
 read on its own. The work has not been reviewed by an independent human expert.

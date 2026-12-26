@@ -1,0 +1,69 @@
+Third-party code
+================
+
+The folder GrayCodes/VdW/ (22 Lean files) is derived from
+
+    formalization-beyond-bethe
+    https://github.com/nimaanari/formalization-beyond-bethe
+    commit 325cda6
+    Copyright (c) 2026 Nima Anari
+    Licensed under the Apache License, Version 2.0
+    (copy in GrayCodes/VdW/LICENSE-Apache-2.0.txt)
+
+The files have been MODIFIED. They were ported from Lean/Mathlib v4.30.0 to v4.36.0, and the module paths were
+renamed from BeyondBethe.* to GrayCodes.VdW.*. Each file says so in its header, and changes to the code are marked
+with a comment "PORT:". One theorem of the original that is not needed here was left out
+(see GrayCodes/VdW/SourceBetheLower.lean). The namespace BeyondBethe of the original is kept.
+
+Only the files needed for Gurvits's Bethe lower bound on the permanent were taken.
+
+The files were later ported to the Lean module system (header "module", "public import", exposed public section, and an
+import of Mathlib in files that import parts of it). All these changes were made for the folder gray-codes/lean of the
+repository https://github.com/emmavine/asymptotic-combinatorics; the files are copied from it without further change.
+
+Origin of the other files
+=========================
+
+GrayCodes/Bregman.lean, GrayCodes/VanDerWaerden.lean
+
+are unmodified copies of files of gray-codes/lean of the same repository, by the same author, under the same license.
+GrayCodes/Definitions.lean is the part of the file of the same name which they need: the statements of the two bounds.
+
+Discrepancy/
+
+is taken from latin-trilinear-norm/lean of the same repository, by the same author, under the same license: Matching.lean and
+Spread.lean are unmodified copies, Weights.lean consists of a few lemmas of the files Remove.lean and Boxes.lean.
+
+OneFactorizations/
+
+are unmodified copies of files of the folder one-factorizations/lean of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0). Only the files needed here were taken.
+
+LatinSeq/Common.lean
+
+consists of a few general lemmas taken, with their names, from other files of one-factorizations/lean
+(CentredMoments/Variance, Entropy/Xw, MeanBound/NormTail, SmallBlocks/Moments, SparseUpper/Main, Variance/CountVariance) and
+of random-schedules/lean (Sequential/Main) of the same repository, by the same author, under the same license.
+
+Schedules/
+
+is the general part, on finite processes, of a formalization of the theorems of the article "Limit theorems for uniformly
+random one-factorizations of the complete graph" by the same author. Nothing in it is about one-factorizations.
+
+LatinSeq/, Intercalates/ and Variance/
+
+were written for this folder. Several files of LatinSeq/ transpose to complete bipartite graphs files of
+one-factorizations/lean; their headers say so.
+
+Mathematical credits
+====================
+
+Except for GrayCodes/VdW/, no code of a third party is included. Theorem C (no proper subsquare of order at least 4) is a theorem of J. Allsop and
+I. M. Wanless (arXiv:2409.08446). The statement in total variation of Theorem B(a) is announced, for more rows, by Mira
+(hexagon:2612.02237v1, Corollary 5.3). Several mathematical arguments are taken from the preprints of Mira and of Divoux and
+Wang (arXiv:2610.23755); see the section "Origin of the results and of the proof" of README.md. The files of
+OneFactorizations/ClusterExpansion/ and OneFactorizations/SaddlePoint/, which are copied without change and do not say so
+themselves, belong to these arguments.

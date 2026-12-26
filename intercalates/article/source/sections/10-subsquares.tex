@@ -1,0 +1,17 @@
+\section{Subsquares}\label{sec:subsquares}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sub}]
+Consider a subsquare of order $m$ with $4\le m<n$. Let $W_1$ be its set of columns and $W_2$ its set of symbols, $|W_1|=|W_2|=m$. Its $m$ rows map $W_1$ onto $W_2$. Another row maps $W_1$ into the complement of $W_2$, so $m\le n/2$. We only retain the following: there are four different rows $s_1,\dots,s_4$ and sets $W_1\subset V_1$, $W_2\subset V_2$ of the same size $m$, $4\le m\le n/2$, such that $M_{s_i}(W_1)=W_2$ for $i=1,\dots,4$. Cut the rows into $K=\lceil10/\kappa\rceil$ blocks as in Section~\ref{sec:limit}. The four rows lie in at most four blocks, and there are $\binom K4$ sets of four blocks. By exchangeability and Theorem~\ref{thm:comparison} it suffices to show that under $\Qlaw$, with probability $1-o(1)$, there are no such $s_1,\dots,s_4\le\tau$, $W_1$ and $W_2$.
+
+Fix $W_1$ and $W_2$ of size $m$. Given the past, we apply Lemma~\ref{lem:crude} $m\le n/2$ times, in graphs whose sides have at least $n/2$ vertices:
+\[
+ \Qlaw\bigl(M_s(W_1)=W_2\bigm|\past_{s-1}\bigr)\le m!\prod_{i<m}\frac1{n-i-1-2\kappa n}\le(1-5\kappa)^{-m}\binom nm^{-1}.
+\]
+So the mean number of choices of $(W_1,W_2,s_1,\dots,s_4)$ is at most
+\[
+ n^4\sum_{4\le m\le n/2}(1-5\kappa)^{-4m}\binom nm^{-2}=O(n^{4-6}).
+\]
+For the last estimate write $\binom nm^{-2}\le\binom n4^{-3/2}2^{-m/2}$, and note that $(1-5\kappa)^{-4}\le1.23<\sqrt2$ since $\kappa\le\frac1{100}$.
+\end{proof}
+
+For $m=3$ the same computation, with three rows, gives a mean of order $1$; the number of subsquares of order $3$ converges in law to a Poisson variable of mean $\frac1{18}$ \cite[Theorem~1.3]{KKMP}.

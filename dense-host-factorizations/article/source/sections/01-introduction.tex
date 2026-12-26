@@ -71,10 +71,21 @@ Precise formulas for hosts which are not complete are not new. Mineev \cite{Mine
 
 To our knowledge no asymptotic formula with relative error $o(1)$ was known for the number of one-factorizations of a dense non-bipartite host other than the complete graph. Our search was limited and is no proof of novelty.
 
-\subsection{Origin of some ingredients}
-The Gaussian representation with the factor $(1+w)\e^{-w+w^2/2}$ rests on an identity of Divoux and Wang \cite{DW}, and the forest (tree) formula for the cluster expansion, due to Abdesselam and Rivasseau \cite{AR}, is used as in \cite[Appendix~A]{Mira}; both were already used in \cite{OF}. The proof of Lemma~\ref{lem:capacity} is the capacity method of Gurvits \cite{Gurvits}, and Lemma~\ref{lem:bregman} is a theorem of Kahn and Lov\'asz and of Alon and Friedland \cite{AF}.
+\subsection{Origin of some ingredients}\label{ss:origin}
+The structure of the proof, and several of its arguments, go back to Mira \cite{Mira}, who treats Latin squares, through our article \cite{OF}; see Section~2.6 of version~3 of \cite{OF} for the details. Here this concerns the following points; the credit is repeated where each of them is used.
+\begin{itemize}
+\item The comparison of the number of factorizations with a product of mean numbers of perfect matchings \cite[Section~5]{Mira}.
+\item The comparison of consecutive degrees, by which the graphs of the random process are coupled with uniform factors (Sections~\ref{sec:typical} and~\ref{sec:entropy}); it is the thinning argument of \cite[Appendix~B]{Mira}.
+\item The Gaussian representation, the cluster expansion, the passage to perfect matchings by a Gamma variable and the reduction of $\log Z$ to finitely many subgraph counts (Section~\ref{sec:poly}), which follow \cite[Appendix~A and Section~2.2]{Mira} closely. The Gaussian representation with the factor $(1+w)\e^{-w+w^2/2}$ rests on an identity of Divoux and Wang \cite[Lemma~3.5 and proof of Proposition~3.8]{DW}, the Gamma variable is the analogue of \cite[Lemma~3.4]{DW}, and the forest (tree) formula is due to Abdesselam and Rivasseau \cite{AR}.
+\item The idea of paying for the last steps by early blocks, using the exchangeability of the colours \cite[Sections~3 and~4]{Mira}. In \cite{Mira} special blocks of two and three rows are placed first to handle the last three rows; the use of two disjoint blocks in an entropy inequality comes from \cite{OF}.
+\end{itemize}
+The comparison of logarithms through repeated colours, which \cite{OF} takes from \cite[Section~2.2 and Lemma~2.1]{Mira}, is not used here: Proposition~\ref{prop:motifs} replaces it. We have not checked the proofs of \cite{Mira}, and we do not use any of its statements.
+
+ The proof of Lemma~\ref{lem:capacity} is the capacity method of Gurvits \cite{Gurvits}, and Lemma~\ref{lem:bregman} is a theorem of Kahn and Lov\'asz and of Alon and Friedland \cite{AF}.
 
 \subsection{What the proof rests on, and what has been checked}\label{ss:status}
 This article continues \cite{OF}. The results imported from it are restated in Section~\ref{sec:imported}, which also records which of them have been verified in Lean~4 (three statements) and which are proved on paper only (all others). Among the results of the present article, \textbf{Theorem~\ref{thm:main} (all three parts), Corollary~\ref{cor:union} and Theorem~\ref{thm:typical} have been verified in Lean~4, without any unproved hypothesis}. The numerical computations and the figures they give are not verified. The Lean proof of Theorem~\ref{thm:main} does not follow the text everywhere; Section~\ref{ss:departures} lists the differences. The formal development has been audited by a separate AI agent, not by a human expert, and no independent expert has read this text.
 
-The overall plan of the upper bound follows \cite{OF}, which in turn follows ideas of Mira \cite{Mira}: comparison of early and late colours after a symmetrisation, and the use of two early blocks.
+The plan of the upper bound follows \cite{OF}; what it owes to Mira \cite{Mira} is described in Section~\ref{ss:origin}.
+
+\emph{Version~2.} The attribution to \cite{Mira} and \cite{DW} has been completed (Section~\ref{ss:origin} and Sections~\ref{sec:poly}, \ref{sec:reference}, \ref{sec:deviation}, \ref{sec:entropy} and~\ref{sec:typical}). Version~1 (\href{https://doi.org/10.5281/zenodo.25616601}{doi:10.5281/zenodo.25616601}) understated it, and described the use of two early blocks as taken from \cite{Mira}, which is inexact. The mathematical statements and their proofs are unchanged.

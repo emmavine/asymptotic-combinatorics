@@ -1,0 +1,20 @@
+% The only place where the state of the formal verification is described, together with sections/formal.tex,
+% and where the references to the companion paper are given. Lean names appear only here and in sections/formal.tex.
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leanversion}{4.36.0}   % version of Lean and of Mathlib
+\newcommand{\leanrepository}{\small\url{https://github.com/emmavine/asymptotic-combinatorics/tree/main/latin-trilinear-norm/lean}}
+
+
+% ---- Used once, in the abstract.
+\newcommand{\leanabstract}{Both theorems, and the upper bounds in these consequences, have been formally verified in Lean~4.}
+% ---- Used once, in Section 1.6.
+\newcommand{\leanstatus}{Theorems~\ref{thm:main} and~\ref{thm:factor}, the bound $\sigma_2(\sum_{r\in X}M_r)\le C\sqrt{|X|}$ for all sets $X$ of rows, and what Corollary~\ref{cor:disc} says on \eqref{eq:disc} and on empty boxes, without the numerical value of the constant, have been formally verified in Lean~4 with the library Mathlib, without any hypothesis; this includes proofs of Theorem~\ref{thm:input} and of its analogue for one-factorizations. Section~\ref{sec:formal} says exactly what is verified and what is not.\leanaudit}
+% Sentence about an independent audit of the formal proof. EMPTY until such an audit is delivered.
+% When it is, begin the sentence with a space.
+\newcommand{\leanaudit}{}
+
+% ---- Companion paper on intercalates: number of the theorem, and DOI when it exists.
+\newcommand{\comparisonthm}{Theorem~B(a)}
+\newcommand{\intercalatesdoi}{\href{https://doi.org/10.5281/zenodo.25650598}{doi:10.5281/zenodo.25650598}}
+% ---- Where the programs are.
+\newcommand{\programsplace}{The programs accompany the source files of this paper, in the folder \texttt{program}.}

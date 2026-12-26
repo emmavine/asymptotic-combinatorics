@@ -21,7 +21,7 @@ classification:
 sources:
   - title: "One-factorizations of dense pseudorandom regular graphs: an asymptotic formula"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25616601"
+    id: "doi:10.5281/zenodo.25650718"
     type: "original-proof"
     relationship: "other"
     location: "dense-host-factorizations/article/dense-host-factorizations.pdf in this repository"
@@ -30,7 +30,7 @@ sources:
       argument of the article.
   - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25580271"
+    id: "doi:10.5281/zenodo.25650699"
     type: "original-proof"
     relationship: "background"
     note: >-
@@ -42,8 +42,8 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      Preprint hexagon:2612.02237v1, 14 December 2026. The overall plan of the upper bound follows its ideas, through the
-      article on one-factorizations.
+      Preprint hexagon:2612.02237v1, 14 December 2026. The structure of the proof, and several of its arguments, go back to it, through the article on
+      one-factorizations; the article says where each is used.
   - title: "Sprinkling for random regular graphs and Kim--Vu's sandwich conjecture"
     authors: ["Julien Portier"]
     id: "arXiv:2610.28395"

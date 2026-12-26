@@ -20,7 +20,7 @@ classification:
 sources:
   - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25580271"
+    id: "doi:10.5281/zenodo.25650699"
     type: "original-proof"
     relationship: "other"
     location: "one-factorizations/article/one-factorizations.pdf in this repository"
@@ -64,12 +64,11 @@ sources:
     relationship: "background"
     note: >-
       Preprint hexagon:2612.02237v1, 14 December 2026; described on its page as mainly AI-generated and not verified by a
-      human. The overall plan of the proof of the upper bound follows its ideas: comparison of the first and the last
-      rounds after a random ordering of the colours; the use of two early blocks to compensate for the last rounds; the
-      role of repeated colours on short cycles; Gaussian representation of a matching polynomial and forest interpolation
-      (its Appendix A; the Gaussian identity is that of Divoux and Wang). Specific to the complete graph: the second moment
-      for small regular graphs, the entropy inequality, the zero-free disc and the passage to perfect matchings, the
-      concentration of the number of perfect matchings, and the evaluation of the constant.
+      human. The structure of the proof, and several of its arguments, follow this preprint: the comparison with a product of
+      mean numbers of perfect matchings, the comparison of consecutive degrees, the decomposition according to repeated
+      colours, the Gaussian representation and cluster expansion (its Appendix A; the Gaussian identity is that of Divoux
+      and Wang, the tree formula that of Abdesselam and Rivasseau), the idea of paying for the last rounds by early blocks,
+      and the scheme of the evaluation. See Section 2.6 of version 3 of the article for what is taken and what differs.
 
 status:
   scope: >-

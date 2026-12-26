@@ -1,4 +1,4 @@
-name: Check the comparison of random one-factorizations with the sequential construction
+name: Check the theorems on random one-factorizations of the complete graph
 
 on:
   push:

@@ -21,14 +21,14 @@ classification:
 sources:
   - title: "Factorizations of the complete graph with at most two factors of unbounded degree"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25636158"
+    id: "doi:10.5281/zenodo.25650704"
     type: "original-proof"
     relationship: "other"
     location: "bounded-degree-factorizations/article/bounded-degree-factorizations.pdf in this repository"
     note: "Theorem A and Corollaries B, C and D (version 2) are the formal statements. The formal proof need not follow every argument of the article."
   - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25580271"
+    id: "doi:10.5281/zenodo.25650699"
     type: "original-proof"
     relationship: "background"
     note: >-
@@ -46,8 +46,8 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      Preprint hexagon:2612.02237v1, 14 December 2026. The overall plan of the upper bound follows its ideas, through the
-      article on one-factorizations.
+      Preprint hexagon:2612.02237v1, 14 December 2026. The structure of the proof, and several of its arguments, go back to it, through the article on
+      one-factorizations; the article says where each is used.
 
 status:
   scope: >-

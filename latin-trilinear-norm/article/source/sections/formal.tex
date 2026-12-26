@@ -1,0 +1,30 @@
+\section{Formal verification}\label{sec:formal}
+
+The results listed below have been proved in Lean~4 (version \leanversion) with the library Mathlib (same version). The formal theorems have no hypothesis: apart from Mathlib, everything which they use is proved in the development, including Theorem~\ref{thm:input} and the analogous theorem for one-factorizations. The code is at
+\begin{center}
+\leanrepository
+\end{center}
+and includes the parts which it uses of the formal proofs which accompany \cite{Int}, and of our earlier formal proofs on one-factorizations.
+
+\subsection{The statements}
+{\sloppy The file to read is \leanname{Challenge.lean}. It uses only Mathlib, and it contains all the definitions and ten statements, without their proofs; the proofs, with the same names, are reached through \leanname{Solution.lean}. A Latin square is a list of $n$ permutations, its rows, such that every symbol occurs exactly once in every column. A one-factorization of $K_N$ is a list of $N-1$ permutations of the vertices, which are involutions without fixed points, such that for all vertices $v\ne w$ exactly one of them maps $v$ to $w$. The probability of an event under the uniform law is called \leanname{prob}, the Euclidean norm \leanname{norm2}, the form $\form_L$ and the form of Theorem~\ref{thm:factor} \leanname{tri}. The five theorems on Latin squares are the following.
+\begin{itemize}
+\item \leanname{Spectre.theoremTrilinear} is Theorem~\ref{thm:main}: there is a real number $C$ such that the probability that \eqref{eq:main} holds for all $x,y,z$ tends to $1$.
+\item \leanname{Spectre.theoremSections}: there is a real number $C$ such that, with probability tending to $1$, for all sets $X$ of rows and all vectors $y$ with sum zero, the norm of $\sum_{r\in X}M_ry$ is at most $C\sqrt{|X|}\,\norm y$.
+\item \leanname{Discrepancy.theorem_discrepancy}, \leanname{Discrepancy.theorem_emptyBoxes} and \leanname{Discrepancy.theorem_existence} are Corollary~\ref{cor:disc}(a), with some constant $A$, then Corollary~\ref{cor:disc}(b), and the existence, for all large $n$, of a Latin square with \eqref{eq:disc}.
+\end{itemize}
+The five theorems on one-factorizations are their analogues, for $N=2n$ and $n\to\infty$.
+\begin{itemize}
+\item \leanname{SpectreKN.trilinear} is the first part of Theorem~\ref{thm:factor}.
+\item \leanname{SpectreKN.sections}: there is a real number $C$ such that, with probability tending to $1$, for all sets $X$ of rounds and all vectors $y$ with sum zero, the norm of $\sum_{i\in X}M_iy$ is at most $C\sqrt{|X|}\,\norm y$. This is the second part of Theorem~\ref{thm:factor}, stated without eigenvalues.
+\item \leanname{DiscrepancyKN.theorem_discrepancy}, \leanname{DiscrepancyKN.theorem_emptyBoxes} and \leanname{DiscrepancyKN.theorem_existence} are the analogues of the last three theorems for Latin squares.
+\end{itemize}
+In both cases the discrepancy is deduced from the trilinear bound.\par}
+
+\subsection{Axioms and tests}
+All these theorems depend only on the three standard axioms \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound}. As a test of the definitions, Lean also computes the form $\form_L$ for a few vectors and Latin squares of order at most $3$, and the number of triples in a few boxes for cyclic squares of order at most $4$ and for the one-factorization of $K_4$. The form for one-factorizations has not been tested in this way.
+
+\subsection{What is not verified}
+The following are \emph{not} formally verified: Theorem~\ref{thm:three}, which rests on two published theorems and on a computation with integers; Corollary~\ref{cor:gap}, which uses \cite[Theorem~C(a)]{RS}; part (b) of Corollary~\ref{cor:sections}, and part (a) for general $x$ and with $\min(k,n-k)$ in place of $k$; the existence of a Latin square with \eqref{eq:main}, in Corollary~\ref{cor:disc}(c), which follows at once from Theorem~\ref{thm:main}; the direct proof in Appendix~\ref{sec:constant} and the value $2600$ of the constant; the data and the remarks of Section~\ref{sec:remarks}; and what we say about the literature.
+
+The formal proofs of Theorems~\ref{thm:main} and~\ref{thm:factor} follow Sections~\ref{sec:row}, \ref{sec:proof} and~\ref{sec:factor}, with other constants. Conversely, Section~\ref{ss:heavy} follows the formal proof. In our first version the scales were treated by estimates of the probability of large deviations, with a distinction of cases; the exponential moment \eqref{eq:moment} and the additive cost, which make this section short, were found during the formalisation, and so was the use of Lemma~\ref{lem:net} for one vector at a time.

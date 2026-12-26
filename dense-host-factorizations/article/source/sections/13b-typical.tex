@@ -7,6 +7,7 @@ Count the pairs $(H,M)$ with $H\in\mathcal R_j$ and $M$ a perfect matching of $H
 \[
  |\mathcal R_g|\,P_g\,P_{d-g}=P_d\qquad(0\le g\le d).
 \]
+(The analogue of this identity for bipartite graphs, and the cutting of a factorization into two complementary parts, are used in \cite[Lemma~2.2 and Section~5]{Mira}.)
 A one-factorization of $K_N$ is the same as a choice of the union $G\in\mathcal R_g$ of its first $g$ colours, a one-factorization of $G$ and one of $G^c$. So $\sum_{G\in\mathcal R_g}\Col(G)\Col(G^c)=\Col(K_N)$, and therefore
 \begin{equation}\label{eq:pair}
  \E_{\mu_g}\bigl[f_g(G)\,f_{d-g}(G^c)\bigr]=\frac{\Col(K_N)}{P_d}=1+o(1),
@@ -19,6 +20,8 @@ Define functions $h_j$ on $\mathcal R_j$, $j\ge b$, by $h_b(G)=\min(1,f_b(G))$ a
  h_j(G)=w_j(G)\,\frac1{Z(G)}\sum_Mh_{j-1}(G\setminus M),\qquad w_j(G)=\max\Bigl(0,\,1-\Bigl|\frac{Z(G)}{z_j}-1\Bigr|\Bigr),
 \]
 the sum over the perfect matchings $M$ of $G$, with $h_j(G)=0$ if $Z(G)=0$. Then $0\le h_j\le1$. Also $h_j\le f_j$: by induction, since $w_j\le Z/z_j$, $\Col(G)=\sum_M\Col(G\setminus M)$ and $P_j=P_{j-1}z_j$.
+
+The next lemma compares consecutive degrees, with the same count of marked incidences and the same two losses at each degree as in \cite[Appendix~B]{Mira}.
 
 \begin{lemma}\label{lem:back}
 $\E_{\mu_j}h_j=1-o(1)$ uniformly for $b\le j\le d-b$.

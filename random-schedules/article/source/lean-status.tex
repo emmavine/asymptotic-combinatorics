@@ -1,2 +1,13 @@
-% The only place where the state of the formal verification is described. Update it here.
-\newcommand{\leanstatus}{The comparison of a uniformly random one-factorization with the sequential random construction, on which all the proofs rest, has been formally verified in Lean~4 with the library Mathlib, without any hypothesis: in total variation for the first $\kappa N$ rounds, for every fixed $\kappa<1$, and in relative entropy. The code is in the folder \texttt{random-schedules/lean} of the repository \url{https://github.com/emmavine/asymptotic-combinatorics}. The theorems of this paper have not been formally verified.}
+% The only place where the state of the formal verification is described, together with sections/13-formal.tex,
+% and where the companion paper on Latin squares is referred to. Lean names appear only in sections/13-formal.tex.
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leanversion}{4.36.0}   % version of Lean and of Mathlib
+\newcommand{\leanrepository}{\url{https://github.com/emmavine/asymptotic-combinatorics}}
+% Used once, in the abstract.
+\newcommand{\leanabstract}{The limit law and the mean, the statements on sub-one-factorizations, the comparison of two rounds in total variation, and the edge expansion of the unions of $r\ge4$ rounds have been formally verified in Lean~4, and so has the comparison with a sequential random construction on which all the proofs rest. The other results have not, in particular the bounds for eigenvalues and the theorems on patterns and on the maximum.}
+% Used once, in Section 1.4.
+\newcommand{\leanstatus}{Theorem~\ref{thm:input}, Theorems~\ref{thm:clt} and~\ref{thm:sub}, and parts (a) and (b) of Theorem~\ref{thm:two} have been formally verified in Lean~4 with the library Mathlib, without any hypothesis. Of Theorem~\ref{thm:unions}, only two weaker statements have been verified: part (a) in terms of edge expansion instead of eigenvalues, and, for $r=3$, the existence of three rounds whose union is not connected. Part (c) of Theorem~\ref{thm:two} and Theorems~\ref{thm:patterns}, \ref{thm:deficit} and~\ref{thm:max} have not been verified. Section~\ref{sec:formal} gives the details.}
+% DOI of the companion paper, to be filled in when it exists.
+\newcommand{\intercalatesdoi}{\href{https://doi.org/10.5281/zenodo.25650598}{doi:10.5281/zenodo.25650598}}
+% DOI of version 1 of this paper.
+\newcommand{\versiononedoi}{\href{https://doi.org/10.5281/zenodo.25642094}{doi:10.5281/zenodo.25642094}}

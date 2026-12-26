@@ -1,11 +1,11 @@
 version: "v0.4"
 
 project:
-  name: "A uniform one-factorization and the sequential random construction"
+  name: "Statistics of a uniformly random one-factorization of the complete graph"
   description: >-
-    The first rounds of a uniformly random numbered one-factorization of K_N, up to all but the last N^(1/200), are close
-    in relative entropy and in total variation to the sequential random construction, which survives them with high
-    probability. The formal statements use Mathlib only.
+    For a uniformly random numbered one-factorization of K_N: limit law and mean of the number of bichromatic 4-cycles,
+    sub-factorizations, law of two rounds, unions of a fixed number of rounds (as edge expansion), and the comparison of
+    the first rounds with the sequential random construction. The formal statements use Mathlib only.
   authors:
     - "Emma Vine"
   license: "Apache-2.0"
@@ -19,16 +19,15 @@ classification:
 sources:
   - title: "Limit theorems for uniformly random one-factorizations of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25642094"
+    id: "doi:10.5281/zenodo.25650733"
     type: "original-proof"
     relationship: "other"
     location: "random-schedules/article/random-schedules.pdf in this repository"
     note: >-
-      Only the input of the article (its Theorem 1.1, taken from the article below) is formalized. The theorems of the
-      article are not.
+      Part of the theorems of the article are formalized (see status and fidelity).
   - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25580271"
+    id: "doi:10.5281/zenodo.25650699"
     type: "original-proof"
     relationship: "background"
     note: >-
@@ -37,9 +36,11 @@ sources:
 
 status:
   scope: >-
-    Sequential.theoremEntropy, theoremTV, theoremTVLinear, theoremSurvival. The theorems of the article on the statistics
-    of random one-factorizations are not formalized. No explicit threshold or rate. The four sorry of Challenge.lean are
-    the statements to be proved; their proofs are reached through Solution.lean.
+    Theorems A and B and parts (a) and (b) of Theorem D of the article; Theorem C (a) only as edge expansion, and the
+    disconnected unions of three rounds; the input (Theorem 1.1). Not formalized: the spectral form of Theorem C, its
+    part (b) and part of (c), Theorem D (c), the theorems on patterns, on the deficit and on the maximum. No explicit
+    threshold or rate. The thirteen sorry of Challenge.lean are the statements to be proved; their proofs are reached
+    through Solution.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -56,8 +57,9 @@ automation:
 
 fidelity:
   divergences: >-
-    The total variation distance of the formal statements does not count the probability that the sequential
-    construction fails; theoremSurvival shows that it tends to zero.
+    Theorem C (a) is stated as uniform edge expansion instead of bounds on the eigenvalues. The total variation distance
+    of Theorem 1.1 does not count the probability that the sequential construction fails; theoremSurvival shows that it
+    tends to zero. The proofs differ from the written ones in several places.
 
 review:
   status: "agent-reviewed"

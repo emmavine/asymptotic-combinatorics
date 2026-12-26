@@ -1,0 +1,200 @@
+\section{The variance and the mean}\label{sec:variance}
+
+Convergence in law says nothing about the moments of $X$, which may come from rare squares with many more intercalates than usual. We now show that they do not, for the moments of order two.
+
+\begin{proposition}\label{prop:second}
+As $n\to\infty$, $\displaystyle\ \E_\U\Bigl(\frac{X-n(n-1)/4}n\Bigr)^2\to\frac14$.
+\end{proposition}
+
+This completes the proof of Theorem~\ref{thm:clt}. Indeed, the variables $(X-\frac{n(n-1)}4)/n$ have bounded second moments and converge in law to a centred variable, so their means tend to $0$; this is the formula for the mean, and the one for the variance follows. In this section $c$ denotes a small positive constant which may change from line to line.
+
+\subsection{Reduction to three estimates}
+Fix $K$ as in Section~\ref{sec:limit}, and let $\widehat X[a,b]=(X[a,b]-c[a,b])/n$ for $a\le b\le K$. By \eqref{eq:mK}, $(X-\frac{n(n-1)}4)/n$ is the sum of these variables and of a bounded number. As we know the limit law, it suffices to show that the squares $\widehat X[a,b]^2$ are uniformly integrable under $\U$, that is
+\begin{equation}\label{eq:UI}
+ \lim_{L\to\infty}\limsup_{n\to\infty}\E_\U\bigl[\widehat X[a,b]^2;\,|\widehat X[a,b]|>L\bigr]=0\qquad(a\le b).
+\end{equation}
+By exchangeability we may assume that $J_a$ and $J_b$ are the first two blocks (the first one, if $a=b$); the centre $c[a,b]$ was defined for this order. So $\widehat X[a,b]$ is a function of the first $\tau$ rows, and for these we have two ways to pass from $\U$ to $\Qlaw$. The first one is the variational formula for the relative entropy,
+\begin{equation}\label{eq:DV}
+ \E_\U f\le\frac1\lambda\bigl(\Ent_n+\log\E_\Qlaw\e^{\lambda f}\bigr)\qquad(\lambda>0),
+\end{equation}
+valid for every function $f$ of the first $n-\lfloor n^{1/200}\rfloor$ rows. The second one is much cruder, but covers all events.
+
+\begin{lemma}\label{lem:crudelaw}
+For every $t\le n$ and every nonnegative function $f$ of the first $t$ rows, $\E_\U f\le\e^{Cn\log^2n}\,\E_\Qlaw f$.
+\end{lemma}
+
+\begin{proposition}\label{prop:tail}
+For every $\eta\in(0,\frac1{100}]$ there are $C$ and $c>0$ such that for $n$ large, $a\le b$ and $u\ge C$,
+\[
+ \Qlaw\bigl(|\widehat X[a,b]|\ge u\bigr)\le C\exp\bigl(-cu^2n^{-2\eta}\bigr)+C\exp\bigl(-c(un)^{2/3}\bigr).
+\]
+Moreover $\E_\Qlaw\widehat X[a,b]^4\le C$.
+\end{proposition}
+
+For $u$ of order $n$ the second term is $\exp(-cn^{4/3})$; up to logarithms in the exponent this is the probability, under $\U$, that $X$ exceeds its mean by a constant factor \cite[Theorem~1.2]{KSS}.
+
+\begin{proof}[Proof of \eqref{eq:UI}, hence of Proposition~\ref{prop:second}]
+Let $c_*$ be the constant of Theorem~\ref{thm:comparison}(a); we may assume $c_*\le\frac1{100}$. Let $\epsilon=c_*/2$, $\eta=\epsilon/8$, $\lambda=n^{-\epsilon}$ and $T_0=n^{(1+\epsilon)/2}$, and write $\widehat X$ for $\widehat X[a,b]$.
+
+\emph{Values between $L$ and $T_0$.} Let $f=\widehat X^2\,\ind_{\{L<|\widehat X|\le T_0\}}$. By Theorem~\ref{thm:comparison}(a), $\Ent_n\le Cn^{-2\epsilon}$, so $\Ent_n/\lambda\to0$, and in \eqref{eq:DV} we have $\log\E_\Qlaw\e^{\lambda f}\le\E_\Qlaw[\e^{\lambda f}-1]$. Where $\lambda f\le1$ we use $\e^{\lambda f}-1\le2\lambda f$; this part is at most $2\lambda\,\E_\Qlaw[\widehat X^2;|\widehat X|>L]\le C\lambda/L^2$, by the bound for the fourth moment. Where $\lambda f>1$, let $u=\lfloor|\widehat X|\rfloor$, so that $u\le T_0$, $(u+1)^2>1/\lambda$ and $\widehat X^2\le4u^2$ for $n$ large. The contribution of a given $u$ is at most $\e^{4\lambda u^2}\,\Qlaw(|\widehat X|\ge u)$. Now $\lambda=n^{-\epsilon}$ is much smaller than $n^{-2\eta}$, and
+\[
+ \lambda u^2\le n^{-\epsilon}T_0^{4/3}u^{2/3}=n^{-\epsilon/3}(un)^{2/3}.
+\]
+So by Proposition~\ref{prop:tail} this contribution is at most $C\exp(-cu^2n^{-2\eta})+C\exp(-c(un)^{2/3})\le C\exp(-cn^{\epsilon-2\eta})$. There are at most $n$ values of $u$. Altogether $\E_\U f\le o(1)+C/L^2$.
+
+\emph{Values larger than $T_0$.} We have $|\widehat X|\le n^2$. By Lemma~\ref{lem:crudelaw} and Proposition~\ref{prop:tail},
+\[
+ \E_\U\bigl[\widehat X^2;|\widehat X|>T_0\bigr]\le n^4\e^{Cn\log^2n}\bigl(C\e^{-cT_0^2n^{-2\eta}}+C\e^{-c(T_0n)^{2/3}}\bigr)\to0,
+\]
+because $T_0^2n^{-2\eta}=n^{1+3\epsilon/4}$ and $(T_0n)^{2/3}=n^{1+\epsilon/3}$.
+\end{proof}
+
+The truncation in the proof of Proposition~\ref{prop:tail} costs the factor $n^{-2\eta}$ in the tail. This is why $\lambda$ has to tend to zero as a power of $n$, and why the argument needs a rate $\Ent_n=O(n^{-c_*})$ and not only $\Ent_n\to0$; any $c_*>0$ is sufficient. For the mean alone $\Ent_n\to0$ is sufficient: one can apply the variational formula, row by row, to the number of intercalates which a row forms with the previous ones.
+
+\begin{proof}[Proof of Lemma~\ref{lem:crudelaw}]
+It suffices to compare the probabilities of complete Latin squares, since the rows after $t$ can then be forgotten. For such a square $\Lat$ we have $\Qlaw(\Lat)=\prod_{j=1}^nZ_j^{-1}$, where $Z_j$ is the number of perfect matchings of the $j$-regular graph which remains before the row $n-j+1$ is chosen. By the theorem of Br\`egman \cite{Br}, and by the van der Waerden bound proved by Egorychev \cite{Eg} and Falikman \cite{Fa},
+\[
+ (j/\e)^n\le n!\,(j/n)^n\le Z_j\le(j!)^{n/j}.
+\]
+Summing $\Qlaw(\Lat)\le\prod_j(j/\e)^{-n}$ over the $L_n$ Latin squares gives $\U(\Lat)=1/L_n\le\prod_j(j/\e)^{-n}$. Since $\log j!\le j\log j-j+\log j+1$,
+\[
+ \log\frac{\U(\Lat)}{\Qlaw(\Lat)}\le\sum_{j=1}^n\Bigl(\frac nj\log j!-n\log j+n\Bigr)\le n\sum_{j=1}^n\frac{\log j+1}j\le Cn\log^2n.\qedhere
+\]
+\end{proof}
+
+These two theorems were used in the same way by McKay and Wanless, who showed that any two Latin rectangles with $k$ rows have the same number of completions up to a factor $\e^{O(n\log^2n)}$, see \cite[Theorem~3.3]{KSS}.
+
+\subsection{Concentration for one row}
+For maps $N,N'$ from a set of columns to $V_2$ let $d(N,N')$ be the number of columns on which they differ. A real function $\varphi$ is \emph{$\rho$-Lipschitz} if $|\varphi(N)-\varphi(N')|\le\rho\,d(N,N')$. Such a function, defined on some of the maps, extends to all maps with the same constant, by the formula $\min_{N'}(\varphi(N')+\rho\,d(N,N'))$.
+
+\begin{lemma}\label{lem:dual}
+Let $n$ be large. Let $\Gamma$ be a bipartite graph with a set $A$ of columns and a set $B$ of symbols, $|B|=|A|+1$, $|A|\ge\frac n2-1$, in which every vertex has at most $\kappa n$ non-neighbours on the other side. For $w\in B$ let $M_w$ be a uniform perfect matching of $\Gamma-w$, regarded as a map from $A$ to $V_2$. If $\varphi$ is $1$-Lipschitz, then $|\E\varphi(M_w)-\E\varphi(M_{w'})|\le2$ for all $w,w'\in B$.
+\end{lemma}
+\begin{proof}
+Let $\alpha_i$ be the best bound for these differences when we only assume $|A|\ge\frac n2-1-i$, for all $\Gamma$, $w$, $w'$ and $\varphi$. Let $\alpha'_i$ be the best bound in the symmetric situation: $|A|=|B|+1$, $|B|\ge\frac n2-1-i$, and for $u\in A$ the matching $M'_u$ is a uniform perfect matching of $\Gamma-u$, extended to $A$ by giving to $u$ a fixed value, the same for all $u$; we compare $\E\varphi(M'_u)$ and $\E\varphi(M'_v)$. Clearly $\alpha_i,\alpha'_i\le n$. We claim that for $i\le\log n$
+\begin{equation}\label{eq:dual}
+ \alpha_i\le1+5\kappa\,\alpha'_{i+1},\qquad\alpha'_i\le2+5\kappa(1+\alpha_{i+1}).
+\end{equation}
+Since $5\kappa\le\frac1{20}$, iterating $\lfloor\log n\rfloor$ times gives $\alpha_0\le2$ for $n$ large.
+
+For the first inequality let $p_u$ be the probability that $M_w(u)=w'$ and $p'_u$ the probability that $M_{w'}(u)=w$. For $u\in A$ let $\psi(u)$ be the mean of $\varphi$ for the map which is equal to $w$ at $u$, and elsewhere to a uniform perfect matching of $\Gamma-\{w,w',u\}$. If $p'_u>0$, this is the conditional mean of $\varphi(M_{w'})$ given $M_{w'}(u)=w$. If $p_u>0$, the conditional mean of $\varphi(M_w)$ given $M_w(u)=w'$ differs from $\psi(u)$ by at most $1$, since the rest of the matching has the same law. So
+\[
+ |\E\varphi(M_w)-\E\varphi(M_{w'})|\le1+\Bigl|\sum_u(p_u-p'_u)\psi(u)\Bigr|\le1+\frac12\sum_u|p_u-p'_u|\cdot\max_{u,v}|\psi(u)-\psi(v)| .
+\]
+The last maximum is at most $\alpha'_{i+1}$, applied to the graph $\Gamma-\{w,w'\}$. If $u$ is adjacent to $w$ and to $w'$, then $p_u$ and $p'_u$ are the number of perfect matchings of $\Gamma-\{w,w',u\}$, divided by two numbers which do not depend on $u$; so the sign of $p_u-p'_u$ is the same for all these $u$. At most $\kappa n$ other vertices have $p_u>0$, and at most $\kappa n$ have $p'_u>0$. By Lemma~\ref{lem:crude} all these probabilities are at most $3/n$. Hence $\sum_u|p_u-p'_u|\le9\kappa$.
+
+For the second inequality, argue in the same way with the partner $s$ of $v$ in $M'_u$, and the partner $s$ of $u$ in $M'_v$. The rests have the same law, and the two maps differ on $u$ and $v$ only; this gives the term $2$. Let $\psi'(s)$ be the mean of $\varphi$ for the second map. If $s$ is replaced by $s'$, the value at $u$ changes, and the rest is a uniform perfect matching of $\Gamma-\{u,v,s'\}$ instead of $\Gamma-\{u,v,s\}$; this gives $1+\alpha_{i+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:row}
+Let $t\le\tau$, let $D$ be a set of at most $n/2$ columns, and let $\varphi$ be a $\rho$-Lipschitz function of the restriction of $M=M_{t+1}$ to $D$. For every history and every real $\lambda$,
+\[
+ \E\bigl[\exp\bigl(\lambda(\varphi(M)-\E[\varphi(M)|\past_t])\bigr)\bigm|\past_t\bigr]\le\e^{C\lambda^2\rho^2n}.
+\]
+\end{lemma}
+\begin{proof}
+Reveal the values of $M$ on $D$ one column after the other. At each step the rest of $M$ is a uniform perfect matching of a graph with sides of size at least $n/2$, obtained from $G_t$ by removing vertices. For two possible values $w,w'$ of the next column the rests are uniform perfect matchings of $\Gamma-w$ and $\Gamma-w'$, with $\Gamma$ as in Lemma~\ref{lem:dual}. So the two conditional means of $\varphi$ differ by at most $\rho(1+2)$. The increments of this martingale lie in intervals of length $3\rho$, and Hoeffding's lemma gives the bound, with at most $n$ steps.
+\end{proof}
+
+Cut the set of columns into five parts of size at most $\lceil n/5\rceil$, and let $\mathsf D_1,\dots,\mathsf D_{15}$ be these parts and the unions of two of them. Each of these sets has at most $n/2$ elements. We attach to each pair of columns the set $\mathsf D_g$ formed by the one or two parts which contain them. In this way a sum over columns, or over pairs of columns, is a sum of $15$ functions, the $g$-th of which depends on the restriction of $M$ to $\mathsf D_g$. If each of them is $\rho$-Lipschitz, then by H\"older's inequality the conclusion of Lemma~\ref{lem:row} holds for the sum, with another constant~$C$.
+
+\subsection{The conditional means}
+We use the notation of Section~\ref{sec:opposite}.
+
+\begin{proposition}\label{prop:condmeans}
+For all sets $A,I\subset\{1,\dots,\tau\}$ there is a deterministic number $\beta$ such that for every real $\lambda$
+\[
+ \E_\Qlaw\exp\Bigl(\lambda\Bigl(\sum_{t+1\in I}B_A(t)-\beta\Bigr)\Bigr)\le\exp\bigl(C\lambda^2n^2+C|\lambda|n\bigr).
+\]
+\end{proposition}
+\begin{proof}
+All estimates in this proof hold for every history. By Lemma~\ref{lem:first} and Lemma~\ref{lem:second}(a), one edge of $G_t$ belongs to $M=M_{t+1}$ with probability $j^{-1}(1+O(\frac1n))$, and two disjoint edges with probability $j^{-2}(1+O(\frac1n))$. We apply this to the recursions of Section~\ref{sec:opposite}.
+
+In the proof of Lemma~\ref{lem:squares}, $S_{t+1}=S_t+\sum_{e\in M}p_3(e)+\mathsf P^*$, where $0\le p_3\le n^2$ and $\sum_{e\in G_t}p_3(e)=\dett-4S_t$; and $\mathsf P^*$ counts the pairs $\{xy',x'y\}\subset M$ in a set of $\frac12\Omega=\dett+2S_t=O(n^4)$ pairs. So
+\[
+ S_{t+1}=\Bigl(1-\frac4j+\frac2{j^2}\Bigr)S_t+\dett+O(n^2)+\mathsf d_{t+1},
+\]
+where $\mathsf d_{t+1}$ is $\sum_{e\in M}p_3(e)+\mathsf P^*$ minus its conditional mean. An entry $xy'$ of $M$ belongs to at most $t$ of the pairs counted by $\mathsf P^*$, since $y\in N_{F_t}(x)$ determines the other entry. So after a decomposition into $15$ parts we have $Cn^2$-Lipschitz functions, and by Lemma~\ref{lem:row} $\E[\e^{\lambda\mathsf d_{t+1}}|\past_t]\le\e^{C\lambda^2n^5}$.
+
+In the proof of Proposition~\ref{prop:VA}, $\mathsf P_A(t+1)=\mathsf P_A(t)+\sum_{e\in M}c_A(e)+Y_A(t+1)+\ind_{t+1\in A}\mathsf P^*$, where $0\le c_A\le n$ and $\sum_{e\in G_t}c_A(e)=\dett-2\mathsf P_A(t)$. An entry of $M$ belongs to at most one of the pairs counted by $Y_A$ for each row of $A_t$. With \eqref{eq:Bcrude} and \eqref{eq:RV} we obtain in the same way
+\[
+ \mathsf P_A(t+1)=\Bigl(1-\frac2j+\frac1{j^2}\Bigr)\mathsf P_A(t)+\ind_{t+1\in A}\frac2{j^2}S_t+\dett+O(n)+\mathsf d'_{t+1},\qquad\E[\e^{\lambda\mathsf d'_{t+1}}|\past_t]\le\e^{C\lambda^2n^3}.
+\]
+
+The coefficients of these recursions are deterministic, and the first ones are between $0$ and $1$. Solving them, $S_t$ is $\dett+O(n^3)$ plus a combination of the $\mathsf d_r$, $r\le t$, with deterministic coefficients in $[0,1]$. Then $\mathsf P_A(t)$ is $\dett+O(n^2)$ plus a combination of the $\mathsf d'_r$ with coefficients in $[0,1]$ and of the $\mathsf d_r$ with coefficients in $[0,\frac Cn]$, since there are at most $n$ terms $\frac2{j^2}$. By \eqref{eq:Bcrude} and \eqref{eq:RV}, $B_A(t)=\dett+(1-\frac1n)j^{-2}\,\mathsf P_A(t)+O(1)$. Summing over $t$,
+\[
+ \sum_{t+1\in I}B_A(t)=\beta+O(n)+\sum_r(\theta_r\mathsf d_r+\theta'_r\mathsf d'_r),\qquad|\theta_r|\le\frac C{n^2},\quad|\theta'_r|\le\frac Cn,
+\]
+with deterministic $\beta$, $\theta_r$ and $\theta'_r$. Condition on the rows one after the other, from the last to the first, and use the Cauchy--Schwarz inequality for the two terms of each row: the exponential moment of the sum over $r$ is at most $\exp(C\lambda^2\sum_r(n^{-4}n^5+n^{-2}n^3))\le\exp(C\lambda^2n^2)$.
+\end{proof}
+
+\subsection{Truncation}\label{ss:trunc}
+Let $T_1=n^\eta$. For $A\subset\{1,\dots,\tau\}$ write $Y_A(t+1)=\sum_{g\le15}Y_g(M)$, where $Y_g$ counts the intercalates whose pair of columns is attached to $\mathsf D_g$. The function $Y_g$ may change a lot when one entry of $M$ is modified, so we replace it by
+\[
+ \widetilde Y_g(M)=\min_N\bigl(Y_g(N)+T_1\,d_g(M,N)\bigr),
+\]
+over the perfect matchings $N$ of $G_t$, where $d_g$ counts the differences on $\mathsf D_g$. This function is $T_1$-Lipschitz, and $\widetilde Y_g\le Y_g$. For a column $x$ let $W_x$ be the number of the intercalates counted by $Y_g(M)$ which use the column $x$. The intercalates of $M$ which avoid the columns where $M$ and $N$ differ are also intercalates of $N$. So $Y_g(M)-Y_g(N)$ is at most the sum of $W_x$ over the columns $x\in\mathsf D_g$ where they differ, and therefore
+\begin{equation}\label{eq:excess}
+ 0\le Y_g(M)-\widetilde Y_g(M)\le\sum_{x\in\mathsf D_g}\max(W_x-T_1,0)\le\sum_{x\in\mathsf D_g}W_x\,\ind_{\{W_x>T_1\}}.
+\end{equation}
+
+\begin{lemma}\label{lem:excessmean}
+For $n$ large and every history, $\sum_g\E[Y_g-\widetilde Y_g|\past_t]\le1$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a column and $s$ a symbol. For $i\in A_t$ let $x_i=M_i(s)$ be the column which contains $s$ in the row $i$, and $s_i=M_i(x)$. If $M(x)=s$, then $W_x$ is at most the number of $i$ with $M(x_i)=s_i$, and the edges $xs$ and $x_is_i$ are disjoint. By Lemma~\ref{lem:crude}, applied $m+1$ times in graphs with sides of size at least $n/2$, the probability that $M(x)=s$ and $W_x\ge m$ is at most $\binom tm(\frac3n)^{m+1}\le\frac3n(3\kappa)^m$ for $m\le n/3$. As $W_x\le n$, each of the $15$ expectations is at most $n\cdot n^2\cdot\frac3n(3\kappa)^{T_1}$, by \eqref{eq:excess} and summation over $x$ and $s$. This tends to $0$.
+\end{proof}
+
+\subsection{Entries which belong to many intercalates}
+Fix $g$, and let $\mathcal S$ be the set of the entries in the first $\tau$ rows and in the columns of $\mathsf D_g$. An entry is a triple (row, column, symbol). The intercalates which contain an entry $e=(k,x',s')$ correspond to the triples $(i,x,s)$ with $i\ne k$ and $x\ne x'$ such that the three entries
+\[
+ (k,x,s),\qquad(i,x',s),\qquad(i,x,s')
+\]
+belong to the square. We call this set of three entries a \emph{petal} of $e$. Two different petals of $e$ are disjoint, and they do not contain $e$. Let $\overline W_e$ be the number of petals of $e$ contained in $\mathcal S$.
+
+\begin{lemma}\label{lem:LW}
+For a finite set $H$ of entries of a Latin square, there are at most $|H|^{3/2}$ pairs formed by an entry $e$ and a petal of $e$ contained in $H$.
+\end{lemma}
+\begin{proof}
+Such a pair is determined by $(i,x,s)$: the row $k$ is the one where the column $x$ contains $s$, the column $x'$ is the one where the row $i$ contains $s$, and $s'$ is the symbol of the cell $(i,x)$. The pairs $(x,s)$, $(i,s)$ and $(i,x)$ belong to three sets with at most $|H|$ elements each. So the number of triples is at most the number of triangles in a graph with three classes of vertices and at most $|H|$ edges between any two of them. If $N(x,s)$ is the number of the triangles which contain the edge $xs$, then $N(x,s)^2\le\deg(x)\deg(s)$, where the degrees are counted towards the third class. By the Cauchy--Schwarz inequality $(\sum N(x,s))^2\le|H|\sum_{x,s}\deg(x)\deg(s)\le|H|^3$.
+\end{proof}
+
+\begin{proposition}\label{prop:stars}
+For every $\eta\in(0,\frac1{100}]$ there is $c>0$ such that for $n$ large and all $u>0$, with $T_1=n^\eta$,
+\[
+ \Qlaw\Bigl(\sum_{e\in\mathcal S}\overline W_e\,\ind_{\{\overline W_e>T_1\}}\ge u\Bigr)\le\exp\bigl(-c\max(u^{2/3},n^\eta)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $m_0=\lceil T_1/2\rceil$ and $h_0=(u/2)^{2/3}$. Suppose that the event occurs, and let $H\subset\mathcal S$ with $|H|<h_0$. Then \emph{some $e\in\mathcal S$ has at least $m_0$ petals contained in $\mathcal S$ and not contained in $H$.} Otherwise every $e$ with $\overline W_e>T_1$ has more than $\overline W_e-\frac{T_1}2\ge\frac12\overline W_e$ petals contained in $H$, and by Lemma~\ref{lem:LW} $|H|^{3/2}\ge\frac u2$, a contradiction.
+
+Let $r=\lceil h_0/(4m_0)\rceil$. We choose successively $e_1,\dots,e_r$ in $\mathcal S$, and after each $e_\nu$ an ordered list of $m_0$ petals of $e_\nu$ contained in $\mathcal S$ and not contained in $H_{\nu-1}$, where $H_0=\varnothing$ and $H_\nu$ is the union of $H_{\nu-1}$, of $\{e_\nu\}$ and of these petals. Since $|H_{\nu-1}|\le(r-1)(3m_0+1)<h_0$, this is possible at each step, with at least $m_0!$ lists. So on our event there are at least $(m_0!)^r$ such sequences.
+
+We bound the mean number of these sequences. A set $H$ of entries of $\mathcal S$ occurs with probability at most $(3/n)^{|H|}$: there are at most $n/2$ entries in each row, and we may apply Lemma~\ref{lem:crude} successively. So each new entry has a weight $3/n$. Only sets $H$ which occur in some Latin square matter; such a set has at most one entry for a given cell, for a given row and symbol, and for a given column and symbol.
+\begin{itemize}
+\item For $e_\nu$ there are at most $n^2$ choices in $H_{\nu-1}$ and $n^3$ choices of a new entry: total weight at most $n^2+3n^2=4n^2$.
+\item A petal $(i,x,s)$ of $e_\nu=(k,x',s')$ always has a new entry, since it is not contained in $H_{\nu-1}$ and does not meet $e_\nu$ and the petals already chosen. If its three entries are new, the weight is at most $n^3(3/n)^3=27$. If exactly one is old, there are at most $n$ choices for it, because it is in the row $k$, or in the column $x'$, or has the symbol $s'$; one of the numbers $i,x,s$ remains free, and the weight is at most $3\cdot n\cdot n(3/n)^2=27$. If exactly two are old, one of them has at most $n$ choices and determines the other: at most $3\cdot n\cdot(3/n)=9$. The total is $63$.
+\end{itemize}
+By Markov's inequality the probability of our event is at most
+\[
+ \Bigl(\frac{4n^2\,63^{m_0}}{m_0!}\Bigr)^r\le\Bigl(4n^2\Bigl(\frac{63\e}{m_0}\Bigr)^{m_0}\Bigr)^r .
+\]
+As $m_0\ge\frac12n^\eta$, this is at most $\exp(-\frac\eta4\,rm_0\log n)$ for $n$ large. Finally $rm_0\ge\max(h_0/4,m_0)$.
+\end{proof}
+
+The extraction of a sequence of configurations, followed by a first moment bound, is also the method of \cite[Lemma~6.1]{KSS} for the upper tail of $X$.
+
+\subsection{Proof of Proposition~\ref{prop:tail}}
+Let $A$ and $I$ be the sets of rows of $J_a$ and $J_b$, placed at the beginning, so that $X[a,b]=\sum_{t+1\in I}Y_A(t+1)$, and let $\mathsf B=\sum_{t+1\in I}B_A(t)$. By Proposition~\ref{prop:condmeans}, $\Qlaw(|\mathsf B-\beta|\ge un)\le2\e^{-cu^2}$ for $u\ge C$, and all moments of $(\mathsf B-\beta)/n$ are bounded. The centre $c[a,b]$ is the sum of the numbers $b_A(t)$ of Proposition~\ref{prop:mean}, so $|\beta-c[a,b]|\le\E_\Qlaw|\mathsf B-\beta|+\E_\Qlaw|\mathsf B-c[a,b]|\le Cn$.
+
+\emph{Tails.} For $g\le15$ let $\mathsf N_g$ be the sum over $t+1\in I$ of $\widetilde Y_g-\E[\widetilde Y_g|\past_t]$. By Lemma~\ref{lem:row}, $\E_\Qlaw\e^{\lambda\mathsf N_g}\le\e^{C\lambda^2n^2T_1^2}$, hence $\Qlaw(|\mathsf N_g|\ge un)\le2\exp(-cu^2n^{-2\eta})$. By \eqref{eq:excess} and Lemma~\ref{lem:excessmean},
+\[
+ \sum_g\mathsf N_g+\mathsf B-n\le X[a,b]\le\sum_g\mathsf N_g+\mathsf B+\sum_g\ \sum_{e\in\mathcal S_g}\overline W_e\,\ind_{\{\overline W_e>T_1\}},
+\]
+where $\mathcal S_g$ is the set $\mathcal S$ for the columns $\mathsf D_g$: the number $W_x$ for the row $t+1$ is at most $\overline W_e$, where $e$ is the entry of this row in the column $x$. The tail of the last sum is given by Proposition~\ref{prop:stars}. Adjusting the constants, we obtain the first assertion.
+
+\emph{Fourth moment.} It remains to bound the fourth moment of the martingale $X[a,b]-\mathsf B$. Let $\mathsf M_t$ be its value after $t$ rows and $\xi=\mathsf M_{t+1}-\mathsf M_t$, which is $Y_A(t+1)-B_A(t)$ or $0$. Expanding, and using $4|\mathsf M_t\xi^3|\le2\mathsf M_t^2\xi^2+2\xi^4$,
+\[
+ \E_\Qlaw\mathsf M_{t+1}^4\le\E_\Qlaw\mathsf M_t^4+8\,\E_\Qlaw[\mathsf M_t^2\xi^2]+3\,\E_\Qlaw\xi^4 .
+\]
+By Lemma~\ref{lem:varall}, $\E_\Qlaw[\xi^2|\past_t]\le Cn$ for every history, so $\E_\Qlaw\mathsf M_t^2\le Cn^2$ and the second term is $O(n^3)$. By Proposition~\ref{prop:fourth} and Lemma~\ref{lem:reg}, $\E_\Qlaw\xi^4\le Cn^{2.6}+n^8\e^{-n^{0.05}}$. Summing over at most $n$ rows, $\E_\Qlaw\mathsf M_t^4\le Cn^4$.\qed

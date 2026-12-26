@@ -1,0 +1,74 @@
+\section{Centred moments: proof of Proposition~\ref{prop:moments}}\label{app:moments}
+
+Taking complements changes $a_e$ into $-a_e$ and $j$ into $n-j$. So we may assume $j\le n/2$, that is $p\le\frac12\le q$, $p_*=p$ and $j_*=j$. We also assume that $n$ is large.
+
+\subsection{Centring and switching}
+The rows and the columns of $\mathbf V$ sum to zero. Let $W$ be a set of vertices, $W_1=W\cap V_1$, $W_2=W\cap V_2$, and let $f$ be a function of $G$ which is invariant under the relabellings fixing $W$ pointwise. If $w\in W_1$ and $y\in V_2\setminus W_2$, all vertices of $V_2\setminus W_2$ play the same role, and
+\begin{equation}\label{eq:pend}
+ (n-|W_2|)\,\E_j[f\,a_{wy}]=-\sum_{y'\in W_2}\E_j[f\,a_{wy'}].
+\end{equation}
+The same holds with the two sides exchanged.
+
+Now let $u\ne a$ be in $V_1$ and $v\ne h$ in $V_2$, and let $\Psi$ be a function of the edges other than $uv,ah,uh,av$. Exchanging $\{uv,ah\}$ and $\{uh,av\}$ is a bijection between $j$-regular graphs. So, if $x_1,x_2,x_3,x_4$ are the indicators of $uv,ah,uh,av$, we have $\E_j[\Psi\,x_1x_2(1-x_3)(1-x_4)]=\E_j[\Psi\,x_3x_4(1-x_1)(1-x_2)]$. Writing $x_i=p+\bar x_i$, this becomes
+\begin{equation}\label{eq:fourterm}
+\begin{aligned}
+ \E_j\Bigl[\Psi\bigl(&pq(\bar x_1+\bar x_2-\bar x_3-\bar x_4)+(q-p)(\bar x_1\bar x_2-\bar x_3\bar x_4)\\
+ &+(\bar x_1+\bar x_2)\bar x_3\bar x_4-\bar x_1\bar x_2(\bar x_3+\bar x_4)\bigr)\Bigr]=0.
+\end{aligned}
+\end{equation}
+
+\subsection{The induction}
+For an integer $s\ge0$ let $\mathsf S(s)$ be the statement: for every $k$ there is $C$ with $|\E_ja_H|\le Cp^{|H|}j^{-\min(\lceil|H|/2\rceil,s)}$ for all sets $H$ of at most $k$ edges and all $j\le n/2$. Lemma~\ref{lem:crudeincl} gives $\mathsf S(0)$, and Proposition~\ref{prop:moments} is $\mathsf S(s)$ for all $s$. We assume $\mathsf S(s)$ and prove $\mathsf S(s+1)$; only sets with $|H|\ge 2s+1$ need attention. Note that $\mathsf S(s)$ concerns sets of every bounded size, and the sets will grow during the proof.
+
+Put $\beta(m)=Cj^{-\min(\lceil m/2\rceil,s)}$, with $C\ge1$ given by $\mathsf S(s)$ for a large enough $k$, and $\beta(-1)=\beta(0)$. This is nonincreasing in $m$. Let $\mathcal E$ be a set of $\gamma$ edges with ends in $W$, and $e$ an edge with ends in $W$. Then
+\begin{equation}\label{eq:rep}
+ |\E_j[a_\mathcal E a_e]|\le 2p^{\gamma}\beta(\gamma-1).
+\end{equation}
+Indeed this is clear if $e\notin\mathcal E$, and if $e\in\mathcal E$ one uses $a_e^2=(q-p)a_e+pq$.
+
+\begin{lemma}\label{lem:three}
+Let $W$ be a set of $\nu\le n/4$ vertices and $\mathcal E$ a set of $\gamma$ edges with ends in $W$. If $w\in W$ and $y\notin W$ are on different sides, then $|\E_j[a_\mathcal E a_{wy}]|\le4\nu\,p^{\gamma+1}j^{-1}\beta(\gamma-1)$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:pend} with $f=a_\mathcal E$. Each of the at most $\nu$ terms is bounded by \eqref{eq:rep}, and $1/(n-\nu)\le2/n=2p/j$.
+\end{proof}
+
+\begin{lemma}\label{lem:path}
+Let $|H|\ge 2s+1$, $uv\in H$, let $W$ be a set of bounded size $\nu$ containing the ends of the edges of $H$, and let $a\in V_1\setminus W$, $h\in V_2\setminus W$. Let $H'$ be obtained from $H$ by replacing the edge $uv$ with the path $uh,ha,av$. Then
+\[
+ |\E_ja_H|\le\frac2p\,|\E_ja_{H'}|+64(\nu+1)\,C\,p^{|H|}j^{-s-1}.
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:fourterm} with $\Psi=a_{H^-}$, where $H^-=H\setminus\{uv\}$ has $\gamma_0\ge 2s$ edges. One term is $pq\,\E_ja_H$, and one, $\E_j[\Psi\bar x_2\bar x_3\bar x_4]$, is $\E_ja_{H'}$. The others contain the edge $ah$, $uh$ or $av$, which has an end outside $W$, and we bound them by Lemma~\ref{lem:three}. All the numbers $\beta(m)$ which occur have $m\ge\gamma_0-1$, so they equal $Cj^{-s}$. Put $\lambda=C(\nu+1)p^{\gamma_0+1}j^{-s-1}$.
+\begin{itemize}
+\item $|\E_j[\Psi\bar x_i]|\le4\lambda$ for $i=2,3,4$: take $\mathcal E=H^-$, with the set $W\cup\{a\}$ and the new vertex $h$ for $i=2$, and with the set $W$ for $i=3,4$.
+\item In $\Psi\bar x_1\bar x_2$, $\Psi\bar x_3\bar x_4$, $\Psi\bar x_1\bar x_3\bar x_4$ and $\Psi\bar x_1\bar x_2\bar x_4$ the vertex $h$ lies on one edge only. Take the set $W\cup\{a\}$, the new vertex $h$, and for $\mathcal E$ the other edges, at least $\gamma_0+1$ in number. The moments are at most $4p\lambda$ in absolute value. For $\Psi\bar x_1\bar x_2\bar x_3$ exchange the roles of $a$ and $h$.
+\end{itemize}
+The first three quantities are multiplied by $pq\le p$ in \eqref{eq:fourterm}. So all terms other than the two named ones add up to at most $32p\lambda$, and $pq\ge p/2$.
+\end{proof}
+
+\begin{proof}[Proof of $\mathsf S(s+1)$, hence of Proposition~\ref{prop:moments}]
+Let $|H|\ge 2s+1$. We apply Lemma~\ref{lem:path} a bounded number of times, each time with $W$ the set of ends of the current set of edges and with two new vertices; let $c$ be a bound for the resulting factors $64(\nu+1)$.
+
+\emph{Case $np^5\le1$.} Apply Lemma~\ref{lem:path} five times, each time at an arbitrary edge; the set grows by two edges each time. After $i$ applications one has, by induction on $i$ and since $2p\le1$,
+\[
+ |\E_ja_H|\le p^{|H|}\bigl(icCj^{-s-1}+(2p)^iCj^{-s}\bigr).
+\]
+For $i=5$ we have $(2p)^5\le 32/n\le 32/j$.
+
+\emph{Case $np^5>1$.} Choose $uv\in H$ and put $H^-=H\setminus\{uv\}$. Apply Lemma~\ref{lem:path} $3s+5$ times, always at the first edge of the path which has replaced $uv$. We obtain $H^-\cup Q$, where $Q$ is a path from $u$ to $v$ with $\ell=6s+10$ new internal vertices, alternately in $V_2$ and in $V_1$. Since $2p\le1$, it suffices to show
+\begin{equation}\label{eq:end}
+ |\E_ja_{H^-\cup Q}|\le C'p^{|H^-|+\ell+1}j^{-s-1}.
+\end{equation}
+Take disjoint sets $U_1,\dots,U_\ell$ which do not contain ends of edges of $H$, with $U_i\subset V_2$ for $i$ odd and $U_i\subset V_1$ for $i$ even, all of the same size $m\ge n/\ell$. By symmetry the moment does not depend on which vertices $v_i\in U_i$ are used as internal vertices of the path. Averaging over all choices, $\E_ja_{H^-\cup Q}$ is $m^{-\ell}$ times the expectation of
+\[
+ a_{H^-}\sum_{v_i\in U_i}a_{uv_1}a_{v_1v_2}\cdots a_{v_\ell v}.
+\]
+The sum is an entry of a product of $\ell+1$ submatrices of $\mathbf V$ or $\mathbf V^{\T}$, so it is at most $\|\mathbf V\|_{\op}^{\ell+1}$ in absolute value, and also at most $m^\ell$. Use the first bound when $\|\mathbf V\|_{\op}\le n^{3/5}$ and the second otherwise, together with Lemmas~\ref{lem:crudeincl} and~\ref{lem:hoeffding}:
+\[
+ |\E_ja_{H^-\cup Q}|\le(9p)^{|H^-|}n^{3(\ell+1)/5}m^{-\ell}+\exp(-n^{6/5}/3).
+\]
+The last term is negligible, since $p,1/j\ge1/n$. In the first term, $n^{3(\ell+1)/5-\ell}=n^{(3-2\ell)/5}$, while $p^{\ell+1}j^{-s-1}\ge n^{-(\ell+1)/5-s-1}$; and $3-2\ell\le-(\ell+1)-5(s+1)$ because $\ell\ge 5s+9$. This proves \eqref{eq:end}.
+\end{proof}
+

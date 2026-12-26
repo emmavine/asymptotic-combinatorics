@@ -2,6 +2,8 @@
 
 The concentration under $\mu_j$ says nothing about the graph formed by $j$ colours of a \emph{given} schedule. This section compares the two on average, at the level of logarithms. Fix an ordered one-factorization $\Fac$ of $K_N$, and let, as before, $\Fac_j$ be the union of a uniformly random set of $j$ of its $d$ colours. A \emph{cyclic word} $w$ is a sequence of letters $w_1,\dots,w_m$, $m\ge3$, in which cyclically consecutive letters are distinct. Assign to the distinct letters of $w$ distinct colours, and count the sequences of distinct vertices $v_1,\dots,v_m$ such that $v_iv_{i+1}$ (indices mod $m$) has the colour of $w_i$. Let $X_w(\Fac)$ be the average of this count over all assignments of colours. For example, for $w=abab$ one counts the $4$-cycles whose edges alternate between two colours, and averages over the ordered pairs of distinct colours.
 
+The statement and the proof of this section are those of \cite[Section~2.2 and Lemma~2.1]{Mira}, transposed from the rows of a Latin square to the colours of a one-factorization: the decomposition of the inclusion probabilities according to equal colours, the cyclic words and the treatment of letters which occur once are taken from there. The expectations under $\mu_j$ are obtained from Lemma~\ref{lem:incprob} instead of the enumeration results used in \cite{Mira}.
+
 \begin{proposition}\label{prop:comp}
 There are a finite set $\mathcal W$ of cyclic words in which every letter occurs at least twice, and a constant $C$, such that uniformly in $\Fac$,
 \begin{equation}\label{eq:comp}

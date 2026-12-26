@@ -1,0 +1,33 @@
+Origin of the code
+==================
+
+OneFactorizations/
+
+are unmodified copies of files of the folder one-factorizations/lean of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0). Only the files needed here were taken.
+
+Sequential/
+
+is taken from random-schedules/lean of the same repository, by the same author, under the same license.
+
+LatinSeq/, Intercalates/ and Schedules/
+
+are files of intercalates/lean of the same repository, by the same author, under the same license; only the files needed
+here were taken. LatinSeq/Common.lean is changed: it imports the files from which its lemmas had been copied.
+
+Discrepancy/, DiscrepancyKN/, Spectre/ and SpectreKN/
+
+were written for this work.
+
+Mathematical credits
+====================
+
+No code of a third party is included. The proof of the trilinear bound follows the method of Kahn and Szemeredi, and
+uses an idea of Zhou and Zhu for the large terms (see README.md). The question on the discrepancy of Latin squares is a conjecture of N. Linial and Z. Luria
+(arXiv:1512.04123). The comparison of a random Latin square with the row by row construction takes several arguments from
+the preprints of Mira (hexagon:2612.02237v1) and of Divoux and Wang (arXiv:2610.23755); see README.md. The files of
+OneFactorizations/ClusterExpansion/ and OneFactorizations/SaddlePoint/, which are copied without change and do not say so
+themselves, belong to these arguments.

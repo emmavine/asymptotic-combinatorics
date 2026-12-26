@@ -1,0 +1,25 @@
+\section{The constant for boxes}\label{sec:constant}
+
+The constant which Section~\ref{sec:proof} gives in \eqref{eq:disc} is much larger than $2600$. Here is a direct proof of Corollary~\ref{cor:disc}(a) with $A=2600$. It does not use the net, nor Section~\ref{ss:heavy}. Let $x,y,z$ be the sizes of $X,Y,Z$, which we may suppose to be nonempty, let $m=\sqrt{xyz}$ and $\dev=L(X,Y,Z)-\frac{m^2}n$.
+
+\emph{Reductions.} If $Y^c$ is the complement of $Y$, then $L(X,Y,Z)+L(X,Y^c,Z)=xz$. So replacing $Y$ by $Y^c$ changes $\dev$ into $-\dev$, and if $y>\frac n2$ it makes $m$ smaller. The same holds for $Z$. So we may suppose that $y,z\le\frac n2$. As in Section~\ref{ss:red}, it is enough to show that under $\Qlaw$, with probability $1-o(1)$, we have $|\dev|\le80m$ for all boxes with $X\subset[T]$ and $y,z\le\frac n2$, because $80\sqrt{1001}\le2600$.
+
+\emph{Boxes with $m\le n$.} Here $\dev\ge-\frac{m^2}n\ge-m$. Let $g$ be the largest of the numbers $x,y,z$, and let $q$ be the product of the two others, so that $m^2=gq$. Two coordinates of a triple of $L$ determine the third one, so $L(X,Y,Z)\le q$. If $q\le g$, then $L(X,Y,Z)\le q\le m$ and $|\dev|\le m$. If $q>g$, then $m>g$. Let $k=\lceil30m\rceil$. By Lemma~\ref{lem:moment}, with $w=\log\frac{kn}{4m^2}>0$ on the box and $w=0$ elsewhere, and by Markov's inequality,
+\[
+ \Qlaw\bigl(L(X,Y,Z)\ge k\bigr)\le\Bigl(\frac{4m^2}{kn}\Bigr)^k\exp\Bigl(\frac{4m^2}n\cdot\frac{kn}{4m^2}\Bigr)=\Bigl(\frac{4\e m^2}{kn}\Bigr)^k\le\Bigl(\frac m{\e n}\Bigr)^{30m}\le\exp\Bigl(-30\,g\log\frac{\e n}g\Bigr).
+\]
+In the last step we used that $u\log\frac{\e n}u$ increases for $0<u\le n$, and that $g\le m\le n$. For the same reason the number of boxes with sides $x,y,z$ is at most $\exp(3g\log\frac{\e n}g)$. There are at most $n^3$ choices of $(x,y,z)$, and $g\log\frac{\e n}g\ge\log n$. So with probability $1-o(1)$ we have $\dev\le L(X,Y,Z)\le30m+1$ for all these boxes.
+
+\emph{Boxes with $m>n$.} For the function $F=\ind_{Y\times Z}$ the proof of Lemma~\ref{lem:bernstein} gives more. As $y\le\frac n2$, the columns need not be cut. By \eqref{eq:h}, $f(w)=\ind_Z(w)+h(w)$ satisfies
+\[
+ |f(w)-f(w')|\le3\bigl(\ind_Z(w)+\ind_Z(w')\bigr)+\frac{17yz}{n^2}\qquad\text{and}\qquad|f(w)-f(w')|\le10 .
+\]
+Before each step more than $\frac n2\ge z$ symbols are unrevealed; let $w_0$ be one of them which is not in $Z$. Comparing with $f(w_0)$, and since $\PP(w\in Z)\le\frac{4z}n$, we get $\E\zeta_l^2\le18\cdot\frac{4z}n+2\cdot\frac{289y^2z^2}{n^4}\le\frac{145z}n$. So for $|\lambda|\le\frac1{10}$
+\[
+ \E_\Qlaw\bigl[\e^{\lambda\xi_i[F]}\bigm|\past_{i-1}\bigr]\le\exp\Bigl(145\lambda^2\,\frac{yz}n\Bigr).
+\]
+Now \eqref{eq:linear}, with $F_r=\ind_X(r)F$, reads $\dev=\sum_{l\le T}\omega_l(\xi_l[F]+\eps_l[F])$ with $\omega_l=\ind_X(l)-\frac{\#\{r\in X:r>l\}}{n-l}$. Here $|\omega_l|\le1$ and $|\omega_l|\le\ind_X(l)+\frac{2x}n$, so that $\sum_l|\omega_l|\le2x$ and $\sum_l\omega_l^2\le3x$. The terms with $\eps_l[F]$ add up to at most $\frac{4m^2}{n^2}\le m$, since $m\le n^{3/2}$ and $n$ is large. For $\lambda=\pm\frac n{10m}$, which is allowed because $m>n$,
+\[
+ \E_\Qlaw\exp\Bigl(\lambda\sum_l\omega_l\xi_l[F]\Bigr)\le\exp\Bigl(435\lambda^2\,\frac{m^2}n\Bigr)=\e^{4.35n},
+\]
+so $|\sum_l\omega_l\xi_l[F]|\ge79m$ has probability at most $2\exp(-7.9n+4.35n)$. There are at most $8^n\le\e^{2.1n}$ boxes. So with probability $1-o(1)$ we have $|\dev|\le80m$ for all of them.\qed

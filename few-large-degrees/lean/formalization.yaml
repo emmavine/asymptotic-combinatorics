@@ -21,7 +21,7 @@ classification:
 sources:
   - title: "Factorizations of the complete graph into many small and a few large regular factors"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25642092"
+    id: "doi:10.5281/zenodo.25650707"
     type: "original-proof"
     relationship: "other"
     location: "few-large-degrees/article/few-large-degrees.pdf in this repository"
@@ -30,7 +30,7 @@ sources:
       theoremPRate). The formal proof need not follow every argument of the article.
   - title: "Factorizations of the complete graph with at most two factors of unbounded degree"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25636158"
+    id: "doi:10.5281/zenodo.25650704"
     type: "original-proof"
     relationship: "background"
     note: >-
@@ -38,7 +38,7 @@ sources:
       OneFactorizations/, unmodified copies of files of bounded-degree-factorizations/lean of this repository).
   - title: "An asymptotic formula for the number of one-factorizations of the complete graph"
     authors: ["Emma Vine"]
-    id: "doi:10.5281/zenodo.25580271"
+    id: "doi:10.5281/zenodo.25650699"
     type: "original-proof"
     relationship: "background"
     note: >-
@@ -50,6 +50,15 @@ sources:
     type: "paper"
     relationship: "background"
     note: "Source of the conjecture of which Corollary B is a case."
+  - title: "Counting and exact uniform generation of labeled Latin squares"
+    authors: ["Mira"]
+    id: "https://hexagonmath.org/pdf/2612.02237v1"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Preprint hexagon:2612.02237v1, 14 December 2026. The structure of the proof goes back to it, through the two
+      earlier articles of this repository; the comparison of consecutive degrees and the idea of paying for the last
+      factors by early blocks are used.
 
 status:
   scope: >-

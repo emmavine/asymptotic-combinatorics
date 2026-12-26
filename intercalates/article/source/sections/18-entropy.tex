@@ -1,0 +1,71 @@
+\section{Comparison of logarithms and proof of Theorem~\ref{thm:comparison}}\label{sec:entropy}
+
+\subsection{The rows of a fixed Latin square}
+The concentration under $\mu_j$ says nothing about the graph formed by $j$ rows of a \emph{given} Latin square. We now compare the two on average, at the level of logarithms. A \emph{cyclic word} is a sequence of letters $w=w_1\cdots w_m$ of even length $m\ge4$, in which cyclically consecutive letters are distinct. Let $\Lat$ be a Latin square. Assign to the distinct letters of $w$ distinct rows of $\Lat$, and count the sequences of distinct vertices $v_1,\dots,v_m$ with $v_1\in V_1$ such that $v_iv_{i+1}$ (indices mod $m$) belongs to the row of $w_i$. Let $X_w(\Lat)$ be the mean of this count over all assignments. Recall that $\Lat_j$ is the union of $j$ random rows of $\Lat$.
+
+This is the subject of \cite[Section~2.2 and Lemma~2.1]{Mira}, and the next statement and its proof are close to those given there.
+
+\begin{proposition}\label{prop:comp}
+There are a finite set $\mathcal W$ of cyclic words in which every letter occurs at least twice, and a constant $C$, such that uniformly in $\Lat$
+\[
+ \sum_{j>b}\bigl(\E\log Z(\Lat_j)-\log z_j\bigr)\le\frac Cb\Bigl(1+\sum_{w\in\mathcal W}X_w(\Lat)\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+\emph{Passing to polynomials.} By Lemma~\ref{lem:shape}, $|\Lambda_H|\le Cn$ for all $H\in\regs_j$. Let $\mathsf B$ be the event that $G$ satisfies the norm bound \eqref{eq:norm}. By Jensen's inequality $\log z_j\ge\log\E_j[Z\,\ind_{\mathsf B}]\ge\log\mu_j(\mathsf B)+\E_j[\log Z\,|\,\mathsf B]$. With Lemmas~\ref{lem:zero} and~\ref{lem:norm} this gives $\log(z_j/(n!\,p^n))\ge\E_j\Lambda_G-O(n^{-4})$. For $\Lat_j$ we have $1\le Z(\Lat_j)\le n!$, so $|\log(Z(\Lat_j)/(n!\,p^n))|=O(n\log n)$ when the norm bound fails, and otherwise this logarithm is $\Lambda_{\Lat_j}+O(n^{-4})$. By Lemma~\ref{lem:norm} again,
+\[
+ \E\log Z(\Lat_j)-\log z_j\le\sum_{i\in\mathcal I}c_i\bigl(\E\inj(F_i,\Lat_j)-\E_j\inj(F_i,G)\bigr)+O(n^{-4}).
+\]
+
+\emph{The effect of the rows.} Fix one of the $F_i$, call it $F$ and its coefficient $c$; let $v_1,v_2$ be the numbers of its vertices on the two sides, and $\varkappa$ the number of its pairs of adjacent edges. Put $(n)_F=(n)_{v_1}(n)_{v_2}$. By \eqref{eq:tpl}, $c\,(n)_Fp^e$ is bounded. For an embedding $\varphi$ of $F$ into $K_{n,n}$ let $\varpi$ be the partition of the edges of $F$ according to the row of $\Lat$ which contains their image, $s$ its number of classes and $m_2$ the number of pairs of edges in the same class; let $K_\varpi$ be the number of embeddings with the partition $\varpi$. Then $\PP(\varphi F\subset \Lat_j)=\theta_s$, where $\theta_i=(j)_i/(n)_i$. If $\varphi$ is uniformly random, two adjacent edges of $F$ never have images in the same row, and two edges without common vertex do with probability exactly $\frac1{n-1}$: given the image of the first one, the second one is uniform among the $(n-1)^2$ edges disjoint from it, of which $n-1$ are in its row. Write
+\[
+ \theta_s=\theta_e+m_2(\theta_{e-1}-\theta_e)+\bigl[\theta_s-\theta_e-m_2(\theta_{e-1}-\theta_e)\bigr],
+\]
+where the bracket vanishes if $e-s\le1$. With $\bar\varkappa=\binom e2-\varkappa$,
+\[
+ \E\inj(F,\Lat_j)=(n)_F\Bigl[\theta_e+\frac{\bar\varkappa}{n-1}(\theta_{e-1}-\theta_e)\Bigr]+\sum_{\varpi:\,e-s\ge2}\bigl[\theta_s-\theta_e-m_2(\theta_{e-1}-\theta_e)\bigr]K_\varpi .
+\]
+We have $\theta_e/p^e=1-\binom e2(\frac1j-\frac1n)+O(j^{-2})$ and $(\theta_{e-1}-\theta_e)/((n-1)p^e)=(\frac1j-\frac1n)(1+O(\frac1j))$. So the first part, divided by $(n)_Fp^e$, equals $1-\varkappa(\frac1j-\frac1n)+O(j^{-2})$. By Lemma~\ref{lem:incprob} it differs from $\E_j\inj(F,G)/((n)_Fp^e)$ by $O(j^{-2})$. Multiplied by the bounded quantity $c\,(n)_Fp^e$, these differences add up to $O(1/b)$ over $j>b$.
+
+\emph{Repeated rows.} Choose a cycle of $F$ and let $w$ be its word under $\varpi$. Given the rows, the image of the first vertex of this cycle determines the image of the cycle and then of its component, and every other component has at most $n$ positions. Hence $K_\varpi\le(n)_sn^{\chi-1}X_w(\Lat)$. The bracket is $O(\theta_s)$, and $(n)_s\theta_s=(j)_s$. By \eqref{eq:tpl}, the contribution to $c\,\E\inj(F,\Lat_j)$ is at most
+\[
+ C\,n^{1-\chi}j^{-e}\,j^s\,n^{\chi-1}X_w(\Lat)\le Cj^{-2}X_w(\Lat),
+\]
+since $s\le e-2$. The sum over $j>b$ is at most $CX_w(\Lat)/b$. Finally, if some letter occurs only once in $w$, then the first vertex and the other rows determine its two ends and hence its row, so that $X_w(\Lat)\le n/(n-m)=O(1)$, and the term is $O(1/b)$. The remaining words form a finite set.
+\end{proof}
+
+\subsection{The entropy identity}
+Under $\U$ a given list of $n-b$ rows has probability $\Col(\Gamma_b)/L_n$, and under $\Qlaw$ it has probability $\prod_{j>b}Z(\Gamma_j)^{-1}$. As $P_n=P_b\prod_{j>b}z_j$, the definition of $\Ent_n$ gives
+\begin{equation}\label{eq:kl}
+ \Ent_n+\log\frac{L_n}{P_n}=\E_\U\log f_b(\Gamma_b)+\sum_{j>b}\E_\U\log\frac{Z(\Gamma_j)}{z_j}.
+\end{equation}
+We use the variational inequality
+\begin{equation}\label{eq:dv}
+ \E_\U\log g\le\Ent_n+\log\E_\Qlaw g ,
+\end{equation}
+valid for every positive function $g$ of the first $n-b$ rows. We bound the two terms on the right of \eqref{eq:kl}.
+
+\emph{The last block.} The law $\U$ is invariant under permutations of the rows, and $2b\le n-b$. So by \eqref{eq:dv} and Proposition~\ref{prop:two},
+\[
+ 2\,\E_\U\log f_b(\Gamma_b)=\E_\U\log\bigl(f_b(G^{(1)})f_b(G^{(2)})\bigr)\le\Ent_n+\log\E_\Qlaw f_b(G^{(1)})f_b(G^{(2)})\le\Ent_n+\frac C{b^2}.
+\]
+
+\emph{The logarithms.} Under $\U$ the graph $\Gamma_j$ is the union of the last $j$ rows. By exchangeability it has the law of $\Lat_j$, where $\Lat$ is itself random of law $\U$. Proposition~\ref{prop:comp} gives
+\[
+ \sum_{j>b}\E_\U\log\frac{Z(\Gamma_j)}{z_j}\le\frac Cb\Bigl(1+\sum_{w\in\mathcal W}\E_\U X_w\Bigr).
+\]
+
+\emph{Short cycles.} We show that $\E_\U X_w\le\Ent_n+C_w$. Let $m$ be the length of $w$. By exchangeability $\E_\U X_w=\E_\U Y$, where $Y$ counts the cycles with the word $w$ when the letters are the first rows. By \eqref{eq:dv} with $g=\e^Y$, it suffices that $\E_\Qlaw\e^Y=O(1)$. By Lemma~\ref{lem:smallcounts} these rows have under $\Qlaw$ a bounded density with respect to independent uniform permutations, so we may take them independent and uniform. A vertex in a given position determines the whole cycle. So each counted cycle meets at most $m^2$ counted cycles, and if $Y\ge m^2s$ there are $s$ counted cycles without common vertices. As $i$ given disjoint edges lie in a uniform permutation with probability $1/(n)_i\le(\e/n)^i$, the expected number of sets of $s$ such cycles is at most $\frac{n^{ms}}{s!}(\frac\e n)^{ms}=\e^{ms}/s!$. Hence $\PP(Y\ge m^2s)\le\e^{ms}/s!$ and $\E\e^Y=O(1)$.
+
+\subsection{Conclusion}
+Combining \eqref{eq:kl} with the three bounds,
+\[
+ \Ent_n+\log\frac{L_n}{P_n}\le\frac{\Ent_n}2+O\Bigl(\frac{\Ent_n+1}b\Bigr).
+\]
+By \eqref{eq:lower} the logarithm is at least $-Cb^{-1/4}$. Hence $\Ent_n\le Cb^{-1/4}\le C'n^{-1/800}$, which is the first assertion of Theorem~\ref{thm:comparison}(a), with $c_*=\frac1{800}$. The second one was deduced from it after the statement of the theorem, and (b) after Lemma~\ref{lem:smallcounts}. The main loss is in \eqref{eq:lower}: the sum over $j\ge b$ of the bounds $j^{-3/2}$ of Proposition~\ref{prop:conc} gives $b^{-1/2}$, and Markov's inequality takes the square root. All other errors are $O(1/b)$.
+
+This completes the proofs of Theorems~\ref{thm:clt}, \ref{thm:comparison} and~\ref{thm:sub}. We also obtain
+\begin{equation}\label{eq:Lsim}
+ L_n\sim P_n=\prod_{j=1}^nz_j .
+\end{equation}
+\qed

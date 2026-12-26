@@ -100,6 +100,8 @@ The open rows are discussed in Section~\ref{sec:open}. With three large factors 
 \subsection{Ideas of the proof}\label{ss:ideas}
 We follow the entropy method of \cite{B2}. The lower bound comes from a random process that builds a factorization by removing factors one at a time from a random regular graph, coupled with a sequence of uniform random regular graphs. The upper bound comes from the chain rule for the entropy of the uniform factorization, revealing the factors in a suitable order, and from a bound on the relative entropy of the unions of factors with respect to the uniform regular graphs of the same degree. The factors of bounded degree are handled by the local estimate of \cite{B2} (Theorem~\ref{thm:local}), as there.
 
+The structure of this proof goes back to Mira \cite{Mira}, who treats Latin squares, through \cite{OF} and \cite{B2}; see Section~2.6 of version~3 of \cite{OF} for the details. Two arguments of \cite{Mira} are used below: the comparison of consecutive degrees, by which the graphs of the removal process are coupled with uniform regular graphs (Section~\ref{sec:chains}), and, when there is no large factor, the idea of paying for the last factors by early blocks (Section~\ref{sec:proof-b}). The local estimate, which we quote from \cite{B2}, also has roots in \cite{Mira} and in an identity of Divoux and Wang, as explained in version~3 of \cite{B2}. We have not checked the proofs of \cite{Mira}, and we do not use any of its statements.
+
 The new ingredient concerns a factor of large degree. We need $\log X(H,d)\to0$ for a random $s$-regular graph $H$ when $s$, $d$ and $s-d$ are at least $N/\omega(N)$, with an error that can be summed over up to $2\omega(N)$ steps. We also need a bound on $\E_P\log X$ for laws $P$ of small relative entropy with respect to the uniform law. Two facts give this.
 \begin{itemize}
 \item Theorem~\ref{thm:C}: $\abs{\log X(H,d)}\le2N^{-1/6}$ whenever $\rho(H)\le2N^{3/4}$. Its proof (Section~\ref{sec:typical}) proceeds as follows.
@@ -117,7 +119,7 @@ The restriction to two large factors in (b) is discussed in Section~\ref{sec:ope
 \subsection{Sources and verification}\label{ss:sources}
 The proofs use the following results, stated in Section~\ref{sec:imported} in the form in which they are used, with the version read:
 \begin{itemize}
-\item from our previous article \cite{B2} (version~2): the telescoping identity, the local estimate for factors of bounded degree, the number of regular graphs, the number of lists of factors of small total degree, the second moment for such lists, and the main theorem;
+\item from our previous article \cite{B2} (version~3): the telescoping identity, the local estimate for factors of bounded degree, the number of regular graphs, the number of lists of factors of small total degree, the second moment for such lists, and the main theorem;
 \item classical facts on entropy, couplings, concentration and Stirling's formula.
 \end{itemize}
 A spectral estimate for random regular graphs, which is a special case of \cite[Lemma~5.1]{RF}, is proved again in Lemma~\ref{lem:spectral-random}. The proofs do not use the preprint \cite{IM}, on which the main theorem of \cite{RF} is conditional, nor any result of \cite{ISMZ} or \cite{GIM}, which we cite for comparison.
@@ -125,3 +127,5 @@ A spectral estimate for random regular graphs, which is a special case of \cite[
 \leanstatus{} \auditstatus{} The details are in Section~\ref{ss:formal}.
 
 The main theorem of \cite{B2} has been verified in Lean~4 with Mathlib, without any hypothesis \cite[Section~1.1]{B2}. The formal proof of Theorem~\ref{thm:A} uses formal versions of results of \cite{B2}, proved in its formalisation; the proofs written in this article rely on the written proofs of \cite{B2}.
+
+\emph{Version~2.} The credit to \cite{Mira}, which was missing in version~1 (\href{https://doi.org/10.5281/zenodo.25642092}{doi:10.5281/zenodo.25642092}), has been added in Section~\ref{ss:ideas} and in Sections~\ref{sec:chains} and~\ref{sec:proof-b}. The mathematical statements and their proofs are unchanged.

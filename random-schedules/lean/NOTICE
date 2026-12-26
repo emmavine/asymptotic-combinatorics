@@ -9,8 +9,8 @@ are unmodified copies of files of the folder one-factorizations/lean of the repo
 
 by the same author, under the same license (Apache License, Version 2.0). Only the files needed here were taken.
 
-Sequential/
+Sequential/ and Schedules/
 
-was written for this folder. It uses the files above.
+were written for this folder. They use the files above.
 
 No code from another formalization is included.

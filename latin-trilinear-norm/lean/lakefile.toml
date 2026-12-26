@@ -1,0 +1,73 @@
+name = "latinDiscrepancy"
+version = "1.0.0"
+description = "The trilinear norm and the discrepancy of random Latin squares and one-factorizations"
+keywords = ["math", "combinatorics", "Latin square", "discrepancy", "singular values", "one-factorization"]
+license = "Apache-2.0"
+defaultTargets = ["Spectre", "SpectreKN", "Discrepancy", "DiscrepancyKN"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Unmodified copies of files of one-factorizations/lean of this repository (see NOTICE).
+[[lean_lib]]
+name = "OneFactorizations"
+globs = ["OneFactorizations.+"]
+
+# One-factorizations and the sequential random construction.
+[[lean_lib]]
+name = "Sequential"
+globs = ["Sequential.+"]
+
+# Finite processes and martingales.
+[[lean_lib]]
+name = "Schedules"
+globs = ["Schedules.+"]
+
+# A random Latin square and the row by row construction.
+[[lean_lib]]
+name = "LatinSeq"
+globs = ["LatinSeq.+"]
+
+# A part of the folder intercalates: the matchings of an almost complete bipartite graph.
+[[lean_lib]]
+name = "Intercalates"
+globs = ["Intercalates.+"]
+
+# Latin squares: the trilinear bound.
+[[lean_lib]]
+name = "Spectre"
+globs = ["Spectre.+"]
+
+# One-factorizations: the trilinear bound.
+[[lean_lib]]
+name = "SpectreKN"
+globs = ["SpectreKN.+"]
+
+# The discrepancy (`Discrepancy/Statement.lean`, `DiscrepancyKN/Statement.lean`).
+[[lean_lib]]
+name = "Discrepancy"
+
+[[lean_lib]]
+name = "DiscrepancyKN"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

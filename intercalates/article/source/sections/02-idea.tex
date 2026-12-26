@@ -1,0 +1,56 @@
+\section{The idea}\label{sec:idea}
+
+\subsection{Latin squares as lists of perfect matchings}
+Let $V_1$ be the set of columns and $V_2$ the set of symbols, $|V_1|=|V_2|=n$, and let $K_{n,n}$ be the complete bipartite graph with sides $V_1$ and $V_2$. A row is a bijection from the columns to the symbols, that is, a perfect matching of $K_{n,n}$, and a Latin square is a list $\Lat=(M_1,\dots,M_n)$ of perfect matchings such that every edge lies in exactly one of them. In this paper a \emph{graph} is a simple bipartite graph with sides $V_1$ and $V_2$, unless we say otherwise.
+
+The union of two rows is a disjoint union of cycles of even length at least $4$, and the intercalates in these two rows are the cycles of length four. For $i\ne k$ let $X_{ik}$ be the number of cycles of length four in $M_i\cup M_k$. Then
+\[
+ X=\sum_{1\le i<k\le n}X_{ik}.
+\]
+
+\subsection{Exchangeability}
+Under the law $\Qlaw$ of the row by row construction, $X$ can be followed step by step. By Theorem~\ref{thm:comparison} the laws $\U$ and $\Qlaw$ are close, but this has two limits. The last rows are not covered. And the bound for the total variation distance is only $O(n^{-1/1600})$: by itself this says nothing about means, since $X$ can be of order $n^3$ on an event of small probability, nor about the variance, which by this route would require the joint law of four rows with an error $o(n^{-2})$.
+
+Under $\U$, however, the rows are exchangeable: permuting them does not change the law. Cut the set of rows into $K$ blocks $J_1,\dots,J_K$ of about $n/K$ rows, where $K$ is a large constant, and write
+\[
+ X=\sum_{1\le a\le b\le K}X[a,b],
+\]
+where $X[a,b]$ is the sum of the $X_{ik}$ over the pairs of one row of $J_a$ and one of $J_b$. The variable $X[a,b]$ depends on two blocks only. By exchangeability its law is that of $X[1,2]$ (or $X[1,1]$), which is a function of the first $2n/K$ rows, and for these rows $\U$ may be replaced by $\Qlaw$. More generally, a product of $k$ of these variables involves at most $2k$ blocks, so its law is determined by the first $2kn/K$ rows. If we know the joint law of the block variables in the first $\kappa n$ rows, where $\kappa>0$ is an arbitrarily small constant, then we know all the moments of order at most $\kappa K/2$ of the sum over \emph{all} pairs of blocks. As $K\to\infty$ this determines the characteristic function of the sum. The last rows need no separate treatment, because each of them can be moved to the front.
+
+Under $\U$ the moments of $X$ may be dominated by rare events, so we truncate each variable $(X[a,b]-c[a,b])/n$, where $c[a,b]$ is a deterministic centre, at a large constant. This changes the sum with small probability, and the expectation of a product of bounded continuous functions is controlled by convergence in law. No information on the tails of $X$ under $\U$ is needed for the limit law.
+
+\subsection{What remains to be done}
+We need a central limit theorem for the block variables under $\Qlaw$, in the first $\kappa n$ rows, where the graph of the edges which are still allowed is nearly complete. When the row $M_{t+1}$ is added, the number of new intercalates has conditional mean about $t/2$ and conditional variance about $t/2$, and the sum of the centred increments is a martingale. The delicate point is the sum of the conditional means: each of them, of order $n$, must be deterministic up to $o(1)$. This requires
+\begin{itemize}
+\item the probability that two given edges lie in a uniform perfect matching of a nearly complete graph, with a relative error $o(1/n)$ (Section~\ref{sec:matchings});
+\item the number of pairs of edges which are still allowed and would complete an intercalate with an earlier row, a quantity of order $n^3$, up to an error $o(n^2)$ (Section~\ref{sec:opposite}).
+\end{itemize}
+This number satisfies a linear recursion during the construction, which damps its fluctuations.
+
+\subsection{The variance}
+For the second moment, rare squares have to be controlled. We use the variational formula $\E_\U f\le(\Ent_n+\log\E_\Qlaw\e^{\lambda f})/\lambda$ for the square of a normalised block variable; with $\lambda=n^{-\epsilon}$ it requires a polynomial rate for $\Ent_n$, and tails under $\Qlaw$ which are Gaussian up to a small power of $n$. Values larger than $n^{1/2+\epsilon}$ are excluded by the elementary comparison $\U\le\e^{Cn\log^2n}\,\Qlaw$.
+
+\subsection{Overview of the proof of the comparison theorem}\label{ss:overview}
+Let $Z(G)$ be the number of perfect matchings of a graph $G$, which is the permanent of its adjacency matrix, and let $\Col(G)$ be the number of ways to write $G$ as an ordered union of disjoint perfect matchings. After $n-j$ rows of the construction the remaining graph $\Gamma_j$ is $j$-regular and there are $Z(\Gamma_j)$ choices for the next row. Let $z_j$ be the mean of $Z$ over all $j$-regular graphs, $P_j=z_1\cdots z_j$ and $f_j=\Col/P_j$. If $L_n$ is the number of Latin squares, then
+\[
+ \frac{L_n}{P_n}=\E_\Qlaw\Bigl[f_b(\Gamma_b)\prod_{j>b}\frac{Z(\Gamma_j)}{z_j}\Bigr],\qquad
+ \Ent_n+\log\frac{L_n}{P_n}=\E_\U\log f_b(\Gamma_b)+\sum_{j>b}\E_\U\log\frac{Z(\Gamma_j)}{z_j}.
+\]
+We show that under $\Qlaw$ the product in the first one tends to $1$ in probability; this gives $L_n\ge(1-O(b^{-1/4}))P_n$. It rests on two estimates for uniformly random regular graphs: $f_k$ is concentrated when $k$ tends to infinity slowly (Section~\ref{sec:few}), and $\E|Z/z_j-1|=O(j^{-3/2}+n^{-2})$, which is summable (Sections~\ref{sec:moments} to~\ref{sec:conc}). In the second identity we bound the right side from above. Under $\U$ the last $b$ rows can be exchanged with the first or with the second block of $b$ rows, and these two blocks are nearly independent under $\Qlaw$; so
+\[
+ 2\,\E_\U\log f_b(\Gamma_b)=\E_\U\log f_b(G^{(1)})f_b(G^{(2)})\le\Ent_n+\log\E_\Qlaw f_b(G^{(1)})f_b(G^{(2)})\le\Ent_n+O(b^{-2}),
+\]
+where $G^{(1)}$ and $G^{(2)}$ are the unions of the two blocks. The sum over $j$ is at most $O((\Ent_n+1)/b)$, because $\log Z$ is, up to a negligible error, a combination of a bounded number of counts of small subgraphs, and the union of $j$ rows of a Latin square contains on average not many more of them than a random $j$-regular graph. Altogether
+\[
+ \Ent_n+\log\frac{L_n}{P_n}\le\frac{\Ent_n}2+O\Bigl(\frac{\Ent_n+1}b\Bigr),
+\]
+and since the logarithm is at least $-O(b^{-1/4})$, $\Ent_n=O(b^{-1/4})=O(n^{-1/800})$.
+
+\subsection{Conventions for the first part}\label{ss:conventions}
+The constant $\kappa$ is absolute and is fixed once and for all. We require $0<\kappa\le\frac1{100}$ and $C_0\kappa\le\e^{-2}$, where $C_0$ is the larger of the two absolute constants in front of $\kappa$ in \eqref{eq:etarec} and \eqref{eq:thetarec}; these two constants do not depend on $\kappa\le\frac1{100}$. No other condition on $\kappa$ is used. We put $\tau=\lfloor\kappa n\rfloor$. For $t\le\tau$,
+\[
+ F_t=M_1\cup\dots\cup M_t,\qquad G_t=K_{n,n}\setminus F_t,\qquad j=n-t,\qquad q=\frac tn .
+\]
+So $F_t$ is $t$-regular, $G_t$ is $j$-regular, and $j=(1-q)n$, $(1-q)/j=1/n$. Let $\past_t$ be the $\sigma$-field generated by $M_1,\dots,M_t$. We speak of a \emph{history} for a possible value of $(M_1,\dots,M_t)$. Constants $C$ are absolute, or depend only on sizes which are fixed in the statement; they may change from line to line. They do not depend on $t\le\tau$. Statements are for $n$ large. In the first part the letters $a$ and $b$ may denote indices of blocks; the number $b=\lfloor n^{1/200}\rfloor$ is used only in the second part, except in \eqref{eq:DV}, where it is written in full.
+
+In a graph $H$ let $N_H(v)$ be the set of neighbours of $v$. For distinct vertices \emph{on the same side} we write $\codeg_t(u,v)=|N_{F_t}(u)\cap N_{F_t}(v)|$. The symbol $\dett$ stands for a quantity which depends only on $n$, $t$ and the sets of rows under consideration, not on the history; it may change from one occurrence to the next.

@@ -1,0 +1,118 @@
+\section{Few rows: the computations}\label{app:few}
+
+\subsection{Regular graphs of small degree: proof of Proposition~\ref{prop:sparse}}\label{app:sparse}
+\begin{proof}[Proof of Proposition~\ref{prop:sparse}]
+Attach $k$ \emph{half-edges} to each vertex. Let $\mathcal K$ be the set of bijections $\rho$ from the half-edges of $V_1$ to those of $V_2$, so that $|\mathcal K|=(nk)!$. Let $\mathsf D(\rho)$ be the set of ordered pairs $(a,a')$ of distinct half-edges at one vertex whose images are at one vertex, and let $\mathcal K_m=\{\rho:|\mathsf D(\rho)|=2m\}$. Numbering the edges at each vertex in all possible ways shows that $\Nreg_k(k!)^{2n}=|\mathcal K_0|$. Let $\mathsf X(\rho)$ be the set of the first entries of the pairs in $\mathsf D(\rho)$; $|\mathsf X(\rho)|\le2m$ on $\mathcal K_m$.
+
+\emph{Creating a double edge.} Let $\rho\in\mathcal K_m$, let $a_1\ne a_2$ be half-edges at a vertex $u\in V_1$ and $b_1\ne b_2$ half-edges at a vertex $v\in V_2$, and put $x_i=\rho(a_i)$ and $y_i=\rho^{-1}(b_i)$. Replace $a_i\mapsto x_i$, $y_i\mapsto b_i$ by $a_i\mapsto b_i$, $y_i\mapsto x_i$, for $i=1,2$. We require that $a_1,a_2,y_1,y_2\notin\mathsf X(\rho)$, that $u$ and $v$ are not adjacent, and that for $i=1,2$ the vertices of $y_i$ and $x_i$ are not adjacent. Then $a_1,a_2,y_1,y_2$ are distinct, since $y_i=a_l$ would make $u$ and $v$ adjacent. The vertices of $x_1$ and $x_2$ are different because $a_1\notin\mathsf X(\rho)$; so the two new edges $y_ix_i$ are not parallel to each other, and they are not parallel to an old edge. No removed edge was multiple. So $\mathsf D(\rho')$ is the disjoint union of $\mathsf D(\rho)$ and $\{(a_1,a_2),(a_2,a_1)\}$, and $\rho'\in\mathcal K_{m+1}$.
+
+Among the $(nk(k-1))^2$ choices of $(a_1,a_2,b_1,b_2)$, the proportion of those which violate a condition is at most $r/(nk)$ with $r=8m+3k^2$: at most $2m/(nk)$ for each of the first four conditions, $k/n$ for the adjacency of $u$ and $v$, and $k^2/(nk)$ for each of the two last ones, since $y_i$ would be at one of the at most $k$ vertices adjacent to the vertex of $x_i$. Conversely, given $\rho'$ there are $2(m+1)$ choices for $(a_1,a_2)\in\mathsf D(\rho')$, which determine $b_1,b_2$, and at most $(nk)^2$ choices for $(y_1,y_2)$. Hence
+\[
+ |\mathcal K_m|\,\frac{(k-1)^2}2\Bigl(1-\frac r{nk}\Bigr)\le(m+1)\,|\mathcal K_{m+1}| .
+\]
+
+\emph{Conclusion.} Let $t_0=\lceil\log_2n\rceil$ and $h=2k^2+t_0$, let $\epsilon=O(n^{-0.9})$ be a bound for $r/(nk)$ when $m\le h$, and let $\beta=(1-\epsilon)\frac{(k-1)^2}2$. By iteration $|\mathcal K_m|\ge|\mathcal K_0|\beta^m/m!$ for $m\le h$, so $(nk)!\ge|\mathcal K_0|\sum_{m\le h}\beta^m/m!$. As $\beta\le k^2/2$,
+\[
+ \e^{\beta}-\sum_{m\le h}\frac{\beta^m}{m!}\le2^{-h-1}\e^{2\beta}\le2^{-t_0}\e^{\beta}\le\frac{\e^\beta}n,
+\]
+because $\e^{\beta}\le2^{2k^2}$. Since $\epsilon k^2=O(n^{-1/2})$, $|\mathcal K_0|\le(1+O(n^{-1/2}))\e^{-(k-1)^2/2}(nk)!$.
+\end{proof}
+
+\subsection{Permanents of matrices with nonnegative entries}
+In this appendix $\J$ is the $k\times k$ matrix with all entries $1$. Let $\|\cdot\|$ be the Frobenius norm, and
+\[
+ r_0=n^{-2/5},\qquad D_0=\{x\in\mathbb R_{\ge0}^{k\times k}:\|x-\J\|\le r_0\},\qquad F(x)=\log\frac{\per x}{k!}-\frac{\|x\|^2-k^2}{2k}.
+\]
+The next lemma is an inequality of Hadamard type, compare \cite{CLL}, with the additional information that the extremal matrix is reached monotonically.
+
+\begin{lemma}\label{lem:hadamard}
+Let $x$ be a $k\times k$ matrix with nonnegative entries and $c=\|x\|/k$. Then $x$ can be joined to $c\J$ by a path along which $\|x\|$ is constant and $\per x$ does not decrease.
+\end{lemma}
+\begin{proof}
+Replace the squares of the entries of two rows $i,i'$, in each column $l$, by $(1-s)x_{il}^2+s x_{i'l}^2$ and $s x_{il}^2+(1-s)x_{i'l}^2$, where $s$ increases from $0$ to $\frac12$. This keeps $\|x\|$ fixed. The permanent is a sum, with nonnegative coefficients, of the expressions $x_{il}x_{i'm}+x_{im}x_{i'l}$. Write $(x_{il},x_{i'l})=r_l(\cos(\frac\pi4+\gamma_l),\sin(\frac\pi4+\gamma_l))$ with $|\gamma_l|\le\frac\pi4$; such an expression is $r_lr_m\cos(\gamma_l+\gamma_m)$. The operation keeps $r_l$ and replaces $\gamma_l$ by $g(\gamma_l)$, where $g(\gamma)=\frac12\arcsin((1-2s)\sin2\gamma)$ is odd and $1$-Lipschitz on $[-\frac\pi4,\frac\pi4]$. So $|g(\gamma_l)+g(\gamma_m)|=|g(\gamma_l)-g(-\gamma_m)|\le|\gamma_l+\gamma_m|$, and the permanent does not decrease; since the same argument applies between two values of $s$, it is monotone along the path. Averaging completely, again and again, the two rows of squares which are farthest apart makes all rows converge to their mean, because the sum of the squared distances to the mean is multiplied each time by at most $1-\frac1{2k}$. Then do the same with the columns.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+For $k\ge3$ and $\|U\|\le r_0$, uniformly for $k\le2b$,
+\[
+ F(\J+U)=-\tfrac12\mathsf q(U)+O(k^{3/2}\|U\|^3),
+\]
+where $\mathsf q$ is the quadratic form equal to $\frac2k\|U\|^2$ on the space of dimension $2k-1$ of the matrices $(u_i+v_j)$ and to $\frac{k-2}{k(k-1)}\|U\|^2$ on its orthogonal complement. Consequently, for $n$ large and uniformly for $3\le k\le2b$:
+\begin{enumerate}
+\item[(a)] $F(x)\le-r_0^2/(8k)$ for every $x$ with nonnegative entries outside $D_0$, and $F(x)\le-\|x\|^2/(4k)$ if $\|x\|>4k$;
+\item[(b)] $\displaystyle\int_{D_0}\e^{2nF(x)}\dif x\le\bigl(1+O(n^{-1/10})\bigr)\Bigl(\frac\pi n\Bigr)^{\frac{k^2}2}\Bigl(\frac k2\Bigr)^{\frac{2k-1}2}\Bigl(\frac{k(k-1)}{k-2}\Bigr)^{\frac{(k-1)^2}2}.$
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The quotient $\per x/k!$ is the mean of $\prod_ix_{i\sigma(i)}$ over all permutations $\sigma$, and $\sum_i|U_{i\sigma(i)}|\le\sqrt k\,\|U\|$. So on $D_0$ it is $1+o(1)$ and its derivatives of order $m\le3$ in the direction $U$ are $O((\sqrt k\,\|U\|)^m)$. The gradient of $F$ vanishes at $\J$. The second derivative of $\log\per$ at $\J$ in the direction $U$ is
+\[
+ \frac{(\sum_{i,j}U_{ij})^2-\sum_i(\sum_jU_{ij})^2-\sum_j(\sum_iU_{ij})^2+\|U\|^2}{k(k-1)}-\frac{(\sum_{i,j}U_{ij})^2}{k^2},
+\]
+which is $-\frac1k\|U\|^2$ for the constant matrices and for the matrices $(u_i)$ and $(v_j)$ with $\sum u_i=0$ and $\sum v_j=0$, and $\frac{1}{k(k-1)}\|U\|^2$ if all row and column sums of $U$ vanish. Subtract $\frac1k\|U\|^2$ to obtain the expansion.
+
+(a) As $\mathsf q(U)\ge\frac1{2k}\|U\|^2$ for $k\ge3$, and $k^{5/2}r_0\to0$, we have $F\le-r_0^2/(8k)$ on the sphere $\|x-\J\|=r_0$. Let $x\notin D_0$ and $c=\|x\|/k$. Follow the path of Lemma~\ref{lem:hadamard} from $x$ to $c\J$, and then the segment from $c\J$ to $\J$. Along the first one $F$ does not decrease. Along the second one $F(c\J)=k(\log c-\frac{c^2-1}2)$ increases. The path crosses the sphere, hence the first bound. Also $F(x)\le F(c\J)\le-\frac{kc^2}4$ if $c>4$, because $\log c+\frac12\le\frac{c^2}4$.
+
+(b) By the expansion, $2nF(\J+U)\le-n\,\mathsf q(U)+O(nk^{3/2}r_0^3)$ on $D_0$, and $nk^{3/2}r_0^3=O(n^{-1/10})$. Integrate the Gaussian function $\e^{-n\mathsf q(U)}$ over the whole space.
+\end{proof}
+
+\subsection{The Gaussian integral: proof of Proposition~\ref{prop:Ik}}\label{app:gauss}
+\begin{lemma}\label{lem:polar}
+For $x\in\mathbb R^{k\times k}_{\ge0}$ with $\per x>0$ let
+\[
+ \Theta(x)=\int\Bigl(\frac{|\per(x_{ij}\e^{\ii\theta_{ij}})|}{\per x}\Bigr)^{2n}\dif\theta ,
+\]
+over the $\theta\in(-\pi,\pi]^{k\times k}$ whose first row and first column vanish, a set of dimension $(k-1)^2$. Then
+\[
+ I_k=(k!)^{2n}\Bigl(\frac n{\e k}\Bigr)^{nk}\Bigl(\frac nk\Bigr)^{k^2}\pi^{-k^2}(2\pi)^{2k-1}\int_{x\ge0}\Bigl(\prod_{i,j}x_{ij}\Bigr)\e^{2nF(x)}\,\Theta(x)\dif x .
+\]
+\end{lemma}
+\begin{proof}
+Put $\mathbf Z_{ij}=\sqrt{n/k}\,x_{ij}\e^{\ii\theta_{ij}}$. The density of $\mathbf Z_{ij}$ is $\pi^{-1}\e^{-|z|^2}$, the area element is $\frac nkx\dif x\dif\theta$, and $\e^{-\frac nk\|x\|^2}(\per x)^{2n}=(k!)^{2n}\e^{-nk}\e^{2nF(x)}$. For a fixed first row and first column of $\theta$, the substitution $\theta_{ij}\mapsto\theta_{ij}-\theta_{i1}-\theta_{1j}+\theta_{11}$ of the other angles preserves the measure of the torus, and multiplies the rows and columns of $(x_{ij}\e^{\ii\theta_{ij}})$ by numbers of modulus $1$, which does not change the modulus of the permanent. The $2k-1$ remaining angles give $(2\pi)^{2k-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:angles}
+Uniformly for $3\le k\le2b$ and $x\in D_0$,
+$\displaystyle\ \Theta(x)\le\bigl(1+O(n^{-1/10})\bigr)\,\Theta_0$, where $\displaystyle\Theta_0=\Bigl(\frac{\pi(k-1)}n\Bigr)^{(k-1)^2/2}k^{k-1}.$
+\end{lemma}
+\begin{proof}
+Let $\PP_x$ be the probability on the permutations $\phi$ of $\{1,\dots,k\}$ proportional to $\prod_ix_{i\phi(i)}$. On $D_0$ we have $\sum_i|x_{i\phi(i)}-1|\le\sqrt k\,r_0$, so $\PP_x(\phi)=(1+O(kr_0))/k!$. Let $s(\phi)=\sum_i\theta_{i\phi(i)}$. The quotient in the definition of $\Theta$ is $|\E_x\e^{\ii s}|$.
+
+\emph{Far from the origin.} Let $\delta=|\theta_{ij}|$ be the largest modulus of an entry of $\theta$, $i,j\ge2$. Match each $\phi$ with $\phi(1)=1$ and $\phi(i)=j$ with the permutation obtained by exchanging these two values. Each of the two classes has proportion $\frac1{k(k-1)}$ for the uniform law, and $s$ changes by $\pm\theta_{ij}$, since $\theta_{11}=\theta_{1j}=\theta_{i1}=0$. For two weights $w,w'>0$,
+\[
+ |w+w'\e^{\ii\delta}|\le w+w'-\min(w,w')\bigl(2-|1+\e^{\ii\delta}|\bigr),\qquad|1+\e^{\ii\delta}|=2\cos\frac\delta2\le2-\frac{2\delta^2}{\pi^2}\quad(0\le\delta\le\pi).
+\]
+Hence $|\E_x\e^{\ii s}|\le1-\frac{1-O(kr_0)}{k(k-1)}\cdot\frac{2\delta^2}{\pi^2}\le1-\frac{\delta^2}{6k^2}$. The region $\delta\ge r_0$ contributes at most $(2\pi)^{k^2}\exp(-nr_0^2/(3k^2))\le\exp(-n^{0.18})$, which is negligible compared with $\Theta_0\ge n^{-k^2}$.
+
+\emph{Near the origin.} Let $\delta\le r_0$, so that $|s(\phi)-s(\phi')|\le2kr_0$ for all $\phi,\phi'$. From $\cos u\le1-\frac{u^2}2+\frac{u^4}{24}$, with two independent permutations of law $\PP_x$,
+\[
+ |\E_x\e^{\ii s}|^2=\E\cos\bigl(s(\phi)-s(\phi')\bigr)\le1-(1-Ck^2r_0^2)\Var_x(s),
+\]
+so $|\E_x\e^{\ii s}|^{2n}\le\exp(-n(1-Ck^2r_0^2)\Var_x(s))$. As $\Var_x(s)=\frac12\E(s(\phi)-s(\phi'))^2$, it is at least $(1-Ckr_0)$ times the variance of $s$ under the uniform law, which is $\frac1{k-1}\|\tilde\theta\|^2$ with $\tilde\theta=(I-\frac1k\J)\,\theta\,(I-\frac1k\J)$. In the coordinates $(\theta_{ij})_{i,j\ge2}$ the quadratic form $\|\tilde\theta\|^2$ has the matrix $\mathbf A\otimes\mathbf A$, where $\mathbf A=I_{k-1}-\frac1k\J_{k-1}$ has determinant $\frac1k$; so its determinant is $k^{-2(k-1)}$. Therefore this region contributes at most
+\[
+ \Bigl(\frac{\pi(k-1)}{n(1-\epsilon)}\Bigr)^{(k-1)^2/2}k^{k-1},\qquad\epsilon=O(kr_0),
+\]
+and $(1-\epsilon)^{-k^2/2}=1+O(k^3r_0)=1+O(n^{-1/10})$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:Ik}]
+On $D_0$, $\prod x_{ij}\le\e^{kr_0}=1+O(n^{-1/10})$. By Lemmas~\ref{lem:polar}, \ref{lem:local}(b) and~\ref{lem:angles}, this part of $I_k$ is at most $1+O(n^{-1/10})$ times
+\[
+ (k!)^{2n}\Bigl(\frac n{\e k}\Bigr)^{nk}\Bigl(\frac n{\pi k}\Bigr)^{k^2}(2\pi)^{2k-1}\Bigl(\frac\pi n\Bigr)^{\frac{k^2}2}\Bigl(\frac k2\Bigr)^{\frac{2k-1}2}\Bigl(\frac{k(k-1)}{k-2}\Bigr)^{\frac{(k-1)^2}2}\Bigl(\frac{\pi(k-1)}n\Bigr)^{\frac{(k-1)^2}2}k^{k-1}.
+\]
+After the first two factors, the exponents of $n$, $2$ and $\pi$ are all $k-\frac12$, and there remains
+\[
+ k^{-\frac{k^2}2+k-1}(k-1)^{(k-1)^2}(k-2)^{-\frac{(k-1)^2}2}=k^{-\frac12}\Bigl(\frac{(k-1)^2}{k(k-2)}\Bigr)^{\frac{(k-1)^2}2}.
+\]
+This is $\main_k$. Outside $D_0$ we have $\Theta\le(2\pi)^{k^2}$, and by Lemma~\ref{lem:local}(a) the contribution is at most
+\[
+ (k!)^{2n}\Bigl(\frac n{\e k}\Bigr)^{nk}\e^{O(k^2\log n)}\Bigl(\e^{-nr_0^2/(4k)}+\int_{\|x\|>4k}\|x\|^{k^2}\e^{-n\|x\|^2/(2k)}\dif x\Bigr)\le\e^{-n^{0.18}}\main_k ,
+\]
+since $nr_0^2=n^{1/5}$.
+
+\emph{Exceptional terms.} Let $\mathcal A$ be a set of families $(\phi,\psi)$, and for a matrix $z$ and a permutation $\phi$ put $z^\phi=\prod_iz_{i\phi(i)}$. The terms of \eqref{eq:Ik} in $\mathcal A$ add up to
+\[
+ \E\sum_{(\phi,\psi)\in\mathcal A}\ \prod_{u\in V_1}\mathbf Z^{\phi_u}\prod_{v\in V_2}\overline{\mathbf Z}^{\psi_v}\le\E\sum_{(\phi,\psi)\in\mathcal A}\ \prod_{u\in V_1}|\mathbf Z|^{\phi_u}\prod_{v\in V_2}|\mathbf Z|^{\psi_v},
+\]
+where $|\mathbf Z|$ is the matrix of the moduli. In polar coordinates the right side is the integral of Lemma~\ref{lem:polar} with $\Theta(x)$ replaced by $(2\pi)^{(k-1)^2}\PP_x^{\otimes2n}(\mathcal A)$. Outside $D_0$ we use the same bound as before. On $D_0$ the events $\{\phi(i)=j\}$ and $\{\phi(i)=j,\phi(i')=j'\}$ have under $\PP_x$ their uniform probabilities up to a factor $1+O(kr_0)$, and $kr_0=o(n^{-1/10})$. If $\mathcal A$ is the set where \eqref{eq:typical} fails, Chernoff's inequality and a union bound over $O(k^4)$ events give $\PP_x^{\otimes2n}(\mathcal A)\le\exp(-cn^{4/5}/k^2)$. This also absorbs the factor $(2\pi)^{k^2}/\Theta_0=\e^{O(k^2\log n)}$.
+\end{proof}
+

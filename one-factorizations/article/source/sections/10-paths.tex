@@ -4,6 +4,8 @@ For $1\le i\le d$ let $\delta_i=\frac12\E_{\mu_i}|Z/z_i-1|$. It is the total var
 
 The idea is that a random perfect matching removed from a $(j+1)$-regular graph, chosen with probability proportional to its number of perfect matchings, leaves a $j$-regular graph whose law is uniform up to a second bias of the same kind.
 
+The next lemma is the thinning argument of \cite[Appendix~B]{Mira}, written as a coupling and transposed to $K_N$: the same count of marked incidences, and the same two losses at each degree. Proposition~\ref{prop:typical} corresponds to \cite[Section~5.2]{Mira}.
+
 \begin{lemma}\label{lem:coupling}
 Let $1\le k_0<k_1<d$. There are random graphs $H_j$ $(k_0\le j\le k_1)$, each with law exactly $\mu_j$, on the same probability space as a random construction $G_{k_1},G_{k_1-1},\dots,G_{k_0}$ started from $G_{k_1}=H_{k_1}$ (at each step a uniform perfect matching of $G_{j+1}$ is removed; if there is none the construction stops, which we count as $G_i\ne H_i$ for all $i\le j$), such that
 \[
@@ -38,6 +40,8 @@ Finally $G_b=H_b\sim\mu_b$ with high probability, and $f_b\to1$ in $L^2(\mu_b)$ 
 
 \subsection{Two early blocks}
 Let $G^{(1)}$ and $G^{(2)}$ be the unions of the first $b$ and of the next $b$ matchings. Note that $2b\le d-b$.
+
+Randomizing the labels in order to separate a block of rounds from another one is an idea of \cite[Lemma~5.1]{Mira}; the statement and the proof below are different.
 
 \begin{lemma}\label{lem:pack}
 Let $H,H'$ be any two $b$-regular graphs on $[N]$ and $\sigma$ a uniform permutation of $[N]$. Then, uniformly in $H,H'$,

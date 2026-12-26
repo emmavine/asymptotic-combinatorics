@@ -7,6 +7,8 @@ Every $j$-regular graph $H$ on $N=2n$ vertices has $Z(H)\le(j!)^{n/j}$.
 A pair of perfect matchings determines injectively a permutation $s$ supported on $A_H$ (orient each cycle of the union of length $\ge4$ by following the first matching from its smallest vertex), so $Z(H)^2\le\per A_H$. It remains to prove $\per A_H\le(j!)^{N/j}$ (Br\'egman's inequality; here is the entropy proof of Radhakrishnan \cite{Rad}). Let $s$ be uniform among these permutations. For an ordering $\tau$ of the rows, by the chain rule $\log\per A_H=H(s)=\sum_iH(s(i)\mid s(i'),\ i'\text{ before }i\text{ in }\tau)\le\sum_i\E\log R_i$, where $R_i$ is the number of ones of row $i$ in columns not yet used. Average over a uniform $\tau$: for fixed $s$, the $j$ columns of row $i$ are used by $j$ rows, including row $i$, and $R_i$ is the number of these rows not preceding $i$, which is uniform on $\{1,\dots,j\}$.
 \end{proof}
 
+The next proposition extends to the factors of $G$ the statement of \cite[Proposition~9.1]{OF}, in summed form, whose bipartite analogue is \cite[Proposition~B.1]{Mira}. Viewing a graph as a sparser graph plus one matching, as we do for $j\le g/2$, also occurs in \cite[Appendix~B]{Mira}.
+
 \begin{proposition}\label{prop:M}
 Let $z^*_j=\E_{\nu_j}Z$ and $e_j=\E_{\nu_j}|Z/z^*_j-1|$. Then $\sum_{b\le j\le g}\bigl(e_j+|z^*_j/r_j-1|\bigr)\to0$.
 \end{proposition}

@@ -1,0 +1,34 @@
+\section{Consequences}\label{sec:cor}
+
+\subsection{Sums of rows}
+\emph{Proof of Corollary~\ref{cor:sections}.} (a) Let $L$ satisfy \eqref{eq:main}, let $\Sigma z=0$ and $y=\sum_rx_rM_rz$. Then $\norm y^2=\sum_rx_r\,y^{\T}M_rz=\form_L(x,y,z)\le C\norm x\norm y\norm z$, since $\Sigma z=0$. For $x=\ind_X$ this is the bound $C\sqrt k$. As $\sum_rM_r$ is the all-ones matrix, which vanishes on the vectors with sum zero, $X$ and its complement give the same second singular value.
+
+(b) Let $S=\sum_{r\in X}M_r$. The entries of $S$ are $0$ and $1$, because the matrices $M_r$ have disjoint supports, and $kn$ of them are $1$. So the sum of the squares of the singular values is $kn$. The largest one is $k$, and the $n-1$ other squares add up to $kn-k^2$.\qed
+
+\smallskip
+\emph{Proof of Corollary~\ref{cor:disc}.} (a) For $x=\ind_X$, $y=\ind_Y$, $z=\ind_Z$ the inequality \eqref{eq:main} is \eqref{eq:disc} with $A=C$. The value $2600$ is obtained in Appendix~\ref{sec:constant}, by a direct argument. (b) If $L(X,Y,Z)=0$ and $V=|X||Y||Z|$, then \eqref{eq:disc} gives $\frac Vn\le A\sqrt V$. (c) An event of positive probability occurs for some Latin square.\qed
+
+\subsection{Three rows}
+We prove Theorem~\ref{thm:three}. Let $P$ be the following partial Latin square, with three rows, columns $1,\dots,6$, symbols $1,\dots,6$ and $14$ entries.
+\begin{center}
+\begin{tabular}{c|cccccc}
+ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+$1$ & $4$ & $2$ & $3$ & $1$ & $\cdot$ & $\cdot$\\
+$2$ & $2$ & $3$ & $1$ & $5$ & $4$ & $\cdot$\\
+$3$ & $3$ & $1$ & $2$ & $6$ & $\cdot$ & $4$
+\end{tabular}
+\end{center}
+Its entries are the edges of a connected bipartite graph $H$ between columns and symbols: the graph $K_{3,3}$ on the columns and symbols $1,2,3$ without one edge, to which a small tree has been attached at each of the two vertices of degree $2$.
+
+\emph{The singular value.} Give the weights $30,36,36,14,5,5$ to the columns $1,\dots,6$, and the same weights to the symbols $1,\dots,6$. The sum over the $14$ entries of $P$ of the product of the weights of the column and of the symbol is
+\[
+ 4\cdot36\cdot36+4\cdot30\cdot36+2\cdot30\cdot14+4\cdot14\cdot5=10624,
+\]
+and the sum of the squares of the six weights is $30^2+2\cdot36^2+14^2+2\cdot5^2=3738$. Suppose that a Latin square $L$ of order $n$ contains a copy of $P$, up to the names of the rows, columns and symbols, and let $S$ be the sum of the permutation matrices of its three rows. Let $y,z\in\R^n$ be the vectors which carry the weights on the six columns and on the six symbols of the copy, and vanish elsewhere. The entries of $S$ are nonnegative, so $y^{\T}Sz\ge10624$. The projections $y'$, $z'$ of $y$, $z$ on the space of vectors with sum zero satisfy $y'^{\T}Sz'=y^{\T}Sz-\frac3n\Sigma y\,\Sigma z$ and $\norm{y'}\norm{z'}\le3738$. As $\Sigma y=\Sigma z=126$,
+\[
+ \sigma_2(S)\ge\frac{10624-3\cdot126^2/n}{3738}>2.842\qquad\text{for $n$ large.}
+\]
+
+\emph{The copies.} For a nonempty partial Latin square $P'$ let $v(P')$ be the number of rows, columns and symbols which occur in it. By \cite[Theorem~1.4(b)]{KKMP}, if $|P'|<v(P')$ for all nonempty $P'\subset P$, then a uniformly random Latin square contains a copy of $P$ with probability $1-o(1)$. Let us check the condition. The entries of $P'$ are the edges of a subgraph $H'$ of $H$; let $v'$ be the number of its vertices, without isolated ones. If $P'$ uses at most two rows, the degrees in $H'$ are at most $2$ and $|P'|\le v'<v(P')$. If $P'$ uses the three rows, then $v(P')=v'+3$. The graph $H$ is connected, with $12$ vertices and $14$ edges, so its cyclomatic number is $3$, and that of $H'$ is at most $3$. So $|P'|\le v'-1+3<v(P')$. This proves the first part of the theorem.
+
+\emph{The best graphs.} By \cite[Theorem~4(i)]{BDH} the second largest eigenvalue of a uniformly random simple $3$-regular bipartite graph with $n+n$ vertices is at most $2\sqrt2+o(1)$ with probability $1-o(1)$. This eigenvalue is the second singular value of the biadjacency matrix.\qed

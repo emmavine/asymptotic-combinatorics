@@ -1,0 +1,65 @@
+\section{The expansion by trees: proof of Proposition~\ref{prop:disc}}\label{app:disc}
+
+The elements of $\{1,\dots,N\}$ are called sites. Let $\Omega=z\mathfrak B$, $\Gamma=\Omega(I+\Omega)^{-1}$ and $\delta=4D^{2\eta-1/3}$, which tends to $0$. Then $\|\Omega\|_{\op}\le\delta/2$ and $\|\Gamma\|_{\op}\le\delta$.
+
+\emph{Holomorphic Gaussian expectations.} Let $\Sigma$ be a complex symmetric matrix with $\|\Sigma\|_{\op}\le\delta$. The real matrix
+\begin{equation}\label{eq:real}
+ \frac12\begin{pmatrix}2\delta I+\Re \Sigma&\Im \Sigma\\ \Im \Sigma&2\delta I-\Re \Sigma\end{pmatrix}
+\end{equation}
+is symmetric with eigenvalues between $\delta/2$ and $3\delta/2$, because $\left(\begin{smallmatrix}\Re\Sigma&\Im\Sigma\\\Im\Sigma&-\Re\Sigma\end{smallmatrix}\right)$ represents the real-linear map $w\mapsto\Sigma\bar w$. Let $(\mathbf x_1,\mathbf x_2)$ be a real Gaussian vector with this covariance, let $\xi=\mathbf x_1+\ii\mathbf x_2$, and write $\E_\Sigma f=\E f(\xi)$. Then $\E_\Sigma\xi_a\xi_c=\Sigma_{ac}$, and by Wick's formula $\E_\Sigma$ of a monomial is the sum over the pairings of its factors of the products of the corresponding entries of $\Sigma$. We apply $\E_\Sigma$ to products $\prod_ah_a(\xi_a)$, where the $h_a$ are entire functions of one variable with
+\begin{equation}\label{eq:growth}
+ |[w^m]h_a|\le C^{m+1}/\sqrt{m!} .
+\end{equation}
+Then $\sum_m|[w^m]h_a||w|^m\le C\e^{C|w|^2}$, and since $\delta$ is small everything converges absolutely. In particular $\E_\Sigma\prod_ah_a$ is the limit of its values for the Taylor polynomials of the $h_a$, uniformly for $\|\Sigma\|_{\op}\le\delta$. So it is an analytic function of $\Sigma$, determined by Wick's formula.
+
+\emph{A Gaussian formula.} Let $g(w)=(1+w)\e^{-w+w^2/2}-1$. It satisfies \eqref{eq:growth}, by Cauchy's estimate on the circle $|w|=\sqrt m$, and it vanishes to the order $3$ at $0$, since $\log(1+w)-w+\frac{w^2}2=O(w^3)$. We claim that
+\begin{equation}\label{eq:wick}
+ R(z)=\det(I+\Omega)^{-1/2}\,\E_\Gamma\prod_{a=1}^N\bigl(1+g(\xi_a)\bigr).
+\end{equation}
+By Wick's formula $R(z)=\E_\Omega\prod_a(1+\xi_a)$, because the sites in each product are distinct. The rows of $\Omega$ sum to zero, so $\lambda=\sum_a\xi_a$ satisfies $\E_\Omega[\lambda\,\xi_c]=0$ for all $c$. Hence $\E_\Omega[\lambda^k f]=0$ for $k\ge1$ and every polynomial $f$, and we may insert the factor $\e^{-\lambda}$: $R(z)=\E_\Omega\prod_a(1+\xi_a)\e^{-\xi_a}$. Now $(1+w)\e^{-w}=(1+g(w))\e^{-w^2/2}$. For a real positive definite matrix $\Sigma$ of small norm, completing the square in the Gaussian density gives
+\[
+ \E_\Sigma\Bigl[\prod_ah_a(\xi_a)\,\e^{-\frac12\sum_a\xi_a^2}\Bigr]=\det(I+\Sigma)^{-1/2}\,\E_{\Sigma(I+\Sigma)^{-1}}\prod_ah_a(\xi_a).
+\]
+Both sides are analytic in $\Sigma$, so this holds for all complex symmetric $\Sigma$ of small norm, in particular for $\Sigma=\Omega$. This proves \eqref{eq:wick}, the square root being $1$ at $z=0$.
+
+\emph{Row sums of $\Gamma$.} We have $\max_a\sum_c|\Gamma_{ac}|\le D^{1/20}$. Indeed $\Gamma=\sum_{k\ge1}(-1)^{k-1}\Omega^k$. The absolute row sums of $\Omega^k$ are at most $(2D^{2\eta})^k$, and for $k\le1000$ these numbers add up to $O(D^{0.02})$. An absolute row sum is at most $\sqrt N$ times the operator norm, so the terms with $k>1000$ contribute at most $2\sqrt N(\delta/2)^{1001}$, which tends to $0$ because $D^{1001(1/3-2\eta)}\ge cN^{1.6}$.
+
+\emph{Cumulants.} For a nonempty set $S$ of sites let $\omega(S)$ be the joint cumulant of the variables $g(\xi_a)$, $a\in S$, under $\E_\Gamma$. By definition, $\E_\Gamma\prod_{a\in U}g(\xi_a)$ is the sum over the partitions of $U$ of the products of the $\omega$ of the blocks. Expanding the product, for every set $U$ of sites
+\begin{equation}\label{eq:Xi}
+ \Xi(U):=\E_\Gamma\prod_{a\in U}\bigl(1+g(\xi_a)\bigr)=\sum\prod_i\omega(S_i),
+\end{equation}
+the sum over all collections $\{S_i\}$ of pairwise disjoint nonempty subsets of $U$.
+
+\emph{Interpolation by trees.} Let $v=|S|$. For a tree $T$ with vertex set $S$ and numbers $u=(u_e)_{e\in T}\in[0,1]^{T}$ let $\Theta_{ac}$ be the minimum of $u$ on the path of $T$ from $a$ to $c$, with $\Theta_{aa}=1$, and let $\Sigma(T,u)_{ac}=\Gamma_{ac}\Theta_{ac}$ for $a,c\in S$. Then
+\begin{equation}\label{eq:tree}
+ \omega(S)=\sum_{T}\ \prod_{ac\in T}\Gamma_{ac}\int_{[0,1]^{T}}\E_{\Sigma(T,u)}\prod_{a\in S}g^{(\deg_Ta)}(\xi_a)\dif u .
+\end{equation}
+We first prove this when $g$ is replaced by arbitrary polynomials, which may depend on the site. By multilinearity let the function at the site $a$ be $w^{m_a}$. The joint moment is a sum over the pairings of $\sum_am_a$ \emph{legs}, $m_a$ of them at $a$, and the joint cumulant is the sum over the pairings which connect $S$. Give every pair which joins two different sites an independent uniform \emph{priority} in $[0,1]$. Almost surely the priorities are distinct and the connected multigraph formed by these pairs has exactly one spanning tree which is maximal, in the sense that every other pair has a smaller priority than all the pairs of the tree on the path joining its ends. So the cumulant is the sum, over the pairings and over the choices of $v-1$ of their pairs which form a tree $T$ on $S$, of the integral over the priorities $u$ of these pairs of the probability that this tree is the maximal one, which is the product of $\Theta_{ac}$ over the other pairs joining different sites. Now choose $T$ first, then the legs used by its edges, and then the pairing of the other legs. There are $m_a(m_a-1)\cdots(m_a-\deg_Ta+1)$ ways to choose the legs at $a$, which accounts for the derivative of order $\deg_Ta$ of $w^{m_a}$, and the pairings of the remaining legs, with the weights $\Gamma_{ac}\Theta_{ac}$, give $\E_{\Sigma(T,u)}$. This is \eqref{eq:tree} for polynomials.
+
+For the function $g$ we need a bound on the covariances. We have $\Theta=\int_0^1\mathbf E_s\dif s$, where $(\mathbf E_s)_{ac}$ is $1$ if $a$ and $c$ are joined in $T$ by edges with $u\ge s$ and $0$ otherwise. The entrywise product of $\Gamma$ with $\mathbf E_s$ is the block diagonal part of $\Gamma$ for a partition of $S$, whose norm is at most $\|\Gamma\|_{\op}$. Hence $\|\Sigma(T,u)\|_{\op}\le\delta$. Take the Taylor polynomials of $g$ and pass to the limit in \eqref{eq:tree} by dominated convergence; the derivatives of $g$ satisfy \eqref{eq:growth} with other constants.
+
+\emph{Estimate of the cumulants.} We use
+\begin{equation}\label{eq:gm}
+ |g^{(m)}(w)|\le C^{m+1}\sqrt{m!}\,|w|^{\max(3-m,0)}\e^{C|w|^2}.
+\end{equation}
+For $m\ge3$ this is Cauchy's estimate on the circle of radius $\sqrt{m+1}$ around $w$, with $|g(w)|\le C\e^{|w|^2}$ and $m!\,(m+1)^{-m/2}\le\sqrt{m!}$. For $m\le2$ write $g(w)=w^3h(w)$, where $h$, $h'$ and $h''$ are $O(\e^{C|w|^2})$. On the $v$ sites of $S$, the eigenvalues of \eqref{eq:real} are at least $\delta/2$ and at most $3\delta/2$, so the density of $(\mathbf x_1,\mathbf x_2)$ is at most $3^v$ times that of $2v$ independent centred variables of variance $3\delta/2$. Since $\delta$ is small, the integral in \eqref{eq:tree} is at most
+\[
+ 3^v\prod_{a\in S}C^{\deg_Ta+1}\sqrt{(\deg_Ta)!}\;\delta^{\max(3-\deg_Ta,0)/2}\le C^v\,\delta^{(v+2)/2}\prod_{a\in S}\sqrt{(\deg_Ta)!},
+\]
+because $\sum_a\deg_Ta=2(v-1)$ and so $\sum_a\max(3-\deg_Ta,0)\ge3v-2(v-1)=v+2$.
+
+Fix a site $a_1$ and sum over the sets $S\ni a_1$ of size $v$. Number the other elements of $S$ in all ways, which gives a factor $1/(v-1)!$, and drop the condition that they be distinct. For a tree $T$ on $\{1,\dots,v\}$, summing the products of the $|\Gamma_{ac}|$ over the positions of the sites, from the leaves towards the site $a_1$, gives at most $D^{(v-1)/20}$. By Cayley's formula there are $(v-2)!/\prod_i(d_i-1)!$ trees with degrees $d_1,\dots,d_v$, so for $v\ge2$
+\[
+ \frac1{(v-1)!}\sum_T\prod_i\sqrt{(\deg_Ti)!}\le\Bigl(\sum_{d\ge1}\frac{\sqrt{d!}}{(d-1)!}\Bigr)^v\le C^v .
+\]
+Altogether, since $\delta^{1/2}D^{1/20}\to0$,
+\begin{equation}\label{eq:KP}
+ \epsilon:=\max_a\sum_{S\ni a}|\omega(S)|\,2^{|S|}\le\sum_{v\ge1}C^v\delta^{(v+2)/2}D^{(v-1)/20}\longrightarrow0 .
+\end{equation}
+
+\emph{Conclusion.} We show by induction on $|U|$ that $\Xi(U)\ne0$ and $|\Xi(U\setminus\{a\})/\Xi(U)|\le2$ for all $a\in U$. By \eqref{eq:Xi}, distinguishing the set which contains $a$,
+\[
+ \Xi(U)=\Xi(U\setminus\{a\})+\sum_{a\in S\subset U}\omega(S)\,\Xi(U\setminus S).
+\]
+By induction $|\Xi(U\setminus S)|\le2^{|S|-1}|\Xi(U\setminus\{a\})|$, removing the elements of $S\setminus\{a\}$ one at a time. So the sum is at most $\epsilon\,|\Xi(U\setminus\{a\})|$ in absolute value, and the claim follows when $\epsilon\le\frac12$. Moreover $\Xi(U)/\Xi(U\setminus\{a\})=1+O(\epsilon)$. Multiplying $N$ such quotients, $\log\Xi(\{1,\dots,N\})=O(\epsilon N)=o(N)$, for the branch which vanishes at $z=0$, where $\Gamma=0$. Finally $\log\det(I+\Omega)=O(\delta N)$, and \eqref{eq:wick} gives the proposition.\qed
+

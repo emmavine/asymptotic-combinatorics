@@ -1,0 +1,16 @@
+% The only place where the state of the formal verification is described, together with sections/formal.tex.
+% Lean names appear only here and in sections/formal.tex.
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leanversion}{4.36.0}   % version of Lean and of Mathlib
+\newcommand{\leanrepository}{\small\url{https://github.com/emmavine/asymptotic-combinatorics/tree/main/intercalates/lean}}
+% Used once, in Section 1.4.
+\newcommand{\leanstatus}{Theorems~\ref{thm:clt}, \ref{thm:comparison} and~\ref{thm:sub} have been formally verified in Lean~4 with the library Mathlib, without any hypothesis\leanvariance. Section~\ref{sec:formal} says exactly what is verified and what is not.\leanaudit}
+% The variance in Theorem A and the rate in Theorem B(a). Confirmed on 26 December 2026. These three macros are used in
+% Sections 1.4 and 19.1; if the formal proof has to be withdrawn, empty them and change the abstract and Section 19.2.
+\newcommand{\leanvariance}{; this includes the variance and the polynomial rate for the entropy}
+\newcommand{\leanvarianceitem}{\item Theorem~\ref{thm:clt}, variance: \leanname{Variance.theoremVariance}. $\E(X-\E X)^2/n^2\to\frac14$.}
+\newcommand{\leanrateitem}{\item Theorem~\ref{thm:comparison}(a), rate: \leanname{Variance.Rate.entropyRate}. There are $c_*>0$, $C$ and $n_0$ such that for all $n\ge n_0$ and all $t\le n-b$ the relative entropy of the first $t$ rows is at most $Cn^{-c_*}$.}
+% Sentence about the independent audit of the formal proof, delivered on 26 December 2026.
+\newcommand{\leanaudit}{ A separate AI agent, which had not written the proofs, compared the formal statements with the theorems of this paper, recompiled the development and had every module with declarations checked again by the program \texttt{leanchecker}, Mathlib being taken as compiled. It found no discrepancy. This does not replace a review by an expert.}
+% Where the programs are. Give the address of the repository when it is public.
+\newcommand{\programsplace}{The programs accompany the source files of this paper, in the folder \texttt{program}.}

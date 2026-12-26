@@ -1,9 +1,9 @@
 name = "randomSchedules"
-version = "1.0.0"
-description = "A uniform numbered one-factorization is close to the sequential random construction"
+version = "2.0.0"
+description = "Statistics of a uniformly random one-factorization of the complete graph"
 keywords = ["math", "combinatorics", "one-factorization", "perfect matching", "total variation"]
 license = "Apache-2.0"
-defaultTargets = ["Sequential"]
+defaultTargets = ["Sequential", "Schedules"]
 # The compiled packages; the folder of the Lake default.
 packagesDir = ".lake/packages"
 
@@ -31,6 +31,10 @@ globs = ["OneFactorizations.+"]
 # The statements with Mathlib only (`Sequential/Statement.lean`) and the proofs.
 [[lean_lib]]
 name = "Sequential"
+
+# The theorems of the article.
+[[lean_lib]]
+name = "Schedules"
 
 # The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
 [[lean_lib]]

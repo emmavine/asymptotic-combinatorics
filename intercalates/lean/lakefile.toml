@@ -1,0 +1,65 @@
+name = "intercalates"
+version = "1.0.0"
+description = "The number of intercalates of a uniformly random Latin square is asymptotically Gaussian"
+keywords = ["math", "combinatorics", "Latin square", "intercalate", "central limit theorem"]
+license = "Apache-2.0"
+defaultTargets = ["Intercalates"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Unmodified copies of files of one-factorizations/lean of this repository (see NOTICE).
+[[lean_lib]]
+name = "OneFactorizations"
+globs = ["OneFactorizations.+"]
+
+# Finite processes, martingales and a limit theorem.
+[[lean_lib]]
+name = "Schedules"
+globs = ["Schedules.+"]
+
+# A random Latin square and the row by row construction (`LatinSeq/Statement.lean`).
+[[lean_lib]]
+name = "LatinSeq"
+globs = ["LatinSeq.+"]
+
+# Intercalates, few rows, subsquares (`Intercalates/Statement.lean`, `Intercalates/Statement2.lean`).
+[[lean_lib]]
+name = "Intercalates"
+
+# Random matchings of an almost complete bipartite graph (see NOTICE).
+[[lean_lib]]
+name = "Discrepancy"
+globs = ["Discrepancy.+"]
+
+# Two classical bounds for permanents (see NOTICE).
+[[lean_lib]]
+name = "GrayCodes"
+globs = ["GrayCodes.+"]
+
+# The variance of the number of intercalates (`Variance/Statement.lean`).
+[[lean_lib]]
+name = "Variance"
+globs = ["Variance.+"]
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

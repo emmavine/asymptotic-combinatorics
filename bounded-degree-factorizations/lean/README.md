@@ -23,7 +23,7 @@ every `N d_i` is even. Let `W(s) = (s!/s^(s/2))^N`, `c = sqrt(2) e^(1/4)`, `u(s)
 
 - Article: Emma Vine, *Factorizations of the complete graph with at most two factors of unbounded degree*
   ([`../article/bounded-degree-factorizations.pdf`](../article/bounded-degree-factorizations.pdf)).
-  DOI: [doi:10.5281/zenodo.25636158](https://doi.org/10.5281/zenodo.25636158) (version 2).
+  DOI: [doi:10.5281/zenodo.25650704](https://doi.org/10.5281/zenodo.25650704) (version 3).
 
 No rate of convergence and no explicit threshold is stated. A formal proof of a theorem does not certify the text of the
 article, which has to be read on its own. The work has not been reviewed by an independent human expert.

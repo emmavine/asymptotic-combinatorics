@@ -1,0 +1,114 @@
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{From the first rows to all rows}\label{ss:red}
+For $J\subset[n]$ let $\Good(J)$ be the event that $|\form_L(x,y,z)|\le C_0\norm x\norm y\norm z$ for all $y,z\in\R^n$ and all $x\in\R^n$ which vanish outside $J$. The constant $C_0$ will be chosen later. As $\form_L(x,y,z)=\sum_rx_r\bigl(\sum_cy_cz_{M_r(c)}-\frac1n\Sigma y\,\Sigma z\bigr)$, this event depends only on the rows in $J$. Let $J_1,\dots,J_K$, $K=1001$, be the residue classes modulo $1001$ in $[n]$. For $n$ large they have at most $\lceil n/1001\rceil\le T$ elements. Suppose that all the events $\Good(J_a)$ occur, and let $x_a$ be the vector which agrees with $x$ on $J_a$ and vanishes elsewhere. Then
+\[
+ |\form_L(x,y,z)|\le\sum_{a=1}^K|\form_L(x_a,y,z)|\le C_0\sum_{a=1}^K\norm{x_a}\norm y\norm z\le C_0\sqrt K\,\norm x\norm y\norm z .
+\]
+Under $\U$ the law of the square does not change if the rows are permuted. So $\Good(J_a)$ has the same probability under $\U$ as $\Good(\{1,\dots,|J_a|\})$, which contains $\Good([T])$. The event $\Good([T])$ depends only on the first $T$ rows, and by Theorem~\ref{thm:input}
+\[
+ \U\Bigl(\bigcup_a\Good(J_a)^c\Bigr)\le K\,\U\bigl(\Good([T])^c\bigr)\le K\bigl(\Qlaw(\Good([T])^c)+o(1)\bigr).
+\]
+It remains to show that $\Qlaw(\Good([T])^c)\to0$. From now on the law is $\Qlaw$, and the first vector vanishes outside $[T]$.
+
+\subsection{The net}
+Let $\net$ be the set of the vectors of norm at most $1$ in $\frac1{2\sqrt n}\mathbb Z^n$. The cubes with side $\frac1{2\sqrt n}$ centred at these points are disjoint and contained in the ball of radius $\frac54$, so $|\net|\le(\frac54)^n(2\sqrt n)^n(\frac{2\pi\e}n)^{n/2}\le11^n$.
+
+\begin{lemma}\label{lem:net}
+Let $g\in\R^n$ and $|\sum_jg_jv_j|\le\mu$ for all $v\in\net$. Then $|\sum_jg_ju_j|\le2\mu\norm u$ for all $u\in\R^n$.
+\end{lemma}
+\begin{proof}
+We may suppose that $\norm u=\frac12$ and that $\sum_jg_ju_j\ge0$. Round each $u_j$ to a multiple $v_j$ of $\frac1{2\sqrt n}$, upwards if $g_j\ge0$ and downwards otherwise. Then $\norm{v-u}\le\frac12$, so $v\in\net$, and $\sum_jg_ju_j\le\sum_jg_jv_j\le\mu$.
+\end{proof}
+
+Use this for one vector at a time. If $|\form_L(x,y,z)|\le\mu$ for all $x,y,z\in\net$ such that $x$ vanishes outside $[T]$, then the lemma, applied to the linear forms in $x$, then in $y$, then in $z$, gives $\Good([T])$ with $C_0=8\mu$. (The coefficients of the linear form in $x$ which correspond to $r>T$ are replaced by $0$.)
+
+\subsection{Light and heavy triples}
+Fix $x,y,z$ of norm at most $1$, where $x$ vanishes outside $[T]$. A triple $(r,c,s)\in[T]\times[n]\times[n]$ is \emph{light} if $|x_ry_cz_s|\le\frac{16}n$, and \emph{heavy} otherwise. Then
+\begin{equation}\label{eq:split}
+ \form_L(x,y,z)=\Bigl(\sum_{\substack{(r,c,s)\in L_T\\\text{light}}}x_ry_cz_s-\frac1n\sum_{\text{light}}x_ry_cz_s\Bigr)+\sum_{\substack{(r,c,s)\in L_T\\\text{heavy}}}x_ry_cz_s-\frac1n\sum_{\text{heavy}}x_ry_cz_s .
+\end{equation}
+In absolute value the last term is at most $\frac1n\sum\frac n{16}(x_ry_cz_s)^2\le1$. We show that there are constants $C_1$ and $C_2$ such that, with probability $1-o(1)$, the first term is at most $C_1$ in absolute value for all $x,y,z\in\net$ (Section~\ref{ss:light}), and the second one is at most $C_2$ in absolute value for all $x,y,z$ (Section~\ref{ss:heavy}). This proves the theorem, with $C_0=8(C_1+C_2+1)$.
+
+\subsection{Light triples}\label{ss:light}
+Fix $x,y,z\in\net$ and let $F_r(c,s)=x_ry_cz_s$ if $(r,c,s)$ is light, and $F_r(c,s)=0$ otherwise.
+
+For any function $F$ on $[n]^2$ let $D_t[F]=\sum_{i\le t}\bigl(Z_i[F]-\frac1n\Sigma F\bigr)$. The sum of $F$ over the edges of $G_t$ is $\Sigma F-\sum_{i\le t}Z_i[F]=(n-t)\frac{\Sigma F}n-D_t[F]$. By Lemma~\ref{lem:regular} the conditional probability of each edge is $\frac1{n-t}$, up to a factor $1+O(\frac1n)$. So
+\begin{equation}\label{eq:step}
+ Z_{t+1}[F]-\frac{\Sigma F}n=\xi_{t+1}[F]-\frac{D_t[F]}{n-t}+\eps_{t+1}[F],\qquad|\eps_{t+1}[F]|\le\frac1n\cdot\frac{\Sigma|F|}{n-t}\le\frac{2\Sigma|F|}{n^2},
+\end{equation}
+where $\eps_{t+1}[F]$ is linear in $F$. This is also $D_{t+1}[F]-D_t[F]$. Dividing $D_{t+1}=\frac{n-t-1}{n-t}D_t+\xi_{t+1}+\eps_{t+1}$ by $n-t-1$ we obtain
+\[
+ \frac{D_t[F]}{n-t}=\sum_{l\le t}\frac{\xi_l[F]+\eps_l[F]}{n-l}.
+\]
+Use \eqref{eq:step} with $t=r-1$ and $F=F_r$, for $r=1,\dots,T$, and exchange the sums. The first term of \eqref{eq:split} is
+\begin{equation}\label{eq:linear}
+ \sum_{r\le T}\Bigl(Z_r[F_r]-\frac{\Sigma F_r}n\Bigr)=\sum_{l\le T}\bigl(\xi_l[\Phi_l]+\eps_l[\Phi_l]\bigr),\qquad\Phi_l=F_l-\frac1{n-l}\sum_{l<r\le T}F_r .
+\end{equation}
+The functions $\Phi_l$ are deterministic: this is what makes the next step possible. We have $\norm{\Phi_l}_\infty\le\frac{32}n$. Since $\sum_r\norm{F_r}^2\le\norm x^2\norm y^2\norm z^2\le1$,
+\[
+ \sum_l\norm{\Phi_l}^2\le2+\frac{2T^2}{(n-T)^2}\le3\qquad\text{and}\qquad\sum_l|\eps_l[\Phi_l]|\le\frac2{n^2}\sum_l\Sigma|\Phi_l|\le\frac2{n^2}\sqrt{3Tn^2}\le1 .
+\]
+Let $\lambda=\pm\frac n{1920}$. Lemma~\ref{lem:bernstein}, applied to $\frac n{32}\Phi_l$ and $\frac{32}n\lambda$ for $l=T,T-1,\dots,1$, gives
+\[
+ \E_\Qlaw\exp\Bigl(\lambda\sum_l\xi_l[\Phi_l]\Bigr)\le\exp\Bigl(\frac{4200\lambda^2}n\sum_l\norm{\Phi_l}^2\Bigr)\le\e^n .
+\]
+By Markov's inequality $|\sum_l\xi_l[\Phi_l]|>C_1-1$ has probability at most $2\exp(n-\frac{(C_1-1)n}{1920})\le2\e^{-8n}$ if $C_1$ is large. There are at most $11^{3n}\le\e^{7.2n}$ triples of vectors in $\net$. This proves the claim on light triples.
+
+\subsection{Heavy triples}\label{ss:heavy}
+In this section $x,y,z$ are any real vectors of norm at most $1$, with $x$ vanishing outside $[T]$.
+
+\emph{First reduction.} The sum of $|x_ry_cz_s|$ over the triples of $L_T$ with $|x_r|\le4|y_cz_s|$ is at most $4\sum y_c^2z_s^2\le4$, because a pair $(c,s)$ occurs in at most one triple of $L_T$. The same is true for the triples with $|y_c|\le4|x_rz_s|$, and for those with $|z_s|\le4|x_ry_c|$. We call the other heavy triples \emph{remaining}; for them
+\begin{equation}\label{eq:remaining}
+ |x_r|>4|y_cz_s|,\qquad|y_c|>4|x_rz_s|,\qquad|z_s|>4|x_ry_c|,\qquad|x_ry_cz_s|>\frac{16}n .
+\end{equation}
+
+\emph{Levels.} Let $\alpha_r$ be the least integer $k\ge0$ such that $|x_r|\sqrt n\le2^k$, and define the levels $\beta_c$ and $\gamma_s$ of the coordinates of $y$ and $z$ in the same way. If $\alpha_r\ge1$, then $2^{\alpha_r}<2|x_r|\sqrt n$. Put $\lev0=0$ and $\lev k=4^k$ for $k\ge1$. Then
+\begin{equation}\label{eq:adm}
+ \sum_r\lev{\alpha_r}\le4n,\qquad\sum_c\lev{\beta_c}\le4n,\qquad\sum_s\lev{\gamma_s}\le4n .
+\end{equation}
+Consider a remaining triple, write $\alpha,\beta,\gamma$ for its three levels, and let $i=\min(\alpha,\beta,\gamma)$. By \eqref{eq:remaining} $x_r^2>4|x_ry_cz_s|>\frac{64}n$, so $\alpha\ge4$, and in the same way $\beta,\gamma\ge4$. So $i\ge4$. Let
+\[
+ q=\frac{2^{\alpha+\beta+\gamma}}{4^i\sqrt n},\qquad\text{so that}\qquad|x_ry_cz_s|\le\frac{2^{\alpha+\beta+\gamma}}{n\sqrt n}=\frac{4^iq}n .
+\]
+Hence $4^iq>16$. We also have $q<1$: if for instance $i=\alpha$, then $2^{\beta+\gamma}<4|y_cz_s|n<|x_r|n\le2^\alpha\sqrt n$.
+
+\emph{Weights.} For $i\ge4$ and three functions $\alpha,\beta,\gamma:[n]\to\{0,1,2,\dots\}$ with \eqref{eq:adm}, let $w_i(r,c,s)=\frac{1+i}2q$ if $\min(\alpha_r,\beta_c,\gamma_s)=i$ and $\frac{16}{4^i}\le q\le1$, where $q$ is defined as above, and $w_i(r,c,s)=0$ otherwise. If $\alpha,\beta,\gamma$ are the levels of $x,y,z$, a remaining triple satisfies
+\begin{equation}\label{eq:theta}
+ |x_ry_cz_s|\le\theta_i\,w_i(r,c,s),\qquad\theta_i=\frac{2\cdot4^i}{(1+i)n},\qquad i=\min(\alpha_r,\beta_c,\gamma_s).
+\end{equation}
+If $w=w_i(r,c,s)$ is not zero, then
+\begin{equation}\label{eq:pointwise}
+ \e^w-1\le(1+i)\,4^iq^2 .
+\end{equation}
+Indeed, if $w\le1$ then $\e^w-1\le2w=(1+i)q\le(1+i)4^iq^2$. If $w>1$, then $w\le\frac{1+i}2$ and $\e^{1/2}<2$ give $\e^w-1\le2^{1+i}w^2=2^{i-1}(1+i)^2q^2$, and $1+i\le2^i$.
+
+Let $N_i$ be the number of rows, columns and symbols with level $i$. Since $4^iq^2=\frac{4^{\alpha+\beta+\gamma}}{4^in}$, \eqref{eq:pointwise} and \eqref{eq:adm} give
+\[
+ \sum_{r,c,s}\bigl(\e^{w_i(r,c,s)}-1\bigr)\le\frac{1+i}{4^in}\sum_{r,c,s}\bigl(\ind_{\alpha_r=i}+\ind_{\beta_c=i}+\ind_{\gamma_s=i}\bigr)\lev{\alpha_r}\lev{\beta_c}\lev{\gamma_s}\le\frac{1+i}{4^in}\cdot4^iN_i\,(4n)^2 .
+\]
+The weight $w_i$ vanishes outside the columns with level at least $4$, and by \eqref{eq:adm} there are at most $\frac{4n}{4^4}\le\frac n2$ of them. So Lemma~\ref{lem:moment} gives
+\begin{equation}\label{eq:moment}
+ \E_\Qlaw\exp\Bigl(\sum_{(r,c,s)\in L_T}w_i(r,c,s)\Bigr)\le\exp\bigl(64(1+i)N_i\bigr).
+\end{equation}
+All the pairs of levels of the two other coordinates have been treated together here; to treat them one after the other would lose a factor $\log n$.
+
+\emph{The union bound.} The weight $w_i$ does not change if all the levels smaller than $i$ are replaced by $0$; this preserves \eqref{eq:adm}. The \emph{cost} of a function $\alpha:[n]\to\{0,1,2,\dots\}$ is $\cost(\alpha)=\sum_{r:\alpha_r\ge1}3(1+\alpha_r)$. The sum of $\e^{-\cost(\alpha)}$ over all functions with values in $\{0,i,i+1,\dots\}$ is
+\[
+ \Bigl(1+\sum_{k\ge i}\e^{-3(1+k)}\Bigr)^n\le\exp(8^{-i}n).
+\]
+Let $B_i$ be the event that for some $\alpha,\beta,\gamma$ with values in $\{0,i,i+1,\dots\}$ and with \eqref{eq:adm}
+\[
+ \sum_{(r,c,s)\in L_T}w_i(r,c,s)>R_i:=64(1+i)N_i+\cost(\alpha)+\cost(\beta)+\cost(\gamma)+3\cdot8^{-i}n+2\log n .
+\]
+By \eqref{eq:moment} and Markov's inequality, each triple $(\alpha,\beta,\gamma)$ contributes at most $\exp(-\cost(\alpha)-\cost(\beta)-\cost(\gamma)-3\cdot8^{-i}n-2\log n)$ to the probability of $B_i$. So $\Qlaw(B_i)\le n^{-2}$. By \eqref{eq:adm} only the levels $i\le I$ matter, where $4^I\le4n<4^{I+1}$. Hence with probability $1-o(1)$ none of the events $B_i$, $4\le i\le I$, occurs.
+
+\emph{The sum over the levels.} Suppose that none of them occurs, and let $\alpha,\beta,\gamma$ be the levels of $x,y,z$. By \eqref{eq:theta} the sum of $|x_ry_cz_s|$ over the remaining triples of $L_T$ is at most $\sum_{i=4}^I\theta_iR_i$, where $R_i$ is computed after the levels smaller than $i$ have been replaced by $0$. This sum has four parts. By \eqref{eq:adm} $\sum_i4^iN_i\le12n$, so
+\[
+ \sum_i\theta_i\cdot64(1+i)N_i=\frac{128}n\sum_i4^iN_i\le1536 .
+\]
+For the costs we use that $\sum_{i\le k}\frac{4^i}{1+i}\le\frac{2\cdot4^k}{1+k}$, by induction on $k$. A coordinate with level $k\ge4$ contributes $3(1+k)$ to $R_i$ for each $i\le k$, hence at most $\frac{6(1+k)}n\cdot\frac{2\cdot4^k}{1+k}=\frac{12}n4^k$ to the sum. So the costs contribute at most $\frac{12}n\cdot12n=144$. The third part is $\sum_{i\ge4}\frac{6\cdot2^{-i}}{1+i}\le1$. The last one is at most
+\[
+ \frac{4\log n}n\sum_{i\le I}\frac{4^i}{1+i}\le\frac{4\log n}n\cdot\frac{8n}{1+I}\le32\log4\le45,
+\]
+because $n<4^{I+1}$. With the first reduction, the sum of $|x_ry_cz_s|$ over all heavy triples of $L_T$ is at most $C_2=12+1536+144+1+45$. This completes the proof of Theorem~\ref{thm:main}.\qed

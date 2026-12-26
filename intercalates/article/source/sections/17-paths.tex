@@ -1,0 +1,71 @@
+\section{Typical paths, and two blocks of rows}\label{sec:paths}
+
+For $0\le j\le n$ let $\Gamma_j=K_{n,n}\setminus(M_1\cup\dots\cup M_{n-j})$ be the graph which remains after $n-j$ rows; it is $j$-regular. For $1\le i\le n$ let $\delta_i=\frac12\E_i|Z/z_i-1|$. This is the total variation distance between $\mu_i$ and the law with density $Z/z_i$ with respect to $\mu_i$. By Proposition~\ref{prop:conc}, $\sum_{i\ge b}\delta_i\le Cb^{-1/2}$.
+
+\subsection{Coupling of the degrees}
+The next lemma is the thinning argument of \cite[Appendix~B]{Mira}, written as a coupling.
+
+\begin{lemma}\label{lem:coupling}
+Let $1\le k_0<k_1<n$. There are random graphs $H_j$ $(k_0\le j\le k_1)$, each with law exactly $\mu_j$, on the same probability space as graphs $\Gamma'_{k_1}=H_{k_1},\Gamma'_{k_1-1},\dots,\Gamma'_{k_0}$ obtained by removing successively uniform perfect matchings, such that
+\[
+ \PP(H_j\ne \Gamma'_j\text{ for some }j)\le\sum_{j=k_0}^{k_1-1}(\delta_{j+1}+\delta_{n-j}).
+\]
+\end{lemma}
+\begin{proof}
+Given $H_{j+1}\sim\mu_{j+1}$, couple it optimally with a graph $H^*$ whose law has density $Z/z_{j+1}$: they differ with probability $\delta_{j+1}$. Remove from $H^*$ a uniform perfect matching $M$. The pair $(H^*,M)$ is uniform among the pairs of a $(j+1)$-regular graph and a perfect matching in it, so by the bijection of Lemma~\ref{lem:inc} the law of $K=H^*\setminus M$ is $\mu_j$ biased by $Z(K^c)$. The distance from this law to $\mu_j$ is $\delta_{n-j}$, since the complement of a graph of law $\mu_j$ has law $\mu_{n-j}$. Couple $K$ optimally with $H_j\sim\mu_j$. All these choices use new randomness, independent of the past given $H_{j+1}$. For the construction, remove the same matching $M$ if $\Gamma'_{j+1}=H^*$, and otherwise an independent uniform perfect matching of $\Gamma'_{j+1}$; in both cases the matching removed is uniform given the past. If $\Gamma'_{j+1}=H_{j+1}=H^*$ then $\Gamma'_j=K$, which equals $H_j$ unless the second coupling fails. A union bound finishes the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:typical}
+With probability at least $1-Cb^{-1/4}$ under $\Qlaw$, $\displaystyle\ \sum_{j>b}\Bigl|\frac{Z(\Gamma_j)}{z_j}-1\Bigr|\le b^{-1/4}\ $ and $\ |f_b(\Gamma_b)-1|\le b^{-1/4}$.
+\end{proposition}
+\begin{proof}
+For $j>n-b$, Lemma~\ref{lem:near} shows that the terms of the sum are $O((n-j+1)^2/n)$ for every history; they add up to $O(b^3/n)$. By Lemma~\ref{lem:smallcounts} the law of the first $b$ rows is within $O(b^3/n)$ of the uniform law on $\mathcal T_b$, for which their union has the density $\Col/\E_b\Col=f_b/\E_bf_b$ with respect to $\mu_b$. By Proposition~\ref{prop:block} this density is within $O(1/b)$ of $1$ in $L^1(\mu_b)$. So the law of $\Gamma_{n-b}$, the complement of the union, is within $O(1/b)$ of $\mu_{n-b}$. Couple $\Gamma_{n-b}$ with a graph $H_{n-b}$ of law $\mu_{n-b}$, and apply Lemma~\ref{lem:coupling} with $k_1=n-b$ and $k_0=b$. All the indices $j+1$ and $n-j$ are at least $b$, so with probability $1-O(b^{-1/2})$ we have $\Gamma_j=H_j$ for $b\le j\le n-b$. Since $H_j$ has law $\mu_j$,
+\[
+ \E\sum_{b<j\le n-b}\Bigl|\frac{Z(H_j)}{z_j}-1\Bigr|=\sum_{b<j\le n-b}2\delta_j\le Cb^{-1/2},
+\]
+and $\E|f_b(H_b)-1|\le C/b$ by Proposition~\ref{prop:block}. Conclude with Markov's inequality.
+\end{proof}
+
+\subsection{The lower bound for the number of Latin squares}
+A given list of $n-b$ rows has probability $\prod_{j>b}Z(\Gamma_j)^{-1}$ under $\Qlaw$, and it can be completed to a Latin square in $\Col(\Gamma_b)=P_bf_b(\Gamma_b)$ ways. Since $P_n=P_b\prod_{j>b}z_j$,
+\begin{equation}\label{eq:lower}
+ \frac{L_n}{P_n}=\E_\Qlaw\Bigl[f_b(\Gamma_b)\prod_{j>b}\frac{Z(\Gamma_j)}{z_j}\Bigr]\ge1-Cb^{-1/4},
+\end{equation}
+because the integrand is nonnegative, and on the event of Proposition~\ref{prop:typical} it is at least $(1-b^{-1/4})^2$.
+
+\subsection{Two early blocks}\label{ss:two}
+Let $G^{(1)}$ and $G^{(2)}$ be the unions of the first $b$ rows and of the next $b$ rows. The idea of randomizing the position of a block of rows by relabelling both sides is that of \cite[Lemma~5.1]{Mira}, with a different proof.
+
+\begin{lemma}\label{lem:pack}
+Let $H,H'\in\regs_b$, and let $\sigma$ and $\sigma'$ be independent uniform permutations of $V_1$ and of $V_2$. The probability that $(\sigma,\sigma')$ maps no edge of $H'$ to an edge of $H$ is at most $\exp(-b^2+Cb^4/n)$, uniformly in $H$ and $H'$.
+\end{lemma}
+
+A permutation of one side only would not suffice. If $H=H'$ is a disjoint union of complete graphs $K_{b,b}$ and only $V_2$ is permuted, the probability is about $\e^{-b}$ and not $\e^{-b^2}$.
+
+\begin{proof}
+For an edge $e'=x'y'$ of $H'$ and an edge $e=xy$ of $H$ let $\mathcal E_{e',e}$ be the event that $\sigma(x')=x$ and $\sigma'(y')=y$. Exclude these $(nb)^2$ events one after the other. Let $\mathcal A$ be the set of pairs $(\sigma,\sigma')$ which avoid the events excluded so far, and let $\mathcal E_{e',e}$ be the next one. We show that
+\begin{equation}\label{eq:pack}
+ |\mathcal A\cap\mathcal E_{e',e}|\ge\frac{1-Cb^2/n}{n^2}\,|\mathcal A| ;
+\end{equation}
+then the probability in question is at most $\bigl(1-\frac{1-Cb^2/n}{n^2}\bigr)^{n^2b^2}$.
+
+For $(\sigma,\sigma')\in\mathcal A$ let $u=\sigma^{-1}(x)$ and $w=\sigma'^{-1}(y)$. Exchange the images of $x'$ and $u$ under $\sigma$, and the images of $y'$ and $w$ under $\sigma'$. The new pair $(\tilde\sigma,\tilde\sigma')$ satisfies $\tilde\sigma(x')=x$, $\tilde\sigma(u)=\sigma(x')$, $\tilde\sigma'(y')=y$ and $\tilde\sigma'(w)=\sigma'(y')$. Together with $(u,w)$ it determines $(\sigma,\sigma')$, so each pair is obtained at most $n^2$ times. Hence it suffices to show that for $(\sigma,\sigma')$ uniform in $\mathcal A$ the new pair belongs to $\mathcal A$ with probability at least $1-Cb^2/n$.
+
+Given $\sigma$, the permutation $\sigma'$ is uniform among those which avoid a graph of maximum degree at most $b^2$: the value $\bar y$ is forbidden at $y''$ only if $y''$ has a neighbour $x''$ in $H'$ such that $\sigma(x'')\bar y$ is an edge of $H$. So by Lemma~\ref{lem:avoid}(a) each event $\sigma'(y'')=\bar y$ has conditional probability at most $2/n$. In the same way, given $\sigma'$ each event $\sigma(x'')=\bar x$ has probability at most $2/n$. If the new pair is not in $\mathcal A$, there is an edge $x''y''$ of $H'$ which it maps to an edge of $H$, with $x''\in\{x',u\}$ or $y''\in\{y',w\}$, and $(x'',y'')\ne(x',y')$, since the event $\mathcal E_{e',e}$ has not been excluded.
+\begin{itemize}
+\item If $x''=x'$ and $y''\notin\{y',w\}$, then $\sigma'(y'')\in N_H(x)$ for some $y''\in N_{H'}(x')$. If $x''=u$ and $y''\notin\{y',w\}$, then $\sigma'(y'')\in N_H(\sigma(x'))$ for some $y''\in N_{H'}(u)$. Given $\sigma$, there are at most $b^2$ possibilities in each case, and the probability is at most $4b^2/n$. The cases $y''=y'$ and $y''=w$ with $x''\notin\{x',u\}$ are symmetric.
+\item If $y''=w$ and $x''\in\{x',u\}$, then $w\in N_{H'}(x')\cup N_{H'}(u)$, that is $\sigma'(y'')=y$ for some $y''$ in a set of at most $2b$ vertices which depends only on $\sigma$. The probability is at most $4b/n$.
+\item If $y''=y'$ and $x''=u\ne x'$, then $\sigma(x'')=x$ for some $x''\in N_{H'}(y')$. Given $\sigma'$, the probability is at most $2b/n$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+$\E_{\Qlaw}f_b(G^{(1)})f_b(G^{(2)})\le1+C/b^2$.
+\end{proposition}
+\begin{proof}
+For $x\in\mathcal T_b$ write $\cup x$ for the union of its elements. By Lemma~\ref{lem:smallcounts} with $k=2b$, the expectation is $(1+O(b^3/n))\,C_{2b}^{-1}\sum f_b(\cup x)f_b(\cup y)$, over the pairs $x,y\in\mathcal T_b$ such that $\cup x$ and $\cup y$ have no common edge. The set $\mathcal T_b$ and the function $f_b$ are invariant under relabellings. So we may apply a random relabelling to $y$, and by Lemma~\ref{lem:pack} the sum is at most
+\[
+ \e^{-b^2+O(b^4/n)}\sum_{x,y\in\mathcal T_b}f_b(\cup x)f_b(\cup y)=\e^{-b^2+O(b^4/n)}\,C_b^2\Bigl(\frac{\E_bf_b^2}{\E_bf_b}\Bigr)^2 .
+\]
+Indeed the union of a uniform element of $\mathcal T_b$ has the density $f_b/\E_bf_b$. By Proposition~\ref{prop:block} the last factor is $1+O(1/b^2)$, and by Lemma~\ref{lem:smallcounts} $C_b^2/C_{2b}=\exp(-b(b-1)+b(2b-1)+O(b^3/n))$.
+\end{proof}

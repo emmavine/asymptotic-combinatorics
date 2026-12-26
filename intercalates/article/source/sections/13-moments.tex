@@ -1,0 +1,41 @@
+\section{Centred moments of a random regular graph}\label{sec:moments}
+
+Sections~\ref{sec:moments} to~\ref{sec:conc} prove that the number of perfect matchings of a random regular graph is concentrated. Everything rests on the next estimate. For an edge $e$ of $K_{n,n}$ let $a_e=\ind_{\{e\in G\}}-p$, for a set $H$ of edges let $a_H=\prod_{e\in H}a_e$, with $a_\varnothing=1$, and put $p_*=\min(p,q)$, $j_*=\min(j,n-j)$.
+
+\begin{proposition}\label{prop:moments}
+For every $k$ there is $C$ such that for all $n$, all $1\le j\le n-1$ and every set $H$ of at most $k$ edges,
+\begin{equation}\label{eq:moment}
+ |\E_j\,a_H|\le C\,p_*^{|H|}\,j_*^{-\lceil |H|/2\rceil}.
+\end{equation}
+\end{proposition}
+
+If the edges were independent, the left side would be $0$. In a regular graph one loses a factor of order $1/j$ for every two edges. The proof gains these factors one at a time. Exchanging two edges rewrites the moment of $H$ as that of a set in which one edge of $H$ is replaced by a path with three edges, up to error terms which are small because the rows and columns of the centred adjacency matrix sum to zero. A long enough path then makes the moment negligible. The details are in Appendix~\ref{app:moments}.
+
+\subsection{A crude bound and a bound for the norm}
+
+\begin{lemma}\label{lem:crudeincl}
+If $F$ is a set of at most $n/16$ edges then $\mu_j(F\subset G)\le(8p)^{|F|}$, and consequently $\E_j|a_F|\le(9p)^{|F|}$.
+\end{lemma}
+\begin{proof}
+If $8p>1$ there is nothing to prove; let $j\le n/8$. Let $E$ be a set of edges, $uv\notin E$ with $u\in V_1$, and $U$ the set of ends of the edges of $E\cup\{uv\}$, with $|U|\le n/8$. If $G\supset E\cup\{uv\}$, at least $nj-j|U|-2j^2\ge nj/2$ edges $xy$ of $G$ satisfy $x\in V_1\setminus(U\cup N_G(v))$ and $y\in V_2\setminus(U\cup N_G(u))$. Replacing $uv,xy$ by $uy,xv$ gives a $j$-regular graph $G'\supset E$, which arises at most $j^2$ times, since $y\in N_{G'}(u)$ and $x\in N_{G'}(v)$. Hence $\mu_j(E\cup\{uv\}\subset G)\le2p\,\mu_j(E\subset G)$. Induction gives the first claim. For the second use $|a_e|\le\ind_{\{e\in G\}}+p$ and expand.
+\end{proof}
+
+Let $A$ be the $n\times n$ adjacency matrix of $G$, with rows indexed by $V_1$ and columns by $V_2$, let $\J$ be the $n\times n$ matrix with all entries $1$, and $\mathbf V=A-p\J$.
+
+\begin{lemma}\label{lem:hoeffding}
+For $\lambda>0$, $\mu_j(\|\mathbf V\|_{\op}>\lambda)\le\exp(Cn\log n-\lambda^2/2)$.
+\end{lemma}
+\begin{proof}
+Let $\mathbb P$ be the law of the random bipartite graph with independent edges of probability $p$. All $j$-regular graphs have $nj$ edges, so $\mu_j$ is $\mathbb P$ conditioned on $j$-regularity. Under $\mathbb P$ the degrees of the vertices of $V_2$ are independent binomial variables with mode $pn=j$, so with probability at least $(n+1)^{-n}$ they are all equal to $j$. Given this event the graph is uniform among the graphs with these degrees in $V_2$, and there are at most $(n+1)^n$ sequences of degrees in $V_1$. The regular one is carried by the largest number of graphs. Indeed, let $u,u'\in V_1$ have degrees $g_u\ge g_{u'}+2$, and fix all edges except those which join $u$ or $u'$ to the set $S$ of vertices adjacent to exactly one of them. The number of graphs with these data and these degrees is $\binom{|S|}h$, where $h$ is the number of neighbours of $u$ in $S$ and $2h-|S|=g_u-g_{u'}\ge2$. Passing to $g_u-1$, $g_{u'}+1$ gives $\binom{|S|}{h-1}$, which is not smaller, and the degrees in $V_2$ do not change. Such moves lead to the regular sequence. Hence $\mathbb P(G\text{ is }j\text{-regular})\ge(n+1)^{-2n}$.
+
+The unit sphere of $\mathbb R^n$ has a $\frac14$-net with at most $9^n$ points, and $\|\mathbf V\|_{\op}\le2\max|x^{\T}\mathbf Vy|$ over pairs of points of the net. Here $x^\T\mathbf Vy=\sum_{u,v}x_uy_v(\ind_{\{uv\in G\}}-p)$ and $\sum_{u,v}(x_uy_v)^2=1$, so Hoeffding's inequality gives $\mathbb P(|x^{\T}\mathbf Vy|>\lambda/2)\le2\e^{-\lambda^2/2}$.
+\end{proof}
+
+\subsection{Repeated edges}
+
+\begin{lemma}\label{lem:repeated}
+Consider a product of a bounded number of factors $a_e$ in which $m$ distinct edges occur, $u$ of them exactly once. Its expectation under $\mu_j$, $1\le j\le n-1$, is at most $Cp_*^{m}j_*^{-\lceil u/2\rceil}$ in absolute value.
+\end{lemma}
+\begin{proof}
+Let first $p\le\frac12$. For $i\ge2$ we have $a_e^i=c_ia_e+c'_i$ with $|c_i|\le1$ and $|c'_i|\le p$, by induction from $a_e^2=(q-p)a_e+pq$. Expand the powers. In each resulting term the surviving edges form a set containing the $u$ single ones, and each missing edge is compensated by a factor $c'_i$. Apply Proposition~\ref{prop:moments}. For $p>\frac12$ take complements.
+\end{proof}

@@ -44,10 +44,12 @@ There are finitely many simple graphs $F_i$, $i\in\mathcal I$, independent of $N
 with $c_0,c_i$ depending only on $N,j$; if $F_i$ has $v$ vertices, $e$ edges and $\chi$ components, then $|c_i|\le CN^{1-\chi}j^{-e}$ and $v+1\le e+\chi$.
 \end{lemma}
 \begin{proof}
-\TF{Lemma~6.5}: its proof uses only the conclusion of Lemma~\ref{lem:templates} and the identity $B_{uv}=\frac{d}{2Nj}(A_H)_{uv}-\frac1N$ $(u\ne v)$, $A_H$ the adjacency matrix.
+This is \TF{Lemma~6.5}, in which the reduction of forest counts to constants is as in \cite[Section~2.2]{Mira}: its proof uses only the conclusion of Lemma~\ref{lem:templates} and the identity $B_{uv}=\frac{d}{2Nj}(A_H)_{uv}-\frac1N$ $(u\ne v)$, $A_H$ the adjacency matrix.
 \end{proof}
 
 \subsection{Concentration}
+For perfect matchings of bipartite regular graphs, the fact that the mean deviations have a small sum over the degrees is \cite[Proposition~B.1]{Mira}, with a different proof. Viewing a graph as a sparser graph plus one factor, as we do for sparse degrees, also occurs in \cite[Appendix~B]{Mira}.
+
 \begin{proposition}\label{prop:conc}
 Uniformly for $b\le j\le n$,
 \begin{equation}\label{eq:conc}

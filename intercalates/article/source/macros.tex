@@ -1,0 +1,55 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[hmargin=0.95in,vmargin=0.85in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\Qlaw}{\mathbb{Q}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\J}{\mathbf{J}}             % all-ones matrix
+\newcommand{\Ent}{\mathsf{H}}
+\newcommand{\Lat}{\mathcal{L}}          % a Latin square
+\newcommand{\past}{\mathcal{G}}         % the past of the process
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\opp}{\iota}                % opposite edge
+\newcommand{\cz}{\zeta}                 % centred indicator of an edge
+\newcommand{\codeg}{\mathrm{c}}
+\newcommand{\dett}{\mathrm{const}}      % an unspecified deterministic quantity
+\newcommand{\cut}{\vartheta}            % truncation
+\newcommand{\regs}{\mathcal{R}}         % regular bipartite graphs
+\newcommand{\Nreg}{\mathcal{N}}         % their number
+\newcommand{\main}{\mathsf{M}}          % main term of I_k
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\homm}{hom}
+\DeclareMathOperator{\Poi}{Poi}
+\newcommand{\new}{\mathrm{new}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TV}{d_{\mathrm{TV}}}

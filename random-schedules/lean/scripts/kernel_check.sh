@@ -18,7 +18,7 @@ else
   while IFS= read -r f; do
     m=${f%.lean}
     [ -d "$m" ] || modules+=("${m//\//.}")
-  done < <(find OneFactorizations Sequential Sequential.lean -name '*.lean' | LC_ALL=C sort)
+  done < <(find OneFactorizations Sequential Sequential.lean Schedules Schedules.lean -name '*.lean' | LC_ALL=C sort)
 fi
 
 total=${#modules[@]}; i=0; failed=()

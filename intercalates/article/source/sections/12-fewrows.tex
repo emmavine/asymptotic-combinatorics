@@ -1,0 +1,51 @@
+\section{Few rows: the second moment}\label{sec:few}
+
+The aim of this section is the following estimate, which says that the number of Latin rectangles whose rows have a given union is concentrated when the number of rows tends to infinity more slowly than a small power of $n$.
+
+\begin{proposition}\label{prop:block}
+Uniformly for $3\le k\le2b$, $\displaystyle\ \E_k(f_k-1)^2\le\frac C{k^2}+O(n^{-1/20})$. In particular $\E_b(f_b-1)^2\le C/b^2$.
+\end{proposition}
+
+By Lemma~\ref{lem:smallcounts}, $\E_kf_k=C_k/(\Nreg_kP_k)=1+O(k^3/n)$. So we need an upper bound for the second moment.
+
+\subsection{Cells}
+A pair of ordered decompositions of one graph $G\in\regs_k$ into perfect matchings can be described as follows. For $u\in V_1$ let $\phi_u$ be the permutation of $\{1,\dots,k\}$ which sends the colour, in the first decomposition, of an edge at $u$ to its colour in the second one; define $\psi_v$ in the same way for $v\in V_2$. Let
+\[
+ S_{ij}=\{u\in V_1:\phi_u(i)=j\},\qquad T_{ij}=\{v\in V_2:\psi_v(i)=j\}\qquad(1\le i,j\le k).
+\]
+The edges with colours $(i,j)$ form a bijection $\beta_{ij}$ from $S_{ij}$ to $T_{ij}$. So $|S_{ij}|=|T_{ij}|=:m_{ij}$, and $G$ is simple if and only if no two of the $\beta_{ij}$ have a common edge. Conversely, permutations $\phi_u,\psi_v$ with $|S_{ij}|=|T_{ij}|$ and bijections $\beta_{ij}$ without common edges define such a pair. Hence $\sum_{G\in\regs_k}\Col(G)^2$ is the number of such data. Without the condition on common edges, their number is
+\begin{equation}\label{eq:Ik}
+ I_k=\sum_{\substack{(\phi,\psi)\\|S_{ij}|=|T_{ij}|}}\ \prod_{i,j}m_{ij}!=\E|\per\mathbf Z|^{2n},
+\end{equation}
+where $\mathbf Z$ is a $k\times k$ matrix of independent standard complex Gaussian variables; indeed $\E\prod\mathbf Z_{ij}^{m_{ij}}\overline{\mathbf Z_{ij}}^{m'_{ij}}$ is $\prod m_{ij}!$ if $m=m'$ and $0$ otherwise.
+
+\begin{lemma}\label{lem:cells}
+Let $\beta_a\colon S_a\to T_a$ be independent uniform bijections, for at most $k^2$ indices $a$, with $|S_a|=|T_a|=m_a\ge m_*$ and $k^2=o(m_*)$. The probability that no edge belongs to two of them is at most
+\[
+ \exp\Bigl\{-\Bigl(1-\frac{Ck^2}{m_*}\Bigr)\sum_{a<c}\frac{|S_a\cap S_c|\,|T_a\cap T_c|}{m_am_c}\Bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+Exclude one after the other the events $\{e\in\beta_a\cap\beta_c\}$, $e\in(S_a\cap S_c)\times(T_a\cap T_c)$. It suffices to show that, given the previous exclusions, the next event has probability at least $(1-Ck^2/m_*)/(m_am_c)$. Given these exclusions and all the bijections except $\beta_{a'}$, the bijection $\beta_{a'}$ is uniform among those which avoid a graph of maximum degree at most $k^2$. By Lemma~\ref{lem:avoid}(a) each edge belongs to it with probability $O(1/m_*)$, and with probability at least $(1-Ck^2/m_*)/m_{a'}$ if it is allowed. The edge $e$ is forbidden to $\beta_c$ only if it is in another $\beta_{a'}$ for which the event $\{e\in\beta_{a'}\cap\beta_c\}$ has been excluded, and this has probability $O(k^2/m_*)$. So $e\in\beta_c$ has probability at least $(1-Ck^2/m_*)/m_c$. Condition also on $e\in\beta_c$. Since the event under consideration has not been excluded yet, $\beta_c$ does not forbid $e$ to $\beta_a$; and for $a'\ne a,c$ the probability that $e\in\beta_{a'}$ is still $O(1/m_*)$. The same argument gives the factor $(1-Ck^2/m_*)/m_a$.
+\end{proof}
+
+\subsection{The Gaussian integral}
+The size of $I_k$ is given by the next proposition, which is proved in Appendix~\ref{app:gauss} by separating the moduli and the arguments of the entries of $\mathbf Z$.
+\begin{proposition}\label{prop:Ik}
+Uniformly for $3\le k\le2b$, $I_k\le(1+O(n^{-1/10}))\,\main_k$, where
+\[
+ \main_k=(k!)^{2n}\Bigl(\frac n{\e k}\Bigr)^{nk}(2\pi n)^{k-1/2}k^{-1/2}\Bigl(1-\frac1{(k-1)^2}\Bigr)^{-(k-1)^2/2}.
+\]
+Moreover the terms of \eqref{eq:Ik} for which one of the following conditions fails add up to at most $\e^{-n^{1/10}}\main_k$: for all $i\ne i'$ and $j\ne j'$,
+\begin{equation}\label{eq:typical}
+ m_{ij}=\frac nk\bigl(1+O(n^{-\frac1{10}})\bigr),\qquad |S_{ij}\cap S_{i'j'}|\ \text{ and }\ |T_{ij}\cap T_{i'j'}|\ \text{ are }\ \frac n{k(k-1)}\bigl(1+O(n^{-\frac1{10}})\bigr).
+\end{equation}
+\end{proposition}
+
+\subsection{Proof of Proposition~\ref{prop:block}}
+When \eqref{eq:typical} holds, there are $\frac12k^2(k-1)^2$ pairs of cells which can meet, and each contributes $(1+O(n^{-1/10}))(k-1)^{-2}$ to the sum in Lemma~\ref{lem:cells}, where $m_*\ge n/(2k)$. So the probability in that lemma is at most $\exp(-\frac{k^2}2+O(k^2n^{-1/10}+k^5/n))=(1+O(n^{-1/20}))\e^{-k^2/2}$. The exceptional terms, at most $\e^{-n^{1/10}}\main_k$, are negligible even compared with $n^{-1}\e^{-k^2/2}\main_k$. Hence $\sum_G\Col(G)^2\le(1+O(n^{-1/20}))\,\e^{-k^2/2}\main_k$. With Lemma~\ref{lem:smallcounts} and Proposition~\ref{prop:sparse},
+\begin{align*}
+ \E_kf_k^2&=\frac{\Nreg_k\sum_G\Col(G)^2}{(\Nreg_kP_k)^2}\le(1+O(n^{-1/20}))\,\frac{(nk)!}{(k!)^{2n}}\cdot\frac{\main_k}{(n!)^{2k}}\,\e^{-\frac{(k-1)^2}2-\frac{k^2}2+k(k-1)}\\
+ &=(1+O(n^{-1/20}))\,\e^{-1/2}\Bigl(1-\frac1{(k-1)^2}\Bigr)^{-(k-1)^2/2},
+\end{align*}
+by Stirling's formula in the form $(nk)!=(1+O(\frac1n))(\frac{nk}\e)^{nk}\sqrt{2\pi nk}$ and $(n!)^{2k}=(1+O(\frac kn))(\frac n\e)^{2nk}(2\pi n)^k$. The logarithm of the last expression is $O(k^{-2})+O(n^{-1/20})$. As $\E_kf_k=1+O(k^3/n)$, the first assertion follows. For $k=b$, $b^{-2}\ge n^{-1/100}$ is the largest error.\qed

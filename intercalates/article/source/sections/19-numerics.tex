@@ -1,0 +1,32 @@
+\section{Numerical data}\label{sec:numerics}
+
+\programsplace{} They are not part of the proofs.
+
+For $n\le7$ the law of $X$ was computed exactly. The number of intercalates does not change when the rows, the columns or the symbols are permuted, so for $n=6$ and $n=7$ it suffices to enumerate the $9408$ and $16\,942\,080$ squares whose first row and first column are in natural order. For $n=4$, $X=4$ for $432$ of the $576$ squares and $X=12$ for the others. For $n=5$, $X=0$ for $17280$ of the $161280$ squares and $X=4$ for the others. The means for $n=4,5,6,7$ are $6$, $\frac{25}7$, $\frac{405}{49}$ and $\frac{11613}{1103}$. For $n=3,4,5,6$ the quotient $L_n/P_n$ in \eqref{eq:Lsim} is $1$, $1.111$, $0.929$ and $1.031$, and the relative entropy $\Ent_n$ is $0$, $0.059$, $0.058$ and $0.092$. Here $b=1$, so these numbers say nothing about the limit; compare Section~\ref{ss:last}.
+
+For larger $n$ we used the Markov chain of Jacobson and Matthews \cite{JM}, which moves on Latin squares and on certain improper squares. The chain watched on the Latin squares has the uniform stationary law, and we counted time in visits to Latin squares. We have no bound for its mixing time. As a check, for $n=5$ and $n=6$ the simulated means of $X-\frac{n(n-1)}4$ are $-1.430\pm0.003$ and $+0.766\pm0.009$, and the exact values are $-1.429$ and $+0.765$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r r r r r r}
+\toprule
+$n$ & samples & mean${}-\frac{n(n-1)}4$ & $\frac{\text{variance}}{n^2/4}$ & skewness & distance to $\mathcal N$\\
+\midrule
+$4$ & exact & $+3$ & $3$ & $1.15$ & \\
+$5$ & exact & $-1.429$ & $0.245$ & $-2.54$ & \\
+$6$ & exact & $+0.765$ & $2.256$ & $1.12$ & \\
+$7$ & exact & $+0.029$ & $1.118$ & $0.53$ & \\
+\midrule
+$8$ & $1000000$ & $+0.071\pm0.004$ & $1.209\pm0.002$ & $0.65$ & $0.030$\\
+$12$ & $500000$ & $+0.025\pm0.010$ & $1.090\pm0.002$ & $0.23$ & $0.017$\\
+$16$ & $200000$ & $+0.043\pm0.017$ & $1.069\pm0.004$ & $0.16$ & $0.012$\\
+$20$ & $120000$ & $+0.002\pm0.034$ & $1.054\pm0.004$ & $0.12$ & $0.011$\\
+$32$ & $25000$ & $+0.191\pm0.104$ & $1.030\pm0.009$ & $0.06$ & $0.007$\\
+$40$ & $20000$ & $-0.063\pm0.136$ & $1.029\pm0.010$ & $0.05$ & $0.006$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The number of intercalates. The numbers after $\pm$ are standard errors, estimated from $50$ batches. The last column is the largest difference between the empirical distribution function of $X$ and that of the Gaussian law with mean $n(n-1)/4$ and variance $n^2/4$, with a continuity correction.}\label{tab:data}
+\end{table}
+
+Table~\ref{tab:data} agrees with Theorem~\ref{thm:clt}, including the centring. It also suggests that $\E_\U X-\frac{n(n-1)}4$ stays bounded and that $\Var_\U X=\frac{n^2}4+O(n)$.

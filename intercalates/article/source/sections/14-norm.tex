@@ -1,0 +1,28 @@
+\section{Inclusion probabilities and the norm bound}\label{sec:norm}
+
+\begin{lemma}\label{lem:incprob}
+Let $F$ be a fixed graph with $e$ edges and $\varkappa$ pairs of adjacent edges, embedded in $K_{n,n}$. Uniformly for $1\le j\le n$,
+\begin{equation}\label{eq:incprob}
+ \mu_j(F\subset G)=p^{e}\Bigl\{1-\varkappa\Bigl(\frac1j-\frac1n\Bigr)+O(j^{-2})\Bigr\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j=n$ both sides are $1$. Expand $\mu_j(F\subset G)=\E_j\prod_{f\in F}(p+a_f)=\sum_{S\subset F}p^{e-|S|}\E_ja_S$, where $\E_ja_f=0$. For two edges the value is exact. Since the rows and columns of $\mathbf V$ sum to zero, $\E_j[a_fa_g]=-pq/(n-1)$ for adjacent $f\ne g$, and then $\E_j[a_fa_g]=pq/(n-1)^2$ for disjoint $f,g$. As $\frac q{pn}=\frac1j-\frac1n$, an adjacent pair contributes $-(\frac1j-\frac1n)+O(j^{-2})$ to $\mu_j(F\subset G)/p^e$, and a disjoint pair $O(j^{-2})$. For $|S|\ge3$ use \eqref{eq:moment}. If $p\le\frac12$ it gives $|\E_ja_S|/p^{|S|}\le Cj^{-2}$. If $p>\frac12$ then $p_*/p\le2(n-j)/n$ and $j_*=n-j$, and we obtain $O((n-j)^{\lfloor|S|/2\rfloor}n^{-|S|})=O(n^{-2})$.
+\end{proof}
+
+For $H\in\regs_j$, with adjacency matrix $A_H$, let $Y_H=\frac1pA_H-\J$ and $B_H=\frac1nY_H$; the index is omitted when the graph is clear. The rows and columns of $Y_H$ sum to zero, and $\|B_H\|_{\op}=\|\mathbf V\|_{\op}/j$. We say that $H$ satisfies the \emph{norm bound} if
+\begin{equation}\label{eq:norm}
+ \|B_H\|_{\op}\le j^{-1/3}.
+\end{equation}
+For a fixed Latin square $\Lat$ let $\Lat_j$ be the union of a uniformly random set of $j$ of its $n$ rows. This random $j$-regular graph is studied in Section~\ref{sec:entropy}.
+
+\begin{lemma}\label{lem:norm}
+Let $c>0$ and $K$ be fixed. Uniformly for $j\ge b/2$, $\mu_j\bigl(\|B_G\|_{\op}>c\,j^{-1/3}\bigr)=O(n^{-K})$, and for $\Lat_j$ in place of $G$ the same bound holds, uniformly in $\Lat$.
+\end{lemma}
+\begin{proof}
+It suffices to show that $\E\tr(\mathbf V\mathbf V^{\T})^k\le C_kn^2j^k$ for every fixed $k$, since Markov's inequality then bounds the probability by $C'n^2j^{-k/3}$, and $k$ is arbitrary.
+
+\emph{For $\mu_j$} we show the stronger bound $\E_j\tr(\mathbf V\mathbf V^{\T})^k\le Cnj_*^k$ for $1\le j\le n-1$. Taking complements, let $p\le\frac12$. The trace is a sum over closed walks of length $2k$ in $K_{n,n}$. Let a walk have $v$ distinct vertices and $m$ distinct edges, $u$ of them used once; then $v\le m+1$ and $2m-u\le 2k$. By Lemma~\ref{lem:repeated} its term is at most $Cp^mj^{-u/2}$, and there are $O(n^v)$ walks of a given shape. Since $np=j$, the walks of this shape contribute $O(n^{m+1}p^mj^{-u/2})=O(nj^{m-u/2})=O(nj^k)$.
+
+\emph{For $\Lat_j$}, let $\Pi_i$ be the permutation matrix of the row $i$ of $\Lat$; then $\sum_i\Pi_i=\J$. Choose each row independently with probability $p$, with indicators $\xi_i$, and let $\mathbf V=\sum_i(\xi_i-p)\Pi_i$. In the expansion of $\E\tr(\mathbf V\mathbf V^{\T})^k$, a word of $2k$ rows contributes only if each row in it occurs at least twice, and then at most $np^{\sigma}$ in absolute value, $\sigma\le k$ being the number of distinct rows. As there are at most $C_kn^{\sigma}$ such words, the total is at most $C_knj^k$. Conditioning on exactly $j$ rows costs a factor at most $n+1$, since $j=pn$ is the mode of the binomial law. (This conditioning argument is used in the proof of \cite[Lemma~2.1]{Mira}.)
+\end{proof}
