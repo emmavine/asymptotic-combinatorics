@@ -1,0 +1,136 @@
+\section{Lists of corrections}\label{sec:lists}
+
+\subsection{Terminology}\label{ss:terminology}
+Let $X$ be a finite set, whose elements are called \emph{columns}; the indices $i\in I$ are the \emph{rows}. A \emph{place} is an element $(i,x)$ of $I\times X$. An \emph{operation} is a matrix in $\Z^{I\times X}$ with entries in $\{-1,0,1\}$. It \emph{uses} the places where its entry is not $0$, \emph{positively} or \emph{negatively} according to the sign. A \emph{list} is a finite family of operations. A sublist is called \emph{clean} if no place is used twice positively, and no place is used twice negatively. A list \emph{generates} a matrix if this matrix is the sum of a clean sublist. Let $\bv_i$ and $\bv_x$ be the unit vectors.
+
+First let $X=V$. Let $\Gamma\subset I\times V$ be a set of places, each of them with a given sign. A \emph{table of defects} carried by $\Gamma$ is a matrix $\Delta\in\{-1,0,1\}^{I\times V}$ which vanishes outside $\Gamma$, whose non-zero entries have the given signs, and such that there are integers $\delta_i$ with
+\begin{equation}\label{eq:defect}
+ \sum_{i\in I}\Delta_{iv}=0\ (v\in V),\qquad\sum_{v\in V_a}\Delta_{iv}=k_a\delta_i\ (a\le\rho),\qquad\sum_{v\in V}\Delta_{iv}\phi(v)=0\quad(i\in I).
+\end{equation}
+In the application, $1+\Delta_{iv}$ will be the number of edges containing $v$ in the class $i$, and $\delta_i$ is the number of edges which this class has in excess.
+
+We use two kinds of operations between two indices $i\ne j$. The \emph{move} of an edge $e\in E$ from $i$ to $j$ is
+\[
+ (\bv_i-\bv_j)\Bigl(\sum_{x\in e}\bv_x\Bigr)^\T .
+\]
+It uses the places $(i,x)$ positively and $(j,x)$ negatively, for $x\in e$. A \emph{balanced operation} is
+\begin{equation}\label{eq:operation}
+ (\bv_i-\bv_j)\Bigl(\sum_{l=1}^\kappa(\bv_{x_l}-\bv_{y_l})\Bigr)^\T,
+\end{equation}
+where the pairs $(x_l,y_l)$ are as in the hypothesis \hc X; they are part of the operation.
+
+\begin{theorem}\label{thm:lists}
+Let $\Gamma$ and $\Phi\subset I\times V$ be disjoint sets with at most $N^{1-0.99a}$ elements in each row and each column, let signs be given on $\Gamma$, and let $\Psi\subset E$ with $|\Psi|=o(N^2)$. For $N$ large there is a list of moves and balanced operations with the following properties.
+\begin{enumerate}
+\item[(a)] It generates all tables of defects carried by $\Gamma$.
+\item[(b)] It uses the places of $\Gamma$ only with the given sign, and does not use the places of $\Phi$.
+\item[(c)] Each place is used by $O(1)$ operations of the list. For each place $(i,x)$ and each index $j$ at most one operation between $i$ and $j$ uses $(i,x)$ positively.
+\item[(d)] Each row and each column contains at most $N^{1-a/13}$ used places.
+\item[(e)] The edges which are moved are different and not in $\Psi$. A place used by a move is not in $\Gamma$, is used by one move only, and no other operation uses it with the same sign.
+\end{enumerate}
+\end{theorem}
+
+The list depends on $\Gamma$, its signs, $\Phi$, $\Psi$ and the labels, but \emph{not} on the table of defects. The rest of this section contains the proof.
+
+\subsection{Moving edges}\label{ss:moves}
+
+\begin{lemma}\label{lem:halving}
+Let $J$ be a set with $m\ge1$ elements. There is a directed graph whose vertices are the elements of $J$ and $O(m\log(2m))$ others, called \emph{formal}, with in- and outdegrees at most $3$, such that for every $f\in\{-1,0,1\}^J$ with sum $0$ there is a set of arcs with
+\[
+ \sum_{u\to v}(\bv_u-\bv_v)=f .
+\]
+Here the sum is over the arcs of this set, and $f$ is extended by $0$ to the formal vertices.
+\end{lemma}
+\begin{proof}
+This is \cite[Lemma~5.1]{V}; the proof is short. Let $2^s\ge m$ be the smallest possible power of $2$. The formal vertices are divided into \emph{levels} $0,\dots,s$ of $2^s$ vertices each; each vertex of the level $l<s$ has a copy on the level $l+1$, and each $i\in J$ has a copy on the level $0$. Divide the level $l$ into $2^l$ blocks of $2^{s-l}$ vertices, such that each block corresponds to two blocks of the level $l+1$, its halves; for $l<s$ pair the vertices $v$ of the first half with the vertices $v'$ of the second. The graph has the arcs in both directions between each vertex and its copy, and between $v$ and $v'$ for each pair.
+
+Let $f$ be given. If $f_i=1$ take the arc from $i$ to its copy, if $f_i=-1$ the arc from the copy to $i$. This gives $f$ on $J$ and $-f^0$ on the level $0$, where $f^0$ is a copy of $f$ completed by zeros. Suppose that on a level $l<s$ it remains to generate $f^l$, with values in $\{-1,0,1\}$ and sum $0$ in each block. In a block, the numbers $\frac12(f^l_v+f^l_{v'})$, for $v$ in the first half, have the sum $0$. So an even number of them are not integers. Round one half of these up and the other half down. This gives integers $g_v$ with sum $0$, and with $g_{v'}=f^l_v+f^l_{v'}-g_v$ also the second half has the sum $0$. All $g_v,g_{v'}$ and all differences $f^l_v-g_v=g_{v'}-f^l_{v'}$ are in $\{-1,0,1\}$. So arcs between $v$ and $v'$ generate $f^l-g$. Then arcs between the level $l$ and the level $l+1$ generate $g$ on the level $l$ and $-f^{l+1}$ on the next one, where $f^{l+1}$ is a copy of $g$. On the level $s$ the blocks have one element, so $f^s=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:moves}
+Let $0<\alpha<1$ and $c_2>0$ be fixed, let $|E|\ge c_2N^2$, let $\Gamma$ and $\Phi$ be disjoint sets of places with at most $N^{1-\alpha}$ elements in each row and each column, let signs be given on $\Gamma$, and let $\Psi\subset E$ with $|\Psi|\le\frac{c_2}2N^2$. For $N$ large there is a list of moves, which does not depend on a table of defects, such that the following holds.
+\begin{enumerate}
+\item[(a)] The edges which are moved are different and not in $\Psi$. The places of $\Gamma\cup\Phi$ are not used, and each other place is used by at most one move. Each row and each column contains at most $CN^{1-\alpha}\log N$ used places, with $C=C(k,c_0,c_2)$.
+\item[(b)] Let $\Gamma_1$ be the set of all used places. For every table of defects $\Delta$ carried by $\Gamma$ there is a sublist with sum $\Delta^0$, such that $\Delta'=\Delta-\Delta^0$ has entries in $\{-1,0,1\}$ and satisfies \eqref{eq:defect} with $\delta_i=0$ for all $i$. The matrix $\Delta'$ vanishes outside $\Gamma\cup\Gamma_1$, it is equal to $\Delta$ on $\Gamma$, and at a place of $\Gamma_1$ it is $0$ or has the sign \emph{opposite} to that of the move which uses this place.
+\end{enumerate}
+\end{proposition}
+So $\Delta'$ is a table of defects carried by $\Gamma\cup\Gamma_1$, with signs which are known in advance, and its sums over the parts $V_a$ are $0$ in each row.
+\begin{proof}
+Let $b=\lfloor N^{1-\alpha}\rfloor$. As $k_1\ge1$, \eqref{eq:defect} gives $|\delta_i|\le b$.
+
+\emph{The list.} Take the graph of Lemma~\ref{lem:halving} for a set $J$ with $Db$ elements. Attach $b$ elements of $J$ to each index, and distribute the $O(Nb\log N)$ formal vertices over the indices as evenly as possible. So each index has at most $C_3b\log N$ arcs. We ignore the arcs whose two ends belong to the same index. For each other arc $u\to v$, from a vertex of $i$ to a vertex of $j$, we choose an edge $e_{uv}\in E$ and put its move from $i$ to $j$ into the list. There are $m_0\le C_4Nb\log N=o(N^2)$ such arcs. We treat them one after the other, and require the following.
+\begin{itemize}
+\item The edge $e_{uv}$ is not in $\Psi$ and has not been chosen before.
+\item For $x\in e_{uv}$ the places $(i,x)$ and $(j,x)$ are not in $\Gamma\cup\Phi$ and have not been used before.
+\item No $x\in e_{uv}$ is already contained in $C_5b\log N$ chosen edges.
+\end{itemize}
+The last two conditions exclude at most
+\[
+ 4N^{1-\alpha}+2kC_3b\log N+\frac{km_0}{C_5b\log N}\le o(N)+\frac{kC_4}{C_5}N
+\]
+points $x$, and each point is in at most $N$ edges. For $C_5=4kC_4/c_2$ they exclude at most $(\frac{c_2}4+o(1))N^2$ edges. The first condition excludes at most $\frac{c_2}2N^2+m_0$ edges. So there is always a choice. A row contains at most $kC_3b\log N$ used places. A column $x$ contains at most $2(C_5b\log N+1)$, since each chosen edge containing $x$ uses two places of this column. This proves (a).
+
+\emph{Its use.} Let $\Delta$ be a table of defects. Summing the second equation of \eqref{eq:defect} over $i$ gives $\sum_i\delta_i=0$. Let $f\in\{-1,0,1\}^J$ have, for each $i$, exactly $|\delta_i|$ non-zero values on the $b$ elements attached to $i$, all with the sign of $\delta_i$. Then $f$ has the sum $0$. Take the moves which correspond to the arcs given by the lemma, and let $\Delta^0$ be their sum. Let $i(u)$ be the index of a vertex $u$. For each $a\le\rho$
+\[
+ \sum_{x\in V_a}\Delta^0_{\cdot x}=k_a\sum_{u\to v}(\bv_{i(u)}-\bv_{i(v)})=k_a\sum_uf_u\bv_{i(u)}=k_a\sum_i\delta_i\bv_i ,
+\]
+where the ignored arcs may be included, since they contribute $0$. So the sums of $\Delta'$ over the parts are $0$ in each row. The column sums of $\Delta$ and of all moves are $0$. Moreover $\sum_x\Delta^0_{ix}\phi(x)=0$, because $\sum_{x\in e}\phi(x)=0$ for all $e\in E$. So $\Delta'$ satisfies \eqref{eq:defect} with $\delta_i=0$. The places of $\Gamma_1$ are not in $\Gamma$, and each of them is used by one move only. This gives the other statements.
+\end{proof}
+
+\subsection{Rectangles}\label{ss:rectangles}
+For $i\ne j$ in $I$ and $x\ne y$ in $X$ the \emph{rectangle} $\rect{(i,x)}{(j,y)}$ is the operation $(\bv_i-\bv_j)(\bv_x-\bv_y)^\T$. It uses $(i,x)$ and $(j,y)$ positively, and $(i,y)$ and $(j,x)$ negatively. A matrix has \emph{zero margins} if all its row sums and column sums are $0$.
+
+\begin{proposition}\label{prop:rect}
+Let $0<\alpha<1$ and $c_0>0$ be fixed. Let $I$ and $X$ be sets with $c_0N\le|I|\le N$ and $N/(\log N)^2\le|X|\le N$. Let $\Gamma\subset I\times X$ and $\Phi\subset I\times X$ be disjoint, with at most $N^{1-\alpha}$ elements in each row and each column, and let signs be given on $\Gamma$. For $N$ large there is a list of rectangles with the following properties.
+\begin{enumerate}
+\item[(a)] It generates all matrices in $\{-1,0,1\}^{I\times X}$ with zero margins which vanish outside $\Gamma$ and whose non-zero entries have the given signs.
+\item[(b)] It uses the places of $\Gamma$ only with the given sign, and does not use the places of $\Phi$.
+\item[(c)] Each place is used by $O(1)$ rectangles of the list. For each place $(i,x)$ and each row $j\ne i$ there is at most one rectangle with the rows $i$ and $j$ which uses $(i,x)$ positively, and at most one which uses it negatively.
+\item[(d)] Each row and each column contains at most $N^{1-0.33\alpha}$ used places.
+\end{enumerate}
+\end{proposition}
+
+The main case is \cite[Proposition~5.4]{V}. There $|I|=n$, and it is assumed that $n/(\log n)^2\le|X|\le n$ and that each row and each column contains at most $n^{1-\alpha}$ elements of $\Gamma$ and of $\Phi$; the statements (a), (b), (c) are the same, and in (d) there is the bound $C_\alpha n^{1-\alpha/3}(\log n)^2$, for $n\ge n_0(\alpha)$. But for us $|X|$ may be larger than $|I|$. For $\PG(2d-1,2)$ and $\AG(d,3)$, for instance, we need the case $X=V$, and $|V|=2|I|+1$.
+
+\begin{proof}
+Let $n=|I|$. \emph{First case: $|X|\le n$.} As $n\ge c_0N$, we have $N^{1-\alpha}\le n^{1-0.995\alpha}$ for $N$ large, and $|X|\ge n/(\log n)^2$. So we can apply the proposition of \cite{V} with $0.995\alpha$ instead of $\alpha$. The bound in (d) is at most $N^{1-0.33\alpha}$, since $\frac13\cdot0.995>0.33$. This remains true if $\Gamma$ and $\Phi$ have up to $CN^{1-\alpha}\log N$ elements in each row and each column.
+
+\emph{Second case: $|X|>n$.} Divide $X$ into $r=\lceil|X|/n\rceil\le\lceil1/c_0\rceil$ parts $X_1,\dots,X_r$ whose sizes differ by at most $1$. Each of them has at most $n$ and at least $\frac n2-1$ elements. A matrix as in (a) has zero row sums on $X$, but not necessarily on each part. We correct this as in the proof of Proposition~\ref{prop:moves}, with rectangles instead of moves.
+
+\emph{Rectangles of the first kind.} Let $b=\lfloor N^{1-\alpha}\rfloor$. For each $a\in\{2,\dots,r\}$ take the graph of Lemma~\ref{lem:halving} for a set $J$ with $nb$ elements, attach $b$ elements of $J$ to each index $i\in I$, distribute the formal vertices over the indices as evenly as possible, and ignore the arcs whose two ends belong to the same index. For each other arc, from a vertex of $i$ to a vertex of $j$, choose columns $x\in X_a$ and $y\in X_1$, and put $\rect{(i,x)}{(j,y)}$ into the list. We choose them one after the other such that the four places $(i,x),(j,x),(i,y),(j,y)$ are not in $\Gamma\cup\Phi$ and have not been used before, and such that no column is chosen more than $C'b\log N$ times. There are at most $CNb\log N$ arcs, and at most $Cb\log N$ for each index. So at most $4N^{1-\alpha}+Cb\log N+\frac C{C'}N$ columns are excluded, and if $C'$ is large this is less than $\frac n4$; hence there is always a choice in $X_a$ and in $X_1$. Let $\Gamma_1$ be the set of the places which are used. Each of them is used by one rectangle of the first kind, and each row and each column contains at most $CN^{1-\alpha}\log N$ of them. Let $\Gamma_+=\Gamma\cup\Gamma_1$, where a place of $\Gamma_1$ gets the sign \emph{opposite} to that of its rectangle.
+
+\emph{Rectangles of the second kind.} For each $a\in\{1,\dots,r\}$ apply the first case to the table $I\times X_a$ and to the parts of $\Gamma_+$ and $\Phi$ in it. The list consists of the rectangles of both kinds.
+
+\emph{Property} (a). Let $\Delta$ be a matrix as in (a). For $a\ge2$ let $s_i=\sum_{x\in X_a}\Delta_{ix}$. Then $|s_i|\le b$ and $\sum_is_i=0$. Let $f\in\{-1,0,1\}^J$ have, for each $i$, exactly $|s_i|$ non-zero values on the elements attached to $i$, all with the sign of $s_i$. The arcs which the lemma gives for $f$ correspond to rectangles of the first kind. Each rectangle $\rect{(i,x)}{(j,y)}$ has the row sums $\bv_i-\bv_j$ on $X_a$ and $-(\bv_i-\bv_j)$ on $X_1$. So the sum of these rectangles has the row sums $s_i$ on $X_a$, $-s_i$ on $X_1$, and $0$ on the other parts. Subtract from $\Delta$ these sums for all $a\ge2$, and let $\Delta'$ be the result. Its row sums are $0$ on $X_2,\dots,X_r$, and hence also on $X_1$, because they are $0$ on $X$. Its column sums are $0$. Since each place of $\Gamma_1$ is used by one rectangle of the first kind only, and is not in $\Gamma$, the matrix $\Delta'$ is equal to $\Delta$ on $\Gamma$, it is $0$ or has the sign given in $\Gamma_+$ on $\Gamma_1$, and it vanishes elsewhere. So on each table $I\times X_a$ it is the sum of a clean sublist of the rectangles of the second kind. Together with the chosen rectangles of the first kind we obtain a sublist with the sum $\Delta$. It is clean: a place outside $\Gamma_1$ is used only by rectangles of the second kind, for the one table which contains it; a place of $\Gamma_1$ is used at most once by a chosen rectangle of the first kind, with one sign, and at most once by one of the second kind, with the other sign.
+
+\emph{Properties} (b), (c), (d). For (b) note that the rectangles of the first kind do not use $\Gamma\cup\Phi$, and that those of the second kind use $\Gamma$ only with the given sign and do not use $\Phi$. For (c) let $(i,x)$ be a place. It belongs to one table $I\times X_a$. If it is not in $\Gamma_1$, only the rectangles of the second kind for this table use it, and (c) holds by the first case. If it is in $\Gamma_1$, then with one of the two signs it is used by exactly one rectangle of the list, which is of the first kind; and with the other sign it is used only by rectangles of the second kind for this table, at most one of them for each $j$. Finally consider (d). The rectangles of the first kind use at most $CN^{1-\alpha}\log N$ places in each row and each column. Those of the second kind use at most $C_\alpha n^{1-0.995\alpha/3}(\log n)^2$ places in each row and each column of each of the $r\le\lceil1/c_0\rceil$ tables. For $N$ large the sum is at most $N^{1-0.33\alpha}$.
+\end{proof}
+
+\subsection{Corrections which respect the labels}\label{ss:labels}
+\begin{proof}[Proof of Theorem~\ref{thm:lists}]
+Apply Proposition~\ref{prop:moves} with $\alpha=0.99a$; by \eqref{eq:sizeE} we can take $c_2=c_0/(2k)$. Let $\Gamma_1$ be as there, and let $\Gamma_+=\Gamma\cup\Gamma_1$, where the places of $\Gamma_1$ get the sign opposite to that of their move. It has at most $N^{1-0.98a}$ elements in each row and each column. By part (b) of the proposition it is sufficient to find a list of balanced operations which generates all tables of defects $\Delta'$ carried by $\Gamma_+$ whose row sums on all parts $V_a$ are $0$, and which has the properties (b), (c), (d) for $\Gamma_+$ and $\Phi$. Indeed, the union with the list of the moves then has the property (e), and also (c), because a place which is used positively by a move is not used positively by any other operation. The union of the two sublists for $\Delta$ is clean: at a place of $\Gamma_1$ the first one has at most one operation, with one sign, and the second one at most one, with the other sign; the other places are used by the second one only.
+
+If $H_0$ is trivial, we apply Proposition~\ref{prop:rect} to the tables $I\times V_a$, and the rectangles are balanced operations with $\kappa=1$. Let $H_0$ be non-trivial. The following argument is that of \cite[Section~6]{V}, where the points of $V_1$ are used for the digits.
+
+\emph{Digits and relations.} Let $\Digits$ be the set of the digits in \hc L, for all $h_j$. As $\lfloor\log_2(m-1)\rfloor+1\le2\log_2m$ for $m\ge2$, there are at most $2\log_2|H|$ digits. They are different from $0$, and every element of $H_0$ is the sum of the digits in a subset of $\Digits$. (We count the digits which belong to different $h_j$ as different.) For $v\in\Z^\Digits$ let $\ev(v)\in H_0$ be the sum of the digits with the multiplicities $v$. We need a basis of the group $\{v:\ev(v)=0\}$ with small coefficients. It is sufficient to consider one $h_j$, of order $m$, with the digits $2^\nu h_j$ for $0\le\nu\le l$; then $\ev(v)=0$ if and only if $m$ divides $\sum_\nu2^\nu v_\nu$. Consider the \emph{relations}
+\[
+ \gamma_\nu=2\bv_\nu-\bv_{\nu+1}\quad(0\le\nu<l),\qquad\gamma_*\quad\text{with}\quad\sum_\nu2^\nu(\gamma_*)_\nu=m ,
+\]
+where $\gamma_*=2\bv_l$ if $m=2^{l+1}$, and otherwise $\gamma_*$ is given by the binary digits of $m<2^{l+1}$. Let $\ev(v)=0$. The coefficient of $\gamma_*$ must be $c_*=\frac1m\sum_\nu2^\nu v_\nu$, and $|c_*|\le2\norm v$ because $\sum_\nu2^\nu<2m$. Then $v'=v-c_*\gamma_*$ satisfies $\sum_\nu2^\nu v'_\nu=0$ and $\norm{v'}\le5\norm v$, and $v'=\sum_\nu c_\nu\gamma_\nu$ if and only if $v'_0=2c_0$, $v'_\nu=2c_\nu-c_{\nu-1}$ for $0<\nu<l$, and $v'_l=-c_{l-1}$. These equations determine $c_0,c_1,\dots$ successively; the numbers obtained are integers and satisfy the last equation because $\sum_\nu2^\nu v'_\nu=0$, and $|c_\nu|\le\frac12(5\norm v+|c_{\nu-1}|)\le5\norm v$. So every $v$ with $\ev(v)=0$ is in exactly one way an integer combination of the relations, and the coefficients are at most $5\norm v$. By uniqueness they are additive functions of $v$. Let $\Rel$ be the set of all relations, for all $h_j$; $|\Rel|=|\Digits|$. The sum of the absolute values of the entries of a relation is at most $1+2\log_2|H|$.
+
+\emph{Main operations.} Apply Proposition~\ref{prop:rect} with $\alpha=0.98a$ to the tables $I\times V_a$ and to the parts of $\Gamma_+$ and $\Phi$ in them. Let $\Lis_0$ be the union of these lists, let $\Gamma_0\supset\Gamma_+$ be the union of $\Gamma_+$ and of the set of all places which are used, and let $L_0=N^{1-0.32a}$. As $0.33\cdot0.98>0.32$, for $N$ large $\Gamma_0$ has at most $L_0$ elements in each row and column, and each index occurs in at most $L_0$ rectangles. We add to each rectangle $\rect{(i,x)}{(j,y)}$ of $\Lis_0$ a formal term
+\[
+ (\bv_i-\bv_j)v^\T,\qquad v\in\{0,1\}^\Digits,\quad\ev(v)=\phi(y)-\phi(x).
+\]
+Here the digits are formal columns. Let $\Delta'$ be a table of defects as above. It is the sum of a clean sublist of $\Lis_0$. Let $w_i\in\Z^\Digits$ be the sum of the terms added in the row $i$ to the rectangles of this sublist. Then $\norm{w_i}\le L_0$, $\sum_iw_i=0$, and $\ev(w_i)=-\sum_v\Delta'_{iv}\phi(v)=0$ by \eqref{eq:defect}.
+
+\emph{Carries.} Write $-w_i=\sum_{\gamma\in\Rel}c_{i,\gamma}\gamma$. Then $|c_{i,\gamma}|\le5L_0$, and $\sum_ic_{i,\gamma}=0$ for each $\gamma$. For each $\gamma$ we prepare a list of formal operations $(\bv_i-\bv_j)\gamma^\T$ from which all such families $(c_{i,\gamma})_i$ can be realised. Take the graph of Lemma~\ref{lem:halving} for a set $J$ with $D\lceil5L_0\rceil$ elements, attach $\lceil5L_0\rceil$ elements of $J$ to each index, and distribute the formal vertices over the indices as evenly as possible. For each arc between vertices which belong to different indices $i,j$, put $(\bv_i-\bv_j)\gamma^\T$ into the list. If $(c_{i,\gamma})_i$ is given, let $f\in\{-1,0,1\}^J$ have, for each $i$, exactly $|c_{i,\gamma}|$ non-zero values on the elements attached to $i$, all with the sign of $c_{i,\gamma}$. The arcs of the lemma give operations with the sum $\sum_ic_{i,\gamma}\bv_i\gamma^\T$. For each $\gamma$, each index occurs in $O(L_0\log N)$ operations of this list. After the main operations and the carries, the sum of all terms in the formal columns is $0$, in each row and for each digit.
+
+\emph{Realisation of the digits.} We call each unit of a formal term $\pm\bv_s$, $s\in\Digits$, in a main operation or in a carry an \emph{occurrence} of the digit $s$; so a coefficient $2$ gives two occurrences. An occurrence has two indices $i,j$, and opposite signs in the two rows. Each index has at most $L_1=CL_0(\log N)^3$ occurrences. For each $s\in\Digits$ choose a set $\Pairs_s$ of $M_0=\lfloor c_0N/(8|\Digits|)\rfloor$ ordered pairs $P=(P^+,P^-)$ of points of $V_1$ with $\phi(P^+)-\phi(P^-)=s$, such that all pairs, for all $s$, are disjoint. This is possible: at most $c_0N/4$ points are used in all, and each of them excludes at most one of the $c_0N$ disjoint pairs which exist by \hc L.
+
+To each occurrence of $s$, with indices $i$ and $j$, we attach a pair $P\in\Pairs_s$, and replace $\bv_s$ by $\bv_{P^+}-\bv_{P^-}$. We require that $(i,P^\pm)$ and $(j,P^\pm)$ are not in $\Gamma_0\cup\Phi$, and that $P$ has not been attached to another occurrence with one of the indices $i,j$. These conditions exclude at most $C(L_0+N^{1-0.99a}+L_1)=o(M_0)$ pairs. Among the others we choose a pair which has been used as rarely as possible; so each pair is attached to at most $CL_1\log N$ occurrences. Now the main operations and the carries have become balanced operations with $\kappa\le1+2\log_2|H|$, and all their pairs, except for the pair $(x,y)$ of a main operation, are in $V_1$. The sum of the labels is $\phi(x)-\phi(y)+\ev(v)=0$ for a main operation and $\ev(\gamma)=0$ for a carry, and the points are different by construction.
+
+\emph{Equalisation of the pairs.} For a digit $s$ let $Z^s$ be the matrix with the rows $i\in I$ and the columns $P\in\Pairs_s$ whose entry $Z^s_{iP}$ is the sum of the signs in the row $i$ of the occurrences which are attached to $P$ and belong to the operations used for $\Delta'$. By construction each place $(i,P)$ belongs to at most one occurrence of the whole list. So $Z^s$ has entries in $\{-1,0,1\}$, and each place has only one possible sign, known in advance. The column sums of $Z^s$ are $0$, because each occurrence has opposite signs in its two rows. The row sums are $0$, because the formal terms cancel. We apply Proposition~\ref{prop:rect} to the table $I\times\Pairs_s$, with $\alpha=a/4$, to generate $-Z^s$. The set $\Gamma^s$ consists of all places $(i,P)$ which belong to an occurrence of the list, with the opposite signs; it has at most $L_1$ elements in each row and at most $CL_1\log N$ in each column, and both are at most $N^{1-a/4}$. The forbidden places are the $(i,P)$ such that $(i,P^+)$ or $(i,P^-)$ is in $\Gamma_0\cup\Phi$; they are not in $\Gamma^s$, and there are $O(L_0+N^{1-0.99a})$ of them in each row and column. In the resulting rectangles $\rect{(i,P)}{(j,P')}$ we replace $\bv_P$ by $\bv_{P^+}-\bv_{P^-}$. This gives balanced operations with the two pairs $(P^+,P'^+)$ and $(P'^-,P^-)$ in $V_1$.
+
+\emph{Verification.} The list consists of the main operations, the carries, and the operations of the last step for all digits. The operations chosen for $\Delta'$ add up to $\Delta'+\sum_s Z^s-\sum_sZ^s=\Delta'$, where $Z^s$ is regarded as a matrix on $I\times V_1$. The places of $\Gamma_0$ are used only by the rectangles of $\Lis_0$, so (b), (c) and the property of being clean hold for them. Consider a place $(i,P^+)$ or $(i,P^-)$ outside $\Gamma_0$. An operation uses $(i,P^+)$ with the same sign as $(i,P)$, and $(i,P^-)$ with the opposite sign. If $(i,P)\in\Gamma^s$, it belongs to one occurrence, and is used in the last step only with the opposite sign. If this occurrence is not chosen, then $Z^s_{iP}=0$, and the clean sublist of the last step does not use $(i,P)$, as only one sign is available; if it is chosen, this sublist uses $(i,P)$ once, with the opposite sign. If $(i,P)\notin\Gamma^s$, only the last step uses it. So the sublist is clean. For (c) recall that part (c) of Proposition~\ref{prop:rect} holds for positive and for negative uses; the latter are needed for the places $(i,P^-)$. Finally the occurrences use at most $2L_1$ places in each row and $CL_1\log N$ in each column, and the last step uses at most $2|\Digits|N^{1-0.33a/4}$. As $\frac{0.33}4>\frac1{13}$ and $L_0,L_1\le N^{1-0.31a}$, this proves (d).
+\end{proof}

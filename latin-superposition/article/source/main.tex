@@ -1,0 +1,44 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+\input{lean-status}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\hypersetup{pdftitle={Superposing Latin squares at random},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+
+\begin{document}
+
+\title{Superposing Latin squares at random}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05B15; Secondary 60F05, 60C05}
+\keywords{Latin square, orthogonality, $r$-orthogonal Latin squares, conjugates of a Latin square, intercalate, combinatorial central limit theorem}
+
+\begin{abstract}
+We superpose two Latin squares of order $n$ and count the different ordered pairs of symbols. If the squares $J$, $K$ are fixed and the rows and columns of one of them are permuted at random, the mean of this number is $n^2(1-D_n/n!)$, where $D_n$ is the number of derangements; this simple remark answers a question of Bereg. We prove that the number is asymptotically normal, uniformly in $J$ and $K$, with variance
+\[
+ n^2\Bigl(\e^{-1}-2\e^{-2}+\frac{\rho_J\rho_K}{2\e^2}\Bigr)+O(n),
+\]
+where $\rho_L$ is $4/n^3$ times the number of $2\times2$ subsquares of $L$. We then superpose a randomly relabelled square with its own conjugates. For the transpose, again for every square, the mean is $(1-\e^{-1})n^2-\e^{-3/2}n+O(1)$, the limit law is normal and the variance is twice as large if $\rho_L\to0$. This answers, up to $O(1)$, a second question of Bereg. If the symbols are exchanged with the rows, the variance can have the order $n^3$; for a uniformly random square we prove a normal law, by means of a theorem of Kopfov\'a, Kwan, Montgomery and Petrova. The proofs are based on moments and small configurations.\leanabstract
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-variance}
+\input{sections/03-expansion}
+\input{sections/04-configurations}
+\input{sections/05-moments}
+\input{sections/06-tails}
+\input{sections/07-proofs}
+\input{sections/08-conjugates}
+\input{sections/09-rowsymbol}
+\input{sections/10-numerics}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

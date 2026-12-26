@@ -1,0 +1,79 @@
+\section{The variance}\label{sec:variance}
+
+\subsection{Targets}\label{ss:targets}
+Fix the permutation $U$. Let $p=(a,b)$ be a pair of symbols. In each column $y$ of $J$ the symbol $a$ is in one row $x$, and in the row $Ux$ of $K$ the symbol $b$ is in one column, which we call $\sigma_p(y)$. So $\sigma_p$ is a permutation of $\{1,\dots,n\}$, which we call the \emph{target} of $p$, and
+\begin{equation}\label{eq:target}
+ m_p=\#\{y:V(y)=\sigma_p(y)\}.
+\end{equation}
+These $n^2$ permutations have the following property: for all $y$ and $z$ there are exactly $n$ pairs $p$ with $\sigma_p(y)=z$, one for each $a$. We call a family of $n^2$ permutations with this property a \emph{target system}. In this section we suppose only this, until we return to the squares in Section~\ref{ss:coinc}. Let $N_0$ be the number of $p$ with $m_p=0$; in our case $N_0=n^2-R$. For two pairs $p$, $q$ let
+\[
+ w_{pq}=\#\{y:\sigma_p(y)=\sigma_q(y)\}.
+\]
+Then $\sum_qw_{pq}=n^2$ for every $p$, and since $w_{pp}=n$,
+\begin{equation}\label{eq:sumw}
+ \sum_{p\ne q}w_{pq}=n^4-n^3 .
+\end{equation}
+It is this identity, true for every $U$, which makes the terms of order $n^3$ disappear in the variance.
+
+\subsection{Avoiding two permutations}
+
+\begin{lemma}\label{lem:two}
+Let $\sigma,\tau$ be permutations of $\{1,\dots,n\}$ with $\sigma(y)=\tau(y)$ for exactly $w$ values of $y$, and let $V$ be a uniformly random permutation. The probability that $V(y)\notin\{\sigma(y),\tau(y)\}$ for all $y$ is
+\[
+ \e^{-2}\Bigl(1+\frac{w-1}n+\frac{w(w-1)-1}{2n^2}\Bigr)+O\Bigl(\frac{(1+w)^3}{n^3}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+By inclusion and exclusion the probability is $\sum_k(-1)^kr_k/(n)_k$, where $r_k$ is the number of sets of $k$ pairs $(y,y')$ with $y'\in\{\sigma(y),\tau(y)\}$, in which all the $y$ are different and all the $y'$ are different. Call $y$ common if $\sigma(y)=\tau(y)$. Such a set consists of common $y$, and of other $y$ for each of which $\sigma$ or $\tau$ is chosen. The only possible conflict is that $\sigma$ is chosen for $y$ and $\tau$ for $\kappa y$, where $\kappa=\tau^{-1}\sigma$. Let $c_z$ be the number of sets $Z$ of $z$ elements which are not common, with $Z\cap\kappa Z=\varnothing$. Inclusion and exclusion over the set $Z$ of the conflicts gives
+\[
+ \sum_kr_kX^k=\sum_z(-1)^zc_zX^{2z}(1+X)^w(1+2X)^{n-w-2z}=\sum_{z,j}(-1)^{z+j}c_z\binom wjX^{2z+j}(1+2X)^{n-2z-j},
+\]
+where we have written $1+X=(1+2X)-X$. Replace $X^k$ by $(-1)^k/(n)_k$. Since $(n)_{m+k}=(n)_m(n-m)_k$, the polynomial $X^m(1+2X)^{n-m}$ becomes $(-1)^me_{n-m}/(n)_m$, where $e_l=\sum_{k\le l}(-2)^k/k!$. So the probability is
+\[
+ \sum_{z,j\ge0}(-1)^zc_z\binom wj\frac{e_{n-2z-j}}{(n)_{2z+j}} .
+\]
+We have $|e_l|\le\e^2$, $c_z\le n^z/z!$ and $(n)_m\ge(n/\e)^m$. So the terms with $z+j\ge3$ add up to at most $\e^2\sum_{s\ge3}\frac{t^s}{s!}=O(t^3)$ with $t=(\e^2+\e w)/n=O(1)$. In the other terms we may replace $e_l$ by $\e^{-2}$. Divided by $\e^{-2}$, and up to $O((1+w)^3/n^3)$, they are: $1$ and $\frac wn$ for $z=0$, $j\le1$; $\frac{w(w-1)}{2n^2}$ for $(z,j)=(0,2)$; $-\frac{n-w}{n(n-1)}=-\frac1n-\frac1{n^2}+\frac w{n^2}$ for $(1,0)$; $-\frac w{n^2}$ for $(1,1)$; and $\frac1{2n^2}$ for $(2,0)$, because $c_2=\frac12n^2+O((1+w)n)$. The sum is the formula of the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:condvar}
+For every target system, and a uniformly random permutation $V$,
+\[
+ \Var N_0=n^2\bigl(\e^{-1}-\tfrac52\e^{-2}\bigr)+\frac1{2\e^2n^2}\sum_{p\ne q}w_{pq}(w_{pq}-1)+O\Bigl(n+\frac1{n^3}\sum_{p\ne q}(1+w_{pq})^3\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $d=D_n/n!=\e^{-1}+O(1/(n+1)!)$. Each $m_p$ has the law of the number of fixed points of a uniformly random permutation, so $\PP(m_p=0)=d$ and $\Var N_0=n^2(d-d^2)+\sum_{p\ne q}(\PP(m_p=m_q=0)-d^2)$. By Lemma~\ref{lem:two} the last sum is
+\[
+ \e^{-2}\sum_{p\ne q}\Bigl(\frac{w_{pq}-1}n+\frac{w_{pq}(w_{pq}-1)}{2n^2}-\frac1{2n^2}\Bigr)
+\]
+up to the error terms. By \eqref{eq:sumw} we have $\sum_{p\ne q}(w_{pq}-1)=(n^4-n^3)-(n^4-n^2)=-n^3+n^2$. So the first and the last term give together $-\frac32\e^{-2}n^2+O(n)$.
+\end{proof}
+
+\subsection{Coincidences between targets}\label{ss:coinc}
+We return to the squares $J$, $K$ and to the targets of Section~\ref{ss:targets}, which depend on $U$. If $p\ne q$ have a common coordinate, then $w_{pq}=0$.
+
+\begin{lemma}\label{lem:w}
+For every fixed $j$ we have $\E(w_{pq})_j=O_j(1)$, uniformly in $p\ne q$.
+\end{lemma}
+\begin{proof}
+Let $p=(a,b)$ and $q=(a',b')$; we may suppose that $a\ne a'$ and $b\ne b'$. Let $f$ be the permutation of the rows of $J$ which maps the row of $a$ to the row of $a'$, in each column of $J$. Define $f'$ in the same way for $b$, $b'$ and $K$. These permutations have no fixed point, and $w_{pq}$ is the number of the rows $x$ with $f'(Ux)=Uf(x)$. Consider $j$-tuples $(x_1,\dots,x_j)$ of different rows. The arrows $x_i\to f(x_i)$ form a directed graph. Classify the $j$-tuples according to the pairs $(i,i')$ with $f(x_i)=x_{i'}$. Let the graph have $c$ components and $v$ vertices in a given class. A tuple in the class is determined by one vertex of each component, so there are at most $n^c$ of them. In the same way there are at most $n^c$ ways to place the graph, with its numbered arrows, on arrows $z\to f'(z)$. The map $U$ sends the $v$ vertices to prescribed places with probability $1/(n)_v$. Since $f$ has no fixed point, $v\ge2c$. So each class contributes at most $n^{2c}/(n)_v=O_j(1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:H}
+$\displaystyle\E\sum_{p\ne q}w_{pq}(w_{pq}-1)=n^4(1+\rho_J\rho_K)+O(n^3).$
+\end{lemma}
+\begin{proof}
+Let $\mathcal Q_J$ be the set of the quadruples $(y,y',a,a')$ of two different columns and two different symbols. Such a quadruple determines the rows $\theta=(x,x',z,z')$ of $J$ with
+\[
+ J(x,y)=a,\quad J(x',y)=a',\quad J(z,y')=a,\quad J(z',y')=a' .
+\]
+Define $\mathcal Q_K$ in the same way. The sum in the lemma counts the pairs in $\mathcal Q_J\times\mathcal Q_K$ such that $U$ maps the rows $\theta$ of the first element to those of the second one: the second element is formed by the two values $\sigma_p(y)=\sigma_q(y)$ and $\sigma_p(y')=\sigma_q(y')$ and by the symbols $b$, $b'$. We have $x\ne x'$, $z\ne z'$, $x\ne z$ and $x'\ne z'$. So the only possible equalities are $x=z'$ and $x'=z$. In $\mathcal Q_J$ there are at most $n^3$ quadruples with a given one of these equalities, because the common row and $y$, $y'$ determine $a$ and $a'$. Both equalities hold exactly if the two rows and the two columns form an intercalate, and each intercalate gives four quadruples; so there are $4I_J=\rho_Jn^3$ of them. Hence $n^4+O(n^3)$ quadruples have four different rows. If there are $h$ different rows, $U$ maps them to prescribed rows with probability $1/(n)_h$. So the expectation is
+\[
+ \frac{(n^4+O(n^3))^2}{(n)_4}+O\Bigl(\frac{n^6}{(n)_3}\Bigr)+\frac{\rho_J\rho_Kn^6}{(n)_2}.\qedhere
+\]
+\end{proof}
+
+\emph{Proof of the variance formula in Theorem~\ref{thm:main}.} The mean $\E[R\,|\,U]=n^2(1-D_n/n!)$ does not depend on $U$, so $\Var R=\E\Var(R|U)$. By Lemma~\ref{lem:w} we have $\E(1+w_{pq})^3=O(1)$ for $p\ne q$. So Lemmas~\ref{lem:condvar} and~\ref{lem:H} give
+\[
+ \Var R=n^2\Bigl(\e^{-1}-\frac52\e^{-2}+\frac{1+\rho_J\rho_K}{2\e^2}\Bigr)+O(n).\qed
+\]

@@ -1,0 +1,12 @@
+\section{From small excesses to an interval}\label{sec:ampl}
+
+\begin{proposition}\label{prop:ampl}
+For $n$ large, every Latin square of order $n$ has a set $S$ of at most $50\sqrt n$ symbols which realises $6$ and all integers from $8$ to $4n$.
+\end{proposition}
+\begin{proof}
+Start with the set of Proposition~\ref{prop:small}. We add disjoint sets of symbols one after the other and use Lemma~\ref{lem:interval} each time. The value $6$ remains realised.
+
+First add $150$ sets of three symbols. Each of them realises an excess which is at least $2$, because there is a factor different from the three symbols, as in the proof of Lemma~\ref{lem:ham}(c), and the excess $1$ is impossible. The condition of Lemma~\ref{lem:interval} is that the interval already obtained contains at least $3\cdot2=6$ integers; this is true for the integers from $8$ to $13$. At the end all integers from $8$ to $313$ are realised.
+
+Then add sets of $h=100,200,400,\dots$ symbols, up to the first $h\ge10\sqrt n$. By Lemma~\ref{lem:large} a set of $h$ symbols realises some $E\ge\frac{h^2}{2\e^2}-h$, and this is at least $3h$, because $h\ge100>8\e^2$. If the interval contains at least $3h$ integers before a step, it contains at least $6h$ integers after it, as the next step requires. The last step alone adds at least $\frac{100n}{2\e^2}-10\sqrt n\ge4n$. The sizes $h$ add up to less than $40\sqrt n$.
+\end{proof}

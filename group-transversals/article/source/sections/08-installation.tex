@@ -1,0 +1,56 @@
+\section{Installing the corrections}\label{sec:installation}
+
+We return to the setting of Sections~\ref{sec:reductions} and~\ref{sec:closing}. Suppose that the random sets $E_0$, $C_i$, $R_i$ and $T_i$ satisfy
+\begin{equation}\label{eq:sizes}
+ d_{E_0}(v),\ |C_i|\le2pn,\qquad|R_i|,|T_i|,\ |\{i:v\in R_i\cup T_i\}|\le6tn\qquad(\text{all names }v,\ i\in I).
+\end{equation}
+Let $\Gamma=\{(i,v):v\in R_i\cup T_i\}$, with the sign $+$ for $v\in T_i$ and the sign $-$ for $v\in R_i$.
+
+\begin{proposition}\label{prop:install}
+There are disjoint rainbow sets $P_i\subset E\setminus E_0$ $(i\in I)$ of cells with the following properties.
+\begin{enumerate}
+\item[(a)] All names in the cells of $P_i$ belong to $V_i$, and $C(P_i)\cap C_i=\varnothing$. A vertex $v$ has $d_{P_i}(v)=0$ if $v\in R_i$, $d_{P_i}(v)=2$ if $v\in T_i$, and $d_{P_i}(v)\in\{0,1\}$ otherwise.
+\item[(b)] $|P_i|\le\sqrt q\,n$ for all $i$, and $\sum_id_{P_i}(v)\le C\sqrt q\,n$ for all names $v$.
+\item[(c)] For every table of defects $D$ carried by $\Gamma$ there is another partition of $\bigcup_iP_i$ into rainbow sets $P'_i$ with $C(P'_i)=C(P_i)$ and $d_{P'_i}(v)=d_{P_i}(v)-D_{iv}$ for all $i\in I$ and all vertices $v$.
+\end{enumerate}
+\end{proposition}
+
+The sets $P_i$ do not depend on $D$. The property (c) is all that we need from Sections~\ref{sec:corrections} to~\ref{sec:paths}.
+
+\begin{proof}
+Apply Theorem~\ref{thm:labels} to $\Gamma$, where $\Phi$ is the set of the pairs $(i,v)$ which are not admissible. Let $\Lis$ be the resulting list. For $i\in I$ let $W_i$ be the set of the vertices $v$ such that $(i,v)$ is in $\Gamma$ or is used by $\Lis$. Then
+\[
+ |W_i|\le2qn,\qquad|\{i:v\in W_i\}|\le2qn,
+\]
+and each index occurs in at most $Cqn$ operations of $\Lis$, since each place is used $O(1)$ times.
+
+\emph{The initial cells.} For each $i\in I$ and $x\in W_i\setminus R_i$ we choose a cell $e(i,x)\in E$ containing $x$, and if $x\in T_i$ a second one $e'(i,x)$. The cell $e(i,x)$ will be the initial cell of \emph{all} operations of $\Lis$ which use $(i,x)$ positively; so for these operations $i$ is one of the two indices, and $x$ is one of the vertices which the class $i$ loses. Let $J(i,x)$ be the set consisting of $i$ and of the other indices of these operations. We say that the vertex $u\ne x$ and the colour of $e(i,x)$ are \emph{listed} at each index $j\in J(i,x)$, and that those of $e'(i,x)$ are listed at $i$. We require the following.
+\begin{enumerate}
+\item For each $j$ the names listed at $j$, coming from different cells, are different. They belong to $V_j$, and not to $W_j\cup C_j$.
+\item All cells chosen are different, and not in $E_0$.
+\item Each name is listed because of at most $C_1qn$ cells, where $C_1$ is a large constant.
+\end{enumerate}
+Such a choice is possible. By part (c) of Theorem~\ref{thm:labels}, a cell $e(i,x)$ whose names are listed at $j\ne i$ corresponds to an operation which uses $(j,x)$ negatively. So at most $C|W_j|\le Cqn$ cells have names listed at $j$. We choose the cells one after the other. For $(i,x)$ there are $n-O(K)$ cells of $E$ containing $x$. The condition (1), for the $O(1)$ indices $j\in J(i,x)$, excludes at most $C(q+p)n+O(K)$ of them. At most $2pn$ are in $E_0$; and at most $C(1+C_1)qn$ have been chosen before, because $x\in W_{i'}$ for at most $2qn$ indices $i'$. For (3) we exclude the names which have already been listed because of $C_1qn$ cells; as at most $4qn^2$ cells are chosen in all, there are at most $n/8$ such names of each kind, if $C_1$ is large. So more than $n/2$ cells are left.
+
+\emph{The paths.} Now take the operations of $\Lis$ one after the other. Consider an operation between $i$ and $j$ in the form \eqref{eq:operation}. Its initial cells are $e_l=e(i,x_l)$ and $f_l=e(j,y_l)$. The vertices $x_l,y_l$ belong to $W_i\cap W_j$, and the names $u_l,v_l,a_l,d_l$ are listed at $i$ and at $j$; by (1) the assumptions of Lemma~\ref{lem:paths} are satisfied. We choose $(\mathcal O,\mathcal I)$ in the support of the distribution of the lemma such that the following is avoided. Here a name is called \emph{free} if it is contained in a cell of $\mathcal O\cup\mathcal I$ and is not one of the $u_l,v_l,a_l,d_l$.
+\begin{enumerate}
+\item[(i)] A free name is not in $V_i\cap V_j$, or in $W_i\cup W_j\cup C_i\cup C_j$, or listed at $i$ or $j$, or was a free name in an operation chosen before which involves $i$ or $j$.
+\item[(ii)] A free name has already been a free name of at least $\frac12\sqrt q\,n$ operations.
+\item[(iii)] A cell of $\mathcal O\cup\mathcal I$ is not in $E\setminus E_0$, or is an initial cell $e(i',x)$ or $e'(i',x)$, or was used in an operation before.
+\end{enumerate}
+We estimate the probabilities with part (c) of the lemma. Each index occurs in at most $Cqn$ operations, each of which has at most $C\ell$ free names. So at most $C(p+q\ell)n$ names are excluded by (i). The total number of free names in all operations is at most $Cqn^2\ell$, so that at most $C\sqrt q\,\ell n$ names are excluded by (ii). Hence (i) or (ii) occurs with probability at most $C(p+\sqrt q\,\ell)\ell=o(1)$. By (ii), (3) and the bound on the $W_i$, each name is contained in at most
+\[
+ K+2pn+C(1+C_1)qn+C\sqrt q\,n\le C(p+\sqrt q)n
+\]
+cells which are excluded by (iii): it is listed because of $O(qn)$ initial cells, and each of them is used for $O(1)$ operations. So the cells excluded by (iii) which contain one of the at most $4k$ names $u_l,v_l,a_l,d_l$ contribute at most $Ck(p+\sqrt q)n\cdot\ell/n$ to the probability of (iii), and the at most $C(p+\sqrt q)n^2$ others at most $C(p+\sqrt q)\ell$. All this is $o(1)$, because $q=n^{-a/13}$ and $\ell=(\log n)^2$. So there is an admissible choice.
+
+\emph{The sets $P_i$.} Let $P_i$ consist of the cells $e(i,x)$ for $x\in W_i\setminus R_i$, of the cells $e'(i,x)$ for $x\in T_i$, and, for each operation between $i$ and another index as above, of the set $\mathcal I$ or $\mathcal O$ which belongs to $i$. These sets are disjoint. We determine the degrees of the vertices in $P_i$. No free name and no name listed at $i$ is in $W_i$. So a vertex of $W_i$ is contained only in the cells $e(i,x)$, $e'(i,x)$ which were chosen for it, and its degree is $0$ on $R_i$, $2$ on $T_i$ and $1$ on the rest of $W_i$. A free vertex of an operation involving $i$ is contained in one cell of $P_i$, by part (a) of Lemma~\ref{lem:paths} and by (i). Finally let $u$ be a vertex listed at $i$. It was listed because of only one cell. If this is $e(i,x)$ or $e'(i,x)$, then $u$ is contained in this cell of $P_i$. The operations with initial cell $e(i,x)$ put the other cell containing $u$ into the class of the other index. If $u$ is listed at $i$ because of a cell $e(j,x)$ with $j\ne i$, then by part (c) of Theorem~\ref{thm:labels} there is exactly one operation between $j$ and $i$ which uses $(j,x)$ positively, and it puts one cell containing $u$ into the class $i$. So the degree of $u$ is $1$. The same arguments show that each colour occurs at most once in $P_i$, and that $P_i$ has no colour in $C_i$. This proves (a).
+
+We have $|P_i|\le4qn+Cqn\ell\le\sqrt q\,n$. A name is contained in at most $C(1+C_1)qn+C\sqrt q\,n$ cells of $\bigcup_iP_i$ by (3) and (ii). This proves (b).
+
+\emph{The modification.} Let $D$ be a table of defects carried by $\Gamma$, and choose a clean sublist of $\Lis$ with sum $D$. For each operation of this sublist, with the notation above, exchange the sets
+\[
+ \{e_1,\dots,e_k\}\cup\mathcal I\subset P_i\qquad\text{and}\qquad\{f_1,\dots,f_k\}\cup\mathcal O\subset P_j
+\]
+between the two classes. Different operations of the sublist concern disjoint sets of cells: the cells of the paths belong to one operation only, and an initial cell $e(i,x)$ is used only if $(i,x)$ is used positively, which happens at most once in the sublist. So we can make all exchanges simultaneously. By part (a) of Lemma~\ref{lem:paths} each exchange preserves the sets of colours of the two classes; and it changes the degrees in the class $i$ by $\sum_l(\bv_{y_l}-\bv_{x_l})$ and in the class $j$ by the opposite, that is, by the negative of the operation. The sum of all changes is $-D$.
+\end{proof}

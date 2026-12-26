@@ -1,0 +1,46 @@
+\section{Installing the corrections}\label{sec:installation}
+
+We return to the setting of Section~\ref{sec:closing}, and suppose that the statements of Lemma~\ref{lem:typical} hold. Let
+\[
+ \Gamma=\{(i,v):v\in R_i\cup T_i\},
+\]
+with the sign $+$ for $v\in T_i$ and the sign $-$ for $v\in R_i$. By Lemma~\ref{lem:typical}(c) it has at most $3tN\le N^{1-0.99a}$ elements in each row and each column.
+
+\begin{proposition}\label{prop:install}
+There are disjoint sets $P_i\subset E\setminus E_0$ $(i\in I)$ of edges with the following properties.
+\begin{enumerate}
+\item[(a)] The edges of $P_i$ are subsets of $V^i$. A point $v$ has $d_{P_i}(v)=0$ if $v\in R_i$, $d_{P_i}(v)=2$ if $v\in T_i$, and $d_{P_i}(v)\in\{0,1\}$ otherwise.
+\item[(b)] $|P_i|\le\sqrt q\,N$ for all $i$, and $\sum_id_{P_i}(v)\le C\sqrt q\,N$ for all $v$.
+\item[(c)] For every table of defects $\Delta$ carried by $\Gamma$ there is another partition of $\bigcup_iP_i$ into sets $P'_i$ with $d_{P'_i}(v)=d_{P_i}(v)-\Delta_{iv}$ for all $i\in I$ and $v\in V$.
+\end{enumerate}
+\end{proposition}
+
+The sets $P_i$ do not depend on $\Delta$.
+
+\begin{proof}
+Apply Theorem~\ref{thm:lists} to $\Gamma$, where $\Phi$ is the set of the pairs $(i,v)$ which are not admissible, and $\Psi=E_0$. Let $\Lis$ be the resulting list. For $i\in I$ let $W_i$ be the set of the points $v$ such that $(i,v)$ is in $\Gamma$ or is used by $\Lis$. Then $|W_i|\le2qN$ and $|\{i:v\in W_i\}|\le2qN$, and each index occurs in at most $CqN$ operations of $\Lis$, since each place is used $O(1)$ times.
+
+\emph{The initial edges.} For each $i\in I$ and $x\in W_i\setminus R_i$ we define an edge $e(i,x)$ containing $x$, and if $x\in T_i$ a second one $e'(i,x)$. If $(i,x)$ is used positively by a move, let $e(i,x)$ be the edge which is moved; so this edge is $e(i,x)$ for all its points $x$. The other $e(i,x)$ and the $e'(i,x)$ will be chosen in $E$. Then $e(i,x)$ will be the initial edge of \emph{all} balanced operations which use $(i,x)$ positively. For the chosen edges let $J(i,x)$ be the set consisting of $i$ and of the other indices of these operations; it has $O(1)$ elements. We say that the points $u\ne x$ of $e(i,x)$ are \emph{listed} at each index $j\in J(i,x)$, and that those of $e'(i,x)$ are listed at $i$. The edges which are moved do not list any points; note that by Theorem~\ref{thm:lists}(e) no balanced operation uses $(i,x)$ positively if a move does. We require the following.
+\begin{enumerate}
+\item For each $j$ the points listed at $j$ because of different edges are different, and they belong to $V^j\setminus W_j$.
+\item All chosen edges are different; they are not in $E_0$ and are not moved.
+\item Each point is listed because of at most $C_2qN$ edges, where $C_2$ is a large constant.
+\end{enumerate}
+Such a choice is possible, one edge after the other. If the points of $e(i,x)$ are listed at $j\ne i$, there is an operation between $i$ and $j$ which uses $(j,x)$ negatively. So at most $C|W_j|\le CqN$ edges have points listed at $j$. For $(i,x)$ there are $d_E(x)\ge c_0N-K$ edges containing $x$. The condition (1), for the $O(1)$ indices $j\in J(i,x)$, excludes at most $CqN+CK$ points, and so at most as many of these edges. At most $2pN$ of them are in $E_0$. At most $CqN$ are moved, since $x\in W_{i'}$ for the index $i'$ from which such an edge is moved, and $(i',x)$ is used by one move only. At most $(4+C_2)qN$ have been chosen before. For (3) we exclude the points which have already been listed because of $C_2qN$ edges; as at most $4qN^2$ edges are chosen in all, there are at most $4kN/C_2\le c_0N/8$ such points, if $C_2$ is large. So there is always a choice.
+
+\emph{The exchanges.} Now take the balanced operations of $\Lis$ one after the other. Consider an operation between $i$ and $j$ in the form \eqref{eq:operation}. Its initial edges are $e_l=e(i,x_l)$ and $f_l=e(j,y_l)$. The points $x_l,y_l$ belong to $W_i\cap W_j$, and the other points of these edges are listed at $i$ and at $j$. So by (1) the $2\kappa$ edges are disjoint, and we can apply \hc X. We choose $(\mathcal O,\mathcal I)$ in the support of the distribution such that the following is avoided. Here a point is called \emph{free} if it is in an edge of $\mathcal O\cup\mathcal I$ and is not imposed.
+\begin{enumerate}
+\item[(i)] A free point is not in $V^i\cap V^j$, or is in $W_i\cup W_j$, or is listed at $i$ or $j$, or was a free point in an operation treated before which involves $i$ or $j$.
+\item[(ii)] A free point has already been a free point of at least $\frac12\sqrt q\,N$ operations.
+\item[(iii)] An edge of $\mathcal O\cup\mathcal I$ is in $E_0$, or is moved, or is an edge $e(i',x)$ or $e'(i',x)$, or was used in an operation treated before.
+\end{enumerate}
+We estimate the probabilities with part (c) of \hc X. At most $CqN\ell+2K$ points are excluded by (i). The total number of free points in all operations is at most $CqN^2\ell$, so that at most $C\sqrt q\,\ell N$ points are excluded by (ii). Hence (i) or (ii) occurs with probability at most $C\sqrt q\,\ell^2=o(1)$. Each point is contained in at most $C(p+\sqrt q)N$ edges which are excluded by (iii): at most $2pN$ are in $E_0$, and at most $C(1+C_2)qN$ are moved or initial; for the edges used in earlier operations, the point was free in at most $\sqrt q\,N$ operations, and it was imposed in at most $C(1+C_2)qN$. So the excluded edges which contain one of the $2k\kappa$ imposed points contribute at most $C\kappa(p+\sqrt q)N\cdot\ell/N$ to the probability of (iii), and the at most $C(p+\sqrt q)N^2$ others at most $C(p+\sqrt q)\ell$. All this is $o(1)$, because $\kappa$ and $\ell$ are at most powers of $\log N$. So there is an admissible choice.
+
+\emph{The sets $P_i$.} Let $P_i$ consist of the edges $e(i,x)$ for $x\in W_i\setminus R_i$, including those which are moved from $i$, of the edges $e'(i,x)$ for $x\in T_i$, and, for each balanced operation between $i$ and another index as above, of the set $\mathcal I$ or $\mathcal O$ which belongs to $i$. (The set $\mathcal I$ belongs to the index $i$ in \eqref{eq:operation}, and $\mathcal O$ to $j$.) These sets are disjoint. We determine the degrees of the points in $P_i$. The free points and the points listed at $i$ are not in $W_i$. The points of an edge moved from $i$ are in $W_i$ and do not get any other edge. So a point of $W_i$ is contained only in the edges which were defined for it, and its degree is $0$ on $R_i$, $2$ on $T_i$ and $1$ on the rest of $W_i$. A free point of an operation involving $i$ is contained in one edge of $P_i$, by part (a) of \hc X and by (i). Finally let $u$ be a point listed at $i$. It was listed because of only one edge. If this is $e(i,x)$ or $e'(i,x)$, then $u$ is contained in this edge of $P_i$; in the operations with the initial edge $e(i,x)$ the other edge containing $u$ belongs to the other index. If $u$ is listed at $i$ because of an edge $e(j,x)$ with $j\ne i$, then by Theorem~\ref{thm:lists}(c) there is exactly one operation between $j$ and $i$ which uses $(j,x)$ positively, and it puts one edge containing $u$ into the class $i$. So the degree of $u$ is $1$. This proves (a). We have $|P_i|\le CqN\ell\le\sqrt q\,N$, and a point is contained in at most $C(1+C_2)qN+C\sqrt q\,N$ edges of $\bigcup_iP_i$. This proves (b).
+
+\emph{The modification.} Let $\Delta$ be a table of defects carried by $\Gamma$, and choose a clean sublist of $\Lis$ with sum $\Delta$. For each move in this sublist, of an edge $e$ from $i$ to $j$, transfer $e$ from the class $i$ to the class $j$. For each balanced operation in it, with the notation above, exchange the sets
+\[
+ \{e_1,\dots,e_\kappa\}\cup\mathcal I\subset P_i\qquad\text{and}\qquad\{f_1,\dots,f_\kappa\}\cup\mathcal O\subset P_j
+\]
+between the two classes. Different operations of the sublist concern disjoint sets of edges: the edges of $\mathcal O\cup\mathcal I$ belong to one operation only, and an edge $e(i,x)$ is concerned only if $(i,x)$ is used positively, which happens at most once in the sublist; for an edge which is moved, only its move uses the places $(i,x)$ positively. So we can make all these changes simultaneously. Each of them changes the degrees in the classes by the negative of the operation. The sum of all changes is $-\Delta$.
+\end{proof}

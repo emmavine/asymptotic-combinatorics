@@ -1,0 +1,6 @@
+p=  7 N= 21: norm of T on the classes h=0,1: 0.7895 (2e-17) 0.4935 (2e-17)   differences in a fibre: 0.2000   0s
+p= 19 N= 57: norm of T on the classes h=0,1: 0.8545 (2e-20) 0.3860 (2e-17)   differences in a fibre: 0.5294   1s
+p= 31 N= 93: norm of T on the classes h=0,1: 0.8597 (5e-20) 0.3644 (2e-17)   differences in a fibre: 0.5599   2s
+p= 43 N=129: norm of T on the classes h=0,1: 0.8709 (2e-14) 0.3553 (2e-17)   differences in a fibre: 0.6001   5s
+p= 67 N=201: norm of T on the classes h=0,1: 0.8668 (1e-06) 0.3471 (3e-17)   differences in a fibre: 0.5923   11s
+p= 79 N=237: norm of T on the classes h=0,1: 0.8542 (5e-04) 0.3450 (3e-17)   differences in a fibre: 0.5552   21s

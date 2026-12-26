@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Spectrum.theoremChi",
+    "Spectrum.theoremWeak",
+    "Spectrum.theoremSharp",
+    "Spectrum.theoremStrong",
+    "Spectrum.theoremGroups",
+    "Spectrum.pairs_ne",
+    "Spectrum.AM.asratianMirumian"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

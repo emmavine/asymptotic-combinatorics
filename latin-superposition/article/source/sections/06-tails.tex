@@ -1,0 +1,42 @@
+\section{Large factorial moments}\label{sec:tails}
+
+The number of terms of the sum \eqref{eq:sieve} grows with $n$. To cut it, we need a bound for the fluctuations of $F_k$ which is uniform in $k$ and has the right order $n$. We prove it for all target systems, because we need it again in Section~\ref{sec:rowsymbol}.
+
+\begin{proposition}\label{prop:tails}
+There is an absolute constant $C$ with the following property. Let $(\sigma_p)$ be a target system, $V$ a uniformly random permutation, $m_p=\#\{y:V(y)=\sigma_p(y)\}$ and $F_k=\sum_p(m_p)_k$. Then for all $n,k\ge1$
+\[
+ \Var F_k\le C^kk!\,\Bigl(n^2+\frac1{n^2}\sum_{p\ne q}w_{pq}(w_{pq}-1)\Bigr).
+\]
+In the setting of Theorem~\ref{thm:main}, $\norm{F_k-\E F_k}_2\le C^k\sqrt{k!}\;n$ for all $n,k\ge1$.
+\end{proposition}
+\begin{proof}
+For integers $m,k\ge0$ we have $(m)_k^2=\sum_j\binom kj^2j!\,(m)_{2k-j}$: classify the pairs of $k$-tuples of different elements of a set with $m$ elements according to their $j$ common elements. Each $m_p$ has the law of the number of fixed points of a uniformly random permutation, so $\E(m_p)_l$ is $1$ for $l\le n$ and $0$ for $l>n$, and
+\begin{equation}\label{eq:diag}
+ \E(m_p)_k^2\le\sum_j\binom kj^2j!\le4^kk! .
+\end{equation}
+So $\norm{F_k-\E F_k}_2\le n^22^k\sqrt{k!}$. If $k\ge n^{1/8}$, then $n\le k^8$ and the first assertion follows. For each fixed $n$ it holds if $C$ is large. So we may suppose that $n$ is large and $k<n^{1/8}$. Then $\E(m_p)_k=1$, and
+\[
+ \Var F_k=\sum_{p,q}\bigl(\E(m_p)_k(m_q)_k-1\bigr).
+\]
+By \eqref{eq:diag} the terms with $p=q$ contribute at most $4^kk!\,n^2$.
+
+Let $p\ne q$, $\sigma=\sigma_p$, $\tau=\sigma_q$ and $w=w_{pq}$. We count pairs $(E,E')$ of $k$-tuples of columns such that the conditions $V=\sigma$ on $E$ and $V=\tau$ on $E'$ are compatible. Let $j$ be the number of common elements of $E$ and $E'$. These satisfy $\sigma(y)=\tau(y)$, and there are $\binom kj^2j!\,(w)_j$ ways to choose them and their places in the two tuples. The conditions concern $2k-j$ columns, so they hold with probability $1/(n)_{2k-j}$. We often use that $\frac{(M)_l^2}{(M)_{2l}}\le1+\frac{Cl^2}M$ for $l^2\le M$, $M\ge2$.
+
+Let $j=0$. Given $E$, the elements of $E'$ must avoid $E$ and $\tau^{-1}\sigma(E)$. If $z$ is the number of common elements of these two sets, $E'$ can be chosen in $(n-2k+z)_k$ ways. So the contribution of $j=0$ to $\E(m_p)_k(m_q)_k$ is the mean over a uniformly random $k$-tuple $E$ of
+\[
+ \frac{(n-2k+z)_k}{(n-k)_k}\le\Bigl(1-\frac{k-z}n\Bigr)^k\le1-\frac{k^2}n+\frac{kz}n+\frac{k^4}{n^2} .
+\]
+The mean of $z$ is $\sum_y\PP(y\in E,\ \tau^{-1}\sigma(y)\in E)\le\frac{wk}n+\frac{k^2}n$. So this contribution is at most $1-\frac{k^2}n+\frac{k^2w}{n^2}+\frac{2k^4}{n^2}$.
+
+For $j=1$ the contribution is at most $k^2w\,\frac{(n-1)_{k-1}^2}{(n)_{2k-1}}\le\frac{k^2w}n\bigl(1+\frac{Ck^2}n\bigr)$. For $j\ge2$ it is at most
+\[
+ \binom kj^2j!\,(w)_j\,\frac{(n-j)_{k-j}^2}{(n)_{2k-j}}\le C\binom kj^2j!\,\frac{(w)_j}{n^j}\le C\binom kj^2j!\,\frac{w(w-1)}{n^2} ,
+\]
+because $w\le n$. Altogether
+\[
+ \E(m_p)_k(m_q)_k-1\le\frac{k^2(w_{pq}-1)}n+\frac{Ck^4(1+w_{pq})}{n^2}+C4^kk!\,\frac{w_{pq}(w_{pq}-1)}{n^2} .
+\]
+We sum over $p\ne q$. By \eqref{eq:sumw}, $\sum_{p\ne q}(w_{pq}-1)=(n^4-n^3)-(n^4-n^2)\le0$ and $\sum_{p\ne q}(1+w_{pq})\le2n^4$. This proves the first assertion.
+
+In the setting of Theorem~\ref{thm:main} the targets depend on $U$. As $\E[F_k|U]$ does not depend on $U$, we have $\Var F_k=\E\Var(F_k|U)$. The second assertion follows from the first one, applied for each $U$, and from Lemma~\ref{lem:H}, since $\rho_J\rho_K\le1$.
+\end{proof}

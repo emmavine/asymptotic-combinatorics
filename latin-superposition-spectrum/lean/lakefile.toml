@@ -1,0 +1,56 @@
+name = "latinSuperpositionSpectrum"
+version = "1.0.0"
+description = "The numbers of pairs in superpositions with a given Latin square"
+keywords = ["math", "combinatorics", "Latin square", "orthogonality"]
+license = "Apache-2.0"
+defaultTargets = ["Spectrum"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The bound of van der Waerden, from the folder gray-codes (see NOTICE).
+[[lean_lib]]
+name = "GrayCodes"
+globs = ["GrayCodes.+"]
+
+# Definitions used by `Schedules`.
+[[lean_lib]]
+name = "Sequential"
+globs = ["Sequential.+"]
+
+# Finite processes and random perfect matchings.
+[[lean_lib]]
+name = "Schedules"
+globs = ["Schedules.+"]
+
+# Used from the folder group-transversals.
+[[lean_lib]]
+name = "Groups"
+globs = ["Groups.+"]
+
+# The theorems.
+[[lean_lib]]
+name = "Spectrum"
+globs = ["Spectrum.+"]
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

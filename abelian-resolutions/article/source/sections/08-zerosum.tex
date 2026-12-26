@@ -1,0 +1,101 @@
+\section{Triples with sum zero}\label{sec:zerosum}
+
+In this section we prove Theorem~\ref{thm:zerosum} and its consequences. Let $(W,V,E)$ be a zero-sum system with defect $K$, and let $I$ and $U_i$ be as in the theorem. We apply Theorem~\ref{thm:criterion} with $k=3$, with one part ($\rho=1$, $k_1=3$), with $H=W$ and $\phi(v)=v$, and with $D=|I|$. For fixed $x\in V$, a triple in $E$ which contains $x$ is determined by any other of its points. So two triples have at most one common point, and $d_E(x)\le\frac{n-1}2$. By (a) in Section~\ref{ss:zerosum}, for all but $O(K)$ points $y$ there is a triple in $E$ which contains $x$ and $y$.
+
+\subsection{The first three hypotheses}
+\hc E: By \eqref{eq:gaps}, $|\{i:v\in V^i\}|=|I|-|\{i:v\in U_i\}|=d_E(v)\ge D-K$, and $D=\frac n2+O(K)$. The numbers $n_i=\frac13|V\setminus U_i|$ are integers by the first condition in \eqref{eq:balance0}. Both conditions in \eqref{eq:balance0} are necessary for the existence of the $F_i$; the second one is \eqref{eq:balance}. The statement on the number of families follows, because $\log D=\log\frac n2+O(K/n)$.
+
+\hc I: We have $\mathcal W=\R^V$. For $y\in\R^V$ let
+\[
+ (S_0y)_e=\frac2n\Bigl(\sum_{v\in e}y_v-\frac2n\sum_{v\in V}y_v\Bigr).
+\]
+For $v\in V$ let $v'\sim v$ mean that $v'\ne v$ and that $E$ contains a triple with $v$ and $v'$. Then
+\[
+ (\inc S_0y)_v=\frac2n\Bigl(d_E(v)y_v+\sum_{v'\sim v}y_{v'}-\frac{2d_E(v)}n\sum_{v'\in V}y_{v'}\Bigr)=y_v+O\Bigl(\frac Kn\Bigr)\norm y .
+\]
+So $\inc S_0$ is invertible, its inverse has norm at most $2$, and $S=S_0(\inc S_0)^{-1}$ has the required properties.
+
+\hc L: The differences of the elements of $V$ generate $W$, since $|W\setminus V|\le K$. Let $s\in W$ be different from $0$. The translation by $s$ is a permutation of $W$ without fixed points. Each of its cycles, of length $m\ge2$, contains $\lfloor\frac m2\rfloor\ge\frac m3$ disjoint pairs $(x+s,x)$. At least $\frac n3-K$ of these pairs are in $V$.
+
+\subsection{The exchanges}\label{ss:abelianpaths}
+We verify \hc X. Let $\kappa$ pairs $(x_l,y_l)$ be given, and let $\zeta_l=x_l-y_l$; so $\zeta_l\ne0$ and $\sum_l\zeta_l=0$. Let
+\[
+ e_l=\{x_l,u_l,a_l\},\qquad f_l=\{y_l,v_l,d_l\}
+\]
+be the initial edges. The $6\kappa$ imposed points are different.
+
+\emph{The common points.} Divide $\{1,\dots,\kappa\}$ into non-empty subsets on which the sum of the $\zeta_l$ is $0$ and which are minimal with this property. Write each of them as a cyclic sequence $(l_1,\dots,l_\sigma)$ in an arbitrary order. For each subset choose independently an element $\eta_1\in W$, uniformly at random, and let $\eta_{h+1}=\eta_h+\zeta_{l_h}$; so $\eta_{\sigma+1}=\eta_1$. Put $\lambda_{l_h}=\eta_h$ and $\mu_{l_h}=\eta_{h+1}$. Then for all $l$
+\begin{equation}\label{eq:lambdamu}
+ \mu_l-\lambda_l=\zeta_l,\qquad\{\lambda_1,\dots,\lambda_\kappa\}=\{\mu_1,\dots,\mu_\kappa\}.
+\end{equation}
+Each $\lambda_l$ is uniformly distributed on $W$. The $\lambda_l$ of one subset are different: if two of them were equal, the sum of the $\zeta$ between them would be $0$, contrary to the minimality.
+
+\emph{The paths.} \emph{Following} $z\in W$ from $w\in W$ means going to $-z-w$; so $\{w,z,-z-w\}$ has the sum $0$. Choose $z_1,\dots,z_\kappa\in W$ uniformly at random, independently of each other and of the common points. Now omit the index $l$. We start from $u$ and follow successively
+\[
+ z,\ d,\ a,\ \lambda,\ \mu,\ z .
+\]
+This leads to the points
+\[
+ \begin{gathered}
+ p_1=-z-u,\qquad p_2=z+u-d,\qquad p_3=-z-u+d-a,\\
+ p_4=z+u-d+a-\lambda,\qquad p_5=-z-u+d-a+\lambda-\mu,
+ \end{gathered}
+\]
+and finally to $-z-p_5=u-d+a-\lambda+\mu$. Since $u=-x-a$ and $v=-y-d$, \eqref{eq:lambdamu} gives $v-u=\zeta+a-d=\mu-\lambda+a-d$. So the last point is $v$, for every $z$, and $p_5=-z-v$. We have obtained six triples with sum $0$. Put
+\[
+ \{u,z,p_1\},\ \{p_2,a,p_3\},\ \{p_4,\mu,p_5\}\in\mathcal O,\qquad\{p_1,d,p_2\},\ \{p_3,\lambda,p_4\},\ \{p_5,z,v\}\in\mathcal I,
+\]
+for all $l$. Then $e_l$ and the triples in $\mathcal I$ for this $l$ cover $x$ and the points $u,a,d,v,z,p_1,\dots,p_5,\lambda$; and $f_l$ and those in $\mathcal O$ cover $y$ and $u,a,d,v,z,p_1,\dots,p_5,\mu$. By \eqref{eq:lambdamu}, the property (a) in \hc X holds if all the points $x,y,u,v,a,d,\lambda,z,p_1,\dots,p_5$, for all $l$, are different and belong to $V$, and if the triples belong to $E$.
+
+\emph{Coincidences.} We show that this happens with probability $1-O(K\kappa^2/n)$. The $\lambda_l$ are uniformly distributed, and given the common points $z$ and each $p_j$ are uniformly distributed. So each of the following events has probability at most $\frac1n$, or $\frac Kn$ for the second one:
+\begin{itemize}
+\item one of the points $\lambda_l,z,p_j$ is equal to a given imposed point;
+\item one of them is not in $V$;
+\item $\lambda_l=\lambda_{l'}$, if $l$ and $l'$ are in different subsets;
+\item $z$ or $p_j$ is equal to a given common point;
+\item two of the points $z$, $p_j$ for different $l$ are equal.
+\end{itemize}
+It remains to compare the points $z,p_1,\dots,p_5$ for the same $l$. If $z$ has the same sign in two of them, their difference does not depend on $z$. These differences are
+\begin{equation*}
+ \begin{gathered}
+ z-p_2=d-u,\qquad p_1-p_3=a-d,\qquad p_1-p_5=v-u,\qquad p_3-p_5=\mu-\lambda=\zeta,\\
+ z-p_4=x+d+\lambda,\qquad p_2-p_4=\lambda-a .
+ \end{gathered}
+\end{equation*}
+Those in the first line are not $0$, because the imposed points are different. Each of those in the second line is $0$ with probability $\frac1n$. If the signs are opposite, the two points are equal if and only if $2z=g$ for some $g\in W$ which does not depend on $z$. If $W$ has at most $K$ elements $w$ with $2w=0$, this has probability at most $\frac Kn$. In the other case $W=\F_2^m$, and the two points are equal if and only if their sum is $0$. The sums are
+\begin{equation*}
+ \begin{gathered}
+ z+p_1=u,\quad z+p_3=x+d,\quad z+p_5=v,\quad p_1+p_2=d,\quad p_2+p_3=a,\quad p_2+p_5=u+y,\\
+ p_1+p_4=a+d+\lambda,\qquad p_3+p_4=\lambda,\qquad p_4+p_5=\mu .
+ \end{gathered}
+\end{equation*}
+The points of $V$ are different from $0$, and the imposed points are different. So the sums in the first line are not $0$. Each of those in the second line is $0$ with probability $\frac1n$.
+
+Finally consider a triple as above with three different points in $V$. It contains an imposed point or a common point, and given this point each of its two other points is uniformly distributed. For a given point there are at most $\frac K2$ triples of different elements of $W$ with sum $0$ which contain it and are not in $E$. So the triple is not in $E$ with probability at most $\frac Kn$.
+
+We condition on the event that all points are different and in $V$ and that all triples are in $E$. This multiplies the probabilities by at most $2$. Now (a) holds, and (b) with $|\mathcal O|=3\kappa$. A point which is not imposed can only be one of the points $\lambda_l,z,p_j$, which are uniformly distributed before the conditioning; this proves the first part of (c), and also the second part, since each triple contains one of these points. A triple without imposed points can only be $\{p_3,\lambda,p_4\}$ or $\{p_4,\mu,p_5\}$ for some $l$. The first one is determined by the pair $(\lambda,p_3)$, which is uniformly distributed on $W^2$; so it is a given triple with probability at most $6n^{-2}$. The same holds for the second one, with $(\mu,p_5)$. This proves \hc X, and hence Theorem~\ref{thm:zerosum}.\qed
+
+\medskip
+The condition (b) in the definition of a zero-sum system is used for the equations $2z=g$ only, but it is not superfluous for this proof. For instance if $W=\F_2^m\times\F_3$ and $V=W\setminus(\{0\}\times\F_3)$, and if $E$ is the set of all triples of different elements of $V$ with sum $0$, then the condition (a) holds with $K=6$, but $z=p_3$ means that $2z=x+d$, and for some $x,d$ this has $\frac n3$ solutions.
+
+\subsection{Proof of Theorem~\ref{thm:geometries}}
+For $\PG(2d-1,2)$ let $W=\F_2^{2d}$ and $V=W\setminus\{0\}$, and for $\AG(d,3)$ let $W=V=\F_3^d$. Let $E$ be the set of all triples of different elements of $V$ with sum $0$, that is, of all lines. Then $d_E(v)=\frac{N-1}2$ for all $v$. Take $|I|=\frac{N-1}2$ and $U_i=\varnothing$. In both cases $3$ divides $N$, and the sum of all elements of $W$ is $0$. So Theorem~\ref{thm:zerosum} gives the number of resolutions with classes indexed by $I$. This is $|I|!$ times the number of resolutions, and $\log|I|!=O(N\log N)$. Moreover $|E|=\frac{N(N-1)}6$ and $\log n=\log N+O(\frac1N)$.\qed
+
+\subsection{Proof of Corollary~\ref{cor:even}}
+Let $W=\F_2^{2d+1}$ and $V=W\setminus\{0\}$; so $N=2^{2d+1}-1$, and $3$ divides $N-1$. Let $D_0=\frac{N-1}2=2^{2d}-1$; this is the number of lines through each point.
+
+\emph{Lower bound for the number of classes.} The number of points covered by a set of disjoint lines is divisible by $3$, and their sum is $0$. As the sum of all points is $0$, the points which are not covered have the sum $0$, and their number is $1$ modulo $3$. It is not $1$, since $0\notin V$. So it is at least $4$, and a partition of the lines into sets of disjoint lines has at least
+\[
+ \frac{N(N-1)/6}{(N-4)/3}=D_0\frac N{N-4}=D_0+2+\frac6{N-4}
+\]
+classes, that is, at least $D_0+3=2^{2d}+2$.
+
+\emph{Suitable sets of gaps.} We construct subsets $U_i$ of $V$ for $D_0+3$ indices $i$, with $4$ or $7$ elements and with sum $0$, such that each point is in exactly three of them. Let $Q\subset W$ be a subspace of dimension $2$. The cosets $g+Q\ne Q$ are quadruples with sum $0$; together with the line $Q\setminus\{0\}$ they form a partition of $V$. If $g,g'$ are linearly independent modulo $Q$, the union of the cosets of $g$, $g'$ and $g+g'$ can be divided into the four lines
+\[
+ \{g+s,\ g'+\psi(s),\ g+g'+s+\psi(s)\}\qquad(s\in Q),
+\]
+where $\psi$ is the multiplication by an element of $\F_4\setminus\F_2$, if we identify $Q$ with $\F_4$; so $\psi$ and $s\mapsto s+\psi(s)$ are bijections of $Q$. Take three copies of the partition of $V$. They contain $3\cdot2^{2d-1}-3$ quadruples and $3$ lines. We replace $2^{2d-1}-5$ quadruples by lines in this way; this number is divisible by $3$. This is possible, for the following reason. In each copy choose a maximal set of disjoint lines in $W/Q=\F_2^{2d-1}$, and let $A$ be the set of the non-zero elements of $W/Q$ which are not covered. For $x\in A$ the sets $A\setminus\{x\}$ and $x+(A\setminus\{x\})$ are disjoint and do not contain $0$ and $x$; so $|A|\le2^{2d-2}$. Hence there are at least $\frac13(2^{2d-2}-1)$ disjoint lines in each copy. In all these are $2^{2d-2}-1\ge\frac13(2^{2d-1}-5)$ lines of $W/Q$, and each of them gives three cosets which can be replaced.
+
+We obtain $D_0+3$ quadruples and $3+\frac43(2^{2d-1}-5)=\frac13(2^{2d+1}-11)$ lines, which cover each point three times. We attach to each line a quadruple which is disjoint from it, different quadruples to different lines. A line meets at most $9$ quadruples, and $\frac13(2^{2d+1}-11)+9\le2^{2d}+2$; so we can choose the quadruples one after the other. The unions of the lines and of the attached quadruples, and the remaining quadruples, are the sets $U_i$.
+
+\emph{Conclusion.} Let $E$ be the set of all lines, and let $I$ be the set of the $D_0+3$ indices. The conditions \eqref{eq:gaps} hold with $K=7$, and $|V\setminus U_i|$ is divisible by $3$. By Theorem~\ref{thm:zerosum} there are $\exp(|E|(\log\frac N2-3+O(N^{-c})))$ partitions of the lines into classes which cover exactly the sets $V\setminus U_i$. Conversely, in every partition of the lines into $D_0+3$ sets of disjoint lines each point is missed by exactly three sets. So the argument in Section~\ref{ss:upper} gives the same upper bound for the number of all these partitions. The order of the classes changes the logarithm by $O(N\log N)$ only.\qed

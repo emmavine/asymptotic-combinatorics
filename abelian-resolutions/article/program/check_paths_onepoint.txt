@@ -1,0 +1,22 @@
+F_2^8      n=  256 k=2 valid: random 0.497  nasty 0.499   n*(1-rate): 129 128
+F_2^8      n=  256 k=3 valid: random 0.119  nasty 0.127   n*(1-rate): 226 224
+F_2^8      n=  256 k=4 valid: random 0.022  nasty 0.024   n*(1-rate): 250 250
+F_2^11     n= 2048 k=2 valid: random 0.921  nasty 0.928   n*(1-rate): 161 147
+F_2^11     n= 2048 k=3 valid: random 0.789  nasty 0.818   n*(1-rate): 431 373
+F_2^11     n= 2048 k=4 valid: random 0.639  nasty 0.633   n*(1-rate): 739 751
+F_3^5      n=  243 k=2 valid: random 0.421  nasty 0.452   n*(1-rate): 141 133
+F_3^5      n=  243 k=3 valid: random 0.115  nasty 0.117   n*(1-rate): 215 214
+F_3^5      n=  243 k=4 valid: random 0.018  nasty 0.018   n*(1-rate): 239 239
+F_3^7      n= 2187 k=2 valid: random 0.931  nasty 0.923   n*(1-rate): 150 169
+F_3^7      n= 2187 k=3 valid: random 0.783  nasty 0.822   n*(1-rate): 475 389
+F_3^7      n= 2187 k=4 valid: random 0.666  nasty 0.661   n*(1-rate): 730 741
+Z_255      n=  255 k=2 valid: random 0.417  nasty 0.401   n*(1-rate): 149 153
+Z_255      n=  255 k=3 valid: random 0.113  nasty 0.105   n*(1-rate): 226 228
+Z_255      n=  255 k=4 valid: random 0.010  nasty 0.018   n*(1-rate): 252 250
+Z_2187     n= 2187 k=2 valid: random 0.915  nasty 0.896   n*(1-rate): 185 227
+Z_2187     n= 2187 k=3 valid: random 0.790  nasty 0.787   n*(1-rate): 459 467
+Z_2187     n= 2187 k=4 valid: random 0.665  nasty 0.627   n*(1-rate): 733 816
+Z3xZ9xZ27  n=  729 k=2 valid: random 0.727  nasty 0.764   n*(1-rate): 199 172
+Z3xZ9xZ27  n=  729 k=3 valid: random 0.489  nasty 0.483   n*(1-rate): 372 377
+Z3xZ9xZ27  n=  729 k=4 valid: random 0.265  nasty 0.265   n*(1-rate): 536 536
+time 5.1

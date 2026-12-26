@@ -1,0 +1,6 @@
+PG(2d-1,2) N=15 lines=35 classes per resolution=7 parallel classes=56
+resolutions=240 nodes=1065 time=0.0
+AG(d,3) N=9 lines=12 classes per resolution=4 parallel classes=4
+resolutions=1 nodes=5 time=0.0
+AG(d,3) N=27 lines=117 classes per resolution=13 parallel classes=17641
+resolutions (INCOMPLETE, partial count)=11986876 nodes=72474624 time=50.2

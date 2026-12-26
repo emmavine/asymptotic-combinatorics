@@ -1,0 +1,41 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+\input{lean-status}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\hypersetup{pdftitle={Decompositions of group tables into transversals, and their chromatic number},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+
+\begin{document}
+
+\title[Decompositions of group tables into transversals]{Decompositions of group tables into transversals,\\ and their chromatic number}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05B15; Secondary 05A16, 05C15, 05C70, 20D60}
+\keywords{Latin square, transversal, orthogonal mate, group table, Hall--Paige condition, chromatic number, absorption}
+
+\begin{abstract}
+Let $G$ be a finite group of order $n$, and let $\sigma$ be the sum of the images of all its elements in the abelianization. If $\sigma\ne0$, the multiplication table of $G$ has no transversal. We show that if $\sigma=0$, the number of partitions of the table into $n$ transversals is $((1+o(1))n/\e^3)^{n^2}$, uniformly over all groups of order $n$; this is the largest possible value for a Latin square of order $n$, up to the term $o(1)$. For instance, this holds for the table of $\mathbb Z_n$ with $n$ odd. We also show that for large $n$ the cells of the table can be coloured with $n$ colours if $\sigma=0$, and with $n+2$ but not with $n+1$ colours if $\sigma\ne0$, so that two cells of the same colour never share a row, a column or a symbol. This confirms, for all large group tables, a conjecture of Besharati, Goddyn, Mahmoodian and Mortezaeefar and of Cavenagh and Kuhl. Both results follow from a theorem on the completion of partial decompositions with prescribed missing rows, columns and symbols. The only obstruction is a balance condition in the abelianization. These results have been formally verified in Lean for large $n$.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-reductions}
+\input{sections/03-closing}
+\input{sections/04-counting}
+\input{sections/05-corrections}
+\input{sections/06-labels}
+\input{sections/07-paths}
+\input{sections/08-installation}
+\input{sections/09-proof}
+\input{sections/10-groups}
+\input{sections/11-remarks}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

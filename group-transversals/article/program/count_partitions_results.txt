@@ -1,0 +1,14 @@
+Z3     n=3 transversals=3 partitions=1 second count=1 ok
+Z4     n=4 transversals=0 partitions=0 second count=0 ok
+Z2^2   n=4 transversals=8 partitions=2 second count=2 ok
+Z5     n=5 transversals=15 partitions=3 second count=3 ok
+Z6     n=6 transversals=0 partitions=0 second count=0 ok
+S3     n=6 transversals=0 partitions=0 second count=0 ok
+Z7     n=7 transversals=133 partitions=635
+Z8     n=8 transversals=0 partitions=0
+Z4xZ2  n=8 transversals=384 partitions=23040
+Z2^3   n=8 transversals=384 partitions=70272
+D8     n=8 transversals=384 partitions=33408
+Q8     n=8 transversals=384 partitions=32256
+Z9     n=9 transversals=2025 partitions=2049219
+Z3^2   n=9 transversals=2241 partitions=12445836

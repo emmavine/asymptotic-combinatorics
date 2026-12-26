@@ -1,0 +1,128 @@
+\section{Exchanging the symbols with the rows}\label{sec:rowsymbol}
+
+In this section we prove Theorem~\ref{thm:rowsymbol}. If $M=L^{\mathsf T}$, the pairs which appear in the superposition of $L$ and of its conjugate with columns and symbols exchanged are those of $M$ and of its conjugate with rows and symbols exchanged. So we consider only the second one.
+
+\subsection{Targets, and abelian groups}
+By \eqref{eq:five} the pair $(a,b)$ is contained in the cell $(s,t)$ if $(s,t,a)$ and $(b,t,s)$ are in $L'$. Put $x=\alpha^{-1}s$ and $V=\gamma^{-1}\alpha$, and rename the symbols $a$ and the rows $b$. For a symbol $a$ and a row $b$ of $L$ define
+\[
+ \sigma_{ab}(x)=L(b,y),\qquad\text{where $y$ is the column with }L(x,y)=a .
+\]
+Then the multiplicity of the pair $(a,b)$ is $m_{ab}=\#\{x:V(x)=\sigma_{ab}(x)\}$, where $V$ is a uniformly random permutation. For a given row $x$ and a given symbol $z$ there is, for each $a$, exactly one $b$ with $\sigma_{ab}(x)=z$, and also for each $b$ exactly one $a$. So the permutations $\sigma_{ab}$, $p=(a,b)$, form a target system in the sense of Section~\ref{ss:targets}. But there is no second random permutation. The multiplicities are numbers of fixed points of random permutations, so the mean of $N_0=n^2-r$ is $n^2D_n/n!$ for every $L$. This proves part (a) of the theorem.
+
+Let $L$ be the addition table of an abelian group $\Lambda$ of order $n$. Then $\sigma_{ab}(x)=a+b-x$ depends only on $a+b$, and $N_0=n\mathsf M$, where $\mathsf M$ is the number of elements of $\Lambda$ which are not of the form $x+V(x)$. Two different targets $x\mapsto c-x$ agree nowhere. So by Lemma~\ref{lem:two} with $w=0$
+\[
+ \Var\mathsf M=n(\e^{-1}-\e^{-2})+n(n-1)\,\e^{-2}\Bigl(-\frac1n\Bigr)+O(1)=(\e^{-1}-2\e^{-2})\,n+O(1).
+\]
+This proves part (b).
+
+Lemma~\ref{lem:condvar} shows what matters: the number of the quadruples $(x,x',p,q)$ with $x\ne x'$, $p\ne q$, $\sigma_p(x)=\sigma_q(x)$ and $\sigma_p(x')=\sigma_q(x')$. It is close to $n^4$ for a typical square, but it has the order $n^5$ for the table of an abelian group.
+
+\subsection{Configurations in a random square}
+From now on $L$ is uniformly random, and $V$ is independent of $L$. We use the following theorem.
+
+\begin{theorem}[Kopfov\'a, Kwan, Montgomery and Petrova {\cite[Theorem~1.1]{KKMP}}]\label{thm:KKMP}
+For fixed $h$, the probability that a uniformly random Latin square of order $n$ contains a given partial Latin square with $h$ entries is $(1+o(1))n^{-h}$ as $n\to\infty$.
+\end{theorem}
+
+The error is uniform, because the probability depends only on the isotopy class of the partial square, and there are finitely many classes for given $h$.
+
+Let $\Gamma$ be a finite bipartite graph without multiple edges, with the vertex classes $\mathcal V$ and $\mathcal P$. Let every edge $f$ have a label $\ell(f)$ in a finite set $\mathcal X$, such that two edges with a common end in $\mathcal P$ have different labels. A \emph{row assignment} $\varrho=(x,b)$ consists of an injective map $x$ from $\mathcal X$ to the rows of $L$ and of any map $b$ from $\mathcal P$ to the rows. Let $g_\Gamma(\varrho)$ be the number of its \emph{solutions}, that is of the pairs $(a,z)$ of maps from $\mathcal P$ and from $\mathcal V$ to the symbols such that $z$ is injective, the pairs $(a_i,b_i)$, $i\in\mathcal P$, are different, and
+\begin{equation}\label{eq:solution}
+ \sigma_{a_ib_i}\bigl(x_{\ell(f)}\bigr)=z_u\qquad\text{for every edge }f=(u,i),\ u\in\mathcal V,\ i\in\mathcal P.
+\end{equation}
+Let $N=|\mathcal X|+|\mathcal P|$, and let $\tau$ be the number of the connected components of $\Gamma$ which are trees; a vertex without edge is a tree. The \emph{rank} of a component is the number of its edges minus the number of its vertices plus one.
+
+\begin{lemma}\label{lem:motifs}
+\begin{enumerate}
+\item[(a)] $\E\sum_\varrho g_\Gamma(\varrho)=O(n^{N+\tau})$.
+\item[(b)] If a component of $\Gamma$ has rank at least $2$, then $\E\sum_\varrho g_\Gamma(\varrho)=O(n^{N+\tau-1})$.
+\item[(c)] If every component is a path or a cycle, and if $\mathcal X=\mathcal V$ and the label of each edge is its end in $\mathcal V$, then $\E\sum_\varrho g_\Gamma(\varrho)=(1+o(1))n^{N+\tau}$.
+\end{enumerate}
+The constants depend only on $\Gamma$.
+\end{lemma}
+\begin{proof}
+\emph{Solutions as maps.} Let $\mathcal S$ be the bipartite graph whose vertices are the columns and the symbols of $L$, and where a column $y$ and the symbol $L(z,y)$ are joined by an edge with the label $z$, for every row $z$. At each vertex of $\mathcal S$ every label occurs exactly once. The equation $\sigma_{ab}(x)=z$ means that there is a column which is joined to $a$ by an edge with the label $x$, and to $z$ by an edge with the label $b$. So let $\Gamma^\sharp$ be the graph obtained from $\Gamma$ by placing a new vertex $y_f$ on every edge $f=(u,i)$, and give the label $x_{\ell(f)}$ to the edge from $y_f$ to $i$ and the label $b_i$ to the edge from $y_f$ to $u$. A solution is a map from $\Gamma^\sharp$ to $\mathcal S$ which preserves edges and labels. On each component it is determined by the image of one vertex. So each component has at most $n$ solutions.
+
+\emph{Different rows.} Let the $N$ rows of $\varrho$ be different. Then the labels at each vertex of $\Gamma^\sharp$ are different, and the solutions are locally injective maps. Such maps are injective on fundamental groups. So the image of a component which contains a cycle contains a cycle, and the image of a component of rank at least $2$ has rank at least $2$, since a free group of rank $2$ is not a subgroup of $\Z$. Let the image of a solution have $V_0$ vertices and $E_0$ edges. A component of the image which is a tree can only come from trees, so $V_0-E_0\le\tau$, and $V_0-E_0\le\tau-1$ in case (b). For given $\varrho$ there are at most $Cn^{V_0}$ such images. Each of them is a set of $E_0$ entries of $L$, which has probability $O(n^{-E_0})$ by Theorem~\ref{thm:KKMP}. So $\E g_\Gamma(\varrho)=O(n^\tau)$, and $O(n^{\tau-1})$ in case (b).
+
+\emph{Coinciding rows.} Now let the rows of $\varrho$ have only $N-c$ different values, where $c\ge1$; there are $O(n^{N-c})$ such assignments. For a component $\kappa$ let $c_\kappa$ be the number of its own rows (those of its labels and of its elements of $\mathcal P$) minus the number of their values. We have $\sum_\kappa c_\kappa\le c$. Indeed, consider the $j$ elements $i\in\mathcal P$ with a given value $b_i$. If this value is also taken by $x$, it contributes $j$ to $c$ and at most $j$ to the sum; otherwise it contributes $j-1$ to $c$ and at most $j-1$ to the sum. So at most $c/2$ components have $c_\kappa\ge2$, and they have at most $n$ solutions each, like the trees. We claim that for each component $\kappa$ which is not a tree and has $c_\kappa\le1$ the image of every solution contains a cycle. Then the mean number of solutions for these components together is $O(1)$, as above, and $\E g_\Gamma(\varrho)=O(n^{\tau+\lfloor c/2\rfloor})$. As $\lfloor c/2\rfloor-c\le-1$, these assignments contribute $O(n^{N+\tau-1})$ to the sum. This proves (a) and (b).
+
+To prove the claim, choose a cycle of $\kappa$. If its rows are different, we are done. Otherwise there is exactly one coincidence among them, either $x_{\ell(f)}=b_i$ or $b_i=b_{i'}$.
+
+Suppose that $x_{\ell(f)}=b_i$. If the two edges at $y_f$ have the same label for an edge $f=(u,i)$ of the cycle, their other ends $i$ and $u$ have the same image. This happens for at most one edge $f$, because the edges at $i$ have different labels. We identify $i$ and $u$. There remains a cycle with an additional edge. At the new vertex the labels are $b_i$, the label of the second edge at $i$ and the label $b_{i'}$ of the second edge at $u$; they are different, since there is only one coincidence. So the map is locally injective on the new graph, and the image contains a cycle.
+
+Suppose that $b_i=b_{i'}$, where $i\ne i'$ have a common neighbour $u$ in the cycle, and let $f=(u,i)$, $f'=(u,i')$. The two edges at $u$ have the same label, so $y_f$ and $y_{f'}$ have the same image. If $\ell(f)=\ell(f')$, then also $a_i=a_{i'}$, which is excluded because the pairs $(a_i,b_i)$ and $(a_{i'},b_{i'})$ are different. So $\ell(f)\ne\ell(f')$. We identify $y_f$ and $y_{f'}$; the labels at the new vertex are different. If the cycle has length $4$ in $\Gamma$, we do this at both elements of $\mathcal V$, and there remains a cycle of length $4$ through $i$ and $i'$ in the new graph. If it is longer, $i$ and $i'$ have only one common neighbour, and a cycle also remains. Again the map is locally injective on the new graph. In all other cases the labels at each vertex are already different.
+
+\emph{Part (c).} By the last step it suffices to consider assignments with different rows, of which there are $n^N(1+O(\frac1n))$. Let $\Gamma$ have $F$ edges. Two edges $f$, $f'$ of $\Gamma$ with a common end have different columns $y_f\ne y_{f'}$: these columns are joined to a common symbol by edges with different labels. Now a row $x_u$ is the label of the edges $(y_f,i)$ with $f\ni u$, and a row $b_i$ is the label of the edges $(y_f,u)$ with $f\ni i$. So the images of the $2F$ edges of $\Gamma^\sharp$ are different. The number of vertices of $\Gamma^\sharp$ is $2F+\tau$, since the components are paths or cycles. An injective map from these vertices to columns and symbols, which respects the two sorts, gives $2F$ triples which form a partial Latin square, and satisfies the conditions on the $z_u$ and on the $(a_i,b_i)$. There are $n^{2F+\tau}(1+O(\frac1n))$ such maps, and by Theorem~\ref{thm:KKMP} each is a solution with probability $(1+o(1))n^{-2F}$. The solutions which are not injective have an image with $2F$ edges and at most $2F+\tau-1$ vertices, so their mean number is $O(n^{\tau-1})$.
+\end{proof}
+
+\subsection{Moments}
+For a row $x$, a symbol $z$ and a pair $p$ let
+\[
+ \delta(x,z;p)=\ind_{\sigma_p(x)=z}-\frac1n .
+\]
+For fixed values of two of the three variables $x$, $z$, $p$ the sum over the third one is zero. Put
+\[
+ \zeta_s(p)=\sum_{x_1,\dots,x_s}\ \prod_{j=1}^s\delta\bigl(x_j,V(x_j);p\bigr),\qquad Z_s=\sum_p\zeta_s(p),
+\]
+where the $x_j$ are different rows. Expanding a product of factors $\delta+\frac1n$ we get
+\begin{equation}\label{eq:rsexpansion}
+ (m_p)_k=\sum_{s=0}^k\binom ks\frac{(n-s)_{k-s}}{n^{k-s}}\,\zeta_s(p),\qquad F_k-\E F_k=\sum_{s=2}^k\binom ks\Bigl(1+O_k\Bigl(\frac1n\Bigr)\Bigr)(Z_s-\E Z_s),
+\end{equation}
+since $\zeta_0=1$ and $Z_1=0$. For a given target system the mean of $\zeta_s(p)$ depends only on $s$ and $n$, by the first formula and \eqref{eq:factorial}. In particular $\E\zeta_2(p)=\frac1n$.
+
+\begin{proposition}\label{prop:momentsRS}
+Let $s_1,\dots,s_r\ge2$ be fixed. For a uniformly random $L$, as $n\to\infty$,
+\[
+ \E\prod_{i=1}^r\frac{Z_{s_i}}n\ \longrightarrow\ \sum_\pi\ \prod_{\{i,i'\}\in\pi}s_i!\prod_{\{i\}\in\pi}\ind_{s_i=2},
+\]
+where $\pi$ runs over the partitions of $\{1,\dots,r\}$ into pairs $\{i,i'\}$ with $s_i=s_{i'}$ and sets with one element.
+\end{proposition}
+\begin{proof}
+Expand the product, and group the terms according to the coincidences between rows. For given $L$, since $V$ maps $m$ different rows to $m$ uniformly random different symbols,
+\begin{equation}\label{eq:SG}
+ \E\Bigl[\prod_iZ_{s_i}\,\Big|\,L\Bigr]=\sum_G\frac{S(G)}{(n)_m},\qquad S(G)=\sum_{(x_c),(z_c)}\ \sum_{p_1,\dots,p_r}\ \prod_{(c,i)}\delta(x_c,z_c;p_i).
+\end{equation}
+Here $G$ is a bipartite graph without multiple edges between $m$ \emph{cells} $c$ and the \emph{lists} $1,\dots,r$; the list $i$ has degree $s_i$, its edges are numbered from $1$ to $s_i$, and every cell has degree at least $1$. The rows $x_c$ are different, the symbols $z_c$ are different, and the last product is over the edges of $G$. We have to find the limit of $n^{-(m+r)}\E S(G)$.
+
+\emph{Step 1: variables which occur only once.} Suppose that one of the variables $x_c$ or $z_c$ occurs in only one factor. The sum of this factor over all values of the variable is zero. So the sum over the values which are different from those of the other variables of the same sort is minus the sum over these other values; that is, we identify the variable with another one. We repeat this. So $S(G)$ is a linear combination, with coefficients $\pm1$, of a bounded number of similar sums, in which the variables $x_c$ are divided into classes, and also the $z_c$, different classes have different values, and \emph{every class occurs in at least two factors} (with multiplicity). Every identification absorbs a variable of a cell which has degree $1$ in $G$. We fix one of these sums. Let $N_x$ be the number of classes of the variables $x_c$.
+
+\emph{Step 2: a bound.} We also fix the coincidences between $p_1,\dots,p_r$; let $N_p$ be the number of classes of lists. Let $\Gamma$ be the bipartite graph whose vertices are the classes of the variables $z_c$ and the classes of lists, and whose edges are the \emph{different} factors $\delta(x,z;p)$, with the class of $x$ as label. (Here two edges with the same ends and different labels are possible.) If a factor occurs several times, bound all but one of them by $1$. Then use $|\delta(x,z;p)|\le\ind_{\sigma_p(x)=z}+\frac1n$ and expand. Let $\mathcal E$ be the set of the edges for which $\frac1n$ is taken. If two of the other edges have the same ends, or if they have the same end in $\mathcal P$ and the same label, there is no solution, as $\sigma_p$ is a bijection. Otherwise Lemma~\ref{lem:motifs}(a) shows that the mean of the term is $O(n^\theta)$ with
+\begin{equation}\label{eq:theta}
+ \theta=N_x+N_p+\tau(\Gamma\setminus\mathcal E)-|\mathcal E|\le N_x+N_p+\tau(\Gamma),
+\end{equation}
+where $\tau(\cdot)$ is the number of trees among the components; removing an edge creates at most one new tree.
+
+Let $t_p=r-N_p$, and let $t_c$ be $m$ minus the number of different pairs (class of $x_c$, class of $z_c$). This is the number of \emph{complete} identifications of cells. We have $m-N_x\ge t_c$, with equality if and only if every class of variables $x_c$ is combined with only one class of variables $z_c$. The numbers $t_c$ and $t_p$ are sums of contributions $t_c(\kappa)$, $t_p(\kappa)$ of the components $\kappa$ of $\Gamma$. \emph{If $\kappa$ is a tree, then $t_c(\kappa)+t_p(\kappa)\ge1$.} Indeed $\kappa$ has a leaf, because every vertex of $\Gamma$ has an edge. If the leaf is a class of variables $z_c$, only one factor $\delta(x,z;p)$ contains it, and it occurs at least twice. So two lists or two cells of the same list are identified. If the leaf is a class of lists, all the cells of a list are identified, and there are at least two of them. Hence $\theta\le m+r$ in all cases.
+
+\emph{Step 3: equality.} The terms with $\theta<m+r$ are negligible. Suppose that $\theta=m+r$. Then $m-N_x=t_c$; $t_c(\kappa)+t_p(\kappa)$ is $1$ if $\kappa$ is a tree, and $0$ if it is not.
+
+Suppose that a component $\kappa$ has rank $\varkappa\ge2$, and let $\mathcal E_\kappa$ be the part of $\mathcal E$ in $\kappa$. If a component of $\kappa\setminus\mathcal E_\kappa$ has rank at least $2$, the term is negligible by Lemma~\ref{lem:motifs}(b). Otherwise $\kappa\setminus\mathcal E_\kappa$ consists of trees, say $\tau_\kappa$, and of components of rank $1$. Counting vertices minus edges we get $\tau_\kappa=1-\varkappa+|\mathcal E_\kappa|$, so that $\tau_\kappa-|\mathcal E_\kappa|\le-1$, and $\theta<m+r$. So the terms with components of rank at least $2$ are negligible.
+
+Next suppose that a class of variables $z_c$ is combined with two different classes of variables $x_c$, in a component $\kappa$ of rank at most $1$. Divide this vertex of $\kappa$ into two, according to one of these classes and the other ones. As each class of variables $x_c$ is combined with only one class of variables $z_c$, all its occurrences are now at one of the two vertices, so there are still at least two factors at each vertex, counted with multiplicity, and the argument with leaves applies to every tree obtained in this way. If $\kappa$ was a tree, we get two trees, and $t_c(\kappa)+t_p(\kappa)\ge2$. If $\kappa$ had rank $1$, we get at least one tree, and $t_c(\kappa)+t_p(\kappa)\ge1$. Both are impossible.
+
+So all identifications of cells are complete. The components of $\Gamma$ are of the following types.
+
+(P) \emph{A tree with $t_p=1$, $t_c=0$.} Two lists $i$, $i'$ are identified. As $t_c=0$, a leaf is not a list, and by the argument above it is a single cell which belongs to $i$ and to $i'$. So all leaves are neighbours of the same vertex, the tree is a star, and the lists $i$ and $i'$ have the same cells and are a component of $G$.
+
+(M) \emph{A tree with $t_c=1$, $t_p=0$.} Two cells $c$, $c'$ are identified, and one of them, say $c$, has degree $1$ in $G$. Let $i$ be the list which contains it. A leaf which is a class of cells must be $\{c,c'\}$, where both cells belong to $i$ and to no other list. A leaf which is a list has only the cells $c$, $c'$, so it is $i$. The tree has at least two leaves, so it is a single edge. The list $i$ has two cells, which are in no other list.
+
+(C) \emph{A component of rank $1$ without identifications.} All its vertices have degree at least $2$, so it is a cycle of length at least $4$ and a component of $G$.
+
+\emph{Step 4: values.} So $\E S(G)=o(n^{m+r})$ unless all components of $G$ are pairs of lists with the same $k\ge2$ cells, lists with two cells of degree $1$, or cycles of length at least $4$. (Two lists with the same two cells are of the first and of the third kind.) In this case choose one of the possible types (P), (M), (C) for each component, and consider the corresponding term. Suppose first that the type (C) does not occur. We have $\sum_{x,z}\delta(x,z;p)^2=n-1$ for every $p$, and the exclusion of a bounded number of values of $x$ or of $z$ changes this sum by $O(1)$. So in the type (P) the sum over the variables of the component is $\sum_p(n+O(1))^k=n^{k+2}(1+O(\frac1n))$, for all values of the other variables. In the type (M) the two identifications give the sign $(-1)^2$, and the sum is $\sum_p(n+O(1))=n^3(1+O(\frac1n))$. Hence the term is $n^{m+r}(1+O(\frac1n))$.
+
+Now suppose that the set $\mathcal C$ of the components of type (C) is not empty. The sums over the variables of the other components have the same values as before, up to a relative error $O(\frac1n)$. By Step~2 for the graph $\mathcal C$, this error is negligible, and it remains to consider the signed sum over the variables in $\mathcal C$. Let $\mathcal C$ have $m_1$ cells, $r_1$ lists and $F$ edges. Expand all the factors $\delta(x,z;p)=\ind_{\sigma_p(x)=z}-\frac1n$. If $\frac1n$ is taken for the set $\mathcal E$ of edges, there remain cycles and $|\mathcal E|$ paths. By Lemma~\ref{lem:motifs}(c) the mean of the term is
+\[
+ (-1)^{|\mathcal E|}n^{-|\mathcal E|}(1+o(1))\,n^{m_1+r_1+|\mathcal E|}.
+\]
+The sum over all subsets $\mathcal E$ of the $F$ edges is $o(n^{m_1+r_1})$. So the terms with components of type (C) are negligible.
+
+Therefore $n^{-(m+r)}\E S(G)$ tends to $1$ if all components of $G$ are pairs of lists with the same cells or lists with two cells of degree $1$, and to $0$ otherwise. The first graphs define a partition $\pi$ as in the statement, and each $\pi$ is obtained from $\prod s_i!$ graphs $G$, where the product is over the pairs.
+\end{proof}
+
+\subsection{End of the proof}
+The number $\sum_{p\ne q}w_{pq}(w_{pq}-1)$ for the targets $\sigma_p$ counts the solutions \eqref{eq:solution} for a cycle of length $4$ with $|\mathcal V|=|\mathcal X|=|\mathcal P|=2$. So by Lemma~\ref{lem:motifs}(a) its mean is $O(n^4)$. For given $L$ the mean of $F_k$ is $n^2$ if $k\le n$, and $0$ otherwise. So Proposition~\ref{prop:tails}, applied for each $L$, gives
+\[
+ \norm{F_k-\E F_k}_2\le C^k\sqrt{k!}\;n\qquad\text{for all }n,k\ge1 .
+\]
+By Proposition~\ref{prop:momentsRS} the variables $\frac1n(Z_s-\E Z_s)$, $s\ge2$, converge jointly in law, with their moments, to independent centred Gaussian variables of variance $s!$, and by \eqref{eq:rsexpansion} the variables $\frac1n(F_k-\E F_k)$ converge to $\sum_{s=2}^k\binom ks\Gau_s$. This is the situation of Section~\ref{sec:proofs} with $\omega=0$. The proof given there shows that $\frac1n(N_0-\E N_0)$ converges in law, with its variance, to a centred Gaussian variable of variance $\e^{-1}-2\e^{-2}$. This proves part (c) of Theorem~\ref{thm:rowsymbol}.\qed

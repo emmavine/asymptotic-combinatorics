@@ -1,0 +1,83 @@
+\section{Configurations}\label{sec:conf}
+
+\subsection{Definitions}
+A \emph{configuration} $H$ consists of a finite set $P$ of \emph{positions}, of three finite sets, whose elements are called the rows, the columns and the lists of $H$, and of a row $\row(p)$, a column $\col(p)$ and a list $\lst(p)$ for each $p\in P$, such that every row, column and list is used, every list contains at least two positions, and
+\begin{equation}\label{eq:matching}
+ \text{two different positions of the same list have different rows and different columns.}
+\end{equation}
+The rows, columns and lists are the \emph{vertices} of $H$, and $N_H$ is their number. The \emph{degree} of a vertex is the number of positions which contain it. The \emph{edge} of a position is the set of its row, its column and its list. By \eqref{eq:matching} different positions of $H$ have different edges. Let
+\[
+ A(H)=\sum_{x,y,a}\prod_{p\in P}h_{a(\lst(p))}\bigl(x(\row(p)),y(\col(p))\bigr),
+\]
+where $x$ and $y$ run over the injective maps from the set of rows, respectively of columns, of $H$ to $\{1,\dots,n\}$, and $a$ runs over all maps from the set of lists to the set of symbols. Let $A_0(H)$ be the same sum over all maps $x,y,a$, injective or not. Define $B(H)$, $B_0(H)$ with $g$ in place of $h$.
+
+In this section, constants depend only on $|P|$, and all statements on $A$ are also valid for $B$, since $J$ is arbitrary.
+
+\subsection{Explorations}
+We regard $H$ as a hypergraph with the edges above. An \emph{exploration} of a connected hypergraph is a sequence of edges such that each edge after the first one meets the union of the previous ones and is not contained in it, and such that all vertices are covered at the end. A \emph{single step} is a step which adds exactly one vertex; the other steps after the first edge add two vertices. Every sequence which satisfies the first condition can be continued to an exploration, because the hypergraph is connected.
+
+\begin{lemma}\label{lem:bounds}
+Let $H$ be a configuration.
+\begin{enumerate}
+\item[(a)] $A(H)=A_0(H)+O(n^{(N_H-1)/2})$ and $A_0(H)=O(n^{N_H/2})$.
+\item[(b)] If a row or a column of $H$ has degree $1$, then $A_0(H)=0$. If a connected component of $H$ has an exploration with at least two single steps, then $A_0(H)=O(n^{(N_H-1)/2})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By inclusion and exclusion over the coincidences between the values of $x$ and between those of $y$, $A(H)$ is a linear combination, with coefficients which depend only on $H$, of sums $A_0(H')$, where $H'$ is obtained from $H$ by identifying some rows with each other and some columns with each other; the coefficient of $A_0(H)$ is $1$. In $H'$ different positions may have the same edge, and \eqref{eq:matching} may fail. The definition of $A_0$ still makes sense, and the degrees still count the positions.
+
+If a row or a column of $H'$ has degree $1$, the sum over its value is zero, so $A_0(H')=0$. Now suppose that all rows and columns of $H'$ have degree at least $2$; this is true for the lists by definition. Let $t=N_H-N_{H'}$.
+
+\emph{Bound for one component.} Consider a component of the hypergraph $H'$ with $N'$ vertices, and an exploration of it with $j$ single steps. In the corresponding factor of $A_0(H')$ keep one factor $|h|$ for each edge of the exploration, and bound the other ones by $1$. Sum over the values of the vertices in the inverse order of their discovery. By \eqref{eq:line} a single step costs a factor at most $2$, a step which adds two vertices at most $2n$, and the first edge at most $2n^2$. If $l$ steps add two vertices, then $N'=3+2l+j$. So the factor is $O(n^{2+l})=O(n^{(N'+1-j)/2})$.
+
+\emph{Single steps.} Consider the incidence graph of the component: its vertices are the vertices and the edges of the component, where each edge is taken once even if several positions have it. Suppose that this graph has a cycle. Then the component has an exploration with a single step. Indeed, take a shortest cycle. It passes through $g\ge2$ edges $e_1,\dots,e_g$, and through vertices $w_i\in e_i\cap e_{i+1}$ (indices modulo $g$). If $g=2$, then $e_1$ and $e_2$ share exactly two vertices, and we start with these two edges. If $g\ge3$, let $p_i$ be the third vertex of $e_i$. The $2g$ vertices $w_i$, $p_i$ are different. For if $p_i=w_j$, the cycle would be divided into two cycles which pass through $g+1$ edges altogether, and if $p_i=p_j$ with $i\ne j$, into two cycles which pass through $g+2$ edges altogether; one of them would be shorter than $g$, as $g+2<2g$. So if we start with $e_1,\dots,e_g$, each of the edges $e_2,\dots,e_{g-1}$ adds two vertices, and $e_g$ adds only $p_g$.
+
+Suppose now that the incidence graph is a tree. Its leaves are vertices of $H'$. A leaf is contained in one edge only, but its degree is at least $2$, so two different positions $p,p'$ have this edge. In $H$ they were in the same list, hence in different rows and in different columns. So at least one identification of rows and one of columns took place in this component.
+
+Let $c$ be the number of components of $H'$ whose incidence graph is a tree. We have shown that $2c\le t$, and the product of the bounds for the components gives
+\begin{equation}\label{eq:quotient}
+ |A_0(H')|\le Cn^{(N_H-t+c)/2} .
+\end{equation}
+
+If $H'=H$, then $t=c=0$, and we get the second statement of (a). If a component has an exploration with two single steps, we gain a factor $n^{-1/2}$. This proves (b). If $t\ge1$, then $t-c\ge t/2>0$, and $t-c$ is an integer, so $|A_0(H')|\le Cn^{(N_H-1)/2}$. This proves the first statement of (a).
+\end{proof}
+
+\subsection{The special configurations}
+We call a connected configuration \emph{special} if it has exactly two lists, and if either
+\begin{itemize}
+\item[(i)] the two lists have the same pairs (row, column), which are $k\ge2$ pairs without common row or column; or
+\item[(ii)] there are two rows and two columns, and each list consists of two positions, on the two diagonals of the rectangle formed by them, one diagonal for each list.
+\end{itemize}
+
+\begin{lemma}\label{lem:special}
+Let $H$ be a connected configuration in which all rows and columns have degree at least $2$. If no exploration of $H$ has two single steps, then $H$ is special.
+\end{lemma}
+\begin{proof}
+We use the following observation.
+\begin{equation}\label{eq:twins}
+ \parbox{.86\textwidth}{If the last step of an exploration adds two vertices $u$ and $v$, then every edge which contains one of them contains both, and one of them is a row and the other one a column.}
+\end{equation}
+Indeed, if an edge $f$ contains $u$ but not $v$, replace the last step by the edge $f$, which adds only $u$, followed by the old last edge, which adds only $v$; this exploration has two single steps. So $u$ and $v$ are contained in the same edges. There are at least two of them. If $u$ or $v$ were a list, two positions of this list would share a row or a column, against \eqref{eq:matching}.
+
+\emph{First case: two edges share two vertices.} By \eqref{eq:matching} these are a row $\row_0$ and a column $\col_0$; let $\lst,\lst'$ be the lists of the two edges. Start an exploration $e_1,\dots,e_s$ of $H$ with them. Its second step is a single step, so all later steps add two vertices. We show by descending induction on $i\ge3$ that the vertices $u,v$ added by $e_i$ are a row and a column which are contained in the same edges of $H$. Let $V_i$ be the union of $e_1,\dots,e_i$. By induction, an edge which is not contained in $V_i$ contains a row and a column which are added later. So all the edges which contain a row or a column of $V_i$ are contained in $V_i$. If an edge $f\subset V_i$ contained $u$ but not $v$, or $v$ but not $u$, then $e_1,\dots,e_{i-1},f,e_i,\dots,e_s$ would be an exploration with three single steps. So $u$ and $v$ are contained in the same edges among those in $V_i$. One of them is not a list, so it is contained in at least two edges, which are all contained in $V_i$ and contain the other one; by \eqref{eq:matching} the other one is not a list either. This proves the claim. Hence the only lists of $H$ are $\lst$ and $\lst'$. Each pair of vertices added after the second step is a row and a column which are contained in the same edges, at least two; so these edges are exactly the two edges with the lists $\lst$ and $\lst'$. An edge which contains $\row_0$ cannot contain a column added later, since it would contain the row added at the same time. So it contains $\col_0$, and conversely. We have found the configuration (i); as a list contains at least two positions, $k\ge2$.
+
+\emph{Second case: two different edges share at most one vertex.} By \eqref{eq:twins} no exploration ends with a step which adds two vertices. All degrees are at least $2$, so the incidence graph has a cycle. Take a shortest one, with the notation of the proof of Lemma~\ref{lem:bounds}; here $g\ge3$. The exploration which starts with $e_1,\dots,e_g$ has a single step at $e_g$. If it had further steps, the last one would add two vertices, which is impossible. So the vertices of $H$ are $w_1,\dots,w_g,p_1,\dots,p_g$. The vertex $p_1$ is contained in an edge $f$ which is not one of the $e_i$.
+
+If a vertex of $f$ is in $e_i$ and another one is in $e_j$, then $f$ and the part of the cycle between $e_i$ and $e_j$ form a cycle through at most $d+2$ edges, where $d$ is the distance between $i$ and $j$ modulo $g$; so $d+2\ge g$. As $d\le g/2$, we get $g\le4$. If $g=4$, then $d=2$ for all choices of $i$ and $j$. This excludes the vertices $w_i$, which are in the two edges $e_i$ and $e_{i+1}$: one of these is at distance at most $1$ from any $e_j$. So $f$ consists of three vertices $p_i$ whose indices are two by two at distance $2$ modulo $4$, which is impossible. So $g=3$. An edge different from $e_1,e_2,e_3$ does not contain a vertex $w_i$, because its two other vertices would not be in $e_i\cup e_{i+1}$, and only one vertex is not in this set. So the only further edge is $\{p_1,p_2,p_3\}$, and $H$ has six vertices, all of degree $2$, and four edges. Each edge contains one row, one column and one list, so there are two of each. The two edges of a list occupy a diagonal of the rectangle, by \eqref{eq:matching}, and the two lists do not occupy the same diagonal, because no two edges share two vertices. This is the configuration (ii).
+\end{proof}
+
+\begin{lemma}\label{lem:values}
+\begin{enumerate}
+\item[(a)] For a configuration of type (i) with $k$ pairs, $A_0(H)=n(n-1)^k+(-1)^kn(n-1)=n^{k+1}(1+O_k(\frac1n))$.
+\item[(b)] For a configuration of type (ii), $A_0(H)=4I_J=\rho_Jn^3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For two symbols $a,a'$ of $J$ we have $\sum_{x,y}h_a(x,y)h_{a'}(x,y)=n\ind_{a=a'}-1$. Raise this to the power $k$ and sum over $a$ and $a'$.
+
+(b) Since $\sum_ah_a(e)h_a(e')=\ind_{J(e)=J(e')}-\frac1n$ for two cells $e,e'$, we have
+\[
+ A_0(H)=\sum_{x,x',y,y'}\Bigl(\ind_{J(x,y)=J(x',y')}-\frac1n\Bigr)\Bigl(\ind_{J(x,y')=J(x',y)}-\frac1n\Bigr).
+\]
+Each of the two equalities alone has $n^3$ solutions. Both are true for the $n^2$ quadruples with $x=x'$ and $y=y'$, for no other quadruple with $x=x'$ or $y=y'$, and otherwise if the two rows and the two columns form an intercalate; each intercalate is counted four times. So $A_0(H)=4I_J+n^2-\frac{2n^3}n+\frac{n^4}{n^2}=4I_J$.
+\end{proof}

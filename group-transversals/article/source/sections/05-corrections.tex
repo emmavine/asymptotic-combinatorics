@@ -1,0 +1,108 @@
+\section{Lists of rectangles}\label{sec:corrections}
+
+This section is purely combinatorial; there is no group. We show that a sparse list of small operations, fixed in advance, is sufficient to correct all tables of defects with a given sparse support.
+
+\subsection{Terminology}
+Let $J$ and $X$ be finite sets, the sets of \emph{rows} and \emph{columns}. A \emph{place} is an element $(i,x)$ of $J\times X$. An \emph{operation} is a matrix in $\Z^{J\times X}$ with entries in $\{-1,0,1\}$. It \emph{uses} the places where its entry is not $0$, \emph{positively} or \emph{negatively} according to the sign. For $i\ne j$ in $J$ and $x\ne y$ in $X$ the \emph{rectangle}
+\[
+ \rect{(i,x)}{(j,y)}
+\]
+is the operation $(\bv_i-\bv_j)(\bv_x-\bv_y)^\T$. It uses $(i,x)$ and $(j,y)$ positively, and $(i,y)$ and $(j,x)$ negatively. A \emph{list} is a finite family of operations. A sublist is called \emph{clean} if no place is used twice positively, and no place is used twice negatively. A list \emph{generates} a matrix $D$ if $D$ is the sum of one of its clean sublists. Then $D$ has entries in $\{-1,0,1\}$, and in this sublist a place where $D$ vanishes is either not used, or used once with each sign.
+
+A matrix with integer entries has \emph{zero margins} if all its row sums and column sums are $0$. The sum of rectangles has zero margins.
+
+It will be convenient to add new rows and new columns, which we call \emph{formal}. A list on $J\times X$ with additional formal rows and columns generates $D\in\Z^{J\times X}$ if it generates the matrix $D$ extended by $0$.
+
+\subsection{Dense tables}
+
+\begin{lemma}\label{lem:halving}
+Let $J$ be a set with $m\ge1$ elements. There is a directed graph whose vertices are the elements of $J$ and $O(m\log(2m))$ others, called \emph{formal}, with in- and outdegrees at most $3$, such that for every $f\in\{-1,0,1\}^J$ with sum $0$ there is a set of arcs with the following property: each vertex is the start of at most one of them and the end of at most one of them, and
+\[
+ \sum_{u\to v}(\bv_u-\bv_v)=f ,
+\]
+where the sum is over these arcs, and $f$ is extended by $0$ to the formal vertices. No arc of this set contains a vertex $i\in J$ with $f_i=0$, none of them ends in $i$ if $f_i=1$, and none starts in $i$ if $f_i=-1$.
+\end{lemma}
+\begin{proof}
+Let $2^k\ge m$ be the smallest possible power of $2$. The formal vertices are divided into the \emph{levels} $0,\dots,k$, with $2^k$ vertices each; so each vertex of the level $l$ has a copy on the level $l+1$, and we also attach to each $i\in J$ a copy on the level $0$. Divide the level $l$ into $2^l$ blocks of $2^{k-l}$ vertices, such that each block corresponds to two blocks of the level $l+1$, its \emph{halves}; for $l<k$ pair the vertices $v$ of the first half with the vertices $v'$ of the second. The graph has the arcs in both directions between each vertex and its copy, and between $v$ and $v'$ for each pair.
+
+Let $f$ be given. If $f_i=1$ take the arc from $i$ to its copy, if $f_i=-1$ the arc from the copy to $i$. This gives $f$ on $J$ and $-f^0$ on the level $0$, where $f^0$ is a copy of $f$ completed by zeros. Suppose that on a level $l<k$ it remains to generate $f^l$, with values in $\{-1,0,1\}$ and sum $0$ in each block. In a block, the numbers $\mu_v=\frac12(f^l_v+f^l_{v'})$, for $v$ in the first half, have the sum $0$. So an even number of them are not integers. Round one half of these up and the other half down. This gives integers $g_v$ with sum $0$, and with $g_{v'}=f^l_v+f^l_{v'}-g_v$ also the second half has the sum $0$. All $g_v,g_{v'}$ and all differences $f^l_v-g_v=g_{v'}-f^l_{v'}$ are in $\{-1,0,1\}$. Take the arc from $v$ to $v'$ if this difference is $1$, and the arc from $v'$ to $v$ if it is $-1$; this gives $f^l-g$. Then take arcs between the level $l$ and the level $l+1$ as above, to generate $g$ on the level $l$ and $-f^{l+1}$ on the next one, where $f^{l+1}$ is a copy of $g$. On the level $k$ the blocks have one element, so $f^k=0$.
+
+The successive contributions at a vertex of the level $l$ are $-f^l$, $f^l-g$ and $g$. They are in $\{-1,0,1\}$ and have the sum $0$. So at most one of them is $1$ and at most one is $-1$, that is, at most one arc starts there and at most one ends there.
+\end{proof}
+
+Let $x\ne y$ be two columns and let $J$ be a set of $m$ rows. Take a new formal row for each formal vertex of the lemma, and for each arc $u\to v$ the rectangle $\rect{(u,x)}{(v,y)}$. We call this list a \emph{transfer} from $x$ to $y$ on $J$. For every $f\in\{-1,0,1\}^J$ with sum $0$ it generates $f(\bv_x-\bv_y)^\T$, by the sublist which corresponds to the arcs of the lemma. The rows with $f_i=0$ are not used. If a row $i$ is never needed with $f_i=1$, we may omit the arc which starts in $i$, and similarly for $f_i=-1$ and the arc which ends in $i$.
+
+\begin{lemma}\label{lem:dense}
+Let $J$ and $X$ be sets with $m$ and $u$ elements. There is a list of $O(mu\log(2m)\log(2u))$ rectangles, on $J\times X$ with additional formal rows and columns, which generates every matrix $D\in\{-1,0,1\}^{J\times X}$ with zero margins, in such a way that the places of $J\times X$ where $D$ vanishes are not used. Each place is used by $O(1)$ rectangles of the list. Each row of $J$ is used $O(u\log(2u))$ times, each column $O(m\log(2m))$ times, and each formal row $O(1)$ times. If for each place of $J\times X$ a set of allowed signs is given, then the list can be chosen such that it uses these places with allowed signs only, and generates all $D$ which respect the signs.
+\end{lemma}
+\begin{proof}
+We use the same idea for the columns. Let $2^k\ge u$ be the smallest possible power of $2$. For $l=0,\dots,k$ take $2^k$ new formal columns, the \emph{level} $l$. We use transfers on $J$, each with its own formal rows. The first ones go from each column $x\in X$ to a column of the level $0$, its copy. For $D$ as in the lemma, use them with $f=D_{\cdot x}$. This gives $D$ on $X$ and $-Z^0$ on the level $0$, where $Z^0$ is a copy of $D$ completed by zero columns.
+
+It remains to generate $Z^0$ on the level $0$. Divide the levels into blocks and halves as before. Suppose that on the level $l<k$ we have to generate a matrix $Z^l$ with entries in $\{-1,0,1\}$, zero column sums, and zero row sums in each block. Let $y'$ be the column of the second half which is paired with the column $y$ of the first half. We claim that there is a matrix $W$ of the same kind, with zero row sums in each half, such that for each pair
+\[
+ W_{iy}+W_{iy'}=Z^l_{iy}+Z^l_{iy'},\qquad W_{iy},W_{iy'}\in\{\lfloor\mu\rfloor,\lceil\mu\rceil\},\quad\mu=\tfrac12(Z^l_{iy}+Z^l_{iy'}).
+\]
+Indeed the numbers $\mu$, for $y$ in the first halves, form a table with zero column sums and zero row sums in each half. Its entries can be rounded up or down without changing these sums: the entries which are not integers form a bipartite graph without vertices of degree one, so there is a cycle, along which we can add and subtract the same number alternately until one more entry is an integer. This defines $W$ on the first halves, and then on the second halves. The difference $f=Z^l_{\cdot y}-W_{\cdot y}=W_{\cdot y'}-Z^l_{\cdot y'}$ has entries in $\{-1,0,1\}$ and sum $0$. A transfer from $y$ to $y'$ gives $Z^l-W$ on these two columns. Then transfers from the columns of the level $l$ to their copies on the level $l+1$, with $f=W_{\cdot y}$, give $W$ on the level $l$ and $-Z^{l+1}$ on the level $l+1$, where $Z^{l+1}$ is a copy of $W$. On the level $k$ the blocks have one column, so $Z^k=0$.
+
+The list of all these transfers does not depend on $D$. In a row $i\in J$ and a column of the level $l$ the successive contributions are $-Z^l$, $Z^l-W$ and $W$. They belong to $\{-1,0,1\}$ and have the sum $0$, so the sublist is clean. There are $O(u\log(2u))$ transfers, each column belongs to at most three of them, and each of them has $O(m\log(2m))$ rectangles and uses each row of $J$ at most $4$ times. The places of $J\times X$ are used only by the first transfers, with $f=D_{\cdot x}$, and by Lemma~\ref{lem:halving} those with $f_i=0$ are not used. The last assertion follows by omitting arcs as explained above.
+\end{proof}
+
+\subsection{Sparse tables, with formal rows and columns}
+Now let $|I|=n$, let $X$ be a set with $n/(\log n)^2\le|X|\le n$, and let $0<\alpha<1$ be fixed. Let $\Gamma\subset I\times X$ be a set of places with at most $n^{1-\alpha}$ elements in each row and each column, and suppose that a sign is given to each of them. We say that a matrix $D\in\{-1,0,1\}^{I\times X}$ is \emph{carried} by $\Gamma$ if it vanishes outside $\Gamma$ and has zero margins, and its non-zero entries have the given signs. Let
+\[
+ L=n^{1-\alpha/3}(\log n)^2 .
+\]
+
+\begin{lemma}\label{lem:sparse}
+For $n$ large there is a list of at most $C_\alpha n^{2-2\alpha/3}(\log n)^2$ rectangles, on $I\times X$ with additional formal rows and columns, which generates all matrices carried by $\Gamma$. It uses each place $O(1)$ times and each row and column at most $C_\alpha L$ times. The places of $I\times X$ which it uses belong to $\Gamma$, and are used with the given sign only.
+\end{lemma}
+\begin{proof}
+Let $g=\lceil n^{\alpha/3}\rceil$. \emph{We first divide $I$ and $X$ into groups of at most $g$ elements, $\lceil n/g\rceil$ groups of rows and $\lceil|X|/g\rceil$ groups of columns, such that $|\Gamma\cap(J\times Y)|\le\kappa$ for each group $J$ of rows and each group $Y$ of columns, where $\kappa$ depends only on $\alpha$.} Let $l=\lceil12/\alpha\rceil$. For a random division of $X$, the probability that a given group contains $l$ of the at most $n^{1-\alpha}$ neighbours of a given row is at most $(n^{1-\alpha}g/|X|)^l\le n^{-7}$. So there is a division of $X$ such that this never happens. Then for each $Y$ at most $gn^{1-\alpha}$ rows have a neighbour in $Y$. For a random division of $I$, the probability that a given group contains $l$ of these rows is at most $(g\cdot gn^{1-\alpha}/n)^l\le n^{-3}$. So there is a division of $I$ such that this never happens either. Take $\kappa=l^2$.
+
+For each group $J$ of rows introduce $\kappa$ formal rows $J_1,\dots,J_\kappa$, and for each group $Y$ of columns $\kappa$ formal columns $Y_1,\dots,Y_\kappa$. The list consists of three parts, each given by Lemma~\ref{lem:dense}. We describe them together with their use for a matrix $D$ carried by $\Gamma$.
+
+\emph{Compressing the rows.} Let $J$ be a group of rows. For $x\in X$ let $s_x=\sum_{i\in J}D_{ix}$; then $|s_x|\le\kappa$ and $\sum_xs_x=0$. We distribute the $s_x$ over the formal rows of $J$: write down each $x$ with $s_x>0$ exactly $s_x$ times, one after the other, and assign the terms of this sequence cyclically to $J_1,J_2,\dots,J_\kappa$, beginning with $J_1$. Do the same with the $x$ such that $s_x<0$ and with the opposite sign, also beginning with $J_1$. The two sequences have the same length, and since $|s_x|\le\kappa$ no formal row receives $x$ twice. This gives a matrix $P$ with entries in $\{-1,0,1\}$ on the formal rows and on $X$, whose row sums are $0$ and such that $\sum_lP_{J_l,x}=s_x$. Apply Lemma~\ref{lem:dense} to the rows $J\cup\{J_1,\dots,J_\kappa\}$ and to the at most $gn^{1-\alpha}$ columns which have a neighbour in $J$; on the rows of $J$ only the places of $\Gamma$ are allowed, with their sign. The matrix equal to $D$ on $J$ and to $-P$ on the formal rows has zero margins, so it is generated.
+
+\emph{Compressing the columns.} The matrix $P$ has zero margins, because $D$ has. For a formal row $J_l$ and a group $Y$ of columns let $s=\sum_{x\in Y}P_{J_l,x}$. Then $|s|\le\sum_{x\in Y}|\sum_{i\in J}D_{ix}|\le\kappa$. For fixed $Y$ the sum of these numbers over all formal rows is $0$. Distribute them in the same way over $Y_1,\dots,Y_\kappa$, such that the column sums are $0$. This gives a matrix $Q$ with entries in $\{-1,0,1\}$ on the formal rows and the formal columns, and with zero margins. For each $Y$ apply Lemma~\ref{lem:dense} to the columns $Y\cup\{Y_1,\dots,Y_\kappa\}$ and to the formal rows $J_l$ of the groups $J$ such that $\Gamma\cap(J\times Y)\ne\varnothing$. We generate $P$ on $Y$ and $-Q$ on the formal columns.
+
+\emph{The central table.} Finally apply Lemma~\ref{lem:dense} to all formal rows $J_l$ and all formal columns $Y_l$, to generate $Q$.
+
+The sum is $D$. A place in a row $J_l$ and a column $x\in X$ belongs to at most one table of the first part, with the entry $-P_{J_l,x}$, and to at most one of the second part, with the entry $P_{J_l,x}$. By Lemma~\ref{lem:dense} it is not used if this entry is $0$, and otherwise once with each sign. The same holds for the rows $J_l$ and the columns $Y_{l'}$ in the last two parts, with the entries of $Q$. So the sublist is clean. A row of $I$ belongs to one table of the first part, with at most $gn^{1-\alpha}$ columns. A column $x\in X$ belongs to at most $n^{1-\alpha}$ tables of the first part, with $O(g)$ rows, and to one of the second part, with at most $\kappa gn^{1-\alpha}$ rows. A formal row $J_l$ belongs to one table of the first part, to at most $gn^{1-\alpha}$ tables of the second part, with $O(g)$ columns, and to the central table, with $O(n/g)$ columns. The columns $Y_l$ belong to one table of the second part and to the central one. So by Lemma~\ref{lem:dense} each row and column is used at most $C(g^2n^{1-\alpha}+n/g)\log n\le CL$ times; this holds also for the formal rows and columns inside the tables. The number of rectangles is at most $C(n\cdot gn^{1-\alpha}+(n/g)^2)(\log n)^2$.
+\end{proof}
+
+\subsection{Sparse tables without formal rows and columns}
+
+\begin{proposition}\label{prop:rect}
+Let $\Gamma$ be as before, and let $\Phi\subset I\times X$ be a set of \emph{forbidden} places, disjoint from $\Gamma$, with at most $n^{1-\alpha}$ elements in each row and each column. For $n$ large there is a list of rectangles on $I\times X$ with the following properties.
+\begin{enumerate}
+\item[(a)] It generates all matrices carried by $\Gamma$.
+\item[(b)] It uses the places of $\Gamma$ only with the given sign, and does not use the places of $\Phi$.
+\item[(c)] Each place is used by $O(1)$ rectangles of the list. For each place $(i,x)$ and each row $j\ne i$ there is at most one rectangle $\rect{(i,x)}{(j,\cdot)}$ in the list, which uses $(i,x)$ positively, and at most one rectangle with rows $i$ and $j$ which uses $(i,x)$ negatively.
+\item[(d)] Each row and each column contains at most $C_\alpha L$ used places.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Start with the list $\Lis$ of Lemma~\ref{lem:sparse}. It is convenient to regard a place as an edge of the complete bipartite graph between rows and columns, and a positive use as the arc from the row to the column, a negative use as the arc from the column to the row. Then a rectangle is a directed cycle of length four, and a sum of cycles has zero margins.
+
+\emph{Names for the formal rows and columns.} Attach to each formal row an element of $I$ and to each formal column an element of $X$, its \emph{image}, one after the other, always choosing an image for which the total number of uses is as small as possible at this moment. The number of uses is at most $4C_\alpha n^{2-2\alpha/3}(\log n)^2=O_\alpha(L|X|)$. So each element of $I$ and of $X$ is used at most $C_\alpha L$ times, counting the uses of the rows and columns of which it is the image. Rows of $I$ and columns of $X$ are their own images. We cannot simply replace the formal rows and columns by their images, because different places would coincide.
+
+\emph{Private paths.} For each place $f$ used by $\Lis$ which is not in $I\times X$, let $i$ and $x$ be the images of its row and of its column. Choose a column $y_f\ne x$ and a row $k_f\ne i$, and replace the arc $i\to x$ by the path
+\[
+ i\to y_f\to k_f\to x,
+\]
+and the arc $x\to i$ by the inverse path. We choose the $y_f$, $k_f$ one after the other such that the three places $(i,y_f)$, $(k_f,y_f)$, $(k_f,x)$ are outside $\Gamma\cup\Phi$ and different from all the places chosen before for other $f$. We also require that no row and no column is chosen as $k_f$ or $y_f$ more than $C'L$ times. Since there are $O_\alpha(L|X|)$ choices to make, this excludes at most a quarter of the rows and of the columns, if $C'$ is large. The other conditions exclude at most $2n^{1-\alpha}+(C_\alpha+2C')L$ columns and at most twice as many rows, that is $o(|X|)$. So a choice is always possible.
+
+Now each rectangle of $\Lis$ becomes a closed directed walk with at most $12$ arcs, in which no place occurs twice. Cut it at the rows and columns which it visits several times. We obtain directed cycles without repetitions, of length between $4$ and $12$. In a clean sublist of $\Lis$, replace each rectangle by the sum of the corresponding cycles. The places of a private path are used as often, and with the same signs, as the place $f$ which it replaces, up to a common sign. So each place is still used at most once with each sign, and the sum does not change on $I\times X$.
+
+\emph{Back to rectangles.} Let
+\[
+ i_1\to x_1\to i_2\to x_2\to\dots\to i_l\to x_l\to i_1
+\]
+be one of these cycles, $2\le l\le6$. Choose a row $j$ which is not in the cycle, and replace the cycle by the rectangles
+\[
+ \rect{(i_h,x_h)}{(j,x_{h-1})}\qquad(h=1,\dots,l,\ x_0=x_l).
+\]
+Their sum is the cycle: the place $(i_h,x_h)$ is used positively, $(i_h,x_{h-1})$ negatively, and each place $(j,x_h)$ once with each sign. We choose the rows $j$ for all cycles of the whole list, one after the other, such that the places $(j,x_h)$ are not in $\Gamma\cup\Phi$ and are not used by any other cycle, private path or row $j'$ chosen before, and such that no row is chosen more than $C'L$ times. This is possible for the same reason, since each column is contained in $O_\alpha(L)$ cycles. The final list consists of the rectangles of all cycles.
+
+\emph{Verification.} To generate a matrix carried by $\Gamma$, take the clean sublist of $\Lis$, and for each of its rectangles all the rectangles which come from its cycles. This is a clean sublist with the same sum. The places of $\Gamma$ are used as by $\Lis$. Each place belongs to a bounded number of cycles, and a row chosen as $j$ for a cycle is private on the columns of this cycle. So two rectangles which come from different cycles and use the same place $(i,x)$ of these cycles have different other rows $j$; and in one cycle a place is used only once. A place $(j,x_h)$ is used only for one cycle, once positively, with the other row $i_{h+1}$, and once negatively, with the other row $i_h$. This proves (c), and (d) follows from the choices.
+\end{proof}

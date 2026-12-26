@@ -1,0 +1,69 @@
+\section{Proof of Theorem~\ref{thm:completion}}\label{sec:proof}
+
+We prove the lower bound in the setting of Section~\ref{ss:setting}. Choose the random sets $E_0,C_i,R_i,T_i$ such that the conclusion of Theorem~\ref{thm:closing} holds, together with \eqref{eq:sizes}, and that for all $i\in I$, $X\in\{A,B\}$ and all names $v$ the numbers
+\begin{equation}\label{eq:sizes2}
+ \begin{gathered}
+ |R_i\cap X|-|T_i\cap X|,\qquad|C_i|,\qquad d_{E_0}(v),\\
+ \textstyle\sum_i(\ind_{\{v\in R_i\}}-\ind_{\{v\in T_i\}})\ \text{ if }v\in A\cup B,\qquad|\{i:v\in C_i\}|\ \text{ if }v\in C
+ \end{gathered}
+\end{equation}
+differ from $pn$ by at most $\sqrt n\log n$. By Hoeffding's inequality, applied to $R_i$ and $T_i$ separately, this has probability $1-o(1)$; recall that $r-t=p$. Let $P_i$ be the sets of Proposition~\ref{prop:install}. All these sets are now fixed.
+
+\subsection{The available resources}
+We delete from $\hyp_0$ the following resources, and all assignments which contain them:
+\begin{itemize}
+\item the cells which are not in $E$, or are in $E_0$ or in some $P_i$;
+\item the pairs $(i,v)$ such that $v\in U_i$, or $v\in R_i\cup C_i$, or $v$ is a name in a cell of $P_i$.
+\end{itemize}
+Let $\hyp$ be the remaining hypergraph. We verify the assumptions of Lemma~\ref{lem:weights} with $\vartheta=\theta$. By \eqref{eq:sizes}, \eqref{eq:sizes2} and Proposition~\ref{prop:install}(b), a remaining cell loses at most $3K+C(t+p+\sqrt q)n$ indices through its three names, hence at most $\theta n$ if $C_0$ is large in \eqref{eq:parameters}. In the same way a remaining pair $(i,v)$ loses at most $\theta n$ cells: those which are deleted and contain $v$, and those which contain one of the names deleted for $i$. So all remaining degrees are at least $(1-\theta)n$.
+
+For \eqref{eq:defects} we count the resources which remain. Let $i\in I$ and $X\in\{A,B\}$. By Proposition~\ref{prop:install}(a) the cells of $P_i$ cover $|P_i|-|T_i\cap X|$ vertices in $X$, and none of $R_i$. So the number of remaining pairs $(i,x)$ with $x\in X$ is
+\[
+ |V_i\cap X|-|R_i\cap X|-|P_i|+|T_i\cap X|=|V_i\cap X|-|P_i|-pn+O(\sqrt n\log n).
+\]
+For the colours it is $|V_i\cap C|-|C_i|-|P_i|$, which is the same up to $O(\sqrt n\log n)$ by \eqref{eq:margins}. Now let $v$ be a name and $d=\sum_id_{P_i}(v)$. The number of remaining cells containing $v$ is $d_E(v)-d_{E_0}(v)-d=d_E(v)-pn-d+O(\sqrt n\log n)$. The number of remaining pairs $(i,v)$ is, for a vertex $v$,
+\[
+ |\{i:v\in V_i\}|-\sum_i\ind_{\{v\in R_i\}}-\Bigl(d-\sum_i\ind_{\{v\in T_i\}}\Bigr)=d_E(v)-pn-d+O(\sqrt n\log n),
+\]
+and the same for a colour. So \eqref{eq:defects} holds with $\xi=n^{-1/3}$, and Lemma~\ref{lem:weights} gives weights $w=(1+O(\theta))/n$ on the edges of $\hyp$ whose margins differ from $1$ by at most $11n^{-1/3}\le n^{-1/4}$ on all remaining resources.
+
+\subsection{The outcomes of the greedy procedure}
+Apply Proposition~\ref{prop:greedy} to $\hyp$. The number of its vertices is $4n^2(1-O(\theta))$. As sets $S$ we take, among the remaining resources, for each index $i$ the pairs $(i,v)$ with $v\in A\cup B$, with $m=2n$, and those with $v\in C$, with $m=n$; for each name $v$ the pairs $(i,v)$, and the cells containing $v$, with $m=n$. We obtain at least
+\begin{equation}\label{eq:outcomes}
+ \exp\bigl(n^2(\log n-3-O(\theta\log n))\bigr)
+\end{equation}
+matchings $M$ of $\hyp$, with $n^2(1-O(\theta))$ edges, which leave uncovered at most $\beta n$ of the resources in each of these sets.
+
+\subsection{Completing an outcome}
+Let $M$ be one of these matchings. Let $N_i$ be the union of $P_i$ and of the cells $e$ with $(i,e)\in M$. The sets $N_i$ are disjoint and rainbow, their names are in $V_i$, and a vertex has the degree $0$ in $N_i$ if it is in $R_i$, $2$ if it is in $T_i$, and $0$ or $1$ otherwise. Put
+\[
+ \widehat E=E\setminus\bigcup_iN_i,\qquad\widehat V_i=\{v\in V_i\cap(A\cup B):d_{N_i}(v)=0\},\qquad\widehat C_i=(V_i\cap C)\setminus C(N_i).
+\]
+Then $E_0\subset\widehat E$, $R_i\subset\widehat V_i$ and $C_i\subset\widehat C_i$. The elements of $\widehat V_i\setminus R_i$ and of $\widehat C_i\setminus C_i$ correspond to resources $(i,v)$ which are not covered by $M$; so \eqref{eq:excess} holds. By definition
+\[
+ d_{N_i}(v)=1-\ind_{\{v\in\widehat V_i\}}+\ind_{\{v\in T_i\}}\quad(v\in V_i\cap(A\cup B)),\qquad d_{N_i}(z)=1-\ind_{\{z\in\widehat C_i\}}\quad(z\in V_i\cap C).
+\]
+Summing over $i$, and using that $d_E(v)=|\{i:v\in V_i\}|$, we obtain \eqref{eq:exact}. So Theorem~\ref{thm:closing} gives a partition of $\widehat E$ into matchings $F_i$.
+
+Consider the sets $N_i\cup F_i$. They form a partition of $E$. In the class $i$ each colour of $V_i$ occurs exactly once, and no other one; so $|N_i\cup F_i|=|V_i\cap C|$. A vertex $v\in V_i$ has the degree $1+D_{iv}$, where
+\[
+ D_{iv}=\ind_{\{v\in T_i\}}-\ind_{\{v\in\widehat V_i\setminus V(F_i)\}},\qquad\widehat V_i\setminus V(F_i)\subset R_i ,
+\]
+and a vertex $v\in U_i$ has the degree $0$; put $D_{iv}=0$ in this case. We show that $D$ is a table of defects carried by $\Gamma$. The support and the signs are right. For $X\in\{A,B\}$ each cell contains one vertex of $X$, so
+\[
+ \sum_{v\in V_i\cap X}(1+D_{iv})=|N_i\cup F_i|=|V_i\cap C|=|V_i\cap X| ,
+\]
+and the row sums of $D$ on each side are $0$. The column sums are $0$ since $\sum_{i:v\in V_i}(1+D_{iv})=d_E(v)=|\{i:v\in V_i\}|$. Finally we sum \eqref{eq:label} over the cells of the class $i$:
+\[
+ \sum_{v\in V_i\cap(A\cup B)}(1+D_{iv})\pi(v)=\sum_{z\in V_i\cap C}\pi(z).
+\]
+By \eqref{eq:balance}, $\sum_{v\in V_i}\sgn(v)\pi(v)=\sigma-\sigma=0$. So $\sum_vD_{iv}\pi(v)=0$. \emph{This is the only place where the balance condition is used.}
+
+By Proposition~\ref{prop:install}(c) the cells of $\bigcup_iP_i$ can be redistributed into sets $P'_i$ with the same colours, such that the degree of $v$ in the class $i$ changes by $-D_{iv}$. After this modification each vertex of $V_i$ has the degree $1$ in the class $i$, and each colour of $V_i$ still occurs exactly once. So we have a partition of $E$ into partial transversals which cover exactly the sets $V_i$, as desired.
+
+\subsection{The number of families}
+We regard the resulting family as the set of the $|E|$ assignments $(i,e)$ such that $e$ belongs to the class $i$. The assignments of $M$ have not been changed, so $M$ is a subset of this set with at least $|E|-C\theta n^2$ elements. Hence a given family is obtained from at most
+\[
+ \sum_{l\le C\theta n^2}\binom{n^2}l\le\exp(C\theta n^2\log n)
+\]
+of the matchings $M$. With \eqref{eq:outcomes} the number of families is at least $\exp(n^2(\log n-3-C\theta\log n))$. As $\theta=C_0n^{-a/26}$, this proves the lower bound in Theorem~\ref{thm:completion}, with $c=a/27$. For abelian groups the proof is complete, and for general groups it remains to prove Lemma~\ref{lem:paths}.\qed

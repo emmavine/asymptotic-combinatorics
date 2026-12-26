@@ -1,0 +1,160 @@
+\section{Small excesses}\label{sec:small}
+
+\begin{proposition}\label{prop:small}
+There is an absolute constant $M_0$ such that, for $n$ large, every Latin square of order $n$ has a set of at most $M_0$ symbols which realises each of the excesses $6,8,9,10,11,12,13$.
+\end{proposition}
+
+This section proves the proposition, and Theorem~\ref{thm:sharp}. We fix the square $J$. Except in the proof of Theorem~\ref{thm:sharp}, where only Lemma~\ref{lem:ham}(a) is used, we suppose that $n$ is large.
+
+\subsection{Hamiltonian pairs}
+For two different symbols $a,t$ the permutation $T^{-1}A$ of the rows has no fixed point. The pair $\{a,t\}$ is \emph{Hamiltonian} if $T^{-1}A$ is a cycle of length $n$; this does not depend on the order of the two symbols, and means that $G_{\{a,t\}}$ is a Hamilton cycle.
+
+\begin{lemma}\label{lem:ham}
+\begin{enumerate}
+\item[(a)] There is a factor which contains exactly the two symbols $a,t$ if and only if the pair $\{a,t\}$ is not Hamiltonian. More precisely, if $F$ is a factor which contains only $a$ and $t$, then the set of the rows in which it contains $t$ is a union of cycles of $T^{-1}A$.
+\item[(b)] A pair which is not Hamiltonian realises $2$.
+\item[(c)] Three symbols which are pairwise Hamiltonian realise $6$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $F=T$ on $I$ and $F=A$ outside $I$. This is a bijection if and only if $T(I)=A(I)$, that is, if $I$ is invariant under $T^{-1}A$.
+
+(b) Choose $I$ in (a) neither empty nor the set of all rows. The two factors contain two symbols each.
+
+(c) The $3$-regular graph of the three symbols has at least $(3/\e)^n>3$ perfect matchings, so there is a factor which is not one of the three symbols. By (a) it contains three symbols. Extend it to a factorization. The two other factors contain more than one symbol, because all three symbols have lost a cell, and not exactly two, by (a). So the excess is $3\cdot2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+In the addition table of $\Z/n$ we have $Ax=a-x$, so $T^{-1}A$ is the map $x\mapsto x+t-a$. If $n$ is a prime number, all pairs of symbols are Hamiltonian. Consider a factorization of all cells. Remove the factors which contain only one symbol, and these symbols. There remain $k$ factors, which divide the cells of $k$ symbols. If $k=0$, the excess is $0$. Otherwise each of these factors contains at least three symbols, by Lemma~\ref{lem:ham}. So $k\ge3$ and the excess is at least $2k$. For $k=3$ it is $6$, and for $k\ge4$ at least $8$. Use \eqref{eq:r}.
+\end{proof}
+
+\subsection{The basic constructions}\label{ss:basic}
+Let $\{t,a\}$ be a Hamiltonian pair and $x$ a row. Put
+\begin{equation}\label{eq:setting}
+ P=T^{-1}A,\quad y=Px,\quad z=P^2x,\quad b=J(z,Tx),\quad c=J(x,Tz).
+\end{equation}
+The rows $x,y,z$ are different, and the cells $(x,Ty)$ and $(y,Tz)$ contain $a$. The symbols $b$ and $c$ are different from $t$ and $a$: for instance $b=a$ would give $P^3x=x$. We write $(x\,y\,z)$ for the cyclic permutation $x\mapsto y\mapsto z\mapsto x$ of the rows, and products of maps are compositions. Let
+\[
+ N_1=T(x\,y\,z).
+\]
+This factor contains $a$ in the rows $x$ and $y$, $b$ in the row $z$, and $t$ in the other rows.
+
+If $\{t,c\}$ is a Hamiltonian pair, then $b\ne c$; otherwise $T^{-1}C$ would exchange $x$ and $z$.
+
+\begin{lemma}\label{lem:direct}
+Every factorization of $G_{\{t,a,b\}}$ which contains $N_1$ has an excess $e_1\in\{4,5,6\}$. If $\{t,c\}$ is Hamiltonian and $e_1<6$, then the pair $\{a,b\}$ is not Hamiltonian.
+\end{lemma}
+\begin{proof}
+$N_1$ contains the three symbols, so each of the two other factors contains at least two of them. This gives the first statement. If $e_1<6$, one of these factors, $F$, contains exactly two symbols. They are not $t,a$. Suppose that they are $t,b$. The cells of $t$ which are not in $N_1$ are in the rows $x,y,z$, and in the row $z$ the cell of $b$ is in $N_1$. So the rows in which $F$ contains $t$ form a subset of $\{x,y,z\}$ which contains $z$ and, by Lemma~\ref{lem:ham}(a), is a union of cycles of $T^{-1}B$. This permutation maps $z$ to $x$. So it maps $x$ to $y$ or to $z$. In the first case $Bx=Ty=Ax$, which is impossible. In the second case $Bx=Tz$, and $b=c$, which is also impossible. So $F$ contains exactly $a$ and $b$.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+Suppose that $\{t,c\}$ is Hamiltonian, and let $N_0=T(x\,z)$. This factor contains $c$ in the row $x$, $b$ in the row $z$, and $t$ in the other rows. Every factorization of $G_{\{t,b,c\}}$ which contains $N_0$ has an excess $e_0\in\{5,6\}$, and $e_0=6$ if the three symbols are pairwise Hamiltonian. In such a factorization, exchange the cells of $N_0$ and of $A$ in the rows $x,y$. Then $N_0$ becomes $N_1$, and $A$ becomes $M=A(x\,y)$, which contains $c$ in the row $x$, $t$ in the row $y$ and $a$ in the other rows. The excess increases by $2$. If moreover $f\notin\{t,a,b,c\}$ and $\{a,f\}$ is Hamiltonian, then an exchange between $M$ and $F$ increases the excess by $2$ again.
+\end{lemma}
+\begin{proof}
+As $b\ne c$, $N_0$ contains three symbols, and the two other factors at least two each. One of them contains $t$ in one of the rows $x,z$. If it contains only one further symbol $s\in\{b,c\}$, then the set of its rows with the symbol $t$ is a union of cycles of the permutation belonging to $t$ and $s$, and it is contained in $\{x,z\}$. So this permutation exchanges $x$ and $z$, that is $J(x,Tz)=J(z,Tx)=s$, against $b\ne c$. So this factor contains three symbols and $e_0\ge5$. If the symbols are pairwise Hamiltonian, no factor contains exactly two symbols, and $e_0=6$.
+
+The columns of $N_0$ in the rows $x,y$ are $Tz,Ty$, and those of $A$ are $Ty,Tz$. After the exchange we have $N_1$ and $M$. The symbols of $N_0$ in the rows $x,y$ are $c$ and $t$, and outside they are $b$ and $t$. So Lemma~\ref{lem:exchange} gives an increase of $2$.
+
+For the last statement, $M^{-1}F=(x\,y)A^{-1}F$, and $A^{-1}F$ is a cycle of length $n$. So $M^{-1}F$ consists of two cycles, one through $x$ and one through $y$. The first one contains another row, since otherwise $Fx=Mx=Tz$ and $f=c$; the second one contains another row, since otherwise $Fy=My=Ty$ and $f=t$. Exchange on the rows of the first cycle. The only symbol of $M$ which occurs in both cycles is $a$.
+\end{proof}
+
+Let $d\notin\{t,a,b\}$ be a symbol such that $\{t,d\}$ is Hamiltonian. We say that $d$ is \emph{favourable} for $(t,a,x)$ if the cycle $T^{-1}D$, started at $x$, meets $y$ before $z$. Then $d\ne c$, because $T^{-1}C$ maps $x$ directly to $z$.
+
+\begin{lemma}\label{lem:favourable}
+If $d$ is favourable for $(t,a,x)$, then we can exchange $N_1$ and $D$ in such a way that the excess increases by $3$. For another choice of the rows it increases by $2$ instead.
+\end{lemma}
+\begin{proof}
+Let $Q=T^{-1}D$. Then $N_1^{-1}D=(x\,y\,z)^{-1}Q$. Starting from $x$, this permutation follows $Q$ up to the row before $y$, and then returns to $x$, because $(x\,y\,z)^{-1}$ maps $y$ to $x$ and fixes the rows different from $x,y,z$. In the same way it follows $Q$ from $y$ up to the row before $z$, and from $z$ up to the row before $x$. So it has three cycles, one through each of the rows $x,y,z$. Each cycle contains a further row: otherwise $Qx=y$, $Qy=z$ or $Qz=x$, that is $d=a$, $d=a$ or $d=b$. In the further rows $N_1$ contains $t$. So the symbols of $N_1$ on the three cycles are $\{a,t\}$, $\{a,t\}$ and $\{b,t\}$. Lemma~\ref{lem:exchange} gives an increase of $3$ for the cycle through $x$, and of $2$ for the cycle through $z$.
+\end{proof}
+
+\subsection{Squares in which almost all pairs are Hamiltonian}\label{ss:almost}
+In this subsection $\mu$ is a constant, and $\Hc$ is a set of at least $n-\mu$ symbols of $J$ such that all pairs of symbols of $\Hc$ are Hamiltonian. We suppose that $n$ is large in terms of $\mu$. Then $n$ is odd: if $n$ were even and $t,a,d\in\Hc$, the cycles $T^{-1}A$ and $T^{-1}D$ of length $n$ would be odd permutations, and $A^{-1}D=(T^{-1}A)^{-1}T^{-1}D$ would be even, but it is also a cycle of length $n$. Let $\Hc^c$ be the set of the other symbols.
+
+\begin{lemma}\label{lem:even}
+At most six symbols of $\Hc$ realise $6$, $8$, $10$ and $12$.
+\end{lemma}
+\begin{proof}
+Two disjoint triples realise $12$, by Lemma~\ref{lem:ham}(c). For the other values it is enough to find $t\ne a$ in $\Hc$ and a row $x$ such that $b,c\in\Hc$: then Lemma~\ref{lem:two}, with any further symbol $f\in\Hc$, gives $6$, $8$ and $10$.
+
+Choose $t$, $a$ and $x$ uniformly at random and independently among all symbols and rows, and define $y,z,b,c$ by \eqref{eq:setting}, also if $t=a$. For given $a,x$, the row $y=T^{-1}Ax$ is uniformly random, hence so are the column $Tz=Ay$ and the symbol $c$. So $t\notin\Hc$, $a\notin\Hc$, $c\notin\Hc$ and $t=a$ have probabilities $O(1/n)$. It remains to show that $b\in\Hc$ with probability at least $\frac12-o(1)$.
+
+For a row $v$ let $L_t(v)=\{T^{-1}Gv:g\in\Hc^c\}$. Let $v=P^2x=z$; for given $t$ and $a$ this is a uniformly random row. We have $b\in\Hc^c$ if and only if $Tx=Gv$ for some $g\in\Hc^c$. So
+\[
+ \beta:=\PP(b\in\Hc^c)=\PP\bigl(P^{-2}v\in L_t(v)\bigr).
+\]
+This probability does not change if we exchange $t$ and $a$. Then $P$ becomes $P^{-1}$, and $L_t(v)$ becomes $L_a(v)=P^{-1}L_t(v)$. So also $\beta=\PP(P^3v\in L_t(v))$. On the other hand, $P^3v$ is a uniformly random row for given $t,a$, so $\beta=\PP(Pv\in L_t(P^3v))$. If both events
+\[
+ P^3v\in L_t(v)\qquad\text{and}\qquad Pv\in L_t(P^3v)
+\]
+occur, then $Pv$ is in the set $\bigcup_{u\in L_t(v)}L_t(u)$, which has at most $\mu^2$ elements and depends only on $t$ and $v$. For given $t$ and $v$ the row $Pv=T^{-1}Av$ is uniformly random. So both events occur with probability at most $\mu^2/n$, and $2\beta\le1+\mu^2/n$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Consider the quadruples $(t,a,d,x)$, where $t,a,d\in\Hc$ are different symbols and $x$ is a row such that $c\in\Hc$ and $d$ is favourable for $(t,a,x)$. Their number is at least $\delta n^{10/3}$, where $\delta>0$ is an absolute constant.
+\end{lemma}
+\begin{proof}
+For each $t\in\Hc$ choose a symbol $d_t\in\Hc\setminus\{t\}$, and let $Q_t=T^{-1}D_t$, a cycle of length $n$. For rows $u,v$ let $\ell_t(u,v)\in\{0,\dots,n-1\}$ be the number of steps from $u$ to $v$ along this cycle. For $a\in\Hc\setminus\{t\}$ and $P=T^{-1}A$ let
+\[
+ w_t(a)=\frac1n\sum_x\ell_t(x,P^2x).
+\]
+
+\emph{A lower bound for the sum of all $w_t(a)$.} Number the rows from $0$ to $n-1$ along the cycle $Q_t$, starting anywhere, and let $\sigma_t(u)$ be the number of $u$. Then $\ell_t(u,v)$ is $\sigma_t(v)-\sigma_t(u)$, plus $n$ if this is negative. So $w_t(a)$ is the number of the rows $x$ with $\sigma_t(P^2x)<\sigma_t(x)$. As $(A^{-1}T)^2=P^{-2}$, we see in the same way that $w_a(t)$ is the number of the rows $x$ with $\sigma_a(P^2x)>\sigma_a(x)$. Since $n$ is odd, $P^2$ is a cycle of length $n$. Cut this cycle between $x$ and $P^2x$ if $x$ is counted in $w_t(a)$ or in $w_a(t)$. We obtain at most $w_t(a)+w_a(t)$ arcs, and along each arc $\sigma_t$ increases and $\sigma_a$ decreases. So for each pair $\{t,a\}$ the rows are divided into at most $w_t(a)+w_a(t)$ classes, on each of which the orders defined by $\sigma_t$ and $\sigma_a$ are opposite.
+
+Now let $t,a,g\in\Hc$ be different. Two different rows are not in the same class for all three pairs, since three orders of two rows are not pairwise opposite. So $n$ is at most the product of the three numbers of classes, and one of them is at least $n^{1/3}$. Sum over all triples in $\Hc$. Each pair is in $|\Hc|-2$ triples, so
+\[
+ \sum_{t\ne a}w_t(a)\ge\frac1{|\Hc|-2}\binom{|\Hc|}3n^{1/3}=\frac{|\Hc|(|\Hc|-1)}6\,n^{1/3}.
+\]
+
+\emph{Favourable rows.} The cycle $Q_t$, started at $x$, meets $y=Px$ before $z=P^2x$ if and only if $\ell_t(x,y)+\ell_t(y,z)=\ell_t(x,z)$; otherwise the left side is $\ell_t(x,z)+n$. So the number of the rows $x$ for which this is true is
+\[
+ \sum_x\Bigl(1+\frac{\ell_t(x,P^2x)-\ell_t(x,Px)-\ell_t(Px,P^2x)}n\Bigr)=n+w_t(a)-\frac2n\sum_x\ell_t(x,Px).
+\]
+For a given row $x$, the rows $T^{-1}Ax$, where $a$ runs over all symbols different from $t$, are all the rows different from $x$, so the sum of the numbers $\ell_t(x,T^{-1}Ax)$ is $\frac{n(n-1)}2$. Summing over $a\in\Hc\setminus\{t\}$, we find that the number of pairs $(a,x)$ with the required order is at least
+\[
+ n(|\Hc|-1)+\sum_aw_t(a)-n(n-1)\ge\sum_aw_t(a)-\mu n .
+\]
+Sum over $t\in\Hc$: for every choice of the symbols $d_t$ there are at least $\frac17n^{7/3}$ triples $(t,a,x)$ with the required order, for $n$ large. Take the mean over independent and uniformly random $d_t\in\Hc\setminus\{t\}$, and multiply by $|\Hc|-1$. So there are at least $\frac18n^{10/3}$ quadruples $(t,a,d,x)$ with $t,a,d\in\Hc$, $a\ne t\ne d$, such that $T^{-1}D$, started at $x$, meets $y$ before $z$. Those with $d=a$ or $d=b$ are at most $2n^3$. Those with $c\notin\Hc$ are at most $\mu n^3$, since for given $a,x$ the symbol $c$ determines $t$, as we have seen in the proof of Lemma~\ref{lem:even}.
+\end{proof}
+
+\begin{lemma}\label{lem:oddH}
+A bounded number of symbols realises $9$, $11$ and $13$.
+\end{lemma}
+\begin{proof}
+\emph{The values $11$ and $13$.} Take a quadruple of Lemma~\ref{lem:count}. The pair $\{t,c\}$ is Hamiltonian. Construct $N_0$ and extend it, with the excess $e_0$ of Lemma~\ref{lem:two}. If $e_0=5$, add $6$ or $8$, realised by symbols of $\Hc\setminus\{t,b,c\}$; Lemma~\ref{lem:even} can be applied to this set. If $e_0=6$, exchange with $A$, then exchange $N_1$ with $D$ with an increase of $3$ (Lemma~\ref{lem:favourable}). This gives $6+2+3=11$. The factor $M$ has not been touched by the last exchange. Choose $f\in\Hc\setminus\{t,a,b,c,d\}$ and exchange $M$ with $F$. This gives $13$.
+
+\emph{The value $9$.} Suppose that no set of at most six symbols realises $9$. For a quadruple of Lemma~\ref{lem:count}, extend $N_1$ to a factorization of $G_{\{t,a,b\}}$. If its excess $e_1$ were $6$, the exchange with $D$ would give $9$. So $e_1<6$, and by Lemma~\ref{lem:direct} the pair $\{a,b\}$ is not Hamiltonian. In particular $b\in\Hc^c$. So there are at most $\mu n^2$ possible triples $(t,x,b)$. For given $(t,x,b)$ and $a$ there are at most $n$ symbols $d$. Hence, for $n$ large, there is a triple $(t,x,b)$ which occurs together with at least four symbols $a$. Fix such a triple and let $\mathcal A$ be the set of these symbols $a$.
+
+The rows $x$ and $z=B^{-1}Tx$ and the symbol $c=J(x,Tz)\in\Hc$ are the same for all $a\in\mathcal A$, and $c\notin\mathcal A$. Let $Q=T^{-1}C$, a cycle of length $n$. Then $Qx=z$. Let $w=Qz$; the rows $x,z,w$ are different. So the data \eqref{eq:setting} for $t$, for $c$ in place of $a$, and for the same row $x$, are the rows $x,z,w$ and a symbol $b'=J(w,Tx)$, and possibly another symbol in place of $c$, which we do not need. We have $b'\ne b$, because $w\ne z$.
+
+At most two symbols $a\in\mathcal A$ satisfy $T^{-1}Ax=w$ or $T^{-1}Aw=x$. Let $a_*\in\mathcal A$ be another one. Then $a_*\ne b'$ by the second condition, $a_*\ne c$, and $a_*$ is favourable for $(t,c,x)$: the cycle $P_*=T^{-1}A_*$ maps $x$ to $P_*x$ and then to $P_*^2x=z$, and $w$ is different from these three rows, so it is met after $z$.
+
+Let $N'_1=T(x\,z\,w)$, extend it to a factorization of $G_{\{t,c,b'\}}$, and let $e'_1\in\{4,5,6\}$ be its excess (Lemma~\ref{lem:direct}). By Lemma~\ref{lem:favourable} an exchange with $A_*$ can increase the excess by $3$ or by $2$. If $e'_1=6$ we obtain $9$. If $e'_1$ is $4$ or $5$ we obtain $7$. In this case choose $a_0\in\mathcal A$ different from $a_*$ and $b'$. The pair $\{a_0,b\}$ is not Hamiltonian and realises $2$, and it is disjoint from $\{t,c,b',a_*\}$, since $b\notin\Hc$ and $b\ne b'$. So we obtain $9$ again, against our assumption.
+\end{proof}
+
+\subsection{A small odd excess in every square}
+
+\begin{lemma}\label{lem:odd}
+For $n$ large, every Latin square of order $n$ has a set of at most four symbols which realises an odd excess which is at most $9$.
+\end{lemma}
+\begin{proof}
+Suppose first that $G_{\{t,a,b\}}$ is not connected for some three symbols. Let $I$ be the set of the rows of one component. Replace the factors $T,A,B$ by $A,B,T$ in the rows of $I$ only. Each new factor contains two symbols, and the excess is $3$. From now on we suppose that $G_{\{t,a,b\}}$ is connected for all triples. This means that $T^{-1}A$ and $T^{-1}B$ generate a transitive group on the rows.
+
+Then the permutations $T^{-1}D$, for all pairs of symbols, do not all consist of cycles of length $2$. Otherwise $T^{-1}A$, $T^{-1}B$ and $A^{-1}B$ would be involutions, so the first two would commute, and the orbits of the group which they generate would have at most four elements.
+
+Among all cycles of length at least $3$ of all these permutations, choose one of least length; let it be a cycle of $T^{-1}D$ on the set $V$ of rows, and let $Q=T^{-1}D$. Let $x,y\in V$ be different and let $a$ be the symbol with $T^{-1}Ax=y$. Put $P=T^{-1}A$.
+
+\emph{Case 1: $a\ne d$ and $Py=x$ for some $x,y$.} The factor $N=T(x\,y)$ contains $a$ in the rows $x,y$ and $t$ in the others. With the remaining cells of $a$ and $t$ the excess is $2$. We have $N^{-1}D=(x\,y)Q$, so the cycle $Q$ on $V$ is divided into two cycles, one through $x$ and one through $y$. Each of them contains another row, since $d\ne a$. Exchange $N$ and $D$ on the rows of the first one. The symbols $a$ and $t$ occur on both sides, so the excess becomes $2+3=5$.
+
+\emph{Case 2: $a\ne d$ and $z=Py\notin V$ for some $x,y$.} Let $N=T(x\,y\,z)$ and $b=J(z,Tx)$. The factor $N$ contains $a$ in the rows $x,y$ and $b$ in the row $z$, and $t$ in the others. We have $b\ne t$, and $b\ne d$, because $Qz=x$ is impossible for $z\notin V$; but $b=a$ is possible. Extend $N$ to a factorization of $G_{\{t,a,b\}}$, whose excess is at most $6$. If it is odd, the proof is complete. Suppose that it is even. The permutation $N^{-1}D=(x\,y\,z)^{-1}Q$ has a cycle through $x$ which contains neither $y$ nor $z$: starting from $x$, it follows $Q$ up to the row before $y$, and returns to $x$. This cycle contains another row, since $d\ne a$. So $N$ contains the symbols $a$ and $t$ on it. Outside, $N$ contains $a$ in the row $y$, and $t$ in some row, for instance $Qz$: this row is not in $V$ and is different from $z$. If $b\ne a$, the symbol $b$ occurs only in the row $z$. So the exchange of $N$ and $D$ on this cycle increases the excess by $3$, and we obtain an odd number which is at most $9$.
+
+\emph{Otherwise}, for all different $x,y\in V$, if $a\ne d$, then $Py\in V\setminus\{x\}$. The same is true for $a=d$, since $|V|\ge3$. Apply this again to the rows $y$ and $Py$, and so on: the cycle of $P$ through $x$ is contained in $V$. Its length is at least $3$, so it is all of $V$ by the choice of $V$. If we fix $x$ and let $y$ vary, we get $|V|-1\ge2$ symbols $a$ for which $T^{-1}A$ maps $V$ to itself. If $V$ were not the set of all rows, two of them together with $t$ would give a graph which is not connected. So $V$ is the set of all rows, all pairs $\{t,a\}$ are Hamiltonian, and $n$ is the least length of a cycle of length at least $3$. So we can repeat the argument with any other symbol in place of $t$, and with $t$ in place of $d$. Either we find a small odd excess, or all pairs of symbols are Hamiltonian.
+
+In the last case take a quadruple of Lemma~\ref{lem:count}, where $\Hc$ is the set of all symbols. By Lemma~\ref{lem:direct} the excess $e_1$ is $6$, and by Lemma~\ref{lem:favourable} the four symbols $t,a,b,d$ realise $9$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:small}]
+Suppose that there are $20$ disjoint pairs of symbols which are not Hamiltonian. The four symbols of Lemma~\ref{lem:odd} meet at most four of them. By Lemma~\ref{lem:ham}(b) the other ones realise all even numbers up to $32$, and with the odd excess of Lemma~\ref{lem:odd} we obtain $9$, $11$ and $13$. These symbols are at most $44$.
+
+Otherwise choose a maximal family of disjoint pairs which are not Hamiltonian. It has at most $19$ members. The set $\Hc$ of the other symbols satisfies the assumptions of Section~\ref{ss:almost} with $\mu=38$. By Lemmas~\ref{lem:even} and~\ref{lem:oddH} all the required values are realised by sets of bounded size. Take their union.
+\end{proof}

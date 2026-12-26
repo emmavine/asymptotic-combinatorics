@@ -1,0 +1,35 @@
+\section{Exact values and remarks}\label{sec:remarks}
+
+\subsection{Small groups}
+Table~\ref{tab:values} contains the exact values of $\dec(G)$ for the groups of order between $3$ and $9$ with $\sigma=0$. They were computed by counting the exact covers of the cells by transversals; for $n\le5$ a second program, which fills the table row by row, gave the same numbers. The other groups of these orders are $\Z_4$, $\Z_6$, $S_3$ and $\Z_8$, for which there is no transversal. These orders are much too small to be compared with Theorem~\ref{thm:count}. They show that $\dec(G)$ depends on the group, and not only on $n$. \programsplace
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l r r@{\qquad\qquad}l r r}
+\toprule
+$G$ & transversals & $\dec(G)$ & $G$ & transversals & $\dec(G)$\\
+\midrule
+$\Z_3$ & $3$ & $1$ & $\Z_2^3$ & $384$ & $70\,272$\\
+$\Z_2^2$ & $8$ & $2$ & $D_8$ & $384$ & $33\,408$\\
+$\Z_5$ & $15$ & $3$ & $Q_8$ & $384$ & $32\,256$\\
+$\Z_7$ & $133$ & $635$ & $\Z_9$ & $2025$ & $2\,049\,219$\\
+$\Z_4\times\Z_2$ & $384$ & $23\,040$ & $\Z_3^2$ & $2241$ & $12\,445\,836$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The number of transversals and the number of partitions into transversals. $D_8$ and $Q_8$ are the dihedral group and the quaternion group of order $8$.}\label{tab:values}
+\end{table}
+
+\subsection{A test of the paths}
+We also tested the construction of Section~\ref{sec:groups} on the example mentioned after Lemma~\ref{lem:simple}, for $G=\Z_{n/8}\times D_8$ and $k=2$. With $m=4$, the paths of the form \eqref{eq:word} had no defect in $28\,\%$, $80\,\%$ and $90\,\%$ of $500$ trials for $n=360$, $1800$ and $3608$, whereas the other order of the colours always had a defect. This is not used in the proofs.
+
+\subsection{More general Latin squares}
+The group structure has been used only in two ways: there are labels with \eqref{eq:label} such that every label occurs equally often in each of the three kinds of names, and the chain \eqref{eq:walk} mixes on each of the sets $\Omega_h$ (Lemma~\ref{lem:gap}). For a Latin square with labels in an abelian group $H$ having the first property, and for which the operator of the chain has norm at most $1-\eps$ on the functions with mean $0$ on every $\Omega_h$, the proof of Theorem~\ref{thm:completion} remains valid, with $n_0$ depending also on $\eps$; one takes $N\ge(6/\eps)\log n$ in Section~\ref{sec:groups}.
+
+\subsection{Other systems of triples}
+In the companion paper \cite{V} the method is extended to systems of triples with a single kind of points, for instance to the lines of the projective spaces over the field with two elements and of the affine spaces over the field with three elements. There the last cells are assigned by a simpler argument than in Section~\ref{sec:closing}, and the sizes of the classes are corrected afterwards by moving whole triples from one class to another.
+
+\subsection{Questions}
+It would be interesting to have a more precise estimate of $\dec(G)$. For the number of transversals there is a factor $|H|$, because the balance condition holds with probability about $1/|H|$ for a random choice of cells, but always for a transversal \cite{EMM}. For the same reason we expect that $\dec(G)$ contains a factor $|H|^{n-1}$. This would be a factor $\exp(O(n\log n))$, which is much too small to be seen in Theorem~\ref{thm:count}.
+
+It would also be interesting to have a proof for all orders, or at least for $n$ in a reasonable range. For $\sigma\ne0$ and non-abelian $G$ the equality $\chi(G)=n+2$ remains open for the groups below our threshold, apart from the known cases \cite{GHM,SA}.

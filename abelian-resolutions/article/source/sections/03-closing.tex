@@ -1,0 +1,40 @@
+\section{Assigning the last edges}\label{sec:closing}
+
+Make the following random choices, all independent. Each edge of $E$ belongs to $E_0$ with probability $p$; then one of its points, uniformly chosen, is its \emph{designated} point. For each admissible pair $(i,v)$, the point $v$ belongs to $R_i$ with probability $r$, to $T_i$ with probability $t$, and to none of them otherwise. Each element of $R_i$ is put into $R_i^1$ or into $R_i^2$ with probability $\frac12$ each.
+
+\begin{lemma}\label{lem:typical}
+With high probability the following statements hold.
+\begin{enumerate}
+\item[(a)] For each admissible pair $(i,v)$, at least $cpr^{k-1}N$ edges $e\in E_0$ have the designated point $v$ and satisfy $e\setminus\{v\}\subset R_i^1$.
+\item[(b)] For each $e\in E$, at least $cr^kN$ indices $i$ satisfy $e\subset R_i^2$.
+\item[(c)] For all points $v$, all $i\in I$ and all $a\le\rho$,
+\begin{gather*}
+ d_{E_0}(v),\ \sum_{i\in I}\bigl(\ind_{\{v\in R_i\}}-\ind_{\{v\in T_i\}}\bigr)=pD+O(\sqrt N\log N),\\
+ |R_i\cap V_a|-|T_i\cap V_a|=p|V_a|+O(\sqrt N\log N),\\
+ |R_i\cup T_i|,\ |\{i:v\in R_i\cup T_i\}|\le3tN .
+\end{gather*}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) At least $d_E(v)-K\ge cN$ edges containing $v$ are subsets of $V^i$, and they are disjoint outside $v$. So the number in question is a sum of independent indicators with mean at least $cN\cdot\frac pk(\frac r2)^{k-1}$. (b) For at least $D-kK$ indices all points of $e$ are admissible; the mean is at least $\frac D2(\frac r2)^k$. In both cases the mean is a power of $N$, and Chernoff's inequality is sufficient for a union over all choices. (c) follows from Hoeffding's inequality, applied to the sums over $R$ and over $T$ separately, since $r-t=p$; the terms $O(K)$ are absorbed.
+\end{proof}
+
+\begin{proposition}\label{prop:closing}
+Suppose that (a), (b) and (c) hold. Then for \emph{all} sets $\widehat E$ and $\widehat V^i$ $(i\in I)$ with $E_0\subset\widehat E\subset E$ and $R_i\subset\widehat V^i\subset V^i$ such that
+\begin{gather}
+ |\widehat V^i\setminus R_i|\le\beta N\quad(i\in I),\qquad|\{i:v\in\widehat V^i\setminus R_i\}|\le\beta N\quad(v\in V),\label{eq:excess}\\
+ d_{\widehat E}(v)=\sum_{i\in I}\bigl(\ind_{\{v\in\widehat V^i\}}-\ind_{\{v\in T_i\}}\bigr)\quad(v\in V),\label{eq:exact}
+\end{gather}
+there is a partition of $\widehat E$ into matchings $F_i$ $(i\in I)$ with $\widehat V^i\setminus R_i\subset V(F_i)\subset\widehat V^i$.
+\end{proposition}
+\begin{proof}
+By (c), \eqref{eq:excess} and \eqref{eq:exact} we have $d_{\widehat E}(v)\le2pN$ for all $v$.
+
+\emph{First step.} For each $i$ and each $v\in\widehat V^i\setminus R_i$, one after the other, we assign to $i$ an edge as in (a) which has not been used before, and whose points different from $v$ have not been used before in the class $i$. An edge is used only for its designated point, so by \eqref{eq:excess} at most $\beta N$ of the edges with the designated point $v$ have been used. At most $(k-1)\beta N$ points of $R_i^1$ have been used in the class $i$, and each of them is in at most one edge with $v$. As $\beta=t^{8k}$ is much smaller than $pr^{k-1}$, there is always a choice.
+
+\emph{Second step.} We assign the other edges $e$ of $\widehat E$, one after the other, to an index $i$ with $e\subset R_i^2$ such that no edge which meets $e$ has been assigned to $i$ before in this step. At most $k\cdot2pN$ indices are excluded. As $p=t^{k+1}$ is much smaller than $r^k$, there is always a choice by (b).
+
+In the class $i$ the first step uses points of $(\widehat V^i\setminus R_i)\cup R_i^1$, and the second one points of $R_i^2$. So the edges assigned to $i$ form a matching, with the required properties.
+\end{proof}
+
+It is essential that the random sets are good for all $\widehat E$ and $\widehat V^i$ simultaneously, because these sets will be what the greedy procedure leaves over. Note that nothing is said about the number of edges in $F_i$.

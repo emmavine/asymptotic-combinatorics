@@ -1,0 +1,59 @@
+\section{Corrections which respect the labels}\label{sec:labels}
+
+Now the columns are the vertices, that is, the elements of $A\cup B$, and the rows are the indices $i\in I$. Let $\Gamma\subset I\times(A\cup B)$ be a set of places with given signs. A \emph{table of defects} carried by $\Gamma$ is a matrix $D\in\{-1,0,1\}^{I\times(A\cup B)}$ which vanishes outside $\Gamma$, whose non-zero entries have the given signs, and such that
+\begin{equation}\label{eq:defect}
+ \sum_iD_{iv}=0\ (v\in A\cup B),\qquad\sum_{v\in A}D_{iv}=\sum_{v\in B}D_{iv}=0\quad\text{and}\quad\sum_{v\in A\cup B}D_{iv}\pi(v)=0\ (i\in I).
+\end{equation}
+The last condition is an equation in $H$. A \emph{balanced operation} between two indices $i\ne j$ is a matrix
+\begin{equation}\label{eq:operation}
+ (\bv_i-\bv_j)\Bigl(\sum_{l=1}^k(\bv_{x_l}-\bv_{y_l})\Bigr)^\T,\qquad\sum_{l=1}^k\bigl(\pi(x_l)-\pi(y_l)\bigr)=0 ,
+\end{equation}
+with $2k$ different vertices $x_1,y_1,\dots,x_k,y_k$, such that $x_l$ and $y_l$ are on the same side for each $l$. The pairs $(x_l,y_l)$ are part of the operation. It uses the places $(i,x_l)$ and $(j,y_l)$ positively, $(i,y_l)$ and $(j,x_l)$ negatively. If $\pi(x)\ne\pi(y)$, the rectangle $\rect{(i,x)}{(j,y)}$ is not a balanced operation; this is the difficulty of this section.
+
+\begin{theorem}\label{thm:labels}
+Let $\Gamma$ and a set $\Phi\subset I\times(A\cup B)$ disjoint from $\Gamma$ have at most $n^{1-0.99a}$ elements in each row and each column. For $n$ large there is a list of balanced operations, with $k\le C\log n$ in \eqref{eq:operation}, with the following properties.
+\begin{enumerate}
+\item[(a)] It generates all tables of defects carried by $\Gamma$.
+\item[(b)] It uses the places of $\Gamma$ only with the given sign, and does not use the places of $\Phi$.
+\item[(c)] Each place is used by $O(1)$ operations of the list. For each place $(i,x)$ and each index $j$ at most one operation between $i$ and $j$ uses $(i,x)$ positively.
+\item[(d)] Each row and each column contains at most $n^{1-a/13}$ used places.
+\end{enumerate}
+\end{theorem}
+
+The list depends on $\Gamma$, its signs, $\Phi$ and the labels, but not on $D$. If $H$ is trivial, the theorem is Proposition~\ref{prop:rect}, applied to the two sides. The idea of the proof is as follows. We apply Proposition~\ref{prop:rect} without regard to the labels, and compensate the wrong label $\pi(x)-\pi(y)$ of each rectangle by differences of labels from a small alphabet, namely the ``digits'' of $\pi(y)-\pi(x)$. In each row the digits which have been used have the total label $0$, but they need not cancel. We make them cancel with operations which exchange a digit for others, like the carries in an addition. Finally the same digits have been realised by different pairs of vertices, and this is corrected with Proposition~\ref{prop:rect} again.
+
+\begin{proof}
+Let $H$ be non-trivial.
+
+\emph{The alphabet.} Write $H$ as a direct sum of cyclic groups. For a summand of order $m\ge2$ with generator $h$, let $l=\lfloor\log_2(m-1)\rfloor$, and introduce $l+1$ symbols, called \emph{digits}, with the values $h,2h,4h,\dots,2^lh$. Let $\Digits$ be the set of the digits of all summands. As $l+1\le2\log_2m$, there are at most $2\log_2n$ digits. All their values are different from $0$, and every element of $H$ is the sum of the values of a subset of $\Digits$. For $v\in\Z^\Digits$ let $\ev(v)\in H$ be the sum of the values with the multiplicities $v$.
+
+\emph{The relations.} We need a basis of the group $\{v:\ev(v)=0\}$ with small coefficients. It is sufficient to consider one summand, with digits numbered $0,\dots,l$; then $\ev(v)=0$ if and only if $m$ divides $\sum_\nu2^\nu v_\nu$. Consider the relations
+\[
+ \gamma_\nu=2\bv_\nu-\bv_{\nu+1}\quad(0\le\nu<l),\qquad\gamma_*\quad\text{with}\quad\sum_\nu2^\nu(\gamma_*)_\nu=m ,
+\]
+where $\gamma_*=2\bv_l$ if $m=2^{l+1}$, and otherwise $\gamma_*$ is given by the binary digits of $m<2^{l+1}$. Let $\ev(v)=0$ and $\norm v=\max|v_\nu|$. The coefficient of $\gamma_*$ must be $c_*=\frac1m\sum_\nu2^\nu v_\nu$, and $|c_*|\le2\norm v$ because $\sum_\nu2^\nu<2m$. Then $v'=v-c_*\gamma_*$ satisfies $\sum_\nu2^\nu v'_\nu=0$ and $\norm{v'}\le5\norm v$, and $v'=\sum_\nu c_\nu\gamma_\nu$ if and only if $v'_0=2c_0$, $v'_\nu=2c_\nu-c_{\nu-1}$ for $0<\nu<l$, and $v'_l=-c_{l-1}$. These equations determine $c_0,c_1,\dots$ successively; the numbers obtained are integers and satisfy the last equation because $\sum_\nu2^\nu v'_\nu=0$, and $|c_\nu|\le\frac12(5\norm v+|c_{\nu-1}|)\le5\norm v$. So \emph{every $v$ with $\ev(v)=0$ is in exactly one way an integer combination of the relations, and the coefficients are at most $5\norm v$}. By uniqueness they are additive functions of $v$. Let $\Rel$ be the set of the relations of all summands; $|\Rel|=|\Digits|$. The sum of the absolute values of the entries of a relation is at most $C\log n$.
+
+\emph{Main operations.} Apply Proposition~\ref{prop:rect} with $\alpha=0.99a$ to the two tables $I\times A$ and $I\times B$, and to the parts of $\Gamma$ and $\Phi$ in them. Let $\Lis_0$ be the union of the two lists, let $\Gamma_0\supset\Gamma$ be the union of $\Gamma$ and of the set of all places which are used, and let $L_0=C n^{1-0.33a}(\log n)^2$; then $\Gamma_0$ has at most $L_0$ elements in each row and column, and each index occurs in at most $L_0$ rectangles, if $C$ is large. We add to each rectangle $\rect{(i,x)}{(j,y)}$ of $\Lis_0$ a formal term
+\[
+ (\bv_i-\bv_j)v^\T,\qquad v\in\{0,1\}^\Digits,\quad\ev(v)=\pi(y)-\pi(x).
+\]
+Here the digits are formal columns. Let $D$ be a table of defects carried by $\Gamma$. Its restrictions to $A$ and $B$ have zero margins, so $D$ is the sum of a clean sublist of $\Lis_0$. Let $w_i\in\Z^\Digits$ be the sum of the terms added in the row $i$ to the rectangles of this sublist. Then
+\[
+ \norm{w_i}\le L_0,\qquad\sum_iw_i=0,\qquad\ev(w_i)=0 .
+\]
+For the last equation note that the rectangles add up to $D$, so $\ev(w_i)=-\sum_vD_{iv}\pi(v)=0$ by \eqref{eq:defect}.
+
+\emph{Carries.} Write $-w_i=\sum_{\gamma\in\Rel}c_{i,\gamma}\gamma$. Then $|c_{i,\gamma}|\le5L_0$, and $\sum_ic_{i,\gamma}=0$ for each $\gamma$. For each $\gamma$ we prepare a list of formal operations $(\bv_i-\bv_j)\gamma^\T$ from which all such families $(c_{i,\gamma})_i$ can be realised. Take the graph of Lemma~\ref{lem:halving} for a set $J$ with $n\lceil5L_0\rceil$ elements, attach $\lceil5L_0\rceil$ elements of $J$ to each index $i$, and distribute the formal vertices over the indices as evenly as possible. For each arc between vertices which belong to different indices $i,j$, put $(\bv_i-\bv_j)\gamma^\T$ into the list. If $(c_{i,\gamma})_i$ is given, let $f\in\{-1,0,1\}^J$ have, for each $i$, exactly $|c_{i,\gamma}|$ non-zero values on the elements attached to $i$, all with the sign of $c_{i,\gamma}$. The arcs of the lemma give operations with the sum $\sum_ic_{i,\gamma}\bv_i\gamma^\T$. For each $\gamma$, each index occurs in $O(L_0\log n)$ operations of this list. After the main operations and the carries, the sum of all terms in the formal columns is $0$, in each row and for each digit.
+
+\emph{Realisation of the digits.} We call each unit of a formal term $\pm\bv_s$, $s\in\Digits$, in a main operation or in a carry an \emph{occurrence} of the digit $s$; so a coefficient $2$ gives two occurrences. An occurrence has two indices $i,j$, and opposite signs in the two rows. Each index has at most $L_1=CL_0(\log n)^3$ occurrences. Let
+\[
+ M=\Bigl\lfloor\frac n{8|\Digits|}\Bigr\rfloor\ge\frac n{17\log_2n}.
+\]
+For each $s\in\Digits$ choose a set $\Pairs_s$ of $M$ ordered pairs $P=(P^+,P^-)$ of elements of $A$ such that $\pi(P^+)-\pi(P^-)$ is the value of $s$, and such that all pairs, for all $s$, are disjoint. This is possible: since each label occurs $b$ times on $A$, there is a permutation of $A$ which adds the value of $s$ to all labels; it has no fixed point, and gives $n$ pairs. Each element of $A$ is in two of them, and at most $n/4$ elements are used in all, so at most $n/2$ of the $n$ pairs are excluded at any moment.
+
+To each occurrence of $s$, with indices $i$ and $j$, we attach a pair $P\in\Pairs_s$, and replace $\bv_s$ by $\bv_{P^+}-\bv_{P^-}$. We require that $(i,P^\pm)$ and $(j,P^\pm)$ are not in $\Gamma_0\cup\Phi$, and that $P$ has not been attached to another occurrence with one of the indices $i,j$. These conditions exclude at most $C(L_0+n^{1-0.99a}+L_1)=o(M)$ pairs. Among the others we choose a pair which has been used as rarely as possible; so each pair is attached to at most $CnL_1/M+1\le CL_1\log n$ occurrences. Now the main operations and the carries have become balanced operations \eqref{eq:operation} with $k\le C\log n$: the sum of the labels is $\pi(x)-\pi(y)+\ev(v)=0$ in the first case and $\ev(\gamma)=0$ in the second one, and the vertices are different by construction.
+
+\emph{Equalisation of the pairs.} For a digit $s$ let $Z^s$ be the matrix with the rows $i\in I$ and the columns $P\in\Pairs_s$ whose entry $Z^s_{iP}$ is the sum of the signs in the row $i$ of the occurrences which are attached to $P$ and belong to the operations used for $D$. By construction each place $(i,P)$ belongs to at most one occurrence of the whole list. So $Z^s$ has entries in $\{-1,0,1\}$, and each place has only one possible sign, known in advance. The column sums of $Z^s$ are $0$, because each occurrence has opposite signs in its two rows. The row sums are $0$, because the formal terms cancel. We apply Proposition~\ref{prop:rect} to the table $I\times\Pairs_s$, with $\alpha=a/4$, to generate $-Z^s$. The set $\Gamma^s$ consists of all places $(i,P)$ which belong to an occurrence of the list, with the opposite signs; it has at most $L_1$ elements in each row and at most $CL_1\log n$ in each column, and both are at most $n^{1-a/4}$. The forbidden places are the $(i,P)$ such that $(i,P^+)$ or $(i,P^-)$ is in $\Gamma_0\cup\Phi$; they are not in $\Gamma^s$, and there are $O(L_0+n^{1-0.99a})$ of them in each row and column. In the resulting rectangles $\rect{(i,P)}{(j,P')}$ we replace $\bv_P$ by $\bv_{P^+}-\bv_{P^-}$. This gives balanced operations with $k=2$ and the pairs $(P^+,P'^+)$ and $(P'^-,P^-)$, because $\pi(P^+)-\pi(P^-)=\pi(P'^+)-\pi(P'^-)$.
+
+\emph{Verification.} The list consists of the main operations, the carries, and the operations of the last step for all digits. For $D$ as above, the operations chosen add up to $D+\sum_s Z^s-\sum_sZ^s=D$, where $Z^s$ is regarded as a matrix on $I\times A$. The places of $\Gamma_0$ are used only by the rectangles of $\Lis_0$, so (b), (c) and the property of being clean hold for them. Consider a place $(i,P^+)$ or $(i,P^-)$ outside $\Gamma_0$. An operation uses $(i,P^+)$ with the same sign as $(i,P)$, and $(i,P^-)$ with the opposite sign. If $(i,P)\in\Gamma^s$, it belongs to one occurrence, and is used in the last step only with the opposite sign. If this occurrence is not chosen, then $Z^s_{iP}=0$, and the clean sublist of the last step does not use $(i,P)$, as only one sign is available; if it is chosen, this sublist uses $(i,P)$ once, with the opposite sign. If $(i,P)\notin\Gamma^s$, only the last step uses it. So the sublist is clean. For (c) recall that part (c) of Proposition~\ref{prop:rect} holds for positive and for negative uses; the latter are needed for the places $(i,P^-)$. Finally the occurrences use at most $2L_1$ places in each row and $CL_1\log n$ in each column, and $L_0,L_1\le n^{1-0.33a+o(1)}$. With the operations of the last step, each row and each column contains at most $C|\Digits|n^{1-a/12}(\log n)^2$ used places outside $\Gamma_0$, which proves (d).
+\end{proof}

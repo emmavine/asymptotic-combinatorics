@@ -1,0 +1,21 @@
+== spectrum.cpp, 100 sweeps, seed 1
+n=7 J=Z_n: values not met up to n+12: n+1 n+2 n+3 n+4 n+5 n+7; next value not met: 44 of n^2=49; largest value met: 49; number of values met: 33
+n=7 J=random: values not met up to n+12: n+1 n+3; next value not met: 47 of n^2=49; largest value met: 46; number of values met: 38
+n=8 J=F_2^d: values not met up to n+12: n+1; next value not met: 59 of n^2=64; largest value met: 64; number of values met: 52
+n=8 J=random: values not met up to n+12: n+1 n+3; next value not met: 59 of n^2=64; largest value met: 58; number of values met: 49
+n=9 J=Z_n: values not met up to n+12: n+1; next value not met: 76 of n^2=81; largest value met: 77; number of values met: 67
+n=9 J=random: values not met up to n+12: n+1 n+3; next value not met: 74 of n^2=81; largest value met: 73; number of values met: 63
+n=11 J=Z_n: values not met up to n+12: n+1 n+2 n+3 n+4 n+5 n+7; next value not met: 108 of n^2=121; largest value met: 109; number of values met: 92
+n=11 J=random: values not met up to n+12: n+1 n+3; next value not met: 107 of n^2=121; largest value met: 106; number of values met: 94
+n=13 J=Z_n: values not met up to n+12: n+1 n+2 n+3 n+4 n+5 n+7; next value not met: 145 of n^2=169; largest value met: 144; number of values met: 126
+n=13 J=random: values not met up to n+12: n+1 n+3; next value not met: 144 of n^2=169; largest value met: 143; number of values met: 129
+== check_small.py
+1. addition table, order 7 ({6: 60}, {6: 60}, 60)
+1. addition table, order 11 ({6: 60}, {6: 60}, 180)
+1. addition table, order 13 ({6: 60}, {6: 60}, 240)
+1. addition table, order 23 ({6: 60}, {6: 60}, 540)
+1. addition table, order 31 ({6: 60}, {6: 60}, 780)
+   70 random squares, orders 7 to 13: {5: 159, 6: 183} {6: 871, 5: 294} 623
+2. descents and favourable orders: ok
+3. random squares: Counter({9: 29, 5: 14, 3: 5})
+   tables: {9: 3, 11: None, 12: 3, 15: 3, 16: 3, 25: 3}

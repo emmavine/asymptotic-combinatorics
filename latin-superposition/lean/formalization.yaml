@@ -1,0 +1,59 @@
+version: "v0.4"
+
+project:
+  name: "Superposing Latin squares at random"
+  description: >-
+    The number of different pairs of symbols in the superposition of two Latin squares of order n, after random
+    permutations of rows and columns: exact mean, variance with error O(n), and normal limit law, uniformly in the two
+    squares. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05B15", "60C05", "60F05"]
+
+sources:
+  - title: "Superposing Latin squares at random"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25669168"
+    type: "original-proof"
+    relationship: "other"
+    location: "latin-superposition/article/latin-superposition.pdf in this repository"
+    note: >-
+      Theorem A is formalized. The formal proof of the normal law follows another route than the article.
+
+status:
+  scope: >-
+    Theorem A of the article: Superposition.theoremA is the main statement. Not formalized: Theorems B to F and their
+    corollaries, the numerical data. The five sorry of Challenge.lean are the statements to be
+    proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Theorem A and its first proofs were found by Astra 6.3; they were checked and rewritten, and formalized in Lean,
+        with Claude models.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The formal proof of the normal law reveals one permutation value by value and uses a
+    martingale central limit theorem; the article uses moments. The constant in the variance is not explicit.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human has reviewed the work. An independent audit of the formal proof was made by a separate AI agent: statements
+    compared with the article, 45 modules compiled again from an empty directory, leanchecker 45 of 45. The module
+    Superposition/Uniform.lean was added afterwards; its statements appeared only in an appendix of the audit.

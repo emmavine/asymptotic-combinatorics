@@ -1,0 +1,94 @@
+\section{Assigning the last cells}\label{sec:closing}
+
+\subsection{Statement}
+Make the following random choices, all independent.
+\begin{itemize}
+\item Each cell of $E$ belongs to $E_0$ with probability $p$.
+\item For each admissible pair $(i,z)$ with $z\in C$, the colour $z$ belongs to $C_i$ with probability $p$.
+\item For each admissible pair $(i,v)$ with $v\in A\cup B$, the vertex $v$ belongs to $R_i$ with probability $r$, to $T_i$ with probability $t$, and to none of them otherwise. So $R_i\cap T_i=\varnothing$.
+\end{itemize}
+
+\begin{theorem}\label{thm:closing}
+With probability $1-o(1)$ the following holds for \emph{all} sets $\widehat E$, $\widehat V_i$, $\widehat C_i$ $(i\in I)$ such that
+\[
+ E_0\subset\widehat E\subset E,\qquad R_i\subset\widehat V_i\subset V_i\cap(A\cup B),\qquad C_i\subset\widehat C_i\subset V_i\cap C ,
+\]
+\begin{equation}\label{eq:excess}
+ \begin{aligned}
+ |\widehat V_i\setminus R_i|,\ |\widehat C_i\setminus C_i|&\le\beta n&&(i\in I),\\
+ |\{i:v\in\widehat V_i\setminus R_i\}|,\ |\{i:z\in\widehat C_i\setminus C_i\}|&\le\beta n&&(v\in A\cup B,\ z\in C),
+ \end{aligned}
+\end{equation}
+\begin{equation}\label{eq:exact}
+ d_{\widehat E}(v)=\sum_{i\in I}\bigl(\ind_{\{v\in\widehat V_i\}}-\ind_{\{v\in T_i\}}\bigr)\quad(v\in A\cup B),\qquad d_{\widehat E}(z)=\sum_{i\in I}\ind_{\{z\in\widehat C_i\}}\quad(z\in C).
+\end{equation}
+There is a partition of $\widehat E$ into matchings $F_i$ $(i\in I)$ with
+\[
+ C(F_i)=\widehat C_i\qquad\text{and}\qquad\widehat V_i\setminus R_i\subset V(F_i)\subset\widehat V_i .
+\]
+\end{theorem}
+
+In words: the cells of $\widehat E$ can be assigned as soon as their numbers are right. Each class $i$ receives each colour of $\widehat C_i$ once; the vertices outside $R_i$ which are still free are all covered; and the vertices of $R_i$ are covered at most once. In the application the sets $\widehat E$, $\widehat V_i$, $\widehat C_i$ are what the greedy procedure leaves over, so it is essential that the random sets are good for all of them simultaneously.
+
+\subsection{Properties of the random sets}
+Split the random sets further, at random and independently: each cell of $E_0$ is put into one of four sets $E_A,E_B,E_C,E_*$ with probability $\frac14$ each, each element of $C_i$ into one of $C_i^1,C_i^2,C_i^*$ with probability $\frac13$ each, and each element of $R_i$ into one of $R_i^1,R_i^2,R_i^3,R_i^*$ with probability $\frac14$ each. Let
+\[
+ \Delta=p^2rn,\qquad s=(r/4)^2,\qquad s_0=\lceil(\log n)^2/s\rceil ,
+\]
+and for a colour $z$ let $E^z$ be the set of the cells of $E$ which contain $z$, and $I^z=\{i:z\in V_i\}$. The cells of $E^z$ have no common vertices. We say that a pair $(i,e)$ is \emph{good} if both vertices of $e$ belong to $R_i^*$.
+
+\begin{lemma}\label{lem:typical}
+With probability $1-o(1)$ the following statements hold for all $i\in I$, all vertices $v$, all colours $z$ and all cells $e\in E$.
+\begin{enumerate}
+\item[(a)] $d_{E_0}(v)$, $d_{E_0}(z)$, $|\{i:z\in C_i\}|$ and $\sum_i(\ind_{\{v\in R_i\}}-\ind_{\{v\in T_i\}})$ are $pn+o(\beta n)$.
+\item[(b)] At most $\Delta$ cells $\{v,w,z'\}\in E_0$ containing $v$ satisfy $w\in R_i^*$ and $z'\in C_i$.
+\item[(c)] At least $pr^2n/100$ indices $i$ are such that $R_i^1$ contains the two vertices of $e$ and $C_i^1$ contains its colour.
+\item[(d)] If $v$ is on the side $X\in\{A,B\}$, at least $p^2rn/100$ cells $\{v,w,z'\}\in E_X$ satisfy $w\in R_i^2$ and $z'\in C_i^2$.
+\item[(e)] At least $pr^2n/200$ cells of $E_C$ which contain $z$ have both vertices in $R_i^3$.
+\item[(f)] Let $I_*^z=\{i:z\in C_i^*\}$ and $E_*^z=E^z\cap E_*$. Then $|I_*^z|,|E_*^z|\ge pn/5$. If $i\in I^z$, at least $spn/10$ cells $e'\in E_*^z$ form a good pair with $i$. If $e\in E^z$, at least $spn/10$ indices $i'\in I_*^z$ form a good pair with $e$.
+\item[(g)] For all $J\subset I^z$ and $Q\subset E^z$ with $|J|,|Q|\ge s_0$, there are at least $\frac12s|J||Q|$ good pairs in $J\times Q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each statement concerns sums of independent indicators, because the names of one kind in the cells containing a given name are all different, and the cells of one colour have disjoint sets of vertices. The pairs and cells which are not admissible change the numbers of trials by $O(K)$ only. In (a) the means are $pn+O(K)$, since $r-t=p$; by Hoeffding's inequality, applied to the sums over $R_i$ and over $T_i$ separately, the deviations are at most $n^{2/3}=o(\beta n)$. The means in (b), (c), (d), (e) and those of $|I_*^z|$ and $|E_*^z|$ are, up to a factor $1+O(K/n)$,
+\[
+ \frac{p^2rn}4,\qquad \frac{pr^2n}{48},\qquad\frac{p^2rn}{48},\qquad\frac{pr^2n}{64},\qquad\frac{pn}3,\qquad\frac{pn}4 .
+\]
+All of them are powers of $n$, and Chernoff's inequality is sufficient for a union over all choices. For the rest of (f), condition on $I_*^z$ and $E_*^z$, which are independent of the sets $R_i$ and of their splitting. Given $z$, the events that $(i,e)$ is good, for the admissible assignments $(i,e)$ with $e\in E^z$, are independent and have probability $s$.
+
+(g) Let $|J|=j$ and $|Q|=k$. At most $2K$ pairs $(i,e)\in J\times Q$ are not admissible for a given $i$, and also for a given $e$; so at least $\frac34jk$ pairs are admissible. By Chernoff's inequality the statement fails for $J$ and $Q$ with probability at most $2\exp(-csjk)$. There are at most $n^{j+k}$ choices of $(J,Q)$ for given $j,k$, and $sjk\ge(\log n)^2\max(j,k)$. So a union bound is possible.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:closing}}
+Suppose that the sets $E_0,C_i,R_i,T_i$ can be split such that the statements of Lemma~\ref{lem:typical} hold; this has probability $1-o(1)$. Fix such a splitting, and let $\widehat E$, $\widehat V_i$, $\widehat C_i$ be given as in the theorem. The random choices are now fixed. By (a), \eqref{eq:excess} and \eqref{eq:exact},
+\begin{equation}\label{eq:extra}
+ d_{\widehat E\setminus E_0}(v)\le2\beta n\qquad\text{for all names }v .
+\end{equation}
+
+\emph{First part: the exceptions.} We assign some cells to indices, in three steps. All the thresholds in (c), (d) and (e) are much larger than $\beta n$.
+\begin{enumerate}
+\item Assign each cell $e\in\widehat E\setminus E_0$ to an index $i$ as in (c). We require that no cell which meets $e$ has been assigned to $i$ before in this step; by \eqref{eq:extra} this excludes at most $6\beta n$ indices.
+\item For each $i$ and each $v\in\widehat V_i\setminus R_i$, assign to $i$ a cell $\{v,w,z\}$ as in (d). It must not have been used before in this step. A cell of $E_X$ is used only for its vertex on the side $X$, so by \eqref{eq:excess} at most $\beta n$ cells are excluded in this way. We also require that $w$ and $z$ have not been used in the class $i$ in this step; this excludes at most $2\beta n$ cells.
+\item For each $i$ and each $z\in\widehat C_i\setminus C_i$, assign to $i$ a cell containing $z$ as in (e), which has not been used before and whose vertices have not been used in the class $i$ in this step; this excludes at most $3\beta n$ cells.
+\end{enumerate}
+The three steps use cells of the disjoint sets $E\setminus E_0$, $E_A\cup E_B$ and $E_C$. In the class $i$ they use vertices of the disjoint sets $R_i^1$, $(\widehat V_i\setminus R_i)\cup R_i^2$ and $R_i^3$, and colours of the disjoint sets $C_i^1$, $C_i^2$ and $\widehat C_i\setminus C_i$. So the cells assigned to $i$ form a matching $F_i^0$.
+
+For a colour $z$ let $Q^z$ be the set of the cells of $\widehat E$ which contain $z$ and have not been assigned, and let $J^z$ be the set of the indices $i$ such that $z\in\widehat C_i\setminus C(F_i^0)$. All cells of $\widehat E\setminus E_0$ and all colours of $\widehat C_i\setminus C_i$ have been used, while $E_*$ and $C_i^*$ are untouched. Hence
+\begin{equation}\label{eq:rest}
+ E_*^z\subset Q^z\subset E_0,\qquad I_*^z\subset J^z\subset\{i:z\in C_i\},\qquad|Q^z|=|J^z|=:m_z\ge\frac{pn}5 .
+\end{equation}
+The equality of the sizes follows from \eqref{eq:exact}, because every cell of colour $z$ in some $F_i^0$ removes one element from each side.
+
+\emph{Second part: a condition of Hall which tolerates conflicts.} It remains to find for each colour $z$ a bijection between $Q^z$ and $J^z$ such that all pairs $(i,e)$ which are used are good, and such that two cells assigned to the same index, which have different colours, have no common vertex. The new vertices are in $R_i^*$, so there is no conflict with $F_i^0$.
+
+Let $\mathcal G$ be the set of all good pairs $(i,e)$ with $e\in Q^z$ and $i\in J^z$, for all colours $z$. We select some of them at random. Give to each pair of $\mathcal G$ independently a bit, which is $1$ with probability $\omega=1/(16\Delta)$. We say that $(i,e)\in\mathcal G$ has a \emph{conflict} at a vertex $v$ of $e$ if some other pair $(i,e')\in\mathcal G$ with $v\in e'$ has the bit $1$. By (b) and \eqref{eq:rest} there are at most $\Delta$ such pairs $(i,e')$, so this has probability at most $\frac1{16}$. The pair $(i,e)$ \emph{survives} if its bit is $1$ and it has no conflict. If $(i,e)$ and $(i,e')$ both survive, then $e$ and $e'$ have no common vertex. Hence it suffices to show that with positive probability, for every $z$ the bipartite graph on $J^z\cup Q^z$ formed by the surviving pairs has a perfect matching.
+
+Fix $z$, and let $J\subset J^z$ and $Q\subset Q^z$ with $|J|+|Q|=m_z+1$ and $k=\min(|J|,|Q|)$. Let $\mathcal G'$ be the set of the good pairs in $J\times Q$. We claim that $|\mathcal G'|\ge kspn/20$. If $k<s_0$, then by (f) and \eqref{eq:rest} each element of the smaller set belongs to at least $spn/10$ good pairs in $J^z\times Q^z$, and at most $k-1$ of them are outside $J\times Q$; note that $s_0=o(spn)$. If $k\ge s_0$, the claim follows from (g), since the larger set has more than $pn/10$ elements.
+
+We bound the probability that no pair of $\mathcal G'$ survives. The cells of $Q$ have the same colour, so they have no common vertices. Hence the conflicts of the pairs of $\mathcal G'$ depend only on the bits of pairs $(i,e')$ for which $e'$ has another colour, and not on the bits of $\mathcal G'$; and for $X\in\{A,B\}$ the events that $(i,e)$ has a conflict at the vertex of $e$ in $X$, for $(i,e)\in\mathcal G'$, depend on disjoint sets of bits, so they are independent. Let $S$ be the set of the pairs of $\mathcal G'$ with bit $1$. If none of them survives, then all have a conflict, and there are $X\in\{A,B\}$ and a subset of $S$ with at least $\frac12|S|$ elements which all have a conflict on the side $X$. Given $S$, this has probability at most $2\cdot2^{|S|}\cdot16^{-|S|/2}=2\cdot2^{-|S|}$. Taking the mean over $S$, we see that no pair of $\mathcal G'$ survives with probability at most
+\[
+ 2\Bigl(1-\frac\omega2\Bigr)^{|\mathcal G'|}\le2\exp\Bigl(-\frac{kspn}{640\Delta}\Bigr)=2\exp\Bigl(-\frac{kr}{10240p}\Bigr).
+\]
+For given $z$ and $k$ there are at most $2n^{2k-1}$ choices of $(J,Q)$, because one of the two sets has $k$ elements and the complement of the other one has $k-1$. As $r/p\ge t^{-3}=n^{3a}$ is much larger than $\log n$, the union over $z$, $k$, $J$ and $Q$ has a small probability. So there is a choice of the bits such that in all cases at least one pair of $J\times Q$ survives. Then Hall's condition holds for each $z$: if some $j$ elements of one side had together at most $j-1$ neighbours, there would be a set of $m_z-j+1$ elements of the other side without surviving pairs.
+
+Let $F_i$ be the union of $F_i^0$ and of the cells assigned to $i$ by these perfect matchings. It has all the required properties.\qed

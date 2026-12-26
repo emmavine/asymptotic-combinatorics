@@ -1,0 +1,26 @@
+Origin of the code
+==================
+
+Resolutions/, Challenge.lean, Solution.lean
+
+were written for this work.
+
+Groups/
+
+are unmodified copies of files of group-transversals/lean of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0). Only the files needed here were taken.
+
+Sequential/ and Schedules/
+
+are unmodified copies of files of the same folders of group-transversals/lean, which come from random-schedules/lean of the
+same repository, by the same author, under the same license.
+
+No file of this folder is taken or adapted from the code of a third party. Mathlib is used as a dependency.
+
+Mathematical credits
+====================
+
+See README.md and the article.

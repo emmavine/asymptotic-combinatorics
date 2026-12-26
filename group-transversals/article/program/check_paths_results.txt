@@ -1,0 +1,12 @@
+C_45 x D8, n=360, m=2, old word: valid 0.000
+C_45 x D8, n=360, m=2, new word: valid 0.522
+C_45 x D8, n=360, m=4, old word: valid 0.000
+C_45 x D8, n=360, m=4, new word: valid 0.278
+C_225 x D8, n=1800, m=2, old word: valid 0.000
+C_225 x D8, n=1800, m=2, new word: valid 0.902
+C_225 x D8, n=1800, m=4, old word: valid 0.000
+C_225 x D8, n=1800, m=4, new word: valid 0.802
+C_451 x D8, n=3608, m=2, old word: valid 0.000
+C_451 x D8, n=3608, m=2, new word: valid 0.942
+C_451 x D8, n=3608, m=4, old word: valid 0.000
+C_451 x D8, n=3608, m=4, new word: valid 0.896

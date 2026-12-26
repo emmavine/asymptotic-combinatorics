@@ -1,0 +1,11 @@
+% The only place where the state of the formal verification is described.
+\newcommand{\leanabstract}{ The theorem on two fixed squares has been formally verified in Lean.}
+\newcommand{\leanstatus}{
+
+\medskip\noindent\emph{Formal verification.} Theorem~\ref{thm:main} and the formula for $\E R$ have been proved formally in Lean~4 with the library Mathlib: the exact mean for every $n$, the variance with the error term $O(n)$, and the convergence of the distribution function of $(R-\E R)/\sqrt{\Var R}$, uniformly on the real line and in $J$ and $K$. The formal proof of the variance is that of Section~\ref{sec:variance}. The formal proof of the normal law is different from the one given here: it reveals one permutation value by value and uses a central limit theorem for martingales. So it confirms the statement, but not the arguments of Sections~\ref{sec:expansion} to~\ref{sec:proofs}. Corollary~\ref{cor:random}, Theorems~\ref{thm:joint}, \ref{thm:conj} and~\ref{thm:rowsymbol} and Corollary~\ref{cor:conj} have not been formalized. The formal statements and proofs are in the folder \path{latin-superposition/lean} of the repository \url{https://github.com/emmavine/asymptotic-combinatorics}.}
+% Tool which found the results and the first proofs.
+\newcommand{\originaltool}{Astra~6.3}
+% DOI of the companion paper on intercalates.
+\newcommand{\intercalatesdoi}{\href{https://doi.org/10.5281/zenodo.25650598}{doi:10.5281/zenodo.25650598}}
+% Where the programs are.
+\newcommand{\programsplace}{The programs accompany the source files of this paper, in the folder \texttt{program}.}

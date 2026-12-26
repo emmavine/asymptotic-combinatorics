@@ -1,0 +1,125 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with $n$ symbols, such that every symbol occurs exactly once in each row and in each column. We number the rows, the columns and the symbols from $1$ to $n$. If $J$ and $K$ are Latin squares of order $n$, let $r(J,K)$ be the number of different pairs $(J(x,y),K(x,y))$, where $(x,y)$ runs over the $n^2$ cells. We have $n\le r(J,K)\le n^2$, and the squares are orthogonal if $r(J,K)=n^2$. Pairs of squares with $r(J,K)=r$ are called \emph{$r$-orthogonal}. Which values $r$ are possible for some pair of squares of order $n$ is known: for $n\ge7$ they are all the integers from $n$ to $n^2$ except $n+1$ and $n^2-1$, by a theorem of Zhu and Zhang \cite{ZZ}, which completed earlier work of several authors.
+
+What is a typical value? Bereg \cite[Section~3]{Bereg} asks for the expected value of $r(J,K)$ for two random Latin squares of order $n$ (we suppose that they are independent), and observes in simulations that it is close to $0.63\,n^2$. This has a short answer.
+
+\begin{remark}\label{rem:mean}
+Let $J$ and $K$ be any Latin squares of order $n$, and permute the columns of $K$ by a uniformly random permutation. Then the mean number of different pairs is $n^2(1-D_n/n!)$, where $D_n$ is the number of permutations of $n$ objects without fixed points. Indeed, let $a$ and $b$ be two symbols. In each column of the superposition, the symbol $a$ of the first square is in exactly one row, and so is the symbol $b$ of the second one; this gives two bijections from columns to rows, and one of them is composed with a uniformly random permutation. So the number of cells which contain the pair $(a,b)$ has the law of the number of fixed points of a uniformly random permutation, and it is zero with probability $D_n/n!$. A uniformly random Latin square has the same law if its columns are permuted. So the answer to the question of Bereg is $n^2(1-D_n/n!)$, whose distance from $(1-\e^{-1})n^2$ is less than $n^2/(n+1)!$; and one of the two squares may even be fixed.
+\end{remark}
+
+This paper is about the fluctuations around the mean, and about the same questions for a square superposed with one of its own conjugates, for instance with its transpose.
+
+\subsection{Two squares}
+Let $J$ and $K$ be two fixed Latin squares of order $n$, and let $U$ and $V$ be independent uniformly random permutations of $\{1,\dots,n\}$. Superpose $J$ and the square $(x,y)\mapsto K(Ux,Vy)$, and let $m_{ab}$ be the number of cells which contain the pair $(a,b)$. We study
+\[
+ R=\#\{(a,b):m_{ab}>0\}.
+\]
+An \emph{intercalate} of a Latin square $L$ is a $2\times2$ subsquare: two rows and two columns such that the four cells where they meet contain only two symbols. Let $I_L$ be their number, and
+\[
+ \rho_L=\frac{4I_L}{n^3}.
+\]
+A cell and another row are contained in at most one common intercalate, so $I_L\le n^2(n-1)/4$ and $0\le\rho_L<1$. For the addition table of $\F_2^d$, $I_L=n^2(n-1)/4$ and $\rho_L=1-\frac1n$. The table of a group of odd order has no intercalate.
+
+\begin{maintheorem}\label{thm:main}
+As $n\to\infty$, uniformly in the Latin squares $J$ and $K$ of order $n$,
+\[
+ \Var R=n^2\Bigl(\e^{-1}-2\e^{-2}+\frac{\rho_J\rho_K}{2\e^2}\Bigr)+O(n),
+\]
+and the law of $(R-\E R)/\sqrt{\Var R}$ converges to the standard normal law.
+\end{maintheorem}
+
+Here $\E R=n^2(1-D_n/n!)$, and uniformity in the second statement means that the largest distance between the distribution functions, over all pairs of squares, tends to zero. Without the term which contains $\rho_J\rho_K$, the variance is that of the classical occupancy problem, where $n^2$ balls are thrown independently into $n^2$ boxes and one counts the boxes which are not empty. The additional term is visible only if both squares have at least a constant times $n^3$ intercalates. For two copies of the table of $\F_2^d$ the variance is $(\e^{-1}-\frac32\e^{-2})n^2+O(n)$. Squares with so many intercalates exist for every order: Bartlett and, independently, Browning, Cameron and Wanless constructed Latin squares of every order $n$ with at least $\frac18n^3+O(n^2)$ intercalates (we quote this from \cite[Section~1]{KS}), that is with $\rho_L\ge\frac12+O(\frac1n)$.
+
+\begin{maincorollary}\label{cor:random}
+Let $J=J_n$ be an arbitrary Latin square of order $n$, and let $K$ be uniformly random among all Latin squares of order $n$. Then, uniformly in $J$, $\Var r(J,K)=(\e^{-1}-2\e^{-2})n^2+O(n)$ and
+\[
+ \frac{r(J,K)-(1-\e^{-1})n^2}n\Longrightarrow\mathcal N\bigl(0,\e^{-1}-2\e^{-2}\bigr).
+\]
+\end{maincorollary}
+
+This is also true if $J$ is random and independent of $K$. The corollary follows from the theorem because a uniformly random Latin square has few intercalates, about $n^2/4$, whereas $\rho_K$ compares their number with $n^3$. This number was determined by Kwan, Sah and Sawhney \cite{KSS}, and its fluctuations in \cite{Int}; for us an earlier bound of Kwan and Sudakov \cite{KS} is sufficient.
+
+The method describes more generally the numbers
+\[
+ N_j=\#\{(a,b):m_{ab}=j\}\qquad(j\ge0),\qquad\text{so that}\quad R=n^2-N_0 .
+\]
+Let $p_j=\frac1{\e\,j!}$ and $\chi_2(j)=j^2-3j+1$.
+
+\begin{maintheorem}\label{thm:joint}
+Suppose that $n\to\infty$ and that the Latin squares $J$, $K$ of order $n$ vary in such a way that $\rho_J\rho_K\to\omega$. Then, for every $l$, the variables $(N_j-\E N_j)/n$, $0\le j\le l$, converge jointly in law to centred Gaussian variables with covariances
+\[
+ \Gamma_{ij}=p_i\,\ind_{i=j}-p_ip_j\Bigl(1+(i-1)(j-1)-\frac\omega2\,\chi_2(i)\,\chi_2(j)\Bigr),
+\]
+and their covariances converge to the $\Gamma_{ij}$.
+\end{maintheorem}
+
+\subsection{A square and its conjugates}\label{ss:conjresults}
+A Latin square $L$ is determined by the set of its $n^2$ triples (row, column, symbol). If we permute the three coordinates of all triples, we get a \emph{conjugate} of $L$. There are five conjugates besides $L$: the transpose $L^{\mathsf T}$, two conjugates given by the cyclic permutations of the coordinates, and two conjugates in which the symbols are exchanged with the rows or with the columns.
+
+Let $L'$ be obtained from $L$ by permuting the rows, the columns and the symbols by three independent uniformly random permutations. If $L$ is uniformly random, $L'$ has the same law as $L$. We superpose $L'$ with a conjugate of $L'$. The two squares are now linked, but for three of the five conjugates there is still a theorem for all squares.
+
+\begin{maintheorem}\label{thm:conj}
+As $n\to\infty$, uniformly in the Latin square $L$ of order $n$, the following is true.
+\begin{enumerate}
+\item[(a)] If $L''$ is one of the two conjugates of $L'$ given by the cyclic permutations of the coordinates, then $r(L',L'')$ has the law of the variable $R$ of Theorem~\ref{thm:main} for $J=L$ and for a conjugate $K$ of $L$. So it is asymptotically normal, with mean $n^2(1-D_n/n!)$ and variance
+\[
+ n^2\Bigl(\e^{-1}-2\e^{-2}+\frac{\rho_L^2}{2\e^2}\Bigr)+O(n).
+\]
+\item[(b)] For the transpose,
+\begin{align*}
+ \E r(L',L'^{\mathsf T})&=(1-\e^{-1})n^2-\e^{-3/2}n+O(1),\\
+ \Var r(L',L'^{\mathsf T})&=n^2\bigl(2(\e^{-1}-2\e^{-2})+\e^{-2}\rho_L^2+o(1)\bigr),
+\end{align*}
+and $r(L',L'^{\mathsf T})$ is asymptotically normal.
+\end{enumerate}
+\end{maintheorem}
+
+For the transpose, only one random permutation remains after a change of names, but it acts on the rows and on the columns. For the last two conjugates there is also only one, and it acts on one side only. Then the structure of $L$ is visible, and uniformity in $L$ is no longer possible.
+
+\begin{maintheorem}\label{thm:rowsymbol}
+Let $L''$ be one of the two conjugates of $L'$ in which the symbols are exchanged with the rows or with the columns, and let $n\to\infty$ in (b) and~(c).
+\begin{enumerate}
+\item[(a)] For every $L$, the mean of $r(L',L'')$ is $n^2(1-D_n/n!)$.
+\item[(b)] If $L$ is the addition table of an abelian group of order $n$, then $\Var r(L',L'')=(\e^{-1}-2\e^{-2})n^3+O(n^2)$.
+\item[(c)] If $L$ is uniformly random, then $\Var r(L',L'')=(\e^{-1}-2\e^{-2}+o(1))n^2$ and
+\[
+ \frac{r(L',L'')-(1-\e^{-1})n^2}n\Longrightarrow\mathcal N\bigl(0,\e^{-1}-2\e^{-2}\bigr).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+Part (c) depends on a recent theorem of Kopfov\'a, Kwan, Montgomery and Petrova \cite[Theorem~1.1]{KKMP}, which gives the asymptotic probability that a random Latin square contains a given small partial Latin square. Apart from the corresponding part of Corollary~\ref{cor:conj}, the other results do not depend on it. Part (b) shows that a condition on $L$ is necessary: the variance has a larger order for the table of an abelian group, although the mean is the same.
+
+\begin{maincorollary}\label{cor:conj}
+Let $L$ be a uniformly random Latin square of order $n$. Then
+\[
+ \E r(L,L^{\mathsf T})=(1-\e^{-1})n^2-\e^{-3/2}n+O(1),
+\]
+and, as $n\to\infty$,
+\[
+ \frac{r(L,L^{\mathsf T})-(1-\e^{-1})n^2}n\Longrightarrow\mathcal N\bigl(-\e^{-3/2},\,2(\e^{-1}-2\e^{-2})\bigr).
+\]
+For the four other conjugates the mean is $n^2(1-D_n/n!)$ and the limit law is $\mathcal N(0,\e^{-1}-2\e^{-2})$. In all cases the variances, divided by $n^2$, converge to those of the limit laws.
+\end{maincorollary}
+\begin{proof}
+For the exchange of the symbols with the rows or the columns this is Theorem~\ref{thm:rowsymbol}. In the other cases we apply Theorem~\ref{thm:conj} given $L$. The conditional mean does not depend on $L$, up to $O(1)$, and $\rho_L$ is at most $1$ and tends to zero in probability (see the proof of Corollary~\ref{cor:random}).
+\end{proof}
+
+\subsection{The questions of Bereg}\label{ss:bereg}
+Bereg also asks for the expected value of $r(L,L^{\mathsf T})$ for a random square $L$ \cite[Section~4]{Bereg}. Corollary~\ref{cor:conj} gives it up to $O(1)$. The numerical values in \cite[Table~3]{Bereg}, for $5\le n\le20$, divided by $n^2$, are close to $0.395$ for $n=10$ and to $0.38$ for $n=20$, whereas the corollary gives a limit $1-\e^{-1}\approx0.632$. The column of the table seems to contain the mean of $n^2-r(L,L^{\mathsf T})$, the number of pairs which do not appear. For $n=5$ this is confirmed by an exact enumeration: over all Latin squares of order $5$ the mean of $r(L,L^{\mathsf T})$ is $\frac{575}{42}\approx13.690$ and the mean of $25-r(L,L^{\mathsf T})$ is $\frac{475}{42}\approx11.310$, and the table has $11.2769$, from $10\,000$ random squares. With this reading all sixteen values of the table agree well with the corollary: they exceed $\e^{-1}n^2+\e^{-3/2}n$ by less than $1$ (see Section~\ref{sec:numerics}).
+
+\subsection{Credits and related work}\label{ss:credit}
+We have found no earlier result on the variance or on the limit law of $r(J,K)$, for fixed or for random squares, nor on the mean for a square and its transpose; our search was not exhaustive. Bereg asks only for the means. Latin squares with $r(L,L^{\mathsf T})=r$ are called \emph{$r$-self-orthogonal}. The possible values of $r$ have been studied by Xu and Chang \cite{XC} and by Zhang \cite{Zh}, and a recent preprint of Davarashvili \cite{Dav} announces a solution of the last open case. For the existence of squares with a given value of $r$ for the exchange of rows and symbols, called $(3,2,1)$-conjugate $r$-orthogonal squares, see Xu and Lan \cite{XL}. These papers concern the existence of squares, not random ones. Limit theorems for statistics of random permutations go back to Hoeffding \cite{Hoe}; see Bolthausen \cite{Bol} for a rate of convergence, and Zhao, Bai, Chao and Liang \cite{ZBCL} for sums over pairs of indices. They do not seem to apply here: $R$ is not a sum over the cells, nor over the pairs of cells, and it depends on two permutations which act on the two coordinates. We know the papers \cite{ZZ,XC,Zh,Dav,XL,Hoe,Bol,ZBCL} only through their titles, abstracts or reviews.
+\leanstatus
+
+\subsection{The idea}\label{ss:idea}
+The number of cells which contain a given pair has approximately a Poisson law of mean one. By inclusion and exclusion, $n^2-R$ is the alternating sum of the numbers $\frac1{k!}F_k$, where $F_k$ counts the ordered $k$-tuples of different cells which contain the same pair. For $k=1$ this number is constant. For $k=2$ one counts pairs of cells which have the same symbol in both squares. Here the intercalates enter. Two cells $(x,y)$, $(x',y')$ in different rows and columns, with the same symbol in $J$ and in $K$ (after the permutations), and the two opposite cells $(x,y')$, $(x',y)$ are placed on the same two rows and columns, and in an intercalate the second pair of cells also has equal symbols. So the two events are positively correlated if intercalates are frequent in both squares, and only then.
+
+To prove a limit law, we replace the indicator functions of the symbols by centred functions, whose sums over each row, over each column and over all symbols are zero. Then the moments are sums over configurations of rows, columns and symbols in which nothing occurs only once. The number of free choices is limited by the number of times that a new row, column or symbol can be discovered without closing something, and we show that only two sorts of configurations survive: two lists of cells which coincide, and the two diagonals of a rectangle. The first ones give a Gaussian law, and the second ones give the term $\rho_J\rho_K$. For the variance alone there is a shorter way, which also gives the better error term: given one of the two permutations, the covariance of the events that two given pairs are missing depends, up to a small error, only on one number of coincidences (Section~\ref{sec:variance}).
+
+For a square and its transpose there is a single random permutation, which acts on the rows and on the columns at the same time. The same configurations appear, but now in one square, and they must be symmetric. There are two ways to pair two lists instead of one, so the variance is doubled; and a list can be paired with its own mirror image, which shifts the mean. For the exchange of rows and symbols the moments involve counts of configurations in $L$ which are not controlled by their size only, and we take the mean over a random $L$.
+
+\subsection{Conventions}
+$(m)_k=m(m-1)\cdots(m-k+1)$, with $(m)_0=1$. We write $\norm X_2=(\E X^2)^{1/2}$ for a random variable. Constants $C$ may change from line to line; they never depend on $n$ or on the squares $J$, $K$, $L$. An index as in $C_k$ or $O_k$ indicates a dependence on $k$.

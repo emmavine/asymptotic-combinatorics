@@ -1,0 +1,60 @@
+version: "v0.4"
+
+project:
+  name: "Decompositions of group tables into transversals, and their chromatic number"
+  description: >-
+    For all large finite groups: the number of partitions of the table into transversals, the completion of partial
+    partitions, and the chromatic number of the table with the number of optimal colourings. The formal statements use
+    Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.GR"]
+  msc2020: ["05B15", "05C15", "20D60"]
+
+sources:
+  - title: "Decompositions of group tables into transversals, and their chromatic number"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25669100"
+    type: "original-proof"
+    relationship: "other"
+    location: "group-transversals/article/group-transversals.pdf in this repository"
+    note: >-
+      Theorems A (for large orders), B and C and Corollary D are formalized.
+
+status:
+  scope: >-
+    The theorems of Challenge.lean, Groups.main being the main one. Not formalized: Theorem A for the orders below n_0,
+    which rests on the theorem of Wilcox, Evans and Bray; the lemma on the Sylow 2-subgroups; the lemma on the upper
+    bound for n + s classes as stated; the table of values for n >= 7, the remarks and the consequences drawn in the text.
+    The two sorry of Challenge.lean are the statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The results and first proofs were found with Astra 6.3; they were checked, rewritten and formalized in Lean with
+        Claude models.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The constants and the threshold are not explicit, and the threshold of the proof is gigantic. The formal theorems
+    hold for large orders only.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human has reviewed the work. A separate AI agent audited the final working files, with a favourable report:
+    statements compared with the article, modules compiled again from an empty directory, no module refused by
+    leanchecker. The audit was made on the working files, not on this folder.

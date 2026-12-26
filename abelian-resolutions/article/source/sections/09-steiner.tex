@@ -1,0 +1,147 @@
+\section{Steiner triple systems}\label{sec:steiner}
+
+\subsection{The first three hypotheses}
+We prove Theorem~\ref{thm:steiner} with Theorem~\ref{thm:criterion}. Let $E$ be the set of the blocks, $\rho=1$, $k=k_1=3$, $D=|I|=\frac{N-1}2$ and $U_i=\varnothing$. Then \hc E holds with $K=0$ and $n_i=\frac N3$, and \eqref{eq:balance} is the condition $\sum_{v\in V}\phi(v)=0$. Theorem~\ref{thm:criterion} counts families indexed by $I$, that is, $|I|!$ times the number of resolutions, and $\log|I|!=O(N\log N)$. For \hc I we have the exact formula
+\[
+ (Sy)_e=\frac1{D-1}\Bigl(\sum_{v\in e}y_v-\frac1D\sum_{v\in V}y_v\Bigr),\qquad
+ (\inc Sy)_v=\frac1{D-1}\Bigl((D-1)y_v+\sum_{v'\in V}y_{v'}-\sum_{v'\in V}y_{v'}\Bigr)=y_v .
+\]
+Consider \hc L. By the hypothesis on $\phi$, $N=b|H|-O(K)$. If $|H|>2K$, then for each $s\in H$ there is $h$ such that $h$ and $h+s$ are labels of points; if $|H|\le2K$ then $b\ge2$, as $N$ is large, and all elements of $H$ are labels. So $H_0=H$. For $s\ne0$ consider the cycles of the translation by $s$ on $H$. In a cycle of length $m\ge2$ we choose $\lfloor\frac m2\rfloor$ disjoint pairs $(h+s,h)$, and for each of them as many disjoint pairs of points with these labels as possible, that is, at least $b-1$, and $b$ except for at most $K$ of the pairs. Altogether there are at least $cN$ disjoint pairs. The rest of this section is about \hc X.
+
+\subsection{The chain, and the common points}
+For $z\ne w$ let \emph{following} $z$ from $w$ mean going from $w$ to $z\circ w$. For fixed $z$ this is an injective map (and an involution) on $V\setminus\{z\}$; and for fixed $w$, the point $z\circ w$ is an injective function of $z$. The three points $z$, $w$, $z\circ w$ are always different.
+
+For fixed $z$ the step \eqref{eq:chain} is an involution on the set of the pairs $(x,y)$ with $x,y\ne z$. So the chain is symmetric, and the uniform distribution is stationary. It preserves the difference
+\[
+ \phi(z\circ y)-\phi(z\circ x)=(-\phi(z)-\phi(y))-(-\phi(z)-\phi(x))=\phi(x)-\phi(y).
+\]
+For $h\in H$ let $\Omega_h$ be the set of the pairs $(x,y)$ with $x\ne y$ and $\phi(x)-\phi(y)=h$. By the hypothesis on $\phi$, and since $N$ is large, $cNb\le|\Omega_h|\le Nb$ if $\Omega_h$ is not empty. (It is empty only if $b=1$ and $h=0$.) On $\Omega_h$ the matrix of $T^m$, minus the matrix with all entries $1/|\Omega_h|$, has norm at most $(1-\eps)^m$ by assumption, and so have its entries: for $\omega,\omega'\in\Omega_h$
+\begin{equation}\label{eq:mixing}
+ \Bigl|\PP(\text{the chain leads from $\omega$ to $\omega'$ in $m$ steps})-\frac1{|\Omega_h|}\Bigr|\le(1-\eps)^m .
+\end{equation}
+
+Let $\kappa$ pairs $(x_l,y_l)$ and initial edges $e_l=\{x_l,u_l,a_l\}$, $f_l=\{y_l,v_l,d_l\}$ be given, with $6\kappa$ different points. Let $\zeta_l=\phi(x_l)-\phi(y_l)$. Divide $\{1,\dots,\kappa\}$ into minimal non-empty subsets on which the sum of the $\zeta_l$ is $0$, and write each of them as a cyclic sequence $(l_1,\dots,l_\sigma)$. For each of them choose independently $\eta_1\in H$ uniformly at random, let $\eta_{h+1}=\eta_h+\zeta_{l_h}$, let $\lambda_{l_h}$ be a random point with the label $\eta_h$, and let $\mu_{l_h}=\lambda_{l_{h+1}}$, where $l_{\sigma+1}=l_1$; all choices are uniform and independent. So
+\begin{equation}\label{eq:lambdamu2}
+ \phi(\mu_l)-\phi(\lambda_l)=\zeta_l,\qquad\{\lambda_1,\dots,\lambda_\kappa\}=\{\mu_1,\dots,\mu_\kappa\}.
+\end{equation}
+If $\zeta_l=0$, then $\{l\}$ is one of the subsets, and $\lambda_l=\mu_l$. The $\lambda_l$ of one subset have different labels, by the minimality, and those of different subsets are independent. If $b=1$ it is possible that no point has the label $\eta_h$; this has probability at most $K\kappa/|H|=O(\kappa/N)$, and we exclude it. Each $\lambda_l$ is equal to a given point with probability at most $\frac{2+o(1)}N$, because each label which occurs is the label of at least $\frac b2$ points. Hence with probability $1-O(\kappa^2/N)$ the common points $\lambda_1,\dots,\lambda_\kappa$ exist, are different from each other, and are not imposed points. From now on we condition on this event. Then we still have, for each point $v'$,
+\begin{equation}\label{eq:lambdauniform}
+ \PP(\lambda_l=v')\le\frac3N .
+\end{equation}
+Moreover $\lambda_l$ and $\mu_l$ are different from $u_l,v_l,a_l,d_l$.
+
+\subsection{The paths}
+Let $s$ be the smallest even integer with $s\ge\frac6\eps\log N$, and let $m=4s$. Omit the index $l$. Choose $h,h',z_1,\dots,z_m\in V$ uniformly and independently, and follow from $u$ successively
+\begin{equation}\label{eq:word}
+ h,\ h',\ z_1,\dots,z_m,\ a,\ d,\ \mu,\ z_1,\dots,z_m,\ \lambda,\ h',\ h .
+\end{equation}
+Since $m$ is even, each of the points $h,h',z_1,\dots,z_m$ occurs once at an odd and once at an even position in this sequence, $a$ and $\mu$ are at odd positions, and $d$ and $\lambda$ at even ones. Let
+\[
+ u'=h\circ u,\quad U=h'\circ u',\qquad v'=h\circ v,\quad\overline V=h'\circ v',\quad\overline W=\lambda\circ\overline V,
+\]
+and for $w\in V$ let $w_1=a\circ w$, $w_2=d\circ w_1$ and $w_3=\mu\circ w_2$. We say that the path \emph{closes at $w$} if all these steps are defined, if $U\ne w_3$, and if following $z_1,\dots,z_m$ leads from $U$ to $w$ and also from $w_3$ to $\overline W$. Then the path from $u$ leads through $u',U,w,w_1,w_2,w_3,\overline W,\overline V,v'$ to $v$. As $m$ is even, the condition on $z_1,\dots,z_m$ means that the chain \eqref{eq:chain}, driven by $z_1,\dots,z_m$, leads from $(U,w_3)$ to $(w,\overline W)$.
+
+\emph{These two pairs are in the same set $\Omega_{\boldsymbol\cdot}$.} Indeed $\phi(w_3)=-\phi(\mu)+\phi(d)-\phi(a)-\phi(w)$ and $\phi(\overline W)=-\phi(\lambda)-\phi(\overline V)$, and
+\[
+ \phi(U)-\phi(\overline V)=\phi(u)-\phi(v)=\bigl(-\phi(x)-\phi(a)\bigr)-\bigl(-\phi(y)-\phi(d)\bigr)=-\zeta-\phi(a)+\phi(d).
+\]
+With \eqref{eq:lambdamu2} this gives $\phi(U)-\phi(w_3)=\phi(w)-\phi(\overline W)$.
+
+Now $z_\nu$ is uniform on $V$, and a step of the chain from $(x,y)$ is defined if and only if $z_\nu\ne x,y$. So for given $h,h',\lambda,\mu$ and $w$ the path closes at $w$ with probability $(1-\frac2N)^m(\frac1{|\Omega|}+O(N^{-24}))$, where $\Omega$ is the set which contains the two pairs, unless one of the steps is not defined or one of the pairs has two equal elements; this concerns $O(1)$ points $w$ only. The path closes at one point $w$ at most. So, if $u',U,v',\overline V,\overline W$ are defined, the path closes with probability at least $c/b$.
+
+\emph{The distribution.} First we choose the common points. Given them, we choose for each $l$ independently a path as above, conditioned on the event that it closes. Finally we condition on the event that there are no unwanted coincidences between points; this is made precise in Section~\ref{ss:different}. Let $\mathcal O$ be the set of the blocks used in the steps at odd positions, for all $l$, and $\mathcal I$ the set of those at even positions.
+
+\subsection{Cutting the paths}
+Let $g\in\{0,s,2s,3s\}$. We compare a path which closes with the following \emph{cut experiment}, for given $\lambda$ and $\mu$. Choose $h,h'$ and $w\in V$ uniformly and independently, and $z_\nu$ for $\nu\le g$ and for $\nu>g+s$. Let the chain run from $(U,w_3)$ for $g$ steps, and backwards from $(w,\overline W)$ for $m-g-s$ steps. So we know its positions at the times $\nu\le g$ and $\nu\ge g+s$; we call these times, and the $z_\nu$ which have been chosen, \emph{visible}. Let $\PP_g$ be the probability in this experiment. Let $\mathcal B$ be an event which depends only on the data of the cut experiment, and which includes that all steps in it are defined. Then
+\begin{equation}\label{eq:cut}
+ \PP(\mathcal B\mid\text{the path closes})\le C\,\PP_g(\mathcal B).
+\end{equation}
+Indeed, for given data the chain is led from its position at the time $g$ to that at the time $g+s$ by $z_{g+1},\dots,z_{g+s}$ with probability at most $\frac1{|\Omega|}+N^{-6}\le\frac C{Nb}$. In the cut experiment $w$ is uniform; so summing over $w$ gives a factor $N$. Finally we divide by the probability that the path closes, which is at least $c/b$ also after averaging over $h$ and $h'$, because the steps $u',U,v',\overline V,\overline W$ are defined with probability $1-O(\frac1N)$.
+
+\subsection{The points are different}\label{ss:different}
+Let $X_\nu$ be the point which is reached from $U$ after following $z_1,\dots,z_\nu$, and $Y_\nu$ the point which is reached from $w_3$ in the same way. So $X_0=U$, $Y_0=w_3$, $X_m=w$, $Y_m=\overline W$, and the position of the chain at the time $\nu$ is $(X_\nu,Y_\nu)$ if $\nu$ is even, and $(Y_\nu,X_\nu)$ if $\nu$ is odd. We show that the following points on a path are different, with probability $1-O(m^2/N)$:
+\begin{equation}\label{eq:points}
+ u,v,a,d,\lambda,\mu,\quad h,h',z_1,\dots,z_m,\quad u',v',\overline V,\quad w_1,w_2,\quad X_0,\dots,X_m,\ Y_0,\dots,Y_m .
+\end{equation}
+(If $\zeta=0$, then $\lambda=\mu$ by definition; this is not a coincidence in the sense of the following discussion.) There are $O(m^2)$ pairs. For each pair we choose $g$ such that both points are visible in the cut experiment; this is possible because the four open intervals $(g,g+s)$, and also the four sets $\{g+1,\dots,g+s\}$, are disjoint, and only two times have to be avoided. By \eqref{eq:cut} it is sufficient to show that the two points coincide with probability $O(\frac1N)$ in the cut experiment, \emph{on average over the common points}. We go through the cases.
+
+\begin{enumerate}
+\item \emph{A pair in one block.} The points which are used in one step are different. This concerns the triples $\{u,h,u'\}$, $\{u',h',U\}$, $\{v,h,v'\}$, $\{v',h',\overline V\}$, $\{\overline V,\lambda,\overline W\}$, $\{w,a,w_1\}$, $\{w_1,d,w_2\}$, $\{w_2,\mu,w_3\}$, $\{X_{\nu-1},z_\nu,X_\nu\}$ and $\{Y_{\nu-1},z_\nu,Y_\nu\}$.
+\item \emph{Pairs which are different by construction.} As $u\ne v$, we have $u'\ne v'$ and $U\ne\overline V$. As $a\ne d$, we have $w\ne w_2$, since $w=a\circ w_1$ and $w_2=d\circ w_1$. As $d\ne\mu$, we have $w_1\ne w_3$. Finally $X_\nu\ne Y_\nu$ for all $\nu$.
+\item \emph{One of the points is $u,v,a,d,\lambda$ or $\mu$.} These points are given. Each other point is an injective function of a uniform variable, if the other variables are fixed: of itself for $h,h',z_\nu$; of $h$ for $u',v'$; of $h'$ for $U,\overline V,\overline W$; of $w$ for $w,w_1,w_2,w_3$; and $X_\nu,Y_\nu$ are injective functions of $z_\nu$ if $1\le\nu\le g$, and of $z_{\nu+1}$ if $g+s\le\nu<m$. So the probability is at most $\frac1N$.
+\item \emph{Two of the points $h,h',u',U,v',\overline V,\overline W$.} After (1) and (2) there remain: $h$ with $h'$; $h$ with $U,\overline V,\overline W$; $u'$ with $\overline V,\overline W$; $v'$ with $U,\overline W$; and $h'$ with $\overline W$, $U$ with $\overline W$. In all cases except for the last two, fix $h$; then one of the two points is fixed and the other one is an injective function of $h'$. If $h'=\overline W=\lambda\circ\overline V$, then the block of $h'$ and $\lambda$ is that of $h'$ and $v'$, so $\overline V=h'\circ\lambda=h'\circ v'$ and $v'=\lambda$; this has probability at most $\frac1N$ because of $h$. If $U=\overline W=\lambda\circ\overline V$, then $\lambda=U\circ\overline V$. Here neither $h$ nor $h'$ is sufficient. But in the cut experiment $U$ and $\overline V$ do not depend on $\lambda$, so on average over $\lambda$ this has probability at most $\frac3N$ by \eqref{eq:lambdauniform}.
+\item \emph{Two of the points $w,w_1,w_2,w_3$.} After (1) and (2) there remains $w=w_3=\mu\circ w_2$, that is, $\mu=w\circ w_2$. Since $w$ and $w_2$ do not depend on $\mu$, this has probability at most $\frac3N$ on average over $\mu$.
+\item \emph{One of $w,w_1,w_2,w_3$ and one of $h,h',z_\nu,u',U,v',\overline V,\overline W$.} The second point does not depend on $w$, and the first one is an injective function of $w$.
+\item \emph{One of the points $z_\nu$, and one of $h,h',u',U,v',\overline V,\overline W$ or $z_{\nu'}$ with $\nu'\ne\nu$.} The second point does not depend on $z_\nu$.
+\item \emph{One of the points is $X_\nu$ or $Y_\nu$ with $1\le\nu\le g$.} Suppose that the other point is not $X_{\nu'}$ or $Y_{\nu'}$ with $\nu<\nu'\le g$; otherwise we exchange the two points. Then it is $z_\nu$, or $X_\nu$ or $Y_\nu$, and we are in the case (1) or (2); or it does not depend on $z_\nu$, and then the first point is an injective function of $z_\nu$, if all other variables are fixed.
+\item \emph{One of the points is $X_\nu$ or $Y_\nu$ with $g+s\le\nu<m$, the other one is not as in} (8). This is the same with $z_{\nu+1}$ instead of $z_\nu$, and with the opposite order.
+\end{enumerate}
+So the points \eqref{eq:points} are different, apart from an event of probability $O(m^2/N)$ on average over the common points. Moreover, by (3) and \eqref{eq:cut}, each point of a path which is not imposed or common is equal to a given point with probability at most $\frac CN$, for given common points. The paths for different $l$ are independent given the common points. Hence with probability $1-O(\kappa^2m^2/N)=1-o(1)$ there is no coincidence between points of different paths either, nor between a point of a path and an imposed or common point which does not belong to it; here the points $x_l$ and $y_l$ are included. We condition on this event.
+
+\subsection{Proof of the properties in \texorpdfstring{\hc X}{(X)}}
+\emph{Part} (a). The edges $e_l$ and the blocks at even positions cover the points $x_l,u_l,a_l$, then all inside points of the paths, $v_l$, and the points which are followed at even positions, that is, $d_l$, $\lambda_l$, $h$, $h'$ and all $z_\nu$. The $f_l$ and the blocks at odd positions cover $y_l,v_l,d_l$, the inside points of the paths, $u_l$, and $a_l$, $\mu_l$, $h$, $h'$ and all $z_\nu$. All these points are different, and the sets of the $\lambda_l$ and of the $\mu_l$ are equal. This proves (a). In particular no block is used twice.
+
+\emph{Part} (b). There are $\kappa(2m+8)$ blocks in all, and this is at most $(\log N)^3$ for $N\ge N_0(\eps)$. In (c) below the factors which depend on $\eps$ are absorbed in the same way, with $\ell=(\log N)^3$.
+
+\emph{Part} (c). The last conditioning multiplies the probabilities by at most $2$. As we have seen, a given point is equal to a given one of the $O(\kappa m)$ points of the paths, which is not imposed, with probability at most $\frac CN$; for the common points this is \eqref{eq:lambdauniform}. This gives the first statement, and also the second one, since each block of a path contains a point which is not imposed. Now let $B$ be a given block which contains no imposed point. We consider the blocks of a path which do not contain $u,v,a$ or $d$, in a cut experiment in which they are visible.
+\begin{itemize}
+\item The blocks $\{u',h',U\}$ and $\{v',h',\overline V\}$: here $u'$ and $v'$ are injective functions of $h$, which is independent of $h'$. So each of these blocks is equal to $B$ with probability at most $C/N^2$.
+\item The blocks $\{X_{\nu-1},z_\nu,X_\nu\}$ and $\{Y_{\nu-1},z_\nu,Y_\nu\}$ with $\nu\le g$: the point $X_{\nu-1}$ is an injective function of $z_{\nu-1}$, or of $h'$ if $\nu=1$, and $Y_{\nu-1}$ of $z_{\nu-1}$, or of $w$ if $\nu=1$; these variables are independent of $z_\nu$. So we have the same bound. For $\nu>g+s$ we use $X_\nu$, $Y_\nu$ and $z_{\nu+1}$, or $w$ and $h'$ if $\nu=m$.
+\item The block $\{w_2,\mu,w_3\}$: by \eqref{eq:lambdauniform} we have $\mu\in B$ with probability at most $\frac9N$, and for given $\mu$ the point $w_2$, an injective function of $w$, is in $B$ with probability at most $\frac3N$. In the same way for $\{\overline V,\lambda,\overline W\}$, with $\overline V$ and $h'$.
+\end{itemize}
+There are $O(\kappa m)$ blocks. This proves (c), and hence \hc X and Theorem~\ref{thm:steiner}.\qed
+
+\subsection{An infinite family}\label{ss:family}
+Now we prove Corollary~\ref{cor:netto}. Let $p\equiv7\pmod{12}$ be a prime. As $6$ divides $p-1$, there is $\omega\in\F_p$ of order $6$; then $\omega^2-\omega+1=0$. Let $\chi$ be the quadratic character of $\F_p$, with $\chi(0)=0$. We have $\chi(-1)=-1$ since $p\equiv3\pmod4$.
+
+\emph{The Netto system.} The map $x\mapsto(\omega-1)x+1$ permutes $0,1,\omega$ cyclically, and $\omega-1=\omega^2$ is a square. So the group of the maps $x\mapsto sx+t$, $s$ a non-zero square, $t\in\F_p$, which has $\frac12p(p-1)$ elements, leads to at most $\frac16p(p-1)$ blocks. For $x\ne z$ exactly one of $x-z$ and $z-x$ is a square. If $x-z$ is a square, the map $w\mapsto(x-z)w+z$ sends $0,1,\omega$ to $z$, $x$, $z+\omega(x-z)$; if $z-x$ is a square, we obtain in the same way $x$, $z$ and $x+\omega(z-x)=z+(1-\omega)(x-z)$, and $1-\omega=\omega^{-1}$. So each pair of points is in at least one block, and by counting in exactly one, and the third point is
+\begin{equation}\label{eq:nettothird}
+ z+\omega^{\chi(x-z)}(x-z).
+\end{equation}
+This is the description of the Netto systems given in \cite{DGMOS}, where it is attributed to Delandtsheer, Doyen, Siemons and Tamburini. Since two points of $V=\F_p\times\F_3$ with different second coordinates are in exactly one block of the first kind in \eqref{eq:netto}, \eqref{eq:netto} is a Steiner triple system of order $N=3p$; we have $N\equiv3\pmod6$. The map $\phi(x,i)=i$ has the sum $0$ on all blocks, and $\sum_{v\in V}\phi(v)=p(0+1+2)=0$. The hypothesis on the labels holds with $b=p$ and $K=0$. So the corollary follows from Theorem~\ref{thm:steiner} and the following proposition.
+
+\begin{proposition}\label{prop:gap}
+If $p$ is large, the operator $T$ of the system \eqref{eq:netto} has norm at most $1-\frac1{500}$ on the orthogonal complement of the functions of $\phi(x)-\phi(y)$.
+\end{proposition}
+
+\begin{lemma}\label{lem:twooperators}
+Let $P$ and $S$ be self-adjoint operators of norm at most $1$ on a Euclidean space, let $\mathcal G$ be a subspace, and let $0\le\rho_0,\sigma_0<1$ be such that $Pg=g$ for $g\in\mathcal G$, $|\langle Pf,f\rangle|\le\rho_0\norm f_2^2$ for $f\perp\mathcal G$, and $|\langle Sg,g\rangle|\le\sigma_0\norm g_2^2$ for $g\in\mathcal G$. For $0<\vartheta<1$ the norm of $\vartheta P+(1-\vartheta)S$ is at most
+\[
+ 1-\min\Bigl(\frac{\vartheta(1-\rho_0)(1-\sigma_0)^2}{36},\ \frac{(1-\vartheta)(1-\sigma_0)}2\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The norm of a self-adjoint operator is the maximum of the absolute value of its quadratic form on unit vectors. Let $F=g+f$ be a unit vector with $g\in\mathcal G$ and $f\perp\mathcal G$. As $P$ preserves the orthogonal complement of $\mathcal G$, $|\langle PF,F\rangle|\le1-(1-\rho_0)\norm f_2^2$. And $|\langle SF,F\rangle|\le\sigma_0+2\norm f_2+\norm f_2^2\le\sigma_0+3\norm f_2$. If $\norm f_2\ge\frac16(1-\sigma_0)$, use the first estimate for $P$ and $|\langle SF,F\rangle|\le1$; otherwise $|\langle SF,F\rangle|\le\frac12(1+\sigma_0)$, and $|\langle PF,F\rangle|\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+We write the points as $(\alpha,i)$ with $\alpha\in\F_p$, $i\in\F_3$. Following $(\gamma,k)$ from $(\alpha,i)$ leads to $(-\alpha-\gamma,-i-k)$ if $k\ne i$, and within the fibre $\F_p\times\{i\}$ if $k=i$. The operator $T$ preserves the functions on each set $\Omega_h$, $h\in\F_3$. We show that on the space of the functions with mean $0$ on $\Omega_h$ its norm is at most $1-\frac1{500}$. In both cases below we write $T=\vartheta P+(1-\vartheta)S$, by distinguishing two sets of points $z$. The set to which $z$ belongs is the same for a step and for the reversed step, so $P$ and $S$ are symmetric Markov operators. We use the norm $\norm\cdot_2$ for the uniform distribution on $\Omega_h$.
+
+\emph{First case: $h\ne0$.} Let $((\alpha,i),(\alpha',i'))\in\Omega_h$, so $i'=i-h\ne i$, and let $z=(\gamma,k)$. Let $P$ correspond to the $p$ points $z$ with $k\ne i,i'$, and $S$ to the $2(p-1)$ others; so $\vartheta=\frac p{3p-2}\ge\frac13$. If $k\ne i,i'$, then $k=-i-i'$, and the step leads to the pair of $(-\alpha'-\gamma,i)$ and $(-\alpha-\gamma,i')$. Here $\gamma$ is uniform, and the difference of the first coordinates is $\alpha-\alpha'$ as before. So $P$ is the orthogonal projection onto the space of the functions of $(\alpha-\alpha',i)$. Let $\mathcal G$ be the space of those functions of $(\alpha-\alpha',i)$ which have mean $0$. Then $\rho_0=0$. Now let $k=i$. The step leads to the pair of $(-\alpha'-\gamma,i+h)$, because $-i'-i=-2i+h=i+h$, and of $(\alpha'',i)$, where $\alpha''=\gamma+\omega^{\chi(\alpha-\gamma)}(\alpha-\gamma)$ by \eqref{eq:nettothird}. Consider this for fixed $\alpha-\alpha'$ and $\alpha-\gamma\ne0$, and uniform $\alpha$. The difference $-\alpha'-\gamma-\alpha''$ is $-3\alpha$ plus a term which is fixed, so it is uniform on $\F_p$. In the same way for $k=i'$; there the new first index is $i'=i-h$. Hence for $g\in\mathcal G$, the orthogonal projection of $Sg$ to $\mathcal G$ is the function
+\[
+ \tfrac12\bigl(\bar g(i+h)+\bar g(i-h)\bigr)=-\tfrac12\bar g(i),
+\]
+where $\bar g(i)$ is the mean of $g(\cdot,i)$, and $\sum_i\bar g(i)=0$. So $\sigma_0=\frac12$. Lemma~\ref{lem:twooperators} gives the bound $1-\frac1{432}$.
+
+\emph{Second case: $h=0$.} Now $\Omega_0$ consists of the pairs $((\alpha,i),(\alpha',i))$ with $\alpha\ne\alpha'$. Let $P$ correspond to the $2p$ points $z=(\gamma,k)$ with $k\ne i$, and $S$ to the $p-2$ points in the fibre of $i$; so $\vartheta=\frac{2p}{3p-2}\ge\frac23$. A step of the first kind leads to the pair of $(-\alpha'-\gamma,i'')$ and $(-\alpha-\gamma,i'')$, where $i''=-i-k$ is one of the two indices different from $i$, with probability $\frac12$ each. The difference $\delta=\alpha-\alpha'$ is preserved, and $\gamma$ is uniform. So if $\bar F(\delta,i)$ denotes the mean of $F$ over the pairs in the fibre of $i$ with difference $\delta$, then $PF=\frac12\sum_{i''\ne i}\bar F(\delta,i'')$. This operator is the identity on the functions of $\delta$, it is $-\frac12$ on the functions of $(\delta,i)$ with $\sum_i\bar F(\delta,i)=0$ for all $\delta$, and $0$ on the orthogonal complement of the functions of $(\delta,i)$. Let $\mathcal G$ be the space of the functions of $\delta$ with mean $0$. So $\rho_0=\frac12$. We claim that $S$ satisfies the hypothesis of the lemma with $\sigma_0=\frac12+O(p^{-1/2})$. This gives the bound $1-\frac23\cdot\frac12\cdot\frac{0.49^2}{36}\le1-\frac1{500}$ for large $p$.
+
+\emph{Proof of the claim.} Consider a step with $z=(\gamma,i)$, and let $\beta=\alpha-\gamma$; so $\beta\ne0$ and $\beta\ne\delta$, since $\alpha'-\gamma=\beta-\delta$. By \eqref{eq:nettothird} the new difference is
+\begin{equation}\label{eq:newdifference}
+ \delta'=\omega^{\chi(\beta-\delta)}(\beta-\delta)-\omega^{\chi(\beta)}\beta .
+\end{equation}
+It depends only on $\delta$ and $\beta$. So for $g\in\mathcal G$ we have $Sg=Mg$, where $Mg(\delta)=\frac1{p-2}\sum_{\beta\ne0,\delta}g(\delta')$. We estimate the norm of $M$ on the functions on $\F_p^*$ with mean $0$. Write $M=M_1+M_2$, where $M_1$ is the part of the sum with $\chi(\beta)=\chi(\beta-\delta)$ and $M_2$ the part with $\chi(\beta)=-\chi(\beta-\delta)$.
+
+If $\chi(\beta)=\chi(\beta-\delta)=\epsilon$, then $\delta'=-\omega^\epsilon\delta$. The number of such $\beta$ is
+\[
+ \sum_{\beta\ne0,\delta}\frac{(1+\epsilon\chi(\beta))(1+\epsilon\chi(\beta-\delta))}4=\frac{p-3}4 ,
+\]
+because the sums of $\chi(\beta)$, $\chi(\beta-\delta)$ and $\chi(\beta)\chi(\beta-\delta)$ over $\beta\ne0,\delta$ are $-\chi(\delta)$, $-\chi(-\delta)=\chi(\delta)$ and $-1$. So $M_1g(\delta)=\frac{p-3}{4(p-2)}(g(-\omega\delta)+g(-\omega^{-1}\delta))$, and $M_1$ has norm at most $\frac12$.
+
+If $\chi(\beta-\delta)=\epsilon=-\chi(\beta)$, then $\delta'=(\omega^\epsilon-\omega^{-\epsilon})\beta-\omega^\epsilon\delta$. As $\omega^2\ne1$, this is a polynomial of degree $1$ in $\beta$, and its zero $\omega^\epsilon\delta/(\omega^\epsilon-\omega^{-\epsilon})$ is different from $0$ and from $\delta$. Let $\psi\ne1$ be a multiplicative character of $\F_p$, with $\psi(0)=0$. Then
+\[
+ M_2\psi(\delta)=\frac1{p-2}\sum_{\epsilon=\pm1}\ \sum_{\beta\ne0,\delta}\frac{(1+\epsilon\chi(\beta-\delta))(1-\epsilon\chi(\beta))}4\,\psi\bigl((\omega^\epsilon-\omega^{-\epsilon})\beta-\omega^\epsilon\delta\bigr).
+\]
+Expanding the product, we obtain eight sums over $\beta$ of products of characters of polynomials of degree $1$ with different zeros, and the factor $\psi(\cdot)$ is not trivial. By Weil's bound \cite{Weil} each of them is at most $2\sqrt p+2$ in absolute value. So $|M_2\psi(\delta)|\le Cp^{-1/2}$ for all $\delta$. Now $M_2$ commutes with the maps $g(\delta)\mapsto g(s\delta)$ for all non-zero squares $s$, by \eqref{eq:newdifference}. So it preserves the spaces spanned by $\psi$ and $\psi\chi$, where $\psi$ runs over the characters; these spaces are orthogonal to each other for different pairs $\{\psi,\psi\chi\}$. Let $g=\sum_\psi\hat g(\psi)\psi$ have mean $0$, that is, $\hat g(1)=0$. The component of $M_2g$ in the space spanned by $\psi$ and $\psi\chi$ is $\hat g(\psi)M_2\psi+\hat g(\psi\chi)M_2(\psi\chi)$, whose norm is at most $Cp^{-1/2}(|\hat g(\psi)|^2+|\hat g(\psi\chi)|^2)^{1/2}$. Summing the squares gives $\norm{M_2g}_2\le Cp^{-1/2}\norm g_2$. This proves the claim.
+\end{proof}
+
+We have also computed the norms numerically for small $p$. For $p=7,19,31,43,67,79$ the norm of $T$ on the functions with mean $0$ on $\Omega_0$ is $0.79$, $0.85$, $0.86$, $0.87$, $0.87$ and $0.85$, and for $\Omega_h$ with $h\ne0$ it decreases from $0.49$ to $0.35$. \programsplace

@@ -1,0 +1,45 @@
+Third-party code
+================
+
+The folder GrayCodes/VdW/ (22 Lean files) is derived from
+
+    formalization-beyond-bethe
+    https://github.com/nimaanari/formalization-beyond-bethe
+    commit 325cda6
+    Copyright (c) 2026 Nima Anari
+    Licensed under the Apache License, Version 2.0
+    (copy in GrayCodes/VdW/LICENSE-Apache-2.0.txt)
+
+The files have been MODIFIED. They were ported from Lean/Mathlib v4.30.0 to v4.36.0, and the module paths were
+renamed from BeyondBethe.* to GrayCodes.VdW.*. Each file says so in its header, and changes to the code are marked
+with a comment "PORT:". One theorem of the original that is not needed here was left out
+(see GrayCodes/VdW/SourceBetheLower.lean). The namespace BeyondBethe of the original is kept.
+
+Only the files needed for Gurvits's Bethe lower bound on the permanent were taken.
+
+The files were later ported to the Lean module system (header "module", "public import", exposed public section, and an
+import of Mathlib in files that import parts of it). All these changes were made for the folder gray-codes/lean of the
+repository https://github.com/emmavine/asymptotic-combinatorics; the files of GrayCodes/VdW/ and
+GrayCodes/VanDerWaerden.lean are copied from it without further change. GrayCodes/Definitions.lean is the part of the
+file of the same name which they need (as in intercalates/lean of the same repository).
+
+Origin of the other files
+=========================
+
+Groups/
+
+are unmodified copies of files of group-transversals/lean of the same repository, by the same author, under the same
+license (Apache License, Version 2.0). Only the files needed here were taken.
+
+Sequential/ and Schedules/
+
+are unmodified copies of files of the same folders of group-transversals/lean, which come from random-schedules/lean.
+
+Spectrum/, Challenge.lean, Solution.lean
+
+were written for this work.
+
+Mathematical credits
+====================
+
+See README.md and the article.

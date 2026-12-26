@@ -1,0 +1,73 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Results}
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with $n$ symbols, such that every symbol occurs exactly once in each row and in each column. For two Latin squares $J$ and $K$ of order $n$, let $r(J,K)$ be the number of different pairs $(J(x,y),K(x,y))$, where $(x,y)$ runs over the $n^2$ cells. We have $n\le r(J,K)\le n^2$. The value $n$ is obtained if $K$ is $J$ with other names for the symbols, and $n^2$ if the squares are orthogonal; then $K$ is called an \emph{orthogonal mate} of $J$. The value $n+1$ is impossible (Section~\ref{ss:fact}).
+
+If both squares are free, the possible values are known. Colbourn and Zhu \cite{CZ} and Zhu and Zhang \cite{ZZ} proved that for $n\ge7$ they are all the integers from $n$ to $n^2$ except $n+1$ and $n^2-1$. Here we prescribe $J$. This is a different problem: for instance, for every $n\notin\{1,3\}$ there are Latin squares of order $n$ without orthogonal mate \cite{WW,Eva}. Most values are nevertheless possible, for every $J$.
+
+How far one can go depends on the partial transversals of $J$. A \emph{partial transversal} is a set of cells which are in different rows, in different columns and contain different symbols. Let $n+\col_J$ be the least number of partial transversals into which the cells of $J$ can be divided. An orthogonal mate exists if and only if $\col_J=0$. Our main theorem is the following.
+
+\begin{maintheorem}\label{thm:chi}
+There are absolute constants $C$ and $n_0$ such that for all $n\ge n_0$ and every Latin square $J$ of order $n$, every integer $r$ with
+\[
+ n+8\le r\le n^2-Cn\bigl(\col_J+\sqrt{n\log n}\bigr)
+\]
+is equal to $r(J,K)$ for some Latin square $K$ of order $n$. The values $n$ and $n+6$ are also possible.
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:sharp}
+If $n$ is a prime number and $J$ is the addition table of $\Z/n$, then no Latin square $K$ satisfies $r(J,K)\in\{n+1,n+2,n+3,n+4,n+5,n+7\}$.
+\end{maintheorem}
+
+So the bound $n+8$ in Theorem~\ref{thm:chi} is optimal for every large prime number $n$, and hence in any statement for all large $n$ and all squares $J$. The upper end becomes explicit if we use what is known about partial transversals.
+
+\begin{maincorollary}\label{thm:main}
+Let $0<\gamma<\frac1{96}$. There is $n_0$ such that for all $n\ge n_0$ and every Latin square $J$ of order $n$, every integer $r$ with
+\[
+ n+8\le r\le n^2-n^{5/3-\gamma}
+\]
+is equal to $r(J,K)$ for some Latin square $K$ of order $n$.
+\end{maincorollary}
+
+This follows from a theorem of Kang, K\"uhn, Methuku and Osthus on edge colourings of hypergraphs (Section~\ref{ss:input}). For the tables of groups more is known, and the interval is longer.
+
+\begin{maincorollary}\label{cor:groups}
+There are absolute constants $C$ and $n_0$ such that if $n\ge n_0$ and $J$ is the multiplication table of a group of order $n$, then every integer $r$ with
+\[
+ n+8\le r\le n^2-Cn\sqrt{n\log n}
+\]
+is equal to $r(J,K)$ for some Latin square $K$ of order $n$.
+\end{maincorollary}
+\begin{proof}
+For large $n$ the cells of the table can be divided into $n+2$ partial transversals, or into $n$, by \cite[Theorem~B]{GT}; for abelian groups this was known before, see \cite{GHM}. So $\col_J\le2$, and Theorem~\ref{thm:chi} applies.
+\end{proof}
+
+For example, let $n$ be a large prime number and $J$ the addition table of $\Z/n$. Then the values between $n$ and $n^2-Cn\sqrt{n\log n}$ are exactly $n$, $n+6$ and the integers from $n+8$ on. It is conjectured that $\col_J\le2$ for all Latin squares $J$, by Cavenagh and Kuhl and by Besharati, Goddyn, Mahmoodian and Mortezaeefar (see \cite[Conjecture~1.7]{KKMO}). Under this conjecture, Corollary~\ref{cor:groups} is true for all Latin squares.
+
+\subsection{What we use}\label{ss:input}
+The proofs of Theorems~\ref{thm:chi} and~\ref{thm:sharp} are complete, apart from standard facts (Hall's theorem, the van der Waerden bound for permanents, Chernoff bounds, the Lov\'asz local lemma). One step in the proof of Theorem~\ref{thm:chi} is a published theorem of Asratian and Mirumian on edge colourings of bipartite graphs. Since we could not read the original paper, we include a short proof of the case which we need, in Appendix~\ref{app:AM}.
+
+For Corollary~\ref{thm:main} we use one external theorem, whose proof we have not checked. By \cite[Corollary~1.6]{KKMO}, for $k=3$: if $0<\gamma<\frac1{96}$, then for large $n$ the edges of every $3$-uniform hypergraph on $3n$ vertices, with maximum degree at most $n$ and such that two vertices are in at most one common edge, can be coloured with $n+n^{2/3-\gamma}$ colours so that edges with the same colour are disjoint. The rows, columns and symbols of a Latin square $J$ are the vertices of such a hypergraph, whose edges are the cells, and a set of disjoint edges is a partial transversal. So
+\begin{equation}\label{eq:KKMO}
+ \col_J\le n^{2/3-\gamma}\qquad\text{for all Latin squares $J$ of order }n\ge n_0(\gamma).
+\end{equation}
+This application is mentioned in \cite[Section~1.3.2]{KKMO}. Corollary~\ref{cor:groups} and Remark~\ref{rem:weak} below use the companion paper \cite{GT}, a preprint which has not been peer reviewed.
+
+\begin{proof}[Proof of Corollary~\ref{thm:main}]
+Choose $\gamma'$ with $\gamma<\gamma'<\frac1{96}$, and use \eqref{eq:KKMO} with $\gamma'$. For large $n$ we have $Cn(\col_J+\sqrt{n\log n})\le n^{5/3-\gamma}$, and Theorem~\ref{thm:chi} applies.
+\end{proof}
+
+\begin{remark}\label{rem:weak}
+The theorem of \cite{KKMO} can be avoided if a much weaker bound is sufficient. Let $J$ be any Latin square of order $n$. Consider the hypergraph whose vertices are the $n^2$ cells and the $3n^2$ pairs $(i,v)$, where $1\le i\le n$ and $v$ is a row, a column or a symbol, and whose edges are the $n^3$ sets $\{e,(i,x),(i,y),(i,z)\}$, where $e$ is the cell in the row $x$ and the column $y$, and $z$ is its symbol. A set of disjoint edges defines $n$ disjoint partial transversals. We apply \cite[Proposition~4.2]{GT}, which analyses a random greedy procedure, with all weights equal to $\frac1n$. Each row, each column and each symbol has $n$ cells, and by this proposition one can achieve that at most $\frac12n^{1-2\cdot10^{-6}}$ of them are in no partial transversal. So each remaining cell has a common row, column or symbol with at most $\frac32n^{1-2\cdot10^{-6}}$ others. We divide the remaining cells greedily into at most $\frac32n^{1-2\cdot10^{-6}}+1$ partial transversals. Hence $\col_J\le\frac32n^{1-2\cdot10^{-6}}+1$ for large $n$, and by Theorem~\ref{thm:chi} all integers from $n+8$ to $n^2-n^{2-10^{-6}}$ are values of $r(J,\cdot)$, for every Latin square $J$ of large order $n$.
+\end{remark}
+
+\subsection{Related work}\label{ss:credit}
+We have found no earlier theorem on the values of $r(J,K)$ for a prescribed square $J$, but our search was not exhaustive. Belyavskaya studied $r$-orthogonality \cite{Bel76,Bel82,Bel91}, in connection with the \emph{partial admissibility} of a quasigroup, which is a property of one square. We have not been able to read these papers, and some of our statements may overlap with them. We know \cite{CZ,ZZ,WW,Eva} only through their abstracts or reviews, or through \cite{Bereg}. For a random square $K$, it is shown in the preprint \cite{Sup} that the number $r(J,K)$ is close to $(1-\e^{-1})n^2$, with fluctuations of order $n$; the methods are different.
+
+\leanstatus
+
+\subsection{The idea}\label{ss:idea}
+Each new symbol of $K$ occupies a set of $n$ cells of $J$, one in each row and column. So we have to divide the cells of $J$ into $n$ such sets, and to control how many symbols of $J$ each of them meets. We divide the symbols of $J$ into a small set and a large one, and treat the cells of the two sets separately. For the large set we produce a division in which almost all the $n$ cells of each new symbol contain different old symbols; it is obtained from a division into partial transversals by a repair. We join it to the trivial division by a path with short steps. The number of pairs changes along this path, in a way which we do not control, but by at most $3n$ at each step. The small set is used to fill the gaps: its symbols can be rearranged so as to give every excess from $8$ to $4n$. The delicate part is to start this interval at $8$, for an arbitrary square $J$, because in some squares, such as the addition tables of prime order, the smallest rearrangements are impossible.
+
+\subsection{Conventions}
+$\log$ is the natural logarithm. We say that a statement is true for $n$ large if it is true for $n\ge n_0$, where $n_0$ does not depend on $J$.

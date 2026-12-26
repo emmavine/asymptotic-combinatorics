@@ -1,0 +1,23 @@
+Origin of the code
+==================
+
+Groups/, Challenge.lean, Solution.lean
+
+were written for this work. Groups/McDiarmid.lean restates, with its proof, McDiarmid's inequality for a finite product
+space; its definitions and proofs are taken from an earlier formalization by the same author.
+
+Sequential/Statement.lean, and the files EdgeProbability, Expansion, Host, Interface, Lemma2Base, Lemma5, Lemma5B, LotE,
+Process and Statement of Schedules/
+
+are unmodified copies of files of random-schedules/lean of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0).
+
+No file of this folder is taken or adapted from the code of a third party. Mathlib is used as a dependency.
+
+Mathematical credits
+====================
+
+See README.md and the article.

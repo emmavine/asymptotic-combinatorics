@@ -1,0 +1,71 @@
+version: "v0.4"
+
+project:
+  name: "The numbers of pairs in superpositions with a given Latin square"
+  description: >-
+    Which numbers of different pairs of symbols occur when a given Latin square is superposed with another one. One
+    corollary assumes a published theorem of Kang, Kuhn, Methuku and Osthus; the other theorems have no hypothesis. The
+    formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05C70"]
+
+sources:
+  - title: "The numbers of pairs in superpositions with a given Latin square"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25669187"
+    type: "original-proof"
+    relationship: "other"
+    location: "latin-superposition-spectrum/article/latin-superposition-spectrum.pdf in this repository"
+    note: >-
+      Theorems A, B and A.1, Corollary D and, assuming KKMO, Corollary C are formalized.
+  - title: "Kang, Kuhn, Methuku, Osthus"
+    authors: ["Dong Yeap Kang", "Tom Kelly", "Daniela Kuhn", "Abhishek Methuku", "Deryk Osthus"]
+    id: "arXiv:2010.04183"
+    type: "paper"
+    relationship: "background"
+    note: "Corollary 1.6 is assumed, as the hypothesis KKMO of theoremStrong only. Not proved here."
+  - title: "formalization-beyond-bethe"
+    authors: ["Nima Anari"]
+    id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    type: "formalization"
+    relationship: "background"
+    note: "Part of its code is used, modified, in GrayCodes/VdW/; see NOTICE."
+
+status:
+  scope: >-
+    The theorems of Challenge.lean. theoremStrong assumes KKMO. Not formalized: the theorem of Kang, Kuhn, Methuku and
+    Osthus, Lemma 2.3 as stated, the numerical searches. The seven sorry of Challenge.lean are the statements to be proved;
+    their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The results and first proofs were found with Astra 6.3; they were checked, rewritten and formalized in Lean with
+        Claude models.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The number q of the article (least number of extra partial transversals) is replaced by any number m for which the
+    cells are covered, which is equivalent. Lemma 2.3 is replaced by another argument. Constants are not explicit.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human has reviewed the work. A separate AI agent audited the working files, not this folder: statements compared with
+    the article, modules compiled again, three standard axioms. Its check by leanchecker was not finished when this folder
+    was prepared.

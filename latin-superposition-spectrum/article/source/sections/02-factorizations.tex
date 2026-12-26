@@ -1,0 +1,48 @@
+\section{Factorizations and their excess}\label{sec:fact}
+
+\subsection{Definitions}\label{ss:fact}
+Let $J$ be a Latin square of order $n$. We denote the symbols of $J$ by small letters, and by the corresponding capital letter the bijection from the rows to the columns whose graph is the set of the cells which contain the symbol: the cell $(x,Ax)$ contains $a$. The cells form the edges of the complete bipartite graph between the rows and the columns. For a set $S$ of $h$ symbols, let $G_S$ be the graph of the cells which contain a symbol of $S$; it is $h$-regular. A \emph{factor} is a set of $n$ cells with one cell in each row and each column; we also regard it as a bijection from the rows to the columns. A \emph{factorization} of $G_S$ is a partition of its cells into $h$ factors. Since every regular bipartite graph has a factorization (by Hall's theorem),
+\begin{equation}\label{eq:extend}
+ \text{all sets of disjoint factors contained in $G_S$ can be extended to a factorization of $G_S$.}
+\end{equation}
+
+For a factor $F$ let $d(F)$ be the number of the symbols of $J$ on $F$. The \emph{excess} of a factorization is
+\[
+ e=\sum_F(d(F)-1),\qquad 0\le e\le h(h-1).
+\]
+We say that $S$ \emph{realises} $e$ if $G_S$ has a factorization of excess $e$. Then every set which contains $S$ realises $e$, because the other symbols can be left unchanged. If $S_1,S_2$ are disjoint and realise $e_1$, $e_2$, then $S_1\cup S_2$ realises $e_1+e_2$. The factorizations of the whole set of cells, with a name for each factor, are the Latin squares $K$ of order $n$, and
+\begin{equation}\label{eq:r}
+ r(J,K)=n+e .
+\end{equation}
+
+The excess $1$ is impossible: one factor would contain exactly two symbols and each other one only one symbol, that is all its $n$ cells; then only one symbol would be left for the first factor. Two disjoint factors can be exchanged on some rows as follows.
+
+\begin{lemma}\label{lem:exchange}
+Let $N$ and $D$ be disjoint factors, where $D$ is the set of all cells which contain a symbol $d$, and $N$ does not contain $d$. Let $I$ be a set of rows, neither empty nor containing all rows, which is a union of cycles of the permutation $N^{-1}D$. Then exchanging the cells of $N$ and $D$ in the rows of $I$ gives two factors, and the sum of the numbers $d(F)-1$ increases by $1+s$, where $s$ is the number of symbols which $N$ contains both in a row of $I$ and in a row outside $I$.
+\end{lemma}
+\begin{proof}
+$I$ is invariant under $N^{-1}D$, so $N$ and $D$ map $I$ to the same set of columns. The new factors contain $d$ and the symbols of $N$ on $I$, respectively $d$ and the symbols of $N$ outside $I$.
+\end{proof}
+
+\subsection{Three lemmas}
+
+\begin{lemma}\label{lem:steps}
+Any two factorizations of $G_S$ are connected by a sequence of factorizations of $G_S$ in which each step replaces at most three factors. Each step changes the excess by at most $3(h-1)$, where $h=|S|$.
+\end{lemma}
+\begin{proof}
+A factorization is a proper edge colouring of the $h$-regular bipartite graph $G_S$ with $h$ colours, up to the names of the colours. So the first statement is a case of the theorem of Asratian and Mirumian \cite{AM}, which is proved in Appendix~\ref{app:AM} (Theorem~\ref{thm:AM}). For the second one, $1\le d(F)\le h$ for every factor.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+Every set of $h$ symbols realises an excess which is at least $\frac{h^2}{2\e^2}-h$.
+\end{lemma}
+\begin{proof}
+By the van der Waerden bound (theorem of Egorychev and Falikman) a $j$-regular bipartite graph with $n+n$ vertices has at least $j^nn!/n^n\ge(j/\e)^n$ perfect matchings. Choosing the factors one after the other, we see that there are at least $\prod_{j=1}^h(j/\e)^n\ge(h/\e^2)^{hn}$ factorizations of $G_S$ with numbered factors. Suppose that $\sum_Fd(F)\le M$ for all of them. A numbered factorization is determined by the sets of symbols on its factors, for which there are at most $2^{h^2}$ choices, and by the symbol of each factor in each row. By the inequality between the geometric and the arithmetic mean, there are at most $2^{h^2}(M/h)^{hn}$ factorizations. As $h\le n$, we get $M\ge2^{-h/n}h^2/\e^2\ge\frac{h^2}{2\e^2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:interval}
+Let $S$ and $S'$ be disjoint sets of symbols, and $h=|S'|$. Suppose that $S$ realises all integers from $u$ to $v$, that $v-u+1\ge3(h-1)$, and that $S'$ realises $E$. Then $S\cup S'$ realises all integers from $u$ to $v+E$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:steps} there is a sequence $0=e_0,e_1,\dots,e_l=E$ of excesses which are realised by $S'$, with $|e_i-e_{i-1}|\le3(h-1)$. So $S\cup S'$ realises all the integers in the intervals $[u+e_i,v+e_i]$. Two consecutive ones overlap, or no integer lies between them. So the union of these intervals contains all integers from $u$ to $v+E$.
+\end{proof}

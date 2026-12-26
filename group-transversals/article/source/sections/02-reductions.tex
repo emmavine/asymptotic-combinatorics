@@ -1,0 +1,73 @@
+\section{Notation, and proofs of the other results from Theorem~\ref{thm:completion}}\label{sec:reductions}
+
+\subsection{Notation}\label{ss:notation}
+Let $G$ be a group of order $n$, and let $H$, $\pi$ and $\sigma$ be as in the introduction. The elements of $H$ are called \emph{labels}. Put $b=n/|H|$; each label is the label of exactly $b$ names of each of the three kinds $A,B,C$. The names in $A\cup B$ are called \emph{vertices}, and $A$ and $B$ are the two \emph{sides}. The names in $C$ are called \emph{colours}.
+
+A \emph{cell} is a triple $e=\{x,y,z\}$ with $x\in A$, $y\in B$, $z\in C$ and $xy=z$ in $G$. Let $\Edges$ be the set of the $n^2$ cells. Two names of different kinds lie in exactly one common cell, and each name lies in $n$ cells. Two cells \emph{meet} if they have a common name; then they have only one. So a cell is an edge of the complete bipartite graph with sides $A$ and $B$, and the colours form a proper edge-colouring of this graph by $n$ perfect matchings. We say that a set of cells is a \emph{matching} if no two of them meet, that is, a partial transversal; and that it is \emph{rainbow} if its cells have distinct colours. For a set $Q$ of cells and a name $v$ let $d_Q(v)$ be the number of cells of $Q$ which contain $v$, and let $V(Q)$ be the set of vertices and $C(Q)$ the set of colours in the cells of $Q$. For a cell $e=\{x,y,z\}$
+\begin{equation}\label{eq:label}
+ \pi(x)+\pi(y)=\pi(z).
+\end{equation}
+
+Throughout, $I$ is a set of $n$ indices, and $c$, $C$ are positive constants which may change from line to line; they are absolute, unless a dependence is indicated. The number $K$ is fixed, and all statements are for $n$ large, depending on $K$. We say that an event has probability $1-o(1)$ if this holds uniformly over all groups of order $n$ and all data considered. We often use Chernoff's inequality: if $X$ is a sum of independent indicators with mean $\mu$, then $\PP(|X-\mu|\ge\delta\mu)\le2\exp(-\delta^2\mu/3)$ for $0<\delta\le1$, and Hoeffding's inequality $\PP(|X-\mu|\ge\lambda)\le2\exp(-2\lambda^2/N)$ if there are $N$ indicators.
+
+\subsection{The sum of all labels}
+
+\begin{lemma}\label{lem:sigma}
+If $\sigma\ne0$, then $\sigma$ is the only element of order $2$ of $H$, $b$ is odd and $n$ is even. Moreover $\sigma=0$ if and only if the Sylow $2$-subgroups of $G$ are trivial or not cyclic.
+\end{lemma}
+\begin{proof}
+Grouping each element of $H$ with its opposite, $\sum_{h\in H}h$ is the sum of the elements of $\{h:2h=0\}$. This is an elementary abelian $2$-group; the sum of its elements is $0$ if its order is $1$ or at least $4$, and it is the unique element $\tau$ of order $2$ if its order is $2$. As $\sigma=b\sum_{h\in H}h$, we have $\sigma\ne0$ if and only if $H$ has a unique element $\tau$ of order $2$ and $b$ is odd, and then $\sigma=\tau$. In this case the Sylow $2$-subgroup of $H$ is cyclic and not trivial, and it is isomorphic to those of $G$, because $b=|[G,G]|$ is odd. Conversely, if the Sylow $2$-subgroups of $G$ are cyclic and not trivial, then by Burnside's theorem $G$ has a normal subgroup of odd order whose quotient is isomorphic to them. It contains $[G,G]$, so $b$ is odd and the Sylow $2$-subgroup of $H$ is cyclic and not trivial; hence $H$ has a unique element of order $2$.
+\end{proof}
+
+\subsection{The upper bounds}
+
+\begin{lemma}\label{lem:upper}
+Let $E$ be a set of cells such that every name lies in at least $n-K$ cells of $E$, and let $0\le s\le2$. The number of families $(F_i)_{i\le n+s}$ of matchings which partition $E$ is at most $\exp(n^2(\log n-3+O_K(n^{-1/3})))$.
+\end{lemma}
+\begin{proof}
+This is the argument of \cite{BDS}. Suppose that there is such a family, and choose one at random, uniformly. Give to the cells independent priorities, uniform on $[0,1]$, and reveal the indices $i(e)$ of the cells in the order of decreasing priorities. By the chain rule, the entropy of the family is the mean of the sum over $e$ of the entropy of $i(e)$ given what was revealed before. The latter is at most the mean of $\log N_e$, where $N_e$ is the number of indices $j$ such that no cell of $F_j$ which meets $e$ has been revealed. Fix the family, and let $u$ be the priority of $e$. If $F_j$ covers the three names of $e$ and $j\ne i(e)$, then three different cells of $F_j$ meet $e$, and the probability that none of them has been revealed is $u^3$. Each name is missed by at most $K+s$ of the $F_j$. So the mean of $N_e$, given the family and $u$, is at most $1+3(K+s)+(n+s)u^3$. By Jensen's inequality the logarithm of the number of families is at most
+\[
+ |E|\int_0^1\log\bigl(C_K+(n+s)u^3\bigr)\dif u=|E|\bigl(\log n-3+O_K(n^{-1/3})\bigr).
+\]
+For the last estimate write $\log(C_K+(n+s)u^3)=\log((n+s)u^3)+\log(1+C_K/((n+s)u^3))$ and substitute $u=n^{-1/3}w$ in the integral of the second term, which is integrable over $w\in(0,\infty)$. Finally $|E|=n^2+O(Kn)$.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{thm:count} and~\ref{thm:chi} and of Corollary~\ref{cor:prescribed}}\label{ss:deduction}
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Take $E=\Edges$ and $U_i=\varnothing$ in Theorem~\ref{thm:completion}. The balance condition is $\sigma=0$. The theorem counts families indexed by $I$, so it gives $n!\dec(G)$, and $\log n!=O(n\log n)$. This proves the assertion for $n\ge n_0(0)$. For the finitely many smaller groups with $\sigma=0$ it suffices to know that $\dec(G)\ge1$; this follows from the theorem of Hall--Paige type \cite[Section~1]{EMM} quoted above, by translating one transversal.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:prescribed}]
+Let $E$ be the set of the cells outside $\bigcup_iF_i^0$, and let $U_i$ be the set of the names covered by $F_i^0$. The conditions \eqref{eq:gaps} hold, and $U_i$ has the signed sum $0=\sigma$ since it is a union of disjoint cells.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chi}]
+Each partial transversal has at most $n$ cells, so $\chi(G)\ge n$, and if $\sigma=0$ there is equality by Theorem~\ref{thm:count}. Let $\sigma\ne0$. Then there is no transversal, each partial transversal has at most $n-1$ cells, and $(n+1)(n-1)<n^2$. So $\chi(G)\ge n+2$.
+
+By Lemma~\ref{lem:sigma}, $2\sigma=0$ and $n$ is even. As all labels occur equally often on $C$, there is an involution $z\mapsto z'$ without fixed points on $C$ such that $\pi(z')=\pi(z)+\sigma$. Write $C$ as a disjoint union $C_1\cup C_2$ such that each pair $\{z,z'\}$ has one element in each part; so $|C_1|=|C_2|=n/2$. For $l=1,2$ there is a partial transversal $Q_l$ with set of colours $C_l$: choose a cell for one colour after the other; after $j<n/2$ choices, the rows and the columns already used exclude at most $2j<n$ of the cells of the next colour. The sets $Q_1$ and $Q_2$ are disjoint and have $n$ cells together. Let $E=\Edges\setminus(Q_1\cup Q_2)$, and index the cells of $Q_1\cup Q_2$ by $I$. For the cell $\{x,y,z\}$ with index $i$ let
+\[
+ U_i=\{x,y,z'\}.
+\]
+Then \eqref{eq:gaps} holds with $K=2$: a vertex belongs to $U_i$ if and only if it belongs to the cell of index $i$, and each colour belongs to exactly one cell of $Q_1\cup Q_2$ and to exactly one set $U_i$. By \eqref{eq:label}, $\pi(x)+\pi(y)-\pi(z')=-\sigma=\sigma$. So Theorem~\ref{thm:completion} gives $\exp(n^2(\log n-3+O(n^{-c})))$ partitions of $E$ into $n$ partial transversals with $n-1$ cells. Together with $Q_1$ and $Q_2$ we obtain partitions of $\Edges$ into $n+2$ partial transversals. The corresponding upper bound is Lemma~\ref{lem:upper} with $K=0$, $s=2$; forgetting the order of the parts changes the logarithm by $O(n\log n)$ only.
+\end{proof}
+
+In Theorem~\ref{thm:completion} the condition \eqref{eq:balance} is necessary: summing $\sgn(v)\pi(v)$ over the names covered by $F_i$ gives $0$, and summing over all names gives $\sigma+\sigma-\sigma=\sigma$. The upper bound for the number of families is Lemma~\ref{lem:upper} with $s=0$. So it remains to prove the lower bound under the condition \eqref{eq:balance}.
+
+\subsection{Setting for the proof of the lower bound}\label{ss:setting}
+From now on $E$ and $(U_i)$ are fixed, with \eqref{eq:gaps} and \eqref{eq:balance}. Let $V_i=(A\cup B\cup C)\setminus U_i$. We say that the pair $(i,v)$ is \emph{admissible} if $v\in V_i$, and that an \emph{assignment} $(i,e)$ is admissible if $e\in E$ and the three names of $e$ are in $V_i$. By \eqref{eq:gaps}
+\begin{equation}\label{eq:margins}
+ |V_i\cap A|=|V_i\cap B|=|V_i\cap C|\quad(i\in I),\qquad|\{i:v\in V_i\}|=d_E(v)\quad(\text{all names }v).
+\end{equation}
+For each index only $3K$ names are not admissible, for each name at most $K$ indices, and at most $K$ cells of $\Edges\setminus E$ contain it. These exceptions are negligible everywhere below, because we always have at least $n^{1-c}$ choices; at first reading one may assume that $K=0$. The parameters are
+\begin{equation}\label{eq:parameters}
+ a=10^{-7},\quad t=n^{-a},\quad p=t^4,\quad r=t+p,\quad\beta=t^{20},\quad q=n^{-a/13},\quad\theta=C_0\sqrt q,
+\end{equation}
+where $C_0$ is a large absolute constant, which is chosen in Section~\ref{sec:proof} and depends only on the constant in Proposition~\ref{prop:install}(b). So $\beta<p<t<q<\theta$, up to constants, and all these numbers are at least $n^{-10^{-5}}$.
+
+The proof has the following steps.
+\begin{enumerate}
+\item We choose random sets: a set $E_0$ of cells, and for each index $i$ a set $C_i$ of colours and two disjoint sets $R_i,T_i$ of vertices. We show that, whatever happens later, the cells which remain at the end can be assigned so that every class has the right colours, provided that we may leave some vertices of $R_i$ uncovered in the class $i$ (Section~\ref{sec:closing}).
+\item We put into each class $i$ a small rainbow set $P_i$ of cells, which covers the vertices of $T_i$ twice and avoids $R_i$. The $P_i$ can be modified so as to repair all defects which may occur in the first step (Sections~\ref{sec:corrections} to~\ref{sec:installation}).
+\item We assign almost all other cells by a random greedy procedure, which has at least $\exp(n^2(\log n-3-O(n^{-c})))$ outcomes (Section~\ref{sec:counting}).
+\item For each outcome, we assign the remaining cells by the first step. The classes now have the right colours; each vertex of $T_i$ is covered twice, and some vertices of $R_i$ are not covered. We modify the sets $P_i$ to repair this (Section~\ref{sec:proof}).
+\end{enumerate}

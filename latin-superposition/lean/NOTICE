@@ -1,0 +1,25 @@
+Origin of the code
+==================
+
+Superposition/, Challenge.lean, Solution.lean
+
+were written for this work.
+
+LatinSeq/Statement.lean, Intercalates/Statement.lean, Schedules/Process.lean, Schedules/Martingale.lean
+
+are unmodified copies of files of latin-trilinear-norm/lean of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0).
+
+Schedules/Limit.lean
+
+is an unmodified copy of a file of intercalates/lean of the same repository, by the same author, under the same license.
+
+No file of this folder is taken or adapted from the code of a third party. Mathlib is used as a dependency.
+
+Mathematical credits
+====================
+
+See README.md.

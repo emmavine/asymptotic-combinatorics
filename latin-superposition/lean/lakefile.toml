@@ -1,0 +1,50 @@
+name = "latinSuperposition"
+version = "1.0.0"
+description = "The number of pairs in the random superposition of two Latin squares"
+keywords = ["math", "combinatorics", "Latin square", "orthogonality", "central limit theorem"]
+license = "Apache-2.0"
+defaultTargets = ["Superposition"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Finite processes, the martingale central limit theorem.
+[[lean_lib]]
+name = "Schedules"
+globs = ["Schedules.+"]
+
+# The definition of a Latin square.
+[[lean_lib]]
+name = "LatinSeq"
+globs = ["LatinSeq.+"]
+
+# The definition of an intercalate.
+[[lean_lib]]
+name = "Intercalates"
+globs = ["Intercalates.+"]
+
+# The theorem (`Superposition/Statement.lean`, `Superposition/Theorem.lean`).
+[[lean_lib]]
+name = "Superposition"
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

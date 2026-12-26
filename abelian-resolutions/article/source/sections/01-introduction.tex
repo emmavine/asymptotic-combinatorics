@@ -1,0 +1,96 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Two geometries}\label{ss:geometries}
+A \emph{resolution} of a set of lines, or of any family of subsets of a finite set of points, is a partition of the family into classes, such that in each class every point is contained in exactly one member. For the lines of a projective space a resolution is also called a \emph{parallelism}.
+
+The projective space $\PG(2d-1,2)$ has the $N=2^{2d}-1$ non-zero vectors of $\F_2^{2d}$ as points, and its lines are the triples $\{x,y,z\}$ of points with $x+y+z=0$. The affine space $\AG(d,3)$ has the $N=3^d$ vectors of $\F_3^d$ as points, and its lines are the triples of different points with $x+y+z=0$. In both cases two points lie on exactly one line, so there are $\frac{N(N-1)}6$ lines, and a resolution has $\frac{N-1}2$ classes with $\frac N3$ lines each. It is well known that there are resolutions: in $\AG(d,3)$ one can take the classes of parallel lines, and for $\PG(2d-1,2)$ this follows from results of Zaitsev, Zinoviev and Semakov \cite{ZZS} and, independently, of Baker \cite{Baker}. We count all of them.
+
+\begin{maintheorem}\label{thm:geometries}
+There is an absolute constant $c>0$ such that for large $d$ the number of resolutions of $\PG(2d-1,2)$, and also of $\AG(d,3)$, is
+\[
+ \exp\Bigl(\frac{N(N-1)}6\bigl(\log\tfrac N2-3+O(N^{-c})\bigr)\Bigr),
+\]
+where $N$ is the number of points.
+\end{maintheorem}
+
+In other words, the number is $((1+o(1))\frac N{2\e^3})^{N(N-1)/6}$. Every system of triples such that two points lie in exactly one triple has at most so many resolutions (Section~\ref{ss:upper}). So the two geometries have almost as many resolutions as possible, although they are very special. The smallest cases are $\PG(3,2)$, with $56$ partitions of the points into lines and $240$ resolutions, and $\AG(2,3)$, with a single resolution. The theorem says nothing about such small cases: see Section~\ref{ss:limits}.
+
+\subsection{Triples with sum zero}\label{ss:zerosum}
+Both geometries are special cases of the following situation. Let $W$ be a finite abelian group of order $n$, let $V\subset W$, and let $E$ be a set of triples $\{x,y,z\}\subset V$ of three \emph{different} elements with $x+y+z=0$. For $v\in V$ let $d_E(v)$ be the number of triples in $E$ which contain $v$. We say that $(W,V,E)$ is a \emph{zero-sum system with defect $K$} if
+\begin{enumerate}
+\item[(a)] $|W\setminus V|\le K$, and $d_E(v)\ge\frac{n-K}2$ for all $v\in V$;
+\item[(b)] $W$ has at most $K$ elements $w$ with $2w=0$, or $W=\F_2^m$ for some $m$.
+\end{enumerate}
+In the second case of (b) we have $0\notin V$, because $0$ is in no triple of different elements with sum $0$. A \emph{matching} is a set of disjoint triples.
+
+\begin{maintheorem}\label{thm:zerosum}
+Let $K$ be fixed, let $(W,V,E)$ be a zero-sum system with defect $K$, let $I$ be a finite set of indices, and let $U_i\subset V$ $(i\in I)$ be sets such that
+\begin{equation}\label{eq:gaps}
+ |U_i|\le K\quad(i\in I),\qquad|\{i\in I:v\in U_i\}|=|I|-d_E(v)\le K\quad(v\in V).
+\end{equation}
+If $n\ge n_0(K)$, then $E$ can be partitioned into matchings $F_i$ $(i\in I)$ such that $F_i$ covers exactly the points of $V\setminus U_i$, if and only if for all $i\in I$
+\begin{equation}\label{eq:balance0}
+ 3\ \text{ divides }\ |V\setminus U_i|\qquad\text{and}\qquad\sum_{v\in V\setminus U_i}v=0 .
+\end{equation}
+In this case the number of such families $(F_i)$ is $\exp(|E|(\log\frac n2-3+O_K(n^{-c})))$, where $c>0$ is absolute.
+\end{maintheorem}
+
+The conditions \eqref{eq:gaps} are clearly necessary, apart from the bounds $K$, and so is \eqref{eq:balance0}. So there is no other obstruction, if $n$ is large. For small $n$ there are others. For instance, let $E$ be the set of the $12$ lines of $\AG(2,3)$, let $|I|=5$, let $U_1,U_2,U_3$ be three parallel lines, and $U_4=U_5=\varnothing$. Then \eqref{eq:gaps} and \eqref{eq:balance0} hold with $K=3$. But $F_1$ would consist of two disjoint lines which do not meet $U_1$, that is, of $U_2$ and $U_3$, and in the same way $F_2$ would consist of $U_1$ and $U_3$. So $F_1$ and $F_2$ would not be disjoint.
+
+For Theorem~\ref{thm:geometries} take for $E$ the set of all lines and $U_i=\varnothing$; the condition \eqref{eq:balance0} holds because $3$ divides $N$ and the sum of all points is $0$. We can also prescribe a part of the resolution: if $F^0_1,\dots,F^0_{(N-1)/2}$ are disjoint sets of lines, each of which consists of at most $K$ disjoint lines, and if every point lies on at most $K$ lines of their union, then the number of resolutions with classes $F_i\supset F^0_i$ is given by the same formula, for $N\ge N_0(K)$. (Remove the lines of the $F_i^0$ from $E$, and let $U_i$ be the set of the points on the lines of $F_i^0$.)
+
+If the dimension is even, the lines of $\PG(2d,2)$ have no resolution, because the number of points is not divisible by $3$. One can ask for the smallest number of classes of disjoint lines which are necessary, called the \emph{chromatic index}. It was determined by Meszka \cite{Meszka}, see \cite[Theorem~1.2]{XF}: it is $2^{2d}+2$ for all $d\ge2$. For large $d$ we obtain another proof, and the number of optimal colourings.
+
+\begin{maincorollary}\label{cor:even}
+Let $N=2^{2d+1}-1$, and let $d$ be large. The number of partitions of the lines of $\PG(2d,2)$ into $2^{2d}+2$ sets of disjoint lines is $\exp(\frac{N(N-1)}6(\log\frac N2-3+O(N^{-c})))$.
+\end{maincorollary}
+
+\subsection{A criterion, and Steiner triple systems}\label{ss:steiner}
+The proof of Theorem~\ref{thm:zerosum} uses few properties of the group. In Section~\ref{sec:criterion} we state a criterion, Theorem~\ref{thm:criterion}, for linear $k$-uniform hypergraphs whose degrees are proportional to the number of points. It has four hypotheses: one on the degrees, one on the incidence map, one on a labelling of the points by a finite abelian group such that the labels of each edge have the sum zero, and one on the existence of certain exchanges. The conclusion is that there are as many partitions into perfect matchings as possible, if the labels of all points have the sum zero. The group tables in \cite{V} are another example.
+
+As a second application we consider Steiner triple systems. A \emph{Steiner triple system} of order $N$ is a set of triples, called \emph{blocks}, in a set $V$ of $N$ points, such that two points are contained in exactly one block. For $x\ne z$ let $z\circ x$ be the third point of the block which contains $z$ and $x$. Consider the Markov chain on the ordered pairs of different points which goes from $(x,y)$ to
+\begin{equation}\label{eq:chain}
+ (z\circ y,\ z\circ x),\qquad z\in V\setminus\{x,y\}\text{ uniformly distributed}.
+\end{equation}
+For group tables such a chain was used by Eberhard, Manners and Mrazovi\'c \cite{EMMq}. Suppose that a map $\phi$ from $V$ to a finite abelian group $H$ satisfies $\phi(x)+\phi(y)+\phi(z)=0$ for all blocks. Then the chain preserves $\phi(x)-\phi(y)$. Let $T$ be its transition operator on functions of the pairs.
+
+\begin{maintheorem}\label{thm:steiner}
+Let $\eps>0$ and $K$ be fixed. Consider a Steiner triple system of order $N\equiv3\pmod6$ and $\phi\colon V\to H$ as above. Suppose that there is $b\ge1$ such that each element of $H$ is the label $\phi(v)$ of $b$ points, except for at most $K$ elements of $H$, which are labels of $b-1$ points. Suppose that $T$ has norm at most $1-\eps$ on the orthogonal complement of the functions of $\phi(x)-\phi(y)$. If $N\ge N_0(\eps,K)$, then the system has a resolution if and only if $\sum_{v\in V}\phi(v)=0$, and then the number of resolutions is $\exp(\frac{N(N-1)}6(\log\frac N2-3+O_{\eps,K}(N^{-c})))$, where $c>0$ is absolute.
+\end{maintheorem}
+
+For $\PG(2d-1,2)$ and $\AG(d,3)$ the hypothesis holds with $b=1$ and $\phi(v)=v$. Indeed, from $(x,y)$ the chain goes with probability $\frac1{N-2}$ to each pair of different points with the same difference, except for $(y,x)$ in the first case, and for $(-x-y,x)$ and $(y,-x-y)$ in the second one. So on the functions with mean $0$ on the set of these pairs, $T$ is $-\frac1{N-2}$ times the sum of at most two permutations, and its norm is at most $\frac2{N-2}$.
+
+Here is an infinite family with a non-trivial $H$ and large $b$. Let $p\equiv7\pmod{12}$ be a prime. In $\F_p$ there is an element $\omega$ with $\omega^2-\omega+1=0$. The images of $\{0,1,\omega\}$ under the maps $x\mapsto sx+t$, where $s$ is a non-zero square and $t\in\F_p$, form a Steiner triple system on $\F_p$, the \emph{Netto system}. Let $V=\F_p\times\F_3$, with the blocks
+\begin{equation}\label{eq:netto}
+ \begin{aligned}
+ &\{(x,0),(y,1),(z,2)\}&&\text{with }x+y+z=0,\\
+ &\{(x,i),(y,i),(z,i)\}&&\text{with }\{x,y,z\}\text{ in the Netto system and }i\in\F_3 .
+ \end{aligned}
+\end{equation}
+
+\begin{maincorollary}\label{cor:netto}
+For large primes $p\equiv7\pmod{12}$, \eqref{eq:netto} is a Steiner triple system of order $N=3p$ with $\exp(\frac{N(N-1)}6(\log\frac N2-3+O(N^{-c})))$ resolutions.
+\end{maincorollary}
+
+Here $\phi(x,i)=i$ and $b=p$. The spectral condition follows from Weil's bound for character sums. This system is not a geometry; it is made of three copies of a Steiner triple system and of the addition table of $\F_p$.
+
+\subsection{What was known}\label{ss:known}
+\emph{Existence.} The first resolutions of $\PG(2d-1,2)$ come from partitions of the Hamming codes into translates of the Preparata codes. Such partitions were found by Zaitsev, Zinoviev and Semakov \cite{ZZS} and independently by Baker \cite{Baker}; see \cite{HT} for the history, which we follow here, and for more general constructions of this kind. We do not know any earlier estimate for the number of resolutions of $\PG(2d-1,2)$ or $\AG(d,3)$ in the literature. The number of non-isomorphic resolvable Steiner triple systems related to $\AG(d,3)$ is studied in \cite{SXK}; this is a different question, since there the system is not fixed.
+
+\emph{Random systems.} Kwan \cite{Kwan} proved that almost all Steiner triple systems of order $N\equiv3\pmod6$ have a class of disjoint blocks covering all points, and Ferber and Kwan \cite{FK} that almost all blocks can be partitioned into such classes. Bowtell and Montgomery \cite{BM} proved that almost all Latin squares can be partitioned into transversals. A few days before this paper was written, Bao, Chen and Fan \cite{BCF} proved that almost all Steiner triple systems of order $N\equiv3\pmod6$ have a resolution, which was a conjecture of Ferber and Kwan. Three days later, Hou and Zhang \cite{HZ} announced that almost all of them have $((1+o(1))\frac N{2\e^3})^{N^2/6}$ resolutions, which answers a question of Tang and Zhao \cite{TZ}. They deduce this from a criterion for regular uniform hypergraphs \cite[Theorems~2.2 and~2.3]{HZ}. The corresponding upper bound for Latin squares is due to Boyadzhiyska, Das and Szab\'o \cite{BDS}; Dai, Divoux and Kelly \cite{DDK} proved a general upper bound of this kind for the edge-colourings of regular uniform hypergraphs. Keevash \cite{KeevashII} proved the existence of resolvable designs with many parameters by a general method, which does not treat a given system.
+
+\emph{Group tables.} In \cite{V} we proved the analogue of Theorem~\ref{thm:zerosum} for the multiplication tables of all finite groups: there the triples are $(x,y,xy)$, and the points are of three kinds.
+
+\subsection{Method}\label{ss:method}
+The architecture of the proof is that of \cite{BM} and \cite{HZ}, and of \cite{V}: we reserve a small random part of the lines and of the places in the classes; we install in the classes small structures which can be modified later; we assign almost all lines by a random greedy procedure and count its outcomes; finally we assign the remaining lines with the help of the reserve, and repair the defects.
+
+The criterion of \cite{HZ} does not apply to the geometries. Its condition (H4) requires for any two points $x\ne y$ of the same kind many exchanges of bounded size between two classes, in which the first class loses $x$ and gains $y$. If the points have labels with sum zero on all lines, such an exchange is possible only if $\phi(x)=\phi(y)$ (Section~\ref{ss:HZ}). In the two geometries there is no such exchange at all. The criterion of Bao, Chen and Fan \cite[Theorem~2]{BCF} does not apply either. It requires that every triple of points, not only the lines, has an \emph{absorber}: two sets of disjoint lines, such that the second one covers a set $W$ of other points and the first one covers $W$ and the triple. If the points have labels with sum zero on all lines, this implies that the labels of the triple have the sum zero. For $\AG(d,3)$ this is observed in \cite{BCF}.
+
+We use exchanges of $O(\log N)$ points at the same time, whose labels have the sum zero. The tools for this come from \cite{V}: sparse lists of such exchanges are fixed in advance and are sufficient to repair every possible family of defects; the labels are decomposed into binary digits, and one treats the carries.
+
+What is new is that there is only one kind of points. In \cite{V} the symbols play a special role: when the last cells are assigned, each class receives each symbol exactly once, and so its size is correct. Here this makes no sense. Our solution makes the last step much simpler: the remaining lines are assigned greedily (Proposition~\ref{prop:closing}), without any theorem of Hall type. The price is that the number of lines in a class may be wrong. We correct it by \emph{moving whole lines} from one class to another, according to a list which is also fixed in advance (Proposition~\ref{prop:moves}).
+
+\subsection{Limits, and how the paper has been checked}\label{ss:limits}
+The statements are asymptotic in a strong sense. With the exponents used below, the proofs need for instance that $N^{1.25\cdot10^{-10}}$ is larger than $\log N$, so $N$ must have more than ten billion digits. We have not tried to improve this. There are natural systems which are not covered, for instance the direct powers of a fixed Steiner triple system without labels, and the lines of $\PG(n,3)$; see Section~\ref{sec:remarks}.
+
+The proofs are complete, except that one combinatorial proposition on lists of rectangles (the case $|X|\le|I|$ of Proposition~\ref{prop:rect}) is quoted from \cite{V}. They have not been checked by a human expert; see the declaration at the end.\leanstatus

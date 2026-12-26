@@ -1,0 +1,39 @@
+\section{Proofs of the theorems}\label{sec:proofs}
+
+\emph{Proof of Theorem~\ref{thm:joint}.} For integers $m,j\ge0$ we have $\ind_{m=j}=\sum_{k\ge j}(-1)^{k-j}\binom kj\frac{(m)_k}{k!}$, hence
+\begin{equation}\label{eq:N}
+ N_j=\sum_{k\ge j}(-1)^{k-j}\binom kj\frac{F_k}{k!} .
+\end{equation}
+Let $N_j^{(M)}$ be the sum of the terms with $k\le M$. As $\binom kj\le2^k$, Proposition~\ref{prop:tails} gives
+\[
+ \frac1n\bigl\lVert(N_j-\E N_j)-(N_j^{(M)}-\E N_j^{(M)})\bigr\rVert_2\le\sum_{k>M}\frac{(2C)^k}{\sqrt{k!}}=:\delta_M ,
+\]
+where $\delta_M\to0$ as $M\to\infty$, uniformly in $n$, $J$, $K$. For fixed $M$ and $\rho_J\rho_K\to\omega$, by \eqref{eq:limF} the variables $\frac1n(N_j^{(M)}-\E N_j^{(M)})$ converge jointly in law, with their covariances, to
+\[
+ \sum_{s=2}^Mc_{j,s}^{(M)}\Gau_s,\qquad c_{j,s}^{(M)}=\sum_{k=\max(j,s)}^M(-1)^{k-j}\binom kj\binom ks\frac1{k!} .
+\]
+Here $\binom kj\le2^k$ and $\binom ks\frac1{k!}=\frac1{s!\,(k-s)!}$, so the sum over $k$ converges absolutely as $M\to\infty$. We define $c_{j,s}$ by the infinite series, for all $s\ge0$; then $|c^{(M)}_{j,s}|$ and $|c_{j,s}|$ are at most $\e^22^s/s!$. So the sums converge in $L^2$ to $\sum_{s\ge2}c_{j,s}\Gau_s$. By the uniform bound $\delta_M$, the variables $\frac1n(N_j-\E N_j)$ converge jointly in law to these limits, with their covariances.
+
+It remains to compute the covariances. Let $\nu$ be a Poisson variable of mean one, so that $\E(\nu)_k=1$ for all $k$, and let
+\[
+ \chi_s(m)=\sum_{l=0}^s(-1)^{s-l}\binom sl(m)_l
+\]
+be the Charlier polynomials. Their generating function $\sum_s\chi_s(m)t^s/s!$ is $\e^{-t}(1+t)^m$, so $\sum_{s,s'}\E[\chi_s(\nu)\chi_{s'}(\nu)]\frac{t^su^{s'}}{s!\,s'!}=\e^{-t-u}\,\e^{(1+t)(1+u)-1}=\e^{tu}$; thus they are orthogonal, with $\E\chi_s(\nu)^2=s!$. By inversion $(m)_k=\sum_s\binom ks\chi_s(m)$. As in \eqref{eq:diag} we have $\norm{(\nu)_k}_2\le2^k\sqrt{k!}$, so the series $\ind_{\nu=j}=\sum_k(-1)^{k-j}\binom kj\frac{(\nu)_k}{k!}$ converges absolutely in $L^2$. Taking the scalar product with $\chi_s(\nu)$ term by term, we get $\E[\ind_{\nu=j}\chi_s(\nu)]=s!\,c_{j,s}$, that is $c_{j,s}=p_j\chi_s(j)/s!$. The closure of the space spanned by the polynomials $\chi_s(\nu)$ contains $\ind_{\nu=j}$, so
+\[
+ \sum_{s\ge0}s!\,c_{i,s}c_{j,s}=\E\ind_{\nu=i}\ind_{\nu=j}=p_i\ind_{i=j} .
+\]
+By \eqref{eq:varG} the limit covariance is
+\[
+ \sum_{s\ge2}s!\,(1+\omega\ind_{s=2})\,c_{i,s}c_{j,s}=p_i\ind_{i=j}-p_ip_j\chi_0(i)\chi_0(j)-p_ip_j\chi_1(i)\chi_1(j)+\frac\omega2p_ip_j\chi_2(i)\chi_2(j).
+\]
+As $\chi_0=1$, $\chi_1(m)=m-1$ and $\chi_2(m)=m^2-3m+1$, this is $\Gamma_{ij}$.\qed
+
+\smallskip
+\emph{Proof of the limit law in Theorem~\ref{thm:main}.} We have $R=n^2-N_0$. For $i=j=0$ Theorem~\ref{thm:joint} gives $\Gamma_{00}=\e^{-1}-\e^{-2}(1+1-\frac\omega2)$, which is the limit of $n^{-2}\Var R$ found in Section~\ref{sec:variance}. It is at least $\e^{-1}-2\e^{-2}>0$. If the limit law were not uniform, it would fail along a sequence of pairs of squares whose orders tend to infinity. As $0\le\rho_J\rho_K\le1$, we could suppose that $\rho_J\rho_K$ converges, against Theorem~\ref{thm:joint}. (Convergence in law to a continuous law implies uniform convergence of the distribution functions.)\qed
+
+\smallskip
+\emph{Proof of Corollary~\ref{cor:random}.} Let $K$ be uniformly random. Its law does not change if its rows and its columns are permuted. So $r(J,K)$ has the law of the variable $R$ which is obtained from $J$, $K$ and two permutations independent of $K$. Given $K$, the mean of $R$ is $n^2(1-D_n/n!)$, which does not depend on $K$. So by Theorem~\ref{thm:main}
+\[
+ \Var r(J,K)=n^2\Bigl(\e^{-1}-2\e^{-2}+\frac{\rho_J\,\E\rho_K}{2\e^2}\Bigr)+O(n).
+\]
+Kwan and Sudakov \cite[Theorem~1]{KS} proved that $\E I_K\le(\frac12+o(1))n^2$; in fact $\E I_K=(\frac14+o(1))n^2$ \cite[Theorem~1.4]{KKMP}. So $\E\rho_K=O(\frac1n)$, and $\rho_K\to0$ in probability. By Theorem~\ref{thm:main} the conditional distribution function of $(R-\E R)/n$ given $K$ is uniformly close to that of the normal law of variance $\e^{-1}-2\e^{-2}+\frac{\rho_J\rho_K}{2\e^2}$. Take the mean over $K$. Finally $|\E R-(1-\e^{-1})n^2|\le n^2/(n+1)!$.\qed

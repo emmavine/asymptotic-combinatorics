@@ -1,0 +1,59 @@
+\section{From partial transversals to factors}\label{sec:repair}
+
+\subsection{The repair lemma}
+The next lemma is about graphs only. Its proof follows a usual scheme: some colours are sacrificed at random, and their edges are used to complete all the other matchings at the same time, along short alternating paths.
+
+\begin{lemma}\label{lem:repair}
+There are absolute constants $C$ and $n_0$ with the following property. Let $n\ge n_0$, and let $G$ be a $d$-regular bipartite graph with parts $X$ and $Y$ of size $n$, where $d\ge\frac9{10}n$. Let the edges of $G$ be divided into matchings $M_1,\dots,M_{d+b}$, some of which may be empty. Then $G$ has a factorization into $d$ perfect matchings which contains different matchings $F_i$, for the indices $i$ in some subset of $\{1,\dots,d+b\}$, such that all but at most $Cn(b+\sqrt{n\log n})$ edges of $G$ are in one of the sets $M_i\cap F_i$.
+\end{lemma}
+\begin{proof}
+Let $B=b+\sqrt{n\log n}$. If $B\ge\eps n$, where $\eps$ is an absolute constant, there is nothing to prove, for $C=1/\eps$. So we may suppose that $B\le\eps n$, where $\eps$ is as small as we need. We call the indices $i=1,\dots,d+b$ colours. Let $h_i=n-|M_i|$. Every vertex has degree $d$, so it is missed by exactly $b$ of the matchings, and $\sum_ih_i=nb$.
+
+We fix a small absolute constant $\alpha\le\frac1{10}$, then a large absolute constant $C_1$, and then $\eps$. Let $p=C_1B/n$; it is less than $1$. Note that
+\begin{equation}\label{eq:p}
+ p^2n=\frac{C_1^2B^2}n\ge C_1^2\log n,\qquad pB\ge C_1\log n,\qquad\frac{\log n}{pn}\to0 .
+\end{equation}
+
+\emph{Demands.} A colour is \emph{bad} if $h_i>\alpha n$. There are at most $b/\alpha$ bad colours. For every other colour $i$ choose a bijection between the $h_i$ vertices of $X$ and the $h_i$ vertices of $Y$ which are missed by $M_i$. A \emph{demand} is a triple $(i,x,y)$, where $x$ and $y$ correspond to each other. There are at most $nb$ demands, and each vertex belongs to at most $b$ of them.
+
+\emph{Reserves.} Choose four independent random sets $\ct_1,\dots,\ct_4$ of colours, where each colour is taken with probability $p$, and let $R_j$ be the set of the edges whose colour is in $\ct_j$. We claim that the following properties hold together with positive probability, for $n$ large.
+\begin{enumerate}
+\item[(P1)] $|\ct_1\cup\dots\cup\ct_4|\le10pn$, and every vertex is in at most $2pn$ edges of each $R_j$.
+\item[(P2)] For every colour $i$ which is not bad, every $x\in X$ and every $y\in Y$, there are at least $\frac12p^2n$ edges $uv\in M_i$ (with $u\in X$, $v\in Y$) such that $xv\in R_1$ and $uy\in R_2$. The same is true with $R_3,R_4$ in place of $R_1,R_2$.
+\item[(P3)] For every colour $i$ which is not bad and every $v\in Y$, at most $2ph_i+30\log n$ vertices $x$ missed by $M_i$ satisfy $xv\in R_1$. For every $u\in X$, at most $2ph_i+30\log n$ vertices $y$ missed by $M_i$ satisfy $uy\in R_4$.
+\item[(P4)] For every $u\in X$, at most $4pnB$ demands $(i,x,y)$ are such that $u$ is in an edge $uv$ of $M_i$ and $xv\in R_1$. For every $v\in Y$, at most $4pnB$ demands $(i,x,y)$ are such that $v$ is in an edge $uv$ of $M_i$ and $uy\in R_4$.
+\end{enumerate}
+We use Chernoff bounds. The edges at one vertex have different colours. So in (P1) and (P3) we have sums of independent variables with values in $\{0,1\}$, and means at most $4p(d+b)$, $pn$ and $ph_i$; as $pn\ge C_1\sqrt{n\log n}$, the probabilities of the exceptions are small enough for all choices of $i,v,u$. In (P2) the edges $uv\in M_i$ such that $xv$ and $uy$ are edges of $G$ are at least $(1-\alpha)n-2(n-d)\ge\frac7{10}n$. For different $uv$ the colours of the edges $xv$ are different, and so are those of the edges $uy$; and $\ct_1$, $\ct_2$ are independent. So the number of the good edges $uv$ is a sum of independent variables with mean at least $\frac7{10}p^2n$, and by \eqref{eq:p}, if $C_1$ is large, the probability that it is less than $\frac12p^2n$ is at most $n^{-10}$. In (P4) let $u$ be given and let $W_c$ be the number of the demands $(i,x,y)$ such that $u$ is in an edge $uv\in M_i$ and $xv$ has the colour $c$. For given $i$ and $c$ there is at most one such $x$, so $W_c\le d+b\le2n$, and $\sum_cW_c\le nb\le nB$. The number in question is $\sum_{c\in\ct_1}W_c$, a sum of independent variables in $[0,2n]$ with mean at most $pnB$. It exceeds $4pnB$ with probability at most $\e^{-c_0pB}$, with an absolute constant $c_0>0$, and $pB\ge C_1\log n$. This proves the claim. We fix sets $\ct_j$ with these properties.
+
+A colour is \emph{kept} if it is not bad and not in $\ct_1\cup\dots\cup\ct_4$. At most $b/\alpha+10pn=O(B)$ colours are not kept. From now on we consider only the demands of kept colours. Their matchings contain no edge of the sets $R_j$.
+
+\emph{Random paths.} For each demand $(i,x,y)$ we choose, independently of the other demands, a random path
+\[
+ x,\ v_1,\ u_1,\ v_2,\ u_2,\ v_3,\ u_3,\ y
+\]
+where $u_1v_1,u_2v_2,u_3v_3$ are different edges of $M_i$, and $xv_1\in R_1$, $u_1v_2\in R_2$, $u_2v_3\in R_3$, $u_3y\in R_4$. First $u_2v_2$ is uniformly random in $M_i$. Then $u_1v_1$ is uniformly random among the possible edges, and then $u_3v_3$. By (P2), used for the vertices $x,v_2$ and for the vertices $u_2,y$, there are at least $\frac12p^2n-2\ge\frac13p^2n$ possible edges at each of the last two steps.
+
+\emph{Loads.} The load of an edge $e$ of $G$ is the sum over the demands of the probability that $e$ is in the path of the demand. We show that all loads are at most $\eta=10^{-3}$, if $\alpha$ is small and $C_1$ is large. We use that $|M_i|\ge\frac n2$ for kept colours.
+
+Let $e=uv\in M_i$, where $i$ is kept. Only the $h_i$ demands of the colour $i$ can use $e$. As the middle edge $u_2v_2$, it is used with probability at most $\frac2n$. As $u_1v_1$, it is used only if $xv\in R_1$ and $uv_2\in R_2$; by (P1) the second condition has probability at most $2pn\cdot\frac2n$, and then $e$ is chosen with probability at most $\frac3{p^2n}$. So this has probability at most $\frac{12}{pn}$, and by (P3) it is possible for at most $2ph_i+30\log n$ demands. The same is true for $u_3v_3$. So the load of $e$ is at most
+\[
+ \frac{2h_i}n+\frac{24}{pn}\bigl(2ph_i+30\log n\bigr)\le50\alpha+\frac{720\log n}{pn}.
+\]
+
+Let $e=uv$ be in some $R_j$. If $e$ is the first edge $xv_1$ of the path, then $x=u$, and there are at most $b$ demands with this $x$; the edge $u_1v_1$ is determined by $v_1=v$, so the probability is at most $\frac{12}{pn}$. The last edge of the path is treated in the same way. If $e=u_1v_2$, then $u_1v_1$ and $u_2v_2$ are the edges of $M_i$ at $u$ and at $v$, which has probability at most $\frac2n\cdot\frac3{p^2n}$, and $xv_1\in R_1$, which by (P4) is true for at most $4pnB$ demands. If $e=u_2v_3$, then $u_2v_2$ and $u_3v_3$ are the edges of $M_i$ at $u$ and at $v$, and $u_3y\in R_4$; the same bound holds. So the load of $e$ is at most
+\[
+ 2\cdot\frac{12B}{pn}+2\cdot\frac6{p^2n^2}\cdot4pnB=\frac{72B}{pn}=\frac{72}{C_1}.
+\]
+This proves the claim.
+
+\emph{Disjoint paths.} For two different demands consider the event that their paths have a common edge. Such an event depends only on two of the independent random paths. For a given demand, the sum over all other demands of the probabilities of these events is at most $7\eta$: condition on the path of the given demand, and use the loads of its seven edges. So for each event, the sum of the probabilities of the events which have a demand in common with it is at most $14\eta<\frac14$. By the Lov\'asz local lemma, with positive probability no two paths have a common edge. Fix such paths.
+
+\emph{Exchange.} For every kept colour $i$, remove from $M_i$ the edges $u_1v_1,u_2v_2,u_3v_3$ of the paths of all its demands, and add the four other edges of these paths. For a given $i$ the ends $x,y$ of the demands are different vertices missed by $M_i$, and the inner vertices of different paths are different, since the paths have no common edge in $M_i$. So we obtain a perfect matching $F_i$. The matchings $F_i$ are disjoint, because the added edges are not in kept colours and belong to only one path. The rest of $G$ is regular and has a factorization. The edges which are not in one of the sets $M_i\cap F_i$ are those of the colours which are not kept, at most $O(B)\cdot n$, and the removed edges, at most $3nb$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:chi}}
+Let $S$ be the set of Proposition~\ref{prop:ampl}, and let $S'$ be the set of the other symbols. Then $d=|S'|\ge n-50\sqrt n$, and $G=G_{S'}$ is $d$-regular. Divide the cells of $J$ into $n+\col_J$ partial transversals. Their restrictions to $G$ are $n+\col_J=d+b$ matchings, where $b\le\col_J+50\sqrt n$. Lemma~\ref{lem:repair} gives a factorization of $G$. The cells of $M_i\cap F_i$ belong to one partial transversal, so they contain different symbols. Hence $\sum_Fd(F)\ge\sum_i|M_i\cap F_i|$, and $S'$ realises some
+\[
+ E\ge dn-d-Cn\bigl(\col_J+50\sqrt n+\sqrt{n\log n}\bigr)\ge n^2-C'n\bigl(\col_J+\sqrt{n\log n}\bigr).
+\]
+The set $S$ realises all integers from $8$ to $4n$, and $4n-7\ge3(d-1)$. By Lemma~\ref{lem:interval} the set of all symbols realises all integers from $8$ to $4n+E$. The set $S$ also realises $6$, and $r(J,J)=n$. By \eqref{eq:r} this proves Theorem~\ref{thm:chi}.\qed

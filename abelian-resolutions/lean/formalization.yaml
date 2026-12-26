@@ -1,0 +1,59 @@
+version: "v0.4"
+
+project:
+  name: "Counting resolutions of projective and affine geometries, and of triple systems with an abelian quotient"
+  description: >-
+    Number of resolutions of the projective spaces over the field with two elements and of the affine spaces over the field
+    with three elements, completion theorem for zero-sum triples with prescribed gaps, chromatic index of the projective
+    spaces of even dimension, and an upper bound for all Steiner triple systems. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B07", "05B25", "05C15"]
+
+sources:
+  - title: "Counting resolutions of projective and affine geometries, and of triple systems with an abelian quotient"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25669021"
+    type: "original-proof"
+    relationship: "other"
+    location: "abelian-resolutions/article/abelian-resolutions.pdf in this repository"
+    note: >-
+      Theorems A and B, Corollary C, the statement on prescribed lines and the upper bound for Steiner triple systems (with a
+      weaker error term) are formalized.
+
+status:
+  scope: >-
+    The theorems of Challenge.lean. Not formalized: the general criterion, Theorem D, Corollary E, the upper bound with the
+    error term of the article, the remarks. The two sorry of Challenge.lean are the statements to be proved; their proofs
+    are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Several tools of the proof go back to notes written with Astra 6.3; the article and the Lean code are the work of
+        Claude models.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Constants and thresholds are not explicit, and the thresholds of the proof are gigantic. The error term of the upper
+    bound for Steiner triple systems is weaker than in the article.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human has reviewed the work. A separate AI agent audited the working files, not this folder: statements compared with
+    the article, modules compiled again from an empty directory, leanchecker without refusal.

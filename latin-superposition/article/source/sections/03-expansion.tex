@@ -1,0 +1,48 @@
+\section{Factorial sums and centred sums}\label{sec:expansion}
+
+For $k\ge0$ let
+\[
+ F_k=\sum_{a,b}(m_{ab})_k .
+\]
+It is the number of $k$-tuples of different cells whose $k$ pairs of symbols are equal. As $\sum_k(-1)^k\binom mk$ is $1$ for $m=0$ and $0$ for $m\ge1$,
+\begin{equation}\label{eq:sieve}
+ n^2-R=\sum_{k\ge0}\frac{(-1)^k}{k!}F_k .
+\end{equation}
+By Remark~\ref{rem:mean} each $m_{ab}$ has the law of the number of fixed points of a uniformly random permutation, so
+\begin{equation}\label{eq:factorial}
+ \E(m_{ab})_k=1\quad(0\le k\le n),\qquad\E F_k=n^2\quad(0\le k\le n).
+\end{equation}
+
+For a finite set $D$ let $\Lists_D$ be the set of the families $e=(e_j)_{j\in D}$ of cells $e_j=(x_j,y_j)$ such that the rows $x_j$ are different and the columns $y_j$ are different. The centred indicator functions of the symbols are
+\[
+ h_a(x,y)=\ind_{J(x,y)=a}-\frac1n,\qquad g_b(x,y)=\ind_{K(x,y)=b}-\frac1n .
+\]
+For fixed values of two of the three variables $a,x,y$, the sum of $h_a(x,y)$ over the third one is zero, and
+\begin{equation}\label{eq:line}
+ \sum|h_a(x,y)|=2\Bigl(1-\frac1n\Bigr)\le2\qquad\text{over any one of the three variables};
+\end{equation}
+the same is true for $g$. For families of cells let $A(e)=\sum_a\prod_jh_a(e_j)$ and $B(e)=\sum_b\prod_jg_b(e_j)$, and let $We$ be the family of the cells $(Ux_j,Vy_j)$. For finite sets $S,S'$ put
+\[
+ Y_{S,S'}=\sum_{e\in\Lists_{S\cup S'}}A\bigl((e_j)_{j\in S}\bigr)\,B\bigl(((We)_j)_{j\in S'}\bigr),\qquad Z_k=Y_{\{1,\dots,k\},\{1,\dots,k\}} .
+\]
+
+\begin{lemma}\label{lem:expansion}
+Let $k\ge2$ be fixed. Then
+\[
+ F_k-\E F_k=\sum_{S,S'}\Bigl(1+O_k\Bigl(\frac1n\Bigr)\Bigr)n^{-|S\triangle S'|}\bigl(Y_{S,S'}-\E Y_{S,S'}\bigr),
+\]
+where $S$ and $S'$ run over the subsets of $\{1,\dots,k\}$ with at least two elements, and $S\triangle S'$ is their symmetric difference.
+\end{lemma}
+\begin{proof}
+Cells with the same symbol in $J$ are in different rows and columns. So
+\[
+ F_k=\sum_{e\in\Lists_{\{1,\dots,k\}}}\sum_a\prod_{j=1}^k\Bigl(h_a(e_j)+\frac1n\Bigr)\cdot\sum_b\prod_{j=1}^k\Bigl(g_b((We)_j)+\frac1n\Bigr).
+\]
+Expand the two products. The term in which $h_a$ is taken for $j\in S$ and $g_b$ for $j\in S'$ is $n^{-(k-|S|)-(k-|S'|)}$ times a sum over $e$ which depends only on the cells $e_j$, $j\in D=S\cup S'$. The other cells can be chosen in $((n-|D|)_{k-|D|})^2$ ways. Since $|S|+|S'|-2|D|=-|S\triangle S'|$, this term is
+\[
+ \bigl(n^{-(k-|D|)}(n-|D|)_{k-|D|}\bigr)^2\,n^{-|S\triangle S'|}\,Y_{S,S'} .
+\]
+If $S$ has one element, then $A=0$, because $\sum_ah_a(x,y)=0$. If $S$ is empty, then $A=n$, and $Y_{S,S'}$ is not random, since $W$ permutes $\Lists_{S'}$. The same is true for $S'$. Subtract the means.
+\end{proof}
+
+We shall see that $Z_k$ has order $n$, and that the terms with $S\ne S'$ are negligible.

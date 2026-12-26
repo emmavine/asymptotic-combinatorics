@@ -1,0 +1,46 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[hmargin=0.95in,vmargin=0.85in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\bv}{\mathbf{e}}            % unit vectors
+\newcommand{\Lis}{\mathcal{L}}          % a list of operations
+\newcommand{\rect}[2]{[#1,#2]}
+\newcommand{\Digits}{\mathcal{S}}       % digits
+\newcommand{\Rel}{\mathcal{N}}          % relations
+\newcommand{\Pairs}{\mathcal{P}}        % pairs of points
+\newcommand{\marg}{\mathcal{A}}         % margins operator
+\newcommand{\inc}{\mathcal{C}}          % incidence map
+\newcommand{\hyp}{\mathcal{K}}          % assignment hypergraph
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\hc}[1]{\textup{(#1)}}      % names of the hypotheses
+\DeclareMathOperator{\ev}{ev}

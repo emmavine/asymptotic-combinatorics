@@ -1,0 +1,55 @@
+\section{Moments of the centred sums}\label{sec:moments}
+
+\begin{proposition}\label{prop:moments}
+Let $k_1,\dots,k_r\ge2$ be fixed. Then
+\[
+ \E\prod_{i=1}^r\frac{Z_{k_i}}n=\sum_{\pi}\prod_{\{i,i'\}\in\pi}k_i!\,\bigl(1+\rho_J\rho_K\ind_{k_i=2}\bigr)+O(n^{-1/2}),
+\]
+where $\pi$ runs over the partitions of $\{1,\dots,r\}$ into pairs $\{i,i'\}$ with $k_i=k_{i'}$. The constant in $O$ depends only on $k_1,\dots,k_r$, and $n$ is supposed to be at least $k_1+\dots+k_r$.
+\end{proposition}
+\begin{proof}
+The positions are the pairs $(i,j)$ with $1\le j\le k_i$, and the position $(i,j)$ is in the list $i$. Expand the product of the sums $Z_{k_i}$. A term is given by a cell for each position. Group the terms according to the coincidences between the rows of these cells and between their columns. A pattern of coincidences is a configuration $H$ with the lists $1,\dots,r$; condition \eqref{eq:matching} is satisfied, since the rows and the columns in each family of $\Lists$ are different. Let $H$ have $u$ rows and $v$ columns. As $U$ and $V$ are independent and uniformly random, the images of $u$ given rows and $v$ given columns are uniformly random among the $(n)_u(n)_v$ possible ones. So
+\begin{equation}\label{eq:exact}
+ \E\prod_iZ_{k_i}=\sum_H\frac{A(H)B(H)}{(n)_u(n)_v} .
+\end{equation}
+Here $n^r(n)_u(n)_v=n^{N_H}(1+O(\frac1n))$. By Lemma~\ref{lem:bounds}(a) the term of $H$, divided by $n^r$, is $n^{-N_H}A_0(H)B_0(H)+O(n^{-1/2})$, and by part (b) of the lemma this is $O(n^{-1/2})$ unless all rows and columns of $H$ have degree at least $2$ and no component of $H$ has an exploration with two single steps. By Lemma~\ref{lem:special} all components are then special. Each of them contains two lists, of the same length, so $H$ defines a partition $\pi$ as in the statement. The numbers $A_0(H)$ and $B_0(H)$ are products over the components. Consider a pair $\{i,i'\}$ of lists of length $k$. For the type (i) there are $k!$ ways to identify the positions of the two lists, the component has $2k+2$ vertices, and by Lemma~\ref{lem:values} it contributes the factor $1+O(\frac1n)$. For the type (ii), which occurs only if $k=2$, there are two ways to order the second diagonal, the component has six vertices, and it contributes the factor $\rho_J\rho_K$.
+\end{proof}
+
+For $r=1$ and $r=2$ the proposition gives
+\begin{equation}\label{eq:Z}
+ \E Z_k=O_k(n^{1/2}),\qquad\norm{Z_k}_2=O_k(n).
+\end{equation}
+
+\begin{lemma}\label{lem:mixed}
+Let $S\ne S'$ be finite sets with at least two elements, and $q=|S\triangle S'|$. Then $\norm{Y_{S,S'}}_2=O(n^{q+3/4})$, where the constant depends only on the sizes of $S\setminus S'$, $S'\setminus S$ and $S\cap S'$.
+\end{lemma}
+\begin{proof}
+Let $D=S\cup S'$. The square of $Y_{S,S'}$ is a sum over cells for the positions in $\{1,2\}\times D$. Group the terms according to the coincidences of rows and of columns; let there be $u$ different rows and $v$ different columns. Then
+\[
+ \E Y_{S,S'}^2=\sum\frac{A^*B^*}{(n)_u(n)_v},
+\]
+where the sum is over the patterns, $A^*$ is the sum over injective choices of the $u$ rows and $v$ columns of the product of the two factors $A$, which contains only the positions in $\{1,2\}\times S$, and $B^*$ is defined in the same way with $S'$. Let $u_S$, $v_S$ be the numbers of rows and of columns which contain a position in $\{1,2\}\times S$. The other rows and columns can be chosen freely, in at most $n^{u-u_S+v-v_S}$ ways, and the rest of the sum is $A(H_S)$ for a configuration $H_S$ with $u_S+v_S+2$ vertices. So by Lemma~\ref{lem:bounds}(a), $|A^*|\le Cn^{u+v-\frac12(u_S+v_S)+1}$. The same is true for $B^*$ with $S'$. Let $u_1$ be the number of the rows which contain positions in $\{1,2\}\times S$ but none in $\{1,2\}\times S'$, or conversely, and define $v_1$ in the same way for the columns; then $u_S+u_{S'}=2u-u_1$. So the term of the pattern is $O(n^e)$ with
+\[
+ e=u+v-\tfrac12(2u-u_1+2v-v_1)+2=2+\tfrac12(u_1+v_1).
+\]
+A row which is counted in $u_1$ contains only positions $(i,j)$ with $j\in S\triangle S'$, and there are $2q$ of these; the same is true for the columns. If one of these rows and columns contains only one position, it has degree $1$ in $H_S$ or in $H_{S'}$. Then by Lemma~\ref{lem:bounds}(a) and (b) we gain a factor $n^{-1/2}$, and as $u_1,v_1\le2q$ the term is $O(n^{2+2q-1/2})$. Otherwise $u_1,v_1\le q$ and the term is $O(n^{2+q})$, which is not larger because $q\ge1$.
+\end{proof}
+
+\begin{proposition}\label{prop:F}
+For fixed $k\ge2$,
+\[
+ F_k-\E F_k=\sum_{s=2}^k\binom ks(Z_s-\E Z_s)+E_k,\qquad\norm{E_k}_2=O_k(n^{3/4}) .
+\]
+\end{proposition}
+\begin{proof}
+In Lemma~\ref{lem:expansion} the sum of the terms with $S=S'$ is $\sum_s\binom ks(1+O(\frac1n))(Z_s-\E Z_s)$, because $Y_{S,S}$ depends only on the size of $S$. By \eqref{eq:Z} the error is $O(1)$ in the norm $\norm\cdot_2$. By Lemma~\ref{lem:mixed} the terms with $S\ne S'$ have norm $O(n^{-q}n^{q+3/4})$.
+\end{proof}
+
+Suppose now that $\rho_J\rho_K\to\omega$ along a sequence of pairs of squares. By Proposition~\ref{prop:moments} and \eqref{eq:Z} the moments of the variables $\frac1n(Z_s-\E Z_s)$, $s\ge2$, converge to those of independent centred Gaussian variables $\Gau_s$ with
+\begin{equation}\label{eq:varG}
+ \Var\Gau_s=s!\,(1+\omega\ind_{s=2}).
+\end{equation}
+So these variables converge jointly in law, and by Proposition~\ref{prop:F}, jointly for $2\le k\le l$ and with convergence of the covariances,
+\begin{equation}\label{eq:limF}
+ \frac{F_k-\E F_k}n\Longrightarrow\sum_{s=2}^k\binom ks\Gau_s .
+\end{equation}

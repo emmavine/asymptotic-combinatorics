@@ -1,0 +1,93 @@
+\section{Assigning almost all cells, and counting}\label{sec:counting}
+
+We regard an assignment $(i,\{x,y,z\})$ as an edge with four elements,
+\[
+ \{e,(i,x),(i,y),(i,z)\},\qquad e=\{x,y,z\}.
+\]
+Let $\hyp_0$ be the hypergraph with these $n^3$ edges, for $i\in I$ and $e\in\Edges$. Its $4n^2$ vertices are called \emph{resources}: the $n^2$ cells and the $3n^2$ pairs $(i,v)$. Every resource has degree $n$, and two resources have at most one common edge. A matching of $\hyp_0$ is a way to assign some cells to indices such that each class is a partial transversal.
+
+\subsection{Weights with prescribed margins}
+For weights $w=(w_{i,e})$ on the edges of $\hyp_0$ let $\marg w$ be the function on the resources whose value is the sum of the weights of the edges containing the resource. We need weights which are nearly constant, have nearly constant margins, and vanish on the edges containing a resource which is no longer available.
+
+\begin{lemma}\label{lem:weights}
+There is an absolute constant $C$ such that the following holds. Let $0<\xi\le\vartheta\le\frac1{50}$. Let $\hyp$ be obtained from $\hyp_0$ by deleting some resources and all edges containing them, and suppose that every remaining resource has degree at least $(1-\vartheta)n$ in $\hyp$. Let $h$ be the function on the resources which is $0$ on the deleted ones and $1$ on the others, and suppose that for all $i$ and $v$
+\begin{equation}\label{eq:defects}
+ \Bigl|\sum_{i'\in I}h_{i',v}-\sum_{e\ni v}h_e\Bigr|\le\xi n,\qquad\Bigl|\sum_{x\in X}h_{i,x}-\sum_{x\in X'}h_{i,x}\Bigr|\le\xi n\quad(X,X'\in\{A,B,C\}).
+\end{equation}
+Then there are weights $w$ on the edges of $\hyp$ with $|nw_{i,e}-1|\le C\vartheta$ and $|\marg w-h|\le11\xi$ everywhere.
+\end{lemma}
+\begin{proof}
+For a function $h$ on the resources put $\bar h_v=\sum_{e\ni v}h_e$, $\bar h=\sum_eh_e$, $h_i=\sum_{x\in A}h_{i,x}$, and
+\[
+ (Lh)_{i,e}=\frac{h_e}n+\frac1n\sum_{v\in e}\Bigl(h_{i,v}-\frac{\bar h_v}n\Bigr)-\frac2{n^2}\Bigl(h_i-\frac{\bar h}n\Bigr).
+\]
+Let $\norm\cdot$ be the maximum norm. Clearly $\norm{Lh}\le11\norm h/n$. If the numbers in \eqref{eq:defects} are at most $\delta n$, then $\norm{\marg Lh-h}\le5\delta$. Indeed, at a cell $e$
+\[
+ (\marg Lh-h)_e=\frac1n\sum_{v\in e}\Bigl(\sum_ih_{i,v}-\bar h_v\Bigr)-\frac2{n^2}\Bigl(\sum_ih_i-\bar h\Bigr),
+\]
+and $\sum_ih_i-\bar h=\sum_{x\in A}(\sum_ih_{i,x}-\bar h_x)$. At a pair $(i,v)$ with $v\in X$, each name of the two other kinds lies in exactly one cell with $v$, so the terms $h_{i,v'}$ add up to the sums $\sum_{x\in X'}h_{i,x}$ for $X'\ne X$, and the $\bar h_{v'}$ to $\bar h$ for both kinds. This gives
+\[
+ (\marg Lh-h)_{i,v}=\frac1n\sum_{X'\ne X}\Bigl(\sum_{x\in X'}h_{i,x}-h_i\Bigr).
+\]
+In particular $\marg Lh=h$ if there are no defects, for instance if $h=\marg w'$ for some weights $w'$; so $\marg L\marg=\marg$.
+
+Now let $h$ be the function in the lemma. Start with $w=1/n$ on the edges of $\hyp$ and $w=0$ on the others, and replace repeatedly $w$ by $w+\Pi L\rho$, where $\rho=h-\marg w$ and $\Pi$ is the restriction to the edges of $\hyp$. The new residual vanishes on the deleted resources. On the other ones it is
+\[
+ \rho-\marg\Pi L\rho=(\rho-\marg L\rho)+\marg(1-\Pi)L\rho=(h-\marg Lh)+\marg(1-\Pi)L\rho ,
+\]
+which is at most $5\xi+\vartheta n\cdot11\norm\rho/n$ in absolute value. As long as $\norm\rho>11\xi$ this is less than $(\frac5{11}+\frac{11}{50})\norm\rho<\frac34\norm\rho$. So after finitely many steps $\norm\rho\le11\xi$. The first residual has norm at most $\vartheta$, so the changes of the weights add up to at most $\frac{11}n\cdot4\vartheta$.
+\end{proof}
+
+\subsection{The random greedy procedure}
+\begin{proposition}\label{prop:greedy}
+Let $\hyp$ be a $4$-uniform hypergraph in which two vertices have at most one common edge, with $4n^2(1-O(\theta))\le|V(\hyp)|\le4n^2$. Let $w$ be positive weights on its edges, at most $(1+O(\theta))/n$, such that for every vertex $u$ the sum of the weights of the edges containing $u$ differs from $1$ by at most $n^{-1/4}$. Let $(S,m)$ be at most $n^3$ pairs of a set $S\subset V(\hyp)$ and a number $m$ with $|S|\le m$ and $n^{0.7}\le m\le4n^2$. Then there are at least
+\[
+ \exp\bigl(n^2(\log n-3-O(\theta\log n))\bigr)
+\]
+matchings of $\hyp$ which have $n^2(1-O(\theta))$ edges and leave at most $\beta m/2$ vertices of each $S$ uncovered.
+\end{proposition}
+\begin{proof}
+We add the pair $(V(\hyp),4n^2)$ to the pairs $(S,m)$. Let
+\[
+ \tau=\frac1{(1+\beta)n^2},\qquad p_j=1-j\tau,\qquad p_*=\frac\beta4,\qquad N=\Bigl\lfloor\frac{1-p_*}\tau\Bigr\rfloor .
+\]
+Let $V_0=V(\hyp)$. For $j=0,1,\dots,N-1$, given the set $V_j$ of the vertices which are still present, select at most one edge $f\subset V_j$, each with probability $\tau w_f/p_j^4$, and remove its four vertices. The selected edges form a matching. The idea is that a vertex is still present at the time $j$ with probability about $p_j$. For every vertex $u$, present or not, and for every pair $(S,m)$ let
+\[
+ D_u(j)=\sum_{f\ni u,\ f\setminus\{u\}\subset V_j}w_f,\qquad X_S(j)=\frac{|S\cap V_j|}m,
+\]
+and let $Z_j$ be the maximum of $|D_u(j)/p_j^3-1|$ and of $|X_S(j)/p_j-|S|/m|$ over all $u$ and $(S,m)$. So $Z_0\le n^{-1/4}$. We stop the procedure at the first time $j$ such that $Z_j>\beta/20$. Before this time we have $|V_j|\le4n^2p_j(1+Z_j)$, so the sum of the probabilities of the edges is at most
+\[
+ \frac\tau4\sum_{u\in V_j}\frac{D_u(j)}{p_j^4}\le\frac\tau4|V_j|\frac{1+Z_j}{p_j}\le\frac{(1+Z_j)^2}{1+\beta}<1 ,
+\]
+and the procedure is well defined. A vertex $u\in V_j$ is removed in the step $j$ with probability
+\begin{equation}\label{eq:remove}
+ \frac{\tau D_u(j)}{p_j^4}=\frac\tau{p_j}(1+\epsilon),\qquad|\epsilon|\le Z_j,
+\end{equation}
+and two given vertices are removed together with probability at most $2\tau/(np_j^4)$.
+
+\emph{Concentration.} Let $\E_j$ be the expectation given the steps before $j$. An edge counted by $D_u(j)$ is lost if one of its three vertices different from $u$ is removed. So by \eqref{eq:remove} $\E_jD_u(j+1)=D_u(j)(1-3\frac\tau{p_j}(1+\epsilon))$ with $|\epsilon|\le Z_j+2/(np_j^3)$, and in the same way $\E_jX_S(j+1)=X_S(j)(1-\frac\tau{p_j}(1+\epsilon))$ with $|\epsilon|\le Z_j$. Let $Y_j$ be one of the normalised quantities $D_u(j)/p_j^3$ and $X_S(j)/p_j$; they are at most $2$ before the stopping time. Since $p_{j+1}=p_j(1-\tau/p_j)$,
+\[
+ |\E_jY_{j+1}-Y_j|\le100\,\frac\tau{p_j}\Bigl(Z_j+\frac1{np_*^3}+\frac\tau{p_*}\Bigr).
+\]
+Consider the martingale formed by the centred increments of $Y_j$, stopped at the stopping time. At most four vertices are removed in a step, and each of them has at most one common edge with $u$. So $D_u$ changes by at most $8/n$ in a step, and the expected change is at most $8\tau p_j^2$. Hence for $Y_j=D_u(j)/p_j^3$ the sum of the conditional variances is at most $C/(np_*^4)$, and the increments are at most $C/(np_*^3)$. For $Y_j=X_S(j)/p_j$ the corresponding bounds are $C/(mp_*^2)$ and $C/(mp_*)$, because $X_S$ changes by at most $4/m$ and by at most $4\tau$ in expectation. For a martingale with increments at most $B$ and sum of conditional variances at most $W$ one has
+\begin{equation}\label{eq:freedman}
+ \PP(|\text{martingale}|\ge\lambda)\le2\exp\bigl(-c\min(\lambda^2/W,\lambda/B)\bigr).
+\end{equation}
+With $\lambda=n^{-1/5}$ the exponent is at least a positive power of $n$ in all cases, since $m\ge n^{0.7}$ and $p_*\ge n^{-10^{-4}}$. So with probability $1-o(1)$ all these martingales are at most $n^{-1/5}$ in absolute value at all times. Since $\sum_{k<j}\tau/p_k\le\log(1/p_j)\le\log(1/p_*)$, we then have up to and including the stopping time
+\[
+ Z_j\le3n^{-1/5}+100\sum_{k<j}\frac\tau{p_k}Z_k,\qquad\text{hence}\qquad Z_j\le3n^{-1/5}\exp\Bigl(100\log\frac1{p_*}\Bigr)=3n^{-1/5}p_*^{-100}=o(\beta).
+\]
+Therefore the procedure is not stopped before the step $N$. At the end, the uncovered vertices of $S$ are those which are still present; their number is at most $p_Nm(1+Z_N)\le\beta m/2$, since $p_N\le p_*+\tau$. For $S=V(\hyp)$ this shows that $n^2(1-O(\theta))$ edges are selected.
+
+\emph{Counting.} Let $M$ be a matching with $l=n^2(1-O(\theta))$ edges. If the procedure selects exactly the edges of $M$, there is an injection from $M$ to the set of the steps; for a given injection, the probability that each edge is selected at the prescribed time is at most the product of the conditional probabilities $\tau w_f/p_j^4$. So the probability that $M$ is the result is at most
+\[
+ \Bigl(\frac{(1+O(\theta))\tau}n\Bigr)^lN!\prod_{j<N}p_j^{-4}.
+\]
+Here $l\log(n/\tau)=3n^2\log n+O(\theta n^2\log n)$. As $N\le1/\tau=(1+\beta)n^2$, we have $\log N!\le2n^2\log n-n^2+O(\theta n^2\log n)$. Finally $\sum_{j<N}\log(1/p_j)\le\frac1\tau\int_0^1\log\frac1{1-x}\dif x=\frac1\tau$, which gives $4n^2+O(\theta n^2)$ for the last factor. Altogether the probability is at most
+\[
+ \exp\bigl(-n^2\log n+3n^2+O(\theta n^2\log n)\bigr).
+\]
+The matchings with the required properties have together a probability of at least $\frac12$, so their number is at least as stated.
+\end{proof}
+
+The inequality \eqref{eq:freedman} follows by the usual method: for $|\lambda'|\le1/B$ the conditional exponential moment of an increment $\zeta$ is at most $\exp(C\lambda'^2\E_j\zeta^2)$; multiply over the steps, and choose $\lambda'=c\min(\lambda/W,1/B)$.

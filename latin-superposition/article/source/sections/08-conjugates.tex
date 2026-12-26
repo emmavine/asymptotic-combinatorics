@@ -1,0 +1,171 @@
+\section{A square and its conjugates: arbitrary squares}\label{sec:conj}
+
+\subsection{Relabelling}
+Regard $L$ as the set of the triples (row, column, symbol). Let $\alpha$, $\beta$, $\gamma$ be independent uniformly random permutations of $\{1,\dots,n\}$, and let $L'=\{(\alpha x,\beta y,\gamma z):(x,y,z)\in L\}$. This is the random relabelling of Section~\ref{ss:conjresults}. The pair $(a,b)$ is contained in the cell $(s,t)$ of the superposition of $L'$ and a conjugate if $(s,t,a)\in L'$ and if a second triple, formed by $s$, $t$ and $b$, is in $L'$. The second triple is
+\begin{equation}\label{eq:five}
+ (t,s,b),\qquad (b,s,t)\ \text{ or }\ (t,b,s),\qquad (b,t,s)\ \text{ or }\ (s,b,t)
+\end{equation}
+for the transpose, for the two conjugates given by the cyclic permutations of the three coordinates, and for the two conjugates in which the symbols are exchanged with the rows or with the columns.
+
+\medskip
+\emph{Proof of Theorem~\ref{thm:conj}(a).} Let the second triple be $(b,s,t)$. Put $x=\alpha^{-1}s$ and $y=\beta^{-1}t$. The conditions are
+\[
+ L(x,y)=\gamma^{-1}a\qquad\text{and}\qquad(\alpha^{-1}b,\ Ux,\ Vy)\in L,\qquad U=\beta^{-1}\alpha,\quad V=\gamma^{-1}\beta .
+\]
+Let $K$ be the Latin square such that $K(x',y')$ is the row of $L$ which contains the symbol $y'$ in the column $x'$. It is a conjugate of $L$, and the second condition is $K(Ux,Vy)=\alpha^{-1}b$. The permutations $U$ and $V$ are uniformly random and independent, and the names of the symbols do not matter. So the number of different pairs has the law of $R$ for the squares $J=L$ and $K$. A conjugate of $L$ has the same number of intercalates as $L$, so $\rho_K=\rho_L$. If the second triple is $(t,b,s)$, the argument is the same with $U=\gamma^{-1}\alpha$, $V=\alpha^{-1}\beta$, and $K(x',y')$ is the column of $L$ which contains the symbol $x'$ in the row $y'$.\qed
+
+\subsection{The transpose}
+The rest of this section is the proof of Theorem~\ref{thm:conj}(b). Now only one random permutation remains. With $s=\alpha u$, $t=\alpha v$ and $\Theta=\beta^{-1}\alpha$, and after renaming the symbols, the multiplicity of $(a,b)$ is
+\[
+ m_{ab}=\#\{(u,v):L(u,\Theta v)=a,\ L(v,\Theta u)=b\},
+\]
+where $\Theta$ is a uniformly random permutation. Let $N_0$ be the number of pairs $(a,b)$ with $m_{ab}=0$, so that $r(L',L'^{\mathsf T})=n^2-N_0$. Let $P_a$ be the permutation, from rows to columns, with $L(u,P_au)=a$. A \emph{hit} of $(a,b)$ is a cell $(u,v)$ with
+\[
+ \Theta v=P_au,\qquad\Theta u=P_bv .
+\]
+A cell is a hit of exactly one pair, and every $u$ is in at most two hits of a given pair $(a,b)$, once as the first and once as the second coordinate. If $a\ne b$, then $P_b^{-1}P_a$ has no fixed point, and there is no hit $(u,u)$. The numbers $m_{ab}$ no longer have exactly the law of the number of fixed points of a random permutation. We need two estimates for them, also if a few values of $\Theta$ are known.
+
+Let $Q$ be a set of at most $\ell$ rows, and suppose that the values of $\Theta$ on $Q$ are given. Let $X^Q_{ab}$ be the number of hits $(u,v)$ of $(a,b)$ with $u,v\notin Q$; so $X^Q_{ab}\le m_{ab}\le X_{ab}^Q+2\ell$. The next two lemmas concern the conditional law given $\Theta|_Q$, with constants which do not depend on $Q$, on the given values and on $L$. Let $\nu$ be a Poisson variable of mean one.
+
+\begin{lemma}\label{lem:crude}
+For every $B\ge1$ there is $C_B$ such that $\E[B^{X^Q_{ab}}\,|\,\Theta|_Q]\le C_B$ for all $n$, $a$, $b$, $Q$.
+\end{lemma}
+\begin{proof}
+Let $E_l$ be the number of $l$-tuples of hits $(u_j,v_j)$ outside $Q$ such that the sets $\{u_j,v_j\}$ are disjoint. A tuple of cells, $i$ of them with $u_j=v_j$, contains $2l-i$ different rows. So with $M=n-|Q|$ there are at most $\binom li(M)_{2l-i}$ such tuples, and each consists of hits with probability at most $1/(M)_{2l-i}$. Hence $\E E_l\le2^l$. A hit meets at most two other ones, so $X^Q_{ab}\ge3l$ implies $E_l\ge\prod_{i<l}(3l-3i)=3^ll!$, and $\PP(X^Q_{ab}\ge3l)\le(2/3)^l/l!$.
+\end{proof}
+
+\begin{lemma}\label{lem:poisson}
+Let $a\ne b$, let $n$ be large in terms of $\ell$, and $1\le k\le n^{1/8}$. Then $\E[(X^Q_{ab})_k\,|\,\Theta|_Q]=1+O_\ell(k^2/n)$. If $Q=\varnothing$, then $\E(m_{ab})_k=1-\frac kn+O(\frac{k^8}{n^2})$. Consequently, if $|\varphi(m)|\le\eps B^m$ for all $m$,
+\[
+ \E[\varphi(X^Q_{ab})\,|\,\Theta|_Q]=\E\varphi(\nu)+O_{\ell,B}(\eps/n),\qquad\text{and}\qquad\PP(m_{ab}=0)=\e^{-1}\Bigl(1+\frac1n\Bigr)+O(n^{-2}).
+\]
+\end{lemma}
+\begin{proof}
+We count $k$-tuples of different hits $(u_j,v_j)$. The $u_j$ are different, and so are the $v_j$. Let $t$ be the number of coincidences $u_j=v_l$. Then the tuple contains $2k-t$ rows, and it consists of hits with probability at most $1/(n-|Q|)_{2k-t}\le2n^{-(2k-t)}$.
+
+\emph{Tuples without coincidence.} The rows must avoid $Q$, their prescribed images $P_au_j$, $P_bv_j$ must avoid the given values, and we need $P_au_j\ne P_bv_l$ for all $j,l$. So the number of tuples is between $(n-4k-3\ell)^{2k}$ and $(n-|Q|)_{2k}$, and the contribution is $1+O_\ell(k^2/n)$. If $Q=\varnothing$, it is the probability that $2k$ different random rows satisfy $v_l\ne P_b^{-1}P_au_j$ for all $j,l$. Each of the $k^2$ forbidden equalities has probability $\frac1{n-1}$, because $P_b^{-1}P_a$ has no fixed point. Two of them hold together with probability $O(n^{-2})$, and never if they have the same $j$ or the same $l$. So the contribution is $1-\frac{k^2}n+O(\frac{k^4}{n^2})$.
+
+\emph{Tuples with coincidences.} If $u_j=v_l$, then $P_bv_j=\Theta u_j=\Theta v_l=P_au_l$, that is
+\[
+ (u_j,v_j)=(v_l,\,P_b^{-1}P_au_l).
+\]
+The coincidences form a partial injection $l\to j$, so there are at most $\binom kt^2t!\le k^{2t}$ patterns with $t$ coincidences. Consider the components of the pattern. A path of $g$ hits is determined by its first hit and contains $g+1$ rows; so it gives a factor $n^{2-(g+1)}$, that is $n^{-1}$ for each arrow. A cycle of $g$ hits contains $g$ rows. The cases $g=1,2$ are impossible, because $P_b^{-1}P_a$ has no fixed point. For $g=3$ we get $u=P_b^{-1}P_av$ for the first hit $(u,v)$, so there are at most $n$ choices and the factor is $n^{-2}$. For $g\ge4$ the factor is at most $n^{2-g}\le n^{-g/2}$. So a pattern contributes at most $2n^{-t}$ for $t\le2$ and at most $2\min(n^{-2},n^{-t/2})$ for $t\ge3$. For $k\le n^{1/8}$ the patterns with $t\ge1$ contribute $O(k^2/n)$, and those with $t\ge2$ contribute $O(k^8/n^2)$. If $t=1$ and $Q=\varnothing$ there are $k(k-1)$ patterns, and each contributes
+\[
+ \frac{n(n-2)(n-3)_{2k-4}}{(n)_{2k-1}}\Bigl(1+O\Bigl(\frac{k^2}n\Bigr)\Bigr)=\frac1n+O\Bigl(\frac{k^2}{n^2}\Bigr).
+\]
+The sum of the main terms is $1-\frac{k^2}n+\frac{k(k-1)}n=1-\frac kn$.
+
+\emph{Consequences.} We have $\varphi(m)=\sum_k\Delta^k\varphi(0)\binom mk$ with $|\Delta^k\varphi(0)|\le\eps(1+B)^k$, where $\Delta$ is the difference operator. The terms with $k>k_0=\lfloor n^{1/8}\rfloor$ add up to at most $\eps2^{-k_0}(3+2B)^m$, which is negligible by Lemma~\ref{lem:crude}, and similarly for $\nu$. For $\varphi(m)=\ind_{m=0}$ we have $\Delta^k\varphi(0)=(-1)^k$, and $\sum_k\frac{(-1)^k}{k!}(1-\frac kn)=\e^{-1}(1+\frac1n)$.
+\end{proof}
+
+\emph{The mean.} If $a=b$, a hit is a cell $(u,v)$ with $v=Su$ and $u=Sv$, where $S=\Theta^{-1}P_a$ is a uniformly random permutation. So $m_{aa}=0$ if and only if $S$ has no cycle of length $1$ or $2$. The probability of this event is the sum of the coefficients of $\e^{-z-z^2/2}$ up to degree $n$, hence $\e^{-3/2}+O(\frac1n)$. With Lemma~\ref{lem:poisson},
+\[
+ \E N_0=n(n-1)\e^{-1}\Bigl(1+\frac1n\Bigr)+O(1)+n\e^{-3/2}+O(1)=\e^{-1}n^2+\e^{-3/2}n+O(1).
+\]
+This is the first assertion of Theorem~\ref{thm:conj}(b).
+
+\subsection{A bound for the fluctuations of all functions of the multiplicities}
+For two independent permutations we have controlled the large factorial moments in Section~\ref{sec:tails}, where the exact values of the means were essential. Here we use a different argument, with second differences. For a function $f$ of a bijection $\Theta$ and a transposition $s$ of its domain let $\Delta_sf(\Theta)=f(\Theta\circ s)-f(\Theta)$.
+
+\begin{lemma}\label{lem:poincare}
+Let $\Theta$ be a uniformly random bijection between two sets with $m$ elements. Then $\Var f(\Theta)\le\frac1m\sum_s\E(\Delta_sf)^2$, where $s$ runs over the transpositions.
+\end{lemma}
+\begin{proof}
+Induction on $m$. Let $y$ be in the domain. Then $\Var f=\E\Var(f|\Theta(y))+\Var g(\Theta(y))$, where $g(z)=\E[f\,|\,\Theta(y)=z]$. By induction the first term is at most $\frac1{m-1}\sum_{s\not\ni y}\E(\Delta_sf)^2$. If $\Theta$ is uniformly random with $\Theta(y)=z$ and $\Theta(y')=z'$, then $\Theta\circ(y\,y')$ is uniformly random with $\Theta(y)=z'$. So $(g(z)-g(z'))^2\le\E[(\Delta_{(y\,y')}f)^2\,|\,\Theta(y)=z]$ with $y'=\Theta^{-1}(z')$, and
+\[
+ \Var g(\Theta(y))=\frac1{2m^2}\sum_{z\ne z'}(g(z)-g(z'))^2\le\frac1{2m}\sum_{y'\ne y}\E(\Delta_{(y\,y')}f)^2 .
+\]
+Take the mean over $y$. The coefficient of each transposition is at most $\frac{m-2}{m(m-1)}+\frac1{m^2}\le\frac1m$.
+\end{proof}
+
+\begin{proposition}\label{prop:allfunctions}
+Let $|\varphi(m)|\le\eps4^m$ for all $m\ge0$, and $G=\sum_{a,b}\varphi(m_{ab})$. Then $\Var G\le C\eps^2n^2$, where $C$ does not depend on $n$, $L$, $\varphi$ and $\eps$.
+\end{proposition}
+\begin{proof}
+We may suppose that $n$ is large. Let $s=(y_1\,y_2)$ and $D=\Delta_sG$. Fix the values $\Theta y_1=z_1$, $\Theta y_2=z_2$. We shall show that
+\begin{equation}\label{eq:twobounds}
+ \bigl|\E[D\,|\,z_1,z_2]\bigr|\le C\eps,\qquad\E\bigl[(\Delta_{s'}D)^2\,\big|\,z_1,z_2\bigr]\le C\eps^2\ \text{ for each $s'$ disjoint from $s$.}
+\end{equation}
+Then Lemma~\ref{lem:poincare}, applied to $\Theta$ outside $\{y_1,y_2\}$, gives $\Var(D|z_1,z_2)\le C\eps^2n$. So $\E D^2\le C\eps^2n$ for each of the $\binom n2$ transpositions $s$, and Lemma~\ref{lem:poincare} for $G$ gives the proposition.
+
+\emph{First bound.} Let $X_{ab}$ be the number of hits which avoid $y_1$ and $y_2$; it is the same for $\Theta$ and $\Theta\circ s$. Let $\zeta_{ab}\le4$ be the number of the other hits. Put
+\[
+ T(z_1,z_2)=\E\Bigl[\sum_{a,b}\bigl(\varphi(X_{ab}+\zeta_{ab})-\varphi(X_{ab})\bigr)\,\Big|\,z_1,z_2\Bigr].
+\]
+The law of $\Theta\circ s$ given $(z_1,z_2)$ is the law of $\Theta$ given $(z_2,z_1)$. So $\E[D|z_1,z_2]=T(z_2,z_1)-T(z_1,z_2)$, and it suffices to show that, with $\varphi'(m)=\varphi(m+1)-\varphi(m)$,
+\begin{equation}\label{eq:T}
+ T(z_1,z_2)=4(n-2)\,\E\varphi'(\nu)+O(\eps).
+\end{equation}
+We have $\varphi(X+\zeta)-\varphi(X)=\zeta\varphi'(X)+O(\eps4^X\ind_{\zeta\ge2})$ for $\zeta\le4$.
+
+The error terms are bounded by $C\eps$ times the sum of $4^{X_{ab}}$ over the pairs of different cells which meet $\{y_1,y_2\}$ and are hits of the same pair $(a,b)$. Fix also the values of $\Theta$ at the rows contained in these cells. By Lemma~\ref{lem:crude} it suffices to show that the mean number of such pairs of cells is $O(1)$. If both coordinates of one of the cells are in $\{y_1,y_2\}$, then $(a,b)$ is fixed and determines the second cell up to $O(1)$ possibilities. If the cells are $(u,y_i)$ and $(u',y_{i'})$, then $L(u,z_i)=L(u',z_{i'})$. For $i=i'$ this gives $u=u'$. For $i\ne i'$ it determines $u'\ne u$ by $u$, and $L(y_i,\Theta u)=L(y_{i'},\Theta u')$ determines $\Theta u'$ by $\Theta u$, which has probability $O(\frac1n)$; the sum over $u$ is $O(1)$. The case of $(y_i,u)$ and $(y_{i'},u')$ is symmetric. If the cells are $(u,y_i)$ and $(y_{i'},u')$, then $L(u,z_i)=L(y_{i'},\Theta u')$ and $L(y_i,\Theta u)=L(u',z_{i'})$. These conditions determine $\Theta u$ and $\Theta u'$. They have probability $O(n^{-2})$ if $u\ne u'$ and $O(n^{-1})$ if $u=u'$, and the sum is $O(1)$.
+
+There remains the sum of $\varphi'(X_{ab})$ over the cells which meet $\{y_1,y_2\}$, where $(a,b)$ is the pair of which the cell is a hit. The four cells with both coordinates in $\{y_1,y_2\}$ contribute $O(\eps)$. Consider a cell $(u,y_i)$ with $u\notin\{y_1,y_2\}$; the cells $(y_i,u)$ are treated in the same way, with $a$ and $b$ exchanged. Fix also $\Theta u=z$. Then $a=L(u,z_i)$ and $b=L(y_i,z)$. A hit of $(a,b)$ which avoids $y_1,y_2$ and contains $u$ cannot be $(u,t)$, because this would imply $\Theta t=z_i=\Theta y_i$. If it is $(t,u)$, then $L(t,z)=a$ and $L(u,\Theta t)=b$; so $t$ and $\Theta t$ are determined, and this has probability $O(\frac1n)$. Hence by Lemma~\ref{lem:crude} we may replace $X_{ab}$ by $X^Q_{ab}$, with $Q=\{y_1,y_2,u\}$, up to an error $O(\eps/n)$ in the mean. The equality $a=b$ holds for at most one value of $z$, which has probability $O(\frac1n)$. For all the other values, Lemma~\ref{lem:poisson} gives $\E\varphi'(\nu)+O(\eps/n)$. The sum over the $4(n-2)$ cells is \eqref{eq:T}.
+
+\emph{Second bound.} Let $s'=(y_3\,y_4)$ and $Y=\{y_1,y_2,y_3,y_4\}$. Fix all the values $\Theta y_i=z_i$. The four bijections $\Theta$, $\Theta s=\Theta\circ s$, $\Theta s'$, $\Theta ss'$ agree outside $Y$. We have $\Delta_{s'}D=\sum_{a,b}\delta_{ab}$, where $\delta_{ab}$ is the second difference of $\varphi(m_{ab})$. If $(a,b)$ has no hit which meets $\{y_1,y_2\}$ for any of the four bijections, then $m_{ab}$ is the same for $\Theta$ and $\Theta s$, and for $\Theta s'$ and $\Theta ss'$, so $\delta_{ab}=0$. The same is true for $\{y_3,y_4\}$. So if $\delta_{ab}\ne0$ there are two of the four bijections, $\omega$ and $\omega'$, a hit $c$ for $\omega$ which meets $\{y_1,y_2\}$ and a hit $c'$ for $\omega'$ which meets $\{y_3,y_4\}$, both for the pair $(a,b)$. Let $\mathcal J$ be the set of the quadruples $(\omega,\omega',c,c')$ such that $c$ and $c'$ are hits of the same pair in this sense. If $X_{ab}$ is now the number of hits which avoid $Y$, the multiplicity is at most $X_{ab}+8$ for all four bijections. So $|\Delta_{s'}D|\le C\eps\sum_{\mathcal J}4^{X_{ab}}$. We expand the square of this sum, use $4^X4^{X'}\le16^X+16^{X'}$, fix $\Theta$ at the at most $8$ rows concerned, and apply Lemma~\ref{lem:crude}. The result is
+\[
+ \E[(\Delta_{s'}D)^2\,|\,\Theta|_Y]\le C\eps^2\,\E\bigl[|\mathcal J|^2\,\big|\,\Theta|_Y\bigr].
+\]
+We show that the last expectation is bounded. If both coordinates of $c$ or of $c'$ are in $Y$, this cell determines $(a,b)$ and hence the other one, up to $O(1)$ possibilities. For the other elements of $\mathcal J$ we fix $\omega$, $\omega'$ and the types of the cells; it suffices to bound the second moment of the number $\mathcal J_0$ of the elements of each type.
+
+(i) Let $c=(u,y_i)$ and $c'=(u',y_{i'})$ with $i\le2<i'$. As $\omega y_i\in\{z_1,z_2\}$ and $\omega'y_{i'}\in\{z_3,z_4\}$ are different, $u'=\pi u$ for a permutation $\pi$ without fixed point; and $\Theta u'=\kappa\Theta u$, where $\kappa$ has no fixed point since $y_i\ne y_{i'}$. For given $u$ this has probability $O(\frac1n)$, so $\E\mathcal J_0=O(1)$. In $\E\mathcal J_0^2$, the pairs $(u,\tilde u)$ with disjoint sets $\{u,\pi u\}$, $\{\tilde u,\pi\tilde u\}$ contribute at most $n^2\cdot n^2/(n-4)_4$, and the other ones at most $3\,\E\mathcal J_0$.
+
+(ii) Let $c=(u,y_i)$ and $c'=(y_{i'},u')$. Then $\Theta u'$ is a given bijective function of $u$, and $\Theta u$ one of $u'$. So for a given $\Theta$ each of $u$, $u'$ determines the other one. Two elements with disjoint sets $\{u,u'\}$ contain together $h$ rows, for which there are at most $n^h$ choices, each with probability at most $1/(n-4)_h$. For a given element there are at most four others which meet it. So $\E\mathcal J_0^2=O(1)$.
+
+The other two types are symmetric to these.
+\end{proof}
+
+\subsection{Moments}
+We use the centred functions $h_a$ of Section~\ref{sec:expansion} for the square $J=L$. For finite sets $S,S'$ let now
+\[
+ Y_{S,S'}=\sum\ \sum_a\prod_{j\in S}h_a(u_j,\Theta v_j)\ \sum_b\prod_{j\in S'}h_b(v_j,\Theta u_j),\qquad Z_k=Y_{\{1,\dots,k\},\{1,\dots,k\}},
+\]
+where the first sum is over the families $(u_j,v_j)_{j\in S\cup S'}$ in $\Lists_{S\cup S'}$. Then Lemma~\ref{lem:expansion} is true for $F_k=\sum_{a,b}(m_{ab})_k$ with these variables, and with the same proof: if $S$ is empty, $Y_{S,S'}$ is not random, because $(u_j,v_j)\mapsto(v_j,\Theta u_j)$ is a bijection of $\Lists_{S'}$.
+
+We expand a product of variables $Y_{S_i,S'_i}$, $1\le i\le r$. A position is now a pair $p=(i,j)$ with $j\in S_i\cup S_i'$, and it has two \emph{points} $u_p$ and $v_p$, whose values are rows. Group the terms according to the partition of all points by equality. Let there be $m$ classes. As $\Theta$ maps $m$ different rows to $m$ uniformly random different columns, we get
+\begin{equation}\label{eq:onesquare}
+ \E\prod_iY_{S_i,S_i'}=\sum\frac{A^*}{(n)_m},
+\end{equation}
+where the sum is over the partitions, and $A^*$ is the sum, over all injective maps $x$ and $y$ from the set of the classes to $\{1,\dots,n\}$, and over symbols $a_i$, $b_i$, of
+\[
+ \prod_i\ \prod_{j\in S_i}h_{a_i}\bigl(x[u_p],y[v_p]\bigr)\prod_{j\in S_i'}h_{b_i}\bigl(x[v_p],y[u_p]\bigr),\qquad p=(i,j).
+\]
+Here $[\cdot]$ denotes the class of a point. So $A^*$ is a sum $A(H)$ as in Section~\ref{sec:conf}, for the \emph{single} square $L$: each class serves as a row and as a column of $H$, and there are $2r$ lists, $\alpha_i$ with the positions $([u_p],[v_p])$ and $\beta_i$ with the positions $([v_p],[u_p])$. Condition \eqref{eq:matching} is satisfied. If $S_i\ne S_i'$, some classes may serve only as a row or only as a column; the other value is then free.
+
+\begin{proposition}\label{prop:momentsT}
+Let $k_1,\dots,k_r\ge2$ be fixed, and let $\operatorname{inv}(k)$ be the number of permutations $\tau$ of $\{1,\dots,k\}$ with $\tau^2=1$. Then
+\[
+ \E\prod_{i=1}^r\frac{Z_{k_i}}n=\sum_\pi\ \prod_{\{i,i'\}\in\pi}2\,k_i!\,\bigl(1+\rho_L^2\ind_{k_i=2}\bigr)\prod_{\{i\}\in\pi}\operatorname{inv}(k_i)+O(n^{-1/2}),
+\]
+where $\pi$ runs over the partitions of $\{1,\dots,r\}$ into pairs $\{i,i'\}$ with $k_i=k_{i'}$ and sets with one element.
+\end{proposition}
+\begin{proof}
+Now $H$ has $N_H=2m+2r$ vertices, so $n^r(n)_m=n^{N_H/2}(1+O(\frac1n))$. As in the proof of Proposition~\ref{prop:moments}, the term of $H$ in \eqref{eq:onesquare}, divided by $n^r$, is $n^{-N_H/2}A_0(H)+O(n^{-1/2})$, and it is $O(n^{-1/2})$ unless all components of $H$ are special. The exchange of the two roles of each class, together with the exchange of $\alpha_i$ and $\beta_i$, is a symmetry of $H$. It permutes the components and preserves their types (i) and (ii).
+
+\emph{A component with the lists $\alpha_i$ and $\beta_i$.} In type (i) there is a permutation $\tau$ of the positions with $v_j\sim u_{\tau j}$ and $u_j\sim v_{\tau j}$ for all $j$, where $\sim$ is the equivalence of points. Then $u_j\sim u_{\tau^2j}$, and $\tau^2=1$ because the $u_j$ are different. Conversely each $\tau$ with $\tau^2=1$ defines a partition, with $m=k_i$ classes. By Lemma~\ref{lem:values}, $A_0=n^{k_i+1}(1+O(\frac1n))$, and the component contributes the factor $1$. Type (ii) is impossible: the first position $([v_1],[u_1])$ of $\beta_i$ would be equal to $([u_1],[v_2])$ or to $([u_2],[v_1])$, hence $v_1\sim v_2$ or $u_1\sim u_2$.
+
+\emph{Other components.} A component with the lists $\alpha_i,\alpha_{i'}$, where $i\ne i'$, comes with its image, which has the lists $\beta_i,\beta_{i'}$; and a component with the lists $\alpha_i,\beta_{i'}$ comes with the lists $\beta_i,\alpha_{i'}$. A class which would be a row and also a column of one of the two components would be in both, so there are $2k$ classes if $k=k_i=k_{i'}$. In type (i) there are $k!$ identifications of the positions, and the two values multiply to $n^{2(k+1)}(1+O(\frac1n))$. In type (ii), where $k=2$, there are two ways to order the second diagonal, and the values multiply to $(\rho_Ln^3)^2$. After division by $n^{2k+2}$ we get $k!$ and $2\rho_L^2$. The two possible pairings of the four lists give the factor $2$.
+\end{proof}
+
+If $S\ne S'$ have at least two elements and $q=|S\triangle S'|$, then
+\begin{equation}\label{eq:mixedT}
+ \norm{Y_{S,S'}}_2=O(n^{q+3/4}).
+\end{equation}
+This is proved like Lemma~\ref{lem:mixed}. In \eqref{eq:onesquare} with $r=2$ let $m_1$ be the number of the classes which serve only as a row or only as a column. There are four lists, so $H$ has $2m-m_1+4$ vertices, there are at most $n^{m_1}$ choices for the free values, and the term is $O(n^{2+m_1/2})$. These $m_1$ classes contain only points of positions $(i,j)$ with $j\in S\triangle S'$, and there are $4q$ such points. If one of the classes contains only one point, it is a row or a column of degree $1$; we gain a factor $n^{-1/2}$, and the term is $O(n^{2+2q-1/2})$. Otherwise $m_1\le2q$, and the term is $O(n^{2+q})$.
+
+\subsection{End of the proof}
+By \eqref{eq:mixedT}, Proposition~\ref{prop:F} is true here with the same proof: $F_k-\E F_k=\sum_{s=2}^k\binom ks(Z_s-\E Z_s)+E_k$ with $\norm{E_k}_2=O_k(n^{3/4})$. Consider a sequence of squares $L$ such that $\rho_L^2\to\omega$. By Proposition~\ref{prop:momentsT} the variables $\frac1n(Z_s-\E Z_s)$ converge jointly in law, with their moments, to independent centred Gaussian variables $\Gau_s$ of variance $2\,s!\,(1+\omega\ind_{s=2})$.
+
+For $M\ge1$ we have $\ind_{m=0}=\sum_{k\le M}\frac{(-1)^k}{k!}(m)_k+\psi_M(m)$ with
+\[
+ |\psi_M(m)|\le\sum_{k>M}\binom mk\le2^m\ind_{m>M}\le2^{-M}4^m .
+\]
+By Proposition~\ref{prop:allfunctions}, $N_0-\E N_0$ differs from $\sum_{k\le M}\frac{(-1)^k}{k!}(F_k-\E F_k)$ by a variable of norm at most $C2^{-M}n$, uniformly in $L$. Let $n\to\infty$ and then $M\to\infty$. As in Section~\ref{sec:proofs}, $\frac1n(N_0-\E N_0)$ converges in law, with its variance, to
+\[
+ \sum_{s\ge2}c_s\Gau_s,\qquad c_s=\sum_{k\ge s}\frac{(-1)^k}{k!}\binom ks=\frac{(-1)^s}{\e\,s!},
+\]
+whose variance is $2\e^{-2}\sum_{s\ge2}\frac1{s!}+\omega\e^{-2}=2(\e^{-1}-2\e^{-2})+\omega\e^{-2}$. The uniformity in $L$ follows as in the proof of Theorem~\ref{thm:main}.\qed
+
+\begin{remark}
+Proposition~\ref{prop:momentsT} explains the shift of the mean in another way. The limits of the means of $\frac1nZ_s$ contribute $\sum_{s\ge2}c_s\operatorname{inv}(s)=\e^{-1}\sum_{s\ge0}\frac{(-1)^s}{s!}\operatorname{inv}(s)=\e^{-1}\e^{-1+1/2}=\e^{-3/2}$ to the limit of $\frac1n(\E N_0-\e^{-1}n^2)$; the terms $s=0$ and $s=1$ cancel each other.
+\end{remark}

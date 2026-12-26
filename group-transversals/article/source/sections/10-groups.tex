@@ -1,0 +1,89 @@
+\section{Paths in general groups}\label{sec:groups}
+
+In this section we prove Lemma~\ref{lem:paths} for an arbitrary group $G$, written multiplicatively. The path from $u_l$ to $v_l$ can no longer be given explicitly, because the order of the colours matters. We use long random paths whose end is almost uniformly distributed among the vertices which are not excluded by the labels.
+
+\subsection{A walk on pairs of vertices}
+For a colour $z$, following the edge of colour $z$ leads from $x\in A$ to $x^{-1}z\in B$ and from $y\in B$ to $zy^{-1}\in A$. Consider the Markov chain on $A\times B$ which goes from $(x,y)$ to
+\begin{equation}\label{eq:walk}
+ (zy^{-1},\,x^{-1}z),\qquad z\in C\text{ uniformly distributed}.
+\end{equation}
+So the two vertices follow the edges of the same random colour, and then they are written in the order given by their sides. This chain was used in \cite{EMMq} to define a quasirandomness condition for Latin squares; for groups its norm is computed there. By \eqref{eq:label} it preserves the difference $\pi(x)-\pi(y)$. For $h\in H$ let $\Omega_h$ be the set of the pairs $(x,y)$ with $\pi(x)-\pi(y)=h$. It has $nb$ elements.
+
+\begin{lemma}\label{lem:gap}
+For $m\ge0$ and two pairs $\omega,\omega'$ in the same set $\Omega_h$, the probability that the chain leads from $\omega$ to $\omega'$ in $m$ steps differs from $\frac1{nb}$ by at most $2^{-m}$.
+\end{lemma}
+\begin{proof}
+Let $Tf(x,y)$ be the mean of $f(zy^{-1},x^{-1}z)$ over $z\in G$. Let $\rho$ and $\tau$ be irreducible unitary matrix representations of $G$, equal or not equivalent, and consider the function $f(x,y)=\rho(x)_{gh}\overline{\tau(y)_{g'h'}}$. Then
+\[
+ f(zy^{-1},x^{-1}z)=\sum_{s,s'}\rho(z)_{gs}\,\rho(y^{-1})_{sh}\,\overline{\tau(x^{-1})_{g's'}\,\tau(z)_{s'h'}} .
+\]
+By the orthogonality relations of Schur, the mean over $z$ is $0$ if $\rho\ne\tau$, and for $\rho=\tau$ of dimension $d$ it is
+\[
+ \frac1d\,\rho(y^{-1})_{h'h}\,\overline{\rho(x^{-1})_{g'g}}=\frac1d\,\rho(x)_{gg'}\overline{\rho(y)_{hh'}} .
+\]
+So $T$ permutes the functions $\rho(x)_{gh}\overline{\rho(y)_{g'h'}}$, for fixed $\rho$, up to the factor $1/d$; and it vanishes on those with $\rho\ne\tau$. All these functions together form an orthogonal basis of the space of functions on $A\times B$, and those with a given $\rho$ and $\tau$ have the same norm. Hence $T$ has norm at most $\frac12$ on the space spanned by those with $\rho\ne\tau$ or $d\ge2$. The remaining ones are $\chi(\pi(x)-\pi(y))$ for the $|H|$ characters $\chi$ of $H$; they are fixed by $T$ and span the space of functions which are constant on each $\Omega_h$. On $\Omega_h$ the matrix of $T^m$, minus the matrix with all entries $\frac1{nb}$, is the restriction of $T^m$ to the orthogonal complement of the constant functions, composed with the projection. Its norm is at most $2^{-m}$, and so are its entries.
+\end{proof}
+
+\subsection{The paths}
+Let $N$ be the smallest even number with $N\ge6\log_2n$, and $m=4N$. Fix the data of Lemma~\ref{lem:paths}, and choose the common colours $\lambda_l,\mu_l$ as in Section~\ref{sec:paths}. Omit the index $l$, and let $X$ be the side of $u$ and $v$ and $Y$ the other one. Choose colours $h,h',f_1,\dots,f_m$ uniformly and independently, and follow from $u$ the edges with the colours
+\begin{equation}\label{eq:word}
+ h,\ h',\ f_1,\dots,f_m,\ a,\ d,\ \mu,\ f_1,\dots,f_m,\ \lambda,\ h',\ h .
+\end{equation}
+Since $m$ is even, each of the colours $h,h',f_1,\dots,f_m$ occurs once with odd rank and once with even rank, $a$ and $\mu$ have odd rank, and $d$ and $\lambda$ have even rank. So \eqref{eq:parities} holds. But the path need not end in $v$. We say that it \emph{closes} if it does. Let $\lambda$ and $\mu$ be given, and let
+\[
+ u\xrightarrow{\ h\ }u'\xrightarrow{\ h'\ }U,\qquad v\xrightarrow{\ h\ }v'\xrightarrow{\ h'\ }V\xrightarrow{\ \lambda\ }W
+\]
+be the vertices obtained from $u$ and from $v$ along the edges with the colours indicated. The path closes if and only if its part after the colour $\mu$ leads to $W$ after the second sequence $f_1,\dots,f_m$. For $w\in X$ let
+\[
+ w\xrightarrow{\ a\ }w_1\xrightarrow{\ d\ }w_2\xrightarrow{\ \mu\ }w_3 .
+\]
+So the path closes if and only if, for some $w\in X$, the colours $f_1,\dots,f_m$ lead from $U$ to $w$, and also from $w_3$ to $W$. As $U$ and $w$ are in $X$, $w_3$ and $W$ in $Y$, this means that the chain \eqref{eq:walk}, driven by $f_1,\dots,f_m$, leads from the pair $(U,w_3)$ to the pair $(w,W)$; for $X=B$ the pairs have to be written in the opposite order.
+
+\emph{For each $w$ both pairs belong to the same set $\Omega_{\boldsymbol\cdot}$.} The labels of two vertices joined by an edge of colour $z$ add up to $\pi(z)$. So $\pi(w_3)=\pi(\mu)-\pi(d)+\pi(a)-\pi(w)$ and $\pi(W)=\pi(\lambda)-\pi(V)$. Moreover $\pi(U)-\pi(V)=\pi(u)-\pi(v)$, and
+\[
+ \pi(u)-\pi(v)=(\pi(a)-\pi(x))-(\pi(d)-\pi(y))=\pi(a)-\pi(d)-\zeta=\pi(a)-\pi(d)-\pi(\lambda)+\pi(\mu)
+\]
+by \eqref{eq:lambdamu}. Hence $\pi(U)-\pi(w_3)=\pi(w)-\pi(W)$.
+
+\subsection{Cutting the paths}
+By Lemma~\ref{lem:gap}, for given $h,h',\lambda,\mu$ and $w$, the probability that the chain leads from $(U,w_3)$ to $(w,W)$ is $(1+O(n^{-4}))/(nb)$. For different $w$ these events are disjoint. So the path closes with probability $(1+O(n^{-4}))/b$. We compare the paths which close with the following \emph{cut experiment}. Let $0\le g\le m-N$. Choose $h,h'$ as before and $w\in X$ uniformly and independently. Then choose the colours $f_1,\dots,f_g$, and let the chain run from $(U,w_3)$ for $g$ steps. Choose $f_m,f_{m-1},\dots,f_{g+N+1}$, and let the chain run backwards from $(w,W)$ for $m-g-N$ steps. The colours $f_{g+1},\dots,f_{g+N}$ are not chosen.
+
+Let $\mathcal A$ be an event which depends on $h,h',\lambda,\mu,w$, on the colours $f_\nu$ with $\nu\le g$ or $\nu>g+N$, and on the positions of the chain at the times $\nu\le g$ and $\nu\ge g+N$. Then, for given $\lambda$ and $\mu$,
+\begin{equation}\label{eq:cut}
+ \PP(\mathcal A\mid\text{the path closes})\le2\,\PP_g(\mathcal A),
+\end{equation}
+where $\PP_g$ refers to the cut experiment. Indeed fix $w$ and all colours mentioned. The position at the time $g$ is determined, and also the position at the time $g+N$ which is necessary for reaching $(w,W)$. Both are in the same set $\Omega_{\boldsymbol\cdot}$. So the colours $f_{g+1},\dots,f_{g+N}$ make the connection with probability $(1+O(n^{-4}))/(nb)$. Summing over $w$ instead of averaging gives a factor $n$; divide by the probability that the path closes.
+
+In the cut experiment, for given $\lambda$ and $\mu$, \emph{each vertex of the path at a time $\nu\le g$ or $\nu\ge g+N$, and each of the vertices $u',U,v',V,W,w,w_1,w_2,w_3$, is uniformly distributed on its side}. For $u',v'$ this is due to $h$, for $U,V$ and hence $W$ to $h'$, and for $w,\dots,w_3$ to $w$; and the steps of the chain preserve the uniform distribution of each of the two vertices.
+
+\subsection{The vertices are different}
+\begin{lemma}\label{lem:simple}
+Suppose that $\mu\ne d$. If the path from $u$ to $v$ is conditioned to close, then with probability $1-O(m^2/n)$ all its vertices, from $u$ to $v$, are different.
+\end{lemma}
+\begin{proof}
+There are $O(m^2)$ pairs of vertices on the same side. For each pair we choose $g$ such that both vertices are visible in the cut experiment, that is, no time in question is strictly between $g$ and $g+N$; this is possible because $m=4N$ and only two times have to be avoided. By \eqref{eq:cut} it suffices to show that in the cut experiment the two vertices coincide with probability at most $C/n$, for given $\lambda$ and $\mu$.
+
+First consider the vertices outside the two copies of $f_1,\dots,f_m$, or at their ends. On the side $X$ these are $u,v,U,V,w,w_2$. We have $u\ne v$, hence $U\ne V$; and $w\ne w_2$ since $a\ne d$. The vertices $U$ and $V$ are uniform given $h$, and different from the given $u$ and $v$ with probability at least $1-\frac2n$. The vertices $w$ and $w_2$ are uniform and independent of $h,h'$, that is, of the four others. On the side $Y$ we have $u',v',W,w_1,w_3$. Here $u'\ne v'$, and $w_1\ne w_3$ since $d\ne\mu$. The vertices $w_1$ and $w_3$ are uniform and independent of $u',v',W$. Given $h$, the vertex $W$ is uniform because of $h'$, and $u'$ and $v'$ are fixed; so $W\in\{u',v'\}$ has probability $\frac2n$.
+
+Now consider a vertex reached by the chain at a time $\nu$ with $1\le\nu\le g$. Given $h,h',w$ and $f_1,\dots,f_{\nu-1}$, it is uniform because of $f_\nu$. So it coincides with one of the vertices above, or with a vertex of the chain at an earlier time, with probability $\frac1n$. The two vertices of the chain at the same time are on different sides. The same is true for the part which runs backwards, in the opposite order; and given $h,h',w$, the two parts are independent. So a vertex of the first part and one of the second coincide with probability $\frac1n$.
+\end{proof}
+
+The order of the colours in \eqref{eq:word} is important for this lemma. All three colours $a,d,\mu$ are used at $w$, which is independent of the rest, and only $\lambda$ is used at $V$. If one used $a$ at $w$ and $d,\mu,\lambda$ at $V$, then the vertex $V_2$ reached from $V$ by the colours $\lambda,\mu$ would have to be different from $U$. In a group with a small commutator subgroup this may fail with positive probability, or always: in $\Z_{n/8}\times D_8$, where $D_8$ is the dihedral group of order $8$, there are data with $k=2$ such that $U_l=V_{2,l}$ for $l=1$ or $l=2$, whatever the choices.
+
+\subsection{Conclusion}
+Choose the common colours for all pairs; then, given these colours, choose for each $l$ independently the colours $h,h',f_1,\dots,f_m$, conditioned on the event that the path from $u_l$ to $v_l$ closes. We consider the following \emph{defects}.
+\begin{itemize}
+\item Two common colours coincide, or one of them is one of the $a_l,d_l$. This has probability $O(k^2/n)$, as we have seen in Section~\ref{sec:paths}.
+\item If this is not the case, two vertices of the same path coincide. This has probability $O(km^2/n)$ by Lemma~\ref{lem:simple}.
+\item An inside vertex of a path coincides with an inside vertex of another path, or with one of the $x_l,y_l,u_l,v_l$ for some $l$. By \eqref{eq:cut}, given the common colours, each inside vertex is equal to a given vertex with probability at most $\frac2n$. The paths are independent given the common colours. So this has probability $O(k^2m^2/n)$.
+\item Two of the colours $h,h',f_1,\dots,f_m$ of all paths coincide, or one of them is a common colour or one of the $a_l,d_l$. By \eqref{eq:cut}, choosing $g$ such that the colours in question are chosen in the cut experiment, this has probability $O(k^2m^2/n)$.
+\end{itemize}
+Altogether a defect has probability $O((\log n)^4/n)$. We condition on the event that there is no defect. Then the paths and the $e_l,f_l$ have the properties described after Lemma~\ref{lem:paths}, and (a) holds; the colours of $h,h',f_1,\dots$ are the ``others'' in \eqref{eq:parities}. Also (b) holds, because the paths have together $k(2m+8)\le C(\log n)^2$ cells.
+
+For (c) it suffices to bound the probabilities before the last conditioning. Each inside vertex and each colour $h,h',f_\nu,\lambda_l$ is equal to a given name with probability at most $\frac2n$. There are $O(\ell)$ of them. This gives the first part of (c), and the second one, since each cell of a path contains an inside vertex. Now let $e$ be a given cell which contains none of the names $u_l,v_l,a_l,d_l$. Then it is not one of the first and last cells of the paths and not one of those with the colours $a_l$ or $d_l$. We consider the other cells of a path, in a suitable cut experiment.
+\begin{itemize}
+\item The cells with the colour $h'$ contain $u'$ and $v'$, respectively, which are uniform and independent of $h'$. So each of them is equal to $e$ with probability $n^{-2}$.
+\item A cell with the colour $f_\nu$, $\nu\le g$, contains the vertex reached at the time $\nu-1$, which is uniform and independent of $f_\nu$. So it is equal to $e$ with probability $n^{-2}$, and similarly for $\nu>g+N$ with the vertex reached at the time $\nu$.
+\item The cell with the colour $\mu$ contains $w_2$, and the one with the colour $\lambda$ contains $V$. Given the common colours these vertices are uniform in the cut experiment. So the probability that the cell is equal to $e$ is at most $\frac2n$ if $\mu$, respectively $\lambda$, is the colour of $e$, and $0$ otherwise. As $\lambda$ and $\mu$ are uniform on $C$, the probability is at most $2n^{-2}$.
+\end{itemize}
+Since there are $O(\ell)$ cells, (c) follows. This proves Lemma~\ref{lem:paths}, and hence Theorem~\ref{thm:completion}, for all groups.\qed

@@ -1,0 +1,95 @@
+\section{Assigning almost all edges, and counting}\label{sec:counting}
+
+To an \emph{assignment} $(i,e)$, with $i\in I$ and $e\in E$, we attach the set
+\[
+ \{e\}\cup\{(i,v):v\in e\}
+\]
+with $k+1$ elements. The elements of $E$ and the pairs $(i,v)$ with $i\in I$, $v\in V$ are called \emph{resources}. Let $\hyp_0$ be the $(k+1)$-uniform hypergraph on the resources whose edges are these $D|E|$ sets. The degree of a resource $e$ is $D$, the degree of $(i,v)$ is $d_E(v)\in[D-K,D]$, and two resources have at most one common assignment. A matching of $\hyp_0$ is a way to assign some edges to indices such that each class is a matching.
+
+\subsection{Weights with prescribed margins}
+For weights $w=(w_{i,e})$ on the assignments let $\marg w$ be the function on the resources whose value is the sum of the weights of the assignments containing the resource.
+
+\begin{lemma}\label{lem:weights}
+There are constants $C,c>0$ such that the following holds. Let $0<\xi\le\vartheta\le c$. Let $\hyp$ be obtained from $\hyp_0$ by deleting some resources and all assignments containing them, and suppose that every remaining resource has degree at least $(1-\vartheta)D$ in $\hyp$. Let $h$ be the function on the resources which is $0$ on the deleted ones and $1$ on the others, and suppose that for all $v\in V$, $i\in I$ and $a,b\le\rho$
+\begin{equation}\label{eq:defects}
+ \Bigl|\sum_{i'\in I}h_{i',v}-\sum_{e\ni v}h_e\Bigr|\le\xi N,\qquad\Bigl|\frac1{k_a}\sum_{x\in V_a}h_{i,x}-\frac1{k_b}\sum_{x\in V_b}h_{i,x}\Bigr|\le\xi N .
+\end{equation}
+Then there are weights $w$ on the assignments of $\hyp$ with $|Dw_{i,e}-1|\le C\vartheta$ and $|\marg w-h|\le C\xi$ everywhere.
+\end{lemma}
+\begin{proof}
+For $y\in\R^V$ let $s_a(y)=\frac1{k_a}\sum_{v\in V_a}y_v$, let $\bar s$ be the mean of $s_1(y),\dots,s_\rho(y)$, and
+\[
+ \mathcal Py=y-\sum_a(s_a(y)-\bar s)\frac{k_a}{|V_a|}\ind_{V_a}\in\mathcal W .
+\]
+Then $\norm{\mathcal Py}\le C\norm y$ and $\norm{y-\mathcal Py}\le\frac CN\max_{a,b}|s_a(y)-s_b(y)|$. For a function $\varrho$ on the resources let $\varrho_i=(\varrho_{i,v})_{v\in V}$ and $\bar\varrho=\sum_i\varrho_i$, and
+\[
+ (L\varrho)_{i,e}=\frac{\varrho_e}D+\Bigl(S\mathcal P\bigl(\varrho_i-\tfrac1D\bar\varrho\bigr)\Bigr)_e,
+\]
+with $S$ as in \hc I. We have $\norm{L\varrho}\le\frac CN\norm\varrho$. At a resource $e$ we get $(\marg L\varrho)_e=\varrho_e$, because $\sum_i(\varrho_i-\frac1D\bar\varrho)=0$. At a resource $(i,v)$
+\[
+ (\marg L\varrho)_{i,v}=\frac1D\sum_{e\ni v}\varrho_e+\Bigl(\mathcal P\bigl(\varrho_i-\tfrac1D\bar\varrho\bigr)\Bigr)_v
+ =\varrho_{i,v}+\frac1D\Bigl(\sum_{e\ni v}\varrho_e-\bar\varrho_v\Bigr)-\Bigl((1-\mathcal P)\bigl(\varrho_i-\tfrac1D\bar\varrho\bigr)\Bigr)_v .
+\]
+So $\norm{\marg L\varrho-\varrho}\le C\xi'$ if \eqref{eq:defects} holds for $\varrho$ with $\xi'$ instead of $\xi$. The expressions between the bars in \eqref{eq:defects} are linear in $\varrho$, and they vanish for $\varrho=\marg w$, for all weights $w$. Hence they have the same values for $h$ and for $h-\marg w$.
+
+Start with $w=1/D$ on the assignments of $\hyp$ and $w=0$ on the others, and replace repeatedly $w$ by $w+\Pi L\varrho$, where $\varrho=h-\marg w$ and $\Pi$ is the restriction to the assignments of $\hyp$. The new residual vanishes on the deleted resources. On the other ones it is
+\[
+ \varrho-\marg\Pi L\varrho=(\varrho-\marg L\varrho)+\marg(1-\Pi)L\varrho ,
+\]
+which is at most $C\xi+\vartheta D\cdot\frac CN\norm\varrho\le C\xi+\frac14\norm\varrho$ in absolute value, if $\vartheta\le c$. After finitely many steps $\norm\varrho\le2C\xi$. The first residual is at most $\vartheta$, so the changes of the weights add up to at most $\frac CN\vartheta$.
+\end{proof}
+
+\subsection{The random greedy procedure}
+\begin{proposition}\label{prop:greedy}
+Let $N^{1.9}\le M\le N^2$, and let $\hyp$ be a $(k+1)$-uniform hypergraph in which two vertices have at most one common edge, with $(k+1)M(1-O(\theta))\le|V(\hyp)|\le(k+1)M$. Let $w$ be positive weights on its edges, at most $(1+O(\theta))/D$, such that for every vertex $u$ the sum of the weights of the edges containing $u$ differs from $1$ by at most $N^{-1/4}$. Let $(S,m)$ be at most $N^3$ pairs of a set $S\subset V(\hyp)$ and a number $m$ with $|S|\le m$ and $N^{0.7}\le m\le(k+1)M$. Then there are at least
+\[
+ \exp\bigl(M(\log D-k-O(\theta\log N))\bigr)
+\]
+matchings of $\hyp$ which have $M(1-O(\theta))$ edges and leave at most $\beta m/2$ vertices of each $S$ uncovered.
+\end{proposition}
+\begin{proof}
+We add the pair $(V(\hyp),(k+1)M)$ to the pairs $(S,m)$. Let
+\[
+ \tau=\frac1{(1+\beta)M},\qquad p_j=1-j\tau,\qquad p_*=\frac\beta4,\qquad J=\Bigl\lfloor\frac{1-p_*}\tau\Bigr\rfloor .
+\]
+Let $V_0=V(\hyp)$. For $j=0,1,\dots,J-1$, given the set $V_j$ of the vertices which are still present, select at most one edge $f\subset V_j$, each with probability $\tau w_f/p_j^{k+1}$, and remove its vertices. The selected edges form a matching. The idea is that a vertex is still present at the time $j$ with probability about $p_j$. For every vertex $u$, present or not, and for every pair $(S,m)$ let
+\[
+ D_u(j)=\sum_{f\ni u,\ f\setminus\{u\}\subset V_j}w_f,\qquad X_S(j)=\frac{|S\cap V_j|}m,
+\]
+and let $Z_j$ be the maximum of $|D_u(j)/p_j^k-1|$ and of $|X_S(j)/p_j-|S|/m|$ over all $u$ and $(S,m)$. So $Z_0\le N^{-1/4}$. We stop the procedure at the first time $j$ such that $Z_j>\beta/20$. Before this time we have $|V_j|\le(k+1)Mp_j(1+Z_j)$, so the sum of the probabilities of the edges is at most
+\[
+ \frac\tau{k+1}\sum_{u\in V_j}\frac{D_u(j)}{p_j^{k+1}}\le\frac\tau{k+1}|V_j|\frac{1+Z_j}{p_j}\le\frac{(1+Z_j)^2}{1+\beta}<1 ,
+\]
+and the procedure is well defined. A vertex $u\in V_j$ is removed in the step $j$ with probability
+\begin{equation}\label{eq:remove}
+ \frac{\tau D_u(j)}{p_j^{k+1}}=\frac\tau{p_j}(1+\epsilon),\qquad|\epsilon|\le Z_j,
+\end{equation}
+and two given vertices are removed together with probability at most $2\tau/(Dp_j^{k+1})$.
+
+\emph{Concentration.} Let $\E_j$ be the expectation given the steps before $j$. An edge counted by $D_u(j)$ is lost if one of its $k$ vertices different from $u$ is removed. So by \eqref{eq:remove} $\E_jD_u(j+1)=D_u(j)(1-k\frac\tau{p_j}(1+\epsilon))$ with $|\epsilon|\le Z_j+C/(Dp_j^k)$, and in the same way $\E_jX_S(j+1)=X_S(j)(1-\frac\tau{p_j}(1+\epsilon))$ with $|\epsilon|\le Z_j$. Let $Y_j$ be one of the normalised quantities $D_u(j)/p_j^k$ and $X_S(j)/p_j$; they are at most $2$ before the stopping time. Since $p_{j+1}=p_j(1-\tau/p_j)$, and since $\tau/p_j\le\tau/p_*$ is small,
+\[
+ |\E_jY_{j+1}-Y_j|\le Y_j\,\biggl|\frac{1-k\frac\tau{p_j}(1+\epsilon)}{(1-\frac\tau{p_j})^k}-1\biggr|\le3k\,\frac\tau{p_j}\Bigl(Z_j+\frac C{Dp_*^k}+\frac{C\tau}{p_*}\Bigr)
+\]
+for $Y_j=D_u(j)/p_j^k$, and the same bound holds for $Y_j=X_S(j)/p_j$, with $k$ replaced by $1$ in the middle.
+Consider the martingale formed by the centred increments of $Y_j$, stopped at the stopping time. At most $k+1$ vertices are removed in a step, and each of them has at most one common edge with $u$. So $D_u$ changes by at most $C/D$ in a step, and the expected change is at most $C\tau p_j^{k-1}$. Hence for $Y_j=D_u(j)/p_j^k$ the sum of the conditional variances is at most $C/(Dp_*^{k+1})$, and the increments are at most $C/(Dp_*^k)$. For $Y_j=X_S(j)/p_j$ the corresponding bounds are $C/(mp_*^2)$ and $C/(mp_*)$, because $X_S$ changes by at most $C/m$ and by at most $C\tau$ in expectation. For a martingale with increments at most $B$ and sum of conditional variances at most $A$ one has
+\begin{equation}\label{eq:freedman}
+ \PP(|\text{martingale}|\ge\lambda)\le2\exp\bigl(-c\min(\lambda^2/A,\lambda/B)\bigr).
+\end{equation}
+With $\lambda=N^{-1/5}$ the exponent is at least a positive power of $N$ in all cases, since $m\ge N^{0.7}$, $D\ge c_0N$, and $p_*$ is at least $N^{-c'}$ with a small $c'$. So with probability $1-o(1)$ all these martingales are at most $N^{-1/5}$ in absolute value at all times. Since $\sum_{l<j}\tau/p_l\le\log(1/p_j)\le\log(1/p_*)$, we then have up to and including the stopping time
+\[
+ Z_j\le3N^{-1/5}+3k\sum_{l<j}\frac\tau{p_l}Z_l,\qquad\text{hence}\qquad Z_j\le3N^{-1/5}p_*^{-3k}=o(\beta)
+\]
+by the choice of $a$ in Section~\ref{ss:conventions}. Therefore the procedure is not stopped before the step $J$. At the end, the uncovered vertices of $S$ are those which are still present; their number is at most $p_Jm(1+Z_J)\le\beta m/2$, since $p_J\le p_*+\tau$. For $S=V(\hyp)$ this shows that $M(1-O(\theta))$ edges are selected.
+
+\emph{Counting.} Consider a matching with $l=M(1-O(\theta))$ edges. If the procedure selects exactly its edges, there is an injection from the matching to the set of the steps; for a given injection, the probability that each edge is selected at the prescribed time is at most the product of the numbers $\tau w_f/p_j^{k+1}$. So the probability that this matching is the result is at most
+\[
+ \Bigl(\frac{(1+O(\theta))\tau}D\Bigr)^lJ!\prod_{j<J}p_j^{-(k+1)} .
+\]
+Here $l\log(D/\tau)=M(\log D+\log M)+O(\theta M\log N)$. As $J\le1/\tau=(1+\beta)M$, we have $\log J!\le M\log M-M+O(\theta M\log N)$. Finally $\sum_{j<J}\log(1/p_j)\le\frac1\tau\int_0^1\log\frac1{1-x}\dif x=\frac1\tau$, which gives $(k+1)M+O(\theta M)$ for the last factor. Altogether the probability is at most
+\[
+ \exp\bigl(-M\log D+kM+O(\theta M\log N)\bigr).
+\]
+The matchings with the required properties have together a probability of at least $\frac12$, so their number is at least as stated.
+\end{proof}
+
+The inequality \eqref{eq:freedman} follows by the usual method: for $|\lambda'|\le1/B$ the conditional exponential moment of an increment $\zeta$ is at most $\exp(C\lambda'^2\E_j\zeta^2)$; multiply over the steps, and choose $\lambda'=c\min(\lambda/A,1/B)$.

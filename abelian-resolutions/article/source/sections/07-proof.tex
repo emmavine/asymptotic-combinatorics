@@ -1,0 +1,58 @@
+\section{Proof of Theorem~\ref{thm:criterion}}\label{sec:proof}
+
+We prove the lower bound under the condition \eqref{eq:balance}. Choose the random sets such that the statements of Lemma~\ref{lem:typical} hold, and let $P_i$ be the sets of Proposition~\ref{prop:install}. All these sets are now fixed.
+
+\subsection{The available resources}\label{ss:resources}
+We delete from $\hyp_0$ the following resources, and all assignments which contain them:
+\begin{itemize}
+\item the edges in $E_0$ and in the sets $P_i$;
+\item the pairs $(i,v)$ such that $v\in U_i\cup R_i$, or $v$ is contained in an edge of $P_i$.
+\end{itemize}
+Let $\hyp$ be the remaining hypergraph. By Lemma~\ref{lem:typical}(c) and Proposition~\ref{prop:install}(b) a remaining resource loses at most $CK+C(t+p+\sqrt q)N$ assignments; this is at most $\theta D$ if the constant $C_1$ in \eqref{eq:parameters} is large. So all remaining degrees are at least $(1-\theta)D-K$, and we can apply Lemma~\ref{lem:weights} with $\vartheta=2\theta$, once we have verified \eqref{eq:defects}.
+
+Let $v\in V$ and $d=\sum_id_{P_i}(v)$. The number of remaining edges containing $v$ is $d_E(v)-d_{E_0}(v)-d$. The number of remaining pairs $(i,v)$ is
+\[
+ |\{i:v\in V^i\}|-\sum_i\ind_{\{v\in R_i\}}-\Bigl(d-\sum_i\ind_{\{v\in T_i\}}\Bigr),
+\]
+because $P_i$ covers the points of $T_i$ twice and no point of $R_i$. By \hc E and Lemma~\ref{lem:typical}(c) both numbers are equal to $d_E(v)-d-pD+O(\sqrt N\log N)$. Now let $i\in I$ and $a\le\rho$. The edges of $P_i$ cover $k_a|P_i|-|T_i\cap V_a|$ points of $V_a$. So the number of remaining pairs $(i,v)$ with $v\in V_a$ is
+\[
+ k_an_i-|R_i\cap V_a|-k_a|P_i|+|T_i\cap V_a|=k_a\bigl(n_i-|P_i|\bigr)-p|V_a|+O(\sqrt N\log N).
+\]
+After division by $k_a$ this is independent of $a$ up to $O(\sqrt N\log N)$, because $|V_a|=k_an_i+O(K)$. So \eqref{eq:defects} holds with $\xi=N^{-1/3}$, and Lemma~\ref{lem:weights} gives weights $w=(1+O(\theta))/D$ on the assignments of $\hyp$ whose margins differ from $1$ by at most $CN^{-1/3}\le N^{-1/4}$ on all remaining resources.
+
+\subsection{The outcomes of the greedy procedure}
+By \hc E there are $|E|+\sum_i|V^i|=(k+1)|E|$ resources, apart from the pairs which are not admissible, and $O(\theta N^2)$ of them have been deleted. We apply Proposition~\ref{prop:greedy} to $\hyp$ with $M=|E|$. As sets $S$ we take, among the remaining resources, for each index $i$ the set of the pairs $(i,v)$, and for each point $v$ the set of the pairs $(i,v)$, always with $m=N$. We obtain at least
+\begin{equation}\label{eq:outcomes}
+ \exp\bigl(|E|(\log D-k-O(\theta\log N))\bigr)
+\end{equation}
+matchings $\mathcal M$ of $\hyp$, with $|E|(1-O(\theta))$ edges, which leave uncovered at most $\beta N$ of the resources in each of these sets.
+
+\subsection{Completing an outcome}\label{ss:completing}
+Let $\mathcal M$ be one of these matchings. Let $N_i$ be the union of $P_i$ and of the edges $e$ with $(i,e)\in\mathcal M$. The sets $N_i$ are disjoint, their edges are subsets of $V^i$, and a point of $V^i$ has the degree $0$ in $N_i$ if it is in $R_i$, $2$ if it is in $T_i$, and $0$ or $1$ otherwise. Put
+\[
+ \widehat E=E\setminus\bigcup_iN_i,\qquad\widehat V^i=\{v\in V^i:d_{N_i}(v)=0\}.
+\]
+Then $E_0\subset\widehat E$ and $R_i\subset\widehat V^i$. The elements of $\widehat V^i\setminus R_i$ correspond to resources $(i,v)$ which are not covered by $\mathcal M$; so \eqref{eq:excess} holds. By definition
+\[
+ d_{N_i}(v)=1-\ind_{\{v\in\widehat V^i\}}+\ind_{\{v\in T_i\}}\qquad(v\in V^i).
+\]
+Summing over $i$, and using that $d_E(v)=|\{i:v\in V^i\}|$, we obtain \eqref{eq:exact}. So Proposition~\ref{prop:closing} gives a partition of $\widehat E$ into matchings $F_i$.
+
+The sets $N_i\cup F_i$ form a partition of $E$. In the class $i$ a point $v\in V^i$ has the degree $1+\Delta_{iv}$, where
+\[
+ \Delta_{iv}=\ind_{\{v\in T_i\}}-\ind_{\{v\in\widehat V^i\setminus V(F_i)\}},\qquad\widehat V^i\setminus V(F_i)\subset R_i ,
+\]
+and a point $v\in U_i$ has the degree $0$; put $\Delta_{iv}=0$ in this case. We show that $\Delta$ is a table of defects carried by $\Gamma$. The support and the signs are right. The column sums are $0$ since $\sum_{i:v\in V^i}(1+\Delta_{iv})=d_E(v)=|\{i:v\in V^i\}|$. If the class $i$ contains $n_i+\delta_i$ edges, then
+\[
+ \sum_{v\in V^i\cap V_a}(1+\Delta_{iv})=k_a(n_i+\delta_i)\qquad(a\le\rho),
+\]
+and $|V^i\cap V_a|=k_an_i$; this gives the second equation in \eqref{eq:defect}. Finally we sum $\phi$ over the points of the edges of the class $i$. As $\phi$ has the sum $0$ on each edge, $\sum_{v\in V^i}(1+\Delta_{iv})\phi(v)=0$. By \eqref{eq:balance} we obtain $\sum_v\Delta_{iv}\phi(v)=0$. \emph{This is the only place where the condition \eqref{eq:balance} is used.}
+
+By Proposition~\ref{prop:install}(c) the edges of $\bigcup_iP_i$ can be redistributed into sets $P'_i$ such that the degree of $v$ in the class $i$ changes by $-\Delta_{iv}$. After this modification each point of $V^i$ has the degree $1$ in the class $i$, and the points of $U_i$ have the degree $0$. So we have a partition of $E$ into matchings which cover exactly the sets $V^i$, as desired.
+
+\subsection{The number of families}
+We regard the resulting family as the set of the $|E|$ assignments $(i,e)$ such that $e$ belongs to the class $i$. The assignments of $\mathcal M$ have not been changed, so $\mathcal M$ is a subset of this set with at least $|E|(1-C\theta)$ elements. Hence a given family is obtained from at most
+\[
+ \sum_{l\le C\theta|E|}\binom{|E|}l\le\exp(C\theta|E|\log N)
+\]
+of the matchings $\mathcal M$. With \eqref{eq:outcomes} the number of families is at least $\exp(|E|(\log D-k-C\theta\log N))$. As $\theta=C_1N^{-a/26}$, this proves the lower bound in Theorem~\ref{thm:criterion}, with $c=a/27$.\qed

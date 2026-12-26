@@ -1,0 +1,53 @@
+\section{Realising one operation}\label{sec:paths}
+
+\subsection{The statement}
+Consider a balanced operation \eqref{eq:operation} between two indices $i$ and $j$, with $k\le C\log n$ pairs $(x_l,y_l)$. We want to realise it in the table: the class $i$ should lose the vertices $x_l$ and gain the vertices $y_l$, the class $j$ the converse, and the sets of colours should not change. Suppose that for each $l$ we are given two cells
+\[
+ e_l=\{x_l,u_l,a_l\},\qquad f_l=\{y_l,v_l,d_l\},\qquad a_l,d_l\in C,
+\]
+the \emph{initial cells}. So $u_l$ and $v_l$ are on the same side, opposite to the side of $x_l$ and $y_l$. We think of $e_l$ as belonging to the class $i$ and of $f_l$ as belonging to the class $j$.
+
+\begin{lemma}\label{lem:paths}
+Suppose that the $4k$ vertices $x_l,y_l,u_l,v_l$ are different, and that the $2k$ colours $a_l,d_l$ are different. Let $\ell=(\log n)^2$. For $n$ large there is a probability distribution on the pairs $(\mathcal O,\mathcal I)$ of disjoint sets of cells such that the following holds.
+\begin{enumerate}
+\item[(a)] Always, $\{e_1,\dots,e_k\}\cup\mathcal I$ and $\{f_1,\dots,f_k\}\cup\mathcal O$ are matchings with the same set of colours. The first one covers $x_1,\dots,x_k$ and not $y_1,\dots,y_k$, the second one covers $y_1,\dots,y_k$ and not $x_1,\dots,x_k$, and every other vertex is covered by both of them or by none.
+\item[(b)] Always, $|\mathcal O|=|\mathcal I|\le C\ell$.
+\item[(c)] A given name different from the $u_l,v_l,a_l,d_l$ is contained in a cell of $\mathcal O\cup\mathcal I$ with probability at most $C\ell/n$. A given cell belongs to $\mathcal O\cup\mathcal I$ with probability at most $C\ell/n$, and with probability at most $C\ell/n^2$ if it contains none of the names $u_l,v_l,a_l,d_l$.
+\end{enumerate}
+\end{lemma}
+
+If the cells of $\mathcal I$ are put into the class $i$ and those of $\mathcal O$ into the class $j$, then the exchange of the two matchings in (a) realises the operation. We construct $\mathcal O\cup\mathcal I$ as a union of $k$ disjoint paths in the complete bipartite graph, one from $u_l$ to $v_l$ for each $l$, with an even number of edges; $\mathcal O$ consists of the edges of odd rank, and $\mathcal I$ of those of even rank. Together with $e_l$ and $f_l$ we get a path from $x_l$ to $y_l$ whose edges belong alternately to the classes $i$ and $j$. So all requirements of (a) on the vertices are satisfied if the paths are disjoint, have no repeated vertices, and avoid the $x_l$ and $y_l$. The difficulty is in the colours. They are treated for all pairs together, as follows.
+
+\subsection{The common colours}
+Let $\zeta_l=\pi(x_l)-\pi(y_l)$. By \eqref{eq:operation} the sum of all $\zeta_l$ is $0$. Divide $\{1,\dots,k\}$ into non-empty subsets on which the sum of the $\zeta_l$ is $0$ and which are minimal with this property. Write each of them as a cyclic sequence $(l_1,\dots,l_\rho)$ in an arbitrary order. For each subset choose independently a label $\eta_1\in H$, uniformly at random, let $\eta_{h+1}=\eta_h-\zeta_{l_h}$, and let $\lambda_{l_h}$ be a random colour with the label $\eta_h$; all these choices are uniform and independent. Put $\mu_{l_h}=\lambda_{l_{h+1}}$, where $l_{\rho+1}=l_1$. Then for all $l$
+\begin{equation}\label{eq:lambdamu}
+ \pi(\lambda_l)-\pi(\mu_l)=\zeta_l,\qquad\{\lambda_1,\dots,\lambda_k\}=\{\mu_1,\dots,\mu_k\}.
+\end{equation}
+Each $\lambda_l$ is uniformly distributed on $C$. The labels $\eta_1,\dots,\eta_\rho$ of one subset are different: if two of them were equal, the sum of the $\zeta$ between them would be $0$, contrary to the minimality. The $\lambda_l$ of different subsets are independent. So with probability $1-O(k^2/n)$ the colours $\lambda_1,\dots,\lambda_k$ are different from each other and from all $a_l,d_l$. We call them the \emph{common colours}. The path from $u_l$ to $v_l$ will have
+\begin{equation}\label{eq:parities}
+ \begin{aligned}
+ &\text{on the edges of odd rank the colours }a_l,\ \mu_l\text{ and certain others,}\\
+ &\text{on the edges of even rank the colours }d_l,\ \lambda_l\text{ and the same others,}
+ \end{aligned}
+\end{equation}
+where the others are different for different $l$. Then the two sets in (a) have the same colours, namely all $a_l$, $d_l$, $\lambda_l$ and the others.
+
+\subsection{Proof of Lemma~\ref{lem:paths} for abelian groups}
+Let $G$ be abelian. Then $H=G$ and $\pi$ is the identity; we write $G$ additively, and denote names of different kinds by elements of $G$. A cell is a triple $(x,y,x+y)$, and following an edge of colour $z$ from a vertex $w$ leads to the vertex $z-w$ on the other side. We have $\zeta_l=x_l-y_l\ne0$. Omit the index $l$. As $u=a-x$ and $v=d-y$, \eqref{eq:lambdamu} gives
+\begin{equation}\label{eq:abeliansum}
+ v-u=d-a+\lambda-\mu .
+\end{equation}
+Choose a colour $f$ uniformly at random, independently for each $l$ and of the common colours, and start from $u$ along the edges with the colours
+\[
+ f,\ d,\ a,\ \lambda,\ \mu,\ f .
+\]
+This leads successively to the vertices
+\[
+ f-u,\quad d-f+u,\quad a-d+f-u,\quad\lambda-a+d-f+u,\quad f-v,\quad v,
+\]
+where the last two are computed with \eqref{eq:abeliansum}. So the path ends in $v$, for every $f$, and \eqref{eq:parities} holds with $f$ as the only other colour.
+
+The five vertices inside the path are uniformly distributed, given the common colours, because of $f$. On the side of $u$ there are $d-f+u$ and $\lambda-a+d-f+u$, which are different if $\lambda\ne a$. On the other side there are $f-u$, $a-d+f-u$ and $f-v$; they are different because $a\ne d$, $u\ne v$, and $v-u=d-a$ would mean that $\lambda=\mu$, which is excluded by $\zeta\ne0$. Inside vertices of paths with different $l$ are independent, given the common colours. So the probability that two of them coincide, or that one of them is equal to one of the $x_l,y_l,u_l,v_l$, is $O(k^2/n)$; and the same is true for the event that two of the colours $f_l$ coincide or that one of them is equal to one of the $a_l,d_l,\lambda_l$. We condition on the event that nothing of this kind happens, and that the common colours are different from each other and from the $a_l,d_l$. This event has probability $1-O((\log n)^2/n)$, so that conditioning multiplies probabilities by at most $2$. Now (a) holds, and (b) with $|\mathcal O|=3k$. Every vertex inside a path and all colours $f_l,\lambda_l$ are uniformly distributed before the conditioning, which gives the first part of (c), and also the second part, since each cell of the paths contains one of these names. A cell without the names $u_l,v_l,a_l,d_l$ can only be the fourth or the fifth cell of a path. The fourth cell is determined by its colour $\lambda$ and the vertex $a-d+f-u$, which are independent and uniform; so it is a given cell with probability $n^{-2}$. The same holds for the fifth one, with $\mu$ and $f-v$.\qed
+
+\medskip
+For general groups the lemma is proved in Section~\ref{sec:groups}. Until then we use only the statement.

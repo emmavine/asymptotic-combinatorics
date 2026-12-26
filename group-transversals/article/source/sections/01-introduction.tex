@@ -1,0 +1,73 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Results}\label{ss:results}
+The multiplication table of a finite group $G$ of order $n$ is a Latin square: its rows and columns are indexed by $G$, and the cell $(x,y)$ contains the symbol $xy$. A \emph{partial transversal} is a set of cells no two of which share a row, a column or a symbol; a \emph{transversal} is a partial transversal with $n$ cells. Let $\dec(G)$ be the number of partitions of the $n^2$ cells into $n$ transversals. Such partitions correspond to orthogonal mates: a Latin square orthogonal to the table is a partition into transversals whose parts are named by $n$ symbols, so there are $n!\dec(G)$ of them.
+
+Let $H$ be the abelianization of $G$, written additively, let $\pi\colon G\to H$ be the projection, and let
+\[
+ \sigma=\sigma(G)=\sum_{g\in G}\pi(g).
+\]
+If the table has a transversal, then summing $\pi(x)+\pi(y)=\pi(xy)$ over its cells gives $2\sigma=\sigma$, so $\sigma=0$. The condition $\sigma=0$ is that of Hall and Paige: the Sylow $2$-subgroups of $G$ are trivial or not cyclic (Lemma~\ref{lem:sigma}). It is known that it is also sufficient for the existence of a transversal \cite{HP,EMM}, and then the translates of one transversal form a partition. We count all partitions.
+
+\begin{maintheorem}\label{thm:count}
+There is an absolute constant $c>0$ such that for all finite groups $G$ of order $n$ with $\sigma(G)=0$
+\[
+ \log\dec(G)=n^2\bigl(\log n-3+O(n^{-c})\bigr).
+\]
+\end{maintheorem}
+
+So $\dec(G)=((1+o(1))n/\e^3)^{n^2}$, uniformly over the groups with $\sigma=0$. This applies for instance to $\Z_n$ for odd $n$, to $\Z_2^d$ for $d\ge2$ and to all perfect groups. The upper bound holds for every Latin square of order $n$ \cite{BDS}. Note that the error term is in the exponent: we do not obtain an asymptotic formula for $\dec(G)$.
+
+The \emph{chromatic number} $\chi(G)$ of the table is the smallest number of partial transversals into which the cells can be partitioned.
+
+\begin{maintheorem}\label{thm:chi}
+There is $n_0$ such that for all groups $G$ of order $n\ge n_0$
+\[
+ \chi(G)=\begin{cases}n&\text{if }\sigma(G)=0,\\ n+2&\text{if }\sigma(G)\ne0.\end{cases}
+\]
+In both cases the number of partitions into $\chi(G)$ partial transversals is $\exp\bigl(n^2(\log n-3+O(n^{-c}))\bigr)$.
+\end{maintheorem}
+
+Both theorems follow from a result on decompositions with prescribed gaps. Let $A,B,C$ be three disjoint copies of $G$, for the rows, the columns and the symbols. We call the elements of $A\cup B\cup C$ \emph{names}, and we regard a cell as the triple of its three names. Put $\sgn(v)=1$ for $v\in A\cup B$ and $\sgn(v)=-1$ for $v\in C$. So $\sum_{v\in e}\sgn(v)\pi(v)=0$ for every cell $e$.
+
+\begin{maintheorem}\label{thm:completion}
+Let $K\ge0$ be an integer. Let $G$ be a group of order $n$, let $E$ be a set of cells of its table, and for every name $v$ let $\kappa_v$ be the number of cells containing $v$ which are not in $E$. Let $I$ be a set of $n$ indices, and for $i\in I$ let $U_i$ be a set of names. Suppose that
+\begin{equation}\label{eq:gaps}
+ |U_i\cap A|=|U_i\cap B|=|U_i\cap C|\le K\quad(i\in I),\qquad |\{i\in I:v\in U_i\}|=\kappa_v\le K\quad(v\in A\cup B\cup C).
+\end{equation}
+If $n\ge n_0(K)$, then $E$ can be partitioned into partial transversals $F_i$ $(i\in I)$ such that $F_i$ covers exactly the names outside $U_i$, if and only if
+\begin{equation}\label{eq:balance}
+ \sum_{v\in U_i}\sgn(v)\pi(v)=\sigma\qquad\text{for all }i\in I.
+\end{equation}
+In this case the number of such families $(F_i)$ is $\exp\bigl(n^2(\log n-3+O_K(n^{-c}))\bigr)$, where $c>0$ is absolute.
+\end{maintheorem}
+
+The conditions \eqref{eq:gaps} on the numbers of gaps are clearly necessary, apart from the bound $K$; and \eqref{eq:balance} says that the names which $F_i$ has to cover have the signed sum $0$, which is necessary since every cell has the signed sum $0$. So the theorem says that there is no other obstruction. The sets $U_i$ need not consist of cells of the table; this freedom is what gives Theorem~\ref{thm:chi}.
+
+\begin{maincorollary}\label{cor:prescribed}
+Let $K$ be fixed, let $\sigma(G)=0$, and let $F^0_i$ $(i\in I)$ be disjoint partial transversals with at most $K$ cells each, such that every name lies in at most $K$ cells of their union. If $n\ge n_0(K)$, there are $\exp(n^2(\log n-3+O_K(n^{-c})))$ partitions of the table into transversals $F_i\supseteq F_i^0$.
+\end{maincorollary}
+
+These statements are asymptotic in a strong sense. With the exponents chosen below, the proofs need for instance that $n^{6.4\cdot10^{-10}}$ is larger than $(\log n)^3$, so $n$ must have more than ten billion digits. We have not tried to improve the exponents. They say nothing about small groups; some exact values are given in Section~\ref{sec:remarks}.
+
+\subsection{What was known}\label{ss:known}
+\emph{Transversals.} Hall and Paige \cite{HP} proved that a group with a transversal has $\sigma=0$, and conjectured the converse, which was proved in 2009 by Wilcox, Evans and Bray, see \cite{EMM}. Eberhard, Manners and Mrazovi\'c \cite[Theorem~1.2]{EMM} proved much more: if $\sigma=0$, the table has $(\e^{-1/2}+o(1))\,|H|\,n!^2/n^n$ transversals. M\"uyesser and Pokrovskiy \cite{MP} gave a combinatorial proof for large groups, which also applies to random-like subsets of the group. These results concern single transversals. The number of partitions obtained from them by translation is only exponential in $n\log n$.
+
+\emph{Partitions of Latin squares.} Boyadzhiyska, Das and Szab\'o \cite{BDS} proved the upper bound $((1+o(1))n/\e^3)^{n^2}$ for the number of partitions of any Latin square of order $n$ into transversals. They asked for an explicit Latin square of order $n$ with at least $n^{\Omega(n^2)}$ orthogonal mates \cite[Problem~1]{BDS}, and suggested to look at the tables of the abelian groups with $\sigma=0$. For every $n\not\equiv2\pmod4$ there is such a group: $\Z_n$ if $n$ is odd, and $\Z_2\times\Z_{n/2}$ if $4$ divides $n$. So Theorem~\ref{thm:count} answers this question for all large $n\not\equiv2\pmod 4$, with the optimal constant. If $n\equiv2\pmod4$, no group table of order $n$ has a transversal.
+
+Bowtell and Montgomery \cite{BM} proved that almost every Latin square can be partitioned into transversals. Tang and Zhao \cite[Section~8]{TZ} asked for the lower bound corresponding to \cite{BDS} for almost every Latin square. This was proved a few days before the present paper was written by Hou and Zhang \cite[Corollary~1.4]{HZ}, as an application of a general criterion for regular hypergraphs \cite[Theorems~2.2 and~2.3]{HZ}.
+
+\emph{Chromatic number.} Besharati, Goddyn, Mahmoodian and Mortezaeefar \cite{BGMM} conjectured that every Latin square of order $n$ has chromatic number at most $n+1$ if $n$ is odd and at most $n+2$ if $n$ is even; according to \cite{GHM}, Cavenagh and Kuhl made the same conjecture independently. For group tables, the theorem of Wilcox, Evans and Bray mentioned above gives that $\chi(G)=n$ if $\sigma=0$, and that $\chi(G)\ge n+2$ otherwise, see \cite[Theorem~1.5]{GHM}. Goddyn, Halasz and Mahmoodian \cite{GHM} proved that $\chi(G)=n+2$ for abelian groups with $\sigma\ne0$; for the other groups they have an upper bound of the form $\frac32n$. Shokri and Akbari \cite{SA} recently treated the dihedral groups of order $2m$ with $m$ odd. Theorem~\ref{thm:chi} settles the remaining group tables of large order, and so confirms the conjecture for all large group tables. As far as we know, Theorems~\ref{thm:count} and~\ref{thm:completion} and Theorem~\ref{thm:chi} for the other groups are new.
+
+\subsection{Method, and relation with earlier work}\label{ss:method}
+The architecture of the proof is not new. As in \cite{BM} and \cite{HZ}, we reserve in advance a small random part of the cells and of the places in the $n$ classes, and we install in the classes a small structure which can later be modified. Then we assign almost all cells by a random greedy procedure, and count its outcomes. Finally we assign the remaining cells with the help of the reserves, and we repair the resulting defects with the structure installed at the beginning. Since the cells assigned by the greedy procedure are never moved, the number of outcomes gives the lower bound. In \cite{HZ}, as here, the greedy procedure is preceded by a correction of the weights with an explicit inverse of the incidence map. We do not use any statement of \cite{BM} or \cite{HZ}.
+
+What is different is the repair. In \cite{HZ} it is made with exchanges between two classes which move one name $x$ from the first class to the second, and one name $y$ of the same kind back. Condition (H4) of \cite{HZ} requires many such exchanges for every pair $x,y$. In a group table, summing the labels $\pi$ over the cells which are exchanged shows that $\pi(x)=\pi(y)$. So this condition fails as soon as $H$ is not trivial, and in an abelian group there is no such exchange at all with $x\ne y$. We use instead exchanges which move $O(\log n)$ names at the same time, with total label $0$. The two main points are the following.
+\begin{itemize}
+\item There is a sparse list of such exchanges, fixed before the defects are known, from which every possible family of defects can be repaired (Theorem~\ref{thm:labels}). The proof splits labels into binary digits, as one does when adding numbers, and repairs the carries.
+\item Each exchange can be realised in the table by paths which avoid all forbidden names and cells (Lemma~\ref{lem:paths}). In an abelian group we give explicit paths of bounded length. For other groups we use a random walk on pairs, which appears in \cite{EMMq}, and whose only eigenvalues are $0$ and $\pm1/d$, where $d$ runs over the dimensions of the irreducible representations.
+\end{itemize}
+Sections~\ref{sec:closing} to~\ref{sec:proof} contain the complete proof for abelian groups. Everything in them holds for all groups, except the proof of Lemma~\ref{lem:paths}, which is given for general groups in Section~\ref{sec:groups}.
+
+\subsection{How the paper has been checked}\label{ss:status}
+The proofs are self-contained, except for standard facts. They have not been checked by a human expert; see the declaration at the end.\leanstatus

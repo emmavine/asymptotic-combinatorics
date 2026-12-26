@@ -1,0 +1,80 @@
+== superpose.cpp, 100000 samples, seed 1
+Z_n, Z_n               n= 15 rho=0.000,0.000  mean/n^2 sim 0.63213 exact 0.63212  var/n^2 0.1079 +- 0.0005 limit 0.0972  skew -0.14 exkurt 0.17
+Z_n, Z_n               n= 31 rho=0.000,0.000  mean/n^2 sim 0.63212 exact 0.63212  var/n^2 0.1019 +- 0.0005 limit 0.0972  skew -0.06 exkurt 0.02
+Z_n, Z_n               n= 63 rho=0.000,0.000  mean/n^2 sim 0.63213 exact 0.63212  var/n^2 0.0994 +- 0.0004 limit 0.0972  skew -0.02 exkurt 0.00
+Z_n, Z_n               n=127 rho=0.000,0.000  mean/n^2 sim 0.63213 exact 0.63212  var/n^2 0.0988 +- 0.0004 limit 0.0972  skew -0.00 exkurt 0.03
+F_2^d, F_2^d           n= 16 rho=0.938,0.938  mean/n^2 sim 0.63217 exact 0.63212  var/n^2 0.1886 +- 0.0009 limit 0.1567  skew -0.19 exkurt 0.29
+F_2^d, F_2^d           n= 32 rho=0.969,0.969  mean/n^2 sim 0.63217 exact 0.63212  var/n^2 0.1737 +- 0.0008 limit 0.1607  skew -0.07 exkurt 0.05
+F_2^d, F_2^d           n= 64 rho=0.984,0.984  mean/n^2 sim 0.63213 exact 0.63212  var/n^2 0.1692 +- 0.0008 limit 0.1628  skew -0.03 exkurt -0.00
+F_2^d, F_2^d           n=128 rho=0.992,0.992  mean/n^2 sim 0.63211 exact 0.63212  var/n^2 0.1671 +- 0.0007 limit 0.1638  skew -0.02 exkurt -0.01
+F_2^d, Z_n             n= 16 rho=0.938,0.062  mean/n^2 sim 0.63217 exact 0.63212  var/n^2 0.1078 +- 0.0005 limit 0.1012  skew -0.13 exkurt 0.19
+F_2^d, Z_n             n= 32 rho=0.969,0.031  mean/n^2 sim 0.63218 exact 0.63212  var/n^2 0.1024 +- 0.0005 limit 0.0993  skew -0.03 exkurt 0.03
+F_2^d, Z_n             n= 64 rho=0.984,0.016  mean/n^2 sim 0.63209 exact 0.63212  var/n^2 0.0996 +- 0.0004 limit 0.0982  skew -0.05 exkurt -0.02
+F_2^d, Z_n             n=128 rho=0.992,0.008  mean/n^2 sim 0.63213 exact 0.63212  var/n^2 0.0974 +- 0.0004 limit 0.0977  skew 0.01 exkurt 0.02
+random, random         n= 16 rho=0.062,0.063  mean/n^2 sim 0.63210 exact 0.63212  var/n^2 0.1083 +- 0.0005 limit 0.0975  skew -0.00 exkurt 0.01
+F_2^d, random          n= 16 rho=0.938,0.063  mean/n^2 sim 0.63211 exact 0.63212  var/n^2 0.1076 +- 0.0005 limit 0.1012  skew -0.02 exkurt -0.01
+random, random         n= 32 rho=0.031,0.031  mean/n^2 sim 0.63209 exact 0.63212  var/n^2 0.1019 +- 0.0005 limit 0.0973  skew -0.01 exkurt 0.02
+F_2^d, random          n= 32 rho=0.969,0.031  mean/n^2 sim 0.63215 exact 0.63212  var/n^2 0.1023 +- 0.0005 limit 0.0992  skew -0.00 exkurt -0.00
+random, random         n= 64 rho=0.015,0.016  mean/n^2 sim 0.63211 exact 0.63212  var/n^2 0.0994 +- 0.0004 limit 0.0972  skew -0.00 exkurt 0.00
+F_2^d, random          n= 64 rho=0.984,0.016  mean/n^2 sim 0.63212 exact 0.63212  var/n^2 0.0997 +- 0.0004 limit 0.0982  skew 0.01 exkurt -0.04
+== check_exact.py
+1. means: ok
+2. expansion of the factorial sums: ok
+3. special configurations: ok; intercalates [4, 12, 0, 4]
+4. classification: 22396 connected configurations, 4 special, exceptions: 0
+== conjugates.cpp, 20000 samples, seed 1 (T transpose, RS rows-symbols, CS columns-symbols, C3 cyclic)
+samples 20000 seed 1; limits: T mean -0.2231 var 2v=0.1944, with rho=1: 0.3298; others v=0.0972, C3 with rho=1: 0.1649
+Z_n     n= 31 | T mean -0.237(0.003) var 0.2231(0.0022) sk -0.15 | RS mean +0.007(0.012) var 3.1210(0.0312) sk -0.04 | CS mean +0.002(0.012) var 3.0615(0.0306) sk -0.04 | C3 mean +0.000(0.002) var 0.1011(0.0010) sk -0.05
+Z_n     n= 63 | T mean -0.229(0.003) var 0.2070(0.0021) sk -0.03 | RS mean +0.001(0.018) var 6.1287(0.0613) sk -0.02 | CS mean -0.004(0.018) var 6.1436(0.0614) sk -0.04 | C3 mean +0.002(0.002) var 0.1013(0.0010) sk -0.05
+Z_n     n=127 | T mean -0.227(0.003) var 0.1996(0.0020) sk -0.02 | RS mean -0.050(0.025) var 12.4937(0.1249) sk -0.01 | CS mean +0.001(0.025) var 12.6147(0.1261) sk -0.01 | C3 mean +0.001(0.002) var 0.0976(0.0010) sk -0.01
+F_2^d   n= 32 | T mean -0.231(0.004) var 0.3842(0.0038) sk -0.20 | RS mean +0.001(0.013) var 3.2232(0.0322) sk -0.02 | CS mean -0.010(0.013) var 3.2279(0.0323) sk +0.01 | C3 mean +0.004(0.003) var 0.1733(0.0017) sk -0.06
+F_2^d   n= 64 | T mean -0.227(0.004) var 0.3549(0.0035) sk -0.06 | RS mean -0.010(0.018) var 6.1896(0.0619) sk -0.04 | CS mean -0.014(0.018) var 6.3900(0.0639) sk +0.00 | C3 mean -0.004(0.003) var 0.1666(0.0017) sk -0.01
+F_2^d   n=128 | T mean -0.232(0.004) var 0.3405(0.0034) sk -0.03 | RS mean -0.013(0.025) var 12.4081(0.1241) sk -0.00 | CS mean +0.040(0.025) var 12.3719(0.1237) sk -0.02 | C3 mean +0.000(0.003) var 0.1666(0.0017) sk -0.04
+random  n= 30 | T mean -0.236(0.003) var 0.2019(0.0020) sk -0.01 | RS mean -0.000(0.002) var 0.1064(0.0011) sk -0.03 | CS mean -0.000(0.002) var 0.1085(0.0011) sk -0.04 | C3 mean +0.002(0.002) var 0.1028(0.0010) sk -0.01
+random  n= 30 | T mean -0.237(0.003) var 0.2034(0.0020) sk -0.03 | RS mean -0.002(0.002) var 0.1058(0.0011) sk +0.01 | CS mean -0.002(0.002) var 0.1080(0.0011) sk +0.01 | C3 mean +0.001(0.002) var 0.0997(0.0010) sk -0.01
+random  n= 60 | T mean -0.227(0.003) var 0.1955(0.0020) sk -0.01 | RS mean +0.006(0.002) var 0.1037(0.0010) sk +0.01 | CS mean +0.001(0.002) var 0.1014(0.0010) sk +0.00 | C3 mean +0.003(0.002) var 0.0990(0.0010) sk +0.00
+random  n= 60 | T mean -0.232(0.003) var 0.1987(0.0020) sk -0.01 | RS mean -0.006(0.002) var 0.1033(0.0010) sk +0.02 | CS mean -0.007(0.002) var 0.1021(0.0010) sk +0.02 | C3 mean -0.003(0.002) var 0.0985(0.0010) sk -0.00
+== conjugates_exact.cpp
+Z_n    n=5 T: missing a!=b 10.6667 minus (n^2-1)/e = +1.8376 ; missing a=b 1.0000 minus n e^-1.5 = -0.1157 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.25 +1.67 +2.50 +20.00 | RS: mean-exact 0.0e+00 var/n^2 0.6389
+rand   n=5 T: missing a!=b 10.2667 minus (n^2-1)/e = +1.4376 ; missing a=b 1.0000 minus n e^-1.5 = -0.1157 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.25 +2.00 +4.50 +10.00 | RS: mean-exact 0.0e+00 var/n^2 0.1376
+rand   n=5 T: missing a!=b 10.2667 minus (n^2-1)/e = +1.4376 ; missing a=b 1.0000 minus n e^-1.5 = -0.1157 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.25 +2.00 +4.50 +10.00 | RS: mean-exact 0.0e+00 var/n^2 0.1376
+Z_n    n=6 T: missing a!=b 14.1667 minus (n^2-1)/e = +1.2909 ; missing a=b 1.3333 minus n e^-1.5 = -0.0054 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.20 +1.44 +7.20 +28.32 | RS: mean-exact 0.0e+00 var/n^2 0.6983
+rand   n=6 T: missing a!=b 14.1667 minus (n^2-1)/e = +1.2909 ; missing a=b 1.3333 minus n e^-1.5 = -0.0054 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.20 +1.44 +7.20 +28.32 | RS: mean-exact 0.0e+00 var/n^2 0.4723
+rand   n=6 T: missing a!=b 14.1333 minus (n^2-1)/e = +1.2576 ; missing a=b 1.3333 minus n e^-1.5 = -0.0054 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.20 +1.39 +2.48 -0.48 | RS: mean-exact 0.0e+00 var/n^2 0.2246
+Z_n    n=7 T: missing a!=b 18.7750 minus (n^2-1)/e = +1.1168 ; missing a=b 1.5833 minus n e^-1.5 = +0.0214 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.17 +0.93 +3.85 +8.40 | RS: mean-exact 0.0e+00 var/n^2 0.7694
+rand   n=7 T: missing a!=b 18.6881 minus (n^2-1)/e = +1.0299 ; missing a=b 1.5833 minus n e^-1.5 = +0.0214 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.17 +1.03 +4.60 +9.42 | RS: mean-exact 0.0e+00 var/n^2 0.1573
+rand   n=7 T: missing a!=b 18.6496 minus (n^2-1)/e = +0.9914 ; missing a=b 1.5833 minus n e^-1.5 = +0.0214 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.17 +0.98 +4.98 +10.71 | RS: mean-exact 0.0e+00 var/n^2 0.1658
+Z_n    n=8 T: missing a!=b 24.3024 minus (n^2-1)/e = +1.1260 ; missing a=b 1.7833 minus n e^-1.5 = -0.0017 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.14 +0.85 +3.89 +13.37 | RS: mean-exact 0.0e+00 var/n^2 0.8656
+rand   n=8 T: missing a!=b 24.1707 minus (n^2-1)/e = +0.9943 ; missing a=b 1.7833 minus n e^-1.5 = -0.0017 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.14 +0.88 +4.41 +9.67 | RS: mean-exact 0.0e+00 var/n^2 0.1751
+rand   n=8 T: missing a!=b 24.1985 minus (n^2-1)/e = +1.0221 ; missing a=b 1.7833 minus n e^-1.5 = -0.0017 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.14 +0.90 +4.87 +13.17 | RS: mean-exact 0.0e+00 var/n^2 0.1436
+Z_n    n=9 T: missing a!=b 30.2927 minus (n^2-1)/e = +0.8623 ; missing a=b 2.0056 minus n e^-1.5 = -0.0026 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.13 +0.64 +5.05 +11.70 | RS: mean-exact 0.0e+00 var/n^2 0.9575
+rand   n=9 T: missing a!=b 30.3253 minus (n^2-1)/e = +0.8949 ; missing a=b 2.0056 minus n e^-1.5 = -0.0026 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.13 +0.69 +4.60 +10.00 | RS: mean-exact 0.0e+00 var/n^2 0.1456
+F_2^3  n=8 T: missing a!=b 24.9500 minus (n^2-1)/e = +1.7736 ; missing a=b 1.7833 minus n e^-1.5 = -0.0017 ; n^2(E(m)_k-(1-k/n)), k=1..4: -1.14 +1.37 +3.89 +35.66 | RS: mean-exact 0.0e+00 var/n^2 0.8815
+Z_n    n=16 H/n^4 14.0625  sum(w)_3/n^5 12.30469  max w 16  predicted var/n^2 0.9811
+rand   n=16 H/n^4 1.1099  sum(w)_3/n^5 0.08754  max w 8  predicted var/n^2 0.1046
+rand   n=16 H/n^4 1.1274  sum(w)_3/n^5 0.09192  max w 7  predicted var/n^2 0.1058
+Z_n    n=30 H/n^4 28.0333  sum(w)_3/n^5 26.16444  max w 30  predicted var/n^2 1.9265
+rand   n=30 H/n^4 1.0688  sum(w)_3/n^5 0.04174  max w 9  predicted var/n^2 0.1019
+rand   n=30 H/n^4 1.0639  sum(w)_3/n^5 0.04095  max w 9  predicted var/n^2 0.1015
+Z_n    n=60 H/n^4 58.0167  sum(w)_3/n^5 56.08278  max w 60  predicted var/n^2 3.9554
+rand   n=60 H/n^4 1.0356  sum(w)_3/n^5 0.01878  max w 10  predicted var/n^2 0.0996
+rand   n=60 H/n^4 1.0321  sum(w)_3/n^5 0.01858  max w 10  predicted var/n^2 0.0994
+== transpose_small.py
+squares with first row 01234: 1344  exact mean of r(A,A^T): 13.69047619047619 575/42  mean number of missing pairs: 11.30952380952381  Bereg: 11.2769
+n, Bereg's value, n^2/e + e^(-3/2) n, difference
+5 11.2769 10.313 0.964
+6 15.4191 14.582 0.837
+7 20.2193 19.588 0.631
+8 25.9692 25.329 0.64
+9 32.368 31.806 0.562
+10 39.5512 39.019 0.532
+11 47.4226 46.968 0.455
+12 56.1379 55.652 0.486
+13 65.5507 65.072 0.478
+14 75.7708 75.228 0.543
+15 86.5367 86.12 0.417
+16 98.443 97.747 0.696
+17 110.387 110.11 0.277
+18 123.722 123.209 0.513
+19 137.122 137.044 0.078
+20 152.056 151.614 0.442

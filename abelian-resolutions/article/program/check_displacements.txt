@@ -1,0 +1,4 @@
+PG d=8 N=255 D=127 b=1: list 2924 displacements, places per row <= 168, per column <= 76; 6 tables corrected; (wrong classes, max|delta|, displacements used) e.g. [(42, 1, 300), (44, 1, 307), (42, 1, 306)]; 0s
+PG d=9 N=511 D=255 b=1: list 6628 displacements, places per row <= 186, per column <= 84; 6 tables corrected; (wrong classes, max|delta|, displacements used) e.g. [(76, 1, 516), (88, 1, 581), (80, 1, 580)]; 1s
+AG d=6 N=729 D=364 b=1: list 14506 displacements, places per row <= 276, per column <= 126; 6 tables corrected; (wrong classes, max|delta|, displacements used) e.g. [(142, 1, 1174), (146, 1, 1277), (138, 1, 1217)]; 2s
+PG d=10 N=1023 D=511 b=2: list 32698 displacements, places per row <= 426, per column <= 198; 6 tables corrected; (wrong classes, max|delta|, displacements used) e.g. [(204, 2, 1723), (204, 2, 1867), (199, 2, 1952)]; 5s
