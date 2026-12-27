@@ -1,0 +1,74 @@
+\section{Concentration of the number of Hamiltonian pairs}\label{sec:conc}
+
+\subsection{The coefficients}
+
+\begin{lemma}\label{lem:shape}
+There are finitely many graphs $F_i$, $i\in\mathcal I$, which do not depend on $n$ or $j$, each with a cycle, such that for $1\le j\le n$ and every $G\in\regs_j$
+\[
+ \Lambda_G=c_0+\sum_{i\in\mathcal I}c_i\,\inj(F_i,G),
+\]
+where $c_0$ and the $c_i$ depend only on $n$ and $j$. If $F_i$ has $v$ vertices, $e$ edges and $\chi$ components, then $|c_i|\le Cn^{1-\chi}j^{-e}$ and $v+1\le e+\chi$. Moreover $|\Lambda_G|\le Cn$.
+\end{lemma}
+\begin{proof}
+The structure of the proof is that of \cite[Lemma~15.5]{Int}; the difference is in the weights.
+
+\emph{The weights.} Let $1\le i\le L_0$. Then $[t^i]W_G=\sum_S\PP(S\subset\mathcal C)\prod_SY_f$, over the linear forests $S$ with $i$ edges, and all of them have $a\ge1$. In this part of the proof $k=i$, $o$ and $e$ are the numbers of Lemma~\ref{lem:forest} for $S$. Let $h=\frac{k+o}2$, so that $a=n-h$ in \eqref{eq:forest}. The probability \eqref{eq:forest} is then $2^e$ times a function of $k$ and a function of $h$. More precisely
+\begin{gather*}
+ \frac{n^k\,(2n-k-1)!}{(2n-1)!}=2^{-k}\prod_{l=1}^k\Bigl(1-\frac l{2n}\Bigr)^{-1},\\
+ \frac{(n-h)!\,(n-h-1)!\,(2n-1)!}{n!\,(n-1)!\,(2n-2h-1)!}=4^h\prod_{l=1}^h\Bigl(1-\frac1{2(n-l+1)}\Bigr).
+\end{gather*}
+As $2h-k=o$, we obtain
+\[
+ n^k\,\PP(S\subset\mathcal C)=2^{e+o}\,q(k,h),\qquad q(k,h)=\prod_{l=1}^k\Bigl(1-\frac l{2n}\Bigr)^{-1}\prod_{l=1}^h\Bigl(1-\frac1{2(n-l+1)}\Bigr).
+\]
+For bounded $k,h$ it follows that
+\[
+ \log q(k,h)=\sum_{\nu=1}^Nn^{-\nu}P_\nu(k,h)+O(n^{-N-1}),
+\]
+where $P_\nu$ is a polynomial of degree at most $\nu+1$ without constant term; it is the sum of a polynomial in $k$ and of a polynomial in $h$. The numbers $k$, $o$ and $h$ are additive over the paths of $S$.
+
+\emph{Cumulants.} Let $(k_s,h_s)$, $1\le s\le\chi$, be bounded, and let $\mathsf q(U)=q(\sum_{s\in U}k_s,\sum_{s\in U}h_s)$ for $U\subset\{1,\dots,\chi\}$. We claim that the joint cumulant
+\begin{equation}\label{eq:cumulant}
+ \sum_{\varpi}(-1)^{|\varpi|-1}(|\varpi|-1)!\prod_{U\in\varpi}\mathsf q(U)=O(n^{1-\chi}),
+\end{equation}
+where $\varpi$ runs over the partitions of $\{1,\dots,\chi\}$. Let $\chi\ge2$. Group the monomials of $P_\nu(\sum_Uk_s,\sum_Uh_s)$ according to the set $U'$ of the indices $s$ which they involve. This gives $\log\mathsf q(U)=\sum_{\varnothing\ne U'\subset U}\psi(U')$ up to a negligible error, where $\psi(U')$ does not depend on $U$, and is $O(n^{-\max(1,|U'|-1)})$ because a monomial of $P_\nu$ involves at most $\nu+1$ indices. So $\mathsf q(U)=\prod_{U'\subset U}(1+\phi(U'))$ with $\phi=\e^\psi-1$ of the same order, and \eqref{eq:cumulant} is the sum of the products $\prod\phi(U')$ over the families of sets which form a connected hypergraph on $\{1,\dots,\chi\}$. In such a family $\sum(|U'|-1)\ge\chi-1$.
+
+\emph{Homomorphisms.} The sum over the forests $S$ is a combination of sums over injective placements of disjoint unions of paths. Remove the condition of injectivity by M\"obius inversion over a pair of partitions, of the vertices on each side. We get the sums $\homm(F,B)=\sum_\varphi\prod_{uv\in F}B_{\varphi(u)\varphi(v)}$ over all maps which preserve the sides, for bipartite multigraphs $F$. A vertex of degree one gives zero, since the rows and columns of $B$ sum to zero. Apart from $q$, the weights factorise over the components of $F$, and $k$ and $h$ are additive over these components. (The same $F$ may come from a bounded number of families of paths, with different values of $h$.) Hence the logarithm of $W_G$ is, up to a given order, the sum in which $q$ is replaced by its joint cumulants over the components. By \eqref{eq:cumulant}, $[t^i]\log W_G$ is a fixed finite combination of numbers $\homm(F,B)$, where the components of $F$ have minimum degree at least two; the coefficients do not depend on $G$, and they are $O(n^{1-\chi_0})$ if $F$ has $\chi_0$ components.
+
+\emph{Subgraph counts.} Write $B_{xy}=\frac1jA_{xy}-\frac1n$ in $\homm(F,B)$, expand, and split according to which vertices have equal images. We obtain numbers $\inj(F',G)$ for simple graphs $F'$. If $\mu$ edges received the constant and $m$ edges the matrix $A$, and if $F'$ has $\chi$ components and $e$ edges, then the coefficient is $O(n^{1-\chi_0-\mu}j^{-m})$, $\chi\le\chi_0+\mu$ and $e\le m$; so it is $O(n^{1-\chi}j^{-e})$. If $F'$ is a forest, $\inj(F',G)$ is the number $n^\chi j^e$ of all homomorphisms, minus the numbers $\inj$ of the proper quotients of $F'$, which have fewer vertices, no more components and no more edges. By induction we may assume that $F'$ has a cycle, and then $v+1\le e+\chi$; the constants are $O(n)$. Finally $|c_i|\inj(F_i,G)\le Cn^{1-\chi}j^{-e}\cdot n^\chi j^{v-\chi}\le Cn$.
+\end{proof}
+
+\subsection{The main estimate}
+
+\begin{proposition}\label{prop:conc}
+Uniformly for $b\le j\le n$ (even or odd),
+\begin{equation}\label{eq:conc}
+ \E_j\Bigl|\frac{\HP}{y_j}-1\Bigr|\le C(j^{-3/2}+n^{-2}).
+\end{equation}
+If $4j\ge n$, then $\E_j\bigl(\frac{\HP}{y_j}-1\bigr)^2\le Cn^{-3}$ and $\log y_j=\log\bigl(n!\,(n-1)!\,p^{2n}\bigr)+\E_j\Lambda_G+O(n^{-3})$.
+\end{proposition}
+\begin{proof}
+This is the proof of \cite[Proposition~16.3]{Int}, with Hamiltonian pairs instead of perfect matchings. By Lemmas~\ref{lem:shape} and~\ref{lem:countvar}(a), $\Var_{\mu_j}\Lambda_G\le Cj^{-3}$ for $j<n$. Let $\Delta(G)=\Lambda_G-\E_j\Lambda$.
+
+\emph{Dense degrees: $4j\ge n$.} For $j=n$ there is nothing to prove. By Lemma~\ref{lem:shape}, $|c_i|\inj(F_i,G)\le Cn^{1-\chi}j^{v-e}n^{\chi}j^{-\chi}\le C\frac nj$, so $\Delta$ is bounded on all of $\regs_j$. Let $\Upsilon=\HP/(n!(n-1)!p^{2n}\e^{\E_j\Lambda})$. If $\norm{B_G}\le2j^{-1/3}$ then $\Upsilon=\exp(\Delta+O(n^{-4}))$ by Lemma~\ref{lem:zero}, and $|\Upsilon-1-\Delta|\le C(\Delta^2+n^{-4})$. By Lemma~\ref{lem:norm}(a) the other graphs have probability at most $\exp(-cn^{4/3})$, whereas $\Upsilon\le\e^{Cn}$ always, because $\HP\le n!(n-1)!$. Hence $\E_j\Upsilon=1+O(n^{-3})$ and $\E_j(\Upsilon-1)^2=O(n^{-3})$, and $\HP/y_j=\Upsilon/\E_j\Upsilon$.
+
+\emph{Sparse degrees: $b\le j$ and $4j<n$.} Let $\xi=\HP/y_j$ and $\alpha=y_j/(n!(n-1)!p^{2n}\e^{\E_j\Lambda})$. We have $\E_j|\xi-1|=2\E_j(1-\xi)^+$, and if $\norm{B_G}\le2j^{-1/3}$ then $\log\xi=\Delta-\log\alpha+O(n^{-4})$. So
+\[
+ \E_j|\xi-1|\le2\E_j|\Delta|+2(\log\alpha)^++O(n^{-4}),
+\]
+by Lemma~\ref{lem:norm}(b), and we have to bound $\log\alpha$ from above. Call $G$ \emph{exceptional} if $\norm{B_G}>2j^{-1/3}$ or $|\Delta(G)|>1$, and let $\nu=\E_j[\HP\,\ind_{\{G\text{ exceptional}\}}]/y_j$. For the other graphs $\HP\le n!(n-1)!p^{2n}\e^{\E_j\Lambda+O(n^{-4})}(1+\Delta+\Delta^2)$. The last factor is positive for all values of $\Delta$, so $(1-\nu)\alpha\le1+O(n^{-4})+Cj^{-3}$. It is therefore sufficient to show that $\nu\le C(j^{-3/2}+n^{-2})$.
+
+By the bijection of Lemma~\ref{lem:counts}(b), and since $n-j+2\ge\frac{3n}4$, the dense case and the Cauchy--Schwarz inequality give
+\[
+ \nu=\frac{\E_{j-2}[\HP(G'^c)\,r(G')]}{\E_{j-2}\HP(G'^c)}\le\bigl(2\,\E_{j-2}r\bigr)^{1/2},
+\]
+where $r(G')$ is the proportion of the Hamiltonian pairs $(M,M')$ of $G'^c$ for which $G=G'\cup M\cup M'$ is exceptional, and $r(G')=0$ if there are none. We show that $\E_{j-2}r\le C(n^{-4}+j^{-3})$.
+
+(i) \emph{Norm.} If $M$ and $M'$ also denote the permutation matrices, $Y_G=(1-\frac2j)Y_{G'}-\frac2j\J+\frac1p(M+M')$. So $\norm{B_G}\le(1-\frac2j)\norm{B_{G'}}+\frac4j\le2j^{-1/3}$ if $\norm{B_{G'}}\le(j-2)^{-1/3}$, which fails with probability $O(n^{-4})$ by Lemma~\ref{lem:norm}(b).
+
+(ii) \emph{Counts.} We have $\inj(F_i,G)=\inj(F_i,G')+\mathrm{new}_i$, where $\mathrm{new}_i$ counts the embeddings of $F_i$ into $G$ which use an edge of $M\cup M'$. With the coefficients $c_i$ for the degree $j$, $\Delta(G)=\Delta'(G')+O(\frac1j)+\sum_ic_i\,\mathrm{new}_i$, where $\Delta'=\sum_ic_i(\inj(F_i,G')-\E_{j-2}\inj(F_i,\cdot))$, because the means for the degrees $j$ and $j-2$ differ by a relative error $O(\frac1j)$, by Lemma~\ref{lem:incl}. So
+\[
+ \E_{j-2}r\le O(n^{-4})+C\,\E_{j-2}\Delta'^2+C\sum_ic_i^4\,\E\,\mathrm{new}_i^4 ,
+\]
+and the second term is $O(j^{-3})$. For the last one expand $\mathrm{new}_i^4$ over four embeddings $\varphi_1,\dots,\varphi_4$ of $F=F_i$, and let $F^\cup$ be the union of the images. For a nonzero term $S=F^\cup\cap(M\cup M')$ meets every $\varphi_lF$, and $F^\cup\setminus S\subset G'$. By Lemma~\ref{lem:exchange}(a) for the graph $G'^c$, and since $\mu_{j-2}(F^\cup\setminus S\subset G')\le C(\frac jn)^{|F^\cup\setminus S|}$ by Lemma~\ref{lem:incl}, the probability of these inclusions is at most $Cj^{|F^\cup\setminus S|}n^{-|F^\cup|}\le Cj^{4(e-1)}n^{-|F^\cup|}$. By Lemma~\ref{lem:countvar}(b), applied to one embedding after the other, $\sum n^{-|F^\cup|}\le Cn^{4(\chi-1)}$. So $c_i^4\,\E\,\mathrm{new}_i^4\le Cj^{-4}$.
+\end{proof}

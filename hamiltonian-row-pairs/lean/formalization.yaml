@@ -1,0 +1,59 @@
+version: "v0.4"
+
+project:
+  name: "Hamiltonian pairs of rows in a random Latin square"
+  description: >-
+    For a uniformly random Latin square of order n: mean, variance and Gaussian limit law of the number of Hamiltonian pairs of
+    rows, Gaussian and Poisson limit laws for the first m rows, and the Poisson limit law for the number of rows which form a
+    Hamiltonian pair with a given row. The formal statement uses Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05B15", "60C05", "60F05"]
+
+sources:
+  - title: "Hamiltonian pairs of rows in a random Latin square"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25696817"
+    type: "original-proof"
+    relationship: "other"
+    location: "hamiltonian-row-pairs/article/hamiltonian-row-pairs.pdf in this repository"
+    note: >-
+      Theorems A, B and C are formalized.
+
+status:
+  scope: >-
+    The theorem of Challenge.lean, which contains Theorems A, B and C, and the exact distribution for the orders 2 to 5. Not
+    formalized: the remark on pairs of columns and of symbols, the other data and the remarks of the last section. The sorry of
+    Challenge.lean is the statement to be proved; its proof is reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A formula for the probability of a single cycle goes back to notes written with Astra 6.3; the rest of the article and
+        the Lean code are the work of Claude models.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work.
+
+fidelity:
+  divergences: >-
+    Theorem C is uniform in the given row, which is slightly stronger than in the article. No rate of convergence is stated. The
+    formal proof is not a transcription of the proof of the article.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human has reviewed the work. A separate AI agent audited the working files, not this folder: statements compared with the
+    article, exact values for small orders, axioms, leanchecker without refusal on the modules of HamRows. The working files were
+    compiled again from an empty directory.

@@ -1,0 +1,65 @@
+\section{All rows: the limit laws}\label{sec:allrows}
+
+\subsection{Few blocks}\label{ss:few}
+Let $m\le n$ and $\mu=\frac{\e m^2}{2n}$ be as in Theorem~\ref{thm:rows}, and suppose that $\mu\to\infty$. Fix an integer $K\ge100/\kappa$ and cut $\{1,\dots,m\}$ into $K$ intervals $J_1,\dots,J_K$ of sizes $\lfloor\frac mK\rfloor$ or $\lceil\frac mK\rceil$, called blocks. For $a\le b$ let $X[a,b]$ be the number of Hamiltonian pairs formed by a row of $J_a$ and a row of $J_b$ (two different rows of $J_a$ if $a=b$), let $N[a,b]$ be the number of the pairs of rows of this kind, and
+\[
+ \widehat X[a,b]=\frac1{\sqrt\mu}\Bigl(X[a,b]-\frac{\e}nN[a,b]\Bigr).
+\]
+Then
+\begin{equation}\label{eq:sumblocks}
+ X_{n,m}-\frac{\e}n\binom m2=\sqrt\mu\sum_{1\le a\le b\le K}\widehat X[a,b] .
+\end{equation}
+Let $\mathcal J$ be a set of at most $\frac{\kappa K}2$ blocks. Under $\U$ the joint law of the variables $\widehat X[a,b]$ with $J_a,J_b\in\mathcal J$ does not change if the rows are permuted so that the blocks of $\mathcal J$ come first. They then occupy the first $m'$ rows, with $\lfloor\frac mK\rfloor\le m'\le\tau$. For any real numbers $u_{ab}$, not all zero and at most $1$ in absolute value, Proposition~\ref{prop:clt}, with $m'$ instead of $m$, applies to $\sum u_{ab}\widehat X[a,b]$: the coefficient $u(r,s)$ is $u_{ab}$ if one of the rows is in $J_a$ and the other one in $J_b$. So this sum converges in law to a centred Gaussian variable of variance $\lim V/\mu=\sum_{a<b}u_{ab}^2\frac2{K^2}+\sum_au_{aa}^2\frac1{K^2}$. By the Cram\'er--Wold device this means that under $\U$:
+\begin{equation}\label{eq:few}
+\begin{minipage}{0.85\textwidth}
+for every set $\mathcal J$ of at most $\kappa K/2$ blocks, the variables $\widehat X[a,b]$ with $J_a,J_b\in\mathcal J$, $a\le b$, converge jointly in law to independent centred Gaussian variables $Z_{ab}$ of variances $2/K^2$ if $a<b$ and $1/K^2$ if $a=b$.
+\end{minipage}
+\end{equation}
+These variances do not depend on $m/n$.
+
+\subsection{All blocks}
+We now prove Theorem~\ref{thm:rows}(a). For $m=n$ it is the convergence in law in Theorem~\ref{thm:main}, since then $\mu=\frac{\e}2n$. The passage from \eqref{eq:few} to the sum over all blocks is the argument of \cite[Section~8]{Int}, which we repeat. Let $(Z_{ab})_{1\le a\le b\le K}$ be independent centred Gaussian variables with the variances of \eqref{eq:few}, for \emph{all} pairs of blocks. The variance of their sum $S_K$ is $\binom K2\frac2{K^2}+K\frac1{K^2}=1$. For $\Lambda>0$ let $\cut_\Lambda(x)=\max(-\Lambda,\min(\Lambda,x))$, and
+\[
+ \Xi=\sum_{a\le b}\cut_\Lambda(\widehat X[a,b]),\qquad S_{K,\Lambda}=\sum_{a\le b}\cut_\Lambda(Z_{ab}).
+\]
+Let $k=2\lfloor\kappa K/8\rfloor$. For $l\le k$, expand $\Xi^l$. Every product of $l$ factors involves at most $2k\le\kappa K/2$ blocks, and $\cut_\Lambda$ is bounded and continuous. So \eqref{eq:few} gives $\EU\Xi^l\to\E S_{K,\Lambda}^l$ for $l\le k$. Let $v\in\mathbb R$. For real $x$ and even $k$ we have $|\e^{\ii x}-\sum_{l<k}(\ii x)^l/l!|\le x^k/k!$. Apply this to $x=v\Xi$ and to $x=vS_{K,\Lambda}$; the sums over $l<k$ have the same limit. Hence
+\[
+ \limsup_{n\to\infty}\bigl|\EU\e^{\ii v\Xi}-\E\e^{\ii vS_{K,\Lambda}}\bigr|\le\frac{2v^k}{k!}\,\E S_{K,\Lambda}^k\le\frac{2v^k}{k!}\,\E S_K^k=\frac{2(v^2/2)^{k/2}}{(k/2)!} .
+\]
+For the second inequality expand both moments; the $Z_{ab}$ are symmetric, $\cut_\Lambda$ is odd and $|\cut_\Lambda(x)|\le|x|$, so each term of the first moment is between $0$ and the corresponding term of the second one. The probability that one of the variables $\widehat X[a,b]$ or $Z_{ab}$ is truncated has an upper limit at most $\rho(\Lambda)=2\sum_{a\le b}\PP(|Z_{ab}|\ge\Lambda)$, which tends to $0$ as $\Lambda\to\infty$. So by \eqref{eq:sumblocks}
+\[
+ \limsup_{n\to\infty}\Bigl|\EU\exp\Bigl(\frac{\ii v}{\sqrt\mu}\Bigl(X_{n,m}-\frac{\e}n\binom m2\Bigr)\Bigr)-\e^{-v^2/2}\Bigr|\le\frac{2(v^2/2)^{k/2}}{(k/2)!}+2\rho(\Lambda).
+\]
+Let $\Lambda\to\infty$ and then $K\to\infty$, so that $k\to\infty$: the left side is $0$. Since $\frac{\e}n\binom m2=\mu-\frac{\e m}{2n}$ differs from $\mu$ by a bounded number, the assertion follows from L\'evy's theorem.\qed
+
+\subsection{Proof of Theorem~\ref{thm:rows}(b)}
+Now $m$ is of the order of $\sqrt n$. By Lemma~\ref{lem:laws} we may replace $\U$ by $\Q$. Let $0<x\le1$ and $a_s=(1-x)\frac{\e(s-1)}n$. For every integer $W\ge0$ we have $0\le x^W-1+(1-x)W\le W(W-1)$. So by Corollary~\ref{cor:tails}(a), for $s\le m$,
+\[
+ \bigl|\EQ[x^{W_s}|\past_{s-1}]-\e^{-a_s}\bigr|\le\sum_{r<s}\Bigl|p_{r,s-1}-\frac{\e}n\Bigr|+m^2n^{-2+6\delta}+a_s^2,\qquad a_s\le\frac{3m}n .
+\]
+We have $x^{X_{n,m}}=\prod_{s\le m}x^{W_s}$. In the mean of this product we replace the factors $x^{W_s}$ by $\e^{-a_s}$ one after the other, from the last row to the first one, each time by conditioning on $\past_{s-1}$. All factors are in $[0,1]$. Therefore
+\[
+ \Bigl|\EQ x^{X_{n,m}}-\exp\Bigl(-(1-x)\frac{\e}n\binom m2\Bigr)\Bigr|\le\EQ\Delta_m+m^3n^{-2+6\delta}+\frac{9m^3}{n^2} ,
+\]
+and this tends to $0$ by Corollary~\ref{cor:sums}(b). So $\EQ x^{X_{n,m}}\to\e^{-(1-x)\lambda}$, which is the generating function of the Poisson law of mean $\lambda$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:degree}}
+By exchangeability we may consider the first row. Let $0<x\le1$ and $\beta=(1-x)\frac{\e}n$. For a set $T$ of other rows let $D_T$ be the number of rows of $T$ which form a Hamiltonian pair with the first row. We claim that
+\begin{equation}\label{eq:fewrows}
+ \EU x^{D_T}=\e^{-\beta|T|}+o(1)\qquad\text{uniformly for }|T|\le\frac{\kappa n}2 .
+\end{equation}
+By exchangeability we may suppose that $T=\{2,\dots,|T|+1\}$, and by Lemma~\ref{lem:laws} we may replace $\U$ by $\Q$. Under $\Q$ the events $\Ham_{1s}$ are decided one after the other, and the conditional mean of $x^{\h_{1s}}$ is $1-(1-x)p_{1,s-1}$, which differs from $\e^{-\beta}$ by at most $|p_{1,s-1}-\frac{\e}n|+\beta^2$. As in the previous proof, $\EQ x^{D_T}$ differs from $\e^{-\beta|T|}$ by at most the sum of $\EQ|p_{1,s-1}-\frac{\e}n|+\beta^2$ over $s\in T$. By Propositions~\ref{prop:square} and~\ref{prop:formula} and Lemma~\ref{lem:laws}, $\EQ|p_{1,s-1}-\frac{\e}n|\le(\eta_nn^{-3})^{1/2}+C\frac{d_n}n=o(\frac1n)$, uniformly in $s$. This proves \eqref{eq:fewrows}.
+
+Let $L\ge1$ be an integer and $K=\lceil4L/\kappa\rceil$. Cut the $n-1$ other rows into $K$ blocks $T_1,\dots,T_K$, of sizes $\lfloor\frac{n-1}K\rfloor$ or $\lceil\frac{n-1}K\rceil$, and let
+\[
+ y_a=1-x^{D_{T_a}},\qquad z_a=1-\e^{-\beta|T_a|}\qquad(a\le K).
+\]
+These numbers are in $[0,1]$. Let $S_l$ be the elementary symmetric polynomial of degree $l$ in $K$ variables. By Bonferroni's inequalities for independent events of probabilities $v_1,\dots,v_K\in[0,1]$,
+\[
+ \Bigl|\prod_{a\le K}(1-v_a)-\sum_{l<L}(-1)^lS_l(v_1,\dots,v_K)\Bigr|\le S_L(v_1,\dots,v_K).
+\]
+We use this for the numbers $y_a$ and for the numbers $z_a$. We have $\prod_a(1-y_a)=x^D$, where $D$ is the number of rows which form a Hamiltonian pair with the first row, and $\prod_a(1-z_a)=\e^{-\beta(n-1)}$. For $l\le L$, expand the products in $S_l(y)$: it is a linear combination of variables $x^{D_T}$, where $T$ is a union of at most $L$ blocks, so that $|T|\le\frac{\kappa n}2$. The numbers of terms and the coefficients depend only on $K$ and $l$, and $S_l(z)$ is the same linear combination of the numbers $\e^{-\beta|T|}$. By \eqref{eq:fewrows}, $\EU S_l(y)=S_l(z)+o(1)$. For $n$ large, $z_a\le\beta|T_a|\le\frac3K$. Hence
+\[
+ \limsup_{n\to\infty}\bigl|\EU x^D-\e^{-\beta(n-1)}\bigr|\le2\limsup_{n\to\infty}S_L(z)\le2\binom KL\Bigl(\frac3K\Bigr)^L\le\frac{2\cdot3^L}{L!} .
+\]
+This is true for every $L$. So $\EU x^D\to\e^{-(1-x)\e}$ for $0<x\le1$, and this is the generating function of the Poisson law of mean $\e$.\qed

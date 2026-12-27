@@ -1,0 +1,46 @@
+\section{All rows: the mean and the variance}\label{sec:variance}
+
+Convergence in law says nothing about the moments of $X_n$, which could come from rare squares with many more Hamiltonian pairs than usual. We now exclude this.
+
+\begin{proposition}\label{prop:tail}
+Let $m\le\tau$, let $u(r,s)\in[-1,1]$ be any deterministic coefficients, and let $\Mart$ be as in \eqref{eq:decomposition}; neither \eqref{eq:V} nor $m^2/n\to\infty$ is needed here. For $n$ large and all $v\ge0$,
+\[
+ \Q(|\Mart|\ge v)\le2\exp\bigl(-c\min(v^2n^{-1-8\delta},\,vn^{-4\delta})\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $\theta=n^{-4\delta}$ and $\eta_s=Y_s-\EQ[Y_s|\past_{s-1}]$. Then $|\eta_s|\le W_s+C$. Since $\e^x\le1+x+x^2\e^{|x|}$ and $x^2\le2\e^{|x|}$, Corollary~\ref{cor:tails}(c) gives for $|\lambda|\le\theta$
+\[
+ \EQ[\e^{\lambda\eta_s}|\past_{s-1}]\le1+\lambda^2\,\EQ[\eta_s^2\e^{\theta|\eta_s|}|\past_{s-1}]\le1+\frac{2\lambda^2}{\theta^2}\,\EQ[\e^{2\theta|\eta_s|}|\past_{s-1}]\le\exp(C\lambda^2n^{8\delta}).
+\]
+So $\EQ\e^{\lambda\Mart}\le\exp(C_2\lambda^2n^{1+8\delta})$ for $|\lambda|\le\theta$. By Markov's inequality, with $\lambda=\pm\min(\frac v{2C_2n^{1+8\delta}},\theta)$, the probability that $\pm\Mart\ge v$ is at most $\exp(-|\lambda|v+C_2\lambda^2n^{1+8\delta})\le\exp(-\frac12|\lambda|v)$.
+\end{proof}
+
+\begin{proposition}\label{prop:UI}
+Let $m\ge c_2n$, $m\le\tau$, and suppose that \eqref{eq:V} holds, where $c_1$ and $c_2$ are fixed. Then
+\[
+ \lim_{L\to\infty}\limsup_{n\to\infty}\EU\Bigl[\frac{\Mart^2}n;\,|\Mart|>L\sqrt n\Bigr]=0\qquad\text{and}\qquad\EU\frac{\Comp^2}n\to0 .
+\]
+\end{proposition}
+\begin{proof}
+The second assertion follows from $|\Comp|\le\Delta_m$ and Corollary~\ref{cor:sums}(a). For the first one, we distinguish two cases, as in \cite[Section~9]{Int}.
+
+\emph{Values at most $n^{1+5\delta}$.} Let $f=\frac{\Mart^2}n\ind_{\{L\sqrt n<|\Mart|\le n^{1+5\delta}\}}$ and $\lambda=n^{-50\delta}$. In \eqref{eq:DV} we have $\Ent_n/\lambda\le Cn^{-100\delta+50\delta}\to0$, and $\log\EQ\e^{\lambda f}\le\EQ[\e^{\lambda f}-1]$. Where $\lambda f\le1$ we use $\e^{\lambda f}-1\le2\lambda f$. So
+\[
+ \EU f\le o(1)+2\,\EQ\Bigl[\frac{\Mart^2}n;|\Mart|>L\sqrt n\Bigr]+\frac1\lambda\,\EQ\bigl[\e^{\lambda f};\lambda f>1\bigr].
+\]
+By Proposition~\ref{prop:clt}, under $\Q$ the variables $\Mart/\sqrt V$ converge in law and their second moments converge to the second moment of the limit. So their squares are uniformly integrable. As $V\le Cn$, the same is true for the variables $\Mart^2/n$, and the upper limit of the second term tends to $0$ as $L\to\infty$. In the last term let $v=\lfloor|\Mart|\rfloor$. We have $\frac12n^{\frac12+25\delta}\le v\le n^{1+5\delta}$ and $\lambda f\le\lambda\frac{(v+1)^2}n\le2v^2n^{-1-50\delta}$. This is much smaller than $v^2n^{-1-8\delta}$, and it is at most $2vn^{-45\delta}$, which is much smaller than $vn^{-4\delta}$. So by Proposition~\ref{prop:tail} the contribution of each integer $v$ to $\EQ[\e^{\lambda f};\lambda f>1]$ is at most
+\[
+ 2\exp\Bigl(-\frac c2\min(v^2n^{-1-8\delta},vn^{-4\delta})\Bigr)\le2\exp(-n^{\delta}),
+\]
+and the last term tends to $0$.
+
+\emph{Larger values.} Always $|\Mart|\le Cn^2$. For $v>n^{1+5\delta}$ the exponent in Proposition~\ref{prop:tail} is at most $-cn^{1+\delta}$, because $v^2n^{-1-8\delta}\ge n^{1+2\delta}$ and $vn^{-4\delta}\ge n^{1+\delta}$. By the last assertion of Lemma~\ref{lem:laws},
+\[
+ \EU\Bigl[\frac{\Mart^2}n;|\Mart|>n^{1+5\delta}\Bigr]\le Cn^3\,\e^{Cn\log^2n}\cdot2\e^{-cn^{1+\delta}}\to0 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:main}]
+Let $m=n$ and $K=\lceil100/\kappa\rceil$ in Section~\ref{ss:few}, so that $\mu=\frac{\e}2n$. For blocks $J_a$, $J_b$ with $a\le b$ we may suppose, by exchangeability, that they come first. They occupy at most $2\lceil\frac nK\rceil\le\tau$ rows, and $\sqrt\mu\,\widehat X[a,b]=\Mart+\Comp$, where the coefficient $u(r,s)$ is $1$ for the pairs counted by $N[a,b]$ and $0$ otherwise. By Proposition~\ref{prop:UI}, applied with the number of these rows instead of $m$, the squares of the variables $\widehat X[a,b]$ are uniformly integrable under $\U$. By \eqref{eq:sumblocks}, $(X_n-\frac{\e(n-1)}2)/\sqrt\mu$ is a sum of a bounded number of such variables, so its square is also uniformly integrable. It converges in law to $\mathcal N(0,1)$. So its mean tends to $0$ and its second moment to $1$. These are the first two assertions of Theorem~\ref{thm:main}, since replacing $n-1$ by $n$ changes the centre by a constant.
+\end{proof}

@@ -1,0 +1,19 @@
+\section{All the degrees}\label{sec:degrees}
+
+\begin{proposition}\label{prop:degrees}
+For every $\eps>0$, with probability $1-o(1)$ under $\U$ all the degrees of $\RG$ lie between $(1-\eps)d_0$ and $(1+\eps)d_0$.
+\end{proposition}
+
+\begin{proof}
+Let $\eps\le1$. Cut the set $\{1,\dots,D\}$ of rounds into $L=\lceil\log^2N\rceil$ intervals (\emph{blocks}) whose sizes differ by at most one.
+
+\emph{Two different blocks $I,I'$.} We want to show that with high probability every $i\in I$ has between $(1-\frac\eps2)|I'|p_0$ and $(1+\frac\eps2)|I'|p_0$ neighbours in $I'$. Under $\U$ the rounds are exchangeable, so we may assume that $I$ consists of the first rounds and $I'$ of the following ones. We bound the probability of failure under $\Qlaw$. Let $i\in I$. When a round of $I'$ is chosen, it is uniformly distributed among the perfect matchings which are disjoint from the union $F$ of the previous rounds. This graph contains $M_i$ and has degree at most $3D/L$. By Lemma~\ref{lem:one} the conditional probability that the new round is a neighbour of $i$ is $p_0(1+O(\frac1{\log N}))$. So the number of neighbours of $i$ in $I'$ is a sum of $|I'|$ indicators whose conditional probabilities, given the past, are all in this range, and it lies between two binomial variables in the stochastic order. By Chernoff's inequality the probability of failure for some $i\in I$ is at most
+\[
+ 2N\exp\bigl(-c'\eps^2|I'|p_0\bigr)\le\exp(-N^{0.4}).
+\]
+By \eqref{eq:transfer} the probability of failure under $\U$ is $O(N^{-0.4})$. There are at most $L^2$ pairs of blocks, so with probability $1-o(1)$ there is no failure.
+
+\emph{Inside a block $I$.} In the same way, under $\Qlaw$, with probability at least $1-\exp(-N^{0.4})$ every $i\in I$ has at most $4|I|p_0$ neighbours $k\in I$ with $k>i$. By \eqref{eq:transfer} this holds under $\U$ with probability $1-O(N^{-0.4})$. By exchangeability we may reverse the order of the rounds in $I$, so the same is true for the neighbours $k<i$. So, with probability $1-o(1)$, for all blocks each $i\in I$ has at most $8|I|p_0=O(d_0/L)=o(d_0)$ neighbours in its own block.
+
+We add the contributions of all the blocks.
+\end{proof}

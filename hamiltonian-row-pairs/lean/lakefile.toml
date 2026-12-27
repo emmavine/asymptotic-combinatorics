@@ -1,0 +1,76 @@
+name = "hamiltonianRowPairs"
+version = "1.0.0"
+description = "The number of Hamiltonian pairs of rows in a uniformly random Latin square"
+keywords = ["math", "combinatorics", "Latin square", "Hamiltonian cycle", "limit theorem"]
+license = "Apache-2.0"
+defaultTargets = ["HamRows"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Unmodified copies of files of one-factorizations/lean of this repository (see NOTICE).
+[[lean_lib]]
+name = "OneFactorizations"
+globs = ["OneFactorizations.+"]
+
+# Finite processes, martingales and a limit theorem.
+[[lean_lib]]
+name = "Schedules"
+globs = ["Schedules.+"]
+
+# A random Latin square and the row by row construction.
+[[lean_lib]]
+name = "LatinSeq"
+globs = ["LatinSeq.+"]
+
+# Random matchings of an almost complete bipartite graph; intercalates.
+[[lean_lib]]
+name = "Intercalates"
+globs = ["Intercalates.+"]
+
+# Two classical bounds for permanents (see NOTICE).
+[[lean_lib]]
+name = "GrayCodes"
+globs = ["GrayCodes.+"]
+
+# Concentration for one random row.
+[[lean_lib]]
+name = "Discrepancy"
+globs = ["Discrepancy.+"]
+
+# Two steps of the trilinear bound.
+[[lean_lib]]
+name = "Spectre"
+globs = ["Spectre.+"]
+
+# The rate of the relative entropy, and estimates for one row.
+[[lean_lib]]
+name = "Variance"
+globs = ["Variance.+"]
+
+# The theorems of the article (`HamRows/Statement.lean`).
+[[lean_lib]]
+name = "HamRows"
+globs = ["HamRows.+"]
+
+# The statement to read, and its proof under the same name (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,49 @@
+\section{Two long cycles at the same time}\label{sec:long}
+
+For a permutation $\pi$ of a set with $\kappa$ elements let
+\[
+ \Rt_\kappa(\pi)=\kappa^2\,\PP(\sigma\text{ and }\pi\sigma\text{ are cycles of length }\kappa),
+\]
+where $\sigma$ is a uniformly random permutation of the set. If the two events were independent, this would be $1$.
+
+\begin{lemma}[Boccara {\cite{Boc}}, see {\cite[Lemma~2.2]{Des}}]\label{lem:integral}
+If the cycles of $\pi$, fixed points included, have the lengths $\lambda_1,\lambda_2,\dots$, then
+\[
+ \Rt_\kappa(\pi)=\kappa\int_0^1\prod_i\bigl((1-x)^{\lambda_i}-(-x)^{\lambda_i}\bigr)\dif x .
+\]
+\end{lemma}
+\begin{proof}
+We include the short proof given in \cite{Des}. Let $\mathcal K$ be the set of the $(\kappa-1)!$ cycles of length $\kappa$. By Frobenius' formula the number of $\sigma\in\mathcal K$ with $\pi\sigma\in\mathcal K$ is $\frac{|\mathcal K|^2}{\kappa!}\sum_\chi\frac{\chi(\mathcal K)^2\chi(\pi)}{\chi(1)}$, over the irreducible characters of the symmetric group. Hence $\Rt_\kappa(\pi)=\sum_\chi\chi(\mathcal K)^2\chi(\pi)/\chi(1)$. By the Murnaghan--Nakayama rule only the hooks contribute. These are the characters $\chi_r$ of the exterior powers $\Lambda^rV$, $0\le r\le\kappa-1$, where $\mathbb C^\kappa=\mathbf 1\oplus V$ is the permutation representation; $\chi_r(\mathcal K)=(-1)^r$ and $\chi_r(1)=\binom{\kappa-1}r$. From $\sum_rq^r\tr(\Lambda^r\pi)=\det(I+q\pi)=\prod_i(1-(-q)^{\lambda_i})$ on $\mathbb C^\kappa$ we get $\sum_r\chi_r(\pi)q^r=(1+q)^{-1}\prod_i(1-(-q)^{\lambda_i})$. Now $\binom{\kappa-1}r^{-1}=\kappa\int_0^1x^r(1-x)^{\kappa-1-r}\dif x$. Sum over $r$ with $q=\frac x{1-x}$, $1+q=\frac1{1-x}$.
+\end{proof}
+
+\begin{lemma}\label{lem:R}
+\begin{enumerate}
+\item[(a)] $0\le\Rt_\kappa(\pi)\le\kappa$, and $\Rt_\kappa(\pi)=0$ if $\sgn\pi=-1$.
+\item[(b)] If $\pi$ has no fixed point, then $\Rt_\kappa(\pi)=(1+\sgn\pi)(1+O(\frac1\kappa))$, uniformly in $\pi$.
+\item[(c)] If $\pi$ has $\kappa-\kappa^\circ$ fixed points, $\kappa^\circ\ge1$, and $\pi^\circ$ is its restriction to the other points, then $\Rt_\kappa(\pi)=\frac\kappa{\kappa^\circ}\,\Rt_{\kappa^\circ}(\pi^\circ)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Two cycles of the same length have the same sign, and $\PP(\sigma\in\mathcal K)=\frac1\kappa$. (c) A fixed point gives the factor $(1-x)+x=1$ in Lemma~\ref{lem:integral}. (b) Let $\phi(x)$ be the product in this lemma. As observed in \cite[Lemma~2.3]{Des}, if $x$ is replaced by $1-x$, the factor of a cycle of length $\lambda$ is multiplied by $(-1)^{\lambda-1}$. So $\phi(1-x)=\sgn(\pi)\,\phi(x)$, and $\int_0^1\phi=(1+\sgn\pi)\int_0^{1/2}\phi$. For $0\le x\le\frac12$ let $\theta=\frac x{1-x}\le1$. Then $\phi(x)=(1-x)^\kappa\prod_i(1-(-\theta)^{\lambda_i})$, and since all $\lambda_i\ge2$, $\sum_i\theta^{\lambda_i}\le\frac\kappa2\theta^2$. So the last product differs from $1$ by at most $\frac\kappa2\theta^2\e^{\kappa\theta^2/2}$. The function $\log(1-x)+\frac{x^2}{2(1-x)^2}+\frac x3$ is convex on $[0,\frac12]$, vanishes at $0$ and is negative at $\frac12$; so it is at most $0$. Hence
+\[
+ \Bigl|\int_0^{1/2}\phi\,\dif x-\int_0^{1/2}(1-x)^\kappa\dif x\Bigr|\le2\kappa\int_0^\infty x^2\e^{-\kappa x/3}\dif x=O(\kappa^{-2}),
+\]
+and $\int_0^{1/2}(1-x)^\kappa\dif x=\frac{1+O(2^{-\kappa})}{\kappa+1}$.
+\end{proof}
+
+We shall use this for bijections between two sets. Let $|S|=|T|=\kappa\ge2$, let $\rho_1,\rho_2\colon T\to S$ be bijections and $\pi=\rho_2\rho_1^{-1}$. We say that a bijection $g\colon S\to T$ \emph{closes} $\rho_i$ if $\rho_ig$ is a cycle of length $\kappa$. The number of $g$ which close $\rho_1$ and $\rho_2$ is $\frac{\kappa!}{\kappa^2}\Rt_\kappa(\pi)$. Let $\kappa^\circ$ be the number of points of $S$ which are not fixed by $\pi$.
+
+\begin{lemma}\label{lem:edge}
+Suppose that some bijection closes $\rho_1$ and $\rho_2$, and let $g$ be uniformly random among these bijections. For $x\in S$ and $y\in T$,
+\[
+ \PP(g(x)=y)=\frac{1+\delta_{xy}}{\kappa-1},
+\]
+where $\delta_{xy}=-1$ if $x\in\{\rho_1(y),\rho_2(y)\}$; otherwise $\delta_{xy}=0$ if $\pi(x)=x$ or $\rho_1(y)=\rho_2(y)$; and $|\delta_{xy}|\le C/\kappa^\circ$ in all other cases. In particular this probability is at most $C/\kappa$. If $g$ has to close $\rho_1$ only, the probability is $\frac1{\kappa-1}$ for $x\ne\rho_1(y)$ and $0$ for $x=\rho_1(y)$.
+\end{lemma}
+\begin{proof}
+If $x=\rho_i(y)$ and $g(x)=y$, then $\rho_ig$ has a fixed point. Otherwise fix $g(x)=y$ and contract: remove $x$ and $y$, and replace $\rho_i$ by the bijection $\rho_i'\colon T\setminus\{y\}\to S\setminus\{x\}$ which sends $\rho_i^{-1}(x)$ to $\rho_i(y)$ and agrees with $\rho_i$ elsewhere. Then $g$ closes $\rho_i$ if and only if its restriction closes $\rho_i'$. With $\pi'=\rho_2'\rho_1'^{-1}$ the probability is
+\[
+ \frac{(\kappa-1)!}{(\kappa-1)^2}\Rt_{\kappa-1}(\pi')\Bigm/\frac{\kappa!}{\kappa^2}\Rt_\kappa(\pi)=\frac{\kappa}{(\kappa-1)^2}\cdot\frac{\Rt_{\kappa-1}(\pi')}{\Rt_\kappa(\pi)} .
+\]
+Suppose that $\pi(x)=x$, so that $\rho_1^{-1}(x)=\rho_2^{-1}(x)=:y_0$. Contracting amounts to giving to $y_0$ the values $\rho_1(y),\rho_2(y)$, and so $\pi'$ has the same restriction to its non-fixed points as $\pi$. By Lemma~\ref{lem:R}(c) the quotient is $\frac1{\kappa-1}$. The case $\rho_1(y)=\rho_2(y)$ is symmetric. In the other cases the number of non-fixed points of $\pi'$ is between $\kappa^\circ-C$ and $\kappa^\circ$, and $\sgn\pi'=1$, since the contraction changes the signs of $\rho_1g$ and $\rho_2g$ in the same way. By Lemma~\ref{lem:R}(b,c) the probability is $\frac1{\kappa-1}(1+O(\frac1{\kappa^\circ}))$; if $\kappa^\circ$ is bounded, the values $\Rt_{\kappa^\circ}(\pi^\circ)>0$ are in a finite set, and the quotients are bounded. The last assertion is proved in the same way, since a uniform permutation of $\kappa-1$ points is a long cycle with probability $\frac1{\kappa-1}$.
+\end{proof}

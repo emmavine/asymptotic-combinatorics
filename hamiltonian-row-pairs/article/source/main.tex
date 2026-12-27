@@ -1,0 +1,39 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{macros}
+\input{lean-status}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\hypersetup{pdftitle={Hamiltonian pairs of rows in a random Latin square},pdfauthor={Emma Vine},pdfdisplaydoctitle=true}
+
+\begin{document}
+
+\title{Hamiltonian pairs of rows in a random Latin square}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\subjclass[2020]{Primary 05B15; Secondary 60F05, 60C05}
+\keywords{Latin square, row cycle, Hamiltonian cycle, central limit theorem, permanent}
+
+\begin{abstract}
+Two rows of a Latin square of order $n$ are related by a permutation, and we say that the pair is Hamiltonian if this permutation is a single cycle of length $n$. Let $X$ be the number of Hamiltonian pairs of rows of a uniformly random Latin square of order $n$. It is known that the mean of $X$ is asymptotic to $\frac{\e}2n$. We prove that $(X-\frac{\e}2n)/\sqrt n$ converges in law to a centred Gaussian variable of variance $\frac{\e}2$, and that the mean and the variance are $\frac{\e}2n+o(\sqrt n)$ and $(\frac{\e}2+o(1))n$. For $m$ rows the number of Hamiltonian pairs has a Gaussian or a Poisson limit, according to the size of $m^2/n$, and the number of rows which form a Hamiltonian pair with a given row converges to a Poisson variable of mean $\e$. The proof compares the random square with a construction row by row, by means of results of two earlier preprints. For this construction, $n$ times the probability that a new row forms a single cycle with a given previous row is a determinant, up to a relative error $O(1/n)$. The fact that the rows of a random Latin square are exchangeable is used three times: to show that this determinant is sufficiently close to $\e$, to avoid the joint law of several cycles which share the new row, and to pass from few rows to all rows.\leanabstract
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-tools}
+\input{sections/03-one-pair}
+\input{sections/04-many-pairs}
+\input{sections/05-mean-square}
+\input{sections/06-first-rows}
+\input{sections/07-all-rows}
+\input{sections/08-variance}
+\input{sections/09-remarks}
+\input{sections/declaration}
+
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

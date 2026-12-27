@@ -1,0 +1,140 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $N=2n$ be even and $D=N-1$. A \emph{one-factorization} of the complete graph $K_N$ is a list $\Fac=(M_1,\dots,M_D)$ of perfect matchings such that every edge of $K_N$ lies in exactly one of them. It is the schedule of a tournament: $N$ teams meet once each in $D$ \emph{rounds} $M_1,\dots,M_D$.
+
+The union of two rounds is a disjoint union of cycles of even length. The most connected case is that of a single cycle through all the teams. We say then that the two rounds form a \emph{Hamiltonian pair}, and we record these pairs in a graph.
+
+\begin{definition}
+The \emph{graph of Hamiltonian pairs} $\RG=\RG(\Fac)$ has the vertex set $\{1,\dots,D\}$; two rounds $i\ne k$ are adjacent if $M_i\cup M_k$ is a Hamilton cycle of $K_N$.
+\end{definition}
+
+A one-factorization is \emph{perfect} if $\RG$ is complete. A well-known conjecture of Kotzig (see \cite[Conjecture~1.1]{GS}, where it is attributed to \cite{Kot}) says that a perfect one-factorization exists for every even $N$. Dinitz, Dukes and Stinson \cite{DDS} proposed a weaker notion: a one-factorization is \emph{sequentially perfect} if its rounds can be arranged in a circle in such a way that any two consecutive rounds, including the last one and the first one, form a Hamiltonian pair. In other words, the graph $\RG$ has a Hamilton cycle. They constructed a sequentially perfect one-factorization of $K_N$ for every even $N$ \cite[Theorem~2.3]{DDS}. What happens for a typical one-factorization?
+
+We number the rounds, but this plays no role: a set of $D$ rounds can be numbered in $D!$ ways, and the numbering does not matter for the properties considered here. So ``almost every one-factorization'' has the same meaning for ordered and for unordered one-factorizations.
+
+\subsection{An example}\label{ss:example}
+Here is a schedule for $8$ teams, in which $12$ stands for the match between the teams $1$ and $2$.
+\begin{center}
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tabular}{c|cccc}
+round & \multicolumn{4}{c}{matches}\\
+\hline
+$1$ & $12$ & $34$ & $56$ & $78$\\
+$2$ & $13$ & $24$ & $57$ & $68$\\
+$3$ & $14$ & $23$ & $58$ & $67$\\
+$4$ & $15$ & $26$ & $38$ & $47$\\
+$5$ & $16$ & $27$ & $35$ & $48$\\
+$6$ & $17$ & $28$ & $36$ & $45$\\
+$7$ & $18$ & $25$ & $37$ & $46$
+\end{tabular}
+\end{minipage}
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.75,every node/.style={circle,draw,fill=white,inner sep=2pt,font=\small}]
+\foreach \v/\k in {1/0,5/1,3/2,6/3,2/4,4/5,7/6} \coordinate (P\v) at ({90-\k*360/7}:1);
+\foreach \a/\b in {2/5,2/7,3/4,3/7,4/5,5/6,6/7} \draw[gray] (P\a)--(P\b);
+\draw[line width=1.4pt] (P1)--(P5)--(P3)--(P6)--(P2)--(P4)--(P7)--cycle;
+\foreach \v in {1,...,7} \node at (P\v) {$\v$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+Rounds $1$ and $5$ form the Hamilton cycle $1\,2\,7\,8\,4\,3\,5\,6$, but rounds $1$ and $2$ form two cycles of length four, $1\,2\,4\,3$ and $5\,6\,8\,7$. The graph $\RG$ has $14$ edges, drawn on the right. The rounds can be arranged in the circle $1,5,3,6,2,4,7$ (thick lines). There are $8$ such circular orders, if we do not distinguish an order from its rotations and its reflection. If round $1$ is left out, the others can be grouped as $\{5,3\},\{6,2\},\{4,7\}$: the $24$ matches which are not in round~$1$ are divided into three Hamilton cycles.
+
+For $N\in\{4,6\}$ all the pairs are Hamiltonian. For $N=8$ there are $6240$ one-factorizations, if the order of the rounds is forgotten, and an exact enumeration shows that $1080$ of them have no circular order; see Section~\ref{sec:numerics}. There are also arbitrarily large examples: if $N=2^k\ge8$ and the teams are the elements of the group $(\mathbb Z/2)^k$, the rounds $M_a=\{\{x,x+a\}:x\}$, $a\ne0$, form a one-factorization in which the union of any two rounds consists of cycles of length four, so that $\RG$ has no edge at all. The results below hold for \emph{almost all} one-factorizations, and cannot hold for all.
+
+\subsection{Results}
+Let $\U$ be the uniform law on the one-factorizations of $K_N$. Put
+\[
+ c=\sqrt{\frac\pi2}\;\e^{1/2}=2.066\ldots,\qquad p_0=\frac c{\sqrt N},\qquad d_0=Dp_0\sim c\sqrt N .
+\]
+Let $A$ be the adjacency matrix of $\RG$, let $\lambda_1$ be its largest eigenvalue and $\lambda_2,\dots,\lambda_D$ the other ones, with multiplicity. Let $J$ be the matrix whose entries are all equal to $1$, and let $\norm\cdot$ be the Euclidean operator norm. All limits are for $N\to\infty$ through even integers.
+
+\begin{maintheorem}\label{thm:graph}
+For every $\eps>0$, with probability $1-o(1)$ under $\U$:
+\begin{enumerate}
+\item[(i)] all the degrees of $\RG$ lie between $(1-\eps)d_0$ and $(1+\eps)d_0$;
+\item[(ii)] $\max_{i\ge2}|\lambda_i|\le\eps d_0$, and $\norm{A-p_0J}\le\eps d_0$.
+\end{enumerate}
+\end{maintheorem}
+
+In particular the number of Hamiltonian pairs is $(\frac c2+o(1))N^{3/2}$ with high probability. Part~(ii) says that the edges of $\RG$ are spread evenly: between two sets of rounds of linear size there is asymptotically the number of edges which one expects.
+
+\begin{maintheorem}\label{thm:circle}
+With probability $1-o(1)$ under $\U$, both of the following hold.
+\begin{enumerate}
+\item[(i)] All the rounds of $\Fac$ can be arranged in a circle in such a way that any two consecutive rounds form a Hamilton cycle of $K_N$. In other words, almost every one-factorization of $K_N$ is sequentially perfect.
+\item[(ii)] For every round $i$, the $D-1$ other rounds can be grouped in pairs in such a way that each pair forms a Hamilton cycle of $K_N$. So the graph $K_N\setminus M_i$ is decomposed into $n-1$ Hamilton cycles, each of which is the union of two rounds of $\Fac$.
+\end{enumerate}
+\end{maintheorem}
+
+The number $D$ is odd, so at least one round must be left out in (ii); the statement says that it can be chosen freely, even after $\Fac$ is known.
+
+\begin{maintheorem}\label{thm:count}
+Let $h(\Fac)$ be the number of circular orders as in Theorem~\textup{\ref{thm:circle}(i)}, up to rotation and reflection. There is a sequence $\eps_N\to0$ such that with probability $1-o(1)$ under $\U$
+\[
+ \bigl|\log h(\Fac)-D(\log d_0-1)\bigr|\le\eps_NN,\qquad\text{that is,}\qquad\log h(\Fac)=\tfrac12N\log N+(\log c-1)N+o(N).
+\]
+\end{maintheorem}
+
+This is the number that one finds for a random graph of the same density: there are $\frac12(D-1)!$ circular orders of $D$ objects, and $\frac12(D-1)!\,p_0^D=\e^{D(\log d_0-1)+o(D)}$.
+
+\subsection{Context}
+\emph{Random one-factorizations.} Little was known about typical one-factorizations until recently, as Dotan and Linial noted \cite{DL}. Gould, Kelly, K\"uhn and Osthus \cite{GKKO} proved that almost all of them have a rainbow Hamilton path. In \cite{RS} we studied other statistics, among them the union of two given rounds: its law is close, in total variation, to that of the union of two disjoint uniform perfect matchings. The error is $o(1)$ without a rate, so this says nothing precise about an event of probability of order $N^{-1/2}$, such as the event that the two rounds form a Hamiltonian pair. For independent perfect matchings the asymptotic probability $\sqrt{\pi/(2N)}$ of a Hamiltonian pair is classical, and Glock and Sgueglia \cite{GS} determined the order of magnitude of the probability that a random perfect matching forms Hamiltonian pairs with several given ones.
+
+\emph{Kotzig's conjecture.} Cheng and Sgueglia \cite{CS} recently proved that for large even $N$ there is a one-factorization of $K_N$ in which all the rounds of a set of $(1-o(1))N$ rounds are pairwise Hamiltonian: the graph $\RG$ then contains a clique with almost all the vertices. This concerns the existence of special one-factorizations. For a typical one $\RG$ is sparse, by Theorem~\ref{thm:graph}. For versions of the conjecture in random graphs see \cite{GS,GLS}.
+
+\emph{Latin squares.} A Latin square of order $n$ is a one-factorization of $K_{n,n}$, and a pair of rows is Hamiltonian if the permutation which maps one row to the other is an $n$-cycle. Two rows of a uniformly random Latin square behave like two random rows \cite{KKMP}, and a recent preprint of Le \cite{Le}, which we have not checked and do not use, announces that the number of Hamiltonian pairs of rows is concentrated around $\frac{\e}2n$. So the corresponding graph on the rows has a bounded mean degree, about $\e$. One then expects rows which are in no Hamiltonian pair, and no analogue of Theorem~\ref{thm:circle} for the rows. The difference comes from the probability that a random object is a single cycle: it is of order $1/n$ for a permutation, and of order $N^{-1/2}$ for the union of two perfect matchings.
+
+\emph{What is new.} To our knowledge, it had not been established that almost every one-factorization is sequentially perfect, and the degrees and the spectrum of $\RG$ had not been determined for a uniformly random one-factorization. Our search of the literature was not exhaustive.
+
+\subsection{What the proof uses}\label{ss:inputs}
+The proof is complete except for two theorems from our earlier preprints, and for classical facts.
+
+\emph{First input: comparison with a sequential construction.} Let $\Qlaw$ be the law of the following construction: $M_{t+1}$ is chosen uniformly at random among the perfect matchings of $K_N\setminus(M_1\cup\dots\cup M_t)$. (If there is none, the construction stops with a failure. This does not happen for $t<N/2-1$, by Dirac's theorem.)
+
+\begin{theorem}[{\cite[Section~12]{OF}}; {\cite[Theorem~1.1]{RS}}]\label{thm:entropy}
+Let $b=\lfloor N^{1/200}\rfloor$, and let $\Ent=\Ent_N$ be the relative entropy of the law of $(M_1,\dots,M_{D-b})$ under $\U$ with respect to its law under $\Qlaw$. Then $\Ent_N\to0$ as $N\to\infty$.
+\end{theorem}
+
+(For Latin squares a statement of this kind was announced before by Mira \cite{Mira}, whose method is followed in \cite{OF}.)
+
+\emph{Second input: Hamilton cycles in sparse expanding matrices.} The next definition is \cite[Definition~1.1]{Arc} in the case of a single class; our conditions (H2), (H3), (H4) are called (H3), (H4), (H5) there. Let $0<a<1$ and $\varrho_1,\varrho_2\ge1$ be real numbers and $\nloc:\mathbb N\to\mathbb N$ a function. For a matrix $W$ let $W_{S,T}$ be the submatrix with the rows in $S$ and the columns in $T$, and $\sigma_2(W)$ the second largest singular value.
+
+\begin{definition}\label{def:admissible}
+A nonnegative matrix $W$ with rows and columns indexed by a finite set $V$ is \emph{admissible at the scale $r\in\mathbb N$} if:
+\begin{enumerate}
+\item[(H1)] $W$ is doubly stochastic, its diagonal vanishes, and $\log|V|\le r^{\varrho_2}$;
+\item[(H2)] $1-\sigma_2(W)\ge r^{-\varrho_1}$;
+\item[(H3)] every nonzero entry of $W$ is at least $r^{-\varrho_2}$;
+\item[(H4)] for all $C\in\mathbb N$ with $\nloc(C)\le r$ and all $S,T\subset V$ with $|S|,|T|\le r^C$, one has $\norm{W_{S,T}}\le r^{-a}$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[{\cite[Theorem~1.3]{Arc}}]\label{thm:real}
+For all $a,\varrho_1,\varrho_2$ and $\nloc$ as above there are an integer $r_0$ and a sequence $\eps_r\to0$ such that the following holds for $r\ge r_0$. If $W$ is admissible at the scale $r$, then there are at least
+\[
+ \exp\Bigl(-\sum_{x,y}W_{xy}\log W_{xy}-|V|-\eps_r|V|\Bigr)
+\]
+cyclic permutations $\sigma$ of $V$, with a single cycle, such that $W_{x,\sigma x}>0$ for all $x$.
+\end{theorem}
+
+(Theorem~1.3 of \cite{Arc} provides a probability law on these permutations whose entropy is at least the quantity in the exponent; the entropy is at most the logarithm of the number of permutations.)
+
+\begin{remark}
+Condition (H2) means that for all functions $f,g$ on $V$ there is a real number $\omega$ with
+\[
+ r^{-\varrho_1}\Bigl(\sum_x(f_x-\omega)^2+\sum_y(g_y-\omega)^2\Bigr)\le\sum_{x,y}W_{xy}(f_x-g_y)^2 .
+\]
+This is the form which is used in the formal version of \cite{Arc}. The number $\omega$ depends on $f$ and $g$.
+\end{remark}
+
+\emph{Classical facts.} We use Dirac's theorem, Chernoff's inequality, the max-flow min-cut theorem and Br\`egman's bound for permanents \cite{Br}.
+
+\leanstatus
+
+\subsection{Organisation and notation}
+Section~\ref{sec:idea} explains the proof. Section~\ref{sec:matchings} counts perfect matchings of nearly complete graphs, Section~\ref{sec:kernel} computes the probability of a circle of Hamiltonian pairs, and Section~\ref{sec:sample} studies a sample of $N^{0.65}$ rounds under $\Qlaw$. Section~\ref{sec:degrees} determines the degrees, and Section~\ref{sec:spectrum} deduces Theorem~\ref{thm:graph}. Section~\ref{sec:cycles} contains a deterministic statement on Hamilton cycles, from which Theorems~\ref{thm:circle} and~\ref{thm:count} follow in Section~\ref{sec:proofs}. Section~\ref{sec:numerics} gives numerical data and Section~\ref{sec:remarks} some remarks.
+
+The letters $C$ and $c'$ denote positive absolute constants, which may change from line to line, and $N$ is assumed to be large. The number $(N-1)!!=(N-1)(N-3)\cdots1$ is the number of perfect matchings of $K_N$. A \emph{uniform matching} is a uniformly random perfect matching of $K_N$.

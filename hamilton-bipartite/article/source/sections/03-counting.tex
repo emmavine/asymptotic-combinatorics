@@ -1,0 +1,51 @@
+\section{Elementary counting}\label{sec:counting}
+
+\subsection{Hamilton cycles which contain given edges}
+A \emph{linear forest} is a graph whose components are paths. The \emph{length} of a path is the number of its edges.
+
+\begin{lemma}\label{lem:forest}
+Let $S$ be a linear forest in $K_{n,n}$ with $k\ge1$ edges, whose components with at least one edge are $o$ paths of odd length and $e$ paths of even length. Let $a=n-\frac{k+o}2$, and let $\mathcal C$ be a uniformly random Hamilton cycle of $K_{n,n}$.
+\begin{enumerate}
+\item[(a)] If $a\ge1$ then
+\begin{equation}\label{eq:forest}
+ \PP(S\subset\mathcal C)=\frac{2^e\,a!\,(a-1)!\,(2n-k-1)!}{(2a-1)!\;n!\,(n-1)!},
+\end{equation}
+and if $a=0$ then $\PP(S\subset\mathcal C)=\frac{2\,(o-1)!}{n!\,(n-1)!}$.
+\item[(b)] $\PP(S\subset\mathcal C)\le(C/n)^{|S|}$ for every set $S$ of edges.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) There are $n!(n-1)!$ oriented Hamilton cycles. Contract the paths. A path of even length has both ends on the same side; it behaves like a vertex of this side, and it can be traversed in two directions. Counting the vertices of each side we see that there remain $a$ such objects on each side, vertices or paths of even length. They can be arranged in $a!(a-1)!$ ways in an alternating oriented cycle, and there are $2^e$ choices of directions. Insert the paths of odd length one after the other into the $2a,2a+1,\dots$ intervals; the direction is determined by the interval. This gives a factor $\frac{(2a+o-1)!}{(2a-1)!}$, and $2a+o=2n-k$. If $a=0$, there are only paths of odd length, which are all traversed from $V_1$ to $V_2$ or all in the other direction.
+
+(b) Colour the edges of $\mathcal C$ alternately, that is, choose a uniform Hamiltonian pair $(M,M')$. If $S\subset\mathcal C$, there is a partition $S=E_1\sqcup E_2$ with $E_1\subset M$ and $E_2\subset M'$, and there are at most $2^{|S|}$ partitions. We have $\PP(E_1\subset M)\le\frac1{(n)_{|E_1|}}$. Given $M$, the matching $M'$ corresponds to a uniform cyclic permutation of $n$ objects, and $\PP(E_2\subset M'\,|\,M)\le\frac1{(n-1)_i}$ with $i=\min(|E_2|,n-1)$. Finally $(n)_i\ge(n/\e)^i$.
+\end{proof}
+
+\begin{lemma}\label{lem:exchange}
+\begin{enumerate}
+\item[(a)] Let $D\ge\frac{3n}4$ and $G\in\regs_D$, and let $S$ be a bounded set of edges. A uniformly random Hamilton cycle of $G$ contains $S$ with probability at most $(C/n)^{|S|}$.
+\item[(b)] Let a graph with $m_0$ edges and maximum degree at most $l=o(n)$ be forbidden. A uniformly random Hamilton cycle of $K_{n,n}$ avoids it with probability $\exp\bigl(-\frac{2m_0}n+O(\frac{m_0(l+1)}{n^2})\bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\mathcal C$ be a Hamilton cycle which contains the edge $xy$, $x\in V_1$, $y\in V_2$, oriented from $x$ to $y$. Choose an edge $uv$ of $\mathcal C$, traversed from $u$ to $v$, with $u\in V_2$ and $v\in V_1$; there are $n$ of them. Replace $xy$ and $uv$ by $xu$ and $yv$. This gives again a single cycle $\mathcal C'$. Conversely, given $\mathcal C'$, $u$ is one of the two neighbours of $x$ and $v$ one of the two neighbours of $y$, and exactly two of these four choices give a single cycle after the reverse exchange.
+
+(a) If $\mathcal C$ is a cycle of $G$ which contains $S\cup\{xy\}$, the exchange is possible in $G$ and preserves $S$ for at least $n-2(n-D)-O(1)\ge\frac n3$ choices of $uv$. So each edge of $S$ costs a factor at most $\frac6n$.
+
+(b) Consider the Hamilton cycles which avoid a graph $\mathcal A$ of maximum degree at most $l$, and an edge $xy\notin\mathcal A$. The exchange is possible for $n-O(l+1)$ edges $uv$, so $\PP(xy\in\mathcal C)\le\frac2n(1+O(\frac{l+1}n))$. If the exchanges are made without removing another given edge, one sees in the same way that two given edges are both in $\mathcal C$ with probability $O(n^{-2})$. In the other direction, let $\mathcal C'$ avoid $\mathcal A$ and $xy$, and orient it. Let $u$ and $v$ be the successors of $x$ and $y$, or their predecessors, and replace $xu,yv$ by $xy,uv$. The edge $uv$ is not in $\mathcal C'$, because $xy$ is not, and we obtain a Hamilton cycle, which is allowed unless $uv\in\mathcal A$. This happens with probability $O(\frac{l+1}n)$, since there are at most $nl$ edges $uv\in\mathcal A$, and for each of them $xu$ and $yv$ are both in $\mathcal C'$ with probability $O(n^{-2})$. Each cycle $\mathcal C\ni xy$ arises at most $n$ times. So $2(1-O(\frac{l+1}n))\PP(xy\notin\mathcal C)\le n\,\PP(xy\in\mathcal C)$. Hence every allowed edge is in $\mathcal C$ with probability $\frac2n(1+O(\frac{l+1}n))$. Forbid the $m_0$ edges one after the other.
+\end{proof}
+
+\subsection{Hamiltonian pairs in dense graphs}
+
+\begin{lemma}\label{lem:counts}
+\begin{enumerate}
+\item[(a)] For $0\le i\le n^{1/3}$ and every $G\in\regs_{n-i}$, $\HP(G)=n!\,(n-1)!\,\exp\bigl(-2i+O(\frac{i(i+1)}n)\bigr)$.
+\item[(b)] $\Nreg_jy_j=\Nreg_{j-2}\,y_{n-j+2}$ for $2\le j\le n$.
+\item[(c)] Let $C_k=\sum_{G\in\regs_k}\Col(G)$ be the number of ordered lists of $\frac k2$ disjoint Hamiltonian pairs of $K_{n,n}$. Uniformly for even $k\le4b$,
+\[
+ C_k=\bigl(n!\,(n-1)!\bigr)^{k/2}\exp\Bigl(-\frac{k^2}2+k+O\Bigl(\frac{k^3}n\Bigr)\Bigr),\qquad\Nreg_k\Phat_k=C_k\Bigl(1+O\Bigl(\frac{k^3}n\Bigr)\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is Lemma~\ref{lem:exchange}(b) for $G^c$, which has $ni$ edges. (b) Removing the two matchings is a bijection from the pairs formed by a graph $G\in\regs_j$ and a Hamiltonian pair of $G$ to the pairs formed by a graph $G'\in\regs_{j-2}$ and a Hamiltonian pair of $G'^c$, and $G'^c$ runs over $\regs_{n-j+2}$. (c) When $i$ pairs have been chosen, the next one avoids a $2i$-regular graph, and by (a) there are $n!(n-1)!\exp(-4i+O(\frac{(i+1)^2}n))$ possibilities. Multiply over $i<\frac k2$, with $4\sum_{i<k/2}i=\frac{k^2}2-k$. By (b), $\Nreg_k\Phat_k=\prod_{i<k/2}y_{n-2i}$, to which the same estimate applies.
+\end{proof}

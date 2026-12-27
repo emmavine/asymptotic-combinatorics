@@ -1,0 +1,11 @@
+\section{Remarks}\label{sec:remarks}
+
+\emph{Rates.} Our proof gives no bound for the probabilities of the exceptional events, because no rate is known in Theorem~\ref{thm:entropy}. The probability that $\Fac$ has no circular order is at least the probability that some round is in no Hamiltonian pair. If the degrees behaved like Poisson variables of mean $d_0$, this would have probability about $N\e^{-d_0}$; this is only a heuristic.
+
+\emph{Existence of the circle alone.} For the existence in Theorem~\ref{thm:circle}, without the count, one can also combine Theorem~\ref{thm:graph} with a theorem of Dragani\'c, Montgomery, Munh\'a Correia, Pokrovskiy and Sudakov \cite[Theorem~1.4]{DMMPS}: a graph is Hamiltonian if, for a large constant $C$, every set of fewer than $m/2C$ of its $m$ vertices has at least $C$ times as many neighbours outside, and any two disjoint sets of at least $m/2C$ vertices are joined by an edge. For small $\eps$ these properties follow from the bound for $\norm{A-p_0J}$ and from the bounds for the degrees. We used Theorem~\ref{thm:real} because it gives the number of cycles as well.
+
+\emph{Questions.} (1) How many circular orders can be chosen such that no pair of rounds is consecutive in two of them? Each order uses two edges of $\RG$ at every round, so there are at most $(\frac12+o(1))d_0$. Is this the right number with high probability?
+
+(2) Is $\max_{i\ge2}|\lambda_i|=(2+o(1))\sqrt{d_0}$ with high probability, as for a random graph?
+
+(3) Is there an asymptotic formula for the mean of $h(\Fac)$, with a relative error $o(1)$? Theorem~\ref{thm:count} determines only the logarithm of $h(\Fac)$, up to an error $o(N)$.

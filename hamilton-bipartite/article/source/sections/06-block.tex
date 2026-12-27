@@ -1,0 +1,62 @@
+\section{The small block}\label{sec:block}
+
+\begin{proposition}\label{prop:block}
+Uniformly for even $k$, $4\le k\le2b$, $\ \E_k(f_k-1)^2\le\frac C{k^2}+Cn^{-1/20}$.
+\end{proposition}
+
+By Section~\ref{ss:cells}, $\sum_{G\in\regs_k}\Col(G)^2=\sum w\,\PP(\mathcal E\cap\mathcal S)$, where the sum is over all profiles and $\mathcal S$ is the event that no edge belongs to two cells.
+
+\subsection{Well crossed cells}
+Say that two cells $(i,j)$ and $(i',j')$ are \emph{well crossed} if $i'\notin\{i,\bary\imath\}$ and $j'\notin\{j,\bary\jmath\}$. There are
+\[
+ n_\times=\tfrac12k^2(k-2)^2
+\]
+unordered pairs of well crossed cells.
+
+\begin{lemma}\label{lem:avoidset}
+Let $S$, $T$, $\rho_1$, $\rho_2$ and $\kappa$ be as in Lemma~\ref{lem:edge}, and let $g$ be uniformly random among the bijections which close $\rho_1$ and $\rho_2$, which we suppose to exist. Let $\mathsf K\subset S\times T$ with $|\mathsf K|\le3\kappa$, let every point belong to at most $D$ elements of $\mathsf K$, and let $q$ be the number of $(x,y)\in\mathsf K$ with $x\in\{\rho_1(y),\rho_2(y)\}$. Let $h\ge1$ with $4h+8\le\kappa$ and $\eps=C_1(D(h+1)+q+h)/\kappa$, with a suitable constant $C_1$. If $\eps\le1$, then the probability that $g(x)\ne y$ for all $(x,y)\in\mathsf K$ is $\e^{-|\mathsf K|/\kappa}+O(\eps+\frac{4^h}{h!})$.
+\end{lemma}
+\begin{proof}
+This is the analogue of \cite[Lemma~10.1]{HDc}. Let $\mathsf X$ be the number of $(x,y)\in\mathsf K$ with $g(x)=y$, and $\lambda=|\mathsf K|/\kappa\le3$. Let $s<h$ and condition on $g(x)=y$ for $s$ given elements of $\mathsf K$. Contract them as in the proof of Lemma~\ref{lem:edge}: the rest of $g$ is uniform among the bijections which close two bijections, between sets with $\kappa-s$ elements. The set $\mathsf K_s$ of the remaining possible elements of $\mathsf K$ has $|\mathsf K|-O(Ds)$ elements, and at most $q+2s$ of them are excluded because $x$ is an image of $y$, since a contraction changes each $\rho_i$ at one point. By Lemma~\ref{lem:edge} the sum of the conditional probabilities over $\mathsf K_s$ is $\frac1{\kappa-s-1}\sum(1+\delta_{xy})$. The elements which are not excluded and have $\delta_{xy}\ne0$ have $x$ among the non-fixed points of the current permutation. If there are $\kappa_s^\circ$ of these, there are at most $D\kappa_s^\circ$ such elements, and the sum of their $|\delta_{xy}|$ is $O(D)$, \emph{whatever the number of fixed points}. So the sum of the conditional probabilities is $\lambda+O(\eps)$, for every choice of the $s$ elements. By iteration $\E(\mathsf X)_i=(\lambda+O(\eps))^i$ for $i\le h$. Now $|\ind_{\{\mathsf X=0\}}-\sum_{i<h}(-1)^i(\mathsf X)_i/i!|\le(\mathsf X)_h/h!$, and $\lambda+O(\eps)\le4$ if $C_1$ is chosen suitably.
+\end{proof}
+
+\begin{lemma}\label{lem:Scross}
+Uniformly for the typical profiles with $\sg=1$ and for even $k$, $4\le k\le2b$,
+\[
+ \PP(\mathcal E\cap\mathcal S)\le\exp\Bigl(-\frac{k^2(k-2)^2}{2(k-1)^2}\Bigr)\,\PP(\mathcal E)\,\bigl(1+O(n^{-1/20})\bigr).
+\]
+\end{lemma}
+\begin{proof}
+For a set $\mathcal T$ of cells let $\mathcal D_{\mathcal T}$ be the event that $\mathcal E$ occurs and that no two cells of $\mathcal T$ have a common edge. So $\mathcal D_\varnothing=\mathcal E$, and $\mathcal D_{\mathcal T}=\mathcal E\cap\mathcal S$ if $\mathcal T$ contains all cells. Let $\beta\notin\mathcal T$, and let $n_{\mathcal T}$ be the number of cells of $\mathcal T$ which are well crossed with $\beta$. We show that
+\begin{equation}\label{eq:addcell}
+ \PP(\mathcal D_{\mathcal T\cup\{\beta\}})\le\e^{-n_{\mathcal T}/(k-1)^2}\,\PP(\mathcal D_{\mathcal T})\bigl(1+O(n^{-1/11})\bigr)+O\bigl(\exp(-cn^{1/10})\bigr).
+\end{equation}
+Fix all bijections except $g_\beta$, let $\rho_1,\rho_2\colon T_\beta\to S_\beta$ be the bijections defined by the rest of the pair of rows and of the pair of columns of $\beta$, and suppose that there is no cycle in this rest and that the other pairs of rows and columns are Hamiltonian; otherwise $\mathcal E$ is impossible. Under these conditions $\mathcal E$ means that $g_\beta$ closes $\rho_1$ and $\rho_2$. Let $\mathsf K$ be the set of $(x,y)\in S_\beta\times T_\beta$ such that $xy$ is an edge of a cell of $\mathcal T$ which is well crossed with $\beta$. For $\mathcal D_{\mathcal T\cup\{\beta\}}$ the bijection $g_\beta$ must also avoid $\mathsf K$. Every point belongs to at most $k$ elements of $\mathsf K$.
+
+Let $\gamma$ be a cell of $\mathcal T$ which is well crossed with $\beta$. It is neither in the pair of rows nor in the pair of columns of $\beta$, so that \emph{$\rho_1$ and $\rho_2$ do not depend on $g_\gamma$}. The number $Y_\gamma$ of edges of $g_\gamma$ between $S_\beta$ and $T_\beta$ is hypergeometric with mean $\frac{|S_\gamma\cap S_\beta||T_\gamma\cap T_\beta|}{m_\gamma}=\frac{m_\beta}{(k-1)^2}(1+O(n^{-1/10}))$, and it differs from its mean by more than $n^{4/5}$ with probability at most $2\exp(-cn^{3/5})$. Let $h=\lceil n^{1/10}\rceil$. The number of edges $xy$ of $g_\gamma$ with $x\in\{\rho_1(y),\rho_2(y)\}$, $y\in T_\beta$, is at least $2h$ with probability at most $(\frac6h)^h$, because its factorial moment of order $h$ is at most $\frac{(3m_\gamma)^h}{(m_\gamma)_h}\le6^h$. These events do not depend on $g_\beta$. Suppose that none of them occurs, and that $\mathcal D_{\mathcal T}$ is possible. Then no edge is in two cells of $\mathcal T$. So
+\[
+ |\mathsf K|=\sum_\gamma Y_\gamma=m_\beta\Bigl(\frac{n_{\mathcal T}}{(k-1)^2}+O(n^{-1/11})\Bigr),
+\]
+where $n_{\mathcal T}\le(k-2)^2$, and the number $q$ of Lemma~\ref{lem:avoidset} is at most $2hk^2$. Lemma~\ref{lem:avoidset} with $D=k$ and $\eps=O(k^3n^{-9/10})$ gives \eqref{eq:addcell}.
+
+Add the $k^2$ cells one after the other, starting from $\mathcal D_\varnothing=\mathcal E$. The sum of the $n_{\mathcal T}$ is $n_\times$. The additive errors are negligible, because $\PP(\mathcal E)\ge n^{-2k}$ for $\sg=1$ by Proposition~\ref{prop:E}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:block}}
+Let $\theta=(k-1)^{-2}$, so that $k(k-2)=\theta^{-1}-1$. Then
+\[
+ \frac{k^2(k-2)^2}{2(k-1)^2}=\frac\theta2\Bigl(\frac1\theta-1\Bigr)^2=\frac1{2\theta}-1+\frac\theta2=\frac{k^2}2-k-\frac12+\frac\theta2 ,
+\]
+and since $k(k-1)-\frac{k^2}2=\frac12(\theta^{-1}-1)$, the constant in Proposition~\ref{prop:E} is $(1-\theta)^{(\theta^{-1}-1)/2}=\e^{-1/2}(1+O(\theta))$. So by this proposition and Lemma~\ref{lem:Scross}, for a typical profile
+\[
+ \PP(\mathcal E\cap\mathcal S)\le(1+\sg)\,n^{-k}\,\e^{-\frac{k^2}2+k}\bigl(1+O(k^{-2})+O(n^{-1/20})\bigr).
+\]
+By Lemma~\ref{lem:Ik}(a) and Proposition~\ref{prop:balance}, the sum of $w(1+\sg)$ over the typical profiles is at most $(1+O(n^{-1/10}))\main_k$, and the other profiles contribute at most $\e^{-n^{1/10}}\main_k$ to $\sum w\,\PP(\mathcal E\cap\mathcal S)$, which is negligible compared with $n^{-k}\e^{-k^2}\main_k$. With Lemma~\ref{lem:Ik}(b)
+\[
+ \Nreg_k\sum_G\Col(G)^2\le\bigl(1+O(k^{-2})+O(n^{-1/20})\bigr)n^{-k}\,\e^{k}\,(n!)^{2k}\,\e^{-k(k-1)} .
+\]
+By Lemma~\ref{lem:counts}(c), $(\Nreg_k\Phat_k)^2=(n!)^{2k}n^{-k}\,\e^{-k^2+2k}(1+O(\frac{k^3}n))$. The two main terms are equal, and so
+\[
+ \E_kf_k^2=\frac{\Nreg_k\sum_G\Col(G)^2}{(\Nreg_k\Phat_k)^2}\le1+O(k^{-2})+O(n^{-1/20}).
+\]
+Since $\E_kf_k=\frac{C_k}{\Nreg_k\Phat_k}=1+O(\frac{k^3}n)$, the proposition follows.\qed

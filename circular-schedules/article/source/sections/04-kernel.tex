@@ -1,0 +1,104 @@
+\section{Hamiltonian pairs and circles}\label{sec:kernel}
+
+\subsection{One new round}
+
+\begin{lemma}\label{lem:one}
+Let $\beta\ge1$ with $\beta\log N\le N$. Let $F$ be a graph on $[N]$ of maximum degree at most $\beta$ which contains a perfect matching $M$, and let $B$ be uniformly distributed among the perfect matchings of $K_N$ which are disjoint from $F$. Then
+\[
+ \PP(M\cup B\text{ is a Hamilton cycle})=p_0\Bigl(1+O\Bigl(\frac{\beta\log N}N\Bigr)\Bigr).
+\]
+\end{lemma}
+
+So the edges of $F$ which are not in $M$ have almost no influence.
+
+\begin{proof}
+Let $\pi$ be a uniformly random element of the group of the permutations of $[N]$ which map $M$ to itself. It permutes the edges of $M$ and may exchange the two ends of each of them. For a perfect matching $B_0$ disjoint from $M$ let
+\[
+ a(B_0)=\PP(\pi B_0\cap F=\emptyset).
+\]
+
+\emph{Step 1. If $a(B_0)>0$ and if $x,y$ belong to two different edges of $M$, then}
+\begin{equation}\label{eq:rename}
+ \PP\bigl(\pi(x)\pi(y)\in F\bigm|\pi B_0\cap F=\emptyset\bigr)\le C\frac\beta N .
+\end{equation}
+We call $\pi$ \emph{admissible} if $\pi B_0\cap F=\emptyset$. Fix a direction of every edge of $M$. Let $x'$ be the partner of $x$ in $M$. Given an admissible $\pi$ and an edge $zz'$ of $M$ which contains neither $x$ nor $y$, where $z$ plays the same role as $x$ (both are first ends or both are second ends), let $\pi'$ be the permutation obtained from $\pi$ by exchanging the images of $x$ and $z$, and those of $x'$ and $z'$. We count the edges $zz'$ for which $\pi'$ is admissible. We leave out the at most two edges $zz'$ which are joined to $xx'$ by an edge of $B_0$. For the others only four edges of $B_0$ have a new image.
+\begin{itemize}
+\item The edges of $B_0$ at $x$ and at $x'$: their other ends $w$ keep their images. The new image of the edge at $x$ is $\pi(z)\pi(w)$. It is in $F$ for at most $\beta$ values of $\pi(z)$, so for at most $\beta$ choices of $zz'$. The same holds for $x'$.
+\item The edges of $B_0$ at $z$ and at $z'$: the new image of the edge at $z$ is $\pi(x)\pi(w)$, where $w$ is the partner of $z$ in $B_0$. It is in $F$ for at most $\beta$ values of $w$, and $w$ determines $z$. The same holds for $z'$.
+\end{itemize}
+So $\pi'$ is admissible for at least $n-4-4\beta\ge N/4$ choices of $zz'$. Conversely, let $\pi'$ be admissible. If it comes from an admissible $\pi$ with $\pi(x)\pi(y)\in F$, then $\pi(y)=\pi'(y)$ and $\pi(x)=\pi'(z)$, so $\pi'(z)$ is one of the at most $\beta$ neighbours of $\pi'(y)$ in $F$, and there are at most $\beta$ possible $z$. Counting the pairs $(\pi,\pi')$ in two ways gives \eqref{eq:rename} with $C=4$.
+
+\emph{Step 2. Comparison of cycle types.} Suppose that $B_1$ is obtained from $B_0$ by replacing two edges by two others on the same four vertices, and that $B_0$ and $B_1$ are both disjoint from $M$. If $\pi$ is admissible for $B_0$ and if the images of the two new edges are not in $F$, then it is admissible for $B_1$. The two new edges are not in $M$, so \eqref{eq:rename} gives $a(B_1)\ge(1-C\frac\beta N)a(B_0)$, and we may exchange $B_0$ and $B_1$.
+
+Suppose that $M\cup B_0$ has $k$ components. Choose an edge of $B_0$ in each of two components and replace the two edges by two others which join these components. This merges the two components into one cycle, and the new edges are not in $M$. After $k-1$ such steps we arrive at a matching which forms a Hamilton cycle with $M$. All the matchings with this property are images of each other under the group, so they have the same value $a_H$ of $a$. Hence
+\begin{equation}\label{eq:types}
+ \e^{-C\beta k/N}\le\frac{a(B_0)}{a_H}\le\e^{C\beta k/N}.
+\end{equation}
+Here $a_H>0$, because the complement of $F$ has a perfect matching by Dirac's theorem, and $a>0$ for this matching.
+
+\emph{Step 3. Conclusion.} Let now $B_0$ be uniformly distributed among the perfect matchings which are disjoint from $M$, and independent of $\pi$. Then $\pi B_0$ has the same law as $B_0$, and $B$ has the law of $\pi B_0$ conditioned on $\pi B_0\cap F=\emptyset$. Therefore
+\[
+ \PP(M\cup B\text{ is a Hamilton cycle})=\PP(M\cup B_0\text{ is a Hamilton cycle})\cdot\frac{a_H}{\E\,a(B_0)} .
+\]
+The first factor is $p/\delta=p_0(1+O(\frac1N))$. It remains to average \eqref{eq:types}. For a uniform matching $B_0'$, without any condition, let $k$ be the number of components of $M\cup B_0'$, where a common edge is a component. We reveal $B_0'$ edge by edge. Suppose that the edges of $M$ and those already revealed form $i$ open paths, besides closed components. The partner of a free end is uniformly distributed among the $2i-1$ other free ends, and exactly one choice, the other end of the same path, closes a component. In both cases $i-1$ open paths remain. So for $w>0$
+\[
+ \E\,w^k=\prod_{i=1}^n\Bigl(1+\frac{w-1}{2i-1}\Bigr).
+\]
+For $w=\e^{C\beta/N}$ we have $w-1=O(\beta/N)$, so $\E(w^k-1)=O(\frac{\beta\log N}N)$. This is still true if we condition on $B_0'\cap M=\emptyset$, because $w^k-1\ge0$ and the condition has probability at least $\frac12$. Since $1-w^{-k}\le w^k-1$, we get $\E\,a(B_0)=a_H(1+O(\frac{\beta\log N}N))$ from \eqref{eq:types}.
+\end{proof}
+
+\subsection{The operator of Hamiltonian pairs}\label{ss:operator}
+Let $\Omega$ be the set of perfect matchings of $K_N$ and $\mu$ the uniform probability on $\Omega$. Let $R$ be the operator on $L^2(\mu)$ with
+\[
+ (Rf)(M)=\int R(M,B)f(B)\,\dif\mu(B),\qquad R(M,B)=\frac1p\,\ind[M\cup B\text{ is a Hamilton cycle}].
+\]
+It is symmetric, and $R1=1$ by the definition of $p$. Moreover
+\begin{equation}\label{eq:trace}
+ \tr R^2=\iint R(M,B)^2\,\dif\mu(M)\dif\mu(B)=\frac1p .
+\end{equation}
+
+\begin{lemma}\label{lem:kernel}
+Every eigenvalue $\lambda$ of $R$ on the orthogonal complement of the constant functions satisfies
+\[
+ \lambda^2\le\frac2{p\,n(n-1)},\qquad\text{so}\qquad|\lambda|\le CN^{-3/4}.
+\]
+Consequently, for all sets $\mathcal X,\mathcal Y\subset\Omega$ the number of pairs $(M,B)\in\mathcal X\times\mathcal Y$ such that $M\cup B$ is a Hamilton cycle is
+\[
+ p\,|\mathcal X||\mathcal Y|+O\bigl(p\,N^{-3/4}\,|\Omega|\sqrt{|\mathcal X||\mathcal Y|}\,\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $L\ne\{0\}$ be the space of the eigenfunctions for $\lambda$ which are orthogonal to the constants. We show that
+\begin{equation}\label{eq:mult}
+ \dim L\ge\binom n2 .
+\end{equation}
+Then $\binom n2\lambda^2\le\tr R^2=\frac1p$, and the first statement follows from \eqref{eq:p}.
+
+The permutations of $[N]$ act on $\Omega$, and on functions by $(\pi f)(B)=f(\pi^{-1}B)$. They preserve $\mu$ and commute with $R$, so they map $L$ to itself. The idea is to construct in $L$ a function which changes sign under exactly two of $n$ given disjoint transpositions.
+
+Let $f\in L$, $f\ne0$. It is not constant, and every perfect matching can be mapped to every other one by a product of transpositions. So there is a transposition $(a\,b)$ which does not fix $f$. The function $f_1=f-(a\,b)f$ belongs to $L$, is not $0$, and satisfies $(a\,b)f_1=-f_1$. Let $B$ be a matching with $f_1(B)\ne0$. Then $ab\notin B$, since otherwise $(a\,b)B=B$ and $f_1(B)=-f_1(B)$. Let $x$ and $y$ be the partners of $a$ and $b$ in $B$. The product $(a\,b)(x\,y)$ exchanges the edges $ax$ and $by$ of $B$, so it maps $B$ to itself, and $(x\,y)B=(a\,b)B$. Put $f_2=f_1-(x\,y)f_1$. This function changes sign under $(x\,y)$, and also under $(a\,b)$, which commutes with $(x\,y)$. It is not $0$, because
+\[
+ f_2(B)=f_1(B)-f_1\bigl((a\,b)B\bigr)=2f_1(B).
+\]
+Finally let $\tau_3,\dots,\tau_n$ be the transpositions of the two ends of each of the $n-2$ other edges of $B$. They fix $B$. We replace $f_2$ successively by $f_2+\tau_if_2$ for $i=3,\dots,n$. The value at $B$ is doubled each time. We arrive at a function $f_3\in L$, $f_3\ne0$, which changes sign under $\tau_1=(a\,b)$ and $\tau_2=(x\,y)$ and is fixed by $\tau_3,\dots,\tau_n$.
+
+The transpositions $\tau_1,\dots,\tau_n$ are disjoint, and any permutation of them can be obtained by conjugation with a permutation of $[N]$. So for every pair $\{i,k\}\subset\{1,\dots,n\}$ there is a function $f_{ik}\ne0$ in $L$ which changes sign under $\tau_i$ and $\tau_k$ and is fixed by the $n-2$ others. Two of these functions belong to different eigenvalues of some $\tau_i$, which is a symmetric operator, so they are orthogonal. This proves \eqref{eq:mult}.
+
+For the last statement let $f$ and $g$ be the indicators of $\mathcal X$ and $\mathcal Y$. The number of pairs is $p|\Omega|^2\langle f,Rg\rangle$. We subtract the means of $f$ and $g$; the constants contribute $p|\mathcal X||\mathcal Y|$, and the rest is at most $p|\Omega|^2\cdot CN^{-3/4}\norm f\norm g$ with $\norm f^2=|\mathcal X|/|\Omega|$ and $\norm g^2=|\mathcal Y|/|\Omega|$.
+\end{proof}
+
+For $N\in\{8,10\}$ the second largest eigenvalue of $R$ in modulus is $-1/(N-2)$, with multiplicity $N(N-3)/2$; see Section~\ref{sec:numerics}. So the bound $N^{-3/4}$ is probably not optimal, but the order of the multiplicity in \eqref{eq:mult} is right in these cases.
+
+\subsection{Circles of Hamiltonian pairs}
+Recall that $\U_k$ is the uniform law on the $k$-tuples of disjoint perfect matchings.
+
+\begin{proposition}\label{prop:circle}
+Let $k\ge3$ be fixed, and let $(B_1,\dots,B_k)$ have the law $\U_k$. The probability that $B_i\cup B_{i+1}$ is a Hamilton cycle for $i=1,\dots,k$, with $B_{k+1}=B_1$, is $(1+o(1))p_0^k$.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:uniform}(b) with $\ell=k$, we may choose $B_1,\dots,B_k$ one after the other, each one uniformly among the perfect matchings which are disjoint from the previous ones: this changes probabilities only by a factor $1+o(1)$. By Lemma~\ref{lem:one}, for $i\le k-3$ the matching $B_{i+1}$ forms a Hamilton cycle with $B_i$ with probability $(1+o(1))p_0$, given $B_1,\dots,B_i$. So $B_1,\dots,B_{k-2}$ form a path of Hamiltonian pairs with probability $(1+o(1))p_0^{k-3}$.
+
+Suppose that this is the case, and let $F=B_1\cup\dots\cup B_{k-2}$. Among the perfect matchings which are disjoint from $F$, let $\mathcal X$ be the set of those which form a Hamilton cycle with $B_{k-2}$, and $\mathcal Y$ the set of those which form a Hamilton cycle with $B_1$. (For $k=3$ the two sets are equal.) We have to choose $B_{k-1}\in\mathcal X$ and $B_k\in\mathcal Y$ which form a Hamilton cycle; they are then disjoint. Let $z=Z(K_N\setminus F)$. By Lemma~\ref{lem:one} both sets have $(1+o(1))p_0z$ elements, and $z\ge c'|\Omega|$ by Lemma~\ref{lem:ratio}. So in Lemma~\ref{lem:kernel} the main term $p|\mathcal X||\mathcal Y|$ is of order $pN^{-1}|\Omega|^2$ and the error term is $O(pN^{-3/4-1/2}|\Omega|^2)$, which is smaller by a factor $N^{1/4}$. The number of good choices of $(B_{k-1},B_k)$ is therefore $(1+o(1))\,p\,p_0^2z^2$. By Lemma~\ref{lem:ratio} the number of all choices is $z\cdot(1+o(1))\e^{-1/2}z$. The quotient is $(1+o(1))\,p\,\e^{1/2}p_0^2=(1+o(1))p_0^3$, and the product with the first factor is $(1+o(1))p_0^k$.
+\end{proof}

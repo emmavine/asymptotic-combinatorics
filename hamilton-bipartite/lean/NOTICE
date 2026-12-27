@@ -1,0 +1,22 @@
+Origin of the code
+==================
+
+HamBip/, Challenge.lean, Solution.lean
+
+were written for this work.
+
+The other folders are unmodified copies of files of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0). Only the files needed here were taken:
+
+- from hamilton-decompositions/lean: 34 files
+- from intercalates/lean: 5 files
+- from latin-trilinear-norm/lean: 59 files
+- from one-factorizations/lean: 91 files
+- from two-factorizations/lean: 20 files
+
+The headers of these files and the NOTICE files of these folders record their own origins and credits.
+
+No file of this folder is taken or adapted from the code of a third party. Mathlib is used as a dependency.

@@ -1,0 +1,110 @@
+\section{Comparison with the product of the means}\label{sec:entropy}
+
+\subsection{The construction}
+Let $\DD_n$ be the number of the lists
+\[
+ \bigl(M_0;(M_1,M_2),(M_3,M_4),\dots,(M_{n'-1},M_{n'})\bigr)
+\]
+of disjoint perfect matchings of $K_{n,n}$ whose pairs are all Hamiltonian; if $n$ is even, there is no $M_0$. For $n$ odd it is important to put the single matching at the beginning: then all the graphs which appear below have even degrees, and the last block consists of pairs only. The number of these lists does not depend on the position of the single matching, and
+\begin{equation}\label{eq:Dn}
+ \DD_n=\pro_n\,\Lat_n=2^{n'/2}\,\bigl(\tfrac{n'}2\bigr)!\;\HD_n ,
+\end{equation}
+as in \eqref{eq:HDp}. The aim of this section is the following statement.
+
+\begin{proposition}\label{prop:product}
+$\displaystyle\DD_n\sim P,\qquad P:=z_n^{\parity}\,\Phat_{n'}=z_n^{\parity}\prod_{\substack{2\le j\le n'\\j\text{ even}}}y_j .$
+\end{proposition}
+
+Let $\Qlaw$ be the law of the following construction: if $n$ is odd choose $M_0$ uniformly at random; then remove successively uniformly random Hamiltonian pairs from the graph which remains, as long as there are any. For even $j$ let $\Gamma_j\in\regs_j$ be the graph which remains when its degree is $j$. Let $\delta_j=\frac12\E_j|\HP/y_j-1|$. This is the total variation distance between $\mu_j$ and the law with density $\HP/y_j$ with respect to $\mu_j$. By Proposition~\ref{prop:conc}, $\sum_{j\ge b}\delta_j\le Cb^{-1/2}$.
+
+\begin{lemma}\label{lem:typical}
+Under $\Qlaw$, with probability $1-o(1)$ the construction reaches $\Gamma_b$, and in probability $\sum_j|\HP(\Gamma_j)/y_j-1|\to0$, where the sum is over the even $j$ with $b<j\le n'$, and $f_b(\Gamma_b)\to1$.
+\end{lemma}
+\begin{proof}
+In the first $\frac b2$ steps all graphs satisfy Lemma~\ref{lem:counts}(a), so these steps are possible and contribute $O(\frac{b^3}n)$ to the sum. We show that the law of $\Gamma_{n'-b}$ is within $o(1)$ of $\mu_{n'-b}$, in total variation. Let $G^{(1)}$ be the union of the first $\frac b2$ pairs. By Lemma~\ref{lem:counts}(a) every possible value of the list $(M_0;(M_1,M_2),\dots,(M_{b-1},M_b))$ has the same probability up to a factor $1+O(\frac{b^3}n)$, so we may suppose that this list is uniformly distributed. If $n$ is even, $G^{(1)}=\Gamma_{n-b}^c$ has the density $f_b/\E_bf_b$ with respect to $\mu_b$, and the claim follows from Proposition~\ref{prop:block}. If $n$ is odd, $\Gamma_{n'-b}^c=M_0\cup G^{(1)}\in\regs_{b+1}$ has a density proportional to
+\[
+ f^+(G)=\frac1{z_{b+1}}\sum_{M\subset G}f_b(G\setminus M),
+\]
+the sum over the perfect matchings of $G$. By the bijection which gives Lemma~\ref{lem:near}(b),
+\[
+ \E_{b+1}|f^+-1|\le\E_{b+1}\Bigl|\frac{\PM}{z_{b+1}}-1\Bigr|+\E_b\Bigl[|f_b(G')-1|\,\frac{\PM(G'^c)}{z_{n-b}}\Bigr],
+\]
+which tends to zero by Lemma~\ref{lem:concZ}, Lemma~\ref{lem:near}(a) and Proposition~\ref{prop:block}.
+
+Now we couple the graphs $\Gamma_j$ with graphs $H_j$ of law $\mu_j$, for even $j$ from $n'-b$ down to $b$; this is the thinning argument of \cite[Appendix~B]{Mira}. Start with an optimal coupling of $\Gamma_{n'-b}$ and $H_{n'-b}$. Given $H_{j+2}$, couple it optimally with a graph $H^*$ which has the density $\HP/y_{j+2}$ with respect to $\mu_{j+2}$; they differ with probability $\delta_{j+2}$. Remove from $H^*$ a uniformly random Hamiltonian pair. By the bijection of Lemma~\ref{lem:counts}(b) the law of the result is $\mu_j$ biased by $\HP$ of the complement, which has the degree $n-j$. Its distance from $\mu_j$ is $\delta_{n-j}$; couple it optimally with $H_j$. In the construction remove the same pair if $\Gamma_{j+2}=H^*$, and an independent one otherwise. All indices $j+2$ and $n-j$ are at least $b$. So with probability $1-o(1)$ we have $\Gamma_j=H_j$ for all $j$. Since $\E\sum_j|\HP(H_j)/y_j-1|=\sum_j2\delta_j=o(1)$, and by Proposition~\ref{prop:block} for $H_b$, the lemma follows.
+\end{proof}
+
+\subsection{Lower bound}
+A list of pairs which leads to a graph $\Gamma_b$ has the probability $\PM(K_{n,n})^{-\parity}\prod_{j>b}\HP(\Gamma_j)^{-1}$ under $\Qlaw$, and it can be completed in $\Col(\Gamma_b)=\Phat_bf_b(\Gamma_b)$ ways. Therefore
+\begin{equation}\label{eq:lower}
+ \frac{\DD_n}P=\E_\Qlaw\Bigl[f_b(\Gamma_b)\prod_{\substack{b<j\le n'\\j\text{ even}}}\frac{\HP(\Gamma_j)}{y_j}\Bigr]\ge1-o(1),
+\end{equation}
+because the variable is nonnegative (it is $0$ if the construction does not reach $\Gamma_b$) and tends to $1$ in probability by Lemma~\ref{lem:typical}. In particular $\DD_n>0$.
+
+\subsection{Two early blocks}
+\begin{lemma}\label{lem:two}
+Let $G^{(1)}$ and $G^{(2)}$ be the unions of the first $\frac b2$ pairs and of the next $\frac b2$ pairs. Then $\E_\Qlaw f_b(G^{(1)})f_b(G^{(2)})\le1+o(1)$.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:counts} and~\ref{lem:near}(a), up to a factor $1+O(\frac{b^3}n)$ the two lists of $\frac b2$ pairs have the uniform law on the pairs of lists with disjoint unions; for $n$ odd, the number of possible $M_0$ is constant up to such a factor. There are $C_{2b}$ of these pairs of lists. We may relabel the vertices of the second list by independent uniform permutations of $V_1$ and $V_2$, since $f_b$ is invariant. By Lemma~\ref{lem:pack} the expectation is at most
+\[
+ \Bigl(1+O\Bigl(\frac{b^3}n\Bigr)\Bigr)\e^{-b^2+O(b^4/n)}\,\frac{C_b^2}{C_{2b}}\Bigl(\frac{\E_bf_b^2}{\E_bf_b}\Bigr)^2,
+\]
+because the union of a uniformly random list has the density $f_b/\E_bf_b$. By Lemma~\ref{lem:counts}(c), $C_b^2/C_{2b}=\exp(b^2+O(\frac{b^3}n))$, and the last factor is $1+o(1)$ by Proposition~\ref{prop:block}.
+\end{proof}
+
+\subsection{Comparison of logarithms}
+We call the pairs of a list \emph{colours}, and we say that the edges of $M_{2i-1}\cup M_{2i}$ have the colour $i$; there are $\frac{n'}2$ colours, and each of them is a graph of degree two. Let $\Fac$ be one of the $\DD_n$ lists. For even $j$ let $\Fac_j\in\regs_j$ be the union of $\frac j2$ colours chosen uniformly at random; $M_0$ is never used. For a \emph{cyclic word} $w=w_1\cdots w_l$ of even length $l\ge4$, assign distinct colours to its distinct letters, and count the sequences of distinct vertices $v_1,\dots,v_l$, $v_1\in V_1$, such that $v_iv_{i+1}$ (indices modulo $l$) has the colour of $w_i$. Let $X_w(\Fac)$ be the mean of this number over all assignments. Consecutive letters may be equal here. If $w$ has only one letter then $X_w=0$ for $n>l$, because a Hamilton cycle contains no shorter cycle.
+
+\begin{lemma}\label{lem:logs}
+There are a finite set $\mathcal W$ of cyclic words in which every letter occurs at least twice, and a constant $C$, such that uniformly in $\Fac$
+\[
+ \sum_{\substack{b<j\le n'\\j\text{ even}}}\bigl(\E\log\HP(\Fac_j)-\log y_j\bigr)\le\frac Cb\Bigl(1+\sum_{w\in\mathcal W}X_w(\Fac)\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+This corresponds to \cite[Proposition~18.1]{Int}, which transposes \cite[Section~2.2 and Lemma~2.1]{Mira}. Here the colours have degree two, and if $n$ is odd some edges have no colour, so the computation has to be done again.
+
+\emph{The norm.} We need Lemma~\ref{lem:norm}(b) for $\Fac_j$ in place of $G$, uniformly in $\Fac$. Let $A_i=M_{2i-1}+M_{2i}$ and choose each colour independently with probability $p=\frac jn$, with indicators $\xi_i$. Then $\sum_i\xi_iA_i-p\J=\sum_i(\xi_i-p)A_i-pM_0$, and $\norm{pM_0}\le1$. In the expansion of $\E\tr\bigl((\sum_i(\xi_i-p)A_i)(\sum_i(\xi_i-p)A_i)^{\T}\bigr)^q$ only the words of $2q$ colours contribute in which every colour occurs at least twice. If $s\le q$ colours are distinct, there are at most $C_qn^s$ words, and each of them contributes at most $n4^qp^s$. So the expectation is at most $C_qnj^q$. The number of chosen colours is a binomial variable with the parameters $\frac{n'}2$ and $p$, and $\frac j2$ is its mode, since $(\frac{n'}2+1)p$ is $\frac j2+p$ or $\frac j2+\frac p2$. So conditioning on exactly $\frac j2$ colours costs a factor at most $n$. Markov's inequality with $q$ large gives the claim.
+
+\emph{Passing to polynomials.} By Jensen's inequality, Lemmas~\ref{lem:zero}, \ref{lem:shape} and~\ref{lem:norm}(b), $\log y_j\ge\log(n!(n-1)!p^{2n})+\E_j\Lambda_G-O(n^{-4})$. We have $2\le\HP(\Fac_j)\le n!(n-1)!$, since $\Fac_j$ contains a Hamiltonian pair. So when the norm of $B_{\Fac_j}$ is larger than $j^{-1/3}$ the logarithms are $O(n\log n)$, and otherwise $\log\HP(\Fac_j)=\log(n!(n-1)!p^{2n})+\Lambda_{\Fac_j}+O(n^{-4})$. Hence
+\[
+ \E\log\HP(\Fac_j)-\log y_j\le\sum_{i\in\mathcal I}c_i\bigl(\E\inj(F_i,\Fac_j)-\E_j\inj(F_i,G)\bigr)+O(n^{-4}).
+\]
+
+\emph{Terms of the second order.} Let $F$ be one of the $F_i$, with $v$ vertices, $e$ edges, $\chi$ components and $\varkappa$ pairs of adjacent edges, and let $(n)_F$ be the number of its embeddings $\varphi$ into $K_{n,n}$. By Lemma~\ref{lem:shape}, $c_i(n)_Fp^e=O(1)$. Let $\theta_s=(\frac j2)_s/(\frac{n'}2)_s$. If the edges of $\varphi F$ have colours, and $s$ different ones, then $\varphi F\subset\Fac_j$ with probability $\theta_s$. Choose $\varphi$ uniformly at random; if $n$ is odd, count $M_0$ as one more colour here. The image of a pair of edges of $F$ is uniformly distributed among the pairs of the same type, adjacent or disjoint. So two adjacent edges have images of the same colour with probability $\frac1{n-1}$ if $n$ is even and $\frac1n$ if $n$ is odd, and two disjoint edges with probability $\frac{2n-3}{(n-1)^2}$ and $\frac2n$, respectively. Hence the expected number of pairs of edges with the same colour is $\frac1n(2\binom e2-\varkappa)+O(n^{-2})$.
+
+Let $n$ be even. Then
+\[
+ \theta_s=p^s\Bigl\{1-2\tbinom s2\Bigl(\frac1j-\frac1n\Bigr)+O(j^{-2})\Bigr\},\qquad\theta_{e-1}-\theta_e=p^e\,n\Bigl(\frac1j-\frac1n\Bigr)\Bigl(1+O\Bigl(\frac1j\Bigr)\Bigr).
+\]
+Apart from the embeddings for which the number $s$ of colours is at most $e-2$, $\E\inj(F,\Fac_j)/((n)_Fp^e)$ is therefore
+\[
+ 1-2\tbinom e2\Bigl(\frac1j-\frac1n\Bigr)+\Bigl(2\tbinom e2-\varkappa\Bigr)\Bigl(\frac1j-\frac1n\Bigr)+O(j^{-2})=1-\varkappa\Bigl(\frac1j-\frac1n\Bigr)+O(j^{-2}),
+\]
+which is the value for $\mu_j$ given by Lemma~\ref{lem:incl}, up to $O(j^{-2})$. If $n$ is odd, $\theta_1=\frac j{n-1}=p(1+\frac1{n-1})$, and $\theta_e$ has an additional factor $1+\frac en+O(n^{-2})$, whereas no edge of $\varphi F$ is in $M_0$ with probability $1-\frac en+O(n^{-2})$. The two effects cancel up to $O(j^{-2})$. Here we use that $\varphi F$ contains two edges of $M_0$, or an edge of $M_0$ and two other edges of the same colour, only with probability $O(n^{-2})$. For two edges of $M_0$ this is clear. In the second case let $f$, $f'$, $f''$ be the corresponding edges of $F$. There is a vertex $x$ which is an end of exactly one of the edges $f'$ and $f''$, and which is not an end of $f$. The image of one end of $f$ determines the image of the other one, and then the images of all other vertices leave at most two possibilities for the image of $x$. The sum of the errors $O(j^{-2})$ over $j>b$ is $O(\frac1b)$.
+
+\emph{Repeated colours.} It remains to consider the embeddings whose edges have $s\le e-2$ colours, with a given partition of the edges of $F$ into colour classes. Choose a cycle of $F$, and let $w$ be the word of its colours. Given the colours, the image of one vertex determines the image of its component up to at most $2^e$ possibilities, since a colour has degree two. So the number of these embeddings is at most $C(\frac{n'}2)_s\,n^{\chi-1}X_w(\Fac)$. Multiplied by $c_i\theta_s$ this is at most $Cn^{1-\chi}j^{-e}(\frac j2)_sn^{\chi-1}X_w\le Cj^{-2}X_w(\Fac)$; the terms which were subtracted in the main part are smaller. The sum over $j>b$ is at most $\frac CbX_w(\Fac)$. If a letter occurs only once in $w$, then the first vertex and the other colours determine the ends of the edge with this letter up to $2^l$ possibilities, hence its colour, and $X_w(\Fac)\le\frac{2^ln}{n'/2-l}=O(1)$. The remaining words are those of $\mathcal W$.
+\end{proof}
+
+\subsection{Upper bound}
+Let $\U$ be the uniform law on the $\DD_n$ lists, and let $\Ent$ be the relative entropy, with respect to $\Qlaw$, of the law under $\U$ of the part of the list which precedes $\Gamma_b$. Under $\U$ this part has the probability $\Col(\Gamma_b)/\DD_n$, so
+\begin{equation}\label{eq:kl}
+ \Ent+\log\frac{\DD_n}P=\E_\U\log f_b(\Gamma_b)+\sum_{\substack{b<j\le n'\\j\text{ even}}}\E_\U\log\frac{\HP(\Gamma_j)}{y_j}.
+\end{equation}
+For every function $g>0$ of this part of the list, $\E_\U\log g\le\Ent+\log\E_\Qlaw g$. (This is also true if $\Qlaw$ gives a positive probability to lists which cannot be continued.) Under $\U$ the pairs are exchangeable. We use this three times.
+
+(1) $\Gamma_b$ has under $\U$ the law of $G^{(1)}$ and of $G^{(2)}$. So by Lemma~\ref{lem:two}
+\[
+ 2\,\E_\U\log f_b(\Gamma_b)=\E_\U\log\bigl(f_b(G^{(1)})f_b(G^{(2)})\bigr)\le\Ent+o(1).
+\]
+
+(2) $\Gamma_j$ has under $\U$ the law of $\Fac_j$, where $\Fac$ is itself random with the law $\U$. So Lemma~\ref{lem:logs} bounds the sum in \eqref{eq:kl} by $\frac Cb(1+\sum_{w\in\mathcal W}\E_\U X_w)$.
+
+(3) For $w\in\mathcal W$ we have $\E_\U X_w\le\Ent+C_w$. Indeed $\E_\U X_w=\E_\U\mathsf Y$, where $\mathsf Y$ is the number of cycles with the word $w$ when the letters are the first colours. By the variational inequality with $g=\e^{\mathsf Y}$ it suffices that $\E_\Qlaw\e^{\mathsf Y}=O(1)$. Under $\Qlaw$ the first colours have a bounded density with respect to independent, uniformly random Hamiltonian pairs, by Lemmas~\ref{lem:counts}(a) and~\ref{lem:near}(a), so we may suppose that they are independent. Each counted cycle meets at most $C$ counted cycles. So if $\mathsf Y\ge Cs$, there are $s$ counted cycles without common vertices. There are at most $\frac{n^{ls}}{s!}$ possible sets of $s$ disjoint cycles, and by Lemma~\ref{lem:forest}(b) each of them occurs with probability at most $(\frac Cn)^{ls}$. Hence $\PP(\mathsf Y\ge Cs)\le\frac{C^s}{s!}$, and $\E\e^{\mathsf Y}=O(1)$.
+
+Altogether
+\[
+ \Ent+\log\frac{\DD_n}P\le\frac{\Ent}2+O\Bigl(\frac{\Ent+1}b\Bigr)+o(1).
+\]
+By \eqref{eq:lower} the logarithm is at least $-o(1)$. So $\Ent=o(1)$, and then $\log\frac{\DD_n}P\le o(1)$. This proves Proposition~\ref{prop:product}.\qed

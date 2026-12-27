@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["CircularSchedules.theoremDegrees",
+    "CircularSchedules.theoremSpectrum",
+    "CircularSchedules.theoremCircle",
+    "CircularSchedules.theoremGrouping",
+    "CircularSchedules.theoremCount",
+    "CircularSchedules.ArticleForm.union_is_cycle",
+    "CircularSchedules.ArticleForm.compat_adj",
+    "CircularSchedules.ArticleForm.prob_unordered",
+    "CircularSchedules.ArticleForm.compat_renumber",
+    "CircularSchedules.ArticleForm.decomposition",
+    "CircularSchedules.ArticleForm.theoremA_degrees",
+    "CircularSchedules.ArticleForm.theoremA_spectrum",
+    "CircularSchedules.ArticleForm.theoremB",
+    "CircularSchedules.ArticleForm.theoremC"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

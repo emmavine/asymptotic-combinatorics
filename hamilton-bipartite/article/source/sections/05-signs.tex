@@ -1,0 +1,154 @@
+\section{Two decompositions of one graph: rows, columns and signs}\label{sec:signs}
+
+\subsection{Cells}\label{ss:cells}
+Let $k$ be even, $4\le k\le2b$. The indices $1,\dots,k$ are grouped into the pairs $\{2i-1,2i\}$, and $\bary a$ denotes the partner of $a$. Consider two ordered lists $(M_1,\dots,M_k)$ and $(M'_1,\dots,M'_k)$ of disjoint perfect matchings with the same union $G\in\regs_k$. For $u\in V_1$ let $\varphi_u$ be the permutation of $\{1,\dots,k\}$ which sends the index, in the first list, of an edge at $u$ to its index in the second list; define $\psi_v$ in the same way for $v\in V_2$. Let
+\[
+ S_{ij}=\{u\in V_1:\varphi_u(i)=j\},\qquad T_{ij}=\{v\in V_2:\psi_v(i)=j\}.
+\]
+The edges with the indices $(i,j)$ form a bijection $g_{ij}\colon S_{ij}\to T_{ij}$, so $|S_{ij}|=|T_{ij}|=:m_{ij}$. Conversely, permutations with $|S_{ij}|=|T_{ij}|$ for all $i,j$, which we call a \emph{profile}, and bijections $g_{ij}$ without common edges define such a pair of lists. The pairs $(i,j)$ are called \emph{cells}. We have $M_i=\bigcup_jg_{ij}$, the \emph{row} $i$, and $M_j'=\bigcup_ig_{ij}$, the \emph{column} $j$. Two cells are \emph{crossed} if they are in different rows and different columns; otherwise $S_c\cap S_{c'}=T_c\cap T_{c'}=\varnothing$ for $c\ne c'$.
+
+The \emph{weight} of a profile is $w=\prod_{i,j}m_{ij}!$, the number of families of bijections, and $I_k=\sum w$ is the sum over all profiles. Its \emph{sign} is
+\[
+ \sg=\prod_{u\in V_1}\sgn\varphi_u\prod_{v\in V_2}\sgn\psi_v .
+\]
+A profile is \emph{typical} if with relative errors at most $C_0n^{-1/10}$, where $C_0$ is a constant,
+\[
+ m_{ij}=\frac nk\qquad\text{and}\qquad|S_c\cap S_{c'}|=|T_c\cap T_{c'}|=\frac n{k(k-1)}\quad\text{for all crossed cells }c,c' .
+\]
+
+\begin{lemma}[{\cite[Proposition~12.3, Proposition~11.5 and Section~12.3]{Int}}]\label{lem:Ik}
+There is an explicit number $\main_k$ such that, uniformly for even $k$, $4\le k\le2b$, and for a suitable $C_0$:
+\begin{enumerate}
+\item[(a)] $I_k\le(1+O(n^{-1/10}))\main_k$, and the profiles which are not typical have total weight at most $\e^{-n^{1/10}}\main_k$;
+\item[(b)] $\Nreg_k\,\main_k\,\e^{-k^2/2}\le\bigl(1+O(k^{-2})+O(n^{-1/20})\bigr)(n!)^{2k}\e^{-k(k-1)}$.
+\end{enumerate}
+\end{lemma}
+
+From now on, until the end of Section~\ref{sec:block}, a profile is fixed and $\PP$ refers to independent, uniformly random bijections $g_{ij}$, \emph{which may have common edges}. Let $\mathcal E_{\rm row}$ be the event that all pairs of rows $(M_{2i-1},M_{2i})$ are Hamiltonian, $\mathcal E_{\rm col}$ the event that all pairs of columns $(M'_{2j-1},M'_{2j})$ are Hamiltonian, and $\mathcal E=\mathcal E_{\rm row}\cap\mathcal E_{\rm col}$.
+
+\begin{proposition}\label{prop:E}
+Uniformly for the typical profiles and for even $k$, $4\le k\le2b$,
+\[
+ \PP(\mathcal E)=(1+\sg)\,n^{-k}\Bigl(1-\frac1{(k-1)^2}\Bigr)^{k(k-1)-k^2/2}\bigl(1+O(n^{-1/20})\bigr).
+\]
+If $\sg=-1$, then $\PP(\mathcal E)=0$ for every profile.
+\end{proposition}
+
+\begin{proposition}\label{prop:balance}
+For $n$ large and even $k$, $4\le k\le2b$, $\ 0<\sum w\,\sg\le\e^{-cn}I_k$, where the sum is over all profiles.
+\end{proposition}
+
+So, up to a negligible error, one half of the weight is carried by the profiles for which $\mathcal E$ is impossible, and for the other half its probability is twice the value which one obtains without taking the signs into account. The proof of Proposition~\ref{prop:E} occupies Sections~\ref{ss:onepair} to~\ref{ss:coincidences}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:balance}]
+Let $\mathbf Z$ be a $k\times k$ matrix of independent standard complex Gaussian variables. Then $\E\prod\mathbf Z_{ij}^{m_{ij}}\overline{\mathbf Z_{ij}}^{\,m'_{ij}}$ is $\prod m_{ij}!$ if $m=m'$ and $0$ otherwise. Expanding $n$ determinants and $n$ conjugate determinants, one factor for each vertex, we get $\sum w\,\sg=\E|\det\mathbf Z|^{2n}>0$. By Hadamard's inequality $|\det\mathbf Z|^2\le\prod_i\sum_j|\mathbf Z_{ij}|^2$, and $\sum_j|\mathbf Z_{ij}|^2$ has the Gamma law with the shape $k$. Therefore
+\[
+ \sum w\,\sg\le\Bigl(\frac{(n+k-1)!}{(k-1)!}\Bigr)^k\le(n!)^k\,(n+k)^{k^2}.
+\]
+On the other hand, for a matrix $m=(m_{ij})$ let $\nu(m)$ be the number of families $(\varphi_u)_{u\in V_1}$ with $|S_{ij}|=m_{ij}$ for all $i,j$. Then $\sum_m\nu(m)=(k!)^n$ and $I_k=\sum_m\nu(m)^2\prod m_{ij}!$. By the Cauchy--Schwarz inequality
+\[
+ (k!)^{2n}\le I_k\sum_m\prod_{i,j}\frac1{m_{ij}!}\le I_k\,\Bigl(\frac{k^n}{n!}\Bigr)^k,
+\]
+where we have summed over all matrices of nonnegative integers with row sums $n$. So
+\[
+ \frac{\sum w\,\sg}{I_k}\le(n+k)^{k^2}\Bigl(\frac{k^k}{(k!)^2}\Bigr)^n\le(n+k)^{k^2}\,2^{-n}.
+\]
+Indeed $2k^k\le(k!)^2$ for $k=4$, and $(k!)^2/k^k$ increases with $k$, because the quotient of the values for $k+1$ and $k$ is $(k+1)(\frac k{k+1})^k\ge\frac{k+1}\e>1$. As $k\le2n^{1/200}$, the proposition follows.
+\end{proof}
+
+\subsection{One pair of rows}\label{ss:onepair}
+
+\begin{lemma}\label{lem:best}
+For a typical profile, each pair of rows and each pair of columns is Hamiltonian with probability $\frac1n\bigl(1-\frac1{(k-1)^2}\bigr)^{k-1}\bigl(1+O(kn^{-1/10})\bigr)$.
+\end{lemma}
+\begin{proof}
+By symmetry consider the rows $a,\bary a$. Let $D$ be the directed multigraph whose vertices are the $2k$ cells of these rows, with an arc from $(\bary a,\varphi_u(\bary a))$ to $(a,\varphi_u(a))$ for each $u\in V_1$, and an arc from $(a,\psi_v(a))$ to $(\bary a,\psi_v(\bary a))$ for each $v\in V_2$. If we traverse the edges of $M_a$ from $V_1$ to $V_2$ and those of $M_{\bary a}$ from $V_2$ to $V_1$, then the bijection of a cell $c$ joins the $m_c$ arcs which enter $c$ to the $m_c$ arcs which leave $c$. So the rows form a Hamiltonian pair if and only if the arcs form a single circuit. By the BEST theorem there are $\Delta(D)\prod_c(m_c-1)!$ circuits, where $\Delta(D)$ is the common principal cofactor of the Laplacian of $D$. Hence the probability is \emph{exactly} $\Delta(D)/\prod_cm_c$.
+
+For a typical profile the number of arcs from $(a,j)$ to $(\bary a,j')$ and from $(\bary a,j')$ to $(a,j)$ is $\frac n{k(k-1)}(1+O(n^{-1/10}))$ if $j\ne j'$, and $0$ if $j=j'$. By the matrix-tree theorem $\Delta(D)$ is a sum of positive terms, which are products of $2k-1$ of these numbers. So up to a factor $1+O(kn^{-1/10})$ the probability is $\frac kn$ times the principal cofactor of $I-\mathsf P$, where $\mathsf P$ is the transition matrix of the random walk which goes from a cell $(a,j)$ to a uniformly random cell $(\bary a,j')$, $j'\ne j$, and conversely. The matrix $\frac{\J-I}{k-1}$ of order $k$ has the eigenvalues $1$ and, $k-1$ times, $-\frac1{k-1}$. So $\mathsf P$ has the eigenvalues $\pm1$ and, $k-1$ times each, $\pm\frac1{k-1}$, and the cofactor is
+\[
+ \frac1{2k}\prod_{\lambda\ne1}(1-\lambda)=\frac1{2k}\cdot2\Bigl(1-\frac1{(k-1)^2}\Bigr)^{k-1}.\qedhere
+\]
+\end{proof}
+
+Different pairs of rows use different cells. So $\PP(\mathcal E_{\rm row})$ and $\PP(\mathcal E_{\rm col})$ are products of $\frac k2$ probabilities of this kind.
+
+\subsection{A relation between signs}
+
+\begin{lemma}\label{lem:signrel}
+Identify $V_1$ and $V_2$ with $\{1,\dots,n\}$. Then $\prod_i\sgn M_i\cdot\prod_j\sgn M'_j=\sg$ for all bijections $g_{ij}$.
+\end{lemma}
+\begin{proof}
+Consider the permutations
+\[
+ \widehat M(u,i)=(M_i(u),i),\quad\widehat M'(u,j)=(M'_j(u),j),\quad\widehat\varphi(u,i)=(u,\varphi_u(i)),\quad\widehat\psi(v,i)=(v,\psi_v(i))
+\]
+of $\{1,\dots,n\}\times\{1,\dots,k\}$. We have $\widehat M'\widehat\varphi=\widehat\psi\widehat M$: if $uv$ is the edge of $M_i$ at $u$, and if it belongs to $M'_j$, then both sides send $(u,i)$ to $(v,j)$. Take the signs.
+\end{proof}
+
+If $\mathcal E$ occurs, then $\sgn M_{2i-1}\sgn M_{2i}=(-1)^{n-1}$ for every pair of rows, and the same is true for the $\frac k2$ pairs of columns. So the product of all signs is $1$. Hence $\PP(\mathcal E)=0$ if $\sg=-1$.
+
+\subsection{Decoupling rows and columns}
+For a cell $\beta=(a,d)$ let $\beta^\ast=(\bary a,\bary d)$. Let $\tau=(g_c)$ and $\tau'=(g'_c)$ be two independent copies of the random bijections. For a set $U$ of cells let $\mathcal Z_U$ be the event that all pairs of rows of $\tau$ are Hamiltonian, and all pairs of columns of $\tau_U$, where $\tau_U$ agrees with $\tau$ on $U$ and with $\tau'$ on the other cells. So $\PP(\mathcal Z_\varnothing)=\PP(\mathcal E_{\rm row})\PP(\mathcal E_{\rm col})$, and if $U$ contains all cells, $\PP(\mathcal Z_U)=\PP(\mathcal E)$. We add the cells one after the other.
+
+Let $\beta=(a,d)\notin U$ and $\kappa=m_\beta$. Fix all bijections except those of $\beta$ in $\tau$ and in $\tau'$. Starting from a point $y\in T_\beta$ follow the edges of the rows $a,\bary a$ of $\tau$, beginning with $M_{\bary a}$, until a point of $S_\beta$ is reached. This defines a bijection $\rho_1\colon T_\beta\to S_\beta$. Define $\rho_2$ in the same way with the columns $d,\bary d$ of $\tau_U$, beginning with $M'_{\bary d}$. In $\mathcal Z_U$ the bijection of $\beta$ in $\tau$ has to close $\rho_1$, and the one in $\tau'$ has to close $\rho_2$; in $\mathcal Z_{U\cup\{\beta\}}$ the bijection of $\beta$ in $\tau$ has to close both. Let $\pi=\rho_2\rho_1^{-1}$. Given all the other bijections, the two events have the probabilities $\kappa^{-2}$ and $\kappa^{-2}\Rt_\kappa(\pi)$ if the other pairs of rows of $\tau$ and of columns of $\tau_U$ are Hamiltonian, and if there is no cycle in the rest of the rows $a,\bary a$ of $\tau$ and of the columns $d,\bary d$ of $\tau_U$; otherwise both events are impossible. Therefore
+\begin{equation}\label{eq:step}
+ \PP(\mathcal Z_{U\cup\{\beta\}}\cap\mathcal B)=\PP(\mathcal Z_U)\,\E\bigl[\Rt_\kappa(\pi)\,\ind_{\mathcal B}\bigm|\mathcal Z_U\bigr]
+\end{equation}
+for every event $\mathcal B$ which does not depend on the bijections of $\beta$ in $\tau$ and in $\tau'$. We use this mainly when $\mathcal B$ is the sure event.
+Let $\theta_\beta=(k-1)^{-2}$ if $\beta^\ast\in U$, and $\theta_\beta=0$ otherwise. We shall prove that, for a typical profile and a suitable order of the cells,
+\begin{equation}\label{eq:stepvalue}
+ \E[\Rt_\kappa(\pi)|\mathcal Z_U]=\frac{1+\E[\sgn\pi|\mathcal Z_U]}{1-\theta_\beta}+O(kn^{-1/10}),
+\end{equation}
+\begin{equation}\label{eq:meansign}
+ \E[\sgn\pi|\mathcal Z_U]=0\ \text{ for all cells but the last one, and }\ \sgn\pi=\sg\ \text{ on $\mathcal Z_U$ for the last one.}
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:E}]
+The case $\sg=-1$ was treated above. Let $\sg=1$. Multiply \eqref{eq:step}, for the sure event $\mathcal B$, over the $k^2$ cells. For each of the $\frac{k^2}2$ sets $\{\beta,\beta^\ast\}$, the factor $(1-(k-1)^{-2})^{-1}$ occurs once, when the second one of the two cells is added. The errors add up to $O(k^3n^{-1/10})=O(n^{-1/20})$. So $\PP(\mathcal E)=(1+\sg)\PP(\mathcal E_{\rm row})\PP(\mathcal E_{\rm col})(1-(k-1)^{-2})^{-k^2/2}(1+O(n^{-1/20}))$. Insert Lemma~\ref{lem:best} for the $k$ pairs of rows and of columns.
+\end{proof}
+
+We note for later use that before the last step, by induction,
+\begin{equation}\label{eq:lowerZ}
+ \PP(\mathcal Z_U)\ge\tfrac12\PP(\mathcal Z_\varnothing)\ge n^{-2k}.
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:meansign}]
+Fix an identification of $S_\beta$ with $T_\beta$, and let $g$ and $g'$ be the bijections of the cell $\beta$ in $\tau$ and in $\tau'$. On $\mathcal Z_U$ we have $\sgn(\rho_1g)=(-1)^{\kappa-1}=\sgn(\rho_2g')$, and therefore $\sgn\pi=\sgn(g)\sgn(g')$.
+
+\emph{Neighbours.} We call two cells \emph{neighbours} if they are $(a,d)$ and $(\bary a,d')$ with $d'\ne d$, or $(a,d)$ and $(a',\bary d)$ with $a'\ne a$. We claim that $\E[\sgn\pi|\mathcal Z_U]=0$ if $\beta$ has a neighbour $\gamma\notin U$. The cells $\beta$ and $\gamma$ are crossed. Since the profile is typical, there are two different points $y_1,y_2$ in $T_\beta\cap T_\gamma$, and two different points $x_1,x_2$ in $S_\beta\cap S_\gamma$. If $\gamma=(\bary a,d')$, exchange the values $y_1$ and $y_2$ in the bijection of $\beta$ and also in the one of $\gamma$, both in $\tau$. The rows $M_a$ and $M_{\bary a}$ of $\tau$ are then multiplied by the same transposition, so $M_a^{-1}M_{\bary a}$ does not change, and $\tau_U$ does not change either, as $\beta,\gamma\notin U$. If $\gamma=(a',\bary d)$, exchange in the same way the points $x_1$ and $x_2$ in the bijections of $\beta$ and of $\gamma$, both in $\tau'$. In the columns $M'_d$ and $M'_{\bary d}$ of $\tau_U$ these two points are then exchanged, so $M_d'^{-1}M'_{\bary d}$ is replaced by a conjugate permutation, and $\tau$ does not change. In both cases we have an involution which preserves the probability and the event $\mathcal Z_U$, and which changes the sign of exactly one of the bijections $g$ and $g'$. This proves the claim.
+
+\emph{The order of the cells.} The graph on the $k^2$ cells defined by the neighbours is connected: neighbours of the first kind connect the $2k$ cells of a pair of rows, since $k\ge3$, and neighbours of the second kind connect different pairs of rows. Choose a cell $\beta_0$, and add the cells in the order of decreasing distance from $\beta_0$ in this graph. Then every cell $\beta\ne\beta_0$ has a neighbour which is nearer to $\beta_0$, and which is added later. So only the last cell $\beta_0$ remains.
+
+\emph{The last cell.} Now $U$ contains all cells except $\beta$. On $\mathcal Z_U$, the product of the signs of the rows of $\tau$ and the product of the signs of the columns of $\tau_U$ are both equal to $(-1)^{(n-1)k/2}$. The columns of $\tau$ and of $\tau_U$ differ only in the cell $\beta$. So Lemma~\ref{lem:signrel} for $\tau$ gives $\sg=\sgn(g)\sgn(g')=\sgn\pi$.
+\end{proof}
+
+\subsection{Coincidences}\label{ss:coincidences}
+To prove \eqref{eq:stepvalue} we have to estimate the number $\mathsf f$ of fixed points of $\pi$. They correspond to the points $y\in T_\beta$ with $\rho_1(y)=\rho_2(y)$, which we call coincidences. Let $\mathsf L(y)$ be the path from $y$ to $\rho_1(y)$ in the rows $a,\bary a$ of $\tau$, and let $\ell=\lfloor n^{1/10}\rfloor$.
+
+(i) \emph{Direct coincidences.} If $\beta^\ast\in U$, let $\mathsf f_0$ be the number of points $y\in T_\beta\cap T_{\beta^\ast}$ which are images of points $u\in S_\beta\cap S_{\beta^\ast}$ under the bijection of $\beta^\ast$ in $\tau$. The edge $uy$ is in the row $\bary a$ of $\tau$ and in the column $\bary d$ of $\tau_U$, so $\rho_1(y)=\rho_2(y)=u$. We call these points direct coincidences. If $\beta^\ast\notin U$, let $\mathsf f_0=0$. In the first case, without conditioning, $\mathsf f_0$ is a hypergeometric variable with mean $\kappa(k-1)^{-2}(1+O(n^{-1/10}))$, and it differs from its mean by more than $n^{4/5}$ with probability at most $2\exp(-cn^{3/5})$. Let $\mathcal X$ be the event that $|\mathsf f_0-\theta_\beta\kappa|>C_1n^{9/10}$, where $C_1$ is a large constant. By \eqref{eq:lowerZ}, $\PP(\mathcal X|\mathcal Z_U)\le2n^{2k}\exp(-cn^{3/5})$, which is smaller than any power of $n$.
+
+(ii) \emph{Long paths.} The paths $\mathsf L(y)$ are disjoint and have at most $2n$ edges together. So at most $\frac{2n}\ell$ of them have more than $\ell$ edges.
+
+(iii) \emph{Other coincidences.} Let $\mathsf n$ be the number of coincidences which are not direct and for which $\mathsf L(y)$ has at most $\ell$ edges. We claim that
+\begin{equation}\label{eq:nn}
+ \E[\mathsf n|\mathcal Z]\le C\ell\qquad\text{if $\mathcal Z$ is one of the events $\mathcal Z_U$ and $\mathcal Z_{U\cup\{\beta\}}$, and $\PP(\mathcal Z)>0$.}
+\end{equation}
+We call a cell $\gamma\ne\beta$ of the rows $a,\bary a$ \emph{private} if $\gamma\notin U$ or if $\gamma$ is not in the columns $d,\bary d$. The bijection $\rho_2$ depends only on the columns $d,\bary d$ of $\tau_U$. So it does not depend on the bijections of the private cells in $\tau$.
+
+Let $y$ be a coincidence, let $x=\rho_1(y)=\rho_2(y)$, and follow the path $\mathsf L(y)$ backwards from its end $x$. Its last edge is in the row $\bary a$, and it is not in the column $d$, because $x\in S_\beta$. So the cell of this edge is private, or it is $\beta^\ast$ and $\beta^\ast\in U$. In the second case the edge joins $x$ to a point $v$ which is determined by $x$ and by the bijection of $\beta^\ast$ in $\tau$. If this is the only edge of $\mathsf L(y)$, then $y=v$ is a direct coincidence. Otherwise the edge before it is the edge of the row $a$ at $v$. It is not in the column $d$, because the path does not use the cell $\beta$, nor in the column $\bary d$, which contains another edge at $v$. So its cell is private.
+
+Hence, if $y$ is counted by $\mathsf n$, then one of the first $\ell$ edges of $\mathsf L(y)$, traversed from $y$, is in a private cell and leads to a point $t(y)$, which is $x$ or $v$ and is \emph{determined by the bijections of the cells which are not private in $\tau$, and by $\tau'$}. Fix these bijections, and reveal the edges of $\mathsf L(y)$ one after the other, starting from $y$. Suppose that the next edge is in a private cell $\gamma$. Condition on $\mathcal Z$, on the bijections of all other cells, and on the edges of $\gamma$ which are already known; there are at most $\ell$ of them. After contracting these edges, as in the proof of Lemma~\ref{lem:edge}, the bijection of $\gamma$ is uniform among the bijections which close one or two given bijections, between sets with at least $\frac n{2k}-\ell$ elements. By Lemma~\ref{lem:edge} the next edge leads to $t(y)$ with probability at most $\frac{Ck}n$. So $y$ is counted with probability at most $\frac{C\ell k}n$, given $\mathcal Z$. Sum over the $\kappa\le\frac{2n}k$ points $y$.
+
+(iv) \emph{Conclusion.} By (i), (ii) and (iii), $\mathsf f_0\le\mathsf f\le\mathsf f_0+\mathsf n+\frac{2n}\ell$. Let $\mathcal B$ be the event that $\mathsf n>\frac\kappa8$, and let $r=\E[\Rt_\kappa(\pi)|\mathcal Z_U]$. Suppose first that neither $\mathcal B$ nor $\mathcal X$ occurs. Since $\theta_\beta\le\frac19$, we have $\mathsf f\le\frac\kappa2$, and Lemma~\ref{lem:R}(b,c) gives $\Rt_\kappa(\pi)=\frac{\kappa}{\kappa-\mathsf f}(1+\sgn\pi)(1+O(\frac1\kappa))$. Hence
+\[
+ \Bigl|\Rt_\kappa(\pi)-\frac{1+\sgn\pi}{1-\theta_\beta}\Bigr|\le C\Bigl(\Bigl|\frac{\mathsf f}\kappa-\theta_\beta\Bigr|+\frac1\kappa\Bigr)\le C\Bigl(kn^{-1/10}+\frac{k\,\mathsf n}n\Bigr),
+\]
+and by \eqref{eq:nn} the conditional expectation of the right side is $O(kn^{-1/10})$. On $\mathcal B$ the factor $\Rt_\kappa(\pi)$ can be as large as $\kappa$, but it is absorbed by the change from $\mathcal Z_U$ to $\mathcal Z_{U\cup\{\beta\}}$. The event $\mathcal B$ does not depend on the bijections of $\beta$. If $\PP(\mathcal Z_{U\cup\{\beta\}})=0$, then $\Rt_\kappa(\pi)=0$ on $\mathcal Z_U$, almost surely. Otherwise, by \eqref{eq:step}, Markov's inequality and \eqref{eq:nn}
+\[
+ \E\bigl[\Rt_\kappa(\pi)\,\ind_{\mathcal B}\bigm|\mathcal Z_U\bigr]=\frac{\PP(\mathcal Z_{U\cup\{\beta\}}\cap\mathcal B)}{\PP(\mathcal Z_U)}\le\frac8\kappa\,C\ell\;\frac{\PP(\mathcal Z_{U\cup\{\beta\}})}{\PP(\mathcal Z_U)}\le\frac{C\ell k}n\,r .
+\]
+On $\mathcal X$ we use $\Rt_\kappa(\pi)\le\kappa$. Finally $\frac{1+\sgn\pi}{1-\theta_\beta}\le\frac94$, and $\PP(\mathcal B\cup\mathcal X|\mathcal Z_U)\le\frac{C\ell k}n$, again by \eqref{eq:nn}. Altogether
+\[
+ \Bigl|r-\frac{1+\E[\sgn\pi|\mathcal Z_U]}{1-\theta_\beta}\Bigr|\le C\Bigl(kn^{-1/10}+\frac{\ell k}n\,(1+r)\Bigr).
+\]
+As $\frac{\ell k}n\to0$, $r$ is bounded, and \eqref{eq:stepvalue} follows. This completes the proof of Proposition~\ref{prop:E}.\qed

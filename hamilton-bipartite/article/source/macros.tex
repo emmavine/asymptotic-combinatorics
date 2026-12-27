@@ -1,0 +1,59 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\U}{\mathbb{U}}             % uniform law on lists of matchings with Hamiltonian pairs
+\newcommand{\Qlaw}{\mathbb{Q}}          % law of the construction
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\J}{\mathbf{J}}             % all-ones matrix
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Lat}{\mathcal{L}}          % number of Latin squares
+\newcommand{\HD}{\mathrm{HD}}           % number of Hamiltonian decompositions
+\newcommand{\DD}{\mathcal{D}}           % number of lists
+\newcommand{\pro}{\mathfrak{p}}         % probability of Theorem A
+\newcommand{\parity}{\epsilon}          % n mod 2
+\newcommand{\regs}{\mathcal{G}}         % regular bipartite graphs
+\newcommand{\Nreg}{\mathcal{N}}         % their number
+\newcommand{\PM}{Z}                     % number of perfect matchings
+\newcommand{\HP}{H}                     % number of Hamiltonian pairs
+\newcommand{\Ent}{\mathsf{H}}           % relative entropy
+\newcommand{\Phat}{P^{\mathrm{H}}}      % product of the means y_j
+\newcommand{\bary}[1]{\bar{#1}}
+\newcommand{\sg}{\varsigma}             % sign of a profile
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\main}{\mathsf{M}}          % main term of I_k
+\newcommand{\Rt}{R}                     % ratio for two long cycles
+\newcommand{\rat}{\varrho}              % ratio y_j/(z_j z_{j-1})
+\newcommand{\Fac}{\mathsf{F}}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\homm}{hom}

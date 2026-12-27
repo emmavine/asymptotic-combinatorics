@@ -1,0 +1,62 @@
+\section{The constant}\label{sec:constant}
+
+\subsection{A symmetry}
+\begin{lemma}\label{lem:symmetry}
+Let $\rat_j=\frac{y_j}{z_jz_{j-1}}$ for $2\le j\le n$. Then $\rat_j=\rat_{n+2-j}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:counts}(b), $\Nreg_jy_j=\Nreg_{j-2}y_{n+2-j}$. By Lemma~\ref{lem:near}(b), applied twice, $\Nreg_jz_jz_{j-1}=\Nreg_{j-1}z_{j-1}z_{n-j+1}=\Nreg_{j-2}z_{n-j+2}z_{n-j+1}$. Divide.
+\end{proof}
+
+In the product $P$ of Proposition~\ref{prop:product} the even degrees occur, and $\prod_{j=1}^nz_j=z_n^{\parity}\prod_{j\text{ even},\,j\le n'}z_jz_{j-1}$. Hence \emph{exactly}
+\begin{equation}\label{eq:quotient}
+ \frac P{\prod_{j=1}^nz_j}=\prod_{\substack{2\le j\le n'\\j\text{ even}}}\rat_j .
+\end{equation}
+
+\begin{lemma}\label{lem:rho}
+Uniformly for $\frac n2\le j\le n$, $\ \rat_j=\frac{\e}n\bigl(1+O(n^{-2})\bigr)$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:HD}]
+Every factor $\rat_j$ of \eqref{eq:quotient} with $j<\frac n2+1$ is equal to $\rat_{n+2-j}$, and $n+2-j>\frac n2+1$. If $n$ is odd, the index $n+2-j$ is odd, but Lemma~\ref{lem:rho} is valid for both parities. So each of the $\lfloor\frac n2\rfloor$ factors is $\frac{\e}n(1+O(n^{-2}))$. By Proposition~\ref{prop:product} and \eqref{eq:Lsim}, $\DD_n/\Lat_n\sim(\frac{\e}n)^{\lfloor n/2\rfloor}$. With \eqref{eq:Dn} this is the theorem and the corollary.
+\end{proof}
+
+\subsection{Dense graphs: proof of Lemma~\ref{lem:rho}}
+We determine the form of $\log\rat_j$ as a function of $j$, up to $O(n^{-2})$, with unknown coefficients. The symmetry then gives the coefficients.
+
+Let $4j\ge n$ and $\lambda=\frac{1-p}p=\frac nj-1$. For perfect matchings there is a statement analogous to the last one of Proposition~\ref{prop:conc}, proved in the same way \cite[proof of Proposition~16.3]{Int}:
+\[
+ \log z_j=\log(n!\,p^n)+\E_j\Lambda_G^{\PM}+O(n^{-3}),\qquad\Lambda^{\PM}_G=\sum_{i=1}^{L_0}[t^i]\log W^{\PM}_G(t),
+\]
+where $W_G^{\PM}(t)=\E\prod_{x\in V_1}(1+tY_{x\sigma(x)})$ for a uniformly random bijection $\sigma$.
+
+\emph{The form of the two means.} We claim that uniformly for $4j\ge n$
+\begin{equation}\label{eq:forms}
+ \E_j\Lambda_G=\alpha_n\lambda+\beta_n\lambda^2+O(n^{-2}),\qquad\E_j\Lambda^{\PM}_G=\alpha_n'\lambda+\beta_n'\lambda^2+O(n^{-2}),
+\end{equation}
+where $\alpha_n,\alpha_n'=O(1)$ and $\beta_n,\beta_n'=O(\frac1n)$ depend only on $n$. The coefficients of the polynomials $W_G$ and $W_G^{\PM}$, as polynomials in $t$ and in the entries of $Y$, do not depend on $j$. So by the first three parts of the proof of Lemma~\ref{lem:shape}, up to the homomorphisms, and after splitting these according to the coincidences of the vertices, $\Lambda_G$ is a finite combination of numbers $n^{1-\chi-k}\,\mathsf I(Q)$, with bounded coefficients which depend only on $n$ and $Q$. The same is true for $\Lambda_G^{\PM}$, by \cite[Lemma~15.4 and proof of Lemma~15.5]{Int}; there the weight of a set of $i$ disjoint edges is $\frac1{(n)_i}$. Here $Q$ is a bipartite multigraph with $k$ edges, $v$ vertices and $\chi$ components, all of minimum degree at least two, and $\mathsf I(Q)$ is the sum of $\prod_{uv\in Q}Y_{\varphi(u)\varphi(v)}$ over the injective maps $\varphi$ which preserve the sides.
+
+If $u$ edges of $Q$ have multiplicity one, then $\E_j\mathsf I(Q)=O(n^{v-\lceil u/2\rceil})$ by Lemma~\ref{lem:moments}. (For $j=n$ we have $Y=0$.) So the contribution of $Q$ is $O(n^x)$ with $x=(v-k)+1-\chi-\lceil\frac u2\rceil$. In every component the number of vertices is at most the number of edges, with equality for cycles only, where a double edge is a cycle of length two. If $\chi=1$ and $Q$ is a cycle of length at least four, then $u\ge4$ and $x\le-2$. If $\chi=1$ and $v\le k-1$, then $x\le-2$ if $u\ge1$ or $v\le k-2$; if $u=0$, there are at most $\frac k2$ distinct edges, so $v\le\frac k2+1$, and $v=k-1$ implies $k\le4$. If $\chi=2$, then $x\le-2$ unless both components are double edges, and $x\le-2$ if $\chi\ge3$. So up to $O(n^{-2})$ only the following graphs contribute: a double edge, with $x=0$; and a triple edge, two double edges with a common vertex, and two disjoint double edges, with $x=-1$.
+
+The entries of $Y$ are $\lambda$ on the edges of $G$ and $-1$ elsewhere, and $p=\frac1{1+\lambda}$. So for \emph{every} $G\in\regs_j$ the numbers $\mathsf I(Q)$ of these graphs are
+\begin{gather*}
+ \sum Y_{xy}^2=n^2\lambda,\qquad\sum Y_{xy}^3=n^2\lambda(\lambda-1),\\
+ \sum_x\sum_{y\ne y'}Y_{xy}^2Y_{xy'}^2=n^3\lambda^2+O(n^2),\qquad\sum_{x\ne x'}\sum_{y\ne y'}Y_{xy}^2Y_{x'y'}^2=n^4\lambda^2+O(n^3),
+\end{gather*}
+and the third sum has the same value if the sides are exchanged. This proves \eqref{eq:forms}.
+
+\emph{The form of $\rat_j$.} Let $\frac{2n}5\le j\le n$ and $\ell_j=\log(n\rat_j)-1$. In $\log y_j-\log z_j-\log z_{j-1}$ the factorials give $-\log n$, and the powers of $p$ give $n\log\frac j{j-1}$. So
+\[
+ \ell_j=n\log\frac j{j-1}-1+\E_j\Lambda_G-\E_j\Lambda_G^{\PM}-\E_{j-1}\Lambda_G^{\PM}+O(n^{-3}).
+\]
+Since $\frac nj=1+\lambda$, we have $n\log\frac j{j-1}=(1+\lambda)+\frac{(1+\lambda)^2}{2n}+O(n^{-2})$, and the value of $\lambda$ for the degree $j-1$ is $\lambda+\frac{(1+\lambda)^2}n+O(n^{-2})$. With \eqref{eq:forms} we obtain, uniformly for $\frac{2n}5\le j\le n$,
+\begin{equation}\label{eq:quadratic}
+ \ell_j=a_n+b_n\lambda+c_n\lambda^2+O(n^{-2}),
+\end{equation}
+where $a_n,b_n,c_n$ are bounded and depend only on $n$.
+
+\emph{The coefficients.} For $j=n$ we have $\lambda=0$ and $\rat_n=\frac{(n-1)!}{d_n}$, where $d_n$ is the number of permutations of $n$ objects without fixed points. As $d_n=\frac{n!}\e+O(1)$, $\ell_n=O(n^{-2})$, and so $a_n=O(n^{-2})$. Now let $\frac{2n}5\le j\le\frac{3n}5$ and $j'=n+2-j$. By Lemma~\ref{lem:symmetry}, $\ell_j=\ell_{j'}$. The value of $\lambda$ for the degree $j'$ is $\frac{j-2}{n+2-j}=\frac1\lambda+O(\frac1n)$. So by \eqref{eq:quadratic}
+\[
+ \Bigl(\lambda-\frac1\lambda\Bigr)\Bigl(b_n+c_n\Bigl(\lambda+\frac1\lambda\Bigr)\Bigr)=O\Bigl(\frac{|b_n|+|c_n|}n+n^{-2}\Bigr).
+\]
+Take two values of $j$ for which $\lambda=\frac32+O(\frac1n)$ and $\lambda=\frac54+O(\frac1n)$. Then $\lambda-\frac1\lambda$ is bounded from below, and the two values of $\lambda+\frac1\lambda$ are $\frac{13}6$ and $\frac{41}{20}$, up to $O(\frac1n)$. Solving for $b_n$ and $c_n$ we get $|b_n|+|c_n|\le C\bigl(\frac{|b_n|+|c_n|}n+n^{-2}\bigr)$, and therefore $b_n,c_n=O(n^{-2})$. By \eqref{eq:quadratic}, $\ell_j=O(n^{-2})$ uniformly for $\frac{2n}5\le j\le n$, which is the lemma.\qed

@@ -1,0 +1,67 @@
+name = "circularSchedules"
+version = "1.0.0"
+description = "Circular orders of the rounds of a random one-factorization of the complete graph"
+keywords = ["math", "combinatorics", "one-factorization", "Hamiltonian cycle"]
+license = "Apache-2.0"
+defaultTargets = ["CircularSchedules"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ArcMarginals"
+globs = ["ArcMarginals.+"]
+
+[[lean_lib]]
+name = "CircularSchedules"
+globs = ["CircularSchedules.+"]
+
+[[lean_lib]]
+name = "GrayCodes"
+globs = ["GrayCodes.+"]
+
+[[lean_lib]]
+name = "HamiltonDecompositions"
+globs = ["HamiltonDecompositions.+"]
+
+[[lean_lib]]
+name = "Jackson"
+globs = ["Jackson.+"]
+
+[[lean_lib]]
+name = "OneFactorizations"
+globs = ["OneFactorizations.+"]
+
+[[lean_lib]]
+name = "Schedules"
+globs = ["Schedules.+"]
+
+[[lean_lib]]
+name = "Sequential"
+globs = ["Sequential.+"]
+
+[[lean_lib]]
+name = "TwoFactorizations"
+globs = ["TwoFactorizations.+"]
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

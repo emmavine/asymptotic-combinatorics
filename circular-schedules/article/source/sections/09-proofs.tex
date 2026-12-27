@@ -1,0 +1,35 @@
+\section{Proof of Theorems~\ref{thm:circle} and~\ref{thm:count}}\label{sec:proofs}
+
+Let $\eps\in(0,1)$, and let $\eta$ be as in Proposition~\ref{prop:cycles}. We may assume that $\eta\le\frac\eps6$. We assume that $\RG$ satisfies the conclusion of Corollary~\ref{cor:boundary} with $\min(\frac\eta2,\frac1{12})$ in place of $\eps$. This has probability $1-o(1)$. We show that the conclusions of the theorems follow from it, if $N$ is large in terms of $\eps$. Recall that $d_0\sim c\sqrt N$, so $d_0\ge D^{2/5}$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:circle}(i)} and lower bound in Theorem~\textup{\ref{thm:count}}]
+The graph $H=\RG$, with $m=D$ and $d=d_0$, satisfies (i) and (ii) of Proposition~\ref{prop:cycles}. A circular order of the rounds, up to rotation and reflection, is a Hamilton cycle of $\RG$, and it corresponds to two directed Hamilton cycles. So
+\begin{equation}\label{eq:low}
+ 2h(\Fac)=\operatorname{cyc}(\RG)\ge\Bigl((1-\eps)\frac{d_0}\e\Bigr)^D,
+\end{equation}
+and in particular $h(\Fac)\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:circle}(ii)}]
+Let $i$ be any round, and let $H=\RG-i$ be the graph on the $D-1$ other rounds. The degrees decrease by at most $1$. If $S$ and $T$ are sets of rounds different from $i$ with $|S|+|T|\le D-1$, then
+\[
+ \bd_H(S,T)\ge\bd_\RG(S,T)-|S|-|T| ,
+\]
+since the pairs which are lost are the pairs $(x,i)$ with $x\in S$ and the pairs $(i,y)$ with $y\in T$. As $d_0\to\infty$, the graph $H$ still satisfies (i) and (ii) of Proposition~\ref{prop:cycles}, with $m=D-1$ and $d=d_0$. This is true for all $i$ at the same time, because the proposition is deterministic. So $H$ has a Hamilton cycle. Its length $D-1=N-2$ is even. We take every second edge of this cycle, and obtain a grouping of the $D-1$ rounds in pairs which are edges of $\RG$. Each pair is a Hamilton cycle of $K_N$. These cycles have no common edge, and together they contain all the edges of $K_N$ except those of $M_i$.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\textup{\ref{thm:count}}, and conclusion]
+The number $\operatorname{cyc}(\RG)$ is at most the permanent of $A$, the number of permutations $\sigma$ such that $i$ and $\sigma i$ are adjacent for all $i$. By Br\`egman's inequality \cite{Br} and Stirling's formula in the form $(k!)^{1/k}\le\frac k\e(1+O(\frac{\log k}k))$,
+\[
+ 2h(\Fac)\le\per A\le\prod_{i=1}^D\bigl((\deg i)!\bigr)^{1/\deg i}\le\Bigl((1+\eps)\frac{d_0}\e\Bigr)^D ,
+\]
+for $N$ large, because all the degrees are at most $(1+\frac\eta2)d_0\le(1+\frac\eps{12})d_0$. With \eqref{eq:low} we see that for every fixed $\eps\in(0,1)$
+\[
+ \bigl|\log h(\Fac)-D(\log d_0-1)\bigr|\le D\log\frac1{1-\eps}+1
+\]
+with probability $1-o(1)$. So this is still true if $\eps$ is replaced by a sequence which tends to $0$ sufficiently slowly, and the right side is then $o(N)$. This is the first statement of Theorem~\ref{thm:count}. The second one follows, since $\log d_0=\log c+\frac12\log N+O(\frac1N)$ and $D=N-1$.
+\end{proof}
+
+\begin{remark}\label{rem:groupings}
+The same argument counts the groupings of Theorem~\ref{thm:circle}(ii). Let $g_i(\Fac)$ be the number of ways to group the rounds other than $i$ in Hamiltonian pairs. With probability $1-o(1)$ one has $\log g_i(\Fac)=\frac D2(\log d_0-1)+o(D)$, uniformly in $i$. Indeed $g_i(\Fac)^2$ is the number of ordered pairs of perfect matchings of $\RG-i$. Each Hamilton cycle of $\RG-i$ gives two such ordered pairs, and is determined by each of them, so $g_i(\Fac)^2\ge\operatorname{cyc}(\RG-i)$. On the other hand, the union of two perfect matchings consists of common edges and even cycles. We make it a permutation of the rounds by directing each cycle, from its smallest element, along the first matching. This is an injective map, so $g_i(\Fac)^2$ is at most the permanent of the adjacency matrix of $\RG-i$. We conclude as above.
+\end{remark}

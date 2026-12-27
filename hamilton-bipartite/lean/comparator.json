@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["HamBip.mainTheorem",
+    "HamBip.numHamPairs_std",
+    "HamBip.numHamDecomp_small"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

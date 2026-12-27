@@ -1,0 +1,58 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with $n$ symbols, such that every symbol occurs exactly once in each row and in each column. A row can be read as a bijection from the columns to the symbols. If $r$ and $s$ are two rows, going from a column to its symbol in the row $s$, and then to the column which contains the same symbol in the row $r$, defines a permutation of the $n$ columns without fixed points. Its cycles are called the \emph{row cycles} of the two rows. We say that the pair $\{r,s\}$ is \emph{Hamiltonian} if there is only one cycle, of length $n$; in other words, if the union of the two rows, regarded as perfect matchings between columns and symbols, is a Hamiltonian cycle of the complete bipartite graph. This does not depend on the order of the two rows.
+
+Let $X_n$ be the number of Hamiltonian pairs of rows of a uniformly random Latin square of order $n$. A Latin square in which all pairs of rows are Hamiltonian is called row-Hamiltonian; such squares are equivalent to perfect one-factorizations of $K_{n,n}$, see Allsop and Wanless \cite{AW}. How many Hamiltonian pairs does a typical square have? Gill, Mammoliti and Wanless \cite[Section~7]{GMW} met this question in the study of an algorithm which labels Latin squares canonically, and which is fast when there is a long row cycle. They conjectured that almost every Latin square has at least one Hamiltonian pair, thought it likely that the number of these pairs is typically linear in $n$, and studied $X_n$ by simulation, with one million squares for each of nine orders between $10$ and $50$: they give the means, the standard deviations and, for $n=50$, the histogram. The means agree with $\frac{\e}2(n-1)$.
+
+The mean is now known. Kopfov\'a, Kwan, Montgomery and Petrova \cite[Theorem~1.5(b)]{KKMP} proved that two given rows form a Hamiltonian pair with probability $(1+o(1))\e/n$, as for a uniformly random permutation without fixed points, and this gives $\E X_n=(\frac{\e}2+o(1))n$. Here we determine the fluctuations.
+
+\subsection{Results}
+\begin{maintheorem}\label{thm:main}
+Let $X_n$ be the number of Hamiltonian pairs of rows of a uniformly random Latin square of order $n$. As $n\to\infty$,
+\[
+ \E X_n=\frac{\e}2\,n+o(\sqrt n),\qquad\Var X_n=\Bigl(\frac{\e}2+o(1)\Bigr)n\qquad\text{and}\qquad\frac{X_n-\frac{\e}2n}{\sqrt n}\Longrightarrow\mathcal N\Bigl(0,\frac{\e}2\Bigr),
+\]
+where $\Longrightarrow$ denotes convergence in law.
+\end{maintheorem}
+
+The same is true for pairs of columns and for pairs of symbols, since the uniform law is invariant under the permutations of the three coordinates (row, column, symbol). For fewer rows we have the following result.
+
+\begin{maintheorem}\label{thm:rows}
+Let $m=m(n)\le n$, let $X_{n,m}$ be the number of Hamiltonian pairs among the first $m$ rows of a uniformly random Latin square of order $n$, and let $\mu=\frac{\e m^2}{2n}$.
+\begin{enumerate}
+\item[(a)] If $\mu\to\infty$, then $(X_{n,m}-\mu)/\sqrt\mu$ converges in law to the standard Gaussian law.
+\item[(b)] If $\mu\to\lambda\in(0,\infty)$, then $X_{n,m}$ converges in law to the Poisson law of mean $\lambda$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:degree}
+The number of rows which form a Hamiltonian pair with a given row of a uniformly random Latin square of order $n$ converges in law to the Poisson law of mean $\e$.
+\end{maintheorem}
+
+So the graph whose vertices are the rows and whose edges are the Hamiltonian pairs has, for these statistics, the same limits as a random graph with independent edges of probability $\e/n$.
+
+\subsection{Credits and related work}\label{ss:credit}
+\emph{Two rows.} Cavenagh, Greenhill and Wanless \cite{CGW} studied the cycles formed by two rows of a random Latin square; we know their paper only through \cite{KKMP,GMW}. Kopfov\'a, Kwan, Montgomery and Petrova \cite[Theorem~1.2]{KKMP} proved that the permutation given by two rows is close in total variation to a uniformly random permutation without fixed points, and the statement on a single cycle quoted above.
+
+\emph{The number of Hamiltonian pairs.} A preprint of Le \cite{Le} announces that $\E X_n=(1+O(n^{-c}\log^2n))\frac{\e}2n$ and $\Var X_n=O(n^{2-c}\log^2n)$ for some constant $c>0$, so that $X_n/n\to\frac{\e}2$ in probability, and the conjecture of Gill, Mammoliti and Wanless. It also announces that two pairs of rows, disjoint or with a common row, are both Hamiltonian with probability $(1+O(n^{-c}\log^2n))(\e/n)^2$. It is based on \cite{KKMP}. According to its page it is mainly AI-generated and has not been checked by a human. We have read its statements but have not checked its proofs, and we do not use it. The law of large numbers and the conjecture also follow from Theorem~\ref{thm:main}; we claim no priority for them. We have found no statement on the limit law or on the order of the variance. Our search was short, and it was not exhaustive.
+
+\emph{Tools.} The comparison of a random Latin square with the construction row by row, and most of the estimates for one row which we use, are taken from two earlier preprints \cite{Int,Tri}. They are stated in Section~\ref{sec:tools}, with their exact origin. The way in which a limit law for the first rows gives a limit law for all rows, and the way in which the entropy controls second moments, are also those of \cite{Int}.
+
+\emph{The determinant.} The probability that a random permutation is a single cycle is computed in Section~\ref{sec:pair} by means of an identity between permanents and principal minors which is due to Liu \cite[Theorem~2]{Liu}; we know it through Divoux and Wang \cite[Lemma~5.2]{DW}, who use it, with Hadamard's inequality, to count Hamiltonian cycles in tournaments. Their Propositions~3.1 and~5.1 contain Proposition~\ref{prop:formula} below with an error $o(1)$ instead of $O(\frac1n)$. The better error is necessary for us. It was first obtained by the AI model Astra~6.3, in a more general case; see the declaration at the end.
+
+\emph{Formal proof.} \leanstatus
+
+\subsection{The idea}\label{ss:idea}
+Write a Latin square as the list $(M_1,\dots,M_n)$ of its rows, and compare it with the \emph{row by row construction}, in which $M_{t+1}$ is uniformly random among the permutations which agree nowhere with $M_1,\dots,M_t$. The two laws are close for the first $\kappa n$ rows, where $\kappa>0$ is a small constant, and the relative entropy is $O(n^{-c_*})$ with a constant $c_*>0$ \cite{Int}. In the construction, let $p_{r,t}$ be the conditional probability, given the first $t$ rows, that $M_{t+1}$ and the previous row $M_r$ form a Hamiltonian pair. The number of Hamiltonian pairs is the sum of a martingale and of the sum of all $p_{r,t}$. There are two difficulties.
+
+First, there are of the order of $n^2$ terms $p_{r,t}$, of size about $\e/n$, and we want an error $o(\sqrt n)$. So we need $p_{r,t}=\frac{\e}n(1+o(n^{-1/2}))$ on average. We show that $n\,p_{r,t}$ is a determinant, up to a relative error $O(\frac1n)$. Its logarithm is $1$ plus terms which are given by the traces $\tr B^2$ and $\tr B^3$, where $B$ is the sum of the $t-1$ permutation matrices $M_sM_r^{\T}$, $s\ne r$. It is not easy to control these traces for an arbitrary row $r\le t$, but it is easy if $r=t$ is the \emph{last} row, because then $M_r$ is random and all the other matrices are given. For a uniformly random Latin square the rows are exchangeable, so the case $r=t$ is sufficient.
+
+Secondly, the variance of the martingale depends on the joint law of several events which share the new row $M_{t+1}$: this row can form Hamiltonian pairs with several previous rows. We do not compute these joint conditional probabilities. We only show, by revealing the new row in a random order, that for every history $k$ such events have probability at most $n^{-(1-2\delta)k}$ if $k$ is bounded, where $\delta$ is a small constant. The exact variance is obtained in another way. For a uniformly random square, the order of the rows may be reversed. Then one counts the Hamiltonian pairs formed by a given row with the \emph{following} rows, and these events are decided one after the other.
+
+A bound of the same kind for $k$ events, with $k$ up to a constant times $n/\log^2n$, shows that in the construction the number of Hamiltonian pairs has very small upper tails, and this is what is needed for the variance in Theorem~\ref{thm:main}.
+
+\subsection{Conventions}\label{ss:conventions}
+We number the rows, the columns and the symbols from $1$ to $n$. $M_r$ is the permutation matrix of the row $r$: its entry in position $(c,y)$ is $1$ if the column $c$ contains the symbol $y$ in this row. We also write $M_r(c)=y$. So $M_sM_r^{\T}$ is the matrix of a permutation of the columns. Let $\Ham_{rs}$ be the event that it is a single cycle of length $n$, and let $\h_{rs}$ be its indicator function; $\h_{rs}=\h_{sr}$. Thus $X_n=\sum_{r<s}\h_{rs}$.
+
+$\J$ is the all-ones matrix. If a square matrix $B$ of order $n$ maps the space $\perp$ of the vectors with sum zero to itself, then $\tr_\perp$, $\det_\perp$ and $\norm B_\perp$ are the trace, the determinant and the operator norm on this space. $\norm B$ is the operator norm and $\norm B_\HS$ the Hilbert--Schmidt norm. A \emph{graph} is a bipartite graph between a set of columns and a set of symbols; we identify it with its set of edges $(c,y)$ and with its $0$-$1$ matrix. Two vertices on different sides which are not adjacent are \emph{non-neighbours}. Constants $C,c>0$ may change from line to line; they do not depend on $n$, on the rows or on the numbers of the rows. Statements are for $n$ large.

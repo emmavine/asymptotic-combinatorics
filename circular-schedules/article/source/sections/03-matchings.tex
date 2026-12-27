@@ -1,0 +1,81 @@
+\section{Perfect matchings of nearly complete graphs}\label{sec:matchings}
+
+For a graph $G$ let $Z(G)$ be the number of its perfect matchings. If $Z(G)>0$ and $e$ is an edge of $G$, let $\pi_G(e)$ be the probability that a uniformly random perfect matching of $G$ contains $e$. We write $N_G(v)$ for the set of neighbours of $v$, and $G-V'$ for the graph obtained by deleting the vertices of $V'$.
+
+\begin{lemma}\label{lem:ratio}
+Let $0\le t\le N^{2/3}$ and $j=N-1-t$. Let $F$ be a $t$-regular graph on $[N]$ and $M_0$ a perfect matching of $K_N$ which is disjoint from $F$. Then
+\[
+ \frac{Z(K_N\setminus(F\cup M_0))}{Z(K_N\setminus F)}=g_N(t)\Bigl(1+O\Bigl(\frac{t+1}{N^2}\Bigr)\Bigr),\qquad g_N(t)=\prod_{i=0}^{n-1}\Bigl(1-\frac1{j+2i/j}\Bigr).
+\]
+If $t$ is bounded, then $g_N(t)=\e^{-1/2}(1+O(\frac1N))$.
+\end{lemma}
+
+The important point is that the main term does not depend on $F$.
+
+\begin{proof}
+We remove the edges $e_1,\dots,e_n$ of $M_0$ one after the other. Let $G_i=K_N\setminus(F\cup\{e_1,\dots,e_i\})$. The quotient on the left is $\prod_{i=0}^{n-1}(1-\pi_{G_i}(e_{i+1}))$. So it suffices to show that
+\begin{equation}\label{eq:edge}
+ \frac1{\pi_{G_i}(uv)}=j+\frac{2i}j+O\Bigl(\frac{t+1}N\Bigr)\qquad\text{for }uv=e_{i+1} :
+\end{equation}
+then $1-\pi_{G_i}(e_{i+1})=\bigl(1-\frac1{j+2i/j}\bigr)\bigl(1+O(\frac{t+1}{N^3})\bigr)$, and we take the product over $i$. All the graphs which occur in the proof have at most $N$ vertices and minimum degree at least $N-O(N^{2/3})$, so they have perfect matchings by Dirac's theorem, if their number of vertices is even.
+
+\emph{An identity.} Let $G$ be a graph, $u$ a vertex, and $v\ne v'$ two neighbours of $u$. Put
+\[
+ X'=N_G(v')\setminus(N_G(v)\cup\{v\}),\qquad X=N_G(v)\setminus(N_G(v')\cup\{v'\}).
+\]
+If a perfect matching $M$ contains $uv$ and $v'x$ with $x\in N_G(v)$, then $M-uv-v'x+uv'+vx$ is a perfect matching which contains $uv'$ and $vx$ with $x\in N_G(v')$. This is a bijection, so
+\begin{equation}\label{eq:switch}
+ \pi_G(uv)(1-\zeta')=\pi_G(uv')(1-\zeta),\qquad \zeta'=\sum_{x\in X'}\pi_{G-\{u,v\}}(v'x),\quad \zeta=\sum_{x\in X}\pi_{G-\{u,v'\}}(vx),
+\end{equation}
+because $\zeta'$ is the conditional probability, given $uv\in M$, that the partner of $v'$ is not in $N_G(v)$, and similarly for $\zeta$. Moreover $|X'|-|X|=\deg v'-\deg v$.
+
+\emph{First estimate.} We show that
+\begin{equation}\label{eq:first}
+ j\,\pi_G(xy)=1+O\bigl(\tfrac1N\bigr)\quad\text{for every edge $xy$ of $G=G_i-V'$, where $|V'|\in\{0,2\}$.}
+\end{equation}
+For $0\le m\le4$ let $\eta_m$ be the supremum of $|j\pi_G(xy)-1|$ over all $i$, all sets $V'$ of $2m$ vertices and all edges $xy$ of $G=G_i-V'$. Given a perfect matching $M$ of $G$ which contains $xy$, there are at least $N/2$ ordered pairs $(z,w)$ with $zw\in M\setminus\{xy\}$ and such that $xz$ and $yw$ are edges of $G$, and $M-xy-zw+xz+yw$ determines $(z,w)$ and $M$, if $x$ and $y$ are given. So $\pi_G(xy)\le2/N$, and $\eta_m\le C$. Now consider \eqref{eq:switch} in $G=G_i-V'$, with $|V'|=2m$ and $m\le3$. The degrees are $j+O(1)$, and $X$ and $X'$ have at most $t+1$ elements, since every vertex has at most $t+1$ non-neighbours. So
+\[
+ \zeta\le\frac{C(t+1)}N,\qquad|\zeta'-\zeta|\le\frac CN+\frac{C(t+1)}N\,\eta_{m+1} .
+\]
+Hence $\pi_G(uv')/\pi_G(uv)=1+O(|\zeta'-\zeta|)$. The sum of $\pi_G(uv')$ over all the neighbours $v'$ of $u$ is $1$. So $1/\pi_G(uv)=j(1+O(\frac1N+|\zeta'-\zeta|))$, that is,
+\[
+ \eta_m\le\frac CN+\frac{C(t+1)}N\,\eta_{m+1}\qquad(m\le3).
+\]
+As $(t+1)/N\le2N^{-1/3}$, three steps give $\eta_1\le\frac CN+C(N^{-1/3})^3\eta_4\le\frac CN$, and then $\eta_0\le\frac CN$. This is \eqref{eq:first}.
+
+\emph{Proof of \eqref{eq:edge}.} In $G_i$ the degree of a vertex $x$ is $j-\gamma(x)$, where $\gamma(x)=1$ if $x$ belongs to one of the edges $e_1,\dots,e_i$, and $\gamma(x)=0$ otherwise. In particular $\gamma(u)=\gamma(v)=0$. We apply \eqref{eq:switch} to $G=G_i$ and use \eqref{eq:first} in $G_i-\{u,v\}$ and $G_i-\{u,v'\}$:
+\[
+ \zeta'-\zeta=\frac{|X'|-|X|}j+O\Bigl(\frac{t+1}{N^2}\Bigr)=-\frac{\gamma(v')}j+O\Bigl(\frac{t+1}{N^2}\Bigr),\qquad \zeta=O\Bigl(\frac{t+1}N\Bigr),
+\]
+so
+\[
+ \frac{\pi_{G_i}(uv')}{\pi_{G_i}(uv)}=\frac{1-\zeta'}{1-\zeta}=1-\frac{\zeta'-\zeta}{1-\zeta}=1+\frac{\gamma(v')}j+O\Bigl(\frac{t+1}{N^2}\Bigr).
+\]
+We sum over the $j$ neighbours $v'$ of $u$. Of the $2i$ vertices of $e_1,\dots,e_i$, all are neighbours of $u$ in $G_i$ except at most $t$ of them, which are neighbours of $u$ in $F$. So $\sum_{v'}\gamma(v')=2i+O(t)$, and \eqref{eq:edge} follows.
+
+If $t$ is bounded, each of the $n=N/2$ factors of $g_N(t)$ is $1-\frac1N+O(\frac1{N^2})$. This gives the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:uniform}
+\begin{enumerate}
+\item[(a)] Let $1\le\ell\le N^{2/3}$. Under $\Qlaw$ all the $\ell$-tuples of disjoint perfect matchings have the same probability to be $(M_1,\dots,M_\ell)$, up to a factor $1+O(\ell^3/N^2)$.
+\item[(b)] Let $k$ be fixed, and let $\U_k$ be the uniform law on the $k$-tuples of disjoint perfect matchings of $K_N$. If $\ell^3/N^2\to0$, then for all distinct $i_1,\dots,i_k\le\ell$ the law of $(M_{i_1},\dots,M_{i_k})$ under $\Qlaw$ has a density $1+O(\ell^3/N^2)$ with respect to $\U_k$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If $F_t$ is the union of $t\le\ell$ disjoint perfect matchings, we apply Lemma~\ref{lem:ratio} to these matchings one after the other. We get
+\[
+ Z(K_N\setminus F_t)=z_N(t)\Bigl(1+O\Bigl(\frac{t(t+1)}{N^2}\Bigr)\Bigr),\qquad z_N(t)=(N-1)!!\prod_{i=0}^{t-1}g_N(i).
+\]
+The probability in (a) is $\prod_{t<\ell}Z(K_N\setminus F_t)^{-1}=\bigl(1+O(\ell^3/N^2)\bigr)\prod_{t<\ell}z_N(t)^{-1}$. For (b), by (a) we may replace $\Qlaw$ by the uniform law on $\ell$-tuples of disjoint matchings, at the cost of such a factor. This law is exchangeable, so we may consider the first $k$ matchings. The number of ways to extend them to an $\ell$-tuple is $\prod_{k\le t<\ell}z_N(t)(1+O(\frac{t(t+1)}{N^2}))$, which is constant up to a factor $1+O(\ell^3/N^2)$.
+\end{proof}
+
+Finally we record the probability $p$ that a uniform matching forms a Hamilton cycle with a given perfect matching $M$. The matchings with this property are obtained by putting the $n$ edges of $M$ in a cyclic order and by choosing their directions, up to reversal of the whole. So their number is $2^{n-1}(n-1)!$, and by Stirling's formula
+\begin{equation}\label{eq:p}
+ p=\frac{2^{n-1}(n-1)!}{(N-1)!!}=\sqrt{\frac\pi{2N}}\Bigl(1+O\Bigl(\frac1N\Bigr)\Bigr),\qquad p\,\e^{1/2}=p_0\Bigl(1+O\Bigl(\frac1N\Bigr)\Bigr).
+\end{equation}
+Let $\delta$ be the probability that a uniform matching is disjoint from $M$. By Lemma~\ref{lem:ratio} with $t=0$,
+\begin{equation}\label{eq:delta}
+ \delta=\frac{Z(K_N\setminus M)}{(N-1)!!}=\e^{-1/2}\Bigl(1+O\Bigl(\frac1N\Bigr)\Bigr).
+\end{equation}
+Two matchings which form a Hamilton cycle are disjoint. So a uniformly random perfect matching \emph{which is disjoint from $M$} forms a Hamilton cycle with $M$ with probability $p/\delta=p_0(1+O(\frac1N))$. This is where $p_0$ comes from.

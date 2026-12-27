@@ -1,0 +1,69 @@
+\section{From the sample to the whole graph}\label{sec:spectrum}
+
+\begin{proposition}\label{prop:spectrum}
+For every $\eps>0$, with probability $1-o(1)$ under $\U$ one has $|\lambda_i|\le\eps d_0$ for all $i\ge2$.
+\end{proposition}
+
+\begin{proof}
+We may assume that $\eps\le\frac12$. Let $\mathcal B$ be the event that all the degrees of $\RG$ lie between $\frac12d_0$ and $2d_0$ and that $|\lambda_i|>\eps d_0$ for some $i\ge2$. By Proposition~\ref{prop:degrees} it suffices to show that $\U(\mathcal B)\to0$. On $\mathcal B$, let $\lambda=\lambda_i$, and let $x$ and $y$ be orthogonal unit eigenvectors of $A$ for $\lambda_1$ and $\lambda$. Note that $\lambda_1\ge\frac12d_0$, since $\lambda_1$ is at least the mean degree.
+
+\emph{The eigenvectors are spread out.} Let $w\in\{x,y\}$, with the eigenvalue $\lambda_w$. For every round $a$, the Cauchy--Schwarz inequality gives $\lambda_w^2w_a^2=\bigl(\sum_bA_{ab}w_b\bigr)^2\le\deg(a)\sum_bA_{ab}w_b^2$. Hence
+\begin{equation}\label{eq:spread}
+ \lambda_w^2\max_aw_a^2\le2d_0,\qquad\max_aw_a^2\le\frac2{\eps^2d_0}.
+\end{equation}
+
+\emph{A random sample.} Let $q=\frac s{2D}$, with $s$ as in Section~\ref{sec:sample}. Independently of $\Fac$, we put each round in a set $I_*$ with probability $q$, independently for different rounds. With probability $1-o(1)$ this set has at most $s$ elements. We then complete it at random to a set $I$ of $s$ rounds. For a set $I$ of rounds let $A_I$ be the submatrix of $A$ with the rows and the columns in $I$. The set $I$ is independent of $\Fac$, and the rounds are exchangeable under $\U$. So under $\U$ the singular values of $A_I$ have the same law as those of the matrix $A_s$ of Section~\ref{sec:sample}. As $A_{I_*}$ is a submatrix of $A_I$, we have $\sigma_2(A_I)\ge\sigma_2(A_{I_*})$.
+
+\emph{Restriction of the eigenvectors.} We fix $\Fac\in\mathcal B$; the following probabilities and variances concern the choice of $I_*$, and the constants may depend on $\eps$. Let $\xi_a$ be the indicator of $a\in I_*$. For $w,w'\in\{x,y\}$ let
+\[
+ G_{ww'}=\sum_a\xi_aw_aw_a',\qquad T_{ww'}=\sum_{a,b}A_{ab}\,\xi_a\xi_b\,w_aw_b' .
+\]
+Let $\delta_{ww'}$ be $1$ if $w=w'$ and $0$ otherwise. Then $\E G_{ww'}=q\delta_{ww'}$ and, by \eqref{eq:spread}, $\Var G_{ww'}\le q\sum_aw_a^2w_a'^2\le Cq/d_0$.
+
+As the diagonal of $A$ vanishes, $\E T_{ww'}=q^2\sum A_{ab}w_aw_b'=q^2\lambda_w\delta_{ww'}$. For the variance we write $T_{ww'}=\sum_{a,b}u_{ab}\xi_a\xi_b$ with the symmetric coefficients $u_{ab}=\frac12A_{ab}(w_aw_b'+w_bw_a')$. Two products $\xi_a\xi_b$ and $\xi_{a_1}\xi_{b_1}$ are independent if they have no common index. If they have exactly one, their covariance is $q^3-q^4$, and if they have two, it is $q^2-q^4$. So
+\begin{align}
+ \Var T_{ww'}&=4(q^3-q^4)\sum_a\,\sum_{b\ne b_1}u_{ab}u_{ab_1}+2(q^2-q^4)\sum_{a,b}u_{ab}^2\notag\\
+ &\le4q^3\sum_a\Bigl(\sum_bu_{ab}\Bigr)^2+2q^2\sum_{a,b}u_{ab}^2\le8q^3d_0+2q^2.\label{eq:varT}
+\end{align}
+For the last step, $\sum_bu_{ab}=\frac12\bigl(w_a(Aw')_a+w_a'(Aw)_a\bigr)$, and $(Aw)_a^2\le\deg(a)\sum_bw_b^2\le2d_0$, and the same for $w'$; so the first sum is at most $2d_0$. The second sum is at most $\sum_{a,b}\frac12(w_a^2w_b'^2+w_b^2w_a'^2)=1$.
+
+Now $qd_0=\frac{sd_0}{2D}=\frac{d_s}2\to\infty$. So $\Var G_{ww'}=o(q^2)$ and $\Var T_{ww'}=o\bigl((q^2d_0)^2\bigr)$. By Chebyshev's inequality, with probability $1-o(1)$,
+\begin{equation}\label{eq:gram}
+ G_{ww'}=q(\delta_{ww'}+o(1)),\qquad T_{ww'}=q^2(\lambda_w\delta_{ww'}+o(d_0)),
+\end{equation}
+for all $w,w'\in\{x,y\}$, uniformly in $\Fac\in\mathcal B$.
+
+\emph{Two large singular values.} Suppose that \eqref{eq:gram} holds. For a unit vector $w$ in the plane spanned by $x$ and $y$, let $w'$ be the unit vector proportional to $Aw$; it is in the same plane. Let $\bar w$ and $\bar w'$ be the restrictions of $w$ and $w'$ to $I_*$. By \eqref{eq:gram} their norms are $(1+o(1))\sqrt q$, and
+\[
+ \bar w'^\trans A_{I_*}\bar w=q^2\bigl(\norm{Aw}+o(d_0)\bigr)\ge q^2(\eps-o(1))d_0 ,
+\]
+since $\lambda_1$ and $|\lambda|$ are at least $\eps d_0$. So $\norm{A_{I_*}\bar w}\ge(\eps-o(1))\,qd_0\norm{\bar w}$ for all the vectors $\bar w$, which form a space of dimension $2$. Hence $\sigma_2(A_{I_*})\ge\frac12\eps qd_0=\frac14\eps d_s$.
+
+\emph{Conclusion.} We have shown that $(1-o(1))\,\U(\mathcal B)\le\U\bigl(\sigma_2(A_s)\ge\frac14\eps d_s\bigr)+o(1)$. This event is determined by the first $s$ rounds. By Theorem~\ref{thm:entropy} and Pinsker's inequality its probability under $\U$ differs by $o(1)$ from its probability under $\Qlaw$, which tends to $0$ by Proposition~\ref{prop:sample} and Markov's inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+Part (i) is Proposition~\ref{prop:degrees}, and the first half of (ii) is Proposition~\ref{prop:spectrum}. For the second half let $0<\eps\le1$, and suppose that all the degrees are in $(1\pm\frac\eps8)d_0$ and that $|\lambda_i|\le\frac\eps8d_0$ for $i\ge2$; this has probability $1-o(1)$. Then $|\lambda_1-d_0|\le\frac\eps8d_0$. Let $w=D^{-1/2}\one$. As the degrees are close to $d_0$, we have $\norm{Aw-d_0w}\le\frac\eps8d_0$. Let $x$ be a unit eigenvector for $\lambda_1$ and $\rho$ the norm of the component of $w$ orthogonal to $x$. On this component $A-d_0$ has all its eigenvalues of modulus at least $(1-\frac\eps8)d_0$, so $\rho\le\frac{\eps/8}{1-\eps/8}\le\frac\eps6$. The norm of $xx^\trans-ww^\trans$ is $\rho$. Since $p_0J=d_0ww^\trans$,
+\[
+ \norm{A-p_0J}\le\norm{A-\lambda_1xx^\trans}+|\lambda_1-d_0|+d_0\norm{xx^\trans-ww^\trans}\le\Bigl(\frac\eps8+\frac\eps8+\frac\eps6\Bigr)d_0\le\eps d_0.\qedhere
+\]
+\end{proof}
+
+For the next sections we need Theorem~\ref{thm:graph} in the form of a lower bound for boundaries. For a graph $H$ on a set $V$ and for $S,T\subset V$, let $\bd_H(S,T)$ be the number of ordered pairs $(x,y)$ of adjacent vertices of $H$ for which exactly one of the statements $x\in S$ and $y\in T$ is true. The sets $S$ and $T$ are arbitrary; they may intersect. The number of ordered pairs of adjacent vertices with $x\in S$ and $y\in T$ is denoted by $e_H(S,T)$, so that
+\begin{equation}\label{eq:bd}
+ \bd_H(S,T)=\sum_{x\in S}\deg x+\sum_{y\in T}\deg y-2e_H(S,T).
+\end{equation}
+
+\begin{corollary}\label{cor:boundary}
+For every $\eps>0$, with probability $1-o(1)$ under $\U$ all the degrees of $\RG$ are in $(1\pm\eps)d_0$, and
+\[
+ \bd_\RG(S,T)\ge\bigl(\tfrac12-\eps\bigr)d_0(|S|+|T|)\qquad\text{for all }S,T\subset\{1,\dots,D\}\text{ with }|S|+|T|\le D .
+\]
+\end{corollary}
+\begin{proof}
+We apply Theorem~\ref{thm:graph} with $\eps/2$. By part (ii)
+\[
+ 2e_\RG(S,T)\le2p_0|S||T|+\eps d_0\sqrt{|S||T|}\le d_0\frac{(|S|+|T|)^2}{2D}+\frac\eps2d_0(|S|+|T|)\le\frac{1+\eps}2d_0(|S|+|T|),
+\]
+and the first two terms of \eqref{eq:bd} are together at least $(1-\frac\eps2)d_0(|S|+|T|)$.
+\end{proof}

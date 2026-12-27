@@ -1,0 +1,53 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,float}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\U}{\mathbb{U}}             % uniform law on Latin squares
+\newcommand{\Q}{\mathbb{Q}}             % law of the row by row construction
+\newcommand{\EU}{\E_{\U}}
+\newcommand{\EQ}{\E_{\Q}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\J}{\mathbf{J}}             % all-ones matrix
+\newcommand{\past}{\mathcal{G}}         % the past of the construction
+\newcommand{\Ent}{\mathsf{H}}           % relative entropy
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\Spec}{\mathcal{S}}         % spectral event
+\newcommand{\Ham}{\mathcal{H}}          % the event that two rows form a single cycle
+\newcommand{\h}{h}                      % its indicator function
+\newcommand{\X}{\mathsf{X}}             % normalised sum of quotients
+\newcommand{\Lg}{\mathsf{L}}            % logarithm of the determinant
+\newcommand{\Mart}{\mathsf{M}}          % martingale part
+\newcommand{\Comp}{\mathsf{D}}          % compensator part
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cen}{\zeta}                % centred indicator of an edge
+\newcommand{\cut}{\vartheta}            % truncation
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}

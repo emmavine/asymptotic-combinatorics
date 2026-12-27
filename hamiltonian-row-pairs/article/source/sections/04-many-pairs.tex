@@ -1,0 +1,75 @@
+\section{The new row and several previous rows}\label{sec:many}
+
+\subsection{A rough bound}
+We now bound the probability that the new row forms Hamiltonian pairs with $k$ given previous rows. We need this for $k=2$, where a loss of a small power of $n$ is allowed, and for $k$ almost as large as $n$.
+
+\begin{proposition}\label{prop:joint}
+There are constants $c,C>0$ (which depend on $\delta$ and $\kappa$) such that for $n$ large, for every history with $t\le\tau$, for all integers $m,k$ with $n^\delta\le m\le cn$ and $1\le k\le m/\log^2n$, and for all distinct $r_1,\dots,r_k\le t$,
+\[
+ \Q\bigl(\Ham_{r_1,t+1}\cap\dots\cap\Ham_{r_k,t+1}\bigm|\past_t\bigr)\le\e^{-cm}+\Bigl(\frac{Cm}n\Bigr)^{(1-\delta)k}.
+\]
+\end{proposition}
+
+\begin{proof}
+We write $N=M_{t+1}$, $N_i=M_{r_i}$ and $F=A_t$, regarded as a graph. We reveal the values $N(x)$ of the new row one after the other, for the columns $x$ taken in a uniformly random order which is independent of $N$. When $M$ columns remain, let $R$ be the set of these columns and $R'$ the set of the $M$ symbols which have not appeared. Given what has been revealed, the restriction of $N$ to $R$ is a uniformly random perfect matching of the graph $\Gamma$ induced by $G_t$ on $R$ and $R'$, and the next column $x$ is uniformly distributed in $R$. The next symbol $N(x)$ is uniformly distributed in $R'$, because every perfect matching of $\Gamma$ has exactly one edge at each symbol. We consider the steps with $M>m$. We say that an event is \emph{negligible} if its probability is at most $\e^{-c'm}$, with a constant $c'>0$ which depends only on $\delta$ and $\kappa$.
+
+\emph{Closing a cycle.} Fix $i$. The arrows $x\mapsto N_i^{-1}(N(x))$, for the revealed columns $x$, form cycles and paths. Every $x\in R$ is the end of exactly one path, which may consist of $x$ alone. If $w$ is the first column of this path, then the symbol $N_i(w)$ has not appeared, and we put $\beta_i(x)=N_i(w)\in R'$. This defines a bijection $\beta_i\colon R\to R'$. If the next column is $x$ and $N(x)=y$, then a cycle of $N_i^{-1}N$ is closed at this step if and only if $y=\beta_i(x)$. If this happens before the last column, $\Ham_{r_i,t+1}$ does not occur. If $y\ne\beta_i(x)$, let $x_i'=\beta_i^{-1}(y)$. Then after this step the value of $\beta_i$ at $x_i'$ is $\beta_i(x)$, and the other values of $\beta_i$ on $R\setminus\{x\}$ do not change. At the beginning $\beta_i=N_i$.
+
+\emph{Regularity.} Let $\mathcal R_M$ be the event that every column of $R$ has at most $2\kappa M$ non-neighbours in $R'$, and every symbol of $R'$ at most $2\kappa M$ non-neighbours in $R$. Given $N$, the set $R$ is a uniformly random set of $M$ columns. For a symbol $y$ the number of its $F$-neighbours in $R$, and for a column $x$ the number of its $F$-neighbours in $R'$, which is the number of the elements of $R$ in the set $N^{-1}(N_F(x))$ of $t$ columns, are hypergeometric variables of mean $\frac{tM}n\le\kappa M$. Each of them exceeds $2\kappa M$ with probability at most $\e^{-\kappa M/3}$. So the event that $\mathcal R_M$ fails for some $M\ge m$ is negligible. On $\mathcal R_M$, Lemma~\ref{lem:crude} gives for the conditional probabilities
+\begin{equation}\label{eq:pibounds}
+ \frac{1-3\kappa}M\le\pi_\Gamma(xy)\le\frac{1+5\kappa}M\qquad\text{for every edge $xy$ of $\Gamma$}.
+\end{equation}
+
+\emph{Forbidden pairs.} Fix $i$ and let $B_M$ be the number of $x\in R$ such that $(x,\beta_i(x))\in F$. Consider a step where the column $x$ and the symbol $y=N(x)$ are revealed, and let $x_i'=\beta_i^{-1}(y)$. Then
+\[
+ B_{M-1}=B_M-I_1-I_2+I_3,
+\]
+where $I_1$, $I_2$, $I_3$ are the indicator functions of the events $(x,\beta_i(x))\in F$, $(x_i',y)\in F$ and $(x_i',\beta_i(x))\in F$. This is clear if $y\ne\beta_i(x)$; if $y=\beta_i(x)$, then $x_i'=x$ and $(x,y)\in G_t$, so the three functions vanish. As $x$ and $y$ are uniformly distributed in $R$ and $R'$, each of the first two events has conditional probability exactly $\frac{B_M}M$. Suppose that $\mathcal R_M$ holds. For the third event, $x_i'$ must be one of the at most $2\kappa M$ neighbours of $\beta_i(x)$ in $F\cap(R\times R')$, and $N(x)=\beta_i(x_i')$; by \eqref{eq:pibounds} its conditional probability is at most $\frac{1+5\kappa}M2\kappa M\le2.1\kappa$. Since $\e^u\le1+u+u^2$ for $|u|\le1$ and $(I_3-I_1-I_2)^2\le2I_1+2I_2+I_3$, we obtain for $0\le\theta\le\frac1{16}$
+\[
+ \E\bigl[\e^{\theta(B_{M-1}-B_M)}\bigm|\,\cdot\,\bigr]\le1+\theta\Bigl(2.1\kappa-\frac{2B_M}M\Bigr)+\theta^2\Bigl(2.1\kappa+\frac{4B_M}M\Bigr)\le\exp\Bigl(2.3\kappa\theta-\frac74\,\theta\,\frac{B_M}M\Bigr),
+\]
+where $\E[\,\cdot\,|\,\cdot\,]$ is the conditional expectation given the state before the step. Let $m\le\ell\le c_0n$, where $c_0=(\frac\delta{20})^2$; we suppose that $c\le c_0$ in the proposition. Let $\theta_M=\frac1{16}(\frac\ell M)^{3/2}$ for $\ell\le M\le n$. Then $\theta_{M-1}(1-\frac7{4M})\le\theta_M$, and so $\E[\e^{\theta_{M-1}B_{M-1}}|\,\cdot\,]\le\exp(\theta_MB_M+2.3\kappa\,\theta_{M-1})$. We iterate this from $M=n$ to $M=\ell+1$, together with the indicator functions of the events $\mathcal R_M$. As $B_n\le n$ and $\sum_{M\ge\ell}(\frac\ell M)^{3/2}\le1+2\ell\le2.1\,\ell$, this gives
+\[
+ \E\bigl[\e^{B_\ell/16};\text{ no $\mathcal R_M$ with $M>\ell$ fails}\bigr]\le\exp\Bigl(\theta_nn+2.3\kappa\sum_{M=\ell}^{n-1}\theta_M\Bigr)\le\exp\Bigl(\frac\ell{16}\Bigl(\sqrt{\frac\ell n}+5\kappa\Bigr)\Bigr).
+\]
+Here $\sqrt{\ell/n}\le\frac\delta{20}$ and $5\kappa\le\frac\delta{10}$. By Markov's inequality the probability that no such $\mathcal R_M$ fails and $B_\ell>\frac\delta5\ell$ is at most $\exp(-\frac\ell{16}\cdot\frac\delta{20})$. We conclude that the event that $B_M>\frac\delta5M$ for some $M\in[m,c_0n]$ and some $i\le k$ is negligible.
+
+\emph{Coincidences.} Let $\Psi_M$ be the number of pairs $(z,i)$, $z\in R$, $i\le k$, such that $\beta_i(z)=\beta_{i'}(z)$ for some $i'\ne i$. We have $\Psi_n=0$, because two rows agree nowhere. In a step, each $\beta_i$ changes at one point $z=x_i'$ at most, where $\beta_i(z)=y$ is replaced by $\beta_i(x)$. When does a pair become a new member of the set counted by $\Psi$? If $\beta_i$ and $\beta_{i'}$ both change at $z$ and have the same new value, then they had the same old value $y$, and $(z,i)$ was already counted. So a new coincidence is one between some $\beta_i$ which changes at $z$ and some $\beta_{i'}$ which does not. Let $a$ be the number of the indices $i$ for which there is such an $i'$. For each of them, at most one index $i'$ which was not counted at $z$ has the value $\beta_{i'}(z)=\beta_i(x)$. So the new members of the set are among the pairs $(z,i)$, for these indices $i$, and for each of them at most one pair $(z,i')$. Hence $\Psi$ increases by at most $2a\le2k$. For given $x$ and $i\ne i'$ the coincidence requires $\beta_{i'}(z)=\beta_i(x)$, which determines $z$, and then $y=\beta_i(z)$. So on $\mathcal R_M$ the conditional expectation of $a$ is at most $k^2\frac{1+5\kappa}M$. Since $\e^u\le1+2u$ for $0\le u\le1$,
+\[
+ \E\Bigl[\exp\Bigl(\frac{\Psi_{M-1}-\Psi_M}{2k}\Bigr)\Bigm|\,\cdot\,\Bigr]\le1+\frac{2k(1+5\kappa)}M\le\e^{3k/M}.
+\]
+So, as long as no $\mathcal R_M$ fails, $\exp(\Psi_{\ell}/2k)$ has expectation at most $\exp(3k\sum_{M>\ell}\frac1M)\le\e^{6m/\log n}$, and the probability that $\Psi_{\ell}>\frac\delta5k\ell$ is at most $\exp(\frac{6m}{\log n}-\frac\delta{10}\ell)$. The event that this happens for some $\ell\ge m$ is negligible.
+
+\emph{Conclusion.} Consider a step with $m<M\le c_0n$, before which none of the bounds above has failed. For a given $x$, the pairs $(x,i)$ which are not counted by $\Psi_M$ give different values $\beta_i(x)$. By \eqref{eq:pibounds}, the probability that a cycle is closed for at least one $i$ is at least
+\[
+ \frac1M\sum_{x\in R}\frac{1-3\kappa}M\,\bigl|\{\beta_i(x):i\le k\}\cap N_\Gamma(x)\bigr|\ge\frac{1-3\kappa}{M^2}\Bigl(kM-k\,\frac\delta5M-\frac\delta5kM\Bigr)\ge\Bigl(1-\frac\delta2\Bigr)\frac kM .
+\]
+If the $k$ events of the proposition occur, then no cycle is closed before the last step. Multiplying the conditional probabilities, together with the indicator functions of the event that no bound has failed so far, we obtain that the probability in the proposition is at most the probability of a negligible event plus
+\[
+ \prod_{m<M\le c_0n}\Bigl(1-\Bigl(1-\frac\delta2\Bigr)\frac kM\Bigr)\le\Bigl(\frac{Cm}n\Bigr)^{(1-\delta/2)k}.
+\]
+There are at most $n^3$ negligible events in the whole argument, and $m\ge n^\delta$.
+\end{proof}
+
+\subsection{Consequences}
+Let $W_s=\sum_{r<s}\h_{rs}$ be the number of previous rows which form a Hamiltonian pair with the row $s$.
+
+\begin{corollary}\label{cor:tails}
+For $n$ large, for every history with $t\le\tau$ and $s=t+1$:
+\begin{enumerate}
+\item[(a)] $\Q(\Ham_{rs}\cap\Ham_{r's}|\past_t)\le n^{-2+6\delta}$ for all $r\ne r'$, $r,r'\le t$;
+\item[(b)] $\Q(W_s\ge w|\past_t)\le2\exp(-w\,n^{-3\delta})$ for every real $w\ge n^{4\delta}$;
+\item[(c)] $\EQ[\exp(2n^{-4\delta}W_s)|\past_t]\le C$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Take $k=2$ and $m=\lceil n^\delta\rceil$ in the proposition: $(Cn^{\delta-1})^{2(1-\delta)}\le\frac12n^{-2+6\delta}$.
+
+(b) We may suppose that $w$ is an integer and $w\le t$. Let $m=\lceil wn^{-2\delta}\rceil$ and $k=\lfloor m/\log^2n\rfloor$; then $n^\delta\le m\le cn$ and $k\le\frac w2$. If $W_s\ge w$, there are at least $\binom wk$ sets of $k$ rows of $\{1,\dots,t\}$ which all form Hamiltonian pairs with $s$. There are $\binom tk\le n^k$ sets of $k$ rows, and $\binom tk/\binom wk\le(\frac t{w-k})^k\le(\frac{2n}w)^k$. By Markov's inequality and the proposition
+\[
+ \Q(W_s\ge w|\past_t)\le n^k\e^{-cm}+\Bigl(\frac{2n}w\Bigl(\frac{Cm}n\Bigr)^{1-\delta}\Bigr)^k .
+\]
+Since $k\log n\le m/\log n$, the first term is at most $\e^{-cm/2}$. In the second one, $\frac{2n}w(\frac{Cm}n)^{1-\delta}\le C\frac mw(\frac nm)^\delta\le Cn^{-\delta}$, so it is at most $\e^{-k}$. Both exponents are larger than $wn^{-3\delta}$.
+
+(c) Let $\theta=n^{-4\delta}$. The values $W_s\le n^{4\delta}$ contribute at most $\e^2$, and by (b) the others contribute at most $\sum_{w\ge n^{4\delta}}2\exp(2\theta w-wn^{-3\delta})$, which tends to $0$.
+\end{proof}

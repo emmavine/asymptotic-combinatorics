@@ -1,0 +1,79 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Pairs of rows of a random Latin square}
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with $n$ symbols, such that every symbol occurs exactly once in each row and in each column. Two rows are related by a permutation of the columns: go from a column to its symbol in the first row, and then to the column which contains this symbol in the second row. We say that the two rows form a \emph{Hamiltonian pair} if this permutation is a single cycle of length $n$. Let $\Lat_n$ be the number of Latin squares of order $n$.
+
+In a uniformly random Latin square of order $n$ two given rows form a Hamiltonian pair with probability $(1+o(1))\frac{\e}n$. This was proved by Kopfov\'a, Kwan, Montgomery and Petrova \cite[Theorem~1.5(b)]{KKMP}; it is the probability that a uniformly random permutation without fixed points is a single cycle, up to the factor $1+o(1)$. What about several pairs at the same time?
+
+\begin{maintheorem}\label{thm:main}
+Let $\pro_n$ be the probability that $\lfloor n/2\rfloor$ given disjoint pairs of rows of a uniformly random Latin square of order $n$ are all Hamiltonian. As $n\to\infty$,
+\[
+ \pro_n=(1+o(1))\Bigl(\frac{\e}n\Bigr)^{\lfloor n/2\rfloor}.
+\]
+\end{maintheorem}
+
+So the pairs behave as if they were independent, up to a factor which tends to one, although there are as many of them as possible and the event has the very small probability $\e^{-(\frac12+o(1))n\log n}$. If the probability of each pair, given the others, were known only up to a constant factor, there would remain a factor $\e^{O(n)}$, and relative errors of order $\frac1n$ would still give a constant factor. Comparisons in total variation between a random Latin square and simpler models say nothing on events of this size.
+
+\subsection{Hamiltonian decompositions}
+A row is a perfect matching between columns and symbols, and a Latin square is a list of $n$ disjoint perfect matchings of the complete bipartite graph $K_{n,n}$. A pair of rows is Hamiltonian if and only if the union of the two matchings is a Hamilton cycle of $K_{n,n}$. A \emph{Hamiltonian decomposition} of $K_{n,n}$ is a set of $\lfloor\frac n2\rfloor$ Hamilton cycles without common edges; if $n$ is even they contain all the edges, and if $n$ is odd a perfect matching is left over. The vertices are labelled, the cycles are not oriented and not ordered. Let $\HD_n$ be the number of Hamiltonian decompositions. Every Hamilton cycle is in two ways the union of an ordered pair of matchings. Hence
+\begin{equation}\label{eq:HDp}
+ 2^{\lfloor n/2\rfloor}\,\Bigl\lfloor\frac n2\Bigr\rfloor!\;\HD_n=\pro_n\,\Lat_n ,
+\end{equation}
+since both sides count the Latin squares whose pairs of rows $(1,2),(3,4),\dots$ are Hamiltonian. So Theorem~\ref{thm:main} is equivalent to the following statement.
+
+\begin{maincorollary}\label{cor:HD}
+As $n\to\infty$,
+\[
+ \HD_n\sim\frac{\Lat_n}{\lfloor n/2\rfloor!}\Bigl(\frac{\e}{2n}\Bigr)^{\lfloor n/2\rfloor}.
+\]
+\end{maincorollary}
+
+We do not use a formula for $\Lat_n$. Mineev and Devin \cite{Mineev}, with a formal proof in Lean, and Mira \cite{Mira} announce that $\Lat_n\sim\e^{5/6-n/2}(n!)^{3n}/(n^2)!$. With this formula the corollary becomes
+\[
+ \HD_n\sim\e^{5/6-n/2+\lfloor n/2\rfloor}\,\frac{(n!)^{3n}}{(n^2)!\,\lfloor n/2\rfloor!\,(2n)^{\lfloor n/2\rfloor}} .
+\]
+We have not verified the proofs of \cite{Mineev,Mira}.
+
+\subsection{Small orders}
+Table~\ref{tab:values} gives $\HD_n$ for $n\le8$, computed by exhaustive enumeration, and the quotient of $\pro_n$ by $(\e/n)^{\lfloor n/2\rfloor}$. For $9\le n\le11$ the quotient is estimated by a weighted random construction (Section~\ref{sec:remarks}) and the known values of $\Lat_n$ \cite{OEIS}.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$n$&$\HD_n$&$\Lat_n$&$\pro_n\,(n/\e)^{\lfloor n/2\rfloor}$\\
+\midrule
+3&6&12&1.1036\\
+4&36&576&1.0827\\
+5&5760&161280&0.9667\\
+6&1555200&812851200&0.9876\\
+7&74888755200&61479419904000&0.9985\\
+8&3777313023590400&108776032459082956800&1.0004\\
+9&&&$0.9986\pm0.0005$\\
+10&&&$0.9982\pm0.0010$\\
+11&&&$0.9985\pm0.0015$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Hamiltonian decompositions of $K_{n,n}$. The last three quotients are estimates with their standard errors.}\label{tab:values}
+\end{table}
+
+\subsection{What was known, and credits}\label{ss:credit}
+\emph{Pairs of rows.} The case of one pair is due to Kopfov\'a, Kwan, Montgomery and Petrova, as said above; bounds were known before by Cavenagh, Greenhill and Wanless \cite{CGW}, whose paper we know only through \cite{KKMP}. Gill, Mammoliti and Wanless \cite[Section~7]{GMW} conjectured that almost every Latin square has a Hamiltonian pair of rows, and thought it likely that their number is typically linear in $n$. The fluctuations of this number are the subject of another preprint \cite{Rows}. For two pairs, disjoint or with a common row, a preprint of Le \cite{Le} announces the probability $(1+o(1))(\e/n)^2$, and a proof of the conjecture of Gill, Mammoliti and Wanless; according to its page it is mainly AI-generated and has not been checked by a human, and we know it only in part. The Latin squares in which \emph{all} pairs of rows are Hamiltonian correspond to the perfect one-factorizations of $K_{n,n}$, see Allsop and Wanless \cite{AW}; our result does not concern them.
+
+\emph{Hamiltonian decompositions.} Glebov, Luria and Sudakov \cite{GLS} proved that an $r$-regular graph with $N$ vertices has at most $((1+o(1))r/\e^2)^{Nr/2}$ Hamiltonian decompositions if $r\to\infty$, and $r^{(1+o(1))rN/2}$ of them if $r$ is even and $r\ge cN$ with a constant $c>\frac12$. The upper bound applies to $K_{n,n}$; the lower bound does not, since here $r=n$ is exactly one half of the number of vertices. For regular oriented graphs see Ferber, Long and Sudakov \cite{FLS}. For complete graphs of odd order an asymptotic formula is proved in our preprint \cite{HDc}. We have not found any asymptotic result for $\HD_n$, even for its logarithm, nor a table of its values. Our search used arXiv, the web, the repository Hexagon, the registry Palomar and the On-Line Encyclopedia of Integer Sequences; it did not include the databases of mathematical reviews, and it is not exhaustive.
+
+\emph{The method} is that of \cite{HDc} for complete graphs, and of the second part of \cite{Int} for Latin squares, and it owes to earlier work what these papers owe. To Mira \cite{Mira} are due the comparison of the number of squares with a product of mean values, the comparison of consecutive degrees, the comparison of logarithms by means of words in which every colour is repeated, the reduction of the logarithm to finitely many subgraph counts, and the idea of paying for the last steps of the construction by early blocks. The Gaussian representation of Section~\ref{sec:polynomial} rests on an identity of Divoux and Wang \cite[Lemma~3.5 and proof of Proposition~3.8]{DW}, and the use of a Gamma variable on their Lemma~3.4. We do not use any statement of \cite{Mira}, and we have not checked its proofs. The integral formula of Lemma~\ref{lem:integral} is due to Boccara \cite{Boc}. We know it through Desai \cite[Section~2]{Des}, from whom we also take its proof and the symmetry which makes the sign of the permutation visible.
+
+\emph{Formal verification.} \leanstatus
+
+\subsection{The idea}\label{ss:idea}
+Remove from $K_{n,n}$ a random pair of matchings which form a Hamilton cycle, then a second one from the remaining graph, and so on; if $n$ is odd, remove first a random perfect matching. Let $\HP(G)$ be the number of ordered pairs of perfect matchings of $G$ which form a Hamilton cycle, and let $y_j$ be its mean over all $j$-regular bipartite graphs. If $\HP$ were always close to its mean, the number of lists of pairs would be close to the product of the $y_j$. As in \cite{HDc}, this is made rigorous by three facts: $\HP$ is concentrated when $j\to\infty$; the number of decompositions of a random $k$-regular graph is concentrated when $k\to\infty$ slowly; and an entropy inequality treats the structured graphs which come from a uniformly random decomposition. The bipartite case differs in the following points.
+
+\emph{Signs.} The second fact is a second moment: we have to consider two decompositions of the same $k$-regular graph into Hamiltonian pairs, and the probability that all the pairs of both are Hamiltonian, given how the two decompositions overlap. A Hamiltonian pair of matchings has a prescribed product of signs, namely $(-1)^{n-1}$. So the two decompositions are strongly correlated: given the overlap, the probability is either zero or twice what independence would give. We show that this is the only effect, in an exact form: if one introduces the overlaps one by one, the sign has mean \emph{exactly} zero until the last step \eqref{eq:meansign}. And the two cases balance each other, because the signed sum over all overlaps is the moment of a determinant instead of a permanent, and it is exponentially smaller.
+
+\emph{Two long cycles.} In \cite{HDc} a whole section is needed to estimate the probability that a random matching forms a Hamilton cycle with each of two given matchings. Here this is the probability that $\sigma$ and $\pi\sigma$ are both long cycles, where $\sigma$ is a random permutation, and Boccara's formula gives it at once.
+
+\emph{The polynomial.} The logarithm of $\HP(G)$ is a combination of finitely many subgraph counts. As in \cite{HDc} this comes from a polynomial without zeros in a large disc. The probability that a random Hamilton cycle contains a set of paths now depends on the parity of their lengths, and two Gamma variables are needed instead of one.
+
+\emph{The constant.} The quotient $\rat_j=y_j/(z_jz_{j-1})$, where $z_j$ is the mean number of perfect matchings of a $j$-regular graph, satisfies \emph{exactly} $\rat_j=\rat_{n+2-j}$. So only dense graphs matter. For them $\log(n\rat_j)$ is, up to $O(n^{-2})$, a quadratic polynomial in $\frac nj$, and the symmetry forces this polynomial to be constant. Its value for $j=n$ is $1$. So no coefficient has to be computed, and $\rat_j=\frac{\e}n(1+O(n^{-2}))$ at every density. As $\Lat_n$ is asymptotic to the product of the $z_j$, this gives the theorem for $n$ even and for $n$ odd, without any explicit enumeration.

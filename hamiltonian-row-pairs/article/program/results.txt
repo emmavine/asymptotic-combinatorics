@@ -1,0 +1,21 @@
+== exact.cpp
+n=3 squares/n!=2 sum X=6 sum X^2=18 mean=3.000000 variance=0.000000  e(n-1)/2=2.7183
+n=4 squares/n!=24 sum X=72 sum X^2=288 mean=3.000000 variance=3.000000  e(n-1)/2=4.0774
+n=5 squares/n!=1344 sum X=8640 sum X^2=57600 mean=6.428571 variance=1.530612  e(n-1)/2=5.4366
+n=6 squares/n!=1128960 sum X=7257600 sum X^2=53049600 mean=6.428571 variance=5.663265  e(n-1)/2=6.7957
+== check_formula.py
+n=7 t=2 random: n p = 2.768566494, minors = 2.768566494, det_perp(I+X) = 2.5594
+n=7 t=2 cyclic: n p = 2.768566494, minors = 2.768566494, det_perp(I+X) = 2.5594
+n=8 t=2 random: n p = 2.740928270, minors = 2.740928270, det_perp(I+X) = 2.5720
+n=8 t=3 cyclic: n p = 2.864822134, minors = 2.864822134, det_perp(I+X) = 2.6877
+== simulate.cpp
+jm  n= 20 rows= 20 samples= 57556 mean=25.824 +- 0.020 (predicted 25.824)  var/mean=0.866 +- 0.005 (1-e/n=0.864)  skewness=-0.02 +- 0.01  excess kurtosis=0.14 +- 0.02  cov(X,S^2/rows)=-2.56
+jm  n= 21 rows= 21 samples= 49324 mean=27.177 +- 0.022 (predicted 27.183)  var/mean=0.885 +- 0.006 (1-e/n=0.871)  skewness=0.32 +- 0.01  excess kurtosis=0.38 +- 0.02  cov(X,S^2/rows)=2.65
+jm  n= 40 rows= 40 samples=  6014 mean=52.814 +- 0.088 (predicted 53.006)  var/mean=0.888 +- 0.016 (1-e/n=0.932)  skewness=0.07 +- 0.03  excess kurtosis=-0.08 +- 0.06  cov(X,S^2/rows)=-2.56
+jm  n= 41 rows= 41 samples=  5562 mean=54.252 +- 0.094 (predicted 54.366)  var/mean=0.898 +- 0.017 (1-e/n=0.934)  skewness=0.17 +- 0.03  excess kurtosis=0.13 +- 0.07  cov(X,S^2/rows)=2.38
+jm  n= 60 rows= 60 samples=  1467 mean=80.171 +- 0.226 (predicted 80.189)  var/mean=0.937 +- 0.035 (1-e/n=0.955)  skewness=0.07 +- 0.06  excess kurtosis=-0.09 +- 0.13  cov(X,S^2/rows)=-2.70
+seq n= 60 rows= 30 samples=122167 mean=19.709 +- 0.012 (predicted 19.708)  var/mean=0.958 +- 0.004 (1-e/n=0.955)  skewness=0.17 +- 0.01  excess kurtosis=0.03 +- 0.01  cov(X,S^2/rows)=-1.30
+seq n= 61 rows= 30 samples=120570 mean=19.388 +- 0.012 (predicted 19.384)  var/mean=0.949 +- 0.004 (1-e/n=0.955)  skewness=0.25 +- 0.01  excess kurtosis=0.12 +- 0.01  cov(X,S^2/rows)=1.28
+seq n=120 rows= 60 samples= 25038 mean=40.074 +- 0.040 (predicted 40.095)  var/mean=0.975 +- 0.009 (1-e/n=0.977)  skewness=0.15 +- 0.02  excess kurtosis=0.02 +- 0.03  cov(X,S^2/rows)=-1.31
+seq n=240 rows=120 samples=  5039 mean=80.951 +- 0.127 (predicted 80.869)  var/mean=1.004 +- 0.020 (1-e/n=0.989)  skewness=0.13 +- 0.03  excess kurtosis=-0.02 +- 0.07  cov(X,S^2/rows)=-1.28
+seq n=400 rows=200 samples=  1419 mean=134.979 +- 0.312 (predicted 135.235)  var/mean=1.022 +- 0.038 (1-e/n=0.993)  skewness=0.15 +- 0.07  excess kurtosis=-0.06 +- 0.13  cov(X,S^2/rows)=-0.95

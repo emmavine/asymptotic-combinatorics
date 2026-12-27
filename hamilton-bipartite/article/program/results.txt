@@ -1,0 +1,81 @@
+== exact_count.cpp: HD_n
+m=4 HD=36
+m=5 HD=5760 (first cycles: 78)
+m=6 HD=1555200 (first cycles: 165)
+m=7 HD=74888755200 (first cycles: 69480)
+m=8 HD=3777313023590400 (first cycles: 337297)
+== estimate.cpp: D_n/(L_n (e/n)^[n/2]), eight runs for each order
+m=9 samples=557953 D/(L(e/m)^{[m/2]}) = 1.00119 +- 0.00131 (exact L_m)
+m=9 samples=555259 D/(L(e/m)^{[m/2]}) = 0.99935 +- 0.00131 (exact L_m)
+m=9 samples=557599 D/(L(e/m)^{[m/2]}) = 0.99705 +- 0.00130 (exact L_m)
+m=9 samples=556389 D/(L(e/m)^{[m/2]}) = 0.99827 +- 0.00130 (exact L_m)
+m=9 samples=557262 D/(L(e/m)^{[m/2]}) = 0.99785 +- 0.00130 (exact L_m)
+m=9 samples=555396 D/(L(e/m)^{[m/2]}) = 0.99797 +- 0.00131 (exact L_m)
+m=9 samples=556748 D/(L(e/m)^{[m/2]}) = 0.99788 +- 0.00131 (exact L_m)
+m=9 samples=556526 D/(L(e/m)^{[m/2]}) = 0.99919 +- 0.00131 (exact L_m)
+m=10 samples=156112 D/(L(e/m)^{[m/2]}) = 0.99685 +- 0.00276 (exact L_m)
+m=10 samples=156476 D/(L(e/m)^{[m/2]}) = 0.99939 +- 0.00276 (exact L_m)
+m=10 samples=156088 D/(L(e/m)^{[m/2]}) = 0.99869 +- 0.00276 (exact L_m)
+m=10 samples=155964 D/(L(e/m)^{[m/2]}) = 0.99745 +- 0.00276 (exact L_m)
+m=10 samples=155972 D/(L(e/m)^{[m/2]}) = 0.99755 +- 0.00276 (exact L_m)
+m=10 samples=156529 D/(L(e/m)^{[m/2]}) = 0.99782 +- 0.00276 (exact L_m)
+m=10 samples=156210 D/(L(e/m)^{[m/2]}) = 1.00326 +- 0.00276 (exact L_m)
+m=10 samples=156759 D/(L(e/m)^{[m/2]}) = 0.99444 +- 0.00276 (exact L_m)
+m=11 samples=68548 D/(L(e/m)^{[m/2]}) = 1.00302 +- 0.00429 (exact L_m)
+m=11 samples=68528 D/(L(e/m)^{[m/2]}) = 1.00386 +- 0.00428 (exact L_m)
+m=11 samples=68525 D/(L(e/m)^{[m/2]}) = 0.99225 +- 0.00419 (exact L_m)
+m=11 samples=68540 D/(L(e/m)^{[m/2]}) = 0.99217 +- 0.00426 (exact L_m)
+m=11 samples=68688 D/(L(e/m)^{[m/2]}) = 0.99583 +- 0.00424 (exact L_m)
+m=11 samples=68459 D/(L(e/m)^{[m/2]}) = 1.00187 +- 0.00429 (exact L_m)
+m=11 samples=68463 D/(L(e/m)^{[m/2]}) = 0.99866 +- 0.00427 (exact L_m)
+m=11 samples=68493 D/(L(e/m)^{[m/2]}) = 1.00028 +- 0.00428 (exact L_m)
+== rho.cpp
+m=8 j=4 K=867544  m*rho/e = 0.99962 +- 0.00025
+m=8 j=5 K=860291  m*rho/e = 0.99965 +- 0.00009
+m=8 j=6 K=921708  m*rho/e = 0.99983 +- 0.00004
+m=11 j=5 K=242987  m*rho/e = 0.99960 +- 0.00026
+m=11 j=6 K=234771  m*rho/e = 1.00000 +- 0.00016
+m=11 j=8 K=228169  m*rho/e = 0.99986 +- 0.00007
+== check_forest.py
+formula for P(S in C), m=4: True
+== check_ratio.py
+3 [0.9327, 0.9327]
+4 [-0.3038, -2.9198, -0.3038]
+5 [0.6633, 0.6633, 0.0827]
+6 [-0.1123, -0.1462, -0.1123, -0.0172]
+7 [-0.0266, -0.0266, -0.0035, 0.003]
+8 [-0.0142, -0.021, -0.0142, -0.011, -0.0004]
+== check_lemmas.py
+integral formula, all types k<=7: True
+(60,) parts 1 R= 0.0
+(30, 30) parts 2 R= 1.9672131147540983
+(2, 2, 2) parts 30 R= 1.935483870967742
+(3, 3, 3) parts 20 R= 1.9683704844889005
+(20, 20, 20) parts 3 R= 0.0
+(1, 1, 1) parts 11 R= 0.0
+row pair: exact 0.02745742394179894 Monte Carlo 0.02806 +- 0.00037456641600656086
+L_7 / asymptotic = 0.9548
+L_9 / asymptotic = 0.9646
+L_10 / asymptotic = 0.9681
+L_11 / asymptotic = 0.9708
+== parity_exact.py
+(A) sign relation: failures 0 of 600 ; signs seen {1: 502, -1: 98}
+(B) structures 1704 failures for x>=2: 0 ; x=1 gives nonzero values in 868 cases
+(C) k=2 ratio det/per (must be 1): 1
+k=4 m=1000: log10(E|det|^2m / E|per|^2m) = -340.9
+k=6 m=1000: log10(E|det|^2m / E|per|^2m) = -1014.6
+k=8 m=1000: log10(E|det|^2m / E|per|^2m) = -1926.4
+k=10 m=1000: log10(E|det|^2m / E|per|^2m) = -3022.5
+k=16 m=1000: log10(E|det|^2m / E|per|^2m) = -7120.1
+== decoupling_mc.cpp
+k=4 m=16 sign=+1 N=9e+07  P(E)=9.273e-06  ratio P(E)P(A)/(P(row)P(col)) = 2.725 +- 0.094   P(A)=0.337 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=+1 N=8.8e+07  P(E)=2.167e-05  ratio P(E)P(A)/(P(row)P(col)) = 1.959 +- 0.045   P(A)=0.244 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=+1 N=9.1e+07  P(E)=1.632e-05  ratio P(E)P(A)/(P(row)P(col)) = 2.200 +- 0.057   P(A)=0.378 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=+1 N=9e+07  P(E)=6.388e-05  ratio P(E)P(A)/(P(row)P(col)) = 1.935 +- 0.026   P(A)=0.374 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=+1 N=8.8e+07  P(E)=2.605e-05  ratio P(E)P(A)/(P(row)P(col)) = 1.951 +- 0.041   P(A)=0.238 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=+1 N=9e+07  P(E)=1.526e-05  ratio P(E)P(A)/(P(row)P(col)) = 2.209 +- 0.059   P(A)=0.871 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=+1 N=9.1e+07  P(E)=1.216e-05  ratio P(E)P(A)/(P(row)P(col)) = 2.291 +- 0.069   P(A)=0.830 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=-1 N=8.9e+07  P(E)=0.000e+00  ratio P(E)P(A)/(P(row)P(col)) = 0.000 +- 0.000   P(A)=0.386 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=-1 N=9.3e+07  P(E)=0.000e+00  ratio P(E)P(A)/(P(row)P(col)) = 0.000 +- 0.000   P(A)=0.266 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=-1 N=9e+07  P(E)=0.000e+00  ratio P(E)P(A)/(P(row)P(col)) = 0.000 +- 0.000   P(A)=0.147 (exp(-1/2)-type value 0.390)
+k=4 m=16 sign=-1 N=9.2e+07  P(E)=0.000e+00  ratio P(E)P(A)/(P(row)P(col)) = 0.000 +- 0.000   P(A)=0.235 (exp(-1/2)-type value 0.390)

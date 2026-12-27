@@ -1,0 +1,23 @@
+\section{A sample of the rounds}\label{sec:sample}
+
+Let $s=\lfloor N^{0.65}\rfloor$, and let $A_s$ be the adjacency matrix of the graph induced by $\RG$ on the rounds $1,\dots,s$. Let $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_s$ be its singular values, that is, the moduli of its eigenvalues. Put $d_s=sp_0$, the expected degree in the sample; it is of order $N^{0.15}$.
+
+\begin{proposition}\label{prop:sample}
+$\E_\Qlaw\sum_{i\ge2}\sigma_i^{10}=o(d_s^{10})$.
+\end{proposition}
+
+\begin{proof}
+The sum $\sum_{i\ge1}\sigma_i^{10}=\tr A_s^{10}$ is the number of closed walks of length ten in the sample. We compute its expectation. Corollary~\ref{cor:uniform}(b) applies with $\ell=s$, since $s^3/N^2\le N^{-0.05}$. So for a bounded number $l$ of given distinct rounds, probabilities may be computed under $\U_l$, up to a factor $1+o(1)$.
+
+\emph{Ten distinct rounds.} There are at most $s^{10}$ choices, and by Proposition~\ref{prop:circle} the contribution is at most $(1+o(1))s^{10}p_0^{10}=(1+o(1))d_s^{10}$.
+
+\emph{Repeated rounds.} Otherwise the walk visits $l\le9$ distinct rounds, and its edges form a connected graph $Q$ on them. There are boundedly many types, and for each of them at most $s^l$ choices of the rounds.
+
+Suppose first that $Q$ contains a cycle. We order the rounds in such a way that those of the cycle come first and that each of the following ones is adjacent in $Q$ to an earlier one. We choose the rounds one after the other in this order, as in the proof of Proposition~\ref{prop:circle}. By this proposition for the cycle, and by Lemma~\ref{lem:one} for each of the other rounds, given the earlier ones, the probability that the edges of $Q$ are Hamiltonian pairs is at most $(1+o(1))p_0^l$. So the contribution is $O(s^lp_0^l)=O(d_s^9)$.
+
+Suppose now that $Q$ is a tree. By Lemma~\ref{lem:one} the probability is $(1+o(1))p_0^{l-1}$. The closed walk uses each edge of $Q$ at least twice, so $l-1\le5$, and the contribution is $O(s^lp_0^{l-1})=O(s\,d_s^5)$. Here $s\le N^{0.65}$, while $d_s^5$ is of order $N^{0.75}$, so this is $O(N^{-0.1}d_s^{10})$.
+
+In total $\E_\Qlaw\sum_{i\ge1}\sigma_i^{10}\le(1+o(1))d_s^{10}$.
+
+\emph{The first singular value.} Let $\one$ be the vector of ones. Then $\sigma_1\ge\frac1s\one^\trans A_s\one$. By Corollary~\ref{cor:uniform}(b) and the end of Section~\ref{sec:matchings}, each entry of $A_s$ outside the diagonal is $1$ with probability $(1+o(1))p_0$. So $\E_\Qlaw\sigma_1\ge(1-o(1))d_s$, and by Jensen's inequality $\E_\Qlaw\sigma_1^{10}\ge(1-o(1))d_s^{10}$. We subtract this from the previous bound.
+\end{proof}

@@ -1,0 +1,52 @@
+N = 6  one-factorizations: 6  with a circular order: 6  with a grouping for every omitted round: 6
+  number 6  degrees (4, 4, 4, 4, 4)  circular orders 12  groupings (3, 3, 3, 3, 3)
+    example: 12 34 56 | 13 25 46 | 14 26 35 | 15 24 36 | 16 23 45
+    Hamiltonian pairs: 12 13 14 15 23 24 25 34 35 45
+N = 8  one-factorizations: 6240  with a circular order: 5160  with a grouping for every omitted round: 5160
+  number 30  degrees (0, 0, 0, 0, 0, 0, 0)  circular orders 0  groupings (0, 0, 0, 0, 0, 0, 0)
+    example: 12 34 56 78 | 13 24 57 68 | 14 23 58 67 | 15 26 37 48 | 16 25 38 47 | 17 28 35 46 | 18 27 36 45
+    Hamiltonian pairs: 
+  number 630  degrees (0, 2, 2, 2, 2, 4, 4)  circular orders 0  groupings (0, 0, 0, 0, 0, 0, 0)
+    example: 12 34 56 78 | 13 24 57 68 | 14 23 58 67 | 15 26 37 48 | 16 25 38 47 | 17 28 36 45 | 18 27 35 46
+    Hamiltonian pairs: 26 27 36 37 46 47 56 57
+  number 2520  degrees (2, 4, 4, 4, 4, 5, 5)  circular orders 8  groupings (2, 2, 4, 4, 4, 4, 8)
+    example: 12 34 56 78 | 13 24 57 68 | 14 23 58 67 | 15 26 38 47 | 16 27 35 48 | 17 28 36 45 | 18 25 37 46
+    Hamiltonian pairs: 15 17 24 25 26 27 34 35 36 37 45 47 56 67
+  number 420  degrees (3, 3, 3, 3, 4, 4, 4)  circular orders 0  groupings (0, 0, 0, 6, 6, 6, 6)
+    example: 12 34 56 78 | 13 24 57 68 | 14 23 58 67 | 15 27 38 46 | 16 28 37 45 | 17 25 36 48 | 18 26 35 47
+    Hamiltonian pairs: 14 15 16 17 24 25 26 27 34 35 36 37
+  number 1680  degrees (5, 5, 5, 5, 5, 5, 6)  circular orders 120  groupings (8, 10, 10, 10, 10, 10, 10)
+    example: 12 34 56 78 | 13 24 57 68 | 14 25 38 67 | 15 27 36 48 | 16 28 37 45 | 17 23 46 58 | 18 26 35 47
+    Hamiltonian pairs: 13 14 15 16 17 23 24 25 26 27 34 35 37 45 46 47 56 67
+  number 960  degrees (6, 6, 6, 6, 6, 6, 6)  circular orders 360  groupings (15, 15, 15, 15, 15, 15, 15)
+    example: 12 34 56 78 | 13 25 47 68 | 14 26 38 57 | 15 27 36 48 | 16 28 37 45 | 17 23 46 58 | 18 24 35 67
+    Hamiltonian pairs: 12 13 14 15 16 17 23 24 25 26 27 34 35 36 37 45 46 47 56 57 67
+N 4  p = 2/3  1/(N-2) = 0.500000  largest eigenvalues in modulus, with multiplicity: 1.000000 (1)  -0.500000 (2)
+N 6  p = 8/15  1/(N-2) = 0.250000  largest eigenvalues in modulus, with multiplicity: 1.000000 (1)  -0.250000 (9)  0.250000 (5)
+N 8  p = 48/105  1/(N-2) = 0.166667  largest eigenvalues in modulus, with multiplicity: 1.000000 (1)  -0.166667 (20)  -0.125000 (14)
+N 10  p = 384/945  1/(N-2) = 0.125000  largest eigenvalues in modulus, with multiplicity: 1.000000 (1)  -0.125000 (35)  0.062500 (42)
+largest value of |ratio/g - 1| N^2/(t+1) over 4 random F
+12 0 0.812
+12 1 0.373
+12 2 0.296
+12 3 0.288
+16 0 0.741
+16 1 0.277
+16 2 0.118
+16 3 0.255
+20 0 0.706
+20 1 0.248
+20 2 0.098
+20 3 0.091
+24 0 0.683
+24 1 0.232
+24 2 0.076
+24 3 0.109
+N=10 samples=2000 mean degree/d0=0.969 mean of min degree/d0=0.64 of max degree/d0=1.25 second eigenvalue/d0=0.433 circle found=1967 (min degree<2: 11) all groupings=1967
+N=12 samples=2000 mean degree/d0=0.963 mean of min degree/d0=0.61 of max degree/d0=1.30 second eigenvalue/d0=0.454 circle found=1975 (min degree<2: 23) all groupings=1976
+N=16 samples=1000 mean degree/d0=0.980 mean of min degree/d0=0.58 of max degree/d0=1.37 second eigenvalue/d0=0.461 circle found=993 (min degree<2: 7) all groupings=993
+N=20 samples=1000 mean degree/d0=0.984 mean of min degree/d0=0.55 of max degree/d0=1.41 second eigenvalue/d0=0.461 circle found=996 (min degree<2: 4) all groupings=996
+N=30 samples=500 mean degree/d0=0.987 mean of min degree/d0=0.53 of max degree/d0=1.47 second eigenvalue/d0=0.452 circle found=500 (min degree<2: 0) all groupings=500
+N=46 samples=200 mean degree/d0=0.991 mean of min degree/d0=0.52 of max degree/d0=1.49 second eigenvalue/d0=0.436 circle found=200 (min degree<2: 0) all groupings=200
+N=64 samples=100 mean degree/d0=0.996 mean of min degree/d0=0.52 of max degree/d0=1.51 second eigenvalue/d0=0.414 circle found=100 (min degree<2: 0) all groupings=100
+N=100 samples=30 mean degree/d0=0.996 mean of min degree/d0=0.53 of max degree/d0=1.53 second eigenvalue/d0=0.388 circle found=30 (min degree<2: 0) all groupings=30

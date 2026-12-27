@@ -1,0 +1,54 @@
+version: "v0.4"
+
+project:
+  name: "The number of Hamiltonian decompositions of the complete bipartite graph"
+  description: >-
+    Asymptotic number of Hamiltonian decompositions of the complete bipartite graph, and the probability that given disjoint
+    pairs of rows of a random Latin square are all Hamiltonian. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C45", "05B15", "05A16"]
+
+sources:
+  - title: "The number of Hamiltonian decompositions of the complete bipartite graph"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25696803"
+    type: "original-proof"
+    relationship: "other"
+    location: "hamilton-bipartite/article/hamilton-bipartite.pdf in this repository"
+    note: >-
+      Theorem A and Corollary B are formalized; the formal proof is not a transcription of the article.
+
+status:
+  scope: >-
+    The theorems of Challenge.lean. No rate of convergence, no explicit threshold, no asymptotic formula for the number of
+    Latin squares. The three sorry of Challenge.lean are the statements to be proved; their proofs are reached through
+    Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The theorem, its proof and the Lean code are the work of these models.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The formal proof does not follow the text of the article in all its sections.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human has reviewed the work. A separate AI agent audited the working files, not this folder.

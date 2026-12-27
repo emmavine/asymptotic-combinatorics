@@ -1,0 +1,60 @@
+\section{Numerical data}\label{sec:numerics}
+
+The programs accompany the source files of this paper, in the folder \texttt{program}. They are not part of the proofs.
+
+\subsection{Exact enumeration}
+For $N=6$ there are $6$ one-factorizations, if the order of the rounds is forgotten. In all of them every pair of rounds is Hamiltonian. For $N=8$ our enumeration gives $6240$, which agrees with the known number \cite{OEIS}. Table~\ref{tab:eight} classifies them according to the graph $\RG$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r l r l}
+\toprule
+number & degrees in $\RG$ & circular orders & groupings, for each omitted round\\
+\midrule
+$30$ & $0,0,0,0,0,0,0$ & $0$ & none\\
+$630$ & $0,2,2,2,2,4,4$ & $0$ & none\\
+$420$ & $3,3,3,3,4,4,4$ & $0$ & $6$ for four of the rounds, none for the three others\\
+$2520$ & $2,4,4,4,4,5,5$ & $8$ & between $2$ and $8$\\
+$1680$ & $5,5,5,5,5,5,6$ & $120$ & $8$ or $10$\\
+$960$ & $6,6,6,6,6,6,6$ & $360$ & $15$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The $6240$ one-factorizations of $K_8$. The last column gives the numbers of groupings of the six other rounds in Hamiltonian pairs.}\label{tab:eight}
+\end{table}
+
+So $5160$ one-factorizations of $K_8$ are sequentially perfect and $1080$ are not. In the first line all unions are pairs of four-cycles, as in the example $N=2^k$ of Section~\ref{ss:example}. In the third line $\RG$ is the complete bipartite graph $K_{3,4}$, which has no Hamilton cycle although its degrees are at least $3$. The example of Section~\ref{ss:example} with $8$ circular orders belongs to the fourth line. For $N=8$ the two conclusions of Theorem~\ref{thm:circle} hold for the same one-factorizations.
+
+\subsection{The operator $R$ and Lemma~\ref{lem:ratio}}
+For $N=4,6,8,10$ we computed the spectrum of the operator $R$ of Section~\ref{sec:kernel} numerically, from its exact matrix. In all four cases $-1/(N-2)$ is an eigenvalue, up to rounding errors, with multiplicity $2,9,20,35$, that is, $N(N-3)/2$, and it has the largest modulus after the eigenvalue $1$. For $N=6$ the eigenvalue $+\frac14$, with multiplicity $5$, has the same modulus; in the other cases there is no other eigenvalue of this modulus.
+
+For $N\in\{12,16,20,24\}$ and $t\le3$ we computed the quotient in Lemma~\ref{lem:ratio} exactly for four random graphs $F$ in each case. For the graphs $F$ which we drew, the relative error is at most $0.82\,\frac{t+1}{N^2}$. We do not claim that this constant is valid for all $F$.
+
+\subsection{Simulation}
+For larger $N$ we used the program of \cite[Section~12]{RS}: the sequential construction, followed by a Markov chain which preserves the uniform law on one-factorizations. We have no bound for its mixing time, and we do not know whether it is irreducible, so the samples are only approximately uniform. Table~\ref{tab:sim} gives the results.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r r c c c c r r}
+\toprule
+ & & \multicolumn{3}{c}{degrees, divided by $d_0$} & & & \\
+\cmidrule(lr){3-5}
+$N$ & samples & mean & smallest & largest & $\max_{i\ge2}|\lambda_i|/d_0$ & circle & groupings\\
+\midrule
+$10$ & $2000$ & $0.969$ & $0.64$ & $1.25$ & $0.433$ & $1967$ & $1967$\\
+$12$ & $2000$ & $0.963$ & $0.61$ & $1.30$ & $0.454$ & $1975$ & $1976$\\
+$16$ & $1000$ & $0.980$ & $0.58$ & $1.37$ & $0.461$ & $993$ & $993$\\
+$20$ & $1000$ & $0.984$ & $0.55$ & $1.41$ & $0.461$ & $996$ & $996$\\
+$30$ & $500$ & $0.987$ & $0.53$ & $1.47$ & $0.452$ & $500$ & $500$\\
+$46$ & $200$ & $0.991$ & $0.52$ & $1.49$ & $0.436$ & $200$ & $200$\\
+$64$ & $100$ & $0.996$ & $0.52$ & $1.51$ & $0.414$ & $100$ & $100$\\
+$100$ & $30$ & $0.996$ & $0.53$ & $1.53$ & $0.388$ & $30$ & $30$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Simulated one-factorizations. Columns 3 to 6 are averages over the samples of the mean degree, the smallest degree, the largest degree and the second largest eigenvalue in modulus. The column ``circle'' gives the number of samples for which a circular order of all the rounds was found, and the column ``groupings'' the number of samples for which the rounds other than $i$ can be grouped in Hamiltonian pairs for every $i$.}\label{tab:sim}
+\end{table}
+
+For $N\ge16$ a circular order was looked for by a heuristic method: an order which is found is a proof, but a failure is not. For $N\le12$ the search is exhaustive. In all the $830$ samples with $N\ge30$ a circular order was found. For $16\le N\le20$ the $11$ failures are exactly as many as the samples with a round of degree at most $1$, for which there is no circular order.
+
+The convergence in Theorem~\ref{thm:graph} is slow. In a random graph with $D$ vertices and mean degree $d_0$ one finds deviations of the degrees of order $\sqrt{d_0\log D}$, and nontrivial eigenvalues of modulus about $2\sqrt{d_0}$. For $N=100$ one has $d_0\approx20.5$ and $2/\sqrt{d_0}\approx0.44$. The data suggest a similar behaviour for $\RG$, but we prove only that these quantities are $o(d_0)$.

@@ -1,0 +1,10 @@
+% The only place where the state of the formal verification is described (macros of Sections 1 and 2).
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leanabstract}{ Both results have been formally verified in Lean.}
+\newcommand{\leanstatus}{Theorem~\ref{thm:main}, for any given disjoint pairs of rows, and Corollary~\ref{cor:HD} have been proved formally, without hypotheses, in the proof assistant Lean~4 with its library Mathlib, and so has the relation \eqref{eq:HDp}. The formal proof uses no unproved statement: everything which it needs from \cite{Int,HDc} has been proved formally too, and so has Lemma~\ref{lem:integral}. It confirms the two results, but it is not a transcription of Sections~\ref{sec:counting} to~\ref{sec:constant}, and the text of these sections has not been checked formally. The asymptotic formula for $\Lat_n$ of \cite{Mineev,Mira}, the values in Table~\ref{tab:values} and the remarks in Section~\ref{sec:remarks} are not part of it. The formal statement is in the file \path{Challenge.lean} in the folder \path{hamilton-bipartite/lean} of the repository \leanrepository.}
+\newcommand{\leanrepository}{\url{https://github.com/emmavine/asymptotic-combinatorics}}
+\newcommand{\intercalatesdoi}{\href{https://doi.org/10.5281/zenodo.25650598}{doi:10.5281/zenodo.25650598}}
+\newcommand{\hamiltondoi}{\href{https://doi.org/10.5281/zenodo.25650712}{doi:10.5281/zenodo.25650712}}
+\newcommand{\programsplace}{The programs accompany the source files of this paper, in the folder \texttt{program}.}
+% Companion paper on pairs of rows: give its DOI when it exists.
+\newcommand{\rowsnote}{Preprint, not peer reviewed; \href{https://doi.org/10.5281/zenodo.25696817}{doi:10.5281/zenodo.25696817}}

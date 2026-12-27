@@ -1,0 +1,85 @@
+\section{The conditional probabilities in mean square}\label{sec:square}
+
+By Proposition~\ref{prop:formula}, $p_{r,t}$ is close to $\e/n$ if $\Lg_{r,t}$ is close to $1$. In this section we prove the following.
+
+\begin{proposition}\label{prop:square}
+There are numbers $\eta_n\to0$ such that for all $r\le t\le\tau$
+\[
+ n\,\EU(\Lg_{r,t}-1)^2\le\eta_n\qquad\text{and}\qquad\EU\Bigl(p_{r,t}-\frac{\e}n\Bigr)^2\le\frac{\eta_n}{n^3} .
+\]
+\end{proposition}
+
+Here $p_{r,t}$ is a function of the history, defined by the law $\Q$, and the expectation is taken with respect to $\U$.
+
+\subsection{The last row}
+Let $2\le t\le\tau$, and consider the row $M=M_t$, given $\past_{t-1}$, under $\Q$. In this subsection
+\[
+ A=A_{t-1},\qquad G=\J-A,\qquad j'=n-t+1,\qquad A^\circ=A-\frac{t-1}n\J .
+\]
+The matrix $AM^{\T}$ is the sum of the permutation matrices $M_sM_t^{\T}$, $s<t$, which have no fixed points. For $k=2,3$ let
+\[
+ T_k=\tr_\perp\bigl((AM^{\T})^k\bigr)=\tr\bigl((A^\circ M^{\T})^k\bigr).
+\]
+The second equality holds because $A^\circ M^{\T}$ agrees with $AM^{\T}$ on $\perp$ and vanishes on the constant vectors.
+
+\begin{lemma}\label{lem:last}
+For $2\le t\le\tau$ and every history $(M_1,\dots,M_{t-1})$ in $\Spec_{t-1}$, under $\Q$:
+\begin{enumerate}
+\item[(a)] $|\EQ[T_k|\past_{t-1}]|\le Cn^{k-1}$ for $k=2,3$;
+\item[(b)] $\EQ\bigl[\exp\bigl(c\,T_2^2/n^3+c\,T_3^2/n^4\bigr)\bigm|\past_{t-1}\bigr]\le C$;
+\item[(c)] if the history is also in $\Reg(t-1)$, then $\EQ[T_2^2|\past_{t-1}]\le Cn^{2.6}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All expectations are conditional on $\past_{t-1}$. Write $M=\frac1{j'}G+\cen$, where $\cen$ is the matrix of the centred indicator functions of Lemma~\ref{lem:moments} for the step $t$. As $A^\circ\J=0$, we have $A^\circ G^{\T}=-A^\circ A^{\T}=-A^\circ A^{\circ\T}$. Let $P=\frac1{j'}A^\circ A^{\circ\T}$ and $Y=A^\circ\cen^{\T}$. Then $T_k=\tr((-P+Y)^k)$, that is
+\[
+ T_2=\tr P^2-2\tr PY+\tr Y^2,\qquad T_3=-\tr P^3+3\tr P^2Y-3\tr PY^2+\tr Y^3 .
+\]
+On $\Spec_{t-1}$ we have $\norm{A^\circ}\le C\sqrt n$, and $\norm{A^\circ}_\HS\le n$. So $\norm P\le C$ and $0\le\tr P^k\le\norm P^{k-1}\tr P\le Cn$. The entries of $A^\circ$ are at most $1$ in absolute value, and those of $PA^\circ$ and $P^2A^\circ$ at most $C\max_y\bigl(\sum_cA^\circ(c,y)^2\bigr)^{1/2}\le C\sqrt n$.
+
+\emph{Sums of moments.} For $q\ge1$ let $\Sigma_q=\sum|\E[\cen_{e_1}\cdots\cen_{e_q}]|$, where the sum is over all $q$-tuples of edges of $G$. We classify the tuples: let $s$ be the number of edges which occur once and touch no other edge of the tuple, $h$ the number of the other edges which occur once, and $d$ the number of edges which occur several times. Then $r=s+h+d$ edges are distinct and $s+h+2d\le q$. In a connected component with $l\ge2$ distinct edges there are at most $l+1\le2l-\frac l2$ vertices. So there are at most $Cn^{2r-h/2}$ tuples of the given type. By Lemma~\ref{lem:moments} their contribution is at most $Cn^{x}$ with
+\[
+ x=2r-\frac h2-r-\omega(s)=s+\frac h2+d-\omega(s)\le\frac{q+s}2-\omega(s).
+\]
+With $\omega(0)=0$ and $\omega(s)=1$ for $s\ge1$ we get, for every history, $\Sigma_1\le C$, since $s=1$ if $q=1$, and $\Sigma_q\le C(n^{q/2}+n^{q-1})\le Cn^{q-1}$ for $q=2,3$. On $\Reg(t-1)$ we use $\omega(s)=1.4$ for $s\ge3$; as $s\le2$ gives $x\le2$ for $q=4$, we obtain $\Sigma_4\le Cn^{2.6}$.
+
+\emph{Proof of (a).} The entries of $\cen$ are indexed by the pairs (column, symbol), and
+\[
+ \tr Y^k=\sum_{c_1,\dots,c_k}\sum_{y_1,\dots,y_k}\prod_{i=1}^kA^\circ(c_i,y_i)\,\cen(c_{i+1},y_i),\qquad c_{k+1}=c_1 .
+\]
+This is a sum over the $k$-tuples of edges $(c_{i+1},y_i)$, with coefficients at most $1$ in absolute value. So $|\E\tr Y^2|\le\Sigma_2\le Cn$ and $|\E\tr Y^3|\le\Sigma_3\le Cn^2$. In $\tr PY$, $\tr P^2Y$ and $\tr PY^2$ one of the factors $A^\circ$ is replaced by $PA^\circ$ or $P^2A^\circ$. So $|\E\tr PY|$ and $|\E\tr P^2Y|$ are at most $C\sqrt n\,\Sigma_1\le C\sqrt n$, and $|\E\tr PY^2|\le C\sqrt n\,\Sigma_2\le Cn^{3/2}$. This proves (a).
+
+\emph{Proof of (c).} In the same way $\E(\tr Y^2)^2\le\Sigma_4\le Cn^{2.6}$ and $\E(\tr PY)^2\le Cn\,\Sigma_2\le Cn^2$; moreover $(\tr P^2)^2\le Cn^2$.
+
+\emph{Proof of (b).} Cut the set of columns into seven parts of size at most $\lceil\frac n7\rceil$, and for a permutation matrix $N$ let $N^{(i)}$ be the matrix obtained from $N$ by replacing by $0$ the entries whose column is not in the $i$-th part. Then $T_k$ is the sum of the $7^k$ functions $\varphi=\tr(A^\circ M^{(i_1)\T}\cdots A^\circ M^{(i_k)\T})$, each of which depends on the restriction of $M$ to at most $3\lceil\frac n7\rceil\le\frac n2$ columns. If $N$ and $N'$ are two permutations which differ on $d$ of these columns, then $N^{(i)}-N'^{(i)}$ is a sum of at most $d$ matrices of rank one and of norm $\sqrt2$. So $|\varphi(N)-\varphi(N')|\le k\sqrt2\,d\,\norm{A^\circ}^k\le Cn^{k/2}d$. By Lemma~\ref{lem:lipschitz}, $\E\exp(\lambda(\varphi-\E\varphi))\le\exp(C\lambda^2n^{k+1})$ for all real $\lambda$, hence $\E\exp(c(\varphi-\E\varphi)^2/n^{k+1})\le2$ for a small constant $c$. By (a), $(\E T_k)^2\le Cn^{2k-2}\le Cn^{k+1}$ for $k\le3$. Now (b) follows from $T_k^2\le2(\E T_k)^2+2\cdot7^k\sum_\varphi(\varphi-\E\varphi)^2$ and H\"older's inequality, with another constant $c$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:square}}
+Under $\U$ the law of $(M_1,\dots,M_t)$ is invariant under permutations of the rows. The matrix $\X_{r,t}$ depends only on $M_r$ and on the sum $A_t$ of all $t$ rows. Therefore $\Lg_{r,t}$ has the same law as $\Lg_{t,t}$, and we may suppose that $r=t$. This is the reason for the use of $\U$.
+
+If $t=1$, then $\X_{1,1}=\frac1{n-1}I$ and $\Lg_{1,1}=(n-1)\log(1+\frac1{n-1})=1+O(\frac1n)$. Let $t\ge2$, and let $j=n-t$ as before. We have $j\X_{t,t}=A_tM_t^{\T}=I+A_{t-1}M_t^{\T}$, and $\tr_\perp(A_{t-1}M_t^{\T})=-(t-1)$. So
+\[
+ j^2\tr_\perp\X_{t,t}^2=(n-1)-2(t-1)+T_2,\qquad j^3\tr_\perp\X_{t,t}^3=(n-1)-3(t-1)+3T_2+T_3 .
+\]
+On $\Spec_{t-1}$, $\norm{\X_{t,t}}_\perp\le\frac{C_1\sqrt n+1}j$, and by the first inequality of \eqref{eq:traces} the terms with $k\ge4$ in \eqref{eq:L} add up to $O(\frac1n)$. Hence on $\Spec_{t-1}$
+\begin{equation}\label{eq:LT}
+ |\Lg_{t,t}-1|\le C\Bigl(\frac1n+\frac{|T_2|}{n^2}+\frac{|T_3|}{n^3}\Bigr),\qquad f:=n(\Lg_{t,t}-1)^2\,\ind_{\Spec_{t-1}}\le C\Bigl(\frac1n+\frac{T_2^2}{n^3}+\frac{T_3^2}{n^5}\Bigr)\ind_{\Spec_{t-1}} .
+\end{equation}
+By Lemma~\ref{lem:last}(b) there is a constant $\lambda>0$ with $\EQ\e^{2\lambda f}\le C$. By Lemma~\ref{lem:last}(b,c), and since $\Reg(t-1)$ fails with probability at most $\exp(-n^{0.05})$, $\EQ f\le Cn^{-0.4}$. For $x\ge0$ and $b\ge1$ we have $\e^{\lambda x}\le1+\lambda bx+b^{-1}\e^{2\lambda x}$: if $\e^{\lambda x}\le b$, use $\e^{\lambda x}-1\le\lambda x\e^{\lambda x}$, and otherwise $\e^{\lambda x}\le b^{-1}\e^{2\lambda x}$. With $x=f$ and $b=n^{0.2}$ we get $\EQ\e^{\lambda f}\le1+Cn^{-0.2}$. Now \eqref{eq:DV} gives $\EU f\le\frac1\lambda(\Ent_n+o(1))\to0$. On $\Spec_{t-1}^c$ we have $|\Lg_{t,t}-1|\le1$, and by Lemma~\ref{lem:spectral} $n\,\U(\Spec_{t-1}^c)\le\Ent_n+\e^{-n}\to0$. So $n\,\EU(\Lg_{t,t}-1)^2\to0$, and all bounds are uniform in $t$. The second assertion follows from the last inequality of Proposition~\ref{prop:formula}.\qed
+
+\medskip
+We shall use the proposition in the following form.
+
+\begin{corollary}\label{cor:sums}
+Let $m\le\tau$ and $\Delta_m=\sum_{r<s\le m}|p_{r,s-1}-\frac{\e}n|$. Then
+\begin{enumerate}
+\item[(a)] $\EU\Delta_m=o(m^2n^{-3/2})$ and $\EU\Delta_m^2=o(m^4n^{-3})$; in particular $\Delta_m=o(m/\sqrt n)$ in probability, under $\U$ and under $\Q$;
+\item[(b)] $\EQ\Delta_m=o(m^2/n)$.
+\end{enumerate}
+The rates do not depend on $m$.
+\end{corollary}
+\begin{proof}
+(a) There are at most $m^2$ terms, so $\EU\Delta_m\le m^2(\eta_nn^{-3})^{1/2}$ and $\EU\Delta_m^2\le m^4\eta_nn^{-3}$. As $m\le n$, $m^2n^{-3/2}\le mn^{-1/2}$. A statement in probability on the first $\tau$ rows can be transferred from $\U$ to $\Q$ by Lemma~\ref{lem:laws}.
+
+(b) By Proposition~\ref{prop:formula}, $\Delta_m\le Cm^2/n$. So $\EQ\Delta_m\le\EU\Delta_m+Cd_nm^2/n$.
+\end{proof}

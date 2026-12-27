@@ -1,0 +1,30 @@
+\section{Numerical data and remarks}\label{sec:remarks}
+
+\subsection{Data for all rows}
+Gill, Mammoliti and Wanless \cite[Table~1]{GMW} give the mean and the standard deviation of $X_n$ in samples of one million Latin squares. If the events $\Ham_{rs}$ were uncorrelated, with probability $\e/n$, the quotient of the variance by the mean would be $1-\frac{\e}n$. The following table compares the quotient which we compute from their data, rounded as in their table, with this number.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$n$&10&15&20&25&30&35&40&45&50\\
+\midrule
+mean \cite{GMW}&12.2&19.0&25.8&32.6&39.4&46.2&53.0&59.8&66.6\\
+standard deviation \cite{GMW}&3.05&3.98&4.74&5.40&5.99&6.54&7.03&7.50&7.94\\
+variance$/$mean&0.76&0.83&0.87&0.89&0.91&0.93&0.93&0.94&0.95\\
+$1-\e/n$&0.73&0.82&0.86&0.89&0.91&0.92&0.93&0.94&0.95\\
+\bottomrule
+\end{tabular}
+\end{center}
+By exhaustive enumeration the exact values of the mean and of the variance are $3$ and $3$ for $n=4$, $\frac{45}7$ and $\frac{75}{49}$ for $n=5$, and $\frac{45}7$ and $\frac{555}{98}$ for $n=6$.
+
+\subsection{The first half of the rows}
+We have simulated the row by row construction, for the first $\frac n2$ rows; each row is obtained by random transpositions from a random permutation, so it is only approximately uniform. For $n=60$, $120$, $240$, $400$ the mean number of Hamiltonian pairs was $19.709(12)$, $40.07(4)$, $80.95(13)$, $134.98(31)$, where the number in parentheses is the standard error in units of the last digit; the numbers $\frac{\e}n\binom{n/2}2$ are $19.708$, $40.095$, $80.869$, $135.235$. The quotients of the variance by the mean were $0.958(4)$, $0.975(9)$, $1.00(2)$, $1.02(4)$. \programsplace
+
+\subsection{Parities}\label{ss:parity}
+A permutation which is a single cycle of length $n$ has the sign $(-1)^{n-1}$. So two rows $r,s$ can form a Hamiltonian pair only if their signs satisfy $\eps_r\eps_s=(-1)^{n-1}$. In particular, for $n$ even three rows never form three Hamiltonian pairs, as observed in \cite[Section~7]{GMW}, and for three rows $r,r',s$ the events $\Ham_{rs}$ and $\Ham_{r's}$ are strongly dependent, given the signs of $r$ and $r'$. One expects that, given the signs of $r$ and $r'$ only, the joint probability of these two events is close to $2(\frac{\e}n)^2$ if $\eps_r=\eps_{r'}$, and it is $0$ otherwise. On average this is $(\frac{\e}n)^2$, in accordance with the joint probability announced by Le \cite{Le}, and Theorem~\ref{thm:main} shows that the effect on the variance is not visible to leading order. Heuristically it has the order of a constant: if the signs were independent and the pairs with compatible signs were Hamiltonian with probability $\frac{2\e}n$, the mean of $X_n$ given the signs would be $\frac{\e(n-1)}2\pm\frac{\e}2(\frac{S^2}n-1)$ with $S=\sum_r\eps_r$, where the sign is $+$ for $n$ odd and $-$ for $n$ even, and the covariance of $X_n$ and $S^2/n$ would be $\pm\e(1-\frac1n)$, that is $-2.58$ for $n=20$ and $2.59$ for $n=21$. In simulations with the Markov chain of Jacobson and Matthews \cite{JM} we found $-2.56$ and $2.65$, with about $5\cdot10^4$ squares for each order. We have also run this chain for $n=40$, $41$, $60$, with $6014$, $5562$ and $1467$ squares; the covariances were $-2.56$, $2.38$, $-2.70$, and the quotients of the variance by the mean $0.89$, $0.90$, $0.94$. The squares given by successive steps are correlated, so we give no standard errors, and for the variance the much larger samples of \cite{GMW} are more reliable, for the orders which they treat.
+
+\subsection{Other cycle types}
+Let $\mathcal C_n$ be a set of cycle types of permutations of $n$ objects without fixed points, and count the pairs of rows whose permutation has its cycle type in $\mathcal C_n$. If $p_n$ is the probability of $\mathcal C_n$ for a uniformly random permutation without fixed points, one expects a Gaussian limit if $p_n\to0$ and $n^2p_n\to\infty$, and a Poisson limit if $n^2p_n$ converges to a positive number. We have not proved this. If $np_n$ stays between two positive constants, the proof of the limit law for all rows in Sections~\ref{sec:firstrows} and~\ref{sec:allrows} uses only three facts which depend on the cycle type: a bound $\frac Cn$ for the conditional probability of one event, for every history; the bounds of Corollary~\ref{cor:tails} for several events which share the new row; and the fact that the conditional probabilities are $p_n(1+o(n^{-1/2}))$ on average, in the sense of Corollary~\ref{cor:sums}. For other orders of $p_n$ the estimates would have to be adapted as well. The identity \eqref{eq:identity}, which gives the first and the third fact here, is special for a single cycle.
+
+\subsection{What is not proved}
+We have no rate of convergence in the three theorems, and no estimate of the error terms $o(\sqrt n)$ and $o(1)$ in Theorem~\ref{thm:main}. We have not studied the joint law of the numbers of Hamiltonian pairs of rows, of columns and of symbols. The analogous questions for one-factorizations of complete graphs, on pairs of factors whose union is a Hamiltonian cycle, are not treated here.

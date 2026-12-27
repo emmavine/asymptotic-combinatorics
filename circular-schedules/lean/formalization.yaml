@@ -1,0 +1,56 @@
+version: "v0.4"
+
+project:
+  name: "Circular orders of the rounds of a random one-factorization"
+  description: >-
+    In almost every one-factorization of the complete graph, the rounds can be placed on a circle so that any two consecutive
+    ones form a Hamiltonian cycle; number of these orders. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C70", "05C45", "05C50", "05C80", "60C05"]
+
+sources:
+  - title: "Circular orders of the rounds of a random one-factorization"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25696785"
+    type: "original-proof"
+    relationship: "other"
+    location: "circular-schedules/article/circular-schedules.pdf in this repository"
+    note: >-
+      Theorems A, B and C are formalized; the formal proof is not a transcription of the article.
+
+status:
+  scope: >-
+    The theorems of Challenge.lean: Theorems A, B and C of the article, and the forms used in the article. No rate, no explicit
+    threshold. The sorry of Challenge.lean are the statements to be proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean code is the work of these models.
+  notes: >-
+    This work relies heavily on AI systems. The question and a first proposed proof come from unpublished notes written by
+    Astra 6.3. The author directed the work.
+
+fidelity:
+  divergences: >-
+    The formal proof confirms the theorems, but several steps are different from the text of the article. The main statement of
+    Theorem A (ii) uses only the operator norm; the eigenvalues are in CircularSchedules/ArticleForm.lean.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed this work. A separate AI agent compared the formal statements with the article. This audit is
+    about the working files, not about this folder; CircularSchedules/ArticleForm.lean was written by the auditor.

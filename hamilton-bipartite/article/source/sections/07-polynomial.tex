@@ -1,0 +1,141 @@
+\section{A polynomial without zeros}\label{sec:polynomial}
+
+This section is the analogue of \cite[Section~4]{HDc}, which goes back to \cite[Appendix~A]{Mira} and \cite[Section~3]{DW}. We give complete proofs, because the matrices are no longer symmetric and because a second Gamma variable is needed.
+
+\subsection{Statement}
+Let $G\in\regs_j$, $Y=Y_G$, $B=B_G$, and let $\mathcal C$ be a uniformly random Hamilton cycle of $K_{n,n}$. Put
+\[
+ W_G(t)=\E\prod_{e\in\mathcal C}(1+tY_e),\qquad\text{so that}\qquad W_G(0)=1,\quad W_G(1)=\frac{\HP(G)}{n!\,(n-1)!\,p^{2n}} .
+\]
+Let $\eta=10^{-5}$, and let $L_0$ be a fixed integer with $\eta(L_0+1)\ge1200$.
+
+\begin{lemma}\label{lem:zero}
+Let $n$ be large, $j\ge b$ and $\norm{B_G}\le2j^{-1/3}$. Then $W_G(t)\ne0$ for $|t|\le j^\eta$, and $\log W_G(t)=o(n)$ there, for the branch which vanishes at $0$. Consequently
+\begin{equation}\label{eq:finite}
+ \log W_G(1)=\Lambda_G+O(n^{-4}),\qquad\Lambda_G:=\sum_{i=1}^{L_0}[t^i]\log W_G .
+\end{equation}
+\end{lemma}
+The second assertion follows from the first by Cauchy's estimate: $|[t^i]\log W_G|\le Cnj^{-\eta i}$, and these numbers add up to $O(nj^{-1200})=O(n^{-4})$ over $i>L_0$. We now prove the first one.
+
+\subsection{Two colours}
+For complex numbers $t_1,t_2$ let
+\[
+ L(t_1,t_2)=\sum_{(E_1,E_2)}\ \prod_{e\in E_1}t_1B_e\prod_{e\in E_2}t_2B_e ,
+\]
+where $E_1$ and $E_2$ run over the sets of disjoint edges of $K_{n,n}$ such that $E_1\cup E_2$ contains no cycle; an edge which is in both sets is regarded as a cycle. Then $E_1\cup E_2$ is a linear forest $S$ whose paths are coloured alternately. A path of length $2i$ has two colourings, with the total weight $2(t_1t_2)^i$, and a path of length $2i+1$ has two colourings with the total weight $(t_1t_2)^i(t_1+t_2)$. With $k$, $o$, $e$ as in Lemma~\ref{lem:forest},
+\begin{equation}\label{eq:Lforest}
+ L(t_1,t_2)=\sum_S2^e(t_1t_2)^{(k-o)/2}(t_1+t_2)^o\prod_{f\in S}B_f .
+\end{equation}
+
+\begin{lemma}\label{lem:cluster}
+Under the hypotheses of Lemma~\ref{lem:zero}, let $r_j=j^{2\eta}$. For $|t_1|,|t_2|\le r_j$ we have $L(t_1,t_2)=\e^{\Phi(t_1,t_2)}$, where $\Phi$ is analytic, symmetric in $t_1,t_2$, vanishes at $0$, and $\Phi=o(n)$ uniformly.
+\end{lemma}
+\begin{proof}
+\emph{Partial injections and determinants.} We call the elements of $V_1\sqcup V_2$ sites. Let
+\[
+ \Omega=\begin{pmatrix}0&t_1B\\t_2B^{\T}&0\end{pmatrix},
+\]
+a matrix indexed by the sites. Its rows and its columns sum to zero, the sums of the absolute values of their entries are at most $2r_j$, because $\sum_y|B_{xy}|\le2$, and $\norm\Omega\le r_j\norm B\le2j^{2\eta-1/3}$. A \emph{partial injection} of a set $T$ of sites is a set of arcs $x\to y$, $x\ne y$ in $T$, such that no site is the origin of two arcs or the end of two arcs. Let $\Pi(T)$ be the sum over the partial injections of $T$ of the products of the entries $\Omega_{xy}$ of their arcs. Only arcs between $V_1$ and $V_2$ contribute. An arc from $V_1$ to $V_2$ is an edge of colour $1$, and an arc from $V_2$ to $V_1$ is an edge of colour $2$; so partial injections correspond to pairs $(E_1,E_2)$ of sets of disjoint edges. We claim that
+\begin{equation}\label{eq:PI}
+ L(t_1,t_2)=\sum_{R}\det(-\Omega_R)\,\Pi(R^c),
+\end{equation}
+where $R$ runs over all sets of sites and $\Omega_R$ is the principal submatrix. Expand the determinant over the permutations $\sigma$ of $R$. The sign of $\sigma$ times $(-1)^{|R|}$ is $(-1)$ to the number of cycles of $\sigma$. So the right side is a sum over the partial injections of all sites and over the choices of some of their directed cycles, with a factor $-1$ for each chosen cycle. The sum over the choices is $0$ if there is a directed cycle, and $1$ otherwise.
+
+\emph{A Gaussian representation.} Let $\alpha_x,\beta_x$ be variables attached to the sites, with the covariance matrix $\mathsf W=\begin{pmatrix}0&\Omega\\\Omega^{\T}&0\end{pmatrix}$, that is, $\E\alpha_x\beta_y=\Omega_{xy}$. By Wick's formula $\Pi(T)=\E_{\mathsf W}\prod_{x\in T}(1+\alpha_x)(1+\beta_x)$. Let
+\[
+ K=\Omega(I-\Omega)^{-1},\quad\Gamma=\mathsf W(I+\mathsf W)^{-1},\quad h(w)=\e^{-w+w^2/2},\quad u(w)=(1+w)h(w),
+\]
+\[
+ u_x=u(\alpha_x)u(\beta_x),\qquad\gamma_x=u_x-h(\alpha_x)h(\beta_x) .
+\]
+We show that
+\begin{equation}\label{eq:rep}
+ L(t_1,t_2)=\det(I-\Omega)\,\det(I-\Omega\Omega^{\T})^{-1/2}\,X(V_1\sqcup V_2),\qquad X(S)=\sum_{Q\subset S}\det K_Q\;\E_\Gamma\Bigl[\prod_{x\in Q}\gamma_x\prod_{x\in S\setminus Q}u_x\Bigr].
+\end{equation}
+Since $I+K=(I-\Omega)^{-1}$, the determinant of $K+\operatorname{diag}(\ind_{R^c})=(I-\Omega)^{-1}\bigl(I-(I-\Omega)\operatorname{diag}(\ind_R)\bigr)$ is $\det\Omega_R/\det(I-\Omega)$. Expanding it along the diagonal entries we get $\det\Omega_R=\det(I-\Omega)\sum_{Q\supset R}\det K_Q$. Insert this in \eqref{eq:PI}, exchange the sums, and put $q_x=(1+\alpha_x)(1+\beta_x)$:
+\[
+ L=\det(I-\Omega)\sum_Q\det K_Q\,\E_{\mathsf W}\Bigl[\prod_{x\in Q}(q_x-1)\prod_{x\notin Q}q_x\Bigr].
+\]
+The rows and columns of $\Omega$ sum to zero, so $\sum_x(\alpha_x+\beta_x)$ has covariance zero with all variables, and we may insert the factor $\exp(-\sum_x(\alpha_x+\beta_x))$. Now $(q_x-1)\e^{-\alpha_x-\beta_x}=\gamma_x\e^{-(\alpha_x^2+\beta_x^2)/2}$ and $q_x\e^{-\alpha_x-\beta_x}=u_x\e^{-(\alpha_x^2+\beta_x^2)/2}$. Completing the square, which is an identity of \cite{DW} in this context, gives
+\[
+ \E_{\mathsf W}\Bigl[f\exp\Bigl(-\frac12\sum_x(\alpha_x^2+\beta_x^2)\Bigr)\Bigr]=\det(I+\mathsf W)^{-1/2}\,\E_\Gamma f
+\]
+for real positive definite covariances of small norm, and in general by analytic continuation. Finally $\det(I+\mathsf W)=\det(I-\Omega\Omega^{\T})$.
+
+\emph{The size of $K$ and $\Gamma$.} Let $\delta=8j^{2\eta-1/3}$. Then $\norm K,\norm\Gamma\le\delta$. The sums of the absolute values of the entries of a row or of a column of $K$ or $\Gamma$ are at most $\Delta_j:=j^{1/20}$. Indeed, expand in powers of $\Omega$ and $\mathsf W$. For the first $1000$ powers the row sums and column sums are at most $(2r_j)^{1000}=O(j^{0.03})$ each. For the other powers such a sum is at most $\sqrt{4n}$ times the norm, and $\sqrt n\,\delta^{1000}\to0$ since $n\le(j+3)^{200}$.
+
+\emph{Polymers.} We have $\det K_Q=\sum_\sigma\prod_c\kappa_c$, over the permutations $\sigma$ of $Q$ and their cycles $c=(a_1\dots a_\lambda)$, with $\kappa_c=(-1)^{\lambda-1}K_{a_1a_2}K_{a_2a_3}\cdots K_{a_\lambda a_1}$. So $X(S)$ is a sum over the families of disjoint cycles in $S$. For such a family we call \emph{units} its cycles and the single sites which are in none of them. The function of a cycle $c$ is $\prod_{x\in c}\gamma_x$, and the function of a single site $x$ is $u_x$. Expand the expectation into joint cumulants of the functions of the units, and collect the sites of the units of each cumulant. This gives
+\[
+ X(S)=\sum_{\{P_1,\dots,P_m\}}\ \prod_i\zeta(P_i),
+\]
+over the partitions of $S$, where $\zeta(P)$ is the sum, over the families of disjoint cycles in $P$, of $\prod_c\kappa_c$ times the joint cumulant of all units of $P$. Write $\zeta(P)=\ind_{\{|P|=1\}}+\omega(P)$.
+
+\emph{Estimate of a cumulant.} Let $v=|P|\ge2$, and let $P$ be divided into $n_1$ single sites and $m$ cycles. We use \eqref{eq:trees}. The set $\vartheta$ has $n_1+m-1$ pairs. Let $d_x$ be the number of its pairs which contain $\alpha_x$ or $\beta_x$; so $\sum_xd_x=2(n_1+m-1)$. The functions $u$ and $h$ are entire of growth $\e^{C|w|^2}$. At the origin of $\mathbb C^2$, $u_x-1$ vanishes to the order three, since $\log(1+w)-w+\frac{w^2}2=O(w^3)$, and $\gamma_x$ to the order one. By Cauchy's estimate a derivative of total order $d$ of $\gamma_x$, or of $u_x$ if $d\ge1$, is at most
+\[
+ C^{d+1}\sqrt{d!}\;|w_x|^{\max(1-d,0)}\e^{C|w_x|^2},\qquad\text{respectively}\qquad C^{d+1}\sqrt{d!}\;|w_x|^{\max(3-d,0)}\e^{C|w_x|^2},
+\]
+where $w_x=(\alpha_x,\beta_x)$. By the bound for the density in Section~\ref{ss:trees}, the integral in \eqref{eq:trees} is at most $C^v\delta^{s/2}\prod_x\sqrt{d_x!}$, where $s$ is the sum of $\max(3-d_x,0)$ over the single sites and of $\max(1-d_x,0)$ over the sites of cycles. (A single site has $d_x\ge1$, because $\vartheta$ connects at least two units, or else $n_1=0$.) We have
+\[
+ s\ge3n_1+(v-n_1)-2(n_1+m-1)=v+2-2m .
+\]
+In each cycle bound one factor $|K_{a_\lambda a_1}|$ by $\delta$. As $s\ge0$ and $s\ge v+2-2m$, the total power of $\delta$ is at least $m+\frac s2\ge\frac v2+1$.
+
+\emph{Summation.} The pairs of $\vartheta$, regarded as pairs of sites, and the pairs of consecutive sites of the cycles, except those which we have just bounded, form a tree $\tau$ on $P$. Fix a site $a$ and sum over the sets $P\ni a$ with $v$ elements: number the other sites, which gives a factor $\frac1{(v-1)!}$, drop the condition that the sites are distinct, and sum over the positions of the sites from the leaves of $\tau$ towards $a$. Each edge of $\tau$ costs at most $\Delta_j$; an edge of a cycle may be used in both directions, and here one needs the row sums \emph{and} the column sums of $K$. A labelled tree $\tau$ arises from at most $C^v$ choices of the edges which belong to cycles, of the directions and of the variables $\alpha$ or $\beta$, and $d_x\le\deg_\tau x$. By Cayley's formula there are $(v-2)!/\prod_i(d_i-1)!$ trees with the degrees $d_1,\dots,d_v$, so $\frac1{(v-1)!}\sum_\tau\prod_x\sqrt{(\deg_\tau x)!}\le(\sum_{d\ge1}\sqrt{d!}/(d-1)!)^v\le C^v$. Hence
+\[
+ \sum_{P\ni a,\,|P|=v}|\omega(P)|\le C^v\delta^{\frac v2+1}\Delta_j^{v-1}\le C^vj^{-v/10}\qquad(v\ge2),
+\]
+since $\delta^{1/2}\Delta_j\le3j^{\eta-1/6+1/20}$. For $v=1$, $\omega(\{a\})=\E_\Gamma u_a-1+K_{aa}\E_\Gamma\gamma_a=O(\delta^{3/2})$.
+
+\emph{Conclusion.} For $a\in S$ we have $X(S)=X(S\setminus\{a\})+\sum_{a\in P\subset S}\omega(P)X(S\setminus P)$, and $\vartheta_0:=\max_a\sum_{P\ni a}2^{|P|}|\omega(P)|\to0$. By induction on $|S|$, $X(S)\ne0$ and $|X(S\setminus\{a\})/X(S)|\le2$: indeed $|X(S\setminus P)|\le2^{|P|-1}|X(S\setminus\{a\})|$, so the sum is at most $\vartheta_0|X(S\setminus\{a\})|$. Moreover $X(S)/X(S\setminus\{a\})=1+O(\vartheta_0)$. Multiplying $2n$ quotients we get $\log X(V_1\sqcup V_2)=o(n)$. The logarithms of the two determinants in \eqref{eq:rep} are $O(\delta n)$. So $L\ne0$, and $\Phi=\log L=o(n)$. Exchanging the colours shows that $L$ and $\Phi$ are symmetric.
+\end{proof}
+
+\subsection{Two Gamma variables}
+For integers $a\ge1$ and $o\ge0$,
+\begin{equation}\label{eq:beta}
+ \frac{a!\,(a-1)!\,(2a+o-1)!}{(2a-1)!}=a\int_0^\infty\!\!\int_0^\infty(g_1g_2)^{a-1}(g_1+g_2)^o\,\e^{-g_1-g_2}\dif g_1\dif g_2 :
+\end{equation}
+put $g_1=gs$, $g_2=g(1-s)$; the integral is $\int_0^1(s(1-s))^{a-1}\dif s\int_0^\infty g^{2a+o-1}\e^{-g}\dif g$. Let $S$ be a linear forest with $a=n-\frac{k+o}2\ge1$. Since $2a+o=2n-k$, \eqref{eq:forest} and \eqref{eq:beta} give the contribution of $S$ to $W_G(t)$, which is $t^k\,\PP(S\subset\mathcal C)\prod_SY_f$. With $t_i=\frac{tn}{g_i}$ we have
+\[
+ 2^e(g_1g_2)^{a-1}(g_1+g_2)^o(tn)^k=(g_1g_2)^{n-1}\cdot2^e(t_1t_2)^{(k-o)/2}(t_1+t_2)^o .
+\]
+So by \eqref{eq:Lforest} the forests with $a\ge1$ contribute
+\begin{equation}\label{eq:Wmain}
+ W^{\rm main}(t)=\frac1{n!\,(n-1)!}\int_0^\infty\!\!\int_0^\infty\e^{-g_1-g_2}(g_1g_2)^{n-1}\,(\mathsf AL)\Bigl(\frac{tn}{g_1},\frac{tn}{g_2}\Bigr)\dif g_1\dif g_2 ,
+\end{equation}
+where $\mathsf A$ multiplies the term of $S$ in \eqref{eq:Lforest} by $a=n-\frac{k+o}2$. (The empty forest has $a=n$.) The terms with $a=0$ disappear. The factor $a$ has no analogue in \cite{HDc}.
+
+\begin{lemma}\label{lem:A}
+For $|t_1|,|t_2|\le\frac12r_j$ we have $\mathsf AL=n\,\e^{\Phi}(1+o(1))$, uniformly. The polynomial $\mathsf AL$ has degree at most $n-1$ in each variable.
+\end{lemma}
+\begin{proof}
+The term of $S$ is proportional to $P^{(k+o)/2}q^o$ with $P=t_1t_2$ and $q=\frac1{t_1}+\frac1{t_2}$. So $\mathsf A=n-\mathsf X$, where $\mathsf X=P\partial_P$ for fixed $q$. In the variables $t_1,t_2$ this is
+\[
+ \mathsf X=\frac{t_1^2\,\partial_1-t_2^2\,\partial_2}{t_1-t_2},
+\]
+because this operator maps $\log P$ to $1$ and $q$ to $0$. Hence $\mathsf AL=\e^\Phi(n-\mathsf X\Phi)$. As $\Phi$ is symmetric, $t_1^2\partial_1\Phi-t_2^2\partial_2\Phi$ vanishes for $t_1=t_2$, and $\mathsf X\Phi$ is analytic for $|t_1|,|t_2|<r_j$. For $|t_2|\le\frac12r_j$ apply the maximum principle in $t_1$ on the circle $|t_1|=\frac34r_j$, where $|t_1-t_2|\ge\frac14r_j$; by Cauchy's estimate the derivatives of $\Phi$ are $o(n)/r_j$ there, so $\mathsf X\Phi=o(n)$. In a term with $a\ge1$ the exponents of $t_1$ and $t_2$ are at most $\frac{k+o}2=n-a\le n-1$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:zero}}
+Let $|t|\le j^\eta$. We may suppose that $j$ is so large that $4j^\eta\le\frac12r_j$.
+
+\emph{The integral.} Put $g_i=nx_i$ in \eqref{eq:Wmain}. For $|x_i-1|\le\frac12$ the integrand is, up to the constant $n^{2n}$, equal to
+\[
+ n\,\frac{1+o(1)}{x_1x_2}\,\e^{n\Psi(x_1,x_2)},\qquad\Psi(x_1,x_2)=\sum_{i=1}^2(\log x_i-x_i)+\frac1n\Phi\Bigl(\frac t{x_1},\frac t{x_2}\Bigr),
+\]
+where the $1+o(1)$ is analytic. The last term of $\Psi$ is $o(1)$ for complex $x_i$ with $|x_i-1|\le\frac12$, and its derivatives are $o(1)$ for $|x_i-1|\le\frac13$. So $\Psi$ has a critical point $x^*=(x_1^*,x_2^*)=(1,1)+o(1)$, and its Hessian matrix there is $-I+o(1)$. Move the two segments $[\frac34,\frac54]$ to $x_i^*+[-\frac14,\frac14]$; on the connecting pieces, and on the parts of the original domain with $x_1,x_2\ge\frac14$ and $x_1$ or $x_2$ outside $[\frac34,\frac54]$, $\Re\Psi\le-2-0.02$, and the integral converges at infinity. On the new segments $\Re(\Psi(x)-\Psi(x^*))\le-\frac14|x-x^*|^2$. Laplace's method shows that this part of the integral is
+\[
+ (1+o(1))\,n^{2n}\cdot n\cdot\frac{2\pi}n\,\e^{n\Psi(x^*)},
+\]
+of modulus $n^{2n}\e^{-2n+o(n)}$. Suppose now that $x_1<\frac14$ or $x_2<\frac14$. By Lemma~\ref{lem:A} and the maximum principle, applied in each variable outside the disc of radius $4j^\eta$, $|\mathsf AL(\frac t{x_1},\frac t{x_2})|\le\e^{o(n)}\prod_{i:\,x_i<1/4}(4x_i)^{-(n-1)}$. So the factor $x_i^{n-1}$ is replaced by $4^{-(n-1)}$, and since $\log4>1$ this part is exponentially smaller than the main one.
+
+\emph{The remainder.} It remains to consider the linear forests with $a=0$ and $S=\mathcal C$. A forest with $a=0$ consists of paths of odd length which cover all vertices. It is obtained from a Hamiltonian pair $(M,M')$ by removing a nonempty set of edges of one of the two matchings, and by Lemma~\ref{lem:forest}(a), $n!(n-1)!\,\PP(S\subset\mathcal C)$ is the number of Hamiltonian pairs $(M,M')$ from which it arises by removing edges of $M'$, plus the number of those from which it arises by removing edges of $M$. Hence $W_G=W^{\rm main}+W^{\rm rem}$ with
+\[
+ W^{\rm rem}(t)=\frac1{n!\,(n-1)!}\sum_{(M,M')}\Bigl\{\prod_{M}tY\prod_{M'}(1+tY)+\prod_{M'}tY\prod_{M}(1+tY)-\prod_{M}tY\prod_{M'}tY\Bigr\},
+\]
+over all Hamiltonian pairs; the last term corrects the fact that the first two contain $S=\mathcal C$ twice. Each of the three sums has the form
+\[
+ \sum_{(M,M')}\prod_{x\in V_1}\mathsf a_{x,M(x)}\,\mathsf b_{x,M'(x)}=\frac1n\sum_{U_1\subset V_1,\,U_2\subset V_2}(-1)^{2n-|U_1|-|U_2|}\tr\bigl((\mathsf a_{U}\mathsf b_{U}^{\T})^n\bigr),
+\]
+by inclusion and exclusion over the vertices which are visited by a closed walk of length $2n$; $\mathsf a_U$ is the submatrix with rows in $U_1$ and columns in $U_2$. Here, up to the order, $\mathsf a=tY$ and $\mathsf b\in\{\J+tY,tY\}$, with $\norm{\mathsf a}\le2|t|nj^{-1/3}$ and $\norm{\mathsf b}\le2n$. So the sum is at most $4^n(\norm{\mathsf a}\norm{\mathsf b})^n$, and since $n!(n-1)!\ge n^{2n}\e^{-2n-o(n)}$, $|W^{\rm rem}(t)|\le(C|t|j^{-1/3})^n\le\exp(-\frac n4\log j)$. (Estimating term by term would not be sufficient, since $|Y_e|$ can be as large as $\frac nj$.)
+
+\emph{Conclusion.} As $n!\,(n-1)!=n^{2n}\e^{-2n+o(n)}$, the main part of $W_G(t)$ has modulus $\e^{o(n)}$, and the others are exponentially small. So $W_G(t)\ne0$, and $\log W_G(t)=o(n)$: compare with the value $1$ at $t=0$ and use that the main part is $\exp(n\Psi(x^*)+2n+o(n))$, where $\Psi(x^*)=-2+o(1)$ depends analytically on $t$.\qed

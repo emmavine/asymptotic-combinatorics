@@ -1,0 +1,63 @@
+name = "hamiltonBipartite"
+version = "1.0.0"
+description = "The number of Hamiltonian decompositions of the complete bipartite graph"
+keywords = ["math", "combinatorics", "Latin square", "Hamiltonian decomposition"]
+license = "Apache-2.0"
+defaultTargets = ["HamBip"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "HamBip"
+globs = ["HamBip.+"]
+
+[[lean_lib]]
+name = "HamiltonDecompositions"
+globs = ["HamiltonDecompositions.+"]
+
+[[lean_lib]]
+name = "Intercalates"
+globs = ["Intercalates.+"]
+
+[[lean_lib]]
+name = "LatinSeq"
+globs = ["LatinSeq.+"]
+
+[[lean_lib]]
+name = "OneFactorizations"
+globs = ["OneFactorizations.+"]
+
+[[lean_lib]]
+name = "Schedules"
+globs = ["Schedules.+"]
+
+[[lean_lib]]
+name = "Sequential"
+globs = ["Sequential.+"]
+
+[[lean_lib]]
+name = "TwoFactorizations"
+globs = ["TwoFactorizations.+"]
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

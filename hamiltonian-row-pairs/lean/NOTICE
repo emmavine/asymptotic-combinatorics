@@ -1,0 +1,55 @@
+Third-party code
+================
+
+The folder GrayCodes/VdW/ (22 Lean files) is derived from
+
+    formalization-beyond-bethe
+    https://github.com/nimaanari/formalization-beyond-bethe
+    commit 325cda6
+    Copyright (c) 2026 Nima Anari
+    Licensed under the Apache License, Version 2.0
+    (copy in GrayCodes/VdW/LICENSE-Apache-2.0.txt)
+
+The files have been MODIFIED. They were ported from Lean/Mathlib v4.30.0 to v4.36.0, and the module paths were
+renamed from BeyondBethe.* to GrayCodes.VdW.*. Each file says so in its header, and changes to the code are marked
+with a comment "PORT:". One theorem of the original that is not needed here was left out
+(see GrayCodes/VdW/SourceBetheLower.lean). The namespace BeyondBethe of the original is kept.
+
+Only the files needed for Gurvits's Bethe lower bound on the permanent were taken.
+
+The files were later ported to the Lean module system (header "module", "public import", exposed public section, and an
+import of Mathlib in files that import parts of it). All these changes were made for the folder gray-codes/lean of the
+repository https://github.com/emmavine/asymptotic-combinatorics; the files are copied from it without further change.
+
+Origin of the other files
+=========================
+
+HamRows/, Challenge.lean, Solution.lean
+
+were written for this work. HamRows/MomentTools.lean consists of four lemmas copied from the file Variance/Moment/Main.lean of
+intercalates/lean (see below).
+
+Intercalates/, LatinSeq/, Schedules/, Variance/, GrayCodes/, OneFactorizations/
+
+are unmodified copies of files of intercalates/lean of the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+by the same author, under the same license (Apache License, Version 2.0). Only the files needed here were taken. The NOTICE of
+that folder says where they come from: the files of OneFactorizations/ are those of one-factorizations/lean, and those of
+GrayCodes/ are those of gray-codes/lean, except for GrayCodes/Definitions.lean, which is a part of the file of the same name.
+
+Spectre/, Discrepancy/
+
+are unmodified copies of files of latin-trilinear-norm/lean of the same repository, by the same author, under the same license,
+except for Discrepancy/Weights.lean. In intercalates/lean this file contains copies of some lemmas of Discrepancy/Remove.lean;
+here it imports Discrepancy/Remove.lean instead.
+
+Mathematical credits
+====================
+
+Except for GrayCodes/VdW/, no code of a third party is included. The comparison of a random Latin square with the row by row
+construction takes several arguments from the preprints of Mira (hexagon:2612.02237v1) and of Divoux and Wang
+(arXiv:2610.23755); see the README of intercalates/lean. The files of OneFactorizations/ClusterExpansion/ and
+OneFactorizations/SaddlePoint/, which are copied without change and do not say so themselves, belong to these arguments. The
+identity of HamRows/Det/Liu.lean is due to Liu, and is used in a similar way by Divoux and Wang. See README.md and the article.

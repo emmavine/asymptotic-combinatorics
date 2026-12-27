@@ -1,0 +1,65 @@
+\section{The new row and one previous row}\label{sec:pair}
+
+\subsection{A determinant}
+For $r\le t\le\tau$ let
+\[
+ p_{r,t}=\Q(\Ham_{r,t+1}\mid\past_t),\qquad\X_{r,t}=\frac1jA_tM_r^{\T}=\frac1{n-t}\sum_{s\le t}M_sM_r^{\T} .
+\]
+All rows and columns of $\X_{r,t}$ have the sum $t/j$, so this matrix acts on $\perp$. We have $\norm{\X_{r,t}}_\perp\le t/j\le1.01\kappa$, and we put
+\begin{equation}\label{eq:L}
+ \Lg_{r,t}=\log\det\nolimits_\perp(I+\X_{r,t})=\sum_{k\ge1}\frac{(-1)^{k-1}}k\tr_\perp\X_{r,t}^k .
+\end{equation}
+
+\begin{proposition}\label{prop:formula}
+For every history and all $r\le t\le\tau$,
+\[
+ p_{r,t}=\frac{\e^{\Lg_{r,t}}}n\Bigl(1+O\Bigl(\frac1n\Bigr)\Bigr)\qquad\text{and}\qquad|\Lg_{r,t}-1|\le2\kappa .
+\]
+In particular $p_{r,t}\le C/n$, and $\bigl|p_{r,t}-\frac{\e}n\bigr|\le\frac Cn\bigl(|\Lg_{r,t}-1|+\frac1n\bigr)$.
+\end{proposition}
+
+\begin{proof}
+\emph{The size of $\Lg_{r,t}$.} We write $\X=\X_{r,t}$. The first term of \eqref{eq:L} is exactly $1$: the permutations $M_sM_r^{\T}$ with $s\ne r$ have no fixed points, so $\tr(A_tM_r^{\T})=n$ and $\tr_\perp\X=\frac{n-t}j=1$. As $A_t$ has $nt$ entries equal to $1$, $\norm\X_\HS^2=nt/j^2\le1.01\kappa$. So
+\begin{equation}\label{eq:traces}
+ |\tr_\perp\X^k|\le\norm\X_\HS^2\,\norm\X_\perp^{k-2}\le1.01\kappa\,(1.01\kappa)^{k-2}\qquad(k\ge2),
+\end{equation}
+and the sum of the terms with $k\ge2$ in \eqref{eq:L} is at most $2\kappa$ in absolute value.
+
+\emph{Minors.} Let $S$ be a set of $k$ columns and $S'$ a set of $k$ symbols, $1\le k\le n$; for the empty graph we put $Z=1$. We claim that
+\begin{equation}\label{eq:minors}
+ \Bigl|\,j^k\,\frac{Z(G_t-S-S')}{Z(G_t)}-1\Bigr|\le C\,\frac{k^2}n\,\e^{Ck} .
+\end{equation}
+First let $k\le\frac n{300}$. Remove the elements of $S$ and $S'$ in pairs, one pair $u,v$ after the other. Let $\Gamma_i$ be the graph after $i$ steps, $\Gamma_{i+1}=\Gamma_i-u-v$, and let $\Gamma_i^+$ be $\Gamma_i$ with the additional edge $uv$ if it is not an edge of $\Gamma_i$. The degrees of $\Gamma_i^+$ differ by at most $i+1$ from $j$. By Lemma~\ref{lem:first}, $\pi=\pi_{\Gamma_i^+}(uv)$ is $\frac1j(1+O(\frac{i+1}n))$. We have $Z(\Gamma_{i+1})=\pi Z(\Gamma_i^+)$, and $Z(\Gamma_i^+)$ is equal to $Z(\Gamma_i)$ if $uv\in\Gamma_i$ and to $Z(\Gamma_i)+Z(\Gamma_{i+1})$ otherwise. So $Z(\Gamma_{i+1})/Z(\Gamma_i)$ is $\pi$ or $\pi/(1-\pi)$, in both cases $\frac1j(1+\eps_i)$ with $|\eps_i|\le C\frac{i+1}n$. The left side of \eqref{eq:minors} is therefore at most $\exp(\sum_{i<k}|\eps_i|)-1\le C\frac{k^2}n\e^{Ck^2/n}$. Now let $k>\frac n{300}$. We have $Z(G_t-S-S')\le(n-k)!\le n^{n-k}$ and $Z(G_t)\ge(j/\e)^n$, so the quotient in \eqref{eq:minors}, with the factor $j^k$, is at most $\e^n(n/j)^{n-k}\le3^n\le3^{300k}$, and \eqref{eq:minors} is true if $C$ is large.
+
+\emph{The identity.} Let $W=\frac1jG_tM_r^{\T}$. This is a doubly stochastic matrix with entries $0$ and $\frac1j$, and $\sigma=M_{t+1}M_r^{\T}$ is the matrix of a random permutation which takes the value $P$ with a probability proportional to the product of the entries of $W$ selected by $P$. For a permutation matrix $P$, $\det(I-zP)$ is the product of $1-z^\ell$ over the lengths $\ell$ of the cycles. So its derivative at $z=1$ is $-n$ if $P$ is a single cycle, and $0$ otherwise. On the other hand, let $P[S]$ denote the principal submatrix with rows and columns in $S\subset\{1,\dots,n\}$. Then $\det(I-zP)=\sum_S(-z)^{|S|}\det P[S]$, and $\det P[S]=0$ unless the permutation maps $S$ to itself. If we multiply by the weights and sum over all permutations, those which map $S$ to itself give $\det W[S]\per W[S^c]$. Therefore
+\begin{equation}\label{eq:identity}
+ n\,p_{r,t}=-\sum_S(-1)^{|S|}|S|\det W[S]\,R_S,\qquad R_S=\frac{\per W[S^c]}{\per W}=j^{|S|}\,\frac{Z(G_t-S-M_r(S))}{Z(G_t)} .
+\end{equation}
+This is a form of the identity of Liu mentioned in Section~\ref{ss:credit}.
+
+\emph{Replacing $R_S$ by $1$.} By Hadamard's inequality
+\[
+ \sum_{|S|=k}|\det W[S]|\le\binom nk\Bigl(\frac{\sqrt k}j\Bigr)^k\le\Bigl(\frac3{\sqrt k}\Bigr)^k .
+\]
+By \eqref{eq:minors}, the right side of \eqref{eq:identity} changes by at most $\frac Cn\sum_{k\ge1}k^3\e^{Ck}(3/\sqrt k)^k\le\frac Cn$ if all the factors $R_S$ are replaced by $1$. Hence
+\[
+ n\,p_{r,t}=-\sum_S(-1)^{|S|}|S|\det W[S]+O\Bigl(\frac1n\Bigr)=-\frac{\mathrm d}{\mathrm dz}\det(I-zW)\Bigr|_{z=1}+O\Bigl(\frac1n\Bigr) .
+\]
+Since $W$ is doubly stochastic, $\det(I-zW)=(1-z)\det_\perp(I-zW)$, so the derivative is $-\det_\perp(I-W)$. As $\J$ vanishes on $\perp$, $W=-\X$ on $\perp$. So $n\,p_{r,t}=\e^{\Lg_{r,t}}+O(\frac1n)$, and the other assertions follow since $|\Lg_{r,t}-1|\le2\kappa$.
+\end{proof}
+
+\subsection{The spectral event}
+For a large constant $C_1$ let $\Spec_t$ be the event that $\norm{A_t}_\perp\le C_1\sqrt n$. It depends on the first $t$ rows. Almost every Latin square satisfies such a bound, for all sets of rows at the same time \cite[Corollary~B(a)]{Tri}. Here we need a smaller probability of failure, but only for one set of rows, and this is easier.
+
+\begin{lemma}\label{lem:spectral}
+If $C_1$ is large enough, then $\Q(\Spec_t^c)\le\e^{-2n}$ and $n\,\U(\Spec_t^c)\le\Ent_n+\e^{-n}$ for all $t\le\tau$.
+\end{lemma}
+\begin{proof}
+Let $A_t^\circ=A_t-\frac tn\J$. This matrix vanishes on the constant vectors, and its norm is $\norm{A_t}_\perp$. There is a set $\mathcal N$ of at most $9^n$ unit vectors in $\mathbb R^n$ such that every unit vector is at distance at most $\frac14$ from $\mathcal N$, and then $\norm{A_t^\circ}\le2\max_{y,z\in\mathcal N}|y^{\T}A_t^\circ z|$. Fix $y,z\in\mathcal N$, and let $F(c,s)=y_cz_s$ if $|y_cz_s|\le n^{-1/2}$ and $F(c,s)=0$ otherwise. The entries of $A_t^\circ$ are at most $1$ in absolute value. So the pairs with $|y_cz_s|>n^{-1/2}$ contribute at most $\sum|y_cz_s|\le\sqrt n\sum_{c,s}(y_cz_s)^2=\sqrt n$ to $y^{\T}A_t^\circ z$, and it remains to estimate $D_t=\sum_{c,s}F(c,s)A_t^\circ(c,s)$.
+
+Let $\varphi_i=\sum_cF(c,M_i(c))$ and $\Sigma=\sum_{c,s}F(c,s)$, so that $D_t=\sum_{i\le t}(\varphi_i-\frac\Sigma n)$. The sum of $F$ over the edges of $G_i$ is $\Sigma-\sum_{l\le i}\varphi_l=\frac{n-i}n\Sigma-D_i$. By Lemma~\ref{lem:first} each of these edges belongs to $M_{i+1}$ with conditional probability $\frac1{n-i}(1+O(\frac1n))$, and $\sum_{c,s}|F(c,s)|\le n$. Hence
+\[
+ \EQ[\varphi_{i+1}|\past_i]-\frac\Sigma n=-\frac{D_i}{n-i}+O\Bigl(\frac1n\Bigr),\qquad D_{i+1}=\Bigl(1-\frac1{n-i}\Bigr)D_i+\xi_{i+1}+O\Bigl(\frac1n\Bigr),
+\]
+where $\xi_{i+1}=\varphi_{i+1}-\EQ[\varphi_{i+1}|\past_i]$. So $D_t=\sum_{i\le t}\theta_i\xi_i+O(1)$ with deterministic coefficients $\theta_i\in[0,1]$. Lemma~\ref{lem:bernstein} applied to $\sqrt nF$, which has entries in $[-1,1]$ and satisfies $\norm{\sqrt nF}^2_\HS\le n$, gives $\EQ\exp(\lambda\sqrt n\sum_i\theta_i\xi_i)\le\e^{C\lambda^2n}$ for $|\lambda|\le\lambda_0$. With $\lambda=\pm\lambda_0$ we see that $|\sum_i\theta_i\xi_i|>a\sqrt n$ has probability at most $2\e^{-\lambda_0an+C\lambda_0^2n}\le\e^{-7n}$ if the constant $a$ is large. Since $|\mathcal N|^2\le\e^{4.4n}$, this proves the first bound, with $C_1=2(a+2)$. For the second one use \eqref{eq:DV} for the indicator function of $\Spec_t^c$ and $\lambda=n$: the logarithm is at most $\log(1+\e^n\e^{-2n})\le\e^{-n}$.
+\end{proof}

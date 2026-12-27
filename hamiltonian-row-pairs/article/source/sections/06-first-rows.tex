@@ -1,0 +1,84 @@
+\section{The first rows}\label{sec:firstrows}
+
+\subsection{Statement}
+Let $m\le\tau$ be such that $m^2/n\to\infty$, and let $u(r,s)\in[-1,1]$, $1\le r<s\le m$, be deterministic coefficients. We suppose that
+\begin{equation}\label{eq:V}
+ V:=\frac{\e}n\sum_{r<s\le m}u(r,s)^2\ge c_1\frac{m^2}n,
+\end{equation}
+where $c_1>0$ is fixed. So $V\to\infty$, $V\le Cm^2/n$ and $\sqrt V\ge cm/\sqrt n$. For $s\le m$ let
+\[
+ Y_s=\sum_{r<s}u(r,s)\h_{rs},\qquad\mu_s=\frac{\e}n\sum_{r<s}u(r,s),\qquad W_s=\sum_{r<s}\h_{rs}.
+\]
+Thus $|\mu_s|\le C$ and $|Y_s|\le W_s$. We write
+\begin{equation}\label{eq:decomposition}
+ \sum_{r<s\le m}u(r,s)\Bigl(\h_{rs}-\frac{\e}n\Bigr)=\Mart+\Comp,\quad
+ \Mart=\sum_{s\le m}\bigl(Y_s-\EQ[Y_s|\past_{s-1}]\bigr),\quad
+ \Comp=\sum_{r<s\le m}u(r,s)\Bigl(p_{r,s-1}-\frac{\e}n\Bigr).
+\end{equation}
+Both terms are functions of the first $m$ rows; $\Mart$ is a sum of martingale differences under $\Q$, and $|\Comp|\le\Delta_m$.
+
+\begin{proposition}\label{prop:clt}
+Suppose that $m\le\tau$, that $m^2/n\to\infty$ and that \eqref{eq:V} holds. Then $\Mart/\sqrt V$, and also $(\Mart+\Comp)/\sqrt V$, converges in law to $\mathcal N(0,1)$, under $\Q$ and under $\U$. Moreover $\EQ\Mart^2/V\to1$.
+\end{proposition}
+
+By Corollary~\ref{cor:sums}, $\Comp/\sqrt V\to0$ in probability under both laws, and by Lemma~\ref{lem:laws} convergence in law under $\Q$ and under $\U$ are equivalent for functions of the first $\tau$ rows. So we have to consider $\Mart$ under $\Q$ only.
+
+\subsection{The sum of the squares}
+\begin{lemma}\label{lem:squares}
+Suppose moreover that $m\ge n^{1-7\delta}$, and let $\Phi=\frac1V\sum_{s\le m}(Y_s-\mu_s)^2$. Then $\EQ|\Phi-1|\to0$.
+\end{lemma}
+\begin{proof}
+Under $\Q$, the variable $Y_s$ contains several events which share the new row $M_s$. We \emph{reverse the order of the rows}. The variable $\Phi$ is a function $\Phi(M_1,\dots,M_m)$; let
+\[
+ \Phi^*=\Phi(M_m,\dots,M_1)=\frac1V\sum_{s\le m}D_s^2,\qquad D_s=\sum_{s<r\le m}u^*(r,s)\Bigl(\h_{rs}-\frac{\e}n\Bigr),
+\]
+where $u^*(r,s)=u(m+1-r,m+1-s)$. Now the row $s$ is compared with the \emph{following} rows, and the events are decided one after the other. We work under $\Q$ and show first that $\EQ|\Phi^*-1|\to0$. Let $\chi_{rs}=\h_{rs}-p_{s,r-1}$ for $s<r$, let $\widetilde D_s(l)=\sum_{s<r\le l}u^*(r,s)\chi_{rs}$ and $\widetilde D_s=\widetilde D_s(m)$. For fixed $s$ this is a martingale in $l$, and by Proposition~\ref{prop:formula}
+\[
+ \EQ\widetilde D_s(l)^2\le\sum_{r>s}\EQ p_{s,r-1}\le C\frac mn .
+\]
+
+\emph{From $D_s$ to $\widetilde D_s$.} Let $g_s=D_s-\widetilde D_s$. We have $|g_s|\le Cm/n$ and $\sum_s|g_s|\le\Delta_m$. So $\sum_s\EQ g_s^2\le C\frac mn\EQ\Delta_m=o(\frac{m^3}{n^2})=o(V)$ by Corollary~\ref{cor:sums}(b), and by the Cauchy--Schwarz inequality
+\[
+ \EQ\sum_s|D_s^2-\widetilde D_s^2|\le\EQ\sum_sg_s^2+2\Bigl(\EQ\sum_sg_s^2\Bigr)^{1/2}\Bigl(\EQ\sum_s\widetilde D_s^2\Bigr)^{1/2}=o(V),
+\]
+since $\EQ\sum_s\widetilde D_s^2\le Cm^2/n\le CV$.
+
+\emph{The brackets.} Let $v_{rs}=u^*(r,s)^2p_{s,r-1}(1-p_{s,r-1})$. By Corollary~\ref{cor:sums}(b) and $p_{s,r-1}\le\frac Cn$, $\sum_{s<r\le m}v_{rs}$ differs from $V$ by a variable whose mean absolute value is $o(\frac{m^2}n)=o(V)$.
+
+\emph{The remainder.} Let $\mathsf R=\sum_s\bigl(\widetilde D_s^2-\sum_{r>s}v_{rs}\bigr)$. Since $\chi_{rs}^2-p_{s,r-1}(1-p_{s,r-1})=(1-2p_{s,r-1})\chi_{rs}$, this is the sum over $r$ of the martingale differences
+\[
+ \sum_{s<r}\alpha_{rs}\chi_{rs},\qquad\alpha_{rs}=2u^*(r,s)\widetilde D_s(r-1)+u^*(r,s)^2(1-2p_{s,r-1}).
+\]
+The $\alpha_{rs}$ depend only on the first $r-1$ rows, and $\EQ\alpha_{rs}^2\le C$. Given $\past_{r-1}$, the variance of $\h_{rs}$ is at most $\frac Cn$, and by Corollary~\ref{cor:tails}(a) the covariance of $\h_{rs}$ and $\h_{rs'}$, $s\ne s'$, is at most $n^{-2+6\delta}+Cn^{-2}$ in absolute value. Therefore
+\begin{equation}\label{eq:R}
+ \EQ\mathsf R^2\le C\Bigl(\frac{m^2}n+m^3n^{-2+6\delta}\Bigr),\qquad\frac{\EQ\mathsf R^2}{V^2}\le C\Bigl(\frac n{m^2}+\frac{n^{6\delta}}m\Bigr)\to0 .
+\end{equation}
+These three steps show that $\EQ|\Phi^*-1|\to0$.
+
+\emph{Return to $\Phi$.} Under $\U$ the variables $\Phi$ and $\Phi^*$ have the same law, because the rows are exchangeable. So by Lemma~\ref{lem:laws} their laws under $\Q$ are at distance at most $2d_n$ in total variation. If all the $W_s$ are at most $n^{5\delta}$, then $|Y_s-\mu_s|\le n^{5\delta}+C$ and $\Phi\le Cmn^{10\delta}/V\le B$, where $B=C_3n^{17\delta}$ with a constant $C_3\ge1$. By Corollary~\ref{cor:tails}(b) this fails with probability at most $2n\exp(-n^{2\delta})$, and always $\Phi\le Cn^2$. Since $|\min(x,B)-1|$ is at most $B$ and at most $|x-1|$ for $x\ge0$,
+\[
+ \EQ|\Phi-1|\le\EQ|\min(\Phi,B)-1|+\EQ[\Phi;\Phi>B]\le\EQ|\Phi^*-1|+2d_nB+Cn^3\exp(-n^{2\delta}).
+\]
+This tends to $0$, because $d_n\le Cn^{-c_*/2}=Cn^{-50\delta}$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:clt}}
+We work under $\Q$. Let
+\[
+ \xi_s=V^{-1/2}\bigl(Y_s-\EQ[Y_s|\past_{s-1}]\bigr),\qquad\mathsf A=\sum_{s\le m}\EQ[\xi_s^2|\past_{s-1}],
+\]
+so that $\Mart=\sqrt V\sum_s\xi_s$ and $\EQ\Mart^2=V\,\EQ\mathsf A$. We show that $\sum_s\EQ\xi_s^4\to0$ and that $\EQ|\mathsf A-1|\to0$. Then the proposition follows from Lemma~\ref{lem:clt}.
+
+\emph{Fourth moments.} For $w=n^{5\delta}$ and every integer $W\in[0,m]$ we have $W^4\le W+2w^2W(W-1)+m^4\ind_{\{W>w\}}$. By Proposition~\ref{prop:formula} and Corollary~\ref{cor:tails}(a,b), $\EQ W_s\le C\frac mn$, $\EQ W_s(W_s-1)\le m^2n^{-2+6\delta}$ and $\Q(W_s>w)\le2\exp(-n^{2\delta})$. As $|Y_s|\le W_s$, we have $\EQ\xi_s^4\le16V^{-2}\,\EQ W_s^4$, and
+\[
+ \sum_{s\le m}\EQ\xi_s^4\le\frac C{V^2}\Bigl(\frac{m^2}n+m^3n^{-2+16\delta}+m^5\exp(-n^{2\delta})\Bigr)\le C\Bigl(\frac n{m^2}+\frac{n^{16\delta}}m+n^3\exp(-n^{2\delta})\Bigr)\to0,
+\]
+since $m\ge\sqrt n$ for $n$ large.
+
+\emph{Conditional variances, $m\le n^{1-7\delta}$.} We may consider separately the orders $n$ for which $m\le n^{1-7\delta}$ and the other ones. For the first ones a direct estimate is sufficient. The conditional variance of $Y_s$ is the sum of $u(r,s)^2p_{r,s-1}(1-p_{r,s-1})$ over $r<s$, and of the covariances of the terms of $Y_s$. As in the proof of Lemma~\ref{lem:squares}, the sum over $r<s\le m$ of the first terms differs from $V$ by a variable whose mean absolute value is $o(V)$, and each covariance is at most $Cn^{-2+6\delta}$ in absolute value. So the covariances contribute at most $Cm^3n^{-2+6\delta}\le Cn^{-\delta}\frac{m^2}n=o(V)$ to $V\mathsf A$.
+
+\emph{Conditional variances, $m>n^{1-7\delta}$.} The variables $\xi_s^2-\EQ[\xi_s^2|\past_{s-1}]$ are martingale differences, so $\EQ\bigl(\sum_s\xi_s^2-\mathsf A\bigr)^2\le\sum_s\EQ\xi_s^4\to0$. By Lemma~\ref{lem:squares} it remains to compare $\sum_s\xi_s^2$ with $\Phi$. Let $g_s'=\EQ[Y_s|\past_{s-1}]-\mu_s$. Then $\sum_s|g_s'|\le\Delta_m$, and
+\[
+ \EQ\bigl[|V\xi_s^2-(Y_s-\mu_s)^2|\bigm|\past_{s-1}\bigr]\le|g_s'|\,\EQ\bigl[2|Y_s-\mu_s|+|g_s'|\bigm|\past_{s-1}\bigr]\le C\frac mn|g_s'| ,
+\]
+because $\EQ[W_s|\past_{s-1}]$ and $|\mu_s|$ are at most $C\frac mn$. By Corollary~\ref{cor:sums}(b), $V\,\EQ|\sum_s\xi_s^2-\Phi|\le C\frac mn\EQ\Delta_m=o\bigl(\frac{m^3}{n^2}\bigr)=o(V)$.\qed

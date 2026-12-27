@@ -1,0 +1,92 @@
+\section{Hamilton cycles in graphs with large boundaries}\label{sec:cycles}
+
+This section is deterministic. It does not mention one-factorizations.
+
+\begin{proposition}\label{prop:cycles}
+For every $\eps\in(0,1)$ there are $\eta>0$ and $m_0$ such that the following holds. Let $H$ be a graph with $m\ge m_0$ vertices and let $d\ge m^{2/5}$ be a real number such that
+\begin{enumerate}
+\item[(i)] $|\deg x-d|\le\eta d$ for every vertex $x$;
+\item[(ii)] $\bd_H(S,T)\ge\frac13d(|S|+|T|)$ for all sets $S,T$ of vertices with $|S|+|T|\le m$.
+\end{enumerate}
+Then $H$ has at least $\bigl((1-\eps)\frac d\e\bigr)^m$ directed Hamilton cycles.
+\end{proposition}
+
+Here a \emph{directed Hamilton cycle} of $H$ is a cyclic permutation $\sigma$ of the vertices, with a single cycle, such that $x$ and $\sigma x$ are adjacent for all $x$. For $m\ge3$ each Hamilton cycle gives two of them. We denote their number by $\operatorname{cyc}(H)$.
+
+A sparse random subgraph was already used in this way, for the same purpose, in \cite[Lemma~3.4]{Euler}, under more precise hypotheses on the degrees. The next lemma is \cite[Lemma~3.2]{Euler}, a form of Cheeger's inequality. We repeat its proof.
+
+\begin{lemma}\label{lem:cheeger}
+Let $W$ be a doubly stochastic matrix with rows and columns indexed by a set $V$ of $m$ elements. For $S,T\subset V$ let $\bd_W(S,T)$ be the sum of the entries $W_{xy}$ for which exactly one of the statements $x\in S$ and $y\in T$ is true. If $\bd_W(S,T)\ge\kappa_0(|S|+|T|)$ whenever $|S|+|T|\le m$, where $\kappa_0>0$, then $1-\sigma_2(W)\ge\frac12\kappa_0^2$.
+\end{lemma}
+\begin{proof}
+Let $f,g\ge0$ be functions on $V$ which are positive at no more than $m$ places in all. We integrate the hypothesis for the sets $\{f^2>\tau\}$ and $\{g^2>\tau\}$ over $\tau>0$ and use the Cauchy--Schwarz inequality:
+\[
+ \kappa_0\Bigl(\sum_xf_x^2+\sum_yg_y^2\Bigr)\le\sum_{x,y}W_{xy}|f_x^2-g_y^2|\le\Bigl(\sum_{x,y}W_{xy}(f_x-g_y)^2\Bigr)^{1/2}\Bigl(\sum_{x,y}W_{xy}(f_x+g_y)^2\Bigr)^{1/2}.
+\]
+The last factor is at most $(2\sum f_x^2+2\sum g_y^2)^{1/2}$. So $\sum W_{xy}(f_x-g_y)^2\ge\frac{\kappa_0^2}2(\sum f_x^2+\sum g_y^2)$.
+
+Now let $f,g$ be arbitrary, and let $\omega$ be a median of the $2m$ numbers $f_x,g_y$. The positive parts of $f-\omega$ and $g-\omega$ satisfy the above condition on the number of places, and so do the negative parts. For real numbers $z^+$ denotes the positive part and $z^-$ the negative part; then $(z-z_1)^2\ge(z^+-z_1^+)^2+(z^--z_1^-)^2$. Hence
+\[
+ \sum_{x,y}W_{xy}(f_x-g_y)^2\ge\frac{\kappa_0^2}2\Bigl(\sum_x(f_x-\omega)^2+\sum_y(g_y-\omega)^2\Bigr).
+\]
+The vector $\one$ is a left and right singular vector of $W$ for the singular value $1$, which is the largest one. So there are unit vectors $f,g$ orthogonal to $\one$ with $f^\trans Wg=\sigma_2(W)$. For them the left side is $2-2\sigma_2(W)$, and each of the two sums on the right is at least $1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cycles}]
+We choose $\eta\le\frac1{24}$ so small that $(1+12\eta)^{-1}\ge1-\frac\eps2$. In the proof $m$ is large in terms of $\eta$. Put
+\[
+ r=\lceil\log m\rceil,\qquad\Delta=r^3,\qquad\theta=\frac\Delta d<1 .
+\]
+Let $H'$ be the random graph obtained from $H$ by keeping each edge with probability $\theta$, independently. Let $A'$ be its adjacency matrix.
+
+\emph{Step 1: a typical sparse subgraph.} With probability at least $\frac12$ the graph $H'$ has the following three properties.
+\begin{enumerate}
+\item[(a)] $|\deg_{H'}x-\Delta|\le2\eta\Delta$ for every vertex $x$.
+\item[(b)] $\bd_{H'}(S,T)\ge\frac16\Delta(|S|+|T|)$ if $|S|+|T|\le m$.
+\item[(c)] Every set of $k$ vertices, $1\le k\le2m^{1/500}$, contains fewer than $3k$ edges of $H'$.
+\end{enumerate}
+For (a), the mean of $\deg_{H'}x$ is in $(1\pm\eta)\Delta$, and by Chernoff's inequality a given vertex fails with probability at most $2\exp(-c'\eta^2r^3)$, which is much smaller than $\frac1m$. For (b), let $k=|S|+|T|\ge1$. The number $\bd_{H'}(S,T)$ is a sum of independent variables, one for each edge of $H$, with values in $\{0,1,2\}$, and by (ii) its mean is at least $\frac13\Delta k$. It is less than half of its mean with probability at most $\exp(-c'\Delta k)$. There are at most $(2m)^k$ pairs $(S,T)$ with $|S|+|T|=k$, and $\Delta=r^3$ is much larger than $\log m$, so the sum of all these probabilities tends to $0$. For (c), the probability that some set of $k$ vertices contains $3k$ edges is at most
+\[
+ m^k(k^2)^{3k}\theta^{3k}=(m\,k^6\,\theta^3)^k,\qquad m\,k^6\,\theta^3\le64\,m^{1+6/500}\,\frac{r^9}{m^{6/5}}\to0,
+\]
+and the sum over $k$ tends to $0$.
+
+In Steps 2 and 3 we fix a graph $H'$ with these properties.
+
+\emph{Step 2: doubly stochastic weights.} Let $\kappa=12\eta\le\frac12$. We claim that there is a doubly stochastic matrix $W$ with
+\begin{equation}\label{eq:W}
+ \frac{1-\kappa}\Delta A'\le W\le\frac{1+\kappa}\Delta A'\qquad\text{(entry by entry)}.
+\end{equation}
+We look for $W$ in the form $\frac{1-\kappa}\Delta A'+Y$. Then $Y$ must satisfy $0\le Y\le\frac{2\kappa}\Delta A'$, and its sums over the row $x$ and over the column $x$ must both be equal to $1-\frac{1-\kappa}\Delta\deg_{H'}x$. These numbers are nonnegative, since $(1-12\eta)(1+2\eta)\le1$. By the max-flow min-cut theorem such a $Y$ exists if for all $S,T\subset V$
+\[
+ \sum_{x\in S}\Bigl(1-\frac{1-\kappa}\Delta\deg_{H'}x\Bigr)-\sum_{y\in T}\Bigl(1-\frac{1-\kappa}\Delta\deg_{H'}y\Bigr)\le\frac{2\kappa}\Delta E_1,
+\]
+where $E_1=e_{H'}(S,V\setminus T)$. Let $E_2=e_{H'}(V\setminus S,T)$. Then $\sum_{x\in S}\deg_{H'}x-\sum_{y\in T}\deg_{H'}y=E_1-E_2$ and $E_1+E_2=\bd_{H'}(S,T)$, so the condition can be written as
+\begin{equation}\label{eq:cut}
+ \Delta(|S|-|T|)\le(E_1-E_2)+\kappa(E_1+E_2).
+\end{equation}
+Suppose first that $|S|+|T|\le m$. By (a) we have $E_1-E_2\ge\Delta(|S|-|T|)-2\eta\Delta(|S|+|T|)$, and by (b) $\kappa(E_1+E_2)\ge12\eta\cdot\frac16\Delta(|S|+|T|)$. So \eqref{eq:cut} holds. Suppose now that $|S|+|T|>m$. Let $S^c$ and $T^c$ be the complements. The matrix $A'$ is symmetric, so $E_1=e_{H'}(T^c,S)$ and $E_2=e_{H'}(T,S^c)$. Therefore \eqref{eq:cut} for the pair $(S,T)$ is the same condition as for the pair $(T^c,S^c)$, because $|T^c|-|S^c|=|S|-|T|$, and $|T^c|+|S^c|<m$. This proves the claim.
+
+\emph{Step 3: $W$ is admissible at the scale $r$}, with $a=\frac12$, $\varrho_1=1$, $\varrho_2=4$, and a function $\nloc$ which does not depend on anything: let $\nloc(C)$ be such that $r^C\le\e^{(r-1)/500}$ for all $r\ge\nloc(C)$.
+\begin{itemize}
+\item (H1): the diagonal of $A'$ vanishes, and $\log m\le r\le r^4$.
+\item (H2): by \eqref{eq:W} and (b), $\bd_W(S,T)\ge\frac1{2\Delta}\bd_{H'}(S,T)\ge\frac1{12}(|S|+|T|)$ if $|S|+|T|\le m$. By Lemma~\ref{lem:cheeger} we have $1-\sigma_2(W)\ge\frac1{288}\ge\frac1r$.
+\item (H3): the nonzero entries are at least $\frac{1-\kappa}\Delta\ge\frac1{2r^3}\ge r^{-4}$.
+\item (H4): let $\nloc(C)\le r$ and $|S|,|T|\le r^C$. Since $\e^{r-1}<m$, we have $r^C\le m^{1/500}$. So the set $U=S\cup T$ has at most $2m^{1/500}$ elements. By (c), every nonempty subset $U'$ of $U$ contains a vertex which has at most $5$ neighbours in $U'$. We remove such vertices one after the other and direct each edge of $H'$ inside $U$ away from the end which is removed first. So the matrix $A'_{U,U}$ is $A_1+A_1^\trans$, where $A_1$ has entries $0$ and $1$, row sums at most $5$ and column sums at most $2\Delta$. The square of the norm of a nonnegative matrix is at most the product of the largest row sum and the largest column sum. So $\norm{A'_{U,U}}\le2\sqrt{10\Delta}$ and
+\[
+ \norm{W_{S,T}}\le\frac2\Delta\norm{A'_{U,U}}\le\frac{4\sqrt{10}}{\sqrt\Delta}=\frac{4\sqrt{10}}{r^{3/2}}\le r^{-1/2}.
+\]
+\end{itemize}
+
+\emph{Step 4: counting.} The numbers $a,\varrho_1,\varrho_2$ and the function $\nloc$ are fixed once and for all, so Theorem~\ref{thm:real} applies to all the matrices $W$ of Step 3, with the same sequence $\eps_r\to0$, if $m$ is large enough. By \eqref{eq:W} the entries of $W$ are at most $\frac{1+\kappa}\Delta$, and their sum is $m$, so $-\sum W_{xy}\log W_{xy}\ge m\log\frac\Delta{1+\kappa}$. Hence, with probability at least $\frac12$,
+\[
+ \operatorname{cyc}(H')\ge\Bigl(\frac\Delta{(1+\kappa)\e}\Bigr)^m\e^{-\eps_rm}.
+\]
+On the other hand a directed Hamilton cycle of $H$ uses $m$ different edges, so it survives in $H'$ with probability $\theta^m$, and $\E\operatorname{cyc}(H')=\theta^m\operatorname{cyc}(H)$. As $\Delta/\theta=d$,
+\[
+ \operatorname{cyc}(H)\ge\frac12\,\theta^{-m}\Bigl(\frac\Delta{(1+\kappa)\e}\Bigr)^m\e^{-\eps_rm}=\frac12\Bigl(\frac d{(1+\kappa)\e}\Bigr)^m\e^{-\eps_rm},
+\]
+and this is at least $\bigl((1-\eps)\frac d\e\bigr)^m$ if $m$ is large, by the choice of $\eta$.
+\end{proof}
+
+Note that the sparse graph loses nothing in the count to this order. A Hamilton cycle of $H$ is destroyed with probability close to $1$, but the expected number of those which survive is known exactly.
