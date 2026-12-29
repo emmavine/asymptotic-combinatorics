@@ -1,0 +1,166 @@
+\section{The coefficient pairing}\label{sec:pairing}
+
+We give a joint proof of Theorem~\ref{thm:weighted} and the Steiner
+part of Theorem~\ref{thm:main}. Denote these settings by $\Lcase$
+and $\Scase$, respectively. A \emph{slot} is one of the three
+arguments of a trilinear form. A \emph{block} is a set of variables.
+There are three blocks in $\Lcase$ and just one in $\Scase$, where
+we substitute the same variables into all three slots. Call the
+indices of the variables \emph{letters}. Letters from different
+blocks are always different.
+
+\subsection{The two distributions}
+In $\Lcase$ we retain the array $\theta$ of Theorem~\ref{thm:weighted}.
+In $\Scase$ the slots all use the point set of $S$. Define $\theta$
+to be one on the six orders of each triple of $S$ and on each
+$(x,x,x)$, and zero otherwise. The array is symmetric. Each line
+has sum one, since a pair of different points has a unique completion
+and a pair of equal points has just the added diagonal completion.
+In both settings
+\[
+ p(x,y,z)=\theta(x,y,z)/n^2
+\]
+is a probability distribution with uniform marginals on pairs.
+In $\Scase$ the number of triples in $S$ is $n(n-1)/6$ by counting
+pairs, so $n$ is zero or one modulo three.
+
+Write $b$ for the number of blocks and $a=3/b$ for the number of
+slots per block. Set $m=\lfloor n/a\rfloor$ and $e=n-am$. Thus
+\begin{equation}\label{eq:parameters}
+\begin{array}{c|ccccc}
+ &b&a&m&e&h\\ \hline
+ \Lcase&3&1&n&0&3(n-k)\\
+ \Scase&1&3&\lfloor n/3\rfloor&0\text{ or }1&n-3k .
+\end{array}
+\end{equation}
+We will use $h=b(n-ak)$, $bn=3m+e$ and, for $m\ge1$, $bn\le4m$.
+A free letter means an independent uniform draw in one block.
+There are $n-ak$ such draws per block.
+
+\subsection{Polynomials}
+Each block is a Euclidean space $\C^n$ with inner product antilinear
+in the first variable. For independent slot vectors define
+\[
+  \Lambda(v_1,v_2,v_3)=
+   n^{3/2}\E_p (v_1)_x(v_2)_y(v_3)_z
+  =\frac{1}{\sqrt n}\sum_{x,y,z}\theta(x,y,z)(v_1)_x(v_2)_y(v_3)_z .
+\]
+When a variable denotes a vector on the full space $\C^{bn}$, its
+block restrictions are understood. Write $F(z)$ for $\Lambda$ applied
+to the respective blocks of $z$, with all arguments equal to $z$ in
+$\Scase$. For a letter $x$ put $Z_x=\sqrt n\,z_x$.
+For block $i$ define
+\[
+ \cen_i=n^{-1/2}(1,\ldots,1),\qquad
+ \ell_i(z)=\ip{\cen_i}{z_i}=\frac1n\sum_{x\text{ in }i}Z_x .
+\]
+Here and below a block subscript on a vector denotes restriction to
+the entire block. Put
+\begin{equation}\label{eq:polynomials}
+ U=\prod_{i=1}^b\ell_i^a,\qquad
+ L_0=\prod_{i=1}^b\ell_i^e,\qquad
+ Q=\prod_x Z_x,\qquad G_k= F^k U^{m-k} L_0.
+\end{equation}
+In particular $G_k$ and $Q$ have degree $n$ in each block. The test
+$Q$ has modulus at most one on the product of unit spheres, by the
+arithmetic--geometric mean inequality in each block.
+
+For such polynomials use the pairing
+\begin{equation}\label{eq:Bdef}
+ \pair{G}{P}=\frac{1}{\pi^{bn}(n!)^b}
+     \int_{\C^{bn}}G(z)\overline{P(z)}\e^{-\norm{z}^2}\,\dif z ,
+\end{equation}
+where $\dif z$ is Lebesgue measure on the underlying real space.
+It is invariant under simultaneous unitary substitutions within
+blocks. Separate rotations in each coordinate give orthogonality of
+distinct monomials. A monomial $z^\nu$ pairs with itself to give
+$\prod_x\nu_x!/(n!)^b$, by polar integration in one complex variable.
+In particular $\pair{G}{Q}$ only reads the coefficient in which
+every letter occurs once.
+
+\begin{lemma}\label{lem:read}
+For every $0\le k\le m$ we have
+\[
+ \pair{G_k}{Q}=
+ \begin{cases}
+ P_k(\theta)/A_{n,k}&\text{in }\Lcase,\\
+ M_k(S)/B_{n,k}&\text{in }\Scase .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Draw $k$ independent ordered triples with law $p$, then draw the
+free letters. The expected product of all the $Z$'s drawn is $G_k$.
+The pairing of such a product with $Q$ is zero unless every letter
+occurs once, in which case it is $(n^n/n!)^b$.
+
+The probability of no repetition before the free draws is
+$k!P_k(\theta)/n^{2k}$ in $\Lcase$. In $\Scase$ the event rules
+out the added diagonal triples, and the probability is
+$k!6^k M_k(S)/n^{2k}$, allowing every ordering of both the triples
+and their points. For each injective realisation of those $k$ draws,
+there are $(n-ak)!$ orders of the remaining letters per block.
+The proportion of free draws completing that realisation is
+\[
+ \left(\frac{(n-ak)!}{n^{n-ak}}\right)^b .
+\]
+Multiplication gives the asserted ratios. If there is no injective
+realisation of the first $k$ draws, both the coefficient and the
+count are zero. The same computation covers the empty list at $k=0$.
+\end{proof}
+
+\subsection{Two checks on the normalisation}
+It is instructive to count just two rows of a weighted array.
+Let the triples be independently distributed according to $p$, and
+let $E_i$ be agreement in slot $i$. The one- and two-slot marginals
+give $\PP(E_i)=1/n$ and $\PP(E_i\cap E_j)=1/n^2$ for $i\ne j$.
+Agreement in all three slots has probability
+\[
+  \sum_t p(t)^2=\frac{\kappa}{n^2}.
+\]
+Thus the no-repetition probability is
+$1-3/n+(3-\kappa)/n^2$. For two fully independent uniform triples
+it would be $(1-1/n)^3$. Dividing as in Lemma~\ref{lem:read} gives,
+for $n\ge2$,
+\[
+ \frac{P_2(\theta)}{A_{n,2}}
+ =1-\frac{\kappa-1/n}{n^2(1-1/n)^3}.
+\]
+The two-slot marginals have removed everything except the chance
+of a complete coincidence, relative to the independent model.
+For $k$ of order $n$ there are order $n^2$ potential pairs of rows,
+so a coincidence of probability of order $n^{-2}$ can have an
+order-one effect. We will need control of intersections of these
+events to justify exponentiating the pair contribution.
+
+For one Steiner row, the probability of passing the injectivity
+test is $1-1/n$, since the only failures are the added diagonal
+triples. For three uniform letters it is $(1-1/n)(1-2/n)$. Hence
+\[
+ \frac{M_1(S)}{B_{n,1}}=\frac1{1-2/n}\quad(n\ge3).
+\]
+This check explains why adding the diagonal triples can be convenient
+even though no matching uses them. It recovers the first-order
+linear term in the logarithm with the normalisation $B_{n,k}$.
+These fixed-size calculations illustrate the choice of parameters.
+The error estimates below do not require the asymptotic formula to
+resolve terms of order $n^{-2}$ at fixed $k$.
+
+\subsection{Three contraction bounds}
+Fixing one argument of $\Lambda$ at $v$ gives a matrix of
+Hilbert--Schmidt norm at most $\norm v$. For example, in the first
+slot we obtain
+\begin{equation}\label{eq:contract}
+ \frac1n\sum_{y,z}\left|\sum_x\theta(x,y,z)v_x\right|^2
+ \le \frac1n\sum_{x,y,z}\theta(x,y,z)|v_x|^2
+ =\norm v^2 .
+\end{equation}
+The inequality uses a line sum and the equality uses a one-coordinate
+marginal. The three resulting linear maps from vectors to matrices
+are often called the flattenings of the tensor. In particular
+$|\Lambda(v_1,v_2,v_3)|\le\prod_i\norm{v_i}$. Equality holds at the
+constant unit vectors. The product of the three constant linear
+forms in independent slots, whose substitution gives $U$, satisfies
+the same bounds. We will apply \eqref{eq:contract} also to linear
+combinations of these tensors whose coefficients have sum of
+moduli at most one.

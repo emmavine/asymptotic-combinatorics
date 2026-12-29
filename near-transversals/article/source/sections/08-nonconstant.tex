@@ -1,0 +1,70 @@
+\section{Nonconstant directions}\label{sec:nonconstant}
+
+We now fix all the small parameters. Their sizes serve only to
+keep the bounds uniform. Set
+\begin{equation}\label{eq:choices}
+ B=2^{128},\qquad M=B^{12},\qquad
+ \alpha=\frac1{3(48M)^2},\qquad \eps=\frac{\alpha}{10^8}.
+\end{equation}
+Use $R=M$ when $N\ge M$, and $R=1$ when $1\le N<M$.
+These choices precede $n,k$ and the square, array or system.
+For every retained list with $N>0$,
+\[
+ \beta^2=N/n\le3\alpha,\qquad
+ R\beta\le1/48,\qquad R\sqrt{2\tau}\le M\sqrt{2\eps}\le1 .
+\]
+Thus \eqref{eq:R} holds. Large constants in the final $O$ estimates
+are harmless because $M$ is absolute.
+
+\begin{proposition}\label{prop:nonconstant}
+If $0\le k<m$, $u\in\caps\setminus\{\cen\}$ and
+$d_0=\min(h,4)$, then
+\[
+ \left|\pair{\Pi_u G_k}{Q}\right|=O(n^{-d_0/2})
+\]
+with an absolute constant.
+\end{proposition}
+\begin{proof}
+Here $h\ge3$, and a retained list of $j$ active rows has $N=j+h$.
+If none is retained the assertion is immediate. Otherwise
+$N\le3q$ and
+\[
+ 3(k-j)=bn-h-3j\ge n-3N,\qquad k-j\ge n/4 .
+\]
+Thus the factor introduced by \eqref{eq:shrink-cost} is absorbed
+by the parallel terms, since
+\begin{equation}\label{eq:absorb}
+ \lambda^{k-j}\exp(3R\beta n\tau)
+ \le\exp\bigl(-(k-j)\tau+3R\beta n\tau\bigr)\le1 .
+\end{equation}
+Combine Lemma~\ref{lem:amplitude}, \eqref{eq:shrink-cost} and
+Proposition~\ref{prop:mix}. Summing over at most $4^j$ lists of
+types, the absolute contribution at $j$ is bounded by
+\begin{equation}\label{eq:jbound}
+ 4^j\binom{k}{j}\,2^{44N}\beta^{2j+h}R^{-j/6}.
+\end{equation}
+The factor for choosing the rows satisfies
+\[
+ \binom{k}{j}\beta^{2j}\le(1+\beta^2)^k\le\e^N\le4^N .
+\]
+For the free rows we have, since $B\beta\le1$,
+\[
+ n^{d_0/2}(B\beta)^h
+   =B^{d_0}N^{d_0/2}(B\beta)^{h-d_0}
+   \le B^4 4^N .
+\]
+It follows from $4^j 2^{44N}4^{2N}2^j\le B^N$ that
+\eqref{eq:jbound} is at most
+\[
+ n^{-d_0/2} B^4\,2^{-j}B^j R^{-j/6}.
+\]
+For $N\ge M$ the last two factors $B^j R^{-j/6}$ give $B^{-j}$.
+For $N<M$ they are bounded by $B^M$. The geometric sum over $j$
+proves the result.
+\end{proof}
+
+After summing over at most $2n$ directions the bound becomes
+$O(n^{-1/2})$ for three uncovered vertices and $O(n^{-1})$
+for four or more. The saving comes from the actual free rows of
+the expansion. For a full size with $h=0$ the argument would
+supply no such saving.

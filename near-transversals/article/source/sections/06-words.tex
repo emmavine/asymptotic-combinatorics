@@ -1,0 +1,218 @@
+\section{The local expansion}\label{sec:words}
+
+We calculate the summand at one $u\in\caps$. We will expand it as
+a sum over lists of letters, called words. The coefficient of a word
+depends on multiplicities in each block. This will let us work with
+the coincidences in a list of independent draws.
+
+\subsection{Rows of the expansion}
+Keep the notation $a_x,\lambda,\tau,D_x$ of
+Proposition~\ref{prop:cover}. In a block put
+\[
+ V_i=\ip{u_i}{z_i}=\frac1n\sum_{x\text{ in }i}\overline{a_x}Z_x,
+ \qquad R_x=Z_x-a_xV_i .
+\]
+Thus $\sum_{x\text{ in }i}\overline{a_x}R_x=0$. In formulae indexed
+by slots in $\Scase$ all the $V_i$ are the same linear form.
+Substitute $Z_x=a_xV_i+R_x$ into $F$. The term with no $R$ is
+$\lambda V_1V_2V_3$. Terms with just one $R$ vanish by
+\eqref{eq:stationary}. The term with $R$ in the first two slots is
+\begin{equation}\label{eq:two-slot}
+ V_3\sum_{x,y}\frac{B_{12}(x,y)}{n^2}R_xR_y,\qquad
+ B_{12}(x,y)=\sum_z\theta(x,y,z)a_z-\lambda\overline{a_xa_y}.
+\end{equation}
+Subtracting the second term in $B_{12}$ has no effect, by the
+orthogonality of the $R$'s. The other two choices are given by
+permutation. The term with three $R$'s is
+$\sum_{x,y,z}p(x,y,z)R_xR_yR_z$.
+
+There is useful smallness in \eqref{eq:two-slot}. With
+$C_{xy}=\sum_z\theta(x,y,z)a_z$, Jensen's inequality and the
+marginals give $\sum_{x,y}|C_{xy}|^2\le n^2$. The matrix
+$(\overline{a_x a_y})_{xy}$ has squared norm $n^2$ and inner product
+$\sum_{x,y} a_xa_y C_{xy}=\lambda n^2$ with $C$. Consequently
+\begin{equation}\label{eq:pairlaw}
+ |B_{12}(x,y)|\le6,\quad
+ \frac1{n^2}\sum_{x,y}|B_{12}(x,y)|^2\le1-\lambda^2,\quad
+ \frac1{n^2}\sum_{x,y}|B_{12}(x,y)|\le\sqrt{2\tau}.
+\end{equation}
+The pointwise bound uses $|a_x|\le2$. At $\cen$ all three pair
+matrices vanish.
+
+Choose $j$ of the $k$ factors $F$ to contribute terms with $R$'s.
+For each chosen factor select one of the three pairs or the triple.
+Call the selected positions an \emph{active row}. The other $k-j$
+factors together contribute the scalar $\lambda^{k-j}$ and parallel
+forms. If $u\ne\cen$, its means vanish and
+$\ell_i=n^{-1}\sum_{x\text{ in }i}R_x$. This gives $h$ additional
+\emph{free rows}, each with just one position. If $u=\cen$, in
+contrast, $\ell_i=V_i$, so there are no free rows.
+
+A fixed list of row types specifies a product of weights over
+assignments of letters to the rows. A triple has weight $p(x,y,z)$,
+a pair has weight $B_{il}(x,y)/n^2$ and a free row has weight $1/n$.
+Write $N$ for the number of rows and $l_i$ for the total number of
+positions in block $i$. There are at most $3N$ positions. The
+substitution and the definition of $\Pi_u$ give the following exact
+rule.
+\begin{enumerate}
+\item Keep the list if $l_i\le q$ for every block. Otherwise discard it.
+\item Multiply $\binom{k}{j}\lambda^{k-j}$ by the sum over all assignments
+of the product of their row weights times the pairing with $Q$ of
+\begin{equation}\label{eq:word}
+ \prod_{i=1}^b
+   \left(V_i^{n-l_i}\prod_{x\text{ in }i}R_x^{d_x}\right),
+\end{equation}
+where $d_x$ counts the occurrences of $x$ among the assigned letters.
+\item Sum over all lists of types and $0\le j\le k$.
+\end{enumerate}
+Indeed every missing position of an active row gives a parallel
+factor, and each summand in a fixed list has the same perpendicular
+degrees. The factor $\binom{k}{j}$ specifies the active rows. The
+three choices of pair are retained separately even in $\Scase$.
+
+For clarity, fix the order of the free rows once and for all,
+block by block. Let $\sigma$ denote the ordered list of $j$ active
+types followed by these free rows if present. Only the active types
+vary in the sum over lists. For an assignment
+$f$, let $\omega_{\sigma,i}(f_i)$ be its $i$th row weight,
+and let $\Phi_\sigma(f)$ denote the pairing in \eqref{eq:word}.
+Writing $\mathcal D_j(u)$ for the lists which pass the cut-off, the
+rule just proved is
+\begin{equation}\label{eq:local-exact}
+ \pair{\Pi_u G_k}{Q}=
+ \sum_{j=0}^k\binom{k}{j}\lambda^{k-j}
+ \sum_{\sigma\in\mathcal D_j(u)}\ \sum_f
+       \Phi_\sigma(f)\prod_{i=1}^{N}\omega_{\sigma,i}(f_i).
+\end{equation}
+In $\Lcase$, for example, if the active types are $(1,2)$,
+$(1,3)$ and $(1,2,3)$, their contributions to $(l_1,l_2,l_3)$
+are $(3,2,2)$ in total. At a nonconstant direction we add $n-k$
+to each of these degrees. At the constant direction this particular
+list has weight zero because of the two pairs. The cut-off depends
+only on the types and the direction, never on the assignment $f$.
+This allows us to sum over all letters of a row without an additional
+restriction during the upper bounds.
+
+\subsection{Reading a word}
+The pairing in \eqref{eq:word} factors over blocks. In the next
+lemma work in a single block with $l$ positions and omit its index.
+Use a formal indeterminate $v$ and the linear functional on
+polynomials of degree at most $n$ given by
+\[
+ \MM(v^r)=\frac{n^r}{(n)_r}\quad(0\le r\le n).
+\]
+
+\begin{lemma}\label{lem:word}
+The pairing of $V^{n-l}\prod_x R_x^{d_x}$ with the block test
+$\prod_x Z_x$, with normalisation $\pi^n n!$ in the denominator,
+equals
+\begin{equation}\label{eq:readword}
+ \MM\left(\prod_x
+   \bigl((-a_x)^{d_x}\overline{a_x}
+          +d_x(-a_x)^{d_x-1}v\bigr)\right),
+\end{equation}
+where the second term is omitted for $d_x=0$.
+\end{lemma}
+\begin{proof}
+Expand each $R_x=Z_x-a_xV$ and let $I$ be the set of positions
+at which $Z_x$ was retained. If the letters in $I$ repeat, this
+term pairs to zero. Otherwise put $r=|I|$ and let $Y$ be their
+set of letters. The other $n-r$ letters must be supplied by
+$V^{n-r}$ in any of $(n-r)!$ orders. By the monomial calculation
+after \eqref{eq:Bdef}, the contribution is
+\[
+ \frac{n^n}{n!}\frac{(n-r)!}{n^{n-r}}
+    \prod_{\text{positions outside }I}(-a_x)
+    \prod_{x\notin Y}\overline{a_x}.
+\]
+The scalar is $\MM(v^r)$. For each $x$, either no occurrence was
+retained or exactly one of its $d_x$ occurrences was retained.
+These are the two terms in its factor in \eqref{eq:readword}.
+\end{proof}
+
+In particular the factor of a letter occurring exactly once is
+$v-|a_x|^2$. We call such a letter \emph{isolated}. To see the cancellation
+in this formula, suppose temporarily that $|a_x|=1$ throughout
+a block. One position in that block then gives zero upon reading,
+since $\MM(v-1)=0$. Two positions with distinct letters give
+\[
+ \MM((v-1)^2)\prod_{x\text{ absent}}\overline{a_x}
+     =\frac1{n-1}\prod_{x\text{ absent}}\overline{a_x}.
+\]
+Two occurrences of the same letter $x$ give the factor
+$a_x(1-2v)$ instead, whose reading has modulus one. Thus an
+estimate based on isolated letters must also estimate how often
+letters coincide. For general amplitudes we use the decomposition
+$v-|a_x|^2=(v-1)+(1-|a_x|^2)$ and sum the deviations using
+\eqref{eq:defect}.
+
+When $a_x=0$
+the formula still holds, including for letters absent from the word.
+This point matters for stationary directions that need not have
+constant modulus.
+
+\subsection{Centred moments and isolated letters}
+For a retained list with $N>0$, set $\beta=\sqrt{N/n}$. Since
+$N\le\sum_i l_i\le3q$, we can and will take $\alpha$ small enough
+that $\beta\le1/16$. Define $m_r=\MM((v-1)^r)$. For every polynomial
+$P$ of degree less than $n$,
+\[
+ n\MM((v-1)P)=\MM(v^2P')
+\]
+by checking monomials. Thus $m_0=1$, $m_1=0$ and
+\begin{equation}\label{eq:moments}
+ (n-r+1)m_r=(r-1)(m_{r-2}+2m_{r-1})\qquad (2\le r\le n).
+\end{equation}
+For $r\le3N$ the ratio $(r-1)/(n-r+1)$ is at most $6\beta^2$.
+Induction in \eqref{eq:moments} gives
+\begin{equation}\label{eq:momentBd}
+ 0\le m_r\le(24\beta^2)^{\lceil r/2\rceil}.
+\end{equation}
+For odd $r$ the two preceding exponents are equal, and for even
+$r$ the coefficient after factoring out the smaller power is at
+most $6\beta^2(1+48\beta^2)\le24\beta^2$.
+
+Let $\Phi$ denote the product of the readings \eqref{eq:readword}
+over all blocks of a word. At $\cen$ let $\Phi_0$ denote the product
+obtained by evaluating all the polynomials at $v=1$ before applying
+any functional.
+
+\begin{lemma}\label{lem:amplitude}
+Let $I$ be the set of isolated letters of a word, and $s_0=|I|$.
+For any stationary direction in $\caps$,
+\begin{equation}\label{eq:amplitude}
+ |\Phi|\le 2^{24N}\prod_{x\in I}(\beta+D_x).
+\end{equation}
+At $\cen$ we have the stronger bounds
+\begin{equation}\label{eq:parity}
+ |\Phi|\le 2^{24N}\beta^{2\lceil s_0/2\rceil},
+ \qquad |\Phi-\Phi_0|\le 2^{24N}\beta^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a block with $r$ distinct letters present, the product of
+$|a_x|$ over absent letters is at most
+$(n/(n-r))^{(n-r)/2}\le\e^{r/2}$ by the arithmetic--geometric
+mean inequality, with the empty product interpreted as one.
+For $d_x=d\ge2$ the sum of absolute coefficients of the factor in
+\eqref{eq:readword}, written in $v-1$, is at most
+$2^{d-1}(4+2d)\le8^d$. By \eqref{eq:momentBd} we can bound the
+functional on a polynomial by summing absolute coefficients with
+each power $(v-1)^j$ weighted by $(5\beta)^j$. These weights are
+multiplicative and $5\beta<1$. A singleton factor therefore costs
+at most $D_x+5\beta$. Multiplying and using $\sum_i l_i\le3N$
+proves \eqref{eq:amplitude}.
+
+At $\cen$ every singleton factor is exactly $v-1$. Each monomial
+that occurs therefore has total centred degree at least $s_0$.
+The sum of the ceilings of half the degrees across the blocks is
+at least $\lceil s_0/2\rceil$. Use \eqref{eq:momentBd} and the
+same coefficient bounds. For the second estimate, evaluation at
+one keeps just the constant term. Every monomial of positive total
+centred degree has product of moments at most $24\beta^2$. The
+factor $2^{24N}$ absorbs these constants in both estimates.
+\end{proof}
+
+When $N=0$ at the constant direction the reading is exactly one.
+All subsequent estimates involving $\beta$ refer to $N\ge1$.

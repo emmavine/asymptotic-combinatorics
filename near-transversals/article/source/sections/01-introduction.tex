@@ -1,0 +1,203 @@
+\section{Introduction}
+
+How much can the number of partial transversals of a given size vary
+from one Latin square to another? At full size even existence can
+depend on the square. For example, in the addition table of a cyclic
+group of even order a transversal would give two copies of the sum
+of the group elements equal to one copy. That sum is the unique
+element of order two. At size $n-1$, however, the ratio of the counts in any
+two squares tends to one. The same holds for matchings in Steiner
+triple systems one triple short of the integer bound.
+
+A Latin square $L$ of order $n$ has each of $n$ symbols once in each
+row and once in each column. Write $T_k(L)$ for the number of
+\emph{sets} of $k$ cells with distinct rows, distinct columns and
+distinct symbols. A Steiner triple system $S$ on $n$ points is a set
+of triples of distinct points in which every pair of points lies in
+exactly one triple. Write $M_k(S)$ for the number of sets of $k$
+pairwise disjoint triples. Both counts at $k=0$ are one. Put
+\[
+  (n)_r=\frac{n!}{(n-r)!},\qquad
+  A_{n,k}=\frac{(n)_k^3}{k!\,n^k},\qquad
+  B_{n,k}=\frac{(n)_{3k}}{k!(6n)^k}.
+\]
+
+\begin{maintheorem}\label{thm:main}
+As $n\to\infty$, uniformly in the square or system and in the indicated
+integer $k$,
+\begin{align}
+ T_k(L)&=A_{n,k}\exp\left(-\frac{k^2}{2n^2}\right)
+              (1+O(n^{-1/2})), &&0\le k<n,\label{eq:latin}\\
+ M_k(S)&=B_{n,k}\exp\left(\frac{2k}{n}-\frac{3k^2}{n^2}\right)
+              (1+O(n^{-1/2})), &&0\le k<\lfloor n/3\rfloor.
+ \label{eq:steiner}
+\end{align}
+More precisely, let $h=3(n-k)$ in \eqref{eq:latin} and $h=n-3k$
+in \eqref{eq:steiner}. After division by $A_{n,k}$ or $B_{n,k}$,
+the absolute error in approximating the ratio by the displayed
+exponential is
+\begin{equation}\label{eq:rate}
+ O\bigl(\Delta(n,h)\bigr),\qquad
+ \Delta(n,h)=
+ \begin{cases}
+ n^{-1/2} & h=3,\\
+ n^{-1}   & h\ge4 .
+ \end{cases}
+\end{equation}
+One constant and one order threshold suffice for all these bounds.
+In particular the error in the ratio is $O(n^{-1}+n^{1-h/2})$
+for each fixed $h\ge3$.
+\end{maintheorem}
+
+The integer $h$ counts uncovered vertices if the rows, columns and
+symbols of a Latin square are regarded as three disjoint vertex
+classes. The restriction on $k$ in \eqref{eq:steiner} excludes
+$\lfloor n/3\rfloor$ even when $n$ is not divisible by three.
+All the displayed exponentials are bounded above and bounded away
+from zero, so \eqref{eq:rate} also gives an improved relative error
+for $h\ge4$.
+
+\subsection{Comparison with earlier work}
+Tang and Zhao \cite[Theorems~1.1--1.3]{TZ} obtained the leading terms
+for counts at specified sizes. Their comparison quantities are
+$A_{n,k}$ and
+\[
+ B'_{n,k}=\frac{(n)_{3k}}{6^k k!(n-2)^k}
+         = B_{n,k}\exp\left(\frac{2k}{n}+O(n^{-1})\right).
+\]
+These are the expected counts in the independent-edge models with
+edge probabilities $1/n$ and $1/(n-2)$, respectively. Their bounds
+on the logarithms of the ratios are $O(k^3/n^2)$ up to one third
+of the integer bound, already giving relative asymptotics for
+$k=o(n^{2/3})$. For sizes at least a fixed proportion $\xi>0$
+of the bound and strictly below it, they give
+$O_\xi(n^{1-c})$ for some absolute $c>0$.
+
+Lee \cite[Theorem~1.6 and Corollaries~2.2 and~2.4]{Lee} obtained
+the leading behaviour of the matching partition function and of
+the sums over sizes. In particular, writing $d=(n-1)/2$ for the
+degree in a Steiner triple system, the logarithms of the total
+counts are
+\begin{align*}
+ \log\sum_k T_k(L)&=n(\log n-2)+(3+o(1))n^{2/3},\\
+ \log\sum_k M_k(S)&=\tfrac n3(\log d-2)+(1+o(1))n d^{-1/3}.
+\end{align*}
+The sizes contributing most to these sums have order $n^{2/3}$
+uncovered vertices. The estimates here concern individual
+coefficients, down to a bounded number of uncovered vertices.
+
+Our contribution is the correction to the leading terms, the error
+bound and its uniformity. For example, if $k/n\to t>0$ through
+the allowed sizes, the limiting ratios to the two independent-edge
+counts are $\exp(-t^2/2)$ and $\exp(-3t^2)$. In the second comparison
+the linear term in the exponent of \eqref{eq:steiner} is already in
+$B'_{n,k}$. The formula is most sensitive at the last allowed size.
+For instance,
+\[
+ T_{n-1}(L)=(1+O(n^{-1/2}))\,\e^{-1/2}
+                  \frac{n^2(n!)^2}{n^n}.
+\]
+
+\subsection{Consequences and range}
+Positivity at $k=n-1$ gives the known existence of a partial
+transversal of that size in every sufficiently large Latin square.
+Likewise every sufficiently large Steiner triple system has a
+matching of size $\lfloor n/3\rfloor-1$. These are results of
+Montgomery \cite[Theorems~1.2 and~1.6]{Montgomery}. For the second,
+$\lceil(n-4)/3\rceil=\lfloor n/3\rfloor-1$ at the admissible orders.
+We do not use the existence theorems in the proof.
+
+There is also a useful comparison with the full-size problem under
+a mixing assumption. Eberhard, Manners and Mrazovi\'c
+\cite[Theorem~1.2]{EMM} obtained
+$(\e^{-1/2}+o(1))(n!)^2/n^n$ for full transversals in Latin squares
+satisfying their spectral condition. Their proof decomposes a
+multilinear expression by orthogonal projections and treats low
+degrees separately \cite[Section~2]{EMM}. The factor $\e^{-1/2}$
+also appears here as the limit of the Latin correction when
+$k/n\to1$. We allow every square by expanding around a family of
+directions and using the missing cells to control all but one.
+At full size we record only the following upper bounds.
+
+\begin{maincorollary}\label{cor:deletion}
+For every Latin square, and for every Steiner triple system with
+$3\mid n$, respectively,
+\begin{align*}
+ T_n(L)&\le(1+O(n^{-1/2}))\,n\e^{-1/2}\frac{(n!)^2}{n^n},\\
+ M_{n/3}(S)&\le(1+O(n^{-1/2}))\,n\e^{1/3}
+                \frac{n!}{(n/3)!(6n)^{n/3}} .
+\end{align*}
+\end{maincorollary}
+\begin{proof}
+Delete one edge. The uncovered vertices determine the only possible
+completion, so $nT_n\le T_{n-1}$ and $(n/3)M_{n/3}\le M_{n/3-1}$.
+Substitution in Theorem~\ref{thm:main} gives the bounds.
+\end{proof}
+
+\subsection{A weighted form}
+Let $X_1,X_2,X_3$ be disjoint sets of size $n$. Call a nonnegative
+real array $\theta$ on $X_1\times X_2\times X_3$ \emph{polystochastic}
+if fixing any two coordinates and summing over the third gives one.
+A partial diagonal of size $k$ is a set of $k$ triples with no
+coordinate reused. Write
+\[
+  P_k(\theta)=\sum_{\substack{D\text{ partial diagonal}\\ |D|=k}}
+                 \prod_{t\in D}\theta(t),
+ \qquad
+  \kappa=\frac{1}{n^2}\sum_t\theta(t)^2 .
+\]
+Thus $1/n\le\kappa\le1$ by Cauchy--Schwarz and $\theta\le1$.
+For the indicator of the graph of a Latin square, $\kappa=1$ and
+$P_k=T_k$.
+
+\begin{maintheorem}\label{thm:weighted}
+For every polystochastic three-dimensional array, uniformly for
+$0\le k<n$,
+\begin{align*}
+ P_k(\theta)&= A_{n,k}\exp\left(-\frac{\kappa k^2}{2n^2}\right)
+                                  (1+O(n^{-1/2})),\\
+ \frac{P_k(\theta)}{A_{n,k}} &=
+ \exp\left(-\frac{\kappa k^2}{2n^2}\right)+
+                      O\bigl(\Delta(n,3(n-k))\bigr).
+\end{align*}
+\end{maintheorem}
+Zero entries are allowed. For the constant array $1/n$ the ratio
+on the second line is exactly one, in agreement with the stated
+precision since $\kappa=1/n$.
+
+\subsection{Idea of the proof}
+We use two features of the distribution $\theta/n^2$. Its marginals
+on pairs are uniform, and two independent samples agree with
+probability $\kappa/n^2$. The first property controls a trilinear
+form on the unit spheres. The second determines the correction.
+For a Steiner system we complete each pair of distinct points to
+its triple and each pair $(x,x)$ to $(x,x,x)$. This puts both
+problems in the same setting. The added diagonal triples will produce
+the linear term of the Steiner exponent.
+
+We write the desired ratio as a Gaussian pairing of two polynomials.
+Near equality in the trilinear norm bound confines the possible large
+values to neighbourhoods of at most $2n$ stationary directions.
+A deformation of the Gaussian integral shows that only low degrees
+orthogonal to these directions matter. The deformation is needed
+because a pointwise loss on the unit sphere can otherwise be offset
+by a factor exponential in the dimension. A separate coefficient
+extraction keeps this argument uniform even when $k$ is small.
+
+At the constant direction the leading terms in the resulting
+expansion come from disjoint pairs of rows with the same
+three-element support, and in the Steiner case from single diagonal
+triples as well. In particular two orders of the same Steiner block
+give the same support. Each pair carries a minus sign. At every
+other direction selected for the expansion the mean in each
+coordinate class vanishes. An uncovered vertex then contributes a linear factor
+orthogonal to the direction. Each such factor saves a power
+$n^{-1/2}$ after summation, up to four factors, enough even after
+summing over the directions. This explains the two rates in
+\eqref{eq:rate} and the restriction on the sizes.
+
+Sections~\ref{sec:pairing}--\ref{sec:projection} perform the
+localisation. Section~\ref{sec:words} gives the exact local expansion.
+We control it by exposing triples in random order in
+Sections~\ref{sec:collision}--\ref{sec:constant}. The last step in
+Section~\ref{sec:finish} puts the estimates together.

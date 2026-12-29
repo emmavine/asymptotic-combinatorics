@@ -1,0 +1,76 @@
+version: "v0.4"
+
+project:
+  name: "Counting partial transversals in Latin squares and matchings in Steiner triple systems"
+  description: >-
+    Uniform estimates for the numbers of partial transversals of every Latin square
+    and matchings of every Steiner triple system, with a common constant and threshold.
+    The estimates include an exponential correction and a sharper bound when at least
+    four positions are free. The formalization also gives existence at size n minus one
+    in the Latin case and the weighted estimates for three-dimensional polystochastic arrays.
+  authors: ["Emma Vine"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Emma Vine"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05B07", "05A16"]
+
+sources:
+  - title: "Counting partial transversals in Latin squares and matchings in Steiner triple systems"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25770847"
+    type: "original-proof"
+    relationship: "other"
+    location: "near-transversals/article/near-transversals.pdf in this repository"
+    note: >-
+      The formal results are Theorem A,
+      existence of a Latin partial transversal of size n minus one, and both
+      estimates of Theorem C in dimension three.
+
+status:
+  scope: >-
+    Challenge.lean lists four theorems. In theorem_one, the sizes are k < n for
+    Latin squares and k < floor(n/3) for Steiner triple systems. The two weighted
+    theorems apply for every k < n, allowing zero entries. All conclusions hold for
+    sufficiently large orders. The four exercise placeholders in Challenge.lean
+    are excluded from the proof counts below. Solution.lean imports all proofs.
+    The deletion argument for the two full-size upper bounds in Corollary B is a
+    paper deduction. The package excludes claims about extremizers, prescribed
+    deletions, higher dimensions and explicit numerical thresholds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Neon", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3 and Neon contributed the initial ideas and proofs.
+        Astra 6.3, used through Codex, wrote the Lean formalization, the exposition and the code
+        package, and did mathematical checks and literature searches.
+        Other agents using Astra 6.3 performed independent checks. Claude Opus 5.6 was
+        used for a further literature search and a last check of the formal statements.
+  notes: >-
+    The author directed the work, which made extensive use of AI systems.
+
+fidelity:
+  divergences: >-
+    Both error bounds in theorem_one use one constant and one threshold.
+    The two weighted bounds are separate theorems, each with its own uniform
+    constant and threshold. The normalized estimates are written after multiplication
+    by the positive factorial factor. Natural division rounds down.
+    Lean uses integration by parts for the deformation identity and a recurrence
+    for signed contributions from disjoint supports. The article uses Stokes'
+    theorem and sums over component sizes directly.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed this work. An independent agent using Astra 6.3
+    audited the underlying Lean statements against the mathematical sources, tested
+    examples and examined the proof dependencies and axioms. The audit covered the
+    working files before packaging. A separate agent using Astra 6.3 reviewed
+    the manuscript and its corrections.

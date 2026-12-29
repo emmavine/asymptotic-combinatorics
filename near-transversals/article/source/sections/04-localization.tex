@@ -1,0 +1,245 @@
+\section{Localisation of the Gaussian pairing}\label{sec:local}
+
+We next prove the analytic estimate that lets us discard the part of
+the test lying away from the directions found in
+Proposition~\ref{prop:cover}. We state it for a cubic $H$ obtained,
+as in Section~\ref{sec:pairing}, by substituting the blocks into a
+trilinear form satisfying the three bounds \eqref{eq:contract}.
+Here the bounds mean that the matrix obtained on fixing any slot at
+$v$ has Hilbert--Schmidt norm at most $\norm v$. In $\Scase$ we
+assume the trilinear form is cyclically invariant. The form need
+not have positive coefficients.
+
+\begin{proposition}\label{prop:local}
+Fix $0<\delta<1$. Suppose that $P$ is a holomorphic polynomial,
+homogeneous of degree $n$ in each block, and satisfies, on the product of unit spheres,
+\begin{equation}\label{eq:testsmall}
+ |P|\le C,\qquad
+ |P|\le C(1-\delta)^m\quad\text{wherever }|H|\ge1-\delta .
+\end{equation}
+For $m$ sufficiently large in terms of $\delta$ alone,
+\[
+ \left|\pair{H^m L_0}{P}\right|
+       \le C C_\delta(1-\delta/4)^m .
+\]
+Here $C$ may depend on $n$, and $C_\delta$ depends only on $\delta$.
+\end{proposition}
+
+The idea is to move the conjugate variables in the Gaussian integral.
+We split $z=x+p$ so that substituting $x$ into any slot gives
+a matrix of small operator norm. We can then evaluate $H$ at a
+point close to $p$, with a controlled additive error. The Gaussian
+pays for the length of $p$. A trace estimate on the change of
+variables is essential because there are order $m$ coordinates.
+
+For perspective, take $C=1$ in $\Lcase$. Even the bound
+$|G(z)\overline{P(z)}|\le\prod_i\norm{z_i}^{2n}$ would give an
+exponentially large answer in \eqref{eq:Bdef}. In one block the
+integral of that radial majorant, with the corresponding
+normalisation, is
+\[
+ \frac{1}{\pi^n n!}\int_{\C^n}\norm z^{2n}\e^{-\norm z^2}\,\dif z
+      =\frac{(2n-1)!}{n!(n-1)!}.
+\]
+Indeed the radial integral relative to its value for the constant
+function is the ratio of the two gamma integrals of integer orders
+$2n$ and $n$. Even a factor $(1-\delta)^n$ cannot compensate for
+this ratio when $\delta$ is small. We therefore preserve cancellation
+in the integral until we have moved the arguments of the two
+polynomials apart.
+
+\subsection{A single cyclic tensor}
+Let $D=bn$ and equip $\C^D$ with the direct sum norm. There is a
+cyclically invariant trilinear form $T$ on this space satisfying
+the same three contraction bounds and
+\begin{equation}\label{eq:cyclic}
+ H(z)=T(z,z,z)/b,\qquad
+ |H(z)|\le A\norm z^3,\qquad A=b^{-3/2}.
+\end{equation}
+In $\Scase$ take the given form. In $\Lcase$, if the given form is
+$K$, take
+\[
+ T(u,v,w)=K(u_1,v_2,w_3)+K(v_1,w_2,u_3)+K(w_1,u_2,v_3).
+\]
+Fixing $u$, the three resulting matrices occupy disjoint rectangles.
+Their squared Hilbert--Schmidt norms sum to at most
+$\sum_i\norm{u_i}^2$. Cyclic symmetry gives the other bounds.
+The inequality for $H$ follows by bounding it by the product of the
+three block norms in $\Lcase$ and applying the arithmetic--geometric
+mean inequality.
+
+By homogeneity, for each $w$ we can choose $\gamma\in[0,1]$ with
+\begin{equation}\label{eq:gamma}
+ \gamma |H(w)|\le (1-\delta)A\norm w^3,\qquad
+ |P(w)|\le C(\gamma A\norm w^3)^m\norm w^e .
+\end{equation}
+In fact, if no block vanishes, normalise the blocks separately.
+Take $\gamma=1-\delta$ when the normalised cubic has modulus at least
+$1-\delta$, and $\gamma=1$ otherwise. Both $H$ and $P$ vanish if a
+block vanishes. We used $n=am+e$ and the fact that $e=1$ is possible
+only in the one-block case.
+
+\subsection{A convex quartic}
+Let $M(x)$ be the matrix with
+$T(x,y,v)=y^{\mathsf T} M(x) v$. Besides $\norm{M(x)}_{\HS}\le\norm x$,
+the two other contractions say that, for $B_i=M(\mathbf e_i)$,
+\begin{equation}\label{eq:fibres}
+ \sum_i B_i^* B_i\le I,\qquad \sum_i B_i B_i^*\le I.
+\end{equation}
+Indeed, testing on a vector is just summing the squares in the
+remaining two slots, with conjugation of the vector if needed.
+All gradients and Hessians below refer to the real Euclidean structure
+$\Re\ip{\cdot}{\cdot}$. Define
+\[
+ f(x)=\tfrac14\tr\big((M(x)^*M(x))^2\big).
+\]
+For $M=M(x)$ and $B=M(v)$, two differentiations along $v$ give
+\begin{align}
+ \dif^2 f(x)[v,v]
+  &=\tfrac12\norm{M^*B+B^*M}_{\HS}^2+\norm{BM^*}_{\HS}^2
+       \notag\\
+  &\le2\norm{M^*B}_{\HS}^2+\norm{BM^*}_{\HS}^2 .
+ \label{eq:quartic}
+\end{align}
+The first line proves convexity. Summing the second over the real
+orthonormal basis $\mathbf e_i,\mathrm i\mathbf e_i$ and using
+\eqref{eq:fibres} gives
+\begin{equation}\label{eq:trace}
+ 0\le \tr_{\R}\Hess f(x)\le6\norm{M(x)}_{\HS}^2\le6\norm x^2 .
+\end{equation}
+For instance $\sum_i\norm{M^*B_i}_{\HS}^2
+=\tr(M^*(\sum_i B_i B_i^*)M)$.
+
+For $c>0$ let $x=x(z)$ minimise
+$\norm{z-x}^2/2+c f(x)$ and set $p=p(z)=z-x$. The minimum exists
+by coercivity and is unique by strict convexity. Thus
+\[
+ p=c\grad f(x),\qquad \Re\ip{x}{p}=4c f(x)\ge0,
+ \qquad \norm x,\norm p\le\norm z .
+\]
+The middle identity follows from homogeneity. The implicit function
+theorem applied to $x+c\grad f(x)=z$ gives a smooth map, since with
+$B=c\Hess f(x)$ the derivative in $x$ is $I+B\ge I$. Hence
+\begin{align}
+ 0\le Dp&=I-(I+B)^{-1}\le I,\qquad Dp\le B,\notag\\
+ \tr_{\R} Dp&\le6c\norm z^2,\qquad
+ c\norm{M(x)}_{\op}^4\le4c f(x)\le\norm z^2 .
+ \label{eq:prox}
+\end{align}
+These estimates simultaneously control the volume change and
+the cubic error.
+
+\subsection{Deforming the integral}
+Take $0<s\le1$ and put
+\[
+ w=p+s z,\qquad w_t=(1-t)z+tw\quad(0\le t\le1).
+\]
+The following identity holds for any $G,P$ in \eqref{eq:Bdef}.
+With $\partial w/\partial z$ denoting the complex-linear part
+of the real derivative, it reads
+\begin{equation}\label{eq:contour}
+ \pair{G}{P}=\frac{1}{\pi^D(n!)^b}
+ \int_{\C^D}G(z)\overline{P(w)}
+     \exp\left(-\sum_j z_j\overline{w_j}\right)
+     \overline{\det_{\C}\!\left(\frac{\partial w}{\partial z}\right)}
+       \,\dif z .
+\end{equation}
+
+To see this, write $P^*$ for the polynomial with conjugated
+coefficients. The holomorphic form of top degree
+\[
+ G(z)P^*(\zeta)\exp(-\textstyle\sum_j z_j\zeta_j)\,
+    \dif z_1\wedge\cdots\wedge\dif z_D\wedge
+    \dif\zeta_1\wedge\cdots\wedge\dif\zeta_D
+\]
+on $\C^{2D}$ is closed. Pull it back by
+$(t,z)\mapsto(z,\overline{w_t(z)})$ on $[0,1]$ times a ball.
+On each end only the $\dif\bar z$ parts in $\dif\zeta$ survive.
+Their determinant is the conjugate determinant in \eqref{eq:contour},
+and the constant converting the remaining form to real volume is
+the same at both ends. On the lateral boundary,
+$\Re\ip{w_t}{z}\ge s\norm z^2$, since
+$\Re\ip pz\ge\norm p^2$. The spatial derivatives of $w_t$ are
+bounded by \eqref{eq:prox}, and its time derivative has norm
+$O(\norm z)$. Thus the boundary integral tends to zero as the radius
+grows, by a polynomial times $\exp(-s\norm z^2)$ in fixed dimension.
+Stokes' theorem proves the identity.
+
+Let $J$ denote multiplication by $\mathrm i$. The complex-linear
+part of $Dp$ is $(Dp+J^{-1}DpJ)/2$. It is positive semidefinite
+and its complex trace is at most the real trace in \eqref{eq:prox}.
+Bounding each eigenvalue factor by $1+t\le\e^t$ gives
+\begin{equation}\label{eq:jac}
+ \left|\det_{\C}\left(\frac{\partial w}{\partial z}\right)\right|
+ \le s^D\exp(6c\norm z^2/s),\qquad
+ \Re\ip wz\ge s\norm z^2+\norm p^2 .
+\end{equation}
+
+\subsection{The radial bound}
+We now fix the parameters. Let
+\[
+ \rho=\delta/100,\quad E=\e^3(9/\rho)^3,\quad
+ \eta=\min\{1,\delta/(84E)\}.
+\]
+Having fixed these constants independently of $m$, put
+\[
+ d=\sqrt{3m},\qquad s=\eta^2,\qquad c=\frac{1}{\eta^{14}d^2}.
+\]
+Write $V=d+\norm p+\eta\norm z$. By \eqref{eq:prox},
+\[
+ \norm{M(x)}_{\op}^2\le\eta^7 d\norm z\le\eta^6 V^2 .
+\]
+Replacing $z$ by $p$ in one slot of $T$ changes its value by at most
+$\eta^3 V\norm z^2\le\eta V^3$ if the other slots contain either
+$z$ or $p$. Here we use cyclic invariance. To replace $p$ by $w$
+instead, use $\norm{w-p}\le\eta V$, $\norm w,\norm p\le V$
+and the original contraction. Telescoping in all three slots yields
+\[
+ |H(z)-H(w)|\le6\eta V^3 .
+\]
+Use \eqref{eq:gamma} at $w$. Since $1/A\le6$ and
+$|\norm w^6-\norm p^6|\le6\eta V^6$, we obtain
+\begin{equation}\label{eq:radial}
+ \gamma |H(z)| A\norm w^3
+ \le A^2\big((1-\delta)\norm p^6+42\eta V^6\big).
+\end{equation}
+This compares the two factors inside the same integral, even
+when $p$ is small.
+
+Put $r=\norm p/d$ and $t=\eta\norm z/d$. For all $r,t\ge0$,
+\begin{align*}
+ r^6\exp(3-3r^2-3\rho t^2)&\le1,\\
+ (1+r+t)^6\exp(3-3r^2-3\rho t^2)&\le E.
+\end{align*}
+The first follows from $u\le\e^{u-1}$ at $u=r^2$.
+For the second use
+$(1+r+t)^2\le(3/\rho)(1+r^2+\rho t^2)$ and $1+u\le\e^u$.
+Also the elementary factorial bound $l!\ge(l/\e)^l$ gives
+\begin{equation}\label{eq:fact}
+ (n!)^b\ge\big(A^2 d^6\e^{-3}\big)^m ,
+\end{equation}
+since $A^2d^6=(am)^3$ and $ab=3$.
+Combining \eqref{eq:gamma}, \eqref{eq:radial} and \eqref{eq:fact}
+we get
+\begin{multline}\label{eq:paid}
+ \frac{|H(z)|^m |P(w)|}{(n!)^b}
+       \exp(-\norm p^2-\rho s\norm z^2)\\
+ \le C\norm w^e(1-\delta+42\eta E)^m
+ \le C\norm w^e(1-\delta/2)^m .
+\end{multline}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Use \eqref{eq:contour} with $G=H^m L_0$. The extra factor
+$\norm w^e |L_0(z)|$ is one if $e=0$ and at most
+$2\norm z^2$ if $e=1$. In either case it is bounded by
+$(1+2/(\rho s))\exp(\rho s\norm z^2)$. Take $m\ge 2/(\rho\eta^{18})$,
+so that $6c/s\le\rho s$. By \eqref{eq:jac} and \eqref{eq:paid} the
+remaining Gaussian integral is bounded by
+\[
+ \int_{\C^D}(s/\pi)^D \exp(-(1-3\rho)s\norm z^2)\,\dif z
+      =(1-3\rho)^{-D}.
+\]
+As $D\le4m$ and $(1-3\rho)^4\ge1-12\rho$,
+$(1-\delta/2)^m(1-3\rho)^{-D}\le(1-\delta/4)^m$.
+This proves the assertion with $C_\delta=1+2/(\rho s)$.
+\end{proof}

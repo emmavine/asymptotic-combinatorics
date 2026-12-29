@@ -1,0 +1,150 @@
+\section{Projections and extraction at every size}\label{sec:projection}
+
+Fix $0<\alpha\le1/100$ for the moment, let
+$\eps=\alpha/10^8$ and put $q=\lfloor\alpha n\rfloor$.
+The final choice of $\alpha$ will be absolute and independent of $n$.
+Take $\caps$ from Proposition~\ref{prop:cover}. For $u\in\caps$,
+decompose each block as $z_i=z_i^\parallel+z_i^\perp$, where
+$z_i^\parallel=u_i\ip{u_i}{z_i}$. In $\Scase$ there is just one such
+decomposition. Let $\Pi_u P$ be the sum of terms in $P$ of degree
+at most $q$ in $z_i^\perp$ for every $i$. To make the definition
+independent of coordinates, expand
+\[
+ P\big((z_i^\parallel+t_i z_i^\perp)_{1\le i\le b}\big)
+\]
+in powers of the $t_i$, keep degrees between zero and $q$ in each,
+then set every $t_i$ to one.
+
+The decomposition by these degrees is orthogonal for the pairing
+\eqref{eq:Bdef}. Indeed multiplication of $z_i^\perp$ by an arbitrary
+phase is unitary and changes a degree $j$ term by the $j$th power
+of that phase. Different degrees therefore pair to zero. In
+particular
+\begin{equation}\label{eq:selfadjoint}
+ \pair{G}{\Pi_u Q}=\pair{\Pi_u G}{Q}.
+\end{equation}
+We will use
+\[
+ Q_{\mathrm{rem}}=Q-\sum_{u\in\caps}\Pi_u Q.
+\]
+No mutual orthogonality of projections for different $u$ is required.
+
+\begin{lemma}\label{lem:test}
+On the product of unit spheres,
+\[
+ |Q_{\mathrm{rem}}|\le C_n,\qquad
+ C_n=(4+2n)(n+1)^3.
+\]
+If $|F|\ge1-\eps$ or $|U|\ge1-\eps$, then
+\[
+ |Q_{\mathrm{rem}}|\le C_n\exp(-\alpha n/2).
+\]
+\end{lemma}
+\begin{proof}
+For phases $t_i$, each block retains norm one in the definition
+of $\Pi_u$. The bound on $Q$ and the coefficient formula on circles
+give a bound of one for every multidegree. There are at most
+$(n+1)^b$ of them for each $u$. This proves the first assertion.
+
+For one unit block let $z=x+y$ with $x\perp y$. On the circle
+$|t|=\e$ the product of the scaled coordinates in that block satisfies
+\[
+ \prod_{l=1}^n|\sqrt n(tx_l+y_l)|
+ \le \exp\left(\frac n2(\norm{tx+y}^2-1)\right)
+ \le \exp(4n\norm x^2).
+\]
+This follows from the arithmetic--geometric mean inequality and
+$1+v\le\e^v$. Thus if $\norm x^2\le\alpha/8$, a coefficient of
+degree $j\ge\alpha n$ in the $x$ direction is bounded by
+$\exp(-j+4n\norm x^2)\le\exp(-\alpha n/2)$.
+The argument applies also to a multidegree by keeping the radii
+in the other blocks equal to one.
+
+If $|F|\ge1-\eps$, Proposition~\ref{prop:cover} gives $u$ with
+$\norm{z_i^\perp}^2\le256\eps$ in all blocks. If $|U|\ge1-\eps$,
+take $u=\cen$, since every $|\ell_i|\ge1-\eps$. These bounds put
+the perpendicular component below the required squared norm.
+Every term of $Q-\Pi_u Q$ has a perpendicular degree $>q$ in
+some block. For $v\ne u$, in contrast,
+\[
+ |\ip{v_i}{z_i}|^2\le2\big((12\eps)^2+256\eps\big)\le\alpha/8 .
+\]
+Each degree retained in $\Pi_v Q$ has degree at least $n-q\ge\alpha n$
+in the parallel component for $v$. Apply the same estimate with
+$x$ now the parallel component, using homogeneity in the block.
+Summing the coefficient bounds gives the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:expansion}
+For fixed $\alpha$ as above there is $c_\alpha>0$ such that
+uniformly for $0\le k\le m$,
+\begin{equation}\label{eq:local-sum}
+ \pair{G_k}{Q}=\sum_{u\in\caps}\pair{\Pi_u G_k}{Q}
+                 +O_\alpha(\exp(-c_\alpha n)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a complex parameter $\zeta$ consider first the polynomial
+\[
+ J(\zeta)=\pair{(F+\zeta U)^mL_0}{Q_{\mathrm{rem}}}.
+\]
+On a circle of radius $r$ put $H=(F+\zeta U)/(1+r)$.
+This normalisation is constant on that circle. The three
+flattenings of the associated form are contractions by
+\eqref{eq:contract}. If $|H|\ge1-\eps$ on the product of spheres,
+then at least one of $|F|,|U|$ is at least $1-\eps$.
+Since $\exp(-\alpha n/2)\le(1-\eps)^m$, Lemma~\ref{lem:test}
+and Proposition~\ref{prop:local} give
+\[
+ |J(\zeta)|\le (1+r)^m C_n C_\eps(1-\eps/4)^m .
+\]
+
+Let $l=m-k$. The coefficient of $\zeta^l$ in $J$ is
+$\binom ml\pair{G_k}{Q_{\mathrm{rem}}}$. For $l>0$ take
+$r=l/(m-l+1)$. The ratio of consecutive terms
+$\binom mi r^i$ is $r(m-i)/(i+1)$, so the term at $l$ is maximal,
+tied with that at $l-1$. Thus
+$(1+r)^m\le(m+1)\binom ml r^l$, also when $l=m$.
+Cauchy's bound for the coefficient now gives
+\[
+ \left|\pair{G_k}{Q_{\mathrm{rem}}}\right|
+ \le(m+1)C_n C_\eps(1-\eps/4)^m .
+\]
+For $l=0$ evaluate at zero. This proves \eqref{eq:local-sum}
+by \eqref{eq:selfadjoint}, since $m\ge n/4$ for the orders under
+consideration.
+\end{proof}
+
+\subsection{What remains to estimate}
+For the rest of the proof write
+\[
+  \mathcal S_u(k)=\pair{\Pi_u G_k}{Q}.
+\]
+The decomposition separates the analysis into two requirements.
+For $u\ne\cen$ it suffices to show
+\begin{equation}\label{eq:target-away}
+ |\mathcal S_u(k)|\le C n^{-\min(h,4)/2}.
+\end{equation}
+Indeed, even $2n$ times this bound is of order $\Delta(n,h)$
+when $h\ge3$. At the centre we need
+\begin{equation}\label{eq:target-centre}
+ \left|\mathcal S_{\cen}(k)-
+        \exp\left(a_0 k/n-b_0 k^2/(2n^2)\right)\right|\le C/n ,
+\end{equation}
+with $(a_0,b_0)=(0,\kappa)$ or $(2,6)$. All constants here may
+depend on the eventual absolute choice of $\alpha$. Neither
+requirement asks for a relative estimate for an individual
+$\mathcal S_u(k)$, which can even vanish. The relative estimate
+will follow at the end from the positive lower bound for the
+exponential in \eqref{eq:target-centre}.
+
+There is a useful asymmetry between these requirements. At
+$u\ne\cen$ the scalar $F(u)^k$ might already be small, but a
+bound that uses just this scalar gives no saving when $F(u)=1$.
+At $\cen$ we must evaluate the terms with their signs to recover
+the exponential. For both purposes we will use the same local
+expansion and the same estimates for intersections of rows.
+
+Everything to this point allows $k=m$. The strict inequality will
+enter in bounding the terms indexed by $u\ne\cen$ on the right
+of \eqref{eq:local-sum}.

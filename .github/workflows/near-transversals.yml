@@ -1,0 +1,59 @@
+name: Check partial transversals and Steiner matchings
+
+on:
+  push:
+    branches: [main]
+    paths: ["near-transversals/lean/**", ".github/workflows/near-transversals.yml"]
+  pull_request:
+    paths: ["near-transversals/lean/**", ".github/workflows/near-transversals.yml"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every proof module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "near-transversals/lean"
+      - name: Build and verify statements and axioms
+        working-directory: near-transversals/lean
+        run: bash check.sh
+
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "near-transversals/lean"
+      - name: Build the proof library
+        working-directory: near-transversals/lean
+        run: lake build NearTransversals
+      - name: Second kernel pass, part ${{ matrix.part }} of 2
+        working-directory: near-transversals/lean
+        run: bash scripts/kernel_check.sh --part ${{ matrix.part }}/2

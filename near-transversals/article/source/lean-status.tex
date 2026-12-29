@@ -1,0 +1,55 @@
+\newcommand{\leanAbstract}{The counting estimates have been formally verified in Lean.}
+
+\newcommand{\leanSection}{%
+\section{Formal verification}\label{sec:lean}
+The accompanying Lean~4 development uses Lean~4.36.0 and
+Mathlib~4.36.0. In the namespace \texttt{NearTransversals},
+\texttt{theorem\_one} proves Theorem~\ref{thm:main}, including a common
+constant and order threshold for the two families, the relative errors
+and the two bounds after division by the factorial factors.
+The specialisation to $n-1$ and the resulting Latin existence statement
+are \texttt{near\_estimate} and \texttt{near\_existence}.
+The two estimates of Theorem~\ref{thm:weighted} are
+\texttt{weighted\_all\_sizes} and \texttt{weighted\_refined}, with
+separate existential constants and thresholds. Both allow zero entries.
+
+Here is how the quantifiers and normalisations in the formal
+statements correspond to the asymptotic notation. Counts are taken
+on the finite type of $n$ indices, and the objects are universally
+quantified after the constants and order threshold have been chosen.
+Each Steiner block is an unordered three-element set. The passage
+to ordered triples accounts for its six possible orders, both in
+the normalisation and in the calculation of the correction. Weighted partial diagonals are sets of triples with injective
+coordinate projections, and their weights are products. The refined
+statements multiply the error bound by $A_{n,k}$ or $B_{n,k}$
+instead of dividing the count. These positive factors give the
+two forms of the same inequality. The $O(n^{-1}+n^{1-h/2})$
+formulation at fixed $h$ follows immediately from the piecewise
+bound encoded in the formal statements.
+
+The formal proofs use the same coefficient pairing, deformation of the
+Gaussian integral, stationary projections and estimates averaged over
+orders of exposure. They work with explicit bounds, extract homogeneous
+components by finite sums over roots of unity and prove the deformation
+identity by integration by parts. The computation of the main
+exponential in the code uses a recurrence for the signed contributions
+of disjoint supports. Here we sum over their component sizes directly.
+The development certifies the stated conclusions. The intermediate
+estimates and choices of constants in the two proofs can differ.
+
+The short deletion argument in Corollary~\ref{cor:deletion} is a
+paper deduction. The verified counting estimates exclude the last
+size in each family, including $\lfloor n/3\rfloor$ when $3\nmid n$.
+They concern sums over all choices of uncovered vertices. They give no
+numerical threshold for the order. The weighted statement concerns
+partial diagonals in dimension three only.}
+
+\newcommand{\aiSection}{%
+\section*{Use of artificial intelligence}
+The author directed this work. Astra~6.3 and Neon were used to
+develop the mathematical ideas and proofs. Astra~6.3, used through Codex, wrote the
+Lean formalisation, the exposition and the accompanying code, and did mathematical checks and
+literature searches. Separate agents using Astra~6.3 reviewed the mathematical arguments, audited the
+formal statements and proofs, and reviewed the manuscript. Claude Opus~5.6 (Anthropic) was used for
+a further literature search and a last check of the formal statements. No human
+expert has reviewed the proof.}

@@ -1,0 +1,246 @@
+\section{Coincidences in a random order}\label{sec:collision}
+
+For each fixed list of types in Section~\ref{sec:words} take the
+absolute values of the row weights. Denote the resulting positive
+measures by $\mu_i$ for $1\le i\le N$. Their product will be denoted
+by $\mu$, and integration against these measures just means finite
+summation. A row is \emph{repeated} if it has at least two positions
+and all of them contain the same letter. Otherwise call it ordinary.
+With positive weight, an ordinary row has all letters distinct.
+This uses disjointness of the blocks in $\Lcase$, and the special
+choice of $\theta$ in $\Scase$. Denote the support of a row, the
+set of its letters, by $A_i$.
+
+The small factors in \eqref{eq:amplitude} come from letters used
+once. Reusing them removes these factors but imposes restrictions
+on the row assignments. We quantify this trade-off by revealing
+rows in a uniformly random order. The order is independent of the
+letters. We will integrate an upper bound for each fixed order and
+estimate its average over orders for each fixed assignment.
+
+\subsection{Why randomise the order?}
+Consider $j$ ordinary triples with no free rows and constant
+amplitudes. Suppose the rows are paired, with the two triples of each pair
+using the same support and the supports of different pairs disjoint. Whichever order is used, the
+first member of each pair has no old letters, while the second has
+three. Fixing two of the three letters of a row already costs at
+most $1/n^2$ for the triple law. It can determine the third letter,
+so a bound which charges three independent restrictions would fail.
+Charging two restrictions to the second row, and none to the first,
+gives the correct total of two restrictions per pair.
+
+Now take a triple whose three letters are each used once elsewhere,
+by three different rows. In a bad deterministic order it could have
+no old letters. In a uniform order its number of old letters is
+uniform on $\{0,1,2,3\}$. Counting at most two of them gives mean
+$(0+1+2+2)/4=5/4$, strictly more than one per row. This is the type
+of surplus needed to control the rest of the expansion. We must
+also account for the choice of which old letters to use, at most
+$3N$ candidates for each. The natural cost of such a coincidence is
+therefore measured in units of $N/n=\beta^2$. The next estimate
+works with this scale for arbitrary patterns of overlaps, including
+the additional pair and free rows at nonconstant directions.
+
+\subsection{Local costs}
+Each row measure has total mass at most six. For distinct prescribed
+letters $x,y$ it satisfies
+\begin{align}
+ \mu_i(x\in A_i)&\le18/n,&
+ \mu_i(x,y\in A_i)&\le36/n^2,\label{eq:marginal}\\
+ \mu_i(\text{repeated})&\le6/n,&
+ \mu_i(\text{repeated with letter }x)&\le6/n^2.
+ \label{eq:repeated}
+\end{align}
+Indeed a prescribed position costs at most $6/n$, and two distinct
+positions with prescribed contents cost at most $6/n^2$, even if
+the prescribed contents agree. This follows from the uniform
+pair marginals for triples and \eqref{eq:pairlaw} for pairs.
+There are at most three choices of one position and six ordered
+choices of two. For a repetition fix the first two positions.
+The total mass of a pair row is at most $\sqrt{2\tau}$.
+
+Use a parameter $R$ with
+\begin{equation}\label{eq:R}
+ 1\le R\le N,\qquad R\beta\le1/48,\qquad
+ R\sqrt{2\tau}\le1 .
+\end{equation}
+Its purpose is to make the final series in the number of active
+rows summable. We choose it large and constant for large $N$.
+To handle exceptional amplitudes set
+\begin{equation}\label{eq:shrink}
+ D'_x=\frac{D_x}{1+R\tau/\beta},\qquad
+ W_x=\beta+D'_x,\qquad U_x=\beta+R D'_x .
+\end{equation}
+These numbers are local to the row estimates. In particular $U_x$
+is a scalar, distinct from the polynomial $U$ in
+\eqref{eq:polynomials}. From \eqref{eq:defect} we get
+$\sum_x D'_x\le24n\beta/R$, also for $\tau=0$. Since at most $3N$
+letters can be isolated,
+\begin{equation}\label{eq:shrink-cost}
+ \prod_{x\in I}(\beta+D_x)\le
+ \exp(3R\beta n\tau)\prod_{x\in I}W_x .
+\end{equation}
+Indeed each ratio is at most $1+R\tau/\beta$ and $N=\beta^2 n$.
+
+Fix an order and let $E$ be the set of letters seen strictly before
+the current row. A letter in $E$ is called old at this step. Put
+\[
+ P_x=\frac{U_x}{\beta}+\frac{\ind_{\{x\in E\}}}{\beta^2},
+ \qquad
+ \sum_x P_x\le 3n+24n+3N/\beta^2=30n .
+\]
+For an ordinary row assign the cost
+\begin{equation}\label{eq:cost}
+ Q_i=1+\sum_{x\in A_i}P_x+
+        \sum_{\substack{x,y\in A_i\\x\ne y}}P_xP_y+
+ \begin{cases}
+ R & \text{for a pair},\\
+ R/\beta^4 & \text{for a triple with an earlier equal support},\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+For a repeated row of letter $x$ use instead
+\begin{equation}\label{eq:costrep}
+ Q_i=\frac R{\beta^2}\left(1+\frac{\ind_{\{x\in E\}}}{\beta^2}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:cost}
+For every fixed order,
+\[
+ \int\prod_i Q_i\,\dif\mu\le (2^{16})^N .
+\]
+\end{lemma}
+\begin{proof}
+Whatever the preceding rows, \eqref{eq:marginal} bounds the
+integral of the first three terms in \eqref{eq:cost} by
+$6+18\cdot30+36\cdot30^2$. The pair supplement costs at most
+$R\sqrt{2\tau}\le1$. For the triple supplement, choose any two
+distinct letters of each earlier three-element support. A match
+must contain both of those letters for some earlier row. Thus its
+mass is at most $36N/n^2$ and the supplement costs at most $36R/N$.
+By \eqref{eq:repeated} the repeated rows cost at most
+\[
+ \frac{6R}{n\beta^2}+\frac{6R|E|}{n^2\beta^4}\le24R/N.
+\]
+The sum is at most $2^{16}$ by \eqref{eq:R}. Integrate successively
+in reverse order.
+\end{proof}
+
+\subsection{Gains for a fixed assignment}
+Write $o_i=|A_i\cap E|$ and $s_i=|A_i\cap I|$. Here $I$ is the
+set of isolated letters of the \emph{whole} word. No isolated
+letter is old in its row, and repeated rows have $s_i=0$.
+Define the exponent
+\begin{equation}\label{eq:gain}
+ p_i=
+ \begin{cases}
+ 2\min(o_i,2)+\min(s_i,2-\min(o_i,2))&\text{for an ordinary row},\\
+ 2+2o_i &\text{for a repeated row}.
+ \end{cases}
+\end{equation}
+Let $b_i=1$ in the following cases and zero elsewhere.
+\begin{itemize}
+\item The row is repeated.
+\item It is an ordinary pair with $o_i=0$.
+\item It is an ordinary triple with $s_i=3$ or with an earlier
+row of equal support.
+\end{itemize}
+
+\begin{lemma}\label{lem:pointwise}
+For each row, for every assignment of positive weight and every order,
+\[
+ \beta^{-p_i}R^{b_i}\prod_{x\in A_i\cap I}W_x\le16 Q_i .
+\]
+\end{lemma}
+\begin{proof}
+For a repeated row the result follows from \eqref{eq:costrep}.
+For an ordinary row use $P_x\ge\beta^{-2}$ for an old letter and
+$P_x\ge W_x/\beta$ for an isolated one. Select up to two letters,
+taking old letters first, then isolated ones. Their product of $P_x$'s
+appears in \eqref{eq:cost}, with the empty product allowed. This
+pays for the exponent \eqref{eq:gain} and the selected $W_x$'s.
+At most one isolated letter was left out and its $W_x$ is at most
+four. This proves the claim if $b_i=0$.
+
+For a pair with no old letter, expand
+$R\prod_{x\in A_i\cap I}(1+D'_x/\beta)$. The constant term is paid
+by the supplement $R$ and every other term by the single or double
+products of $P_x$'s, since $R\ge1$. For a triple with an earlier
+equal support, all letters are old and the supplement is exactly
+$R/\beta^4$. Finally let $x,y,z$ all be isolated. The inequalities
+$R\beta\le1$, $D'_x,D'_y\le3$ give
+\[
+ R W_x W_y\le5(U_x+U_y).
+\]
+Indeed expand the left side, bounding $R\beta^2$ by $\beta$,
+the two linear terms by $RD'_x+RD'_y$ and the last by $3RD'_x$.
+Multiply by $W_z/\beta^2\le U_z/\beta^2$ to conclude.
+\end{proof}
+
+\subsection{Averaging over the order}
+Write $\E_\pi$ for expectation over a uniform permutation of the
+rows. All statements in the next lemma concern a fixed assignment
+of letters of positive weight.
+
+\begin{lemma}\label{lem:mean}
+For a free row $\E_\pi p_i\ge1$. Every active row satisfies
+\[
+ \E_\pi p_i\ge2,\qquad
+ \E_\pi(p_i+b_i)\ge2+\tfrac16 .
+\]
+\end{lemma}
+\begin{proof}
+A letter in an ordinary row which is not isolated occurs in at
+least two rows. If it occurs in $l$ rows, it is old with probability
+$1-1/l$, since each is equally likely to be first. This gives
+the free row bound. Repeated rows already have $p_i\ge2$ and $b_i=1$.
+
+For an ordinary pair, $p_i=2o_i+s_i$, giving mean at least two.
+A letter occurring in at least three rows adds at least $1/3$
+to this lower bound. Otherwise there are at most two other rows
+touching the pair, so with probability at least $1/3$ the pair
+comes before all of them, giving $b_i=1$.
+
+For an ordinary triple with one isolated letter,
+$p_i\ge1+3o_i/2$ and $\E_\pi o_i\ge1$. With two isolated letters
+$p_i=2+o_i$ and $\E_\pi o_i\ge1/2$. With three, $p_i=2$ and $b_i=1$.
+
+Consider a triple with no isolated letter. Now
+\[
+ p_i=2\min(o_i,2)=2o_i-2\ind_{\{o_i=3\}}\ge4o_i/3.
+\]
+If a letter occurs in three or more rows then
+$\E_\pi o_i\ge2/3+1/2+1/2=5/3$, which suffices. Otherwise each
+letter occurs in exactly one other row. If there are at least two
+different partner rows, all three letters can be old only when
+the present row comes last among itself and all its partners.
+That event has probability at most $1/3$. Thus
+$\E_\pi p_i\ge3-2/3$. If there is a single partner, the two triples
+have equal support and no other row touches it. In this case
+$\E_\pi p_i=2$ and $\E_\pi b_i=1/2$.
+\end{proof}
+
+\begin{proposition}\label{prop:mix}
+Consider a list of $j$ active rows and $f$ free rows, with
+$N=j+f>0$. Here $f=h$ away from $\cen$ and $f=0$ at $\cen$.
+Under \eqref{eq:R},
+\begin{equation}\label{eq:mix}
+ \int\prod_{x\in I}W_x\,\dif\mu
+ \le (2^{20})^N\beta^{2j+f}R^{-j/6}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $p_*=\sum_i p_i$ and $b_*=\sum_i b_i$. By Lemma~\ref{lem:mean},
+$\E_\pi p_*\ge2j+f$ and $\E_\pi(p_*+b_*)\ge2j+f+j/6$.
+Using $\log(1/\beta)\ge\log R\ge0$, convexity of the exponential
+gives
+\[
+ \E_\pi(\beta^{-p_*}R^{b_*})\ge
+ \exp\big(\E_\pi p_*\log(1/\beta)+\E_\pi b_*\log R\big)
+ \ge \beta^{-2j-f}R^{j/6}.
+\]
+Multiply by the product of $W_x$ over isolated letters and apply
+Lemma~\ref{lem:pointwise} to each row. Integrate and use
+Lemma~\ref{lem:cost} for each order. The factor is
+$16^N(2^{16})^N$, as claimed.
+\end{proof}

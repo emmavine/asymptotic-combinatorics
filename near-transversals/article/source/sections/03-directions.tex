@@ -1,0 +1,168 @@
+\section{Directions of large value}\label{sec:directions}
+
+Why can large values away from the constant direction matter even
+for a partial count? In the addition table on $\mathbb Z/n\mathbb Z$,
+write $\chi_j(x)=\exp(2\pi\mathrm i jx/n)$ for $0\le j<n$.
+The three unit vectors
+\[
+ n^{-1/2}\chi_j,\quad n^{-1/2}\chi_j,\quad
+ n^{-1/2}\overline{\chi_j}
+\]
+give value one in the trilinear form, since
+$\chi_j(x)\chi_j(y)\overline{\chi_j(x+y)}=1$.
+For different $j$ the vectors are orthogonal in every slot by the
+geometric sum formula. Thus even a list consisting of mutually
+orthogonal directions of value one can have size $n$. An error
+bound for just one of these directions has to allow for summation
+over the rest.
+
+We need a short list of directions around which to expand.
+Individual coordinates of these directions can have different moduli,
+and some can vanish. We keep track of their deviations from constant
+modulus without dividing by any coordinate.
+
+Here we number the three slots cyclically. We work with unit vectors
+$u=(u_1,u_2,u_3)$, subject to $u_1=u_2=u_3$ in $\Scase$.
+For the duration of this section write $F(u)=\Lambda(u_1,u_2,u_3)$.
+Put $a_x=\sqrt n\,u_{i,x}$ for a letter in slot $i$. The use of a
+subscript distinguishes this amplitude from the integer $a$ in
+\eqref{eq:parameters}. A direction is \emph{stationary of value
+$\lambda$} if $\lambda$ is real and positive and
+\begin{equation}\label{eq:stationary}
+ \frac1n\sum_{y,z}\theta(x,y,z)a_y a_z=\lambda\overline{a_x}
+ \quad\text{for all }x,
+\end{equation}
+with the equations in the other two slots as well. These equations
+imply $F(u)=\lambda$. The constant direction $\cen$ is stationary
+of value one.
+
+\begin{proposition}\label{prop:cover}
+Let $0<\eps\le10^{-4}$. There is a set $\caps$ of at most $2n$
+stationary directions of values $\lambda\ge1-\eps$ with the
+following properties.
+\begin{enumerate}
+\item It contains $\cen$. For $u\ne v$ in $\caps$,
+$|\ip{u_i}{v_i}|\le12\eps$ in every slot. Each $u\ne\cen$ has
+mean zero in every slot.
+\item If $|F(v)|\ge1-\eps$ for a tuple of unit vectors as above,
+some $u\in\caps$ satisfies
+\[
+ 1-|\ip{u_i}{v_i}|^2\le256\eps\quad\text{in every slot}.
+\]
+\item At a direction of value $\lambda$, put $\tau=1-\lambda$ and
+$D_x=\bigl||a_x|^2-1\bigr|$. Then
+\begin{equation}\label{eq:defect}
+ |a_x|\le1/\lambda,\qquad
+ |a_x|^2\le1+4\tau,\qquad
+ 0\le D_x\le3,\qquad \sum_xD_x\le24n\tau ,
+\end{equation}
+where the sum counts letters in the actual blocks.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For a triple $t=(t_1,t_2,t_3)$ form the vectors
+\[
+ X_i(u)_t=\sqrt{\theta(t)/n}\,\overline{u_{i,t_i}},
+ \qquad
+ Y_i(u)_t=\sqrt{\theta(t)}\,u_{i+1,t_{i+1}}u_{i+2,t_{i+2}} .
+\]
+They have norm one by the marginal conditions, and
+$\ip{X_i(u)}{Y_i(u)}=F(u)$. If $r_i=|\ip{u_i}{v_i}|$, the moduli of
+the corresponding inner products for $X_i$ and $Y_i$ are $r_i$
+and $r_{i+1}r_{i+2}$.
+
+\smallskip\noindent
+\emph{Locating a maximum.}
+For unit vectors the minimum distance after multiplying one by a
+complex scalar of modulus one is $D(r)=\sqrt{2-2r}$, where $r$ is
+the modulus of their inner product. This is a distance on complex
+lines, by minimising over the phases in the ordinary triangle
+inequality. We use this distance before choosing phases for
+stationarity. If both $|F(u)|$ and $|F(v)|$ are at least $1-\eps$,
+the path from $Y_i(u)$ through $X_i(u),X_i(v)$ to $Y_i(v)$ gives
+\begin{equation}\label{eq:chord}
+ D(r_{i+1}r_{i+2})\le D(r_i)+2\sqrt{2\eps}.
+\end{equation}
+Choose $i$ attaining $r=\max_j r_j$. If $r\ge24/25$, the left side
+is at least $D(r^2)=\sqrt{1+r}\,D(r)\ge(7/5)D(r)$.
+Thus $D(r)\le5\sqrt{2\eps}$ and, by \eqref{eq:chord},
+$D(r_j)\le7\sqrt{2\eps}\le10\sqrt\eps$ for all $j$.
+
+Fix $v$ of large value. Maximise $\Re F(u)$ on the compact set
+given by the unit constraints and $|\ip{u_1}{v_1}|\ge24/25$,
+retaining equality of the three slots in $\Scase$. A common phase
+rotation of $v$ makes $F$ real and positive, so the maximum is
+at least $1-\eps$. It is interior to the last inequality, since
+$10\sqrt\eps<D(24/25)$. Write $\lambda$ for the maximum.
+Locally, by normalising each vector,
+\[
+ \Re\Lambda(w_1,w_2,w_3)\le\lambda\prod_i\norm{w_i},
+\]
+with equality at $u$. Differentiate in a real coordinate direction
+and in its multiple by $\mathrm i$. The derivative of the product
+of norms in direction $d$ is $\sum_i\Re\ip{u_i}{d_i}$.
+This gives \eqref{eq:stationary}. In $\Scase$ take the same variation
+in all slots and cancel the factor three using symmetry.
+We have found a stationary direction within $10\sqrt\eps$ in each
+projective distance.
+
+\smallskip\noindent
+\emph{Comparing stationary directions.}
+Equation~\eqref{eq:stationary} says precisely that
+\[
+ Y_i(u)=\lambda_u X_i(u)+R_i(u),\qquad
+ R_i(u)\perp\{X_i(w):w_i\in\C^n\},\qquad
+ \norm{R_i(u)}^2=1-\lambda_u^2 .
+\]
+Indeed the orthogonality follows on collecting the terms with
+$t_i=x$. For two such stationary directions of value at least
+$1-\eps$ this gives
+\[
+ (1-\eps)^2 r_i\le r_{i+1}r_{i+2}+2\eps,\qquad
+ r_i\le r_{i+1}r_{i+2}+6\eps .
+\]
+Consequently $r(1-r)\le6\eps$. If $r>12\eps$ then $r>1/2$,
+$r\ge1-12\eps$ and every $r_i\ge1-18\eps$. In this case all
+three projective distances are at most $6\sqrt\eps$.
+
+\smallskip\noindent
+\emph{Bounding the number of directions.}
+Consider any finite family of $J$ such stationary directions with
+$r_i\le12\eps$ for every distinct pair and every $i$. Let $G_i$
+be the sum of the squared moduli of the entries in the Gram matrix
+in slot $i$. By the rank bound and Cauchy--Schwarz,
+$G_i\ge J^2/n$. The Gram matrix of the $Y_i$ is the sum of the
+Gram matrices of the $\lambda_u X_i(u)$ and of the $R_i(u)$.
+For positive semidefinite matrices $A,B$ we have $\tr(AB)\ge0$,
+so $\tr((A+B)^2)\ge\tr(A^2)$. It follows that
+\[
+ (1-\eps)^4 G_i\le
+ \sum_{u,v}|\ip{u_{i+1}}{v_{i+1}}|^2|\ip{u_{i+2}}{v_{i+2}}|^2
+ \le J+(12\eps)^2G_{i+1}.
+\]
+Taking $i$ maximising $G_i$ gives $J^2/n\le2J$.
+
+Start with $\cen$ and extend to a maximal such family $\caps$.
+Any stationary maximum found above is within $6\sqrt\eps$ of a
+family member in each slot, by maximality and the comparison.
+The triangle inequality now gives $16\sqrt\eps$ for the original
+$v$. Since $1-r_i^2\le D(r_i)^2$, this proves the covering bound.
+
+\smallskip\noindent
+\emph{Means and amplitudes.}
+Let $\mu_i$ be the mean of the $a_x$ in slot $i$. Averaging
+\eqref{eq:stationary} gives
+$\lambda\overline{\mu_i}=\mu_{i+1}\mu_{i+2}$.
+Either all the means vanish or all have modulus $\lambda$.
+Separation from $\cen$ excludes the latter for every other member
+of $\caps$.
+
+Finally, conditional on a fixed first letter, each other letter
+is uniform. Cauchy--Schwarz in \eqref{eq:stationary} gives
+$\lambda |a_x|\le1$. For $\lambda\ge3/4$,
+$\lambda^{-2}\le1+4(1-\lambda)$. In each block the signed sum of
+$|a_x|^2-1$ is zero, so the sum of the absolute deviations is twice
+the sum of the positive deviations, at most $8n\tau$. There are
+at most three blocks.
+\end{proof}

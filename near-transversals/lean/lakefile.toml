@@ -1,0 +1,32 @@
+name = "nearTransversals"
+version = "1.0.0"
+description = "Counting partial transversals in Latin squares and matchings in Steiner triple systems"
+keywords = ["math", "combinatorics", "Latin square", "Steiner triple system", "partial transversal", "permanent"]
+license = "Apache-2.0"
+defaultTargets = ["NearTransversals"]
+packagesDir = ".lake/packages"
+
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "NearTransversals"
+globs = ["NearTransversals.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,29 @@
+Counting partial transversals in Latin squares and matchings in Steiner triple systems
+Emma Vine
+Apache License, Version 2.0
+
+Provenance
+==========
+
+The proofs in NearTransversals/ were developed for this work. The adaptations
+listed below come from earlier Lean projects by the same author under the
+Apache License, Version 2.0, in the repository
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+* NearTransversals/Statement.lean and Challenge.lean adapt the Latin condition
+  and three axial line sums from latin-marginals/lean/Marginals/Statement.lean.
+  Polystochastic includes an explicit nonnegativity condition.
+* Those two files also specialize the Steiner condition in
+  abelian-resolutions/lean/Resolutions/Statement.lean to Fin n.
+* NearTransversals/SingleOrder.lean adapts the lemmas block_eq, two_deg
+  and card_blocks from abelian-resolutions/lean/Resolutions/UpperSteiner.lean
+  to the finite point type and degree function used here.
+* The Lake configuration, checking scripts and metadata follow the same author's
+  abelian-resolutions and exact-hamilton-decompositions packages. The comparison
+  and axiom checks were adapted to the four theorems and their import closure.
+  The implementation check for the constructor index of Kind comes from the
+  independent audit of this proof.
+
+Mathlib is a dependency. Its sources are not bundled here.
+See README.md and the article for the mathematical context and use of AI.

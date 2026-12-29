@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NearTransversals.theorem_one",
+    "NearTransversals.near_existence",
+    "NearTransversals.weighted_all_sizes",
+    "NearTransversals.weighted_refined"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

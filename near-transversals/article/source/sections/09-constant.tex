@@ -1,0 +1,226 @@
+\section{The constant direction}\label{sec:constant}
+
+At $\cen$ every amplitude is one, $\lambda=1$, and the pair terms
+vanish. A list consists of $j$ independent ordered triples of law
+$p$. The cut-off is $j\le J$, where
+\[
+ J=q\quad\text{in }\Lcase,\qquad J=\lfloor q/3\rfloor
+          \quad\text{in }\Scase.
+\]
+We can take all $j$ from zero to $J$ if $\binom kj=0$ for $j>k$.
+For $j\ge1$ put $N=j$ and keep the choices \eqref{eq:choices}.
+Recall that $\Phi$ is the product of the readings of the words,
+and $\Phi_0$ is obtained by setting $v=1$.
+
+Two kinds of components of the list will contribute to leading order.
+\begin{itemize}
+\item A diagonal row $(x,x,x)$ such that no other row uses $x$.
+\item Two ordinary rows with the same three-element support such
+that no other row meets that support.
+\end{itemize}
+Call the rows in these components principal, and write $u_0$ for
+the number of remaining rows. For $u_0=0$ all these components
+are disjoint. At $v=1$ a letter of positive multiplicity $d$ gives
+$(-1)^{d-1}(d-1)$ by \eqref{eq:readword}. Thus a diagonal component
+contributes $2$ and a pair contributes $(-1)^3=-1$.
+For example, one isolated pair of equal supports gives three
+factors $1-2v$. In $\Lcase$ these are read independently in the
+three blocks and give $(-1)^3$ exactly. In $\Scase$ the same
+functional reads all three factors together, giving
+\[
+ \MM((1-2v)^3)=1-6+\frac{12n}{n-1}
+                           -\frac{8n^2}{(n-1)(n-2)}
+                  =-1+O(1/n).
+\]
+Also a single diagonal row has factor $-1+3v$ and gives $2$
+exactly. In a list of many components the factors in a common
+block are coupled by $\MM$. Evaluating at one removes this
+dependence. We first show that replacing $\Phi$ by
+$\ind_{\{u_0=0\}}\Phi_0$ costs $O(1/n)$ in the entire sum.
+
+\subsection{The extra power of \texorpdfstring{$1/n$}{1/n}}
+The loss of one factor $\beta$ would give only order $n^{-1/2}$
+for fixed $j$. Parity in \eqref{eq:parity} permits the gain of
+two such factors even if just one row is nonprincipal.
+
+\begin{lemma}\label{lem:extra}
+With $\mu$ the product law of $j$ triples, for $1\le j\le J$,
+\begin{equation}\label{eq:extrabound}
+ \binom kj\int\left|\Phi-\ind_{\{u_0=0\}}\Phi_0\right|\,\dif\mu
+        \le \frac{C j^2\,2^{-j}}{n}
+\end{equation}
+for an absolute $C$.
+\end{lemma}
+\begin{proof}
+Fix an assignment of positive weight. As in
+Section~\ref{sec:collision} let $s_0$ be the total number of isolated
+letters and $o_i$ the number of old letters in row $i$.
+For an order of exposure put
+\[
+ m_i=\begin{cases}
+       \min(o_i,2)&\text{ordinary row},\\
+       1+o_i&\text{diagonal row},
+      \end{cases}
+ \quad m_*=\sum_i m_i,\qquad
+ l=\lceil s_0/2\rceil+\ind_{\{u_0=0\}} .
+\]
+Let $g$ count the diagonal rows and the ordinary rows with an earlier
+equal support. Each principal pair supplies one such count, and
+each principal diagonal supplies one, so
+\begin{equation}\label{eq:g}
+ g\ge (j-u_0)/2 .
+\end{equation}
+With $D'_x=0$, the costs \eqref{eq:cost} and \eqref{eq:costrep}
+satisfy
+\begin{equation}\label{eq:payconstant}
+ \prod_i Q_i\ge R^g\beta^{-2m_*}.
+\end{equation}
+Indeed old letters each supply $\beta^{-2}$ up to two, and
+an earlier equal support gives three old letters and a supplement
+$R/\beta^4$.
+
+We claim
+\begin{equation}\label{eq:surplus}
+ \E_\pi(2m_*+s_0)\ge 2j+u_0/6 .
+\end{equation}
+For an ordinary row, $2m_i+s_i\ge p_i$ in \eqref{eq:gain}.
+The proof of Lemma~\ref{lem:mean} gives mean at least $2+1/6$
+for this quantity unless all three letters are isolated or the row
+belongs to a disjoint pair of equal supports. In the first exception
+$2m_i+s_i=3$, and in the second its mean is two.
+For a diagonal, $2m_i=2+2o_i$ and its letter is old with probability
+at least $1/2$ if any other row uses it. This proves
+\eqref{eq:surplus}.
+
+Consider the even integer
+\[
+ G=2m_*+2l-2j.
+\]
+It satisfies $G\le6j$, since $m_*\le2j$, $s_0\le3j$ and
+$s_0=0$ when $u_0=0$. Its mean is at least
+$u_0/6+2\ind_{\{u_0=0\}}$. We will use the lower bound
+\begin{equation}\label{eq:surplusavg}
+ \E_\pi(R^g\beta^{-G})\ge
+          \frac1{36j}\,\beta^{-2}R^{j/12}.
+\end{equation}
+If $u_0\ge24$, then $\E_\pi G\ge2+u_0/12$. Jensen's inequality,
+\eqref{eq:g} and $1/\beta\ge R$ give the assertion since
+$(j-u_0)/2+u_0/12\ge j/12$. If $u_0<24$, the mean of $G$
+is at least $1/6$. As $G$ is even and at most $6j$,
+$\PP_\pi(G\ge2)\ge1/(36j)$. Also $R^g\ge R^{j/12}$ in this case.
+This is immediate for $j<M$ where $R=1$, and follows from
+\eqref{eq:g} for $j\ge M$.
+
+By \eqref{eq:parity} the absolute error for this assignment is
+at most $2^{24j}\beta^{2l}$. Since
+$\beta^{-2m_*}=\beta^{2l-2j}\beta^{-G}$,
+\eqref{eq:payconstant} and \eqref{eq:surplusavg} give
+\[
+ \beta^{2l}\le36j\,\beta^{2j+2}R^{-j/12}
+                         \E_\pi\prod_i Q_i .
+\]
+Integrate, use Lemma~\ref{lem:cost}, and multiply by $\binom kj$.
+As $\binom kj\beta^{2j}\le4^j$ and $\beta^2=j/n$, the result is
+at most
+\[
+ \frac{36j^2}{n}\,2^{42j}R^{-j/12}.
+\]
+For $j\ge M$, $R^{1/12}=B=2^{128}$. The finite remaining range
+is covered by increasing the absolute constant in
+\eqref{eq:extrabound}.
+\end{proof}
+
+\subsection{The signed sum}
+Let $\nu(A)$ denote the mass of one row with support $A$, summed
+over orders of its letters. The nonzero supports have size one
+or three. Set
+\[
+ d(A)=2\nu(A)\ind_{\{|A|=1\}},\qquad
+ p_2(A)=\nu(A)^2\ind_{\{|A|=3\}} .
+\]
+Here the sign of a pair of rows has been kept out of $p_2$.
+There are constants $a_0,b_0$ as follows, with $b_0$ allowed to
+depend on the array,
+\begin{equation}\label{eq:ab}
+ \begin{array}{c|cc|cc}
+     &a_0&b_0&\sum_A d(A)&\sum_A p_2(A)\\ \hline
+ \Lcase&0&\kappa&0&\kappa/n^2\\
+ \Scase&2&6&2/n&6(1-1/n)/n^2 .
+ \end{array}
+\end{equation}
+Indeed a Latin support has one letter in each block and determines
+the ordered triple. In $\Scase$ each diagonal has mass $1/n^2$,
+and each of the $n(n-1)/6$ triple supports has mass $6/n^2$.
+This accounts for both the factor six and the factor $1-1/n$.
+
+For $l,r\ge0$ let $D_{l,r}$ be the sum of products of $l$ weights
+$d$ and $r$ weights $p_2$ over ordered choices of these supports,
+all mutually disjoint. Allow $D_{0,0}=1$. Write
+$[k]_j=k!/(k-j)!$ for $j\le k$ and $[k]_j=0$ for $j>k$.
+For $j=l+2r$ the number of partitions of $j$ labelled rows into
+$l$ singletons and $r$ unordered pairs is $j!/(l!2^r r!)$.
+Within each partition we may order equal-sized parts by their least
+row to use $D_{l,r}$. The principal sum including $j=0$ is therefore
+\begin{equation}\label{eq:principal}
+ \sum_{\substack{l,r\ge0\\j=l+2r\le J}}
+      \frac{(-1)^r [k]_j}{l!\,2^r r!}\,D_{l,r}.
+\end{equation}
+
+\begin{lemma}\label{lem:principal}
+The expression \eqref{eq:principal} equals
+\[
+ \exp\left(a_0\frac kn-\frac{b_0}{2}\frac{k^2}{n^2}\right)
+                 +O(1/n)
+\]
+uniformly for $0\le k\le m$.
+\end{lemma}
+\begin{proof}
+Scale the weights to $\widetilde d=n d$ and
+$\widetilde p=n^2 p_2$. Each has mass at most six by
+\eqref{eq:ab}. The mass on supports meeting a fixed letter is at most
+$18/n$ for either weight. For $\widetilde d$ this follows directly.
+For $\widetilde p$, use $\nu(A)\le6/n^2$ and the fact that a row
+touches the letter with probability at most $3/n$.
+For any two specified components the mass of intersecting choices
+of their supports is at most $6\cdot3\cdot18/n$, by first summing
+over the possible second supports for each first support.
+There is no division by the mass of an individual component.
+
+Dropping disjointness and using the union bound over component pairs
+now costs at most $C_1^j j^2/n$ in the scaled sum for an absolute
+$C_1$. Replacing $\sum_A\widetilde p(A)$ by $b_0$ costs at most
+$r6^r 6^l/n$ by \eqref{eq:ab} and telescoping. Thus for $j\ge1$
+and some absolute $C_2$,
+\begin{equation}\label{eq:replace}
+ \left|n^j D_{l,r}-a_0^l b_0^r\right|\le C_2^j j^2/n .
+\end{equation}
+Zeroth powers are one, also when the base is zero.
+
+The difference $k^j-[k]_j$ counts noninjective lists of length $j$
+on $k$ letters. For $j\ge2$ it is at most $\binom j2 n^{j-1}$ by
+specifying two equal positions. This holds also for $j>k$, and
+the difference is zero for $j=0,1$. Since $0\le k\le n$,
+\eqref{eq:replace} gives
+\[
+ \left|[k]_j D_{l,r}-(k/n)^j a_0^l b_0^r\right|
+       \le C_3^j j^2/n
+\]
+for a fixed $C_3$. The sum of $C_3^{l+2r}(l+2r)^2/(l!\,2^r r!)$
+over $l,r$ is finite, by the exponential series. Hence these
+replacements cost $O(1/n)$ after summation.
+
+Finally the omitted terms with $l+2r>J$ in the resulting
+exponential series have absolute sum $O(1/(J+1))$. Indeed insert
+the upper bound $(l+2r)/(J+1)$ for the indicator and use the same
+convergence. As $J+1\ge\alpha n/3$, the cost is $O(1/n)$.
+The double sum without the cut-off factors into the two exponential
+series with arguments $a_0 k/n$ and $-b_0 k^2/(2n^2)$.
+\end{proof}
+
+Combining the two lemmas, including the exact empty word, proves
+\begin{equation}\label{eq:constant}
+ \pair{\Pi_{\cen}G_k}{Q}=
+ \exp\left(a_0\frac kn-\frac{b_0}2\frac{k^2}{n^2}\right)+O(n^{-1}).
+\end{equation}
+In particular the square of the array entries enters only through
+the mass of equal supports in \eqref{eq:ab}.
