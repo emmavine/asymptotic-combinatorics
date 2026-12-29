@@ -1,0 +1,84 @@
+\section{Overview of the proof}\label{sec:overview}
+
+We describe the main steps in the case of a non-bipartite graph $G$ whose degree $d$ is a power of $\log N$; so $n=d$ is the natural scale, and
+$N$ is larger than every power of $n$. The case of larger degrees is easier in most places, and is treated in parallel.
+
+\subsection{The levels}
+Let $T$ be a large constant and $L=3^T$. We arrange $J=KL$ \emph{levels} as follows (Figure~\ref{fig:levels}). There are $K\approx n^\kappa$ \emph{stages}, arranged in a circle, where $\kappa>0$ is
+a tiny constant. Each stage consists of $L$ levels, which are indexed by the words $z=(z_1,\dots,z_T)$ with letters in $\{0,1,2\}$. All levels have the same number $m$ of vertices, except that one level (two in the bipartite case) may be a little shorter, for reasons of divisibility.
+
+From one stage to the next the word is kept, except at $T$ \emph{decisive transitions}. At the $j$-th of them the letter $z_j$ changes, according to a rule that depends on the letters after it.
+The rule is chosen so that by following it around the circle again and again one visits all $J$ levels before one returns to the starting point. This gives the cyclic order $V_1,\dots,V_J$ of
+the levels that is used in the first phase. In the second phase we use at the $j$-th decisive transition also \emph{free} edges, which may change the letters $z_1,\dots,z_{j-1}$ arbitrarily and have to change $z_j$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.62cm]
+\foreach \i in {0,...,12}{
+  \foreach \z in {0,1,2}{
+    \ifnum\i=5\ifnum\z=1 \draw[fill=gray!25] (\i-0.17,\z-0.13) rectangle (\i+0.17,\z+0.13);\else\draw[fill=gray!25] (\i-0.17,\z-0.28) rectangle (\i+0.17,\z+0.28);\fi
+    \else\draw[fill=gray!25] (\i-0.17,\z-0.28) rectangle (\i+0.17,\z+0.28);\fi
+  }}
+\foreach \i in {0,2,3,4,5,6,7,8,9,10,11}{
+  \foreach \z in {0,1,2} \draw[ar,thick] (\i+0.2,\z)--(\i+0.8,\z);
+}
+\draw[ar,thick] (1.2,0)--(1.8,2); \draw[ar,thick] (1.2,1)--(1.8,0); \draw[ar,thick] (1.2,2)--(1.8,1);
+\draw[ar,gray,dashed] (1.2,0)--(1.8,1); \draw[ar,gray,dashed] (1.2,1)--(1.8,2); \draw[ar,gray,dashed] (1.2,2)--(1.8,0);
+\draw[ar,thick] (12.2,0)--(12.7,0); \draw[ar,thick] (12.2,1)--(12.7,1); \draw[ar,thick] (12.2,2)--(12.7,2);
+\draw[ar,thick] (-0.7,0)--(-0.2,0); \draw[ar,thick] (-0.7,1)--(-0.2,1); \draw[ar,thick] (-0.7,2)--(-0.2,2);
+\draw[blue!60!black,rounded corners=3pt,thick] (7.65,-0.55) rectangle (11.35,2.55);
+\node[font=\footnotesize,blue!60!black] at (9.5,2.95) {window};
+\node[font=\footnotesize] at (1.5,2.95) {decisive};
+\node[font=\footnotesize] at (5,2.95) {short level};
+\node[font=\footnotesize,left] at (-0.75,0) {$0$};\node[font=\footnotesize,left] at (-0.75,1) {$1$};\node[font=\footnotesize,left] at (-0.75,2) {$2$};
+\draw[ar,bend left=38] (4,1.32) to (6,1.32);
+\node[font=\footnotesize] at (6.2,-0.95) {stages, in cyclic order $\longrightarrow$};
+\end{tikzpicture}
+\caption{The levels for $T=1$. Each box is a level. Bold arrows show the deterministic order; dashed arrows are free edges at the decisive transition. Some arcs jump over
+the short level. A window contains copies of the commutator. In the proof there are $T$ decisive transitions and $3^T$ levels in each stage.}\label{fig:levels}
+\end{figure}
+
+\subsection{The steps}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em]
+\item \emph{Installing the levels and the commutators} (Section~\ref{sec:placement}). We assign the vertices at random to the levels and, in some \emph{windows} of consecutive stages, to the places
+of disjoint copies of $\Pat$. After repairs, the graph between any two consecutive levels still has a weight whose spectral gap is not smaller than a fixed power of $1/n$ (Theorem~\ref{thm:restriction}).
+\item \emph{The reserve} (Section~\ref{sec:reserve}). Between consecutive levels we choose disjoint regular graphs: a graph $D$ of degree $h=n^{1-4\kappa}$ whose arcs go up one level, and a graph $D^-$ of degree $b$ whose arcs go
+down one level. Inside $D$, at each transition, we choose $p$ disjoint \emph{private} supports, one for each colour of the first phase.
+\item \emph{First extraction} (Section~\ref{sec:extraction}). In $G\setminus(D\cup D^-)$, after one perfect matching has been put aside if necessary, we remove thin random Hamilton cycles until the degree is $2q$, where $q\approx\frac12n^{1-\delta_0}$. We orient the remaining graph $Q$ along Euler
+tours.
+\item \emph{First phase, absorption} (Section~\ref{sec:absorption}). The arcs of $Q\cup D^-$ are coloured with $p$ colours. Each colour is completed, with arcs from its private supports, to one Hamilton cycle.
+\item \emph{Second phase, termination} (Section~\ref{sec:architecture}). The remainder $D'$ of $D$ has degree $h'$. Its $h'$ cycles are found in groups $S_1,\dots,S_T,\Rlast$. All cycles of the group $S_j$ are closed at the $j$-th decisive transition, where the degree falls from $h_j$ to $h_{j+1}$, by the theorem
+of \cite{V}. The $r$ cycles of the last group $\Rlast$ are obtained with the commutators.
+\end{enumerate}
+
+The reason for having several decisive transitions is that each application of \cite{V} lets the degree of a block fall only by a factor $n^{-\delta}$ with a small $\delta$ which we cannot control. So we need about $1/\delta$ of them to descend from
+$h'$ to $r=n^{\kappa/10}$, and to keep them independent we use a different transition for each. It is essential that $\delta$ does not depend on $T$. The order in which the constants are chosen is given in Section~\ref{ss:exponents}, with a table.
+
+\subsection{Three points where care is needed}
+\emph{(a) No union bound over the vertices.} One should expect that a random choice fails near a given vertex with a probability not smaller than $\exp(-n^{C})$ for some constant $C$, while $N$ may be larger than $\exp(n^{C})$. (This lower bound is only a heuristic; we neither prove nor use it.) The failures are repaired by drawing the variables
+concerned again. Lemma~\ref{lem:resampling} controls the law of the result. The estimates for quadratic forms are first proved for the initial law and then transferred to the final one.
+
+\emph{(b) The gap is smaller than the fluctuations.} When a graph is restricted to random subsets, the degrees fluctuate by a relative amount $n^{-c}$ with small $c$, while the gap may be $n^{-B}$ with large $B$. Therefore degrees can be repaired only by a flow whose
+divergence becomes tiny after a bounded number of steps of the random walk. This is a condition that can be tested locally (Lemma~\ref{lem:flow}).
+
+\emph{(c) $Q$ is arbitrary.} The reserve is fixed first, and the absorption must work for every $Q$. In Theorem~\ref{thm:absorption}, all randomness is in the colouring, which is drawn after $Q$ is known. Nothing is assumed about how the arcs of
+$Q$ are distributed among the levels.
+
+\subsection{Dependencies}
+The logical order is the order of the sections, and there is no circularity: Theorem~\ref{thm:absorption} and Proposition~\ref{prop:termination} are statements about graphs with levels that have certain properties; the reserve is then
+constructed to have these properties. The figure shows the main dependencies.
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 7mm]
+\node[box] (V) {thin cycles \cite{V}\\ Theorem~\ref{thm:law}};
+\node[box,right=of V] (S) {sparsification\\ Theorem~\ref{thm:sparsification}};
+\node[box,right=of S] (R) {restriction\\ Theorem~\ref{thm:restriction}};
+\node[box,right=of R] (C) {commutator\\ Lemma~\ref{lem:commutator}};
+\node[box,below=8mm of V] (A) {termination\\ Proposition~\ref{prop:termination}};
+\node[box,below=8mm of S] (B) {absorption\\ Theorem~\ref{thm:absorption}};
+\node[box,below=8mm of R] (P) {placement\\ Prop.~\ref{prop:placement}, \ref{prop:network}};
+\node[box,below=8mm of B] (Re) {reserve\\ Theorem~\ref{thm:reserve}};
+\node[box,right=20mm of Re] (F) {criterion\\ Theorem~\ref{thm:criterion}};
+\draw[ar] (V)--(A); \draw[ar] (V)--(B); \draw[ar] (R)--(B); \draw[ar] (R)--(P); \draw[ar] (C)--(P);
+\draw[ar] (A)--(Re); \draw[ar] (B)--(Re); \draw[ar] (P)--(Re); \draw[ar] (S.south west) .. controls +(-0.55,-0.9) and +(-1.0,0.5) .. (Re.north west); \draw[ar] (Re)--(F);
+\end{tikzpicture}
+\end{center}

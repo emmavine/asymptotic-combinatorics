@@ -1,0 +1,156 @@
+\section{Restricting a sector to random places}\label{sec:restriction}
+
+The levels of the reserve, and the boxes which organise the paths in Section~\ref{sec:absorption}, are random sets of places. In this section we show that a sector, restricted to such sets, still carries a sector. Compared with \cite[Section~9]{V}, the density of the sets may tend to $0$ like a small power of $1/n$, the indicators of different places may be correlated, their expectations may
+deviate from the density, and the sets may be modified afterwards.
+
+\subsection{Statement}
+Let $Y$ be a sector with exponents $(a_1,B_1,D_1)$, where $a_1\le\frac14$, and with walk $P$. Let $B_2,D_2>0$ be such that the gap of $Y$ is at least $n^{-B_2}$ and the number of its places is at most $\exp(n^{D_2})$. (One can take $B_2=B_1$ and $D_2=D_1$, but in the regime of high degree it will be important that $B_2,D_2$ can be small.) Let
+\[
+ n^{-a_1/1000}\le p_*\le p_0\le1 .
+\]
+Let $\xi_x\in\{0,1\}$, for the places $x$ of $Y$, be functions of independent variables, with polynomial dependencies. The place $x$ is \emph{active} if $\xi_x=1$. We assume the following for the initial draw, where $A,\rho_1>0$ are fixed.
+\begin{enumerate}[label=\textup{(M\arabic*)}]
+\item\label{M1} There are a flow $F_0$ on $Y$ and a function $r_0$ with
+\begin{equation}\label{eq:mean}
+ \sigma_x(\Ein\xi_x-p_0)=(\dv F_0)_x+r_0(x),\qquad\abs{F_0}\le n^{-a_1}Y,\qquad\norm{r_0}_\infty\le n^{-A},\qquad A>B_2+D_2+2a_1 .
+\end{equation}
+\item\label{M2} $\abs{\Ein\xi_x\xi_y-p_0^2}\le n^{-a_1/2}$ for any two places $x\ne y$ that are adjacent in the support of $Y$ or have a common neighbour.
+\item\label{M3} $\Pin\bigl(\abs{(P\xi)_x-p_0}>n^{-a_1/4}\bigr)\le\exp(-n^{\rho_1})$ for all places $x$.
+\end{enumerate}
+In the simplest case $F_0=0$, and \ref{M1} says that $\Ein\xi_x$ is very close to $p_0$.
+
+\begin{theorem}[Restriction]\label{thm:restriction}
+There is a radius $j_0$, depending only on $a_1,B_2,D_2$, such that the following holds for large $n$. One can add certain tests to those of Section~\ref{ss:resampling}, with polynomial dependencies and failure probability at most $\exp(-n^{\rho_2})$ for some $\rho_2>0$, such that the final outcome has the following property, except with negligible probability. Change the values $\xi_x$ arbitrarily for the
+places $x$ in a set $\Omega$ that has at most $n^{a_1/10}$ places in each ball of radius $j_0$ of $Y$. Let $S$ be the set of the active places after this change, $Y_S$ the restriction of $Y$ to $S$ (with the entries outside $S$ replaced by $0$), and $Z_0=Y_S/p_0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $(P\1_S)_x=p_0+O(n^{-a_1/4})$ for all places $x$ of $Y$. The gap of $Z_0$, as a matrix on the active places, is at least $c\,p_0\,n^{-B_2}$, with an absolute constant $c>0$.
+\item For all $g\in U_{p_*/4}$ we have $\En_{Y_S}(g)=\bigl(p_0^2+O(n^{-a_1/3})\bigr)\En_Y(g)$.
+\item Let $M'$ be a graph between active rows and active columns with maximal degree at most $C$ such that $\En_{M'}(g)\le Cp_0\En_Y(g)$ for all $g\in U_{p_0/4}$. Then $\En_{M'}\le C'\En_{Z_0}$ for all functions, where $C'$ depends only on $C$.
+\item If the number of active rows is equal to the number of active columns, there is a sector $Z=\bigl(1+O(n^{-a_1/10})\bigr)Z_0$ on the active places, with dispersion exponent $\frac{a_1}2$.
+\end{enumerate}
+These properties hold simultaneously for polynomially many sectors and families of indicators, with uniform parameters, that are functions of the same variables.
+\end{theorem}
+
+\subsection{Proof: tests}
+Let $A_0=B_2+D_2+1$, and let $j_0$ be the smallest integer with $\frac12a_1j_0>A_0+B_2+5$. We fix a larger integer $j\ge j_0$ below; it may depend on the exponents in the polynomial dependencies, while $j_0$ does not. The tests are $\abs{(P\xi)_x-p_0}\le n^{-a_1/4}$ for all $x$, and
+\begin{equation}\label{eq:masktest}
+ \abs{(P^j(\beta-\Ein\beta))_x}\le n^{-A_0}\ \text{ for all }x,\qquad\text{where}\quad\beta_x=\sigma_x\xi_x\Bigl(1-\frac{(P\xi)_x}{p_0}\Bigr).
+\end{equation}
+Note that $\beta_x=0$ if $x$ is not active and that, for an active place, $(P\xi)_x/p_0$ is its degree in $Z_0$ before the change on $\Omega$.
+
+We estimate the failure probability of \eqref{eq:masktest}. Let $f$ be the row $x$ of $P^j$, and consider a variable that influences the indicators of the places in the set $\Omega'$. Changing it changes $\beta_y$ by at most $\frac3{p_0}(\1_{\Omega'}+P\1_{\Omega'})_y$, hence it changes $\sum_yf_y\beta_y$ by at most $\frac3{p_0}\sum_{y\in \Omega'}(f_y+(fP)_y)$. The sum of these bounds over all variables is polynomial, with
+an exponent independent of $j$, and their maximum is $O_j(n^{C-a_1j})$ with $C$ independent of $j$. By the bounded differences inequality the failure probability is at most $\exp(-n^2)$ if $j$ is large enough.
+
+\step{The change on $\Omega$} For the sets $\Omega$ in the theorem
+\begin{equation}\label{eq:spread}
+ \norm{P\1_\Omega}_\infty\le n^{-9a_1/10},\qquad\norm{P^i\1_\Omega}_\infty\le C_{j_0}n^{a_1/10-a_1j_0}\quad(i\ge j_0),
+\end{equation}
+by \eqref{eq:shortproduct}, since a row of $P^{j_0}$ is supported in a ball of radius $j_0$; for $i>j_0$ use that $P$ does not increase the uniform norm. Let $\xi'$ and $\beta'$ be the values after the change. The first bound gives the first assertion of (i). As $\abs{\beta'-\beta}\le\frac3{p_0}(\1_\Omega+P\1_\Omega)$, the second bound and the choice of $j_0$ give
+\begin{equation}\label{eq:masktest2}
+ \norm{P^j(\beta'-\Ein\beta)}_\infty\le2n^{-A_0}.
+\end{equation}
+
+\subsection{Proof: slow functions}
+Let $\theta=p_*/4\ge n^{-a_1/8}$. For $g\in U_\theta$ and a place $x$ let
+\[
+ K_x(g)=\sum_yP_{xy}(\xi_y-p_0)(g_x-g_y).
+\]
+We claim that for the final outcome, after the change on $\Omega$,
+\begin{equation}\label{eq:maskslow}
+ \En_{Y_S}(g)=\bigl(p_0^2+O(n^{-a_1/3})\bigr)\En_Y(g),\qquad\sum_xK_x(g)^2=O(n^{-a_1/3})\,\En_Y(g)\qquad(g\in U_\theta).
+\end{equation}
+All these expressions do not change if we add a constant to $g$, so we may assume that $g$ is centred.
+
+\step{The initial draw} By \ref{M2}, $\Ein\En_{Y_S}(g)=(p_0^2+O(n^{-a_1/2}))\En_Y(g)$. By \ref{M1}, $\abs{\Ein\xi_x-p_0}\le2n^{-a_1}$, hence $\abs{\Ein(\xi_y-p_0)(\xi_{y'}-p_0)}\le5n^{-a_1/2}$ for two different neighbours $y,y'$ of $x$. The terms with $y\neq y'$ in $\Ein K_x(g)^2$ add up to at most
+\[
+ 5n^{-a_1/2}\Bigl(\sum_yP_{xy}\abs{g_x-g_y}\Bigr)^2\le5n^{-a_1/2}\sum_yP_{xy}(g_x-g_y)^2,
+\]
+and the terms with $y=y'$ to at most $n^{-a_1}\sum_yP_{xy}(g_x-g_y)^2$, because $P_{xy}\le n^{-a_1}$. Summation over $x$ gives $\Ein\sum_xK_x(g)^2\le12n^{-a_1/2}\En_Y(g)$.
+
+\step{The final outcome} The forms $Y_{xy}\xi_x\xi_y(g_x-g_y)^2$ and $K_x(g)^2$ are bounded by a constant times the sum of the squares of $g$ over a ball of radius $1$. By Lemma~\ref{lem:slowforms} the two sums differ from their initial expectations by at most $n^{-1}\En_Y(g)$, except with negligible probability.
+
+\step{The change on $\Omega$} The energy $\En_{Y_S}(g)$ changes by at most
+\[
+ \sum_{x\in \Omega\text{ or }y\in \Omega}2Y_{xy}(g_x^2+g_y^2)\le4\sum_xg_x^2(\1_\Omega+P\1_\Omega)_x .
+\]
+The change $\Delta_x$ of $K_x(g)$ satisfies $\Delta_x^2\le\sum_{y\in \Omega}P_{xy}(g_x-g_y)^2$, and so $\sum_x\Delta_x^2\le2\sum_xg_x^2(\1_\Omega+P\1_\Omega)_x$. By Lemma~\ref{lem:slow} with $j=j_0$ and \eqref{eq:spread},
+\[
+ \sum_xg_x^2(\1_\Omega+P\1_\Omega)_x\le\Bigl(\frac4{p_*}\Bigr)^{2j_0}\,2C_{j_0}n^{a_1/10-a_1j_0}\,n^{B_2}\En_Y(g)\le n^{-1}\En_Y(g),
+\]
+because $p_*^{-2j_0}\le n^{a_1j_0/500}$. The triangle inequality for the vectors $(K_x(g))_x$ proves \eqref{eq:maskslow}, and (ii).
+
+\subsection{Proof: all functions}
+In this subsection $\theta$ is replaced by $p_0/4$; note that $U_{p_0/4}\subset U_{p_*/4}$. We decompose a function $f$ on $S$ as
+\[
+ f=g|_S+v,\qquad g\in U_{p_0/4},\quad v\perp U_{p_0/4}|_S ,
+\]
+by orthogonal projection onto the restrictions of the functions in $U_{p_0/4}$. Extended by $0$, the function $v$ is orthogonal to $U_{p_0/4}$. So $\ip v{Pv}\le\frac{p_0}4\norm v_2^2$, and
+\[
+ \En_{Y_S}(v)=\sum_{x\in S}(P\1_S)_xv_x^2-\ip v{Pv}\ge\frac{p_0}2\norm v_2^2 .
+\]
+For $x\in S$ we have $\sum_{y\in S}P_{xy}(g_x-g_y)=p_0((I-P)g)_x+K_x(g)$, where $K_x$ is computed with the changed values. Since $(I-P)g\in U_{p_0/4}$, the mixed term of $\En_{Y_S}$ is
+\[
+ \sum_{x\in S}v_x\sum_{y\in S}P_{xy}(g_x-g_y)=\sum_xv_xK_x(g),
+\]
+and by \eqref{eq:maskslow} its absolute value is $O(n^{-a_1/6})\norm v_2\En_Y(g)^{1/2}$. As $n^{-a_1/3}$ is much smaller than $p_0^3$, we conclude
+\begin{equation}\label{eq:maskenergy}
+ \En_{Z_0}(f)=p_0^{-1}\En_{Y_S}(f)\ge c\bigl(p_0\En_Y(g)+\norm v_2^2\bigr).
+\end{equation}
+
+\step{The gap} The degrees in $Z_0$ are at most $2$. Let $c_0$ be the mean of $g$ over all places of $Y$. Then
+\[
+ 2\sum_{x\in S}(f_x-c_0)^2\le4\norm{g-c_0}_2^2+4\norm v_2^2\le4n^{B_2}\En_Y(g)+4\norm v_2^2,
+\]
+and \eqref{eq:maskenergy} proves the second part of (i).
+
+\step{Thin graphs} For $M'$ as in (iii), $\En_{M'}(f)\le2\En_{M'}(g)+2\En_{M'}(v)\le2Cp_0\En_Y(g)+4C\norm v_2^2$. Use \eqref{eq:maskenergy}.
+
+\step{Extension of cuts} We show that each function $f\colon S\to\{0,1\}$ has an extension $\tilde f$ to all places, with values in $\{0,1\}$, such that
+\begin{equation}\label{eq:extend}
+ \En_Y(\tilde f)\le Cp_0^{-2}\,\En_{Z_0}(f).
+\end{equation}
+Outside $S$ let $\tilde f_x$ be the element of $\{0,1\}$ which is closest to $g_x$. Let $x$ be any place. For $y\in S$ we have $f_y=g_y+v_y\in\{0,1\}$, so $\dist(g_x,\{0,1\})^2\le2(g_x-g_y)^2+2v_y^2$. We multiply by $P_{xy}$ and sum over $y\in S$; as $(P\1_S)_x\ge p_0/2$, we get
+\[
+ \frac{p_0}2\dist(g_x,\{0,1\})^2\le2\sum_{y\in S}P_{xy}\bigl((g_x-g_y)^2+v_y^2\bigr).
+\]
+Summation over $x\notin S$ and $\tilde f-g=v$ on $S$ give $\norm{\tilde f-g}_2^2\le Cp_0^{-1}(\En_Y(g)+\norm v_2^2)$. Hence $\En_Y(\tilde f)\le2\En_Y(g)+4\norm{\tilde f-g}_2^2\le C'p_0^{-1}(\En_Y(g)+\norm v_2^2)$, and \eqref{eq:maskenergy} proves \eqref{eq:extend}.
+
+\subsection{Proof: correction of the degrees}
+Suppose that $S$ contains as many rows as columns. The function $\beta'_x=\sigma_x\1_S(x)(1-(P\1_S)_x/p_0)$ vanishes outside $S$, and on $S$ it is $\sigma_x$ times the difference between $1$ and the degree of $x$ in $Z_0$. Its sum is $0$. We first find a flow on the \emph{whole} sector $Y$ with divergence $\beta'$. We have
+\[
+ \Ein\beta_x=\sigma_x(\Ein\xi_x-p_0)+\sigma_x\sum_yP_{xy}\frac{p_0^2-\Ein\xi_x\xi_y}{p_0}.
+\]
+By \ref{M1} the first term is $(\dv F_0)_x+r_0(x)$. The second term is the divergence of the flow $F_1$ whose value at the entry $xy$ is $Y_{xy}(p_0^2-\Ein\xi_x\xi_y)/p_0$; by \ref{M2} we have $\abs{F_1}\le n^{-a_1/2}p_0^{-1}Y$. The function
+\[
+ \beta''=\beta'-\dv(F_0+F_1)=(\beta'-\Ein\beta)+r_0
+\]
+is centred, $\norm{\beta''}_\infty=O(n^{-a_1/4}p_0^{-1})$ by (i), and $\norm{P^j\beta''}_\infty\le2n^{-A_0}+n^{-A}$ by \eqref{eq:masktest2}. Since $A_0$ and $A$ are larger than $B_2+D_2+2a_1$, Lemma~\ref{lem:flow} shows that $\beta''$ is the divergence of a flow bounded by $O(n^{-a_1/4}p_0^{-1})Y$. Altogether
+\[
+ \beta'=\dv F_2,\qquad\abs{F_2}\le O(n^{-a_1/4}p_0^{-1})\,Y .
+\]
+It is important that $\dv F_1$, and also $\dv F_0$, are subtracted \emph{before} Lemma~\ref{lem:flow} is applied: these means are not small after $j$ steps of the walk, and we could not afford the factor $n^{B_2+D_2}$ for them.
+
+Now let $U\subset S$, and let $\tilde f=\1_{\tilde U}$ be the extension of $f=\1_U$ in \eqref{eq:extend}. As $\beta'=0$ outside $S$,
+\[
+ \Bigl\lvert\sum_{x\in U}\beta'_x\Bigr\rvert=\Bigl\lvert\sum_{x\in\tilde U}\beta'_x\Bigr\rvert\le O(n^{-a_1/4}p_0^{-1})\,\En_Y(\1_{\tilde U})\le O(n^{-a_1/4}p_0^{-3})\,\En_{Z_0}(\1_U).
+\]
+Since $p_0^{-3}\le n^{3a_1/1000}$, Lemma~\ref{lem:cutflow} gives a flow on $Z_0$, bounded by $O(n^{-a_1/10})Z_0$, that corrects the degrees. The resulting matrix $Z$ is doubly stochastic; it has \ref{S1} by (i), and small submatrices have norm at most $(1+o(1))p_0^{-1}n^{-a_1}\le n^{-a_1/2}$. This proves (iv) and the theorem. \qed
+
+\subsection{Several restrictions of one sector}
+In Section~\ref{sec:placement} we shall choose matchings in a restriction of a sector, and then delete them from other restrictions of the same sector.
+
+\begin{corollary}[Transfer]\label{cor:transfer}
+In the situation of Theorem~\ref{thm:restriction} consider several restrictions of the same sector $Y$, with densities $p_0$ in $[p_*,Cp_*]$, and let $M'$ be a graph between rows and columns of $Y$ with maximal degree at most $C$ such that
+\[
+ \En_{M'}(g)\le Cp_*\En_Y(g)\qquad\text{for all }g\in U_{p_*/4}.
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item This holds, with another $C$, for every thin perfect matching of the sector $Z$ of one of these restrictions.
+\item For each of the restrictions, the edges of $M'$ whose two ends are active form a graph $M''$ with $\En_{M''}\le C'\En_{Z_0}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) follows from $\En_{M'}\le C\En_Z\le2Cp_0^{-1}\En_{Y_S}$ and part (ii) of the theorem. (ii) Omitting edges does not increase the energy, and $U_{p_0/4}\subset U_{p_*/4}$. So part (iii) of the theorem applies.
+\end{proof}
+
+Suppose moreover that all positive entries of $Z$ are at most $C/d_*$. Then deleting the entries of $M''$ from $Z$ removes at most the energy $\frac C{d_*}\En_{M''}\le\frac{C''}{d_*}\En_Z$. If $d_*\to\infty$, the degrees can be restored by Corollary~\ref{cor:deletion}, and we obtain a sector $(1+O(1/d_*))Z$ on the remaining entries. A matching which is thin in the new sector is also thin in $Z$.

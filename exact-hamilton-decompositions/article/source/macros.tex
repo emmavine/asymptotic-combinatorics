@@ -1,0 +1,61 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\setlength{\abovecaptionskip}{9pt}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Pin}{\mathbb{P}_0}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ein}{\mathbb{E}_0}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\En}{\mathcal{E}}
+\newcommand{\Pat}{\mathcal{B}}
+\newcommand{\Dec}{\mathcal{D}}
+\newcommand{\Good}{\mathcal{G}}
+\newcommand{\Rlast}{\mathcal{R}}
+\newcommand{\nloc}{n_{\mathrm{loc}}}
+\newcommand{\lloc}{\ell_{\mathrm{loc}}}
+\newcommand{\Csh}{C_{\sharp}}
+\newcommand{\A}{\mathsf{A}}
+\newcommand{\B}{\mathsf{B}}
+\newcommand{\fo}{\varphi}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\per}{per}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\enspace}
+
+\tikzset{
+  pt/.style={circle,draw,fill=black,inner sep=0pt,minimum size=3.5pt},
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,font=\footnotesize},
+  ar/.style={->,>=stealth},
+}

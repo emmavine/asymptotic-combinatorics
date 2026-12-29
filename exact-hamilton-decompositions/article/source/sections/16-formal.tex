@@ -1,0 +1,71 @@
+\section{Formal verification}\label{sec:formal}
+
+The proofs in this paper are meant to be read without a computer. Most of the results have also been proved in the proof assistant Lean~4~\cite{Lean4} with its library Mathlib~\cite{mathlib20}, in version 4.36.0 of both. This section says which ones, and how. \leanplace
+
+\subsection{What is proved}
+The definitions of the graphs and of an exact Hamilton decomposition are in the file \lean{Decomp/Statement.lean}, which imports only Mathlib. A Hamilton cycle is described there as a connected graph on all vertices in which every vertex has two neighbours, and a decomposition of a $d$-regular graph as a family of $\lfloor d/2\rfloor$ such graphs and a perfect matching, which is empty if $d$ is even;
+every edge lies in exactly one of these parts. For the count, the family is replaced by a set of cycles, so that the cycles have neither an order nor an orientation, and the vertices are labelled. The number of these decompositions is \lean{Decomp.Count.numDec}, in the file \lean{Decomp/Count/Statement.lean}. It is proved that this is the number of partitions in Definition~\ref{def:exact}, with the Hamiltonian cycles and the perfect matchings of Mathlib (\lean{Decomp.Meaning.numDec_eq_partitions}). The results are the following.
+\begin{itemize}
+\leancriterion
+\item \emph{Odd graphs and middle levels graphs.} The propositions \lean{Decomp.OddGraphTheorem} and \lean{Decomp.MiddleLevelsTheorem} say that there is $k_0$ such that $O_k$ and $M_k$, respectively, have an exact Hamilton decomposition for all $k\ge k_0$. They are proved as \lean{Decomp.oddGraphTheorem_unconditional} and
+\lean{Decomp.middleLevelsTheorem_unconditional}. The counts are \lean{Decomp.Count.oddGraphCounting} and \lean{Decomp.Count.middleLevelsCounting}. Together these statements are Theorem~\ref{thm:odd}.
+\leanjohnson
+\leanlargecriterion
+\item \emph{Upper bound for the count.} The bound $\log\Dec(G)\le\frac{Nd}2(\log d-2)+\varepsilon Nd$ holds for every $d$-regular graph $G$ with $d\ge d_0(\varepsilon)$ (\lean{Decomp.Count.upperBound}). Br\`egman's inequality is proved in the project.
+\end{itemize}
+The counts are written in the following form: for every $\varepsilon>0$ there is a threshold beyond which $\Dec(G)>0$ and
+\[
+ \Bigl\lvert\log\Dec(G)-\frac{Nd}2(\log d-2)\Bigr\rvert\le\varepsilon Nd .
+\]
+This is equivalent to the form with the error $o(1)$ used in this paper.
+
+So the conjecture of Biggs, in the form in which we quote it in Section~\ref{sec:intro}, is formally verified for all sufficiently large $k$. In all these statements the thresholds are only shown to exist.
+
+Lemma~\ref{lem:commutator} is part of the formal proof, with the full graph of $8340$ places; its finite verifications are carried out by the kernel of Lean.
+
+\subsection{What is not proved}
+\begin{itemize}
+\leanmissing
+\item \emph{Explicit values.} Nothing is proved for a given $k$. The decompositions for $k=3,4,5,6$ mentioned in Section~\ref{ss:limits} are not in the project.
+\end{itemize}
+
+\subsection{Differences between the two proofs}\label{ss:leandifferences}
+For degrees that are at most a fixed power of $\ell$, which includes Theorem~\ref{thm:odd}, the formal proof has the architecture described in Section~\ref{sec:overview}. But it is not a transcription of this text, and the two have not been compared line by line. The main differences known to us are the following; larger degrees are discussed in Section~\ref{ss:leanlarge}.
+\begin{itemize}
+\item The spectral gap is written as a Poincar\'e inequality, and the norm of a submatrix as a bound on a bilinear form. The equivalence with \ref{G1} and \ref{G2} is elementary, but it is not formalized. It matters only for the criterion, since the final statements on the graphs in Theorems~\ref{thm:odd} and~\ref{thm:johnson} do not mention these notions.
+\leanscale
+\item In the placement, a candidate is proposed with probability $2\pi_{\mathbf e}$ and kept only if an independent coin allows it, instead of solving \eqref{eq:isolation}. Each candidate is still kept with probability exactly $\pi_{\mathbf e}$.
+\item In Section~\ref{sec:sparsification}, the entries in the support of walks replace the connected sets of places, and the hypothesis on the exclusion classes is weaker.
+\item In the windows, all colours preserve the word and the position everywhere, except for the principal colour at the junction. The windows are placed after all decisive transitions.
+\item In Section~\ref{sec:absorption}, there is one type of paths for each matching, instead of the four kinds of paths at the end of the proof.
+\item The gap of the generalized Johnson graphs is bounded from below by $1/(8k^2)$, by an induction on the number of exchanged elements, instead of the argument with the diameter.
+\item For polynomial degree the count is an induction in which one cycle is removed at a time, instead of counting sequences of cycles as in Section~\ref{ss:counting}. The number of cycles available in each step comes from the entropy of the law in the main theorem of \cite{V}, not from \ref{V2}. The induction uses the bound $2(h+b)+2q+1\le11\,d^{1-c}$ with some $c>0$, for the degrees of the reserve and of $Q$, which is proved explicitly. If $d$ is odd, the lower bound counts only decompositions with one fixed perfect matching, as
+in Section~\ref{sec:extraction}.
+\end{itemize}
+
+\subsection{The formal proof for large degree}\label{ss:leanlarge}
+Let $d>\ell^A$ with a large constant $A$. The formal proof does not choose a scale $n<d$ as in Section~\ref{ss:scale}. It reduces the problem to the criterion for polynomial degree, as follows. This is only a sketch; for the details we refer to the project.
+
+\emph{Existence.} First we put aside a regular subgraph $K$ of $G$ whose degree is at most a fixed power of $\ell$. It contains many copies of $\Pat$ without common edges, chosen one after another; a sparse graph that makes the degrees equal; a perfect matching, if $d$ is odd; and a regular graph whose normalised matrix is close to $W$. The graph $K$ is chosen such that for every regular subgraph $L'$ of $G\setminus K$ whose degree is at most a certain smaller power of $\ell$,
+the criterion applies to $K\cup L'$. Here \ref{G4}(a) is needed in its general form, because a random one among the chosen copies is only almost uniform. The remaining graph $L=G\setminus K$ is regular of even degree. It is exhausted in $O(\ell)$ stages. In each stage we divide $L$ into regular graphs of polynomial degree, the \emph{groups}, each of which is close to $W$ after normalisation. From each group we remove Hamilton cycles, given by the main theorem of \cite{V}, until about half of
+its degree is left. The laws of these cycles have the correct arc probabilities; so the remainder of a group is on average proportional to the group, and by an inequality for traces of sums of independent random matrices we can choose the outcomes such that the union of the remainders is again close to $W$. When the degree has become polynomial, the criterion is applied to the union of $K$ and what remains.
+
+The copies in $K$ can be chosen in this way only if the conditional probabilities in \ref{G3} are at most $\ell^{-T}$ with a large $T$. For the generalized Johnson graphs one uses copies in which any two vertices differ in many elements. Where the parameters do not permit this, $v$ is larger than a given power of $\ell$, and copies as in Section~\ref{sec:johnson} suffice.
+
+\emph{Count.} For a $2t$-regular graph $H$ let $X(H)$ be the number of sequences of $t$ oriented $2$-factors that partition the edges of $H$. The lower bound for the permanent of a doubly stochastic matrix gives
+\[
+ X(H)\ge\exp\bigl(Nt(\log(2t)-2)\bigr),
+\]
+without an error term, if it is applied first to the orientations of $H$ and then to the $2$-factors. By induction on the stages one proves that $X(L)\le e^{E}\,\Dec(K\cup L)$, where $E\le\varepsilon Nd$ for every fixed $\varepsilon>0$, if $d\ge\ell^A$ and $N$ is large. In one stage, the entropy of the laws of the cycles bounds from below the number of ways to choose the cycles that are removed, and the remainders of the groups are still counted by $X$. It is important that $X$ occurs on both sides: the union of the remainders can be divided among the groups in exponentially many ways,
+so one cannot simply count the divisions of $L$ into groups and the outcomes in each group. With $L=G\setminus K$ this gives the lower bound for $\Dec(G)$, since the degree of $K$ is small compared with $d$. The upper bound is the general one. In Section~\ref{ss:counting} this difficulty does not arise: the cycles are removed one at a time from the whole graph, and a decomposition is obtained from at most $2^{d/2}\lfloor d/2\rfloor!$ extractions.
+
+\subsection{Code from other projects}\label{ss:leancode}
+The formal proof does not assume any result of \cite{V}: what it needs from that paper is proved in the same environment. It uses the library \lean{ArcMarginals}, that is, the formalization of the main theorem described in \cite[Section~17]{V}. Some intermediate results of \cite{V}, for instance a form of \ref{V4}, had to be stated and proved again in a slightly more general form. \leanweak
+
+The library \lean{ArcMarginals} contains a proof of the lower bound for the permanent of a doubly stochastic matrix (van der Waerden's conjecture), in the folder \lean{ArcMarginals/VdW}. This part is adapted, with modifications, from the project \lean{formalization-beyond-bethe} of Nima Anari~\cite{Ana26}, which is distributed under the Apache License~2.0. The present formal proof depends on it, through the main theorem of \cite{V} and, for large degree, also directly in the count.
+The proof of Br\`egman's inequality is copied from the folder \lean{circular-schedules} of the same repository. Four other files adapt proofs from \lean{ArcMarginals}. The origin of all this code is recorded in the file \lean{NOTICE} of the project.
+
+\subsection{Checks and limits}
+The project declares no axiom, and its proofs use neither \texttt{sorry} nor \texttt{native\_decide}; only in \leanfinalfile, which contains statements without proofs, \texttt{sorry} stands in the place of each proof. The results named above depend only on the three standard axioms of Lean, \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. \leanchecks
+
+Three separate AI agents, which had written neither the formal proof nor this paper, have audited the formal statements. The first two examined the existence and the count, at a time when the count for the generalized Johnson graphs was proved only for polynomial degree. The third examined the count for all degrees, the restrictive form of the criterion for large degree, and the statements in \leanfinalfile. They compared the formal statements with those of this paper, and proved some consequences as a test: the parts of a decomposition are given by Hamiltonian cycles in the sense of Mathlib; there are arbitrarily large graphs that satisfy the hypotheses of the criterion, and the same holds for its restrictive form; and the Petersen graph $O_2$ has no exact Hamilton decomposition, so that a condition such as $k\ge k_0$ cannot be omitted. The third agent also verified, with a separate program, that the graph described by tables in \leanfinalfile{} has the properties in Lemma~\ref{lem:commutator}. The definition of the number of decompositions is tested on the complete graphs with $4$ and $5$ vertices, which have $3$ and $6$ exact decompositions. The audits concern the statements and the axioms; the proofs, which are checked by Lean, were not read line by line. The agents used the same AI model as those that wrote the formal proof. No human expert has checked the formalization. A reader who wants to rely on it has to check that the formal statements express those of this paper, and has to trust the kernel of Lean. It does not certify the present text.

@@ -1,0 +1,105 @@
+\section{A transposition that leaves two other colours unchanged}\label{sec:commutator}
+
+This section is finite combinatorics. For integers $0<j<u$ let $H(u,j)$ denote the graph whose vertices are the subsets of a $u$-element set with $j$ or $j+1$ elements, joined by inclusion. We call the vertices with $j$ elements \emph{left} and the
+others \emph{right}. So $M_k=H(2k+1,k)$.
+
+\subsection{The commutator}
+
+\begin{lemma}[Commutator with three colours]\label{lem:commutator}
+There is a connected bipartite graph $\Pat$ with $8340$ vertices, called \emph{places}, which are arranged in $314$ stages such that all edges join consecutive stages. It has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Pat$ is a subgraph of $H(1701,850)$. The odd stages consist of left vertices and the even stages of right vertices.
+\item There are $2^9$ \emph{settings}. In each setting all edges of $\Pat$ are partitioned among three colours, one \emph{principal} and two \emph{auxiliary} colours, and the edges of each colour form ten disjoint paths from the first to the last
+stage. The first and the last stage have ten places each. Every stage has either ten places, each of which is used by all three colours \emph{(common stages)}, or thirty places, ten for each colour \emph{(separate stages)}. The set of
+the places used by a colour does not depend on the setting.
+\item For each colour, let the ten paths of a reference setting be numbered from $0$ to $9$. In the setting $(t_1,\dots,t_9)\in\{0,1\}^9$ the principal path which starts at the beginning of the reference path $w$ ends at the end of the reference path $w'$, where $w'$ is the
+image of $w$ under the product, in the order $s=1,\dots,9$, of the transpositions $(0\,s)$ with $t_s=1$. The auxiliary paths have the same ends in all settings.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\step{Two factorisations of $H(5,2)$} Number the $2$-element subsets of a $5$-element set in lexicographic order from $0$ to $9$: $12,13,14,15,23,24,25,34,35,45$. The number $i$ also denotes the right vertex of $H(5,2)$ that is the
+\emph{complement} of the $i$-th pair. So $i$ on the left and $j$ on the right are adjacent if the $i$-th and the $j$-th pair are disjoint. For $c=0,1,2$ define permutations $F_c,G_c$ of $\{0,\dots,9\}$ by the lists of the images of $0,1,\dots,9$:
+\[
+\begin{array}{c|c|c|c}
+ c & F_c & G_c & F_c^{-1}G_c\\ \hline
+ 0&7564981320&7564982301&(6\,8\,9)\\
+ 1&8945237601&8945317620&(4\,5\,9\,8)\\
+ 2&9687312054&9687231054&(4\,6\,5)
+\end{array}
+\]
+In each of the ten columns the three digits of $F$ are the three neighbours of the corresponding vertex, and the same three digits appear for $G$. So $F_0,F_1,F_2$ and $G_0,G_1,G_2$ are two partitions of the edges of $H(5,2)$ into three perfect matchings. The principal colour is $c=1$.
+
+\step{Chaining 27 copies} Take $27$ disjoint copies of $H(5,2)$, each on two common stages. For each colour $c$ and each copy $i$ we choose a bijection $\lambda_{c,i}$ from the set $\{0,\dots,9\}$ of \emph{wires} to the left vertices of the copy. In the reference setting all copies use the matchings $F_c$, so the
+wire $w$ of colour $c$ leaves the copy $i$ at the right vertex $F_c\lambda_{c,i}(w)$. We join this vertex to the left vertex $\lambda_{c,i+1}(w)$ of the next copy by a path of length $11$ of colour $c$; the interiors of the $30$ paths between two consecutive copies are disjoint. Thus in the reference setting each colour has ten paths from the first to the last stage, and the wire is constant along each of them. If the copy $i$ is switched to the matchings
+$G_c$, then the path that enters it on the wire $w$ leaves it on the wire $w'$ with $F_c\lambda_{c,i}(w')=G_c\lambda_{c,i}(w)$; that is, the copy permutes the wires of colour $c$ by
+\[
+ \lambda_{c,i}^{-1}\,F_c^{-1}G_c\,\lambda_{c,i}.
+\]
+By the choice of $\lambda_{c,i}$ we can make this any permutation with the cycle type of $F_c^{-1}G_c$, independently for the three colours and for all copies.
+
+We group the copies into nine consecutive triples; the three copies of the $s$-th triple are switched together, by the command $t_s$. For an auxiliary colour we let all three copies of a triple act by the same $3$-cycle. Then the whole triple acts by its cube, the identity. For the principal colour we choose
+$a\ne b$ outside $\{0,s\}$ and let the three copies act by $(0\,s\,a\,b)$, $(0\,s\,a\,b)$, $(0\,a\,s\,b)$, in this order. Under the product
+\[
+ 0\mapsto s\mapsto a\mapsto s,\qquad s\mapsto a\mapsto b\mapsto0,\qquad a\mapsto b\mapsto0\mapsto a,\qquad b\mapsto0\mapsto s\mapsto b,
+\]
+so the triple acts by $(0\,s)$. This proves (iii). There are $2\cdot27+10\cdot26=314$ stages and $27\cdot20+26\cdot30\cdot10=8340$ places. Common stages are the $54$ stages of the copies. Property (ii) is clear.
+
+\step{Realisation in $H(1701,850)$} In the ground set choose disjoint sets: a \emph{core} $U$ of size $847$, five \emph{positions}, $27$ \emph{markers} $u_1,\dots,u_{27}$, and $780$ \emph{symbols}, one for each of the $26\cdot30$ connecting paths. This is possible as
+$847+5+27+780\le1701$. The left vertices of the copy $i$ are the sets $U\cup\{u_i\}\cup\{\text{two positions}\}$, and its right vertices the sets $U\cup\{u_i\}\cup\{\text{three positions}\}$; they have $850$ and $851$ elements. Fix two elements $f_1,f_2$ of $U$.
+
+Consider a connecting path from a right vertex $X$ of the copy $i$ to a left vertex $Y$ of the copy $i+1$, let $z$ be its symbol, and choose $v\in U\setminus\{f_1,f_2\}$, different for the $780$ paths. Let $e=\abs{Y\setminus X}$. As
+$Y\setminus X$ contains $u_{i+1}$ and at most two positions, $e\in\{1,2,3\}$. Write $Y\setminus X=\{y_1,\dots,y_e\}$ and $X\setminus Y=\{x_1,\dots,x_{e+1}\}$. The path starts at $X$, removes $v$, adds $z$, then makes the following seven steps, where $-$ is a removal and $+$ an addition,
+\begin{align*}
+ e=1:&\quad -f_1,\ +y_1,\ -f_2,\ +f_1,\ -x_1,\ +f_2,\ -x_2,\\
+ e=2:&\quad -f_1,\ +y_1,\ -x_1,\ +y_2,\ -x_2,\ +f_1,\ -x_3,\\
+ e=3:&\quad -x_1,\ +y_1,\ -x_2,\ +y_2,\ -x_3,\ +y_3,\ -x_4,
+\end{align*}
+and finally adds $v$ and removes $z$. It has $11$ steps, alternately down and up, and ends at $Y$. In each of the three lists the eight sets before, between and after the seven steps are different. Hence the ten interior vertices of the path are different. The first one is $X\setminus\{v\}$, the only place of
+$\Pat$ that does not contain the core and has no symbol, except for the similar vertices of the other paths, which lack a different element of the core. The other nine contain the symbol $z$, which belongs to this path alone. The copies of $H(5,2)$ are disjoint because of their markers. So all $8340$ places are different vertices of $H(1701,850)$.
+
+Finally $\Pat$ is connected, as $H(5,2)$ is connected and consecutive copies are joined.
+\end{proof}
+
+The finite statements in this proof (the table, the nine products, and the injectivity) can easily be checked by a computer, and we have done this with two independent programs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=0.42cm]
+\foreach \k/\x in {1/0,2/4,3/8}{
+  \draw[rounded corners=2pt,fill=gray!12] (\x,-0.6) rectangle (\x+1.6,8.6);
+}
+\node[font=\footnotesize] at (0.8,4) {$(0\,s\,a\,b)$};
+\node[font=\footnotesize] at (4.8,4) {$(0\,s\,a\,b)$};
+\node[font=\footnotesize] at (8.8,4) {$(0\,a\,s\,b)$};
+\node[font=\footnotesize] at (0.8,1.5) {$\sigma$};\node[font=\footnotesize] at (4.8,1.5) {$\sigma$};\node[font=\footnotesize] at (8.8,1.5) {$\sigma$};
+\node[font=\footnotesize] at (0.8,0) {$\sigma'$};\node[font=\footnotesize] at (4.8,0) {$\sigma'$};\node[font=\footnotesize] at (8.8,0) {$\sigma'$};
+\foreach \y/\lab in {7.5/0,6.3/s,5.1/a,3.0/b}{
+ \draw[thick] (-1.4,\y)--(0,\y); \draw[thick] (1.6,\y)--(4,\y); \draw[thick] (5.6,\y)--(8,\y); \draw[ar,thick] (9.6,\y)--(11,\y);
+ \node[font=\footnotesize,left] at (-1.4,\y) {$\lab$};}
+\foreach \y/\lab in {7.5/s,6.3/0,5.1/a,3.0/b} \node[font=\footnotesize,right] at (11,\y) {from $\lab$};
+\foreach \y in {1.7,1.3}{\draw[dashed] (-1.4,\y)--(0,\y);\draw[dashed] (1.6,\y)--(4,\y);\draw[dashed] (5.6,\y)--(8,\y);\draw[dashed,ar] (9.6,\y)--(11,\y);}
+\foreach \y in {0.2,-0.2}{\draw[dotted,thick] (-1.4,\y)--(0,\y);\draw[dotted,thick] (1.6,\y)--(4,\y);\draw[dotted,thick] (5.6,\y)--(8,\y);\draw[dotted,thick,ar] (9.6,\y)--(11,\y);}
+\node[font=\footnotesize,right] at (11,1.5) {$\sigma^3=1$};\node[font=\footnotesize,right] at (11,0) {$\sigma'^3=1$};
+\end{tikzpicture}
+\caption{One command of the commutator. Each box is a copy of $H(5,2)$, switched from the matchings $F_c$ to $G_c$. The principal colour (solid; four of the ten wires are shown) undergoes the transposition $(0\,s)$, the two auxiliary colours (dashed,
+dotted) the cube of a $3$-cycle.}\label{fig:commutator}
+\end{figure}
+
+\subsection{Joining cycles by transpositions}
+Let $\fo$ be a permutation of a finite set, all of whose cycles meet a subset $E$. The \emph{first return map} of $\fo$ to $E$ sends $x\in E$ to the first of the elements $\fo(x),\fo^2(x),\dots$ that lies in $E$. It has the same number of cycles as $\fo$.
+
+\begin{lemma}[Fusion]\label{lem:fusion}
+Let $P$ be a permutation of a finite set $E$, and let $\tau_1,\dots,\tau_m$ be transpositions of $E$. Consider the graph on $E$ in which $x$ is joined to $P(x)$ for all $x$ and the two points moved by $\tau_i$ are joined for all $i$. If this graph is connected, then there
+are $t_1,\dots,t_m\in\{0,1\}$ such that the permutation $P\circ\tau_m^{t_m}\circ\dots\circ\tau_1^{t_1}$ has a single cycle.
+\end{lemma}
+\begin{proof}
+We choose $t_m,t_{m-1},\dots,t_1$ in this order. If $R$ is the permutation $P\circ\tau_m^{t_m}\circ\dots\circ\tau_{i+1}^{t_{i+1}}$ and $\tau_i=(x\,y)$, we put $t_i=1$ if and only if $x,y$ lie in different cycles of $R$. In this case the two cycles become one cycle of $R\circ\tau_i$, and all
+other cycles remain. So the partition of $E$ into cycles only becomes coarser. At the end the two points of every $\tau_i$ are in the same cycle, and so are $x$ and $P(x)$, for all $x$. As the graph is connected, there is only one cycle.
+\end{proof}
+
+Note that the edges between $x$ and $P(x)$ count: the transpositions alone need not connect $E$. In the proof of Proposition~\ref{prop:termination} they connect only the paths with the same last letter, and the cycles of $P$ do the rest.
+
+We shall apply this as follows. A factor of a graph with cyclically arranged stages is a union of cycles which go around the circle, and pass through a window of stages which contains copies of $\Pat$. Let $E$ be the set of the vertices at the entrance of the window, and $P$ the first return map in the reference
+setting. For each command in the window, let $\tau_i$ be the transposition of the two reference paths concerned, identified with their entrances. The commands are ordered as they follow each other in the window, and commands in disjoint copies at the same stages commute. Then the first return map for a general setting is $P\circ\tau_m^{t_m}\circ\dots\circ\tau_1^{t_1}$. For the auxiliary colours the first return
+map does not depend on the setting.

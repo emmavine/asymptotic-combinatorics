@@ -1,0 +1,165 @@
+\section{First phase: absorbing an arbitrary graph}\label{sec:absorption}
+
+An \emph{oriented graph} has at most one arc between any two vertices. A colouring of arcs is \emph{proper} if any two arcs with a common vertex have different colours, whatever their directions are. So the arcs of one colour form a matching in the underlying graph; in particular a vertex cannot have an incoming and an outgoing arc
+of the same colour.
+
+\subsection{A colouring with local dependencies}
+\begin{lemma}[Random proper colouring]\label{lem:colouring}
+Let $F$ be an oriented graph with all in- and out-degrees equal to $a_*$, let $p$ be an integer with $n^{1/2}\le p\le n^2$, and let $\alpha=a_*/p\asymp n^{-\beta}$, where $\beta>0$ is fixed. Let $A,C>0$ and $0<\epsilon<\frac1{10}$ be fixed. There is a random partial proper colouring of the arcs of $F$ with colours $1,\dots,p$, which is a function of independent variables, one for each arc, with polynomial
+dependencies, such that the following holds for large $n$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each arc remains uncoloured with probability at most $n^{-A}$. The law is invariant under permutations of the colours. For each vertex $x$ and colour $c$, the probability that $x$ has an outgoing arc of colour $c$ is $\alpha+O(n^{-A})$, and the same is true for incoming arcs.
+\item For each set of at most $n^C$ arcs, the probability that at least $\lceil n^\epsilon\rceil$ of them remain uncoloured is at most $\exp(-n^\epsilon)$.
+\item Fix a colour $c$. The \emph{state} of a vertex is ``out'', ``in'' or ``free'', if it has an outgoing arc, an incoming arc, or no arc of colour $c$. It may be complemented by a label, that is, by an additional variable that belongs to this vertex; the labels are independent of each other and of the colouring. For two different vertices $x,y$ and any two events, one of which depends only on
+the state and the label of $x$, and the other one on those of $y$, the covariance is $O(1/p)$.
+\item Fix a colour $c$, let $\mathcal X$ be a set of polynomially many vertices, and for each $x\in\mathcal X$ let $\xi_x$ be the indicator of an event that depends on the state and the label of $x$. For each $\lambda>0$ there is $\rho_1>0$ such that these indicators satisfy the hypotheses of Lemma~\ref{lem:moments}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $R$ be a large integer, to be fixed later as a function of $A,C,\beta,\epsilon$. To each arc $e$ we assign a vector $X_e=(X_e(1),\dots,X_e(R))$ of independent uniformly distributed colours, the \emph{proposals} of $e$; the vectors are independent. There are $R$ rounds. In the round $i$ each arc $e$ that is still uncoloured proposes the colour $X_e(i)$. The
+proposal is accepted if no adjacent arc has this colour already, and if no adjacent arc that is still uncoloured proposes the same colour in this round. Two arcs are \emph{adjacent} if they have a common vertex. Each arc is adjacent to at most $4a_*$ others. The resulting colouring is proper.
+
+(i) Conditionally on the previous rounds, the proposal of $e$ is rejected with probability at most $4a_*/p=4\alpha$. So the arc remains uncoloured with probability at most $(4\alpha)^R\le n^{-2A}$, if $R$ is large. The symmetry is clear. The events that the different outgoing arcs of $x$ have the colour $c$ are disjoint, and each has the probability $(1-O(n^{-2A}))/p$.
+
+(ii) Fix a set $\mathcal T$ of $t=\lceil n^\epsilon\rceil$ arcs, and suppose that they all remain uncoloured. Then each of the $Rt$ proposals $(e,i)$, $e\in\mathcal T$, was rejected, so it has a \emph{witness}: a proposal $(e',i')$ of an adjacent arc $e'$ with $i'\le i$ and $X_{e'}(i')=X_e(i)$. We choose one witness for each proposal. If $e'\notin\mathcal T$, there are at most $4Ra_*$ possibilities, and otherwise at most $Rt$. Consider the graph
+whose nodes are these proposals, and in which every proposal of $\mathcal T$ points to its witness. If a connected component contains a proposal outside $\mathcal T$, it is a tree, and it prescribes as many independent equalities between uniform colours as it has nodes in $\mathcal T$. Any other component has $u\ge2$ nodes, all in $\mathcal T$, and prescribes at least $u-1\ge u/2$ independent equalities. So if $u_0$ proposals have witnesses outside $\mathcal T$,
+the probability of the prescribed equalities is at most $p^{-u_0-(Rt-u_0)/2}$. We sum over the choices, and see that the arcs of $\mathcal T$ all remain uncoloured with probability at most
+\[
+ \Bigl(4R\alpha+\frac{Rt}{\sqrt p}\Bigr)^{Rt}\le n^{-c_1Rt},\qquad c_1=\min\bigl(\tfrac\beta2,\tfrac1{10}\bigr),
+\]
+for large $n$; here we used $\sqrt p\ge n^{1/4}$ and $\epsilon<\frac1{10}$. There are at most $n^{Ct}$ sets $\mathcal T$. If $c_1R\ge C+1$, the sum is at most $n^{-t}$.
+
+\step{How changes propagate} Let us replace the vector $X_e$ of one arc $e$ by another one, $X'_e$. Consider the \emph{conflict graph} on the arcs of $F$, in which two adjacent arcs are joined if their sets of proposals have a common element, where for $e$ we take the proposals in $X_e$ and in $X'_e$ together. We claim: if the state of $x$ with respect to the colour $c$ changes, then there is a path in the conflict graph of length at most $R$ from $e$ to an arc $f$ which contains $x$
+and has $c$ among its proposals. Indeed, let $\mathcal D_i$ be the set of the arcs whose status after the round $i$ (uncoloured, or coloured with a certain colour) is changed. Let $f\in\mathcal D_i\setminus\mathcal D_{i-1}$, $f\ne e$. In the round $i$ the arc $f$ makes the same proposal in both cases, but it is accepted only in one of them. So there is an adjacent arc $f'$ with this colour among its proposals which has a different status after the round $i-1$, or which is
+$e$. Hence $f$ is joined in the conflict graph to an element of $\mathcal D_{i-1}\cup\{e\}$, and by induction the distance from $e$ to any element of $\mathcal D_i$ is at most $i$. If the state of $x$ changes, some arc $f\ni x$ has the colour $c$ in only one of the two cases, so $f\in\mathcal D_R\cup\{e\}$. In particular the dependencies are polynomial.
+
+(iii) As the labels are independent of everything else, we can replace the two events by functions $u(\text{state of }x)$ and $u'(\text{state of }y)$ with values in $[0,1]$. Denote these random variables by $H(X)$ and $H'(X)$, where $X=(X_e)$. Let $X'$ be an independent copy of $X$, let $e_1,e_2,\dots$ be the arcs, and let $Z_i$ be the family with the vectors $X'_{e}$ for $e=e_1,\dots,e_i$ and $X_{e}$ for the other arcs. Then
+\[
+ \Cov(H,H')=\E\,H(X)\bigl(H'(X)-H'(X')\bigr)=\sum_i\E\,H(X)\bigl(H'(Z_{i-1})-H'(Z_i)\bigr).
+\]
+Exchanging $X_{e_i}$ and $X'_{e_i}$ does not change the joint law, exchanges $Z_{i-1}$ and $Z_i$, and replaces $X$ by the family $X^{(i)}$ with $X'_{e_i}$ instead of $X_{e_i}$. So the $i$-th term is equal to
+\[
+ \tfrac12\,\E\bigl(H(X)-H(X^{(i)})\bigr)\bigl(H'(Z_{i-1})-H'(Z_i)\bigr).
+\]
+Consider now the conflict graph in which every arc has all its $2R$ proposals in $X$ and $X'$. If the product is not $0$, then by the claim above there are paths of length at most $R$ in this graph, from $e_i$ to an arc containing $x$ with $c$ among its proposals, and from $e_i$ to an arc containing $y$. So $e_i$ belongs to a set of $u\le2R+1$ arcs that is connected in the conflict graph, contains an arc at $x$ with the proposal $c$, and contains an arc at $y$.
+
+We count the sets of $u$ arcs that are connected in $F$ and touch $x$ and $y$. We build such a set starting from $x$, adding one adjacent arc after the other. There are $O_R(a_*)$ choices for each arc; but the arc by which the vertex $y$ is reached for the first time joins $y$ to a given vertex, so for this arc there are only $O_R(1)$ choices, because $F$ is an oriented graph. So the number of sets is $O_R(a_*^{u-1})$. For a given set, consider a spanning tree of its conflict graph, with a root at $x$ that has the proposal $c$. The root proposes $c$ with
+probability at most $2R/p$, and given the proposals of the parent, a child has a common proposal with it with probability at most $4R^2/p$. So the probability that the set has the required property is $O_R(p^{-u})$. Summation over $u$, over the sets, and over the $u$ choices of $e_i$ in the set gives $O_R(\sum_ua_*^{u-1}p^{-u})=O_R(1/p)$.
+
+(iv) Let $\mu>0$ be small, $M_1=\lceil n^\mu\rceil$, and let $\Good$ be the event that for each vertex at distance at most $2R+5$ from $\mathcal X$ in $F$, and for each colour, at most $M_1$ proposals of this colour are made by arcs at this vertex. The expected number of these proposals is $2R\alpha=o(1)$. So $\Prob(\Good^c)\le\exp(-n^{\mu/2})$, by the bound for the binomial distribution and a union over polynomially many vertices and colours. Assume $\Good$. If one vector is replaced, these numbers are at
+most $M_1+R$, so every arc near $\mathcal X$ has $O_R(M_1)$ neighbours in the conflict graph. By the claim, at most $(C_RM_1)^{R+1}$ of the states change. A label influences only one vertex. This is condition (i) of Lemma~\ref{lem:moments}.
+
+For condition (ii) fix $x\in\mathcal X$ and $X\in\Good$. Let $\mathcal A_x$ be the set of the arcs that can be reached by paths of length at most $R$ in the conflict graph of $X$ from the arcs at $x$ with the proposal $c$. Then $\abs{\mathcal A_x}\le(C_RM_1)^{R+1}$. If the vector of an arc $e\notin\mathcal A_x$ is replaced by a new one $X'_e$, and the state of $x$ changes, then either $e$ contains $x$ and $X'_e$ contains $c$, or there is a path as in the claim whose first arc $e$ is joined
+to the second arc $f_1\in\mathcal A_x$ only by a proposal in $X'_e$. The sum of the probabilities of the first case is at most $2a_*R/p\le1$. For given $f_1$ the probability that $X'_e$ has a common proposal with $f_1$ is at most $R^2/p$, and there are at most $4a_*$ arcs $e$ adjacent to $f_1$; so the sum for the second case is at most $\abs{\mathcal A_x}\cdot4a_*R^2/p\le\abs{\mathcal A_x}$ for large $n$. The arcs $e\in\mathcal A_x$ contribute at most $\abs{\mathcal A_x}$, and the label of $x$ at most $1$. Altogether we get at most $n^\lambda$ if $\mu$ is
+small enough in terms of $R$ and $\lambda$.
+\end{proof}
+
+\subsection{The absorption theorem}
+We consider $J$ disjoint sets $V_1,\dots,V_J$ of vertices, the \emph{levels}, in cyclic order. All of them have $m$ vertices, except possibly for some \emph{short levels}: if $J$ is odd, one level may have only $m-t$ vertices, and if $J$ is even, two consecutive levels may have only $m-t$ vertices. We denote by $X$ the level before and by $Z$ the level after the short level or levels. (We use this notation also if $t=0$.) The numbering is such that the short levels, $X$ and $Z$ are among
+$V_1,\dots,V_J$ in this order, that is, the step from $V_J$ to $V_1$ does not belong to this segment. We write $m_i=\abs{V_i}$, and indices are taken modulo $J$. If a level $V_i$ is short, we add $t$ \emph{virtual places} to it and call the result $V_i^+$; otherwise $V_i^+=V_i$.
+
+\begin{theorem}[Absorption]\label{thm:absorption}
+Let $0<a_2\le\frac14$, $0<\beta<10^{-4}a_2$ and $0<\kappa<\frac1{10}\beta$, and let the exponents $B,D>0$ and $C>0$ be fixed. Let $7\le J\le Cn^\kappa$, $0\le t\le Cn^\kappa$, and let $m$ be larger than every power of $n$. Let $a_*$, $b$ and $p$ be integers with $b\ge a_*/2$, $n^{1/2}\le p\le n^2$ and $\alpha=a_*/p\asymp n^{-\beta}$. Suppose that the following objects are given.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item An oriented graph $F$ on the union of the levels with all in- and out-degrees equal to $a_*$. For each $i$ at least $bm/2$ of its arcs lead from $V_{i+1}$ to $V_i$; they are called \emph{backward arcs}. If $J$ is even, all arcs of $F$ join levels whose indices have different parity, and the levels with even and with odd index have the same total number of vertices.
+\item A set of $(p-a_*)t$ arcs from $X$ to $Z$, the \emph{skips}. Their end points are all different.
+\item For each colour $c\in\{1,\dots,p\}$ and each $i$ a sector $Y^{c,i}$ with rows $V_i^+$ and columns $V_{i+1}^+$, a \emph{private sector}. These sectors are uniform with exponents $(a_2,B,D)$.
+\end{enumerate}
+Suppose that no physical edge occurs twice among the arcs of $F$, the skips and the entries of the private sectors between two real places. Then for large $n$ there are $p$ oriented Hamilton cycles, without common physical edges, on the vertex set $V_1\cup\dots\cup V_J$ with the following properties. Together they contain all arcs of $F$ and all skips. All other arcs of the cycle with number $c$ are entries of the sectors $Y^{c,i}$ between real places. Each of the first
+$p-a_*$ cycles contains $t$ skips.
+\end{theorem}
+
+There is no assumption on how the arcs of $F$ are distributed, apart from (a). In the application $F=Q\cup D^-$, where $Q$ is arbitrary. The proof takes up the rest of this section.
+
+\subsection{Balance}
+We give a colour to each arc of $F$ and to each skip, such that the colouring is proper. The arcs of colour $c$ are the \emph{forced arcs} of the cycle $c$. Let $\A_{c,i}$ and $\B_{c,i}$ be the sets of the vertices of $V_i$ with an outgoing and with an incoming forced arc of colour $c$, and $a_{c,i}$, $b_{c,i}$ their cardinalities. The two sets are disjoint. In the cycle $c$ the other vertices of $V_i$ must be followed by a vertex of $V_{i+1}$. This is possible only if $m_i-a_{c,i}=m_{i+1}-b_{c,i+1}$, that is,
+\begin{equation}\label{eq:balance}
+ a_{c,i}-b_{c,i+1}=\Delta_i,\qquad\text{where }\Delta_i=m_i-m_{i+1}.
+\end{equation}
+The sum of \eqref{eq:balance} over all colours is automatically true: $F$ contributes $a_*\Delta_i$ to the left side, and the skips contribute $(p-a_*)\Delta_i$, because $\Delta_i=t$ for $V_i=X$, $\Delta_i=-t$ for $V_{i+1}=Z$, and $\Delta_i=0$ otherwise.
+
+\subsection{Boxes}\label{ss:boxes}
+Fix a colour $c$, which we omit in the notation, and suppose that \eqref{eq:balance} holds. We want to construct disjoint paths that start in $V_1$ and end in $V_J$, go up one level at each step except that each contains at most one forced arc, and cover all vertices. For this purpose we divide each level $V_i$ into \emph{boxes}:
+\begin{itemize}
+\item the box $\A_j$ for $i\le j\le J$. For $j=i$ it is the set $\A_{i}$ defined above. For $j>i$ it is reserved for the paths which will reach $\A_j$ in the level $V_j$, and then use a forced arc;
+\item the box $\B_j$ for $1\le j\le i$. For $j=i$ it is the set $\B_i$. For $j<i$ it is reserved for the paths which have used a forced arc ending in $\B_j\subset V_j$;
+\item the \emph{neutral} box, for the paths without a forced arc.
+\end{itemize}
+So there are $J+2$ boxes in each level. The boxes $\A_j$ and $\B_j$ must have $a_j$ and $b_j$ elements in all the levels where they occur, and the neutral box has $m_i-\sum_{j\ge i}a_j-\sum_{j\le i}b_j$ elements. By \eqref{eq:balance} this number does not depend on $i$. For $1\le i<J$ the vertices in $V_i\setminus\A_i$ are the boxes $\A_j$ ($j>i$), $\B_j$ ($j\le i$) and the neutral box of $V_i$; the vertices in $V_{i+1}\setminus\B_{i+1}$ are the boxes with the same
+names in $V_{i+1}$. We shall choose perfect matchings between boxes of the same name. Then each vertex of $V_1\setminus\B_1$ is the beginning of a path: a neutral path goes straight up to $V_J$, and a path in a box $\A_i$ goes up to $V_i$, uses a forced arc to some $\B_j\subset V_j$, where $j$ may be smaller or larger than $i$, and then goes up to $V_J$. The paths are disjoint, since the boxes are disjoint; they cover all vertices, and end in $V_J\setminus\A_J$. See Figure~\ref{fig:boxes}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=0.5cm]
+\foreach \i in {1,...,7}{\draw[rounded corners=3pt,gray] (\i-0.2,-0.6) rectangle (\i+0.2,5.6); \node[font=\footnotesize] at (\i,-1.2) {$V_{\i}$};}
+\foreach \i in {1,...,7} \node[pt] (n\i) at (\i,0) {};
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7} \draw[ar,gray] (n\i)--(n\j);
+\foreach \i in {1,...,5} \node[pt] (a\i) at (\i,5) {};
+\foreach \i/\j in {1/2,2/3,3/4,4/5} \draw[ar] (a\i)--(a\j);
+\foreach \i in {2,...,7} \node[pt] (b\i) at (\i,2.6) {};
+\foreach \i/\j in {2/3,3/4,4/5,5/6,6/7} \draw[ar] (b\i)--(b\j);
+\draw[ar,very thick,red!70!black] (a5)--(b2);
+\node[font=\footnotesize,left] at (0.8,5) {$\A_5$};\node[font=\footnotesize,left] at (0.8,0) {neutral};
+\node[font=\footnotesize,right] at (7.2,2.6) {$\B_2$};
+\end{tikzpicture}
+\caption{Two paths of one colour, for $J=7$. The forced arc (bold) is arbitrary; here it leads from $\A_5\subset V_5$ to $\B_2\subset V_2$. All other arcs belong to private sectors of this colour.}\label{fig:boxes}
+\end{figure}
+
+\subsection{The random draw}\label{ss:absorbdraw}
+Let $\Lambda$ be the graph whose vertices are all real and virtual places and whose edges are the entries of all private sectors, the arcs of $F$ and the skips. Its degrees are polynomial. We fix the constants in the following order.
+\begin{enumerate}[label=(\arabic*)]
+\item Let $j_0$ be the radius of Theorem~\ref{thm:restriction} for sectors with exponents $(a_2,B,D)$, with $B_2=B$ and $D_2=D$.
+\item Let $C_2$ be such that $p$, $J$, and the numbers of vertices and edges that meet a ball of radius $10j_0+20$ in $\Lambda$, are at most $n^{C_2}$.
+\item Let $A=100(C_2+B+D+10)$ and $\epsilon=a_2/40$.
+\item Colour the arcs of $F$ with Lemma~\ref{lem:colouring}, for the precision $2A$, the exponent $C_2$ and this $\epsilon$. This determines the number $R$ of rounds.
+\end{enumerate}
+At first we ignore the skips. For each vertex $x\in V_i$ and each colour $c$ we also draw an independent label, which is used if $x$ has no arc of colour $c$: with probability $\alpha/(1-2\alpha)$ each, it is one of the boxes $\A_j$ ($j>i$) and $\B_j$ ($j<i$), and with the remaining probability it is the neutral box. This is possible, because $J\alpha=o(1)$. If $x$ has an outgoing or an incoming arc of colour $c$, it belongs to $\A_i$ or $\B_i$, respectively. Hence for each colour the
+vertex $x$ belongs to each of the $J+1$ boxes that are not neutral with probability $\alpha+O(n^{-2A})$, and to the neutral box with probability $1-(J+1)\alpha+O(n^{-A})$. Virtual places draw their boxes independently, with the nominal probabilities $\alpha$ and $1-(J+1)\alpha$.
+
+\step{Restrictions} For each colour $c$ and each $i<J$ we consider the restrictions of the sector $Y^{c,i}$ to the boxes with the same name in $V_i^+$ and $V_{i+1}^+$; there are $J+1$ such names. Moreover we consider the restriction of $Y^{c,J}$ to the rows without an outgoing arc and the columns without an incoming arc of colour $c$. In each case the active rows and columns have the same nominal density $p_0$, which is $\alpha$, $1-(J+1)\alpha$ or $1-\alpha$. As $\beta<10^{-4}a_2$, it is at least
+$n^{-a_2/1000}$. We verify the hypotheses of Theorem~\ref{thm:restriction} with $a_1=a_2$, $B_2=B$, $D_2=D$, $p_*=p_0$. \ref{M1} holds with $F_0=0$. In \ref{M2} the two places are different vertices, since the rows and the columns belong to different levels; so by Lemma~\ref{lem:colouring}(iii) the covariance is $O(1/p)=O(n^{-1/2})$, which is less than $\frac12n^{-a_2/2}$. For \ref{M3} we use Lemma~\ref{lem:moments} with $c_y=P_{xy}$ and $\lambda=a_2/20$, which is possible by Lemma~\ref{lem:colouring}(iv). Since $\sum_yP_{xy}^2\le n^{-a_2}$, the $\nu$-th moment of $(P\xi)_x-\Ein(P\xi)_x$ is at most
+$(C\nu n^{a_2/20-a_2/2})^\nu$. We take $\nu\asymp n^{\rho_2}$ with a small $\rho_2>0$. By Markov's inequality the probability that the deviation is larger than $\frac12n^{-a_2/4}$ is at most $\exp(-n^{\rho_2})$.
+
+\step{Tests} We impose the tests of Theorem~\ref{thm:restriction} for all these restrictions, and also the test that each ball of radius $2j_0+4$ in $\Lambda$ meets fewer than $\lceil n^\epsilon\rceil$ uncoloured arcs of $F$. By Lemma~\ref{lem:colouring}(ii) its failure probability is at most $\exp(-n^\epsilon)$. All dependencies are polynomial.
+
+\step{Global properties} By \eqref{eq:counts}, applied with a sufficiently large exponent, the final outcome has, except with negligible probability, the following properties.
+\begin{enumerate}[label=(P\arabic*)]
+\item\label{P1} The number of vertices in each box of each real level, for each colour, differs from $mp_0$ by at most $mn^{-A}$, where $p_0$ is the nominal probability of the box. At most $mn^{-A}$ arcs of $F$ are uncoloured.
+\item\label{P2} For each $i$ and for all colours $c\ne c'$ there are at least $mb/(4p)$ backward arcs from $V_{i+1}$ to $V_i$ which have the colour $c$, and both ends of which have no arc of colour $c'$.
+\end{enumerate}
+For \ref{P2}, a given arc has the colour $c$ with probability $(1-O(n^{-2A}))/p$. Given this, the other $p-1$ colours are exchangeable, and at most $4a_*$ of them occur at its ends. So the expected number is at least $(1-o(1))bm/(2p)$. The differences $t$ between the sizes of the levels are negligible here.
+
+We fix an outcome that satisfies all tests, all conclusions of Theorem~\ref{thm:restriction}, and \ref{P1}, \ref{P2}. From now on we change the colours and labels deterministically at few places.
+
+\subsection{Completing and balancing the colouring}
+\step{Uncoloured arcs} Colour the uncoloured arcs one after another, avoiding at most $4a_*<p$ colours at the ends of each arc.
+
+\step{Skips} Give the colour $c$ to $t$ skips, for $c=1,\dots,p-a_*$. Suppose $t>0$. Take away the colours of all arcs of $F$ that have a common vertex with a skip of the same colour. For each colour there are at most $2t$ such arcs. Now colour them again, one after another. For each arc we avoid the at most $4a_*$ colours of the adjacent arcs, the at most two colours of skips at its ends, and all colours which have already been given to $10t$ arcs in this step; there are at most $2tp/(10t)=p/5$ of the
+latter. So this is possible. For each colour only $O(t)$ vertices are affected.
+
+\step{Transfers} Now the colouring is complete and proper. We correct the balance \eqref{eq:balance} by moving backward arcs from one colour to another. Let $u_{c,i}$ be the number of backward arcs from $V_{i+1}$ to $V_i$ which the colour $c$ should gain (a negative number for a loss). This changes $a_{c,i+1}$ and $b_{c,i}$ by $u_{c,i}$. So we need
+\begin{equation}\label{eq:twostep}
+ u_{c,i-1}-u_{c,i+1}=\Delta_i-a_{c,i}+b_{c,i+1}\qquad(1\le i\le J).
+\end{equation}
+Consider this system for fixed $c$. If $J$ is odd, the step $i\mapsto i+2$ is a cyclic permutation of all indices, and the sum of the right sides is $0$, since every forced arc has one tail and one head. If $J$ is even, there are two orbits, the two parities. The sum of $\Delta_i$ over the $i$ of one parity is the difference between the total sizes of the levels of the two parities, which is $0$; and each forced arc with its tail in a level of one parity has its head in a level of the other parity, so
+the sums of $a_{c,i}$ and of $b_{c,i+1}$ over this orbit are equal. (The skips have this property too, because for even $J$ there are two short levels.) In both cases the system has an integral solution. We make it unique by the condition $u_{c,i}=0$ for one index $i$ in each orbit, the same for all colours. The sum of the right sides over all $c$ is $0$, as we have seen after \eqref{eq:balance}; so $\sum_cu_{c,i}=0$ for all $i$. By \ref{P1} and the previous steps the right sides are at most $mn^{-A+C_2}$ in absolute value, hence
+$\abs{u_{c,i}}\le mn^{-A+3C_2}$.
+
+For every $i$ we can therefore realise these numbers by transfers, each of which changes the colour of one backward arc from $V_{i+1}$ to $V_i$ from a colour $c$ with $u_{c,i}<0$ to a colour $c'$ with $u_{c',i}>0$. We use arcs as in \ref{P2}. We require that the arc is at distance more than $2j_0+4$ in $\Lambda$ from all arcs and vertices that have been changed before, in this step or in the previous ones. There are at most $mn^{-A+6C_2}$ such changes, up to a polynomial number, and each excludes at most $n^{C_2}$ arcs. Since
+$mb/(4p)\ge mn^{-2C_2}$, there are always enough arcs left. The colours remain proper, and \eqref{eq:balance} now holds for all $c$ and $i$.
+
+\step{Correcting the boxes} A vertex that has lost its arc of colour $c$ is put into the neutral box for this colour, and a vertex $x\in V_i$ that has obtained an arc of colour $c$ is now in $\A_i$ or $\B_i$. The sizes $a_{c,i},b_{c,i}$ are final, and they determine the required sizes of all boxes. The actual sizes differ from the required ones by at most $mn^{-A+9C_2}$, and in each level the sum of the differences is $0$. We change the labels of vertices without an arc of colour $c$, from boxes which are too large to boxes which are too small, always at distance more than $2j_0+4$ from
+all previous changes. This is possible: each box has at least $\alpha m/2$ vertices, and at most $mn^{-A+15C_2}$ vertices, plus a polynomial number, are excluded.
+
+\step{The number of changes in a ball} Finally the virtual places are declared inactive for all boxes. We claim that for each colour $c$, in each ball of radius $j_0$ of a private sector of this colour, at most $n^{a_2/10}$ places have been changed. The arcs which were uncoloured contribute $O(n^\epsilon)$, by the test; the skips contribute $O(t)$; the transfers and the changes of labels contribute $O(1)$, because of the distances; and there are at most $2t$ virtual places. The sum is $O(n^{a_2/40}+n^\kappa)$. So Theorem~\ref{thm:restriction}(iv)
+applies to all restrictions. Between any two boxes of the same name in consecutive levels, and between $V_J\setminus\A_{c,J}$ and $V_1\setminus\B_{c,1}$, there is a sector on real places, with entries in the support of the private sector of the colour $c$. The dispersion exponent is $\frac{a_2}2$, and all these sectors are uniform.
+
+\subsection{Closing the cycles}
+Fix a colour $c$. For $1\le i<J$ and each name of a box, draw a perfect matching between the two boxes with this name in $V_i$ and $V_{i+1}$ with the standard law \ref{V4} of the sector just obtained, all independently. As explained in Section~\ref{ss:boxes}, this gives disjoint paths from $V_1\setminus\B_1$ to $V_J\setminus\A_J$ that cover all vertices. Let $Z$ be the sector with rows $V_J\setminus\A_J$ and columns $V_1\setminus\B_1$. We apply the Closing Lemma~\ref{lem:closing} with $\eta=n^{-a_2/2}$. The types of paths are the following.
+\begin{itemize}
+\item \emph{Neutral paths.} Condition (b) holds with the first matching $M$ of the neutral box, between $V_1$ and $V_2$. If the other matchings are fixed, a path is determined by an entry $(u,j)$ of $M$: it starts in $\beta(u)=u$, and ends in the vertex $\alpha(j)$ which is reached from $j$.
+\item \emph{Paths with a forced arc from $\A_i$ to $\B_j$, where $i>1$.} Here $M$ is the first matching of the box $\A_i$, between $V_1$ and $V_2$, $\beta(u)=u$, and $\alpha(j')$ is the end of the path which starts in $j'\in V_2$. The set $E_0$ consists of the entries $(u,j')$ for which this path uses a forced arc from $\A_i$ to $\B_j$.
+\item \emph{Paths with a forced arc from $\A_1$ to $\B_j$, where $j<J$.} Here $M$ is the last matching of the box $\B_j$, between $V_{J-1}$ and $V_J$. We put $\alpha(j')=j'$; and $\beta(u)$ is the beginning of the path that contains $u\in V_{J-1}$, for those $u$ for which this is a vertex of $\A_1$. The set $E_0$ consists of the entries $(u,j')$ with such a row $u$.
+\item \emph{Paths with a forced arc from $\A_1$ to $\B_J$.} Such a path consists of one forced arc $xy$ with $x\in V_1$ and $y\in V_J$. The entry $(y,x)$ is not in $Z$, because the physical edge $xy$ does not occur in a private sector. This is condition (a).
+\end{itemize}
+In the first three cases the maps are injective, as the paths are disjoint. There are at most $1+J^2$ types, and $(1+J^2)n^{-a_2/2}=O(n^{2\kappa-a_2/2})=o(1)$. So the lemma gives a Hamilton cycle, for each colour. The cycles of different colours have no common physical edge, since the private sectors, $F$ and the skips have none. All arcs of $F$ and all skips are used. This proves Theorem~\ref{thm:absorption}. \qed

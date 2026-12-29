@@ -1,0 +1,46 @@
+% The state of the formal verification. Every sentence that may change is in this file; the rest of the paper uses these macros.
+% The sentences in \leanplace and \leanchecks are true once the project is public and its automatic check has succeeded: do not publish the paper before.
+% Used in: \leanabstract main.tex; \leanstatus Section 1.5; the others Section 16 (sections/16-formal.tex).
+
+% Names that depend on the final form of the public project.
+\newcommand{\leanrepository}{\url{https://github.com/emmavine/asymptotic-combinatorics}}
+\newcommand{\leanfolder}{\lean{exact-hamilton-decompositions/lean}}
+\newcommand{\leanfinalfile}{\lean{Challenge.lean}}
+\newcommand{\leanjohnsoncount}{\lean{Decomp.CountLarge.johnsonCounting_all}}
+
+% Last sentence of the abstract.
+\newcommand{\leanabstract}{The results on all these graphs have been verified in Lean, the criterion only in part.}
+
+% Section 1.5.
+\newcommand{\leanstatus}{Theorems~\ref{thm:odd} and~\ref{thm:johnson}, that is, the existence and the count for all the graphs named there, have been proved in the proof assistant Lean~4, without any unproved hypothesis. The same is true for the existence and the count in Theorem~\ref{thm:criterion} when the degree is at most a fixed power of $\ell$.
+For larger degrees only a more restrictive form of the criterion is proved there, by a different route; so for the generalized Johnson graphs of large degree the result has been verified, but not the proof given in this paper. The random ordered decompositions are \emph{not} covered. Nothing is said there about a particular $k$, and the present text has not been verified line by line. See Section~\ref{sec:formal}.}
+
+% Section 16, list of what is proved.
+\newcommand{\leancriterion}{%
+\item \emph{The criterion for polynomial degree.} The proposition \lean{Decomp.HostCriterion}, in the file \lean{Decomp/Host.lean}, is the existence part of Theorem~\ref{thm:criterion} for graphs with $d\le\ell^{A}$, where $A$ is any constant fixed in advance; it includes copies of $\Pat$ that are not exactly uniform, as in \ref{G4}(a). It is proved, without any hypothesis, as \lean{Decomp.hostCriterion}. Under the same hypotheses, \lean{Decomp.Count.hostCounting} is the estimate \eqref{eq:criterioncount}.
+}
+\newcommand{\leanjohnson}{%
+\item \emph{Generalized Johnson graphs.} The existence statement of Theorem~\ref{thm:johnson} is the proposition \lean{Decomp.JohnsonTheorem}. It is proved, for all parameters and all degrees, as \lean{Decomp.johnsonTheorem_unconditional}. The count \eqref{eq:count}, also for all degrees and uniformly in $k$ and $s$, is \leanjohnsoncount. Both statements include the bipartite double covers. Together they are Theorem~\ref{thm:johnson}.
+}
+\newcommand{\leanlargecriterion}{%
+\item \emph{A restrictive form of the criterion for large degree.} For given exponents in \ref{G1} and \ref{G2} there are constants $T$ and $A$ such that the existence and the estimate \eqref{eq:criterioncount} are proved for graphs with $d\ge\ell^A$ and $N$ large, if the image of each place of $\Pat$ is exactly uniform, each arc of $\Pat$ is mapped to a given arc of $G$ with probability at most $1/(Md)$, and the conditional probabilities in \ref{G3} are at most $\ell^{-T}$ instead of $\ell^{-a}$ (\lean{Decomp.CountLarge.largeHostCounting}).
+}
+
+% Section 16, list of what is not proved.
+\newcommand{\leanmissing}{%
+\item \emph{The criterion for large degree, as it is stated here.} Theorem~\ref{thm:criterion} is not verified for $d>\ell^{2\Theta}$ under the hypotheses \ref{G3} and \ref{G4}(b); only the restrictive form above is.
+\item \emph{The proof in this paper for large degree.} The arguments for the regime of high degree in Sections~\ref{sec:sectors} to~\ref{sec:extraction}, in particular the sampling, the matrix martingale and the weak sectors, are not formalized. The formal proof takes the route described in Section~\ref{ss:leanlarge}.
+\item \emph{Random ordered decompositions.} The last part of Theorem~\ref{thm:criterion}, with the probabilities $2/d$ and $1/d$ for each cycle and for the matching, is not verified; nor is the corresponding remark after Theorem~\ref{thm:johnson}.
+}
+
+% Section 16, differences between the two proofs, and code from other projects.
+\newcommand{\leanscale}{%
+\item The criterion is formalized with the scale $n=d$, for degrees that are polynomial in $\ell$, and without the parameter $\Theta$. One constant $A$ bounds the degree and also plays the role of $C_1$ in \ref{G4}(a).
+}
+\newcommand{\leanweak}{The extension to weak sectors in Theorem~\ref{thm:law} is not used in the formal proof, and is not covered.}
+
+% Section 16, state of the checks.
+\newcommand{\leanchecks}{At every change of the project, an automatic check of the public repository compiles all its modules on a new machine, compares the statements in \leanfinalfile{} with those that are proved, and verifies the list of axioms. The compiled files can be submitted to the kernel once more with the program \texttt{leanchecker}; the project contains a script for this.}
+
+% Section 16, where the project is.
+\newcommand{\leanplace}{The project is public, in the folder \leanfolder{} of the repository \leanrepository, under the Apache License~2.0. The file \leanfinalfile, which imports only Mathlib, contains the definitions and the main statements, with the criterion for polynomial degree.}

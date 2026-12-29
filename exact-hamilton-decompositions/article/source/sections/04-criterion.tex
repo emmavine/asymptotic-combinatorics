@@ -1,0 +1,89 @@
+\section{The criterion}\label{sec:criterion}
+
+\subsection{Blocks, places and divergences}
+Let $G$ be a $d$-regular graph with $N$ vertices. We consider two cases.
+\begin{itemize}
+\item \emph{One part.} $W=A_G/d$, where $A_G$ is the adjacency matrix. Rows and columns are both indexed by $V(G)$, and we put $M=N$.
+\item \emph{Two parts.} $G$ is bipartite with a fixed bipartition, and $W$ is the block of $A_G/d$ whose rows are the left vertices and whose columns are the right ones. We put $M=N/2$.
+\end{itemize}
+So $W$ is a doubly stochastic matrix with $M$ rows and $M$ columns, and $Md$ entries equal to $1/d$. In the second case the transposed matrix $W^\top$ describes the arcs from right to left.
+
+The rows and the columns of a matrix are always regarded as different \emph{places}, even if they correspond to the same vertex. Let $\sigma_x=1$ if $x$ is a row and $\sigma_x=-1$ if $x$ is a column. A \emph{flow} on a nonnegative matrix $Y$ is a real matrix $F$
+with the same rows and columns that vanishes where $Y$ does. We write $\abs F\le tY$ if $\abs{F_{xy}}\le tY_{xy}$ for all $x,y$. The \emph{divergence} of $F$ is the function on places
+\[
+ (\dv F)_x=\sum_yF_{xy}\ \ (x\text{ a row}),\qquad(\dv F)_y=-\sum_xF_{xy}\ \ (y\text{ a column}).
+\]
+
+\subsection{Hypotheses}
+Let $\ell=\lceil\log(2N)\rceil$. Norms of matrices are Euclidean operator norms, and $\sigma_2$ is the second largest singular value.
+
+\begin{definition}\label{def:data}
+The \emph{data} consist of real numbers $0<a<1$, $B\ge1$, $0<\rho<1$, $C_1\ge1$, an integer $\Theta\ge1000(B+2)+1$ and a function $\lloc\colon\mathbb N\to\mathbb N$. A $d$-regular graph $G$ with $N$ vertices, in one of the two cases above, \emph{satisfies the hypotheses} with these data
+if the following hold.
+\begin{enumerate}[label=\textup{(G\arabic*)}]
+\item\label{G1} $\sigma_2(W)\le1-\ell^{-B}$.
+\item\label{G2} If $C\in\mathbb N$, $\ell\ge\lloc(C)$ and $\abs S,\abs{S'}\le\ell^C$, then $\norm{W_{S,S'}}\le\ell^{-a}$.
+\item\label{G3} There is a random injective map $\phi$ from the places of $\Pat$ to the vertices of $G$ that maps edges to edges; in the case of two parts it maps left places to left vertices and right places to right vertices. For any two different places
+$\zeta,\zeta'$ of $\Pat$ and all vertices $x,y$ with $\Prob(\phi(\zeta)=x)>0$,
+\[
+ \Prob\bigl(\phi(\zeta')=y\mid\phi(\zeta)=x\bigr)\le\ell^{-a}.
+\]
+\item\label{G4} For a place $\zeta$ let $\beta_\zeta(x)=M\,\Prob(\phi(\zeta)=x)-1$, where $x$ runs over the $M$ vertices of $G$ (in the case of two parts, over the vertices of the part to which $\zeta$ is mapped).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $d\le\ell^{2\Theta}$, then for any two adjacent places $\zeta,\zeta'$ and any edge $xy$ of $G$ we have $\Prob(\phi(\zeta)=x,\phi(\zeta')=y)\le C_1/(Md)$. Moreover the function on the places of $W$ which is equal to $\beta_\zeta$ on the rows and $0$ on the columns (or $0$ on the rows and
+$\beta_\zeta$ on the columns, if $\zeta$ is mapped to the right part) is the divergence of a flow $F$ on $W$ with $\abs F\le\ell^{-\rho}W$.
+\item If $d>\ell^{2\Theta}$, then $\abs{\beta_\zeta(x)}\le\ell^{-\Theta/2}$ for all $x$.
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Uniform copies]\label{rem:uniform}
+Suppose that the image of each place is uniformly distributed over its $M$ possible values, and that for adjacent places $\zeta,\zeta'$ the arc $\phi(\zeta)\phi(\zeta')$ is uniformly distributed over the $Md$ arcs of $G$, or over the $Md$ arcs from one part to the other in the required direction. Then \ref{G4} holds for all
+$\Theta$ and $\rho$, with $C_1=1$ and $\beta_\zeta=0$. This is the case for the graphs in Theorem~\ref{thm:johnson}. In general, \ref{G4}(a) says that the deviations from the uniform distribution are small, and also that they can be balanced by moving mass \emph{locally}. If there
+is only a bound on the size of $\beta_\zeta$, the spectral gap may be too small to correct them.
+\end{remark}
+
+In the case of one part it does not matter whether one puts $\beta_\zeta$ on the rows or on the columns: if $F$ has the divergence $\beta_\zeta$ on the rows and $0$ on the columns, then $-F^\top$ has the divergence $0$ on the rows and $\beta_\zeta$ on the columns, and $W$ is symmetric.
+
+\begin{theorem}[Criterion]\label{thm:criterion}
+For all data there are $N_0$ and a function $\varepsilon(N)\to0$ such that the following holds. Let $G$ be a $d$-regular graph with $N\ge N_0$ vertices that satisfies the hypotheses with these data. Then $G$ has an exact Hamilton decomposition, and
+\begin{equation}\label{eq:criterioncount}
+ \Bigl\lvert\log\Dec(G)-\frac{Nd}2(\log d-2)\Bigr\rvert\le\varepsilon(N)\,Nd .
+\end{equation}
+If moreover the automorphism group of $G$ is transitive on the edges, there is a random ordered exact Hamilton decomposition in which, for each $i$, the $i$-th cycle contains every edge with probability $2/d$, and the perfect matching, if there is one, contains every edge with probability $1/d$.
+\end{theorem}
+
+The number $N_0$ depends on all the data, in particular on the function $\lloc$, which describes how fast the local condition \ref{G2} sets in. We do not have an explicit value.
+
+\subsection{Two regimes and the scale \texorpdfstring{$n$}{n}}\label{ss:scale}
+From now on we fix the data. We introduce an integer $n$, the \emph{scale}, in one of two ways.
+\begin{itemize}
+\item \emph{Low degree:} if $d\le\ell^{2\Theta}$, then $n=d$. By \ref{G2} for single entries, $1/d\le\ell^{-a}$, so $\ell^a\le n\le\ell^{2\Theta}$.
+\item \emph{High degree:} if $d>\ell^{2\Theta}$, then $n=\ell^\Theta$. So $d>n^2$.
+\end{itemize}
+In both regimes $n\to\infty$ as $N\to\infty$, and $N\ge\frac12e^{\ell-1}$ is larger than every fixed power of $n$. Fix
+\begin{equation}\label{eq:a0}
+ 0<a_0<\frac{\min(a,\rho)}{16\,\Theta},\qquad B_0=\max(1,B/a),\qquad D_0=2/a .
+\end{equation}
+Then for large $N$ we have the following estimates.
+\begin{itemize}
+\item[] \emph{Low degree:} $\log(4N)\le n^{D_0}$ and $1-\sigma_2(W)\ge n^{-B_0}$.
+\item[] \emph{High degree:} $\log(4N)\le n^{1/1000}$ and $1-\sigma_2(W)\ge n^{-1/1000}$; in \ref{G4}(b) we have $\abs{\beta_\zeta}\le n^{-1/2}$.
+\item[] \emph{Both regimes:} $\norm{W_{S,S'}}\le n^{-8a_0}$ if $\abs S,\abs{S'}\le n^C$, for every fixed $C$, if $n$ is large in terms of $C$; and the conditional probabilities in \ref{G3} and the number $\ell^{-\rho}$ in \ref{G4}(a) are at most $n^{-8a_0}$.
+\end{itemize}
+Indeed, $\ell^{-a}\le n^{-a/(2\Theta)}$ in the first and $\ell^{-a}=n^{-a/\Theta}$ in the second regime, and $\ell^{2\Theta C}\ge n^C$. For the high regime note that $\Theta>1000(B+2)$, so that $\log(4N)\le2\ell\le n^{1/1000}$.
+
+\emph{Uniformity.} In the following sections there will be many statements ``for large $n$''. The implied thresholds, and the rates of all terms $o(1)$, depend only on the data and on the exponents that have been fixed. We say that a quantity is \emph{polynomial} if it is at most
+$n^{C}$ for a fixed exponent $C$, and \emph{negligible} if it is $O(n^{-C})$ for every fixed $C$. We write $x\asymp y$ if $x/y$ is bounded from above and below by positive constants.
+
+\subsection{What has to be proved}
+Theorem~\ref{thm:criterion} will be deduced in Section~\ref{sec:extraction} from the following statement, which contains the combinatorial part of the argument. An orientation of a graph is \emph{balanced} if at every vertex the in-degree is equal to the out-degree.
+
+\begin{theorem}[Absorbing reserve]\label{thm:reserve}
+For all data there is $\delta_*>0$ such that for each $\delta_0\in(0,\delta_*)$ there is $\kappa>0$ with the following property, for $N$ large. Let $G$ be a graph that satisfies the hypotheses, let $n$ be its scale and $q=\lfloor n^{1-\delta_0}/2\rfloor$. There are $h,b=O(n^{1-\kappa})$ and oriented
+subgraphs $D,D^-$ of $G$ without common physical edges, such that $D$ has all in- and out-degrees equal to $h$, $D^-$ has all in- and out-degrees equal to $b$, and:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $G_0=G\setminus(D\cup D^-)$, a regular graph of degree $d_0=d-2h-2b$, and let $W_0$ be the block of $G_0$ divided by $d_0$. Then $1-\sigma_2(W_0)\ge\frac12(1-\sigma_2(W))$, and $\norm{(W_0)_{S,S'}}\le n^{-7a_0}$ for $\abs S,\abs{S'}\le n^C$, for every fixed $C$ and $n$ large in terms of $C$.
+\item For every subgraph of $G_0$ that is regular of degree $2q$, and every balanced orientation $Q$ of it, the arcs of $Q\cup D^-\cup D$ can be partitioned into $q+b+h$ oriented Hamilton cycles of $G$.
+\end{enumerate}
+\end{theorem}

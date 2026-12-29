@@ -1,0 +1,104 @@
+\section{Random choices and local repairs}\label{sec:resampling}
+
+\subsection{Resampling}\label{ss:resampling}
+Consider finitely many independent random variables $X_v$, $v\in\mathcal V$, with finitely many values. A \emph{test} $\mathsf t$ is an event that depends on the variables in a nonempty set $S_{\mathsf t}\subset\mathcal V$; the test \emph{reads} these variables, and it \emph{fails} if a certain condition is violated. Suppose that a set of tests is given, that each test reads at
+most $s$ variables, and let $p_{\mathsf t}$ be the probability that $\mathsf t$ fails. The number
+\[
+ \Gamma=\max_{v\in\mathcal V}\ \sum_{\mathsf t:\,v\in S_{\mathsf t}}p_{\mathsf t}
+\]
+is the \emph{risk per variable}. The \emph{resampling procedure} is as follows. Draw all variables. As long as some test fails, choose a failing test by a fixed rule and draw all variables that it reads again, independently of everything else. We denote by $\Pin,\Ein$ the probability and the expectation for the initial draw, that is, for the independent variables,
+and by $\Prob$ the probability in the procedure. The outcome of the procedure is called the \emph{final} outcome. It satisfies all tests. Let $I_v=1$ if the variable $X_v$ has been drawn again at least once, and $I_v=0$ otherwise.
+
+The following lemma goes back to Moser and Tardos \cite{MT10} and to Haeupler, Saha and Srinivasan \cite{HSS11}; for us it is important that the event $E$ in (ii) may depend on a very large number of variables. Compare \cite[Section~5]{V}.
+
+\begin{lemma}[Resampling]\label{lem:resampling}
+Suppose that $32\,s\,\Gamma\le1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The procedure stops almost surely.
+\item If an event $E$ depends on $m$ variables, then its probability for the final outcome is at most $\Pin(E)\exp(2m\Gamma)$.
+\item If $0\le\omega_v\le1/(2s)$ for all $v$, then $\E\prod_v(1+\omega_vI_v)\le\exp\bigl(4\Gamma\sum_v\omega_v\bigr)$. In particular $\Prob(I_v=1)\le4\Gamma$.
+\item If $c_v\ge0$, $\sum_vc_v\le1$, $0<c_*=\max_vc_v$ and $\delta\ge16\Gamma$, then $\Prob\bigl(\sum_vc_vI_v\ge\delta\bigr)\le\exp\bigl(-\delta/(8sc_*)\bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each variable prepare an infinite sequence of independent values. The first value is the initial one, and each time the variable is drawn again we go to the next value of its sequence. An \emph{action} is a step of the procedure, in which a failing test $\mathsf t$ is chosen and the variables in $S_{\mathsf t}$ are drawn again.
+
+\step{Witness forests} Consider an initial segment of the procedure, and select some of its actions. Read the actions backwards in time. An action is \emph{kept} if it is selected or if its set of variables meets the set of an action which has already been kept. In the second case it becomes a child of one of the kept actions that it meets, namely of one with maximal depth (with a fixed rule for ties); otherwise it becomes a root. So
+two kept actions whose sets meet have different depths, and the older one is deeper. The sets of the roots are disjoint. We obtain a forest whose nodes are labelled by tests.
+
+The forest determines which values were read. Let $\mathsf t$ be a node and $v\in S_{\mathsf t}$. All actions before $\mathsf t$ that contain $v$ have been kept, and they are exactly the nodes containing $v$ which are deeper than $\mathsf t$. So at the time of the action $\mathsf t$ the variable $v$ had the value whose index is the number of these nodes. In this way different nodes
+refer to different elements of the sequences. It follows that the probability that a given labelled forest occurs is at most $\prod p_{\mathsf t}$, the product over its nodes. Suppose moreover that for each variable of a set $S$ that has been drawn again, the last action containing it is selected. Then the final values of the variables in $S$ are also determined by the forest and the sequences, and are different from the
+elements read by the nodes. So the probability that a given forest occurs \emph{and} that the final values on $S$ satisfy an event $E$ is at most $\Pin(E)\prod p_{\mathsf t}$.
+
+\step{Counting forests} There are at most $4^{u-1}$ plane trees with $u$ nodes. Suppose that the sum of $p_{\mathsf t}$ over the possible labels of a root is at most $x$. For a child, the label is a test which meets the set of the parent, so the sum over its labels is at most $s\Gamma$. Hence the sum of $\prod p_{\mathsf t}$ over all labelled trees is at most $x\sum_{u\ge1}(4s\Gamma)^{u-1}\le2x$.
+
+(i) Select a single action. This gives a tree, and different times give different trees: if the same test occurs twice, then in the tree of the later occurrence all the earlier ones are nodes. By the count with $x=\abs{\mathcal V}\Gamma$ the expected number of actions is at most $2\abs{\mathcal V}\Gamma$.
+
+(ii) Let $S$ be the set of the $m$ variables, and select the last action containing $v$ for each $v\in S$ that is drawn again. Every root meets $S$, so $x=m\Gamma$. The labels of the roots of a forest are different, since their sets are disjoint; so a forest with $t$ trees corresponds to $t!$ sequences of trees. The probability in question is at most $\Pin(E)\sum_t(2m\Gamma)^t/t!$.
+
+(iii) Expand the product over the sets $S'$ of variables with $I_v=1$ for all $v\in S'$. For each such set select the last actions containing its elements, and mark each selected action with the corresponding elements of $S'$. Every root has at least one mark. If we sum over all forests with all possible marks, a node with the test $\mathsf t$ gets the additional factor $\prod_{v\in S_{\mathsf t}}(1+\omega_v)\le e^{1/2}$, and a root the
+factor $\prod_{v\in S_{\mathsf t}}(1+\omega_v)-1\le e^{1/2}\sum_{v\in S_{\mathsf t}}\omega_v$. So the sum over the trees is at most $e^{1/2}\Gamma\sum_v\omega_v\sum_{u\ge1}(4e^{1/2}s\Gamma)^{u-1}\le4\Gamma\sum_v\omega_v$, and we divide by $t!$ as before. For a single variable let its $\omega_v$ tend to $0$.
+
+(iv) Take $\omega_v=c_v/(2sc_*)$. As $\log(1+\omega)\ge\omega/2$ for $0\le\omega\le1$, Markov's inequality gives the bound $\exp\bigl(\frac{4\Gamma}{2sc_*}-\frac{\delta}{4sc_*}\bigr)$.
+\end{proof}
+
+\emph{Convention.} We shall always be in the following situation: the number $s$ is polynomial, and the risk per variable satisfies $\Gamma\le\exp(-n^{\rho_1})$ for some fixed $\rho_1>0$. The number of tests that read a given variable may be larger than polynomial. A set of tests with this property can be enlarged by another one. If each variable is read by polynomially many tests and each of them fails with probability at most $\exp(-n^{\rho_1})$, then this condition holds
+with a smaller $\rho_1$. We say that indicators or forms have \emph{polynomial dependencies} if each of them depends on polynomially many variables, and each variable influences polynomially many of them.
+
+\emph{Order of the arguments.} In each application we first fix the list of the tests. The final outcome satisfies them with certainty. Then we show that the final outcome has, except with negligible probability, some further properties, which concern many variables at once. As there are only polynomially many such statements, there is an outcome that has all properties simultaneously, for one and the same procedure.
+
+\subsection{Quadratic forms on slow functions}
+
+\begin{lemma}[Slow forms after the repairs]\label{lem:slowforms}
+Let $Y$ be a sector with exponents $(a_1,B_1,D_1)$, let $n^{-a_1/8}\le\theta\le1$, and let $U_\theta^\circ$ be the space of the centred functions in $U_\theta$. Let $X_i$ be random quadratic forms on this space, with polynomial dependencies, such that always $0\le X_i(g)\le n^{C}\sum_{x\in \Omega_i}g_x^2$, where the $\Omega_i$ are fixed sets of places of polynomial size, and every place lies in polynomially many $\Omega_i$.
+Then for every $A>0$, in the situation of Section~\ref{ss:resampling}, the final outcome satisfies
+\[
+ \Bigl\lvert\sum_iX_i(g)-\sum_i\Ein X_i(g)\Bigr\rvert\le n^{-A}\En_Y(g)\qquad\text{for all }g\in U_\theta^\circ,
+\]
+except with negligible probability.
+\end{lemma}
+\begin{proof}
+We use the norm $\En_Y(g)^{1/2}$ on $U_\theta^\circ$. The forms $A_i(g)=n^{C}\sum_{\Omega_i}g_x^2$ have negligible norms by Lemma~\ref{lem:slow}, and the norm of their sum is polynomial, because $\norm g_2^2\le n^{B_1}\En_Y(g)$. The dimension of the space is at most $\exp(n^{D_1})$. So \cite[Lemma~6.2]{V}, which is \ref{V5}, gives the claim for the initial draw, with a failure probability at most
+$\exp(-n^A)$.
+
+Now compare the final with the initial outcome. Let $\Omega$ be the union of the sets $\Omega_i$ for those $i$ for which $X_i$ depends on a variable that has been drawn again. The sum of the forms $X_i$ changes by at most $n^{C'}\sum_{x\in \Omega}g_x^2$ with a fixed $C'$. For a row $x$ of $P^j$ we have $(P^j\1_\Omega)_x\le\sum_vc_vI_v$, where $c_v$ is the sum of $(P^j)_{xy}$ over all $i$ with $X_i$ depending on $X_v$ and all
+$y\in \Omega_i$. We have $\sum_vc_v\le n^{C''}$ with $C''$ independent of $j$, and $\max_vc_v\le C_jn^{C''-a_1j}$ by \eqref{eq:shortproduct}. Lemma~\ref{lem:resampling}(iv), applied to the numbers $c_v/n^{C''}$, shows that for large $j$ the sum is at most $n^{-a_1j/2}$ except with probability at most $\exp(-n^{D_1+2})$. We take the union over all rows $x$. Then Lemma~\ref{lem:slow} gives
+\[
+ \sum_{x\in \Omega}g_x^2\le\theta^{-2j}n^{-a_1j/2}n^{B_1}\En_Y(g)\le n^{B_1-a_1j/4}\En_Y(g),
+\]
+and this is as small as we want if $j$ is large.
+\end{proof}
+
+\subsection{Global counts}\label{ss:counts}
+Let $S=\sum_i\eta_i$ be a sum of at most $Nn^C$ indicators with polynomial dependencies. The variance for the initial draw is at most $Nn^{C'}$, since every $\eta_i$ is correlated with polynomially many others. By Lemma~\ref{lem:resampling}(iii) the expected number of indices $i$ for which $\eta_i$ depends on a redrawn variable is negligible compared to $N$. As $N$ is larger than every power of $n$, we conclude that for each fixed $A$ the final outcome satisfies
+\begin{equation}\label{eq:counts}
+ \abs{S-\Ein S}\le Nn^{-A}
+\end{equation}
+except with negligible probability.
+
+\subsection{Moments}
+The next lemma is used to prove that certain tests have a small failure probability. Therefore it concerns only the \emph{initial} draw, with independent variables. It is a version of known moment inequalities for functions of independent variables, and we give a proof.
+
+\begin{lemma}[Sums of dependent indicators]\label{lem:moments}
+Let $X=(X_v)$ be independent variables, and let $X^{(v)}$ arise from $X$ if $X_v$ is replaced by an independent copy. Let $\xi_x$, $x\in\mathcal X$, be polynomially many indicators with polynomial dependencies. Let $\lambda,\rho_1>0$, and let $\Good$ be an event with $\Prob(\Good^c)\le\exp(-n^{\rho_1})$ such that for each $X\in\Good$
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for each $v$ and each value of the copy, at most $n^\lambda$ of the indicators change if $X$ is replaced by $X^{(v)}$;
+\item for each $x\in\mathcal X$ we have $\sum_v\Prob\bigl(\xi_x(X)\ne\xi_x(X^{(v)})\mid X\bigr)\le n^\lambda$.
+\end{enumerate}
+Then for real numbers $c_x$ and $F=\sum_xc_x\xi_x$, and for each power of two $\nu$ with $2\le\nu\le n^{\rho_1/2}$,
+\[
+ \bigl(\E\abs{F-\E F}^\nu\bigr)^{1/\nu}\le C\,\nu\,n^\lambda\Bigl(\sum_xc_x^2\Bigr)^{1/2},
+\]
+with an absolute constant $C$, if $n$ is large.
+\end{lemma}
+\begin{proof}
+Write $\norm\cdot_\nu$ for the $L^\nu$ norm, $Z=F-\E F$ and $\mathcal W=\sum_v\E[(F(X)-F(X^{(v)}))^2\mid X]$. For any function $h$ of the variables, $\Var h\le\frac12\sum_v\E(h(X)-h(X^{(v)}))^2$ (Efron and Stein). We apply this to $h=\abs Z^{\nu/2}$ and use $\bigl\lvert\abs s^{\nu/2}-\abs t^{\nu/2}\bigr\rvert^2\le(\nu/2)^2(s-t)^2(\abs s^{\nu-2}+\abs t^{\nu-2})$. By the symmetry between $X$ and $X^{(v)}$ and H\"older's inequality
+\[
+ \norm Z_\nu^\nu-\norm Z_{\nu/2}^\nu\le\tfrac{\nu^2}4\,\E\bigl[\mathcal W\abs Z^{\nu-2}\bigr]\le\tfrac{\nu^2}4\,\norm{\sqrt{\mathcal W}}_\nu^2\,\norm Z_\nu^{\nu-2}.
+\]
+We divide by $\norm Z_\nu^{\nu-2}$ and obtain $\norm Z_\nu^2\le\norm Z_{\nu/2}^2+\frac{\nu^2}4\norm{\sqrt{\mathcal W}}_\nu^2$. By iteration down to $\norm Z_2^2\le\frac12\E\mathcal W$ it follows that $\norm Z_\nu\le\nu\,\norm{\sqrt{\mathcal W}}_\nu$.
+
+On $\Good$, the Cauchy--Schwarz inequality and (i) give $(F(X)-F(X^{(v)}))^2\le n^\lambda\sum c_x^2$, where the sum is over the $x$ for which $\xi_x$ changes. With (ii) we get $\mathcal W\le n^{2\lambda}\sum_xc_x^2$. In general $\mathcal W\le n^{C'}\sum_xc_x^2$ for a fixed $C'$. Hence $\norm{\sqrt{\mathcal W}}_\nu\le(n^\lambda+e^{-n^{\rho_1}/\nu}n^{C'/2})(\sum c_x^2)^{1/2}$, and $n^{\rho_1}/\nu\ge n^{\rho_1/2}$.
+\end{proof}
+
+Both hypotheses are required on the same event $\Good$, and the estimate is unconditional: we do not condition on $\Good$.

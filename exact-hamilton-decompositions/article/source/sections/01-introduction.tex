@@ -1,0 +1,155 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For $k\ge1$ the \emph{odd graph} $O_k$ has as vertices the $k$-element subsets of $\{1,\dots,2k+1\}$, and two subsets
+are joined when they are disjoint. It is the sparsest connected Kneser graph with sets of size $k$; its degree is $k+1$, which is about half the
+binary logarithm of the number of its vertices. The graph $O_2$ is the Petersen graph, which has no Hamilton cycle.
+Whether $O_k$ has one for all $k\ge3$ was asked in the 1970s by Meredith and Lloyd~\cite{ML73} and by Biggs; this was
+settled by M\"utze, Nummenpalo and Walczak~\cite{MNW21}. Biggs conjectured much more: the odd graph should contain as many edge-disjoint
+Hamilton cycles as its degree allows, namely $\lfloor(k+1)/2\rfloor$, for all $k\ge3$. According to \cite{MMN22}, the question of a decomposition was raised by Meredith and Lloyd as well. We quote this conjecture from M\"utze's
+survey~\cite{Mut23}, which refers to \cite{Big79}; we have not consulted the original paper. As far as we know, not even two edge-disjoint Hamilton cycles were known in $O_k$ for general $k$; see
+\cite{MMN22}.
+
+A closely related graph is the \emph{middle levels graph} $M_k$. Its vertices are the subsets of $\{1,\dots,2k+1\}$ with $k$ or $k+1$
+elements, joined by inclusion. By complementing the larger sets one sees that it is the bipartite double cover of $O_k$. It has a
+Hamilton cycle by a theorem of M\"utze~\cite{Mut16}. The question whether it can be decomposed into Hamilton cycles is
+mentioned in \cite{MMN22}, with a reference to a survey of Gould~\cite{Gou91}; again, two edge-disjoint cycles were not known~\cite{Mut23}.
+
+\begin{definition}\label{def:exact}
+Let $G$ be a $d$-regular graph. An \emph{exact Hamilton decomposition} of $G$ is a partition of its edge set
+into $\lfloor d/2\rfloor$ Hamilton cycles and, if $d$ is odd, one perfect matching. We denote by $\Dec(G)$ the
+number of these partitions, where the vertices are labelled and the cycles have neither an orientation nor an order.
+\end{definition}
+
+\begin{theorem}\label{thm:odd}
+There is $k_0$ such that for every $k\ge k_0$ the odd graph $O_k$ and the middle levels graph $M_k$ have an exact
+Hamilton decomposition. For each of these graphs, if $N$ is the number of vertices, then as $k\to\infty$
+\[
+ \log\Dec=\frac{N(k+1)}2\bigl(\log(k+1)-2+o(1)\bigr).
+\]
+\end{theorem}
+
+In particular Biggs's conjecture, as stated above, is true for all sufficiently large $k$. The proof gives no reasonable value for $k_0$
+(Section~\ref{ss:limits}).
+
+\subsection{Generalized Johnson graphs}\label{ss:johnson}
+Let $1\le s\le k\le v/2$. The \emph{generalized Johnson graph} $J(v,k,s)$ has as vertices the $k$-element subsets of
+$\{1,\dots,v\}$, and $X,Y$ are joined when $\abs{X\setminus Y}=s$. (In \cite{MMN22} these graphs are indexed by the size
+$k-s$ of the intersection.) For $s=1$ they are the Johnson graphs, for $s=k$ the Kneser graphs, and $O_k=J(2k+1,k,k)$.
+The degree is $d=\binom ks\binom{v-k}s$. For $v=2k=2s$ the graph is a perfect matching; in all other cases with $k\le v/2$ it
+is connected. The \emph{bipartite double cover} of a graph $G$ has the vertices $(x,i)$, $x\in V(G)$, $i\in\{0,1\}$, and the edges
+$(x,0)(y,1)$ for all ordered pairs of adjacent vertices $x,y$.
+
+\begin{theorem}\label{thm:johnson}
+There is $v_0$ such that for all $v\ge v_0$ and all $1\le s\le k\le v/2$, except $v=2k=2s$, the graph $J(v,k,s)$ and its
+bipartite double cover have an exact Hamilton decomposition. If $G$ is one of these graphs, $N$ is the number of its
+vertices and $d$ its degree, then
+\begin{equation}\label{eq:count}
+ \log\Dec(G)=\frac{Nd}2\bigl(\log d-2+o(1)\bigr),
+\end{equation}
+where $o(1)$ tends to $0$ as $v\to\infty$, uniformly in $k$ and $s$.
+\end{theorem}
+
+Theorem~\ref{thm:odd} is the case $v=2k+1$, $s=k$. That all connected graphs $J(v,k,s)$ except the Petersen graph have a Hamilton cycle was proved by Merino,
+M\"utze and Namrata~\cite{MMN22}, who also mention the question of a decomposition for these families.
+
+The number in \eqref{eq:count} is the largest possible one for a $d$-regular graph, up to the term $o(1)$: this follows from Br\`egman's
+inequality for permanents (Section~\ref{ss:counting}). By symmetry there is also a random \emph{ordered}
+decomposition in which every edge lies in the $i$-th cycle with probability exactly $2/d$, for each $i$.
+
+\subsection{A criterion}\label{ss:introcriterion}
+The proof uses few properties of these graphs. Let $G$ be a $d$-regular graph with $N$ vertices, let $\ell=\lceil\log(2N)\rceil$, and let
+$W$ be its adjacency matrix divided by $d$ or, if $G$ is bipartite and we use its two parts, the block of this matrix from one part to
+the other. The criterion, Theorem~\ref{thm:criterion}, has three hypotheses, with fixed exponents $a,B>0$:
+\begin{itemize}
+\item the second singular value of $W$ is at most $1-\ell^{-B}$;
+\item every submatrix of $W$ whose numbers of rows and columns are at most a fixed power of $\ell$ has operator norm at most $\ell^{-a}$;
+\item there is a random copy in $G$ of a certain fixed graph $\Pat$ with $8340$ vertices, such that each vertex and each arc of the
+copy is uniformly distributed, and such that the position of one vertex of the copy gives little information on the position of any other vertex.
+\end{itemize}
+The conclusion is that $G$ has an exact Hamilton decomposition, with the count \eqref{eq:count}, if $N$ is large. So the degree may be a small power of $\log N$, and the graph need not
+be a good expander: the ratio of the second eigenvalue to the degree may tend to $1$, as it does for $O_k$, where
+it is $k/(k+1)$. In the third hypothesis the uniform
+distribution can be replaced by a weaker condition, in which the deviations from it are transported by a small flow. We include this variant in Theorem~\ref{thm:criterion}, because it does not
+make the proof longer and because it is needed for graphs with less symmetry.
+
+\subsection{The idea}\label{ss:idea}
+By \cite{V}, a regular graph that satisfies the first two hypotheses has a Hamilton cycle which is \emph{thin}: it uses at most a
+constant times its fair share of every cut, and of every quadratic form associated with the graph. If we delete a thin
+cycle, the hypotheses remain almost true, so we can
+repeat. In this way one can remove cycles until the degree has dropped from $d$ to $d^{1-\delta}$ for some small $\delta>0$. Then the constant
+in the definition of ``thin'' has eaten up the spectral gap, and the remainder, an arbitrary regular graph $Q$, is out of
+control. At the very end the difficulty is obvious: a $2$-regular graph need not be connected.
+
+The way out is absorption. Before removing anything, we put aside a sparse graph, the \emph{reserve}, of degree $o(d)$, with the following property: for every
+regular graph $Q$ of the right degree outside the reserve, the union of $Q$ and the reserve has an exact Hamilton
+decomposition. This is Theorem~\ref{thm:reserve}. It clearly suffices. The reserve is organised in levels $V_1,\dots,V_J$, arranged in
+a circle, with about $N/J$ vertices each, and most of its edges lead from one level to the next. It does its work in two phases.
+
+\emph{First phase: absorbing $Q$.} We give the edges of $Q$ to a number $p$ of future Hamilton cycles, the \emph{colours}, where $p$ is a bit larger than the degree
+of $Q$. A colour receives a few edges of $Q$, which form a matching but may join any two levels. Then we complete each colour to a Hamilton cycle with edges of the reserve, taken from a part that belongs to this colour alone.
+Outside the edges of $Q$ the cycle goes up one level at each step, and it is not hard to see
+that this works if the number of vertices used by $Q$ is suitably balanced at each level. The balance must be exact, and this is achieved by a second small part of the reserve, whose edges lead
+\emph{down} one level: moving one such edge from one colour to another changes the balance by one.
+
+\emph{Second phase: using up the reserve.} What remains of the reserve is a regular graph $D'$, whose edges all go up one level. It must be decomposed completely. All but
+a few cycles are again found by the theorem of \cite{V}. For the last cycles, there is no choice left: we have $r$ perfect matchings between any two consecutive levels, and we
+combine them to get $r$ factors, each of which may have many cycles. To join the cycles we use a \emph{commutator}, Lemma~\ref{lem:commutator}. This is the graph $\Pat$ of the criterion. It is
+the union of $30$ paths, ten in each of three colours, and there are switches which redistribute its edges among the colours. The effect of a switch is a
+transposition of two paths of the first colour; the paths of the other two colours still have the same ends as
+before. It is built from the two factorisations of the middle levels graph $M_2$ and from the identity
+\[
+ (0\,s\,a\,b)\,(0\,s\,a\,b)\,(0\,a\,s\,b)=(0\,s)
+\]
+for permutations (applied from left to right), while the other two colours undergo the cube of a $3$-cycle, which is the identity. Many disjoint copies of $\Pat$, installed in
+the reserve from the beginning, allow us to join all cycles of the last $r$ factors one after another, without destroying what has been done before.
+
+The main technical difficulty is that $\log N$ may be as large as the degree, or much larger. If we choose the levels at random, then
+somewhere in the graph every bad event will occur. We therefore choose at random, and then repair the bad events locally, in the spirit of the algorithm of Moser and Tardos~\cite{MT10}. The spectral gap, which is much smaller than the
+fluctuations of the degrees, survives because the slowly varying functions cannot concentrate on few vertices, an idea already used in \cite{V}.
+
+\subsection{Limits}\label{ss:limits}
+We want to be clear about what is not proved.
+\begin{itemize}
+\item \emph{The result is purely asymptotic.} The numbers $k_0$ and $v_0$ exist, but the proof does not give their values. The exponents that we choose are so small that already the
+condition that a certain number of windows fits into the circle of levels forces $\log k>10^{18}$, and the thresholds taken from \cite{V} are not
+explicit either. So the conjecture of Biggs remains open for all moderate values of $k$. For $k=3,4,5,6$ decompositions are known according to \cite{MW}, which is our only source for these cases: it attributes those for $k=4,5$ to
+Meredith and Lloyd~\cite{ML73}, and mentions computer certificates for $k=3,6$. We have not checked them.
+\item \emph{The proof depends on \cite{V}.} We use its main theorem as a black box, and several of its intermediate results; they are listed in Section~\ref{ss:inputs}. That paper is a preprint.
+\item \emph{The formal verification does not cover everything.} \leanstatus
+\item \emph{No human expert has checked the proof.} See the declaration at the end.
+\item The count \eqref{eq:count} has an error $o(Nd)$ in the logarithm. It is not an asymptotic formula for the number itself.
+\end{itemize}
+
+\subsection{Related work}\label{ss:related}
+\emph{Dense graphs.} For degrees linear in the number of vertices, exact Hamilton decompositions are well understood. K\"uhn and Osthus~\cite{KO13} proved that regular robustly expanding digraphs of linear
+degree have one, and Csaba, K\"uhn, Lo, Osthus and
+Treglown~\cite{CKLOT} proved this for all $d$-regular graphs on $N$ vertices with $d\ge\lfloor N/2\rfloor$, $N$ large. The number of decompositions in the dense case was estimated by Glebov, Luria and
+Sudakov~\cite{GLS}. The strategy of
+absorbing the leftover of an approximate decomposition is common to many of these results.
+
+\emph{Sparse graphs.} For $(N,d,\lambda)$-graphs with $d/\lambda$ at least a large constant depending on $\varepsilon$, Dragani\'c, Kim, Lee, Munh\'a Correia, Pavez-Sign\'e and
+Sudakov~\cite{DKLMPS} found $(1-\varepsilon)d/2$ edge-disjoint Hamilton cycles, and they conjecture that there is an exact
+decomposition. Their hypothesis covers Kneser graphs of sets of size $k$ in a ground set of size at least $Ck$, but not $O_k$ or $M_k$. Our hypotheses are of a different nature: we allow $\lambda/d\to1$, but we require small norms on small sets and
+a random copy of $\Pat$. For weak expanders, Brada\v c and Janzer~\cite{BJ26} proved that regular graphs with sublinear
+expansion, whose degree is a large power of $\log N$, have a Hamilton cycle, and M\"uyesser~\cite{Muy26} gave another proof with better bounds in a spectral setting. Brada\v c and Janzer
+apply this to Kneser graphs, and obtain in $K(2k+t,k)$, for large constant $t$, many edge-disjoint cycles. Particular families of sparse graphs with $\lambda/d\to1$ are known to have exact decompositions; the classical example is the
+hypercube of even dimension, see~\cite{BMST20}. We are not aware of a previous general criterion that gives them for sparse regular graphs with $\lambda/d\to1$.
+
+\emph{Cases that were known.} Parts of Theorem~\ref{thm:johnson} are not new. If $v$ is large and $k^2$ is smaller than a suitable constant times $v$, the Kneser graph $K(v,k)$ has degree larger than half
+its order, and the existence follows from~\cite{CKLOT}. The graph $J(v,2,1)$ is the line graph of the complete graph $K_v$, for which Bryant, Herke, Maenhaut and Smith~\cite{BHMS20} give a decomposition.
+
+\subsection{Organisation}
+Section~\ref{sec:overview} describes the architecture of the proof. Section~\ref{sec:commutator} contains the commutator, and Section~\ref{sec:criterion} the statement of the criterion. Sections~\ref{sec:sectors} and~\ref{sec:resampling} collect the
+tools. Two selection theorems follow: Section~\ref{sec:sparsification} selects random edges, and Section~\ref{sec:restriction} random vertices. The first
+phase is treated in Section~\ref{sec:absorption}. The architecture of the levels and the second phase are in Section~\ref{sec:architecture}. In Sections~\ref{sec:placement}
+and~\ref{sec:reserve} the reserve is constructed. Section~\ref{sec:extraction} removes the first cycles, puts everything together and counts. Section~\ref{sec:johnson} verifies the
+criterion for the generalized Johnson graphs. After some remarks in Section~\ref{sec:remarks}, Section~\ref{sec:formal} describes what has been verified in Lean.
+
+\subsection{Conventions}
+Graphs are finite and simple. An \emph{arc} is an edge with an orientation; two arcs in opposite directions belong to the same \emph{physical} edge, which can be used only once in a decomposition. Logarithms are natural. Permutations are
+composed as maps, except where another order is stated.
+
+As many quantities occur, some letters are used more than once. The numbers $\ell$, $n$ and $T$ (the number of decisive transitions) and the exponents $a_0,B_0,D_0,\delta_0,\kappa$ have the same meaning in the whole paper. The letters
+$A$, $C$, $M$, $S$, $\lambda$ and $\rho$, with or without indices and primes, are local: their meaning is fixed in the statement or in the subsection where they occur. Usually $C$ is a constant, which may change from one line to the next, and $A$ is an exponent; but
+$A$ also denotes some matrices and sets, and $M$ is the number of rows of the matrix $W$ or, where this is said, a matching. Without an index, $\rho$ is always the number in condition \ref{G4} of the criterion.

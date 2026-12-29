@@ -1,0 +1,59 @@
+\section{Generalized Johnson graphs}\label{sec:johnson}
+
+We prove Theorem~\ref{thm:johnson}, and with it Theorem~\ref{thm:odd}, by verifying the hypotheses of Theorem~\ref{thm:criterion}. We take $a=\frac14$, $B=3$, and for $\Theta$ and $\rho$ any admissible numbers, for example $\Theta=5001$ and $\rho=\frac12$.
+
+Let $1\le s\le k\le v/2$, not $v=2k=2s$, and let $v$ be large. We consider $J(v,k,s)$ as a graph with one part, and its bipartite double cover as a graph with two parts. In both cases the matrix $W$ has the $k$-element subsets of $\{1,\dots,v\}$ as rows and as columns, with $W_{XY}=\frac1d$ if $\abs{X\setminus Y}=s$. The numbers $\ell=\lceil\log(2N)\rceil$ with $N=\binom vk$ or $N=2\binom vk$ satisfy
+\begin{equation}\label{eq:ell}
+ k\log2\le\ell\le v+3,\qquad\ell=O(k\log v),\qquad\ell\ge\log v .
+\end{equation}
+In particular $\ell\to\infty$ as $v\to\infty$, uniformly in $k$ and $s$. The symmetric group acts transitively on the ordered pairs $(X,Y)$ with $\abs{X\setminus Y}=s$, because the size of $X\cap Y$ determines the sizes of the four cells of the Venn diagram.
+
+\subsection{The spectral gap}
+Let $X,X'$ be two $k$-sets with $\abs{X\setminus X'}=1$. They have a common neighbour $Y$ in $J(v,k,s)$: take $k-s$ elements of $X\cap X'$, and $s$ elements outside $X\cup X'$. This is possible because $s\le v-k-1$. So any two vertices of $J(v,k,s)$ are joined by a walk of even length at most $2k$, and the bipartite double cover $\widehat G$ is connected with diameter at most $2k+1$.
+
+Let $\widehat G$ be any connected graph with diameter $D'$, regular and with an automorphism group that is transitive on the edges. Let $f$ be a function on its vertices. Take two independent uniformly random vertices $x,y$, a shortest path from $x$ to $y$, and apply a uniformly random automorphism to it. The ends are again independent and uniform, so the expected value of the squared difference of $f$ at the ends is $2\Var(f)$. Every edge of the path is uniformly distributed on the edges. By the Cauchy--Schwarz inequality $2\Var(f)\le D'^2\,\E(f_{x'}-f_{y'})^2$, where
+$x'y'$ is a uniformly random edge. So the second largest eigenvalue of the walk on $\widehat G$ is at most $1-D'^{-2}$.
+
+The eigenvalues of the walk on the double cover are $\pm$ the singular values of $W$. Therefore $\sigma_2(W)\le1-(2k+1)^{-2}\le1-\ell^{-3}$ for large $v$, and \ref{G1} holds.
+
+\subsection{Small sets}
+Fix $C\in\mathbb N$, and let $S,S'$ be sets of rows and columns with at most $\ell^C$ elements. If $d\ge\ell^{C+1}$, then $\norm{W_{S,S'}}\le\ell^C/d\le\ell^{-1}$, since all entries are at most $1/d$.
+
+Now suppose that $d<\ell^{C+1}$, and let $\ell$ be large in terms of $C$. As $1\le s\le v-k-1$, we have $v-k\le\binom{v-k}s\le d<\ell^{C+1}$. So $\log v=O_C(\log\ell)$ and $k\ge c_C\,\ell/\log\ell$ by \eqref{eq:ell}. We claim that $\min(s,v-k-s)<C+3$. Otherwise
+\[
+ d\ge\binom{v-k}s\ge\binom{v-k}{C+3}\ge\Bigl(\frac k{C+3}\Bigr)^{C+3}\ge\Bigl(\frac{c_C\,\ell}{(C+3)\log\ell}\Bigr)^{C+3}>\ell^{C+1},
+\]
+for large $\ell$, a contradiction. We compare $W$ with the cube, that is, with the graph on the subsets of $\{1,\dots,v\}$ in which two sets are adjacent if they differ in one element. If $s<C+3$, two sets $X,Y$ with $W_{XY}\ne0$ have the distance $j=2s$ in the cube. If $v-k-s<C+3$, we replace each column $Y$ by its complement $Y^c$. The distance of $X$ and $Y^c$ is
+\[
+ j=\abs X+\abs{Y^c}-2\abs{X\cap Y^c}=v-2s=(v-k-s)+(k-s).
+\]
+It is bounded, as $k-s\le v-k-s$, and $j\ge1$. Moreover $v-2k=(v-k-s)-(k-s)$ is bounded in this case.
+
+In both cases let $\mathcal V$ be the set of all vertices of the cube at distance at most $j$ from $S$ or from $S'$ (or its image), and $A$ the adjacency matrix of the subgraph of the cube induced by $\mathcal V$. The number of vertices of $\mathcal V$ is at most $\ell^{C'}$ with $C'$ depending on $C$. Every induced subgraph of the cube with $u$ vertices has a vertex of degree at most $\log_2u$: split it by a coordinate that is not constant, and use induction in the smaller part, where one more neighbour has to be counted. So the edges of our
+subgraph can be oriented with out-degrees at most $C'\log_2\ell$, by removing such vertices one after another, and the in-degrees are at most $v$. The matrix of an orientation has a norm of at most the geometric mean of the two maximal degrees, so $\norm A\le2(C'v\log_2\ell)^{1/2}$. For $X\in S$ and $Y\in S'$ with $W_{XY}\ne0$ there are $j!$ shortest paths in the cube between the corresponding vertices, all inside $\mathcal V$. Hence $W_{S,S'}\le\frac1{j!\,d}A^j$ entrywise, on the corresponding rows and columns, and
+\[
+ \norm{W_{S,S'}}\le\frac{\norm A^j}{j!\,d}\le O_C(1)\,\frac{(v\log\ell)^{j/2}}d .
+\]
+If $s<C+3$, then $d=\binom ks\binom{v-k}s\ge c_C(kv)^s$ and $j=2s$, so the bound is $O_C((\log\ell/k)^s)$. If $v-k-s<C+3$, then $d=\binom k{k-s}\binom{v-k}{v-k-s}\ge c_Ck^{j}$ and $v=O(k)$ for large $k$, so the bound is $O_C((\log\ell/k)^{j/2})$. In both cases it is $O_C((\log\ell)/\ell^{1/2})\le\ell^{-1/4}$ for large $\ell$, as $k\ge c_C\ell/\log\ell$. This proves \ref{G2}, with a function $\lloc$ that does not depend on $v,k,s$.
+
+\subsection{Copies of the commutator}
+We construct an injective map $\phi_0$ from the places of $\Pat$ to the vertices of $J(v,k,s)$ that maps edges to edges, such that for $v=2k$ no two images are complementary sets.
+
+\emph{The case $k\ge1702$.} By Lemma~\ref{lem:commutator}, $\Pat$ is contained in $H(1701,850)$; it is sufficient to map this graph. Let $P$ be a set of $1701$ elements of $\{1,\dots,v\}$. Let $A,A'$ denote subsets of $P$ with $850$ and $851$ elements; they are adjacent if $A\subset A'$.
+\begin{itemize}
+\item If $s\le k-851$, choose sets $U,U'$ disjoint from $P$ with $\abs U=k-850$, $\abs{U'}=k-851$ and $\abs{U\cap U'}=k-s-850\ge1$. Together with $P$ they have $k+s+850\le2k-1<v$ elements, so this is possible. Map $A$ to $A\cup U$ and $A'$ to $A'\cup U'$. If $A\subset A'$, the intersection of the images has $850+(k-s-850)=k-s$ elements, so the images are adjacent. The map is injective, since the image determines its intersection with $P$.
+\item If $s\ge k-850$, then $s\ge852$. Choose $U,U'$ disjoint from $P$ with $\abs U=\abs{U'}=k-850$ and $\abs{U\cap U'}=k-s$; here $0\le k-s<k-850$. Together with $P$ they have $k+s+1$ elements, and $k+s+1\le v$ since $v=2k=2s$ is excluded. Map $A$ to $A\cup U$ and $A'$ to $(P\setminus A')\cup U'$. If $A\subset A'$, then $A$ and $P\setminus A'$ are disjoint, so the intersection of the images has $k-s$ elements. The map is injective because $U\ne U'$.
+\end{itemize}
+If $v=2k$, then $U\cap U'\ne\emptyset$ in both cases, because in the second case $s<k$. So any two images have a common element, and they are not complementary.
+
+\emph{The case $k<1702$.} For $v\ge1702\cdot8341$ choose a set of $k-s$ elements, and for every place of $\Pat$ a set of $s$ further elements, all disjoint. Map each place to the union of the first set and its own set. Any two images are adjacent. For large $v$ we have $v\ne2k$.
+
+Now let $\phi$ be the composition of $\phi_0$ with a uniformly random permutation of $\{1,\dots,v\}$. In the case of the double cover, map the left places to the first copy and the right places to the second copy of the set of vertices. By the transitivity mentioned above, the image of every place is uniformly distributed, and so is the image of every arc, over all arcs or over all arcs from one part to the other. By Remark~\ref{rem:uniform}, \ref{G4} holds.
+
+For \ref{G3} let $\zeta\ne\zeta'$ be two places, and let $i=\abs{\phi_0(\zeta)\setminus\phi_0(\zeta')}\ge1$. Given that $\phi(\zeta)$ is the set $X$ (in the double cover, in the corresponding copy), $\phi(\zeta')$ is uniformly distributed over the $\binom ki\binom{v-k}i$ sets $Y$ with $\abs{X\setminus Y}=i$. We have $i\le k\le v-k$, and $i=v-k$ would imply that $v=2k$ and that the two images are complementary. So $1\le i<v-k$, and the number of sets is at least $v-k\ge\frac v2$. Hence the
+conditional probability is at most $\frac2v\le\ell^{-1/4}$ for large $v$, by \eqref{eq:ell}.
+
+\subsection{Conclusion}
+All hypotheses of Theorem~\ref{thm:criterion} are satisfied for all large $v$, with the same data for all $k,s$. The number of vertices tends to infinity with $v$. So Theorem~\ref{thm:criterion} gives the exact Hamilton decompositions and \eqref{eq:count}. The graphs are transitive on their edges, and the last part of Theorem~\ref{thm:criterion} gives the ordered random decomposition mentioned after Theorem~\ref{thm:johnson}. This proves Theorem~\ref{thm:johnson}.
+
+For $v=2k+1$ and $s=k$ the graph $J(v,k,s)$ is the odd graph $O_k$, of degree $\binom kk\binom{k+1}k=k+1$. If in the second part of its double cover each set is replaced by its complement, we obtain the middle levels graph $M_k$. This proves Theorem~\ref{thm:odd}. \qed

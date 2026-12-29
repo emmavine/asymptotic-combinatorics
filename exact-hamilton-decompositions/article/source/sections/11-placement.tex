@@ -1,0 +1,174 @@
+\section{Placing the levels and the commutators}\label{sec:placement}
+
+From now on $G$ is a graph that satisfies the hypotheses of Theorem~\ref{thm:criterion}, and we use the notation of Sections~\ref{sec:criterion} and~\ref{sec:architecture}.
+
+\subsection{The basic sector and the random copy}\label{ss:basic}
+We work with a sector $Y$ whose support consists of edges of $G$, and with a random embedding $\phi$ of $\Pat$ which takes only polynomially many values that contain a given vertex.
+
+\emph{Low degree.} We take $Y=W$, whose positive entries are $1/n$, and the random map $\phi$ of \ref{G3}. As $\Pat$ is connected and has a fixed number of places, there are only polynomially many embeddings of $\Pat$ in $G$ that contain a given vertex.
+
+\emph{High degree.} Here the degrees of $W$ and the number of values of $\phi$ may be too large, and we replace them by samples.
+
+\begin{lemma}[Preparation in the regime of high degree]\label{lem:highdegree}
+Let $d>\ell^{2\Theta}$. For large $n$ there is a doubly stochastic matrix $Y$, symmetric in the case of one part, whose support is contained in that of $W$, with the following properties: its positive entries are $(1+o(1))/n$, its gap is at least $n^{-1/200}$, and $\norm{Y_{S,S'}}\le n^{-2a_0}$ for $\abs S,\abs{S'}\le n^C$, for each $C$ and $n$ large in terms of $C$. Moreover there is a random embedding $\phi'$ of $\Pat$, uniformly distributed over a finite list of embeddings (with
+repetitions), such that each vertex occurs in polynomially many elements of the list, and for all places $\zeta\ne\zeta'$ and vertices $x,y$
+\begin{equation}\label{eq:sample}
+ \Prob(\phi'(\zeta)=x)=\frac{1+O(n^{-2/5})}M,\qquad\Prob(\phi'(\zeta')=y\mid\phi'(\zeta)=x)\le n^{-2a_0},
+\end{equation}
+where in the first formula $x$ is a possible image of $\zeta$.
+\end{lemma}
+\begin{proof}
+Keep each edge of $G$ independently with probability $n/d$, and give the weight $1/n$ to the edges that are kept. Let $Y_0$ be the resulting matrix. By Bernstein's inequality and its matrix version \cite[Theorem~1.4]{Tro12} we have
+\[
+ \abs{\deg_{Y_0}(x)-1}\le n^{-1/3}\ \text{ for all }x,\qquad\norm{Y_0-W}\le n^{-1/3}
+\]
+with probability $1-o(1)$. Indeed the contribution of one edge has norm at most $1/n$, the sum of the expected squares is a diagonal matrix with entries at most $1/n$, so the exponent is at least $cn^{1/3}$, and the logarithm of the dimension is at most $n^{1/1000}$. (In the case of two parts use the symmetric matrix with the blocks $Y_0,Y_0^\top$.) As the gap of $W$ is at least $n^{-1/1000}$, we get $\En_{Y_0}=(1+O(n^{-1/4}))\En_W$. If a set $U$ or its complement has $s$ places, where $s$ is the smaller number,
+then $\En_{Y_0}(\1_U)\ge\frac14sn^{-1/1000}$, while the sum of $\sigma_x(1-\deg_{Y_0}(x))$ over $U$ is at most $sn^{-1/3}$ in absolute value. By Lemma~\ref{lem:cutflow} the degrees can be corrected by a relative change of the entries by $O(n^{-1/4})$. If there is one part, we take the mean of the resulting matrix and its transpose. The claims about $Y$ follow; for the norms use that $\norm{W_{S,S'}}\le n^{-8a_0}$.
+
+Now draw $Mn^2$ independent copies of $\phi$ and let $\phi'$ be a random element of this list. For a place $\zeta$ and a possible image $x$, the expected number of copies with $\phi(\zeta)=x$ is $(1+O(n^{-1/2}))n^2$. By Chernoff's inequality the number is $(1+O(n^{-2/5}))n^2$, except with probability at most $\exp(-cn^{6/5})$. For $\zeta\ne\zeta'$ and vertices $x,y$ the expected number of copies with $\phi(\zeta)=x$, $\phi(\zeta')=y$ is at most $2n^{2-8a_0}$, and the number is at most $\frac12n^{2-2a_0}$, except with
+probability at most $\exp(-cn^{2-2a_0})$. There are $O(N^2)$ such events, and $\log N\le n^{1/1000}$.
+\end{proof}
+
+In both regimes $Y$ is a sector with dispersion exponent $2a_0$, hence also with the smaller exponent $a_0$, and its positive entries are $\asymp1/n$. We write $\phi$ for the random embedding in both regimes. Then
+\begin{equation}\label{eq:partner}
+ \Prob(\phi(\zeta)=x)\le\frac2M,\qquad\Prob(\phi(\zeta')=y\mid\phi(\zeta)=x)\le n^{-2a_0}\quad(\zeta\ne\zeta').
+\end{equation}
+In the regime of low degree the first estimate follows from \ref{G4}(a): since $W$ is doubly stochastic, a flow $F$ with $\abs F\le\ell^{-\rho}W$ has a divergence of at most $\ell^{-\rho}$, so that $\abs{\beta_\zeta}\le\ell^{-\rho}\le1$. In the regime of high degree it follows from \eqref{eq:sample}. In the latter regime the edges of a copy need not be entries of $Y$. For the numbers $B_2,D_2$ in Theorem~\ref{thm:restriction} we can take $B_2=B_0$, $D_2=D_0$ in the low regime, and
+\begin{equation}\label{eq:highexponents}
+ B_2=\tfrac1{200},\qquad D_2=\tfrac1{100}
+\end{equation}
+in the high regime.
+
+\subsection{Labels and quotas}\label{ss:labels}
+Every vertex shall get one \emph{label}. The labels of a stage are the levels of this stage or, in the windows, certain subsets of the levels, as follows. Let a window be given. Each level of a stage of the window is divided into three \emph{lots}, and each lot into ten \emph{positions} $0,\dots,9$; so there are $30$ \emph{classes} (lot, position) with $m/30$ vertices each. The six phases of the window have the \emph{active} lots $1,2,3,1,2,3$, in this order; the first three phases are the \emph{first pass}, the last three
+the \emph{second pass}.
+
+In a phase with the active lot $i$ we want to have, for each word $z$, $m/30$ disjoint copies of $\Pat$, such that the stages of $\Pat$ are mapped to the $314$ stages of the phase, and all places of the copy lie in levels with the word $z$. At a common stage of $\Pat$ the ten places occupy the ten positions of the lot $i$, where the numbers of the positions are the numbers of the reference paths of the principal colour. The two other lots remain free there. At a separate stage the thirty places occupy the $30$ classes: the principal colour has the
+lot $i$, with the positions as before, and each auxiliary colour has one of the other lots, with one place in each position. We fix these correspondences once and for all.
+
+A \emph{type} consists of a window, a phase and a word; there are $6rL$ types. For each type and each place $\zeta$ of $\Pat$ we have a \emph{role}. So the labels are: the levels outside the windows, with the \emph{quota} $m$ or $m-t$; the classes which are not occupied by copies, with the quota $m/30$; and the roles, with the quota $m/30$. The first two kinds are called \emph{free labels}. In each part, the sum of the quotas is the number of vertices. After the placement, each label shall be given to a number of vertices equal to its quota, and the vertices with the
+roles of one type shall form copies of $\Pat$.
+
+\subsection{The restrictions}\label{ss:restrictions}
+We list the restrictions of $Y$ (or of $Y^\top$, if in the case of two parts the first stage is in the right part) to which Theorem~\ref{thm:restriction} will be applied. In all of them the rows lie in one stage and the columns in another.
+\begin{enumerate}[label=(R\arabic*)]
+\item\label{R1} All pairs of levels in consecutive stages, with arbitrary words; and the pair $X,Z$.
+\item\label{R2} In a window, for consecutive stages and a letter $e\in\{0,1,2\}$: all pairs $\mathcal U,\mathcal U'$ of sets of the same number of classes (lot, position), where the rows are all vertices of the first stage in a class of $\mathcal U$, in all levels whose word has the last letter $e$, and the columns are defined in the same way by $\mathcal U'$ in the second stage.
+\end{enumerate}
+A short level is completed by $t$ virtual places; these will be vertices of $G$ from other levels, see below. Then rows and columns always have the same number. The number of restrictions is polynomial. The nominal densities are between $\frac m{30M}$ and $\frac{Lm}M$; so they are $\asymp1/K$, where the constants may depend on $L$. Let $p_*$ be the smallest density. As $\kappa<a_0/1000$, we have $p_*\ge n^{-a_0/1000}$.
+
+\begin{proposition}[Simultaneous placement]\label{prop:placement}
+For large $n$ one can assign the labels to the vertices of $G$, such that all quotas are satisfied exactly and the vertices with the roles of each type form $m/30$ disjoint copies of $\Pat$ in $G$, and such that for all restrictions in \ref{R1} and \ref{R2} the conclusions of Theorem~\ref{thm:restriction} hold with $a_1=a_0$. In particular there is a sector $Z=(1+o(1))Y_S/p_0$ on the active places of each restriction, with positive entries $\asymp K/n$.
+
+In the regime of low degree let $E_s$ be the set of the edges of all these copies between the stages $s$ and $s+1$, for a transition in a window. Then
+\begin{equation}\label{eq:copyenergy}
+ \En_{E_s}(g)=O(1/K)\,\En_Y(g)\qquad\text{for all }g\in U_{p_*/4}.
+\end{equation}
+\end{proposition}
+
+\subsection{Proof: the random draw}
+\step{Isolated candidates} A \emph{candidate} is a pair $\mathbf e$ consisting of a type and an embedding of $\Pat$ in the support of the law of $\phi$ (in the high regime, an element of the list); in the case of two parts all types begin on the left, so the parts are respected. If the embedding has the probability $\mu_{\mathbf e}$, let $\pi_{\mathbf e}=\frac m{30}\mu_{\mathbf e}$. The sum of these numbers over the candidates of one type is $m/30$. For vertices $x,y$ let
+\[
+ s(x,y)=\sum_{\mathbf e\ni x,y}\pi_{\mathbf e}.
+\]
+By \eqref{eq:partner}, $s(x,x)\le6rL\cdot8340\cdot\frac m{30}\cdot\frac2M=O(r/K)=o(1)$, and
+\begin{equation}\label{eq:pairmass}
+ s(x,y)=O(n^{-2a_0})\ \ (x\ne y),\qquad\sum_ys(x,y)=O(1).
+\end{equation}
+
+Two candidates are in \emph{conflict}, $\mathbf e\sim\mathbf f$, if they are different and have a common vertex. We \emph{propose} each candidate independently with a probability $\lambda_{\mathbf e}$, and \emph{keep} it if it is proposed and no candidate in conflict with it is proposed. We want that it is kept with probability exactly $\pi_{\mathbf e}$, that is,
+\begin{equation}\label{eq:isolation}
+ \lambda_{\mathbf e}=\pi_{\mathbf e}\prod_{\mathbf f\sim\mathbf e}(1-\lambda_{\mathbf f})^{-1}.
+\end{equation}
+The iteration of this formula, starting with $\lambda=\pi$, is increasing and stays in $[\pi,2\pi]$, because $\sum_{\mathbf f\sim\mathbf e}\pi_{\mathbf f}\le8340\max_xs(x,x)=o(1)$. Its limit is a solution. The kept candidates are disjoint. Their vertices get the corresponding roles. Every other vertex gets a free label of its part, with a probability proportional to the quota; for this purpose we draw such a label independently for each vertex in advance, and use it if the vertex is not in a kept copy. All dependencies are polynomial.
+
+\step{Expectations} Let $u=\frac m{30M}$. A vertex $x$ gets the role of the place $\zeta$ for a given type with the probability $u(1+\beta_\zeta(x))$, if $x$ is a possible image of $\zeta$; here $\beta_\zeta$ is the function in \ref{G4} for the law of $\phi$. Consider one part of $G$, or all vertices if there is only one. Let $\mathcal L$ be the set of the roles in this part. The sum of the quotas of the free labels is $M(1-u\abs{\mathcal L})$. So a free label with quota $\mathbf q$ is given to $x$ with the probability
+\[
+ \frac{\mathbf q}{M(1-u\abs{\mathcal L})}\Bigl(1-u\sum_{\zeta\in\mathcal L}(1+\beta_\zeta(x))\Bigr).
+\]
+Consider the event that the label of $x$ belongs to a set $\mathcal U$ of labels, whose quotas have the sum $\mathbf q(\mathcal U)$, and let $l$ be the sum of the quotas of the free labels in $\mathcal U$ divided by the sum for all free labels. The formulas show that this event has the probability
+\begin{equation}\label{eq:labelmean}
+ \frac{\mathbf q(\mathcal U)}M+\sum_{\zeta\in\mathcal L}u\bigl(\1_{\zeta\in\mathcal U}-l\bigr)\beta_\zeta(x).
+\end{equation}
+The coefficients satisfy $\sum_\zeta u\abs{\1_{\zeta\in\mathcal U}-l}\le u\abs{\mathcal L}=o(1)$.
+
+This gives \ref{M1} for each restriction, where $p_0$ is the sum of the quotas divided by $M$, with the quota $m$ instead of $m-t$ for a short level. The error from this replacement is $t/M$, which is negligible. In the low regime we multiply \eqref{eq:labelmean} by $\sigma_x$, and use the flows in \ref{G4}(a) for the rows and for the columns; as $\ell^{-\rho}\le n^{-8a_0}$, the sum is a flow $F_0$ with $\abs{F_0}\le n^{-a_0}Y$, and $\norm{r_0}_\infty$ is negligible. If the first stage is on the right, use the transposed flows. In
+the high regime we take $F_0=0$. By \eqref{eq:sample} the error is $O(n^{-2/5})\le n^{-A}$ with $A=\frac13$, and
+\[
+ \tfrac13>\tfrac1{200}+\tfrac1{100}+2a_0=B_2+D_2+2a_1 .
+\]
+
+\step{Correlations} Let $x\ne y$. We compare the joint law of the labels of $x$ and $y$ with the product of their laws. Two disjoint candidates $\mathbf e,\mathbf f$ are both kept with the probability
+\[
+ \lambda_{\mathbf e}\lambda_{\mathbf f}\prod_{\mathbf g\sim\mathbf e\text{ or }\mathbf g\sim\mathbf f}(1-\lambda_{\mathbf g})=\pi_{\mathbf e}\pi_{\mathbf f}\prod_{\mathbf g\sim\mathbf e,\ \mathbf g\sim\mathbf f}(1-\lambda_{\mathbf g})^{-1}=\bigl(1+O(n^{-2a_0})\bigr)\pi_{\mathbf e}\pi_{\mathbf f},
+\]
+because each $\mathbf g$ in the last product contains a vertex of $\mathbf e$ and a different vertex of $\mathbf f$, so that the sum of $\lambda_{\mathbf g}$ is $O(n^{-2a_0})$ by \eqref{eq:pairmass}. The probability that $x$ and $y$ lie in the same kept candidate is at most $s(x,y)=O(n^{-2a_0})$. In the product of the two laws, the pairs of candidates $\mathbf e\ni x$, $\mathbf f\ni y$ which have a common vertex or are equal contribute at most
+\[
+ \sum_vs(x,v)s(y,v)\le s(x,x)s(x,y)+s(x,y)s(y,y)+\max_{v\ne x}s(x,v)\sum_vs(y,v)=O(n^{-2a_0}).
+\]
+So for all sets $\mathcal U,\mathcal U'$ of roles, the probability that $x$ has a role in $\mathcal U$ and $y$ has a role in $\mathcal U'$ differs from the product of the two probabilities by $O(n^{-2a_0})$. By taking complements we may include the event that $x$, or $y$, or both, are not in a kept copy. Given that, the free labels are independent. Hence the same estimate holds for arbitrary sets of labels. By \eqref{eq:labelmean} the individual probabilities are $p_0+O(n^{-a_0})$. This gives \ref{M2} with $a_1=a_0$. Here two places which are
+adjacent in $Y$ or have a common neighbour are always different vertices of $G$; that $x$ occurs both as a row and as a column does not matter.
+
+\step{Degrees} We verify \ref{M3} by Lemma~\ref{lem:moments}, for a place and its neighbours. Let $\mu>0$ be small, and let $\Good$ be the event that at most $n^\mu$ proposed candidates contain any given vertex in a certain set of polynomial size, which contains all vertices relevant for these indicators. As the expected number is $o(1)$, $\Prob(\Good^c)\le\exp(-n^{\mu/2})$. If the decision about one candidate $\mathbf e$ is changed, then besides $\mathbf e$ only proposed candidates in conflict with $\mathbf e$ can change their status; those among them which are kept when $\mathbf e$ is not proposed are disjoint
+and meet $\mathbf e$, so there are at most $8340$ of them. Thus the number of labels that change is bounded by a constant. This is condition (i) of the lemma. For (ii) let $x$ be a vertex. Its label can change, first, by a change of a candidate that contains $x$. The sum of the conditional probabilities is at most $n^\mu$ for the proposed candidates, plus $\sum_{\mathbf e\ni x}\lambda_{\mathbf e}=o(1)$ for the others. Secondly it can change by a change of a candidate in conflict with a proposed candidate $\mathbf f\ni x$. There are at most $n^\mu$ such $\mathbf f$, and for each of its
+$8340$ vertices we have the same bound. Thirdly, the free label of $x$ contributes at most $1$. So the sum is at most $O(n^{2\mu}+1)\le n^{a_0/20}$, if $\mu$ is small. Since the sum of the squares of the numbers $P_{xy}$ is at most $n^{-a_0}$, \ref{M3} follows with Markov's inequality for the $\nu$-th moment, $\nu\asymp n^{\rho_2}$, exactly as in Section~\ref{ss:absorbdraw}.
+
+\step{The final outcome} We impose the tests of Theorem~\ref{thm:restriction} for all restrictions. Then we consider the edges of the copies in the low regime. Let $g\in U_{p_*/4}$ be centred, on the places of $Y$. Each kept candidate contributes the sum of $(g_x-g_y)^2$ over its edges $xy$ between the stages $s$ and $s+1$, where $x$ is regarded as a row and $y$ as a column, or conversely if in the case of two parts the stage $s$ is on the right. The expectation of the sum is, by \ref{G4}(a), at most
+\[
+ L\cdot8340^2\cdot\frac m{30}\cdot\frac{C_1}{Md}\sum_{(x,y):\,W_{xy}>0}(g_x-g_y)^2=O\Bigl(\frac mM\Bigr)\En_W(g)=O\Bigl(\frac1K\Bigr)\En_Y(g).
+\]
+By Lemma~\ref{lem:slowforms} the final outcome satisfies \eqref{eq:copyenergy} for all $s$, except with negligible probability; the set $\Omega_i$ for a candidate consists of the places of its vertices.
+
+\subsection{Proof: exact quotas}
+Let $j_0$ be the radius of Theorem~\ref{thm:restriction} for $a_1=a_0$ and $B_2,D_2$. If necessary, we make it larger, such that \eqref{eq:slow} with $j=j_0$, $\theta=p_*/4$ and any set $\Omega$ as in \eqref{eq:spread} gives $\sum_{x\in\Omega}g_x^2\le n^{-1}\En_Y(g)$; this is what was shown in Section~\ref{sec:restriction}. Let $j_1=2j_0+4$. By \eqref{eq:counts} there is, for every fixed $A'$, a final outcome with the properties obtained so far such that the number of the kept candidates of each type and the number of the vertices with each free label
+differ from their expected values by at most $Nn^{-A'}$. These expected values are exactly the quotas: the expected number of kept candidates of each type is $m/30$; hence the expected number of vertices of a part that are not in kept copies is the sum of the quotas of its free labels, and the free labels are distributed proportionally to their quotas. We take $A'$ so large that $Nn^{-A'}$, multiplied by the number of the labels, by the maximal number of vertices of a ball of radius $2j_1$, and by any constant depending on
+$\Pat$, is $o(m)$. This is possible since $m\asymp N/K$, and since $j_1$ does not depend on $A'$.
+
+Now we change the outcome at few places. All changes are made such that the sets of vertices of two different changes have distance larger than $j_1$ in the graph of the support of $Y$. For a copy of $\Pat$ this concerns the whole set of its vertices; in the regime of high degree these may be far away from each other.
+\begin{enumerate}[label=(\arabic*)]
+\item If a type has too many copies, delete some of them. There are at least $\frac m{60}$ disjoint copies to choose from, and only $o(m)$ vertices are excluded by previous changes. Give arbitrary free labels of the right part to the vertices which become vacant.
+\item If a type has too few copies, add some. All copies together occupy $O(rN/K)=o(N)$ vertices. The random embedding $\phi$ meets a given set of $o(N)$ vertices with probability $o(1)$, by \eqref{eq:partner}. So there is an embedding that avoids all copies and the neighbourhoods of all previous changes.
+\item Now the roles satisfy their quotas. In each part the numbers of the free labels have the correct sum, and their total deviation is $o(m)$, also after multiplication by the size of the balls. Correct them by changing the label of one vertex after another. Each free label that occurs too often is available at $cm$ vertices, with some constant $c>0$, of which $o(m)$ are excluded.
+\end{enumerate}
+\step{Virtual places} For each short level choose $t$ further vertices of the same part, in levels that belong to neither the stage of a short level, $X$ or $Z$ nor to a neighbouring stage; for two short levels choose disjoint sets. In all restrictions that contain a short level, these vertices are declared active as well. So the number of active vertices is $m$ on both sides, and a restriction never contains a vertex twice.
+
+In each ball of radius $j_0$ the set of the changed places has at most $8340+2t\le n^{a_0/10}$ elements. Therefore Theorem~\ref{thm:restriction} applies to all restrictions, with the final sets. The entries of the sector $Z$ in part (iv) are $(1+o(1))Y_{xy}/p_0\asymp K/n$. In the low regime $\En_{E_s}(g)$ changes by at most a constant times $\sum_{x\in\Omega}g_x^2$, where $\Omega$ is the set of the changed places. By the choice of $j_0$ this is $O(n^{-1})\En_Y(g)$, and \eqref{eq:copyenergy} remains true. This proves Proposition~\ref{prop:placement}. \qed
+
+\subsection{Deleting reserved edges}\label{ss:deleting}
+Let $M'$ be a graph between the stages $s,s+1$ with bounded degree, of one of the following kinds: the set of the edges of all copies of $\Pat$ between these stages; or a perfect matching which is thin in one of the sectors belonging to the restrictions between these stages; or a union of a bounded number of such graphs. We claim that we can delete the edges of $M'$ from each of the sectors belonging to the restrictions between the two stages, and restore the degrees by a relative change of the other entries by $o(1)$.
+
+In the low regime \eqref{eq:copyenergy} and Corollary~\ref{cor:transfer}(i) show that $\En_{M'}(g)\le Cp_*\En_Y(g)$ for $g\in U_{p_*/4}$, as $p_*\asymp1/K$. By Corollary~\ref{cor:transfer}(ii) and the remark after it, the deletion costs a relative energy $O(K/n)$. In the high regime we argue directly: by Theorem~\ref{thm:restriction}(i) with \eqref{eq:highexponents}, the gap of each of these sectors is at least $n^{-1/50}$, so that $\En_{M'}(f)\le C\min_c\sum_x(f_x-c)^2\le Cn^{1/50}\En_Z(f)$. The entries of $Z$ are $O(K/n)$, so the deletion of those
+entries that belong to $M'$ costs a relative energy $O(n^{1/50}K/n)=o(1)$. In both cases Corollary~\ref{cor:deletion} applies. A matching that is thin in the new sector is thin in the old one.
+
+\subsection{From single commutators to a connected system}
+
+\begin{proposition}[Three matchings in the windows]\label{prop:network}
+In the situation of Proposition~\ref{prop:placement} one can choose, between any two consecutive stages of a window, three disjoint perfect matchings of edges of $G$ between these stages, which contain all edges of the copies of $\Pat$ between these stages, for the principal and the two auxiliary colours, such that the condition on the windows in Proposition~\ref{prop:termination}\textup{(a)} is satisfied. For any two levels in these stages, there is a sector whose support consists of edges of $G$ between these levels
+that do not belong to the three matchings, with positive entries $\asymp K/n$ and dispersion exponent $\frac{a_0}3$, and with gap at least $n^{-B_0-3}$.
+\end{proposition}
+\begin{proof}
+Fix a window and a last letter $e$, and consider only the levels whose words have the last letter $e$. We define the matchings for the reference setting of all commands. The edges of the copies are given. The rest consists of matchings in the sectors for the restrictions \ref{R2}. There are three kinds of transitions.
+
+\step{Transitions inside a phase} Let $i$ be the active lot. The edges of the principal colour in the copies form a bijection of the lot $i$ in the first stage to the lot $i$ in the second one, which preserves the position. For the principal colour we add a matching for each of the $20$ classes (lot, position) outside the lot $i$, from this class to the same class. For an auxiliary colour, the copies use one entire lot in each of the two stages, not necessarily the same one. We add one matching from the union of the two other lots in the first stage to the
+union of the two other lots in the second one.
+
+\step{Transitions between two phases of the same pass} There are no edges of copies. For the principal colour we choose a matching from each of the $30$ classes to the same class. For an auxiliary colour we choose one matching between the two whole stages (for the last letter $e$).
+
+\step{The junction, between the third and the fourth phase} For an auxiliary colour we proceed as before. For the principal colour, we require only that the position is preserved: for each position we choose a matching between the unions of the three classes with this position. For the positions $0$ and $1$ they will be chosen in a special way. The matchings at the junction are chosen after those at all other transitions.
+
+\step{The order of the choices} For each transition we proceed in the following order.
+\begin{enumerate}[label=(\arabic*)]
+\item Delete the edges of all copies of $\Pat$, for all three colours, from all sectors between the two stages. The set of these edges does not depend on the setting.
+\item Choose the matchings of the principal colour, at most $30$ of them, in sectors with disjoint sets of places. Delete them from all sectors.
+\item Choose the matching of the first auxiliary colour. Delete it from all sectors.
+\item Choose the matching of the second auxiliary colour. Delete it from all sectors, including those for the pairs of levels in \ref{R1}.
+\end{enumerate}
+In each step the matchings are thin; they exist by \ref{V4}, or by \ref{V1} at the junction. By Section~\ref{ss:deleting}, all these deletions are possible, and the sectors are changed only by factors $1+o(1)$. The errors of the successive steps do not accumulate: in each step we start again from the original sector of Theorem~\ref{thm:restriction} and delete the union of all edges reserved so far. This is a union of a bounded number of graphs as in Section~\ref{ss:deleting}, and the constant in the definition of a thin matching depends only on the exponents, not on the previous steps. So the three matchings are disjoint, and the last sentence of the proposition follows from Theorem~\ref{thm:restriction}, since the gap in \ref{R1} is at least $cp_*n^{-B_0}(1-o(1))$.
+
+\step{The junction for the principal colour} In the reference setting, along the first pass each path of the principal colour stays in the same class (lot, position). In the phase of its lot it runs through exactly one copy of $\Pat$, on the wire whose number is its position. So the paths through the first pass are partitioned into \emph{packets} of ten: the packets correspond to the copies in the first three phases, and each packet contains one path in each position. The same holds for the second pass. Let $\mathcal S_1,\mathcal S_2$ be the sets of the packets of the
+first and the second pass; both have $\frac1{10}\cdot\frac{mL}3$ elements. For each position $w$, the vertices in this position at the last stage before the junction correspond to the elements of $\mathcal S_1$, and those at the first stage after the junction to the elements of $\mathcal S_2$. So we can regard the sector for the position $0$ as a matrix with rows $\mathcal S_1$ and columns $\mathcal S_2$, and the transpose of the sector for the position $1$ as a matrix with rows $\mathcal S_2$ and columns $\mathcal S_1$. By \ref{V1} with the two classes
+$\mathcal S_1,\mathcal S_2$ there is a Hamilton cycle on $\mathcal S_1\cup\mathcal S_2$ that consists of a thin matching in the first and a thin matching in the second matrix. These are our matchings for the positions $0$ and $1$. The other eight positions are treated as usual.
+
+\step{Verification} The principal paths through the whole window, for the last letter $e$, correspond to their first vertices. The commands of a copy transpose the wires $0$ and $s$, $1\le s\le9$. So the ten paths of a packet, in the first or in the second pass, are connected with each other in the graph of Proposition~\ref{prop:termination}(a). A path which joins the packet $\mathbf s_1\in\mathcal S_1$ to $\mathbf s_2\in\mathcal S_2$ belongs to both packets. By the choice for the positions $0$ and $1$ all packets are linked in this way in a cycle. Hence the graph is
+connected. The paths of an auxiliary colour run through each copy from its first to its last stage on the ten wires of this colour. By Lemma~\ref{lem:commutator}(iii) their ends do not depend on the setting. By Lemma~\ref{lem:commutator}(ii) the three colours use the same places in all settings, so they always give perfect matchings between consecutive stages. Finally, all matchings preserve the last letter.
+\end{proof}

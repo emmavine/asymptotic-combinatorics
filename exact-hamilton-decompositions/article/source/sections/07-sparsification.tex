@@ -1,0 +1,107 @@
+\section{Choosing few edges without a loss in \texorpdfstring{$\log N$}{log N}}\label{sec:sparsification}
+
+The theorem in this section selects random subgraphs of a sector whose degree $g$ may be much smaller than $\log N$, and so that the gap is preserved up to a constant factor. It can be applied again inside the selected subgraphs. An approximation $\norm{R-Y}\le g^{-c}$ in the operator norm would not be sufficient, because the gap may be much smaller than $g^{-c}$; the estimate \eqref{eq:thin2} is
+relative.
+
+\begin{theorem}[Simultaneous sparsification]\label{thm:sparsification}
+Let polynomially many uniform sectors with exponents $(a_1,B_1,D_1)$ be given, and for each sector $Y$ a real number $g=g_Y$ with $n^\gamma\le g\le n^{C}$, where $\gamma,C>0$ are fixed. The set of all positive entries of all these matrices is partitioned into \emph{exclusion classes}. Each class contains at most one entry of each sector, and
+\begin{equation}\label{eq:exclusion}
+ \sum_{(Y,x,y)\in\text{class}}g_Y\,Y_{xy}\le1 .
+\end{equation}
+Then for large $n$ one can choose at most one entry of each class such that for each sector $Y$ the following holds. Let $A$ be the $0$-$1$ matrix of the chosen entries of $Y$, and $R=A/g$. Then
+\begin{align}
+ &\abs{\deg_R(x)-1}\le g^{-1/4}\ \text{ for all places }x,\qquad\norm{R-Y}=O(g^{-1/8}),\label{eq:thin1}\\
+ &\En_R=(1+O(g^{-1/8}))\,\En_Y,\label{eq:thin2}\\
+ &\Bigl\lvert\sum_{x\in U}\sigma_x(1-\deg_R(x))\Bigr\rvert\le O(g^{-1/4})\,\En_Y(\1_U)\ \text{ for every set $U$ of places.}\label{eq:thin3}
+\end{align}
+In particular there is a sector $Y'=(1+O(g^{-1/4}))R$ on the chosen entries. Its gap is at least half of the gap of $Y$, and its dispersion exponent is $\min(\frac{a_1}2,\frac\gamma{16})$.
+\end{theorem}
+\begin{proof}
+For each class we choose one of its entries, the entry $(Y,x,y)$ with probability $g_YY_{xy}$, or no entry with the remaining probability. The choices for different classes are independent; they are our variables. Entries of the same sector lie in different classes and are therefore independent. We fix a sector $Y$ and put $\tau=g^{-1/4}$.
+
+\step{Tests for the degrees} The first test at a place $x$ is $\abs{\deg_R(x)-1}\le\tau$. Here $\deg_R(x)-1$ is a sum of independent centred variables that are bounded by $1/g$, with total variance at most $1/g$. By Bernstein's inequality the test fails with probability at most $2\exp(-cg^{1/2})$.
+
+The second kind of test concerns $\beta_x=\sigma_x(1-\deg_R(x))$. Fix $A_0$ such that $n^{B_1+D_1-A_0}\le\tau$ for all the sectors. For a certain large $j$ we require $\abs{(P^j\beta)_x}\le n^{-A_0}$ for all $x$. For fixed $x$ let $f$ be the row $x$ of $P^j$. Then $\sum_yf_y\beta_y$ is centred, and changing the choice in one class changes it by at most $(f_y+f_{y'})/g$, where $yy'$ is the entry of $Y$ in this class. The sum of these bounds is polynomial, with an exponent
+that does not depend on $j$, and by \eqref{eq:shortproduct} their maximum is $O_j(n^{-a_1j})$. By the bounded differences inequality~\cite{McD89} the test fails with probability at most $\exp(-n^2)$, if $j$ is large enough.
+
+If all these tests are satisfied, \eqref{eq:thin3} follows from Lemma~\ref{lem:flow}, applied to $\beta$ (which is centred, since the number of rows is equal to the number of columns), and Lemma~\ref{lem:cutflow}.
+
+\step{Tests for rectangles} Let $S$ be a set of rows and $S'$ a set of columns such that $S\cup S'$ is connected in the graph of the support of $Y$, and let $m=\abs S+\abs{S'}$. The test is
+\begin{equation}\label{eq:rect}
+ \Bigl\lvert\sum_{x\in S,\,y\in S'}(R-Y)_{xy}\Bigr\rvert\le\tau m .
+\end{equation}
+This is a sum of independent centred variables that are bounded by $1/g$, with total variance at most $m/g$. So the failure probability is at most $2\exp(-cmg^{1/2})$. The number of connected sets with $m$ places that contain a given place is $\exp(O(m\log n))$: go around a spanning tree.
+
+For $m\le n^{D_1+2}$ we include all these tests in the resampling procedure, together with the tests for the degrees. Each test reads polynomially many variables. As $g^{1/2}\ge n^{\gamma/2}$ is much larger than $\log n$, the risk per variable is at most $\exp(-n^{\rho_1})$ for some $\rho_1>0$, also after summation over the sectors. For $m>n^{D_1+2}$ we do not include the test. It depends on at most $mn^{D_1}$ variables, so by Lemma~\ref{lem:resampling}(ii) the probability that \eqref{eq:rect} is false for the final outcome is at
+most $2\exp(-cmg^{1/2}+2mn^{D_1}\Gamma)\le2\exp(-c'mg^{1/2})$. The number of connected sets with $m$ places is at most $\exp(n^{D_1}+O(m\log n))$, and $mg^{1/2}$ is much larger than $n^{D_1}$ and $m\log n$. So the sum of these probabilities over all sets, all $m>n^{D_1+2}$ and all sectors is negligible.
+
+Hence we may assume \eqref{eq:rect} for all connected sets. Then it holds for all $S,S'$, with $m=\abs S+\abs{S'}$: decompose $S\cup S'$ into connected components.
+
+\step{The operator norm} Let $E=R-Y$. The sums of the absolute values in the rows and columns of $E$ are at most $3$. Let $f,f'\ge0$ be vectors of norm at most $1$, on the rows and on the columns, and write them in binary: $f=\sum_{i\ge0}2^{-i}\1_{S_i}$ and $f'=\sum_{i\ge0}2^{-i}\1_{S'_i}$. Then $\sum_i4^{-i}\abs{S_i}\le1$, and similarly for $S'_i$. Let $\nu\ge1$. The terms with $\abs{i-i'}\le\nu$ contribute to $\abs{f^\top Ef'}$ at most
+\[
+ \sum_{\abs{i-i'}\le\nu}2^{-i-i'}\,\tau\,(\abs{S_i}+\abs{S'_{i'}})\le C\tau2^\nu
+\]
+by \eqref{eq:rect}. For $i'>i+\nu$ we use that the sum of $\abs{E_{xy}}$ over $S_i\times S'_{i'}$ is at most $3\abs{S_i}$; these terms contribute at most $C2^{-\nu}$, and so do the terms with $i>i'+\nu$. We choose $2^\nu\asymp\tau^{-1/2}$. Splitting general vectors into their positive and negative parts we obtain $\norm E=O(\tau^{1/2})$. This is \eqref{eq:thin1}.
+
+\step{Relative comparison of the energies} We decompose a function on the places as $g_0+v$ with $g_0\in U_{1/2}$ and $v$ orthogonal to $U_{1/2}$. We may assume that $g_0$ is centred. As $P$ is symmetric, $\En_Y(g_0+v)=\En_Y(g_0)+\En_Y(v)$. Let $E_{xy}$ also denote the entry for the two places $x,y$ in either order, and
+\[
+ H_x(g_0)=\sum_yE_{xy}\bigl(g_0(x)-g_0(y)\bigr)\qquad\text{for all places }x.
+\]
+Then $\Ein\En_R(g_0)=\En_Y(g_0)$. For fixed $x$ the variables $E_{xy}$ are independent and centred with variance at most $Y_{xy}/g$, so $\Ein\sum_xH_x(g_0)^2\le2g^{-1}\En_Y(g_0)$. The forms $R_{xy}(g_0(x)-g_0(y))^2$ and $H_x(g_0)^2$ are bounded by a polynomial factor times the sum of the squares of $g_0$ over a ball of radius $1$. By Lemma~\ref{lem:slowforms} the final outcome satisfies
+\[
+ \abs{\En_R(g_0)-\En_Y(g_0)}\le g^{-1}\En_Y(g_0),\qquad\sum_xH_x(g_0)^2\le3g^{-1}\En_Y(g_0)
+\]
+for all $g_0$, except with negligible probability. By \eqref{eq:fast} we have $\norm v_2^2\le2\En_Y(v)$, and \eqref{eq:thin1} gives $\abs{\En_R(v)-\En_Y(v)}=O(g^{-1/8})\norm v_2^2=O(g^{-1/8})\En_Y(v)$. The mixed term is
+\[
+ \sum_{x,y}E_{xy}(g_0(x)-g_0(y))(v_x-v_y)=\sum_xv_xH_x(g_0),
+\]
+where the second sum is over all places. Its absolute value is at most $\norm v_2(3g^{-1}\En_Y(g_0))^{1/2}=O(g^{-1/2})(\En_Y(v)\En_Y(g_0))^{1/2}$. This proves \eqref{eq:thin2}.
+
+\step{The sector} By \eqref{eq:thin3} and \eqref{eq:thin2} the condition \eqref{eq:cut} holds for the matrix $R$, the function $\beta$ and some $t=O(g^{-1/4})$. So Lemma~\ref{lem:cutflow} gives a doubly stochastic matrix $Y'=(1+O(g^{-1/4}))R$. Its gap is controlled by \eqref{eq:thin2}. For sets $S,S'$ of polynomial size $\norm{Y'_{S,S'}}\le(1+o(1))\norm{R_{S,S'}}\le(1+o(1))\bigl(n^{-a_1}+O(g^{-1/8})\bigr)$, and $g^{-1/8}\le n^{-\gamma/8}$.
+\end{proof}
+
+In Section~\ref{sec:reserve} an exclusion class will consist of all entries that belong to one physical edge. With such classes the theorem cannot be applied directly to a symmetric sector in the case of one part, where the edge $xy$ gives the two entries $(x,y)$ and $(y,x)$ of the same sector. This does not occur below: the rows and the columns of our
+sectors are vertices in different stages.
+
+\subsection{Regular subgraphs}
+
+\begin{lemma}[Integral regular subgraph with prescribed edges]\label{lem:integral}
+Let $F$ be a matrix with entries in $[0,\frac13]$ whose row and column sums are integers. Let $E$ be a set of positive entries of $F$ with $\En_E\le\eta\En_F$, where $\eta\le\frac14$. Then there is a set of positive entries of $F$ that contains $E$ and has the same degrees as $F$.
+\end{lemma}
+\begin{proof}
+Replace the entries of $F$ in $E$ by $1$. To restore the degrees we need a flow on the entries outside $E$ whose divergence is, up to the sign, $\sigma_x$ times the weight added at $x$. The absolute value of its sum over a set $U$ is at most $\En_E(\1_U)\le\eta\En_F(\1_U)$. The entries outside $E$ have the energy at least $\En_F-\En_E\ge(1-\eta)\En_F$. By Lemma~\ref{lem:cutflow} there is such a flow, which changes these entries at most by the
+factor $\frac\eta{1-\eta}\le\frac13$, so they remain in $[0,1]$. Hence there is a matrix with entries in $[0,1]$ with the required degrees and with the value $1$ on $E$. By the integrality of flows with integral capacities, there is also such a matrix with entries in $\{0,1\}$.
+\end{proof}
+
+\begin{corollary}[Regular sector]\label{cor:regular}
+Let $Y$ be a sector with exponents $(a_1,B_1,D_1)$, and let $h$ be an integer with $h\ge n^\gamma$ and $h\max Y\le n^{-\zeta}$, where $\gamma,\zeta>0$ are fixed. For large $n$ the support of $Y$ contains a set of entries with all degrees equal to $h$ whose matrix, divided by $h$, is a sector with gap at least half of the gap of $Y$ and with dispersion exponent
+$\min(\frac{a_1}2,\frac\gamma{32},\frac\zeta8)$.
+\end{corollary}
+\begin{proof}
+Let $\epsilon=n^{-\nu}$ with $\nu=\min(\frac\gamma{16},\frac\zeta4)$, and $g=(1-\epsilon)h$. We apply Theorem~\ref{thm:sparsification} to $Y$ and $g$; every class consists of one entry. We obtain a set $A$ of entries, with $\En_A=(1+o(1))g\En_Y$. We want to add entries outside $A$. Start with the weight $\epsilon hY$ outside $A$. In order that all degrees become $h$, we need a flow on these entries that corrects two errors: the difference between $\deg_A$ and $g$, and the
+weight $\epsilon hY$ that is missing on $A$. For a set $U$, their contributions are at most $O(g^{3/4})\En_Y(\1_U)$, by \eqref{eq:thin3}, and
+\[
+ \epsilon h(\max Y)\En_A(\1_U)\le2\epsilon h\,n^{-\zeta}\En_Y(\1_U).
+\]
+(Here we used $g\max Y\le n^{-\zeta}$.) The energy of $\epsilon hY$ outside $A$ is at least $(1-o(1))\epsilon h\En_Y$, for the same reason. As $g^{3/4}=o(\epsilon h)$, the required flow changes the weights by a factor $1+o(1)$; they remain in $[0,1]$. By integrality there is a set $A''$ of entries outside $A$ such that $A\cup A''$ has all degrees equal to $h$.
+
+The gap is at least $(1-o(1))$ times the gap of $Y$, because $\En_{A\cup A''}\ge\En_A$. The degrees of $A''$ are at most $2\epsilon h$, so the norm of its matrix divided by $h$ is at most $2n^{-\nu}$. The matrix of $A$ divided by $h$ is controlled as in Theorem~\ref{thm:sparsification}.
+\end{proof}
+
+\subsection{Short levels}
+One of the levels, or two in the case of two parts, has fewer vertices than the others. The next lemma deals with the edges at such a level.
+
+\begin{lemma}[Boundary of a short level]\label{lem:short}
+Let $Y$ be a sector with exponents $(a_1,B_1,D_1)$ and $m$ rows, let $1\le t\le n^{a_1/4}$, let $h\ge2$ be an integer with $h\max Y=o(1)$, and let $E$ be a set of positive entries of $Y$ with $\En_E=o(h)\En_Y$. Remove $t$ columns, and let $S$ be a set of $ht$ rows. For large $n$ there is a set of positive entries of $Y$ in the remaining rectangle which contains all remaining entries of $E$, has degree $h$ at all columns and at the rows outside $S$, and degree $h-1$
+at the rows in $S$. The same is true with rows and columns exchanged. If we remove $t$ rows and $t$ columns, there is a set of entries which contains all remaining entries of $E$ and has degree $h$ at all remaining places.
+\end{lemma}
+\begin{proof}
+Partition $S$ into $h$ sets of size $t$. For each of them, remove these rows and the $t$ given columns, and let $Y^{(i)}$, $1\le i\le h$, be the sector from Lemma~\ref{lem:removal}, extended by $0$ to the removed rows. Let $F=\sum_iY^{(i)}$, on the rectangle without the $t$ columns. This matrix has the required degrees, and $(1-o(1))(h-1)Y\le F\le(1+o(1))hY$. In the last case of the lemma we take $h$ times the sector for the remaining square.
+
+Let $E'$ be the set of the remaining entries of $E$. We compare its energy with that of $F$. Let $f$ be a function on the remaining places; we may assume that its sum is $0$. We extend it by $0$ to a centred function $\tilde f$ on all places. The restriction $Y_{\rm rest}$ of $Y$ to the remaining rectangle satisfies $\En_Y(\tilde f)=\En_{Y_{\rm rest}}(f)+\sum_x\eta_xf_x^2$, where $\eta_x$ is the weight lost by $x$. By \eqref{eq:loss} the last sum is
+$o(1)\En_Y(\tilde f)$; for this estimate it is not needed that equally many rows and columns are removed. Hence
+\[
+ \En_{E'}(f)\le\En_E(\tilde f)=o(h)\En_Y(\tilde f)=o(h)\En_{Y_{\rm rest}}(f)=o(1)\En_F(f).
+\]
+Now apply Lemma~\ref{lem:integral}.
+\end{proof}

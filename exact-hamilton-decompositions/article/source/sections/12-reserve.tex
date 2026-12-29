@@ -1,0 +1,86 @@
+\section{Construction of the reserve}\label{sec:reserve}
+
+In this section we prove Theorem~\ref{thm:reserve}, with the constants of Section~\ref{ss:exponents}. We start with the levels, the copies of $\Pat$, and the three matchings between any two consecutive stages of a window that are provided by Propositions~\ref{prop:placement} and~\ref{prop:network}. The arcs of these matchings, oriented towards the next stage, belong to $D$. We call them \emph{designated}. For the moment all levels have the size $m$, with the virtual places.
+
+\subsection{Disjoint supports}
+\step{The sectors} By Propositions~\ref{prop:placement} and~\ref{prop:network} there is, for any two levels in consecutive stages, a sector whose support does not contain designated edges. We consider the following \emph{demands}.
+\begin{enumerate}[label=(\arabic*)]
+\item For each level and its deterministic successor: this sector, for arcs of $D$; and once more this sector, transposed, for arcs of $D^-$ in the opposite direction.
+\item For the $j$-th decisive transition and each suffix $(z_{j+1},\dots,z_T)$: a sector for the free arcs, whose rows and columns are the vertices in the $3^j$ levels with this suffix in the two stages. Its block for a pair of words $z,z'$ is the sector for these two levels, divided by $2\cdot3^{j-1}$, if $z'_j\ne z_j$, and $0$ if $z_j'=z_j$.
+\end{enumerate}
+We check that the matrix $Y$ in (2) is a sector. For each word $z$ there are $2\cdot3^{j-1}$ words $z'$ with the same suffix and $z_j'\ne z_j$, and conversely; so $Y$ is doubly stochastic. Both $Y$ and $Y^\top$ map functions that are constant on each level to such functions, and functions whose sum is $0$ on each level to such functions. On the first space, $Y$ acts as the tensor product of the matrix with all entries $3^{-(j-1)}$, for the letters before the $j$-th, and the $3\times3$ matrix with $0$ on the
+diagonal and $\frac12$ elsewhere; the singular values are $1$, $\frac12$ and $0$, and $1$ is simple. On the second space, if the second singular values of all blocks are at most $1-\lambda$, the norm of $Y$ is at most $1-\lambda$, because the matrix of the numbers $\frac1{2\cdot3^{j-1}}\1[z'_j\ne z_j]$ has norm $1$. So the gap of $Y$ is at least $\min(\lambda,\frac12)$. In the same way norms of small submatrices are bounded by the maximum over the blocks.
+
+So all demands are uniform sectors with dispersion exponent $\frac{a_0}3$, gap at least $n^{-B_0-3}$ and positive entries $\asymp K/n$, where the constants may depend on $L$.
+
+\step{Making them disjoint} We apply Theorem~\ref{thm:sparsification} to all demands, with the parameter $m_0\ge n^{1/2}$. An exclusion class consists of all entries, in all demands, that correspond to the same physical edge of $G$, in any direction. The rows and columns of a demand are disjoint sets of vertices, since they belong to different stages, and virtual places are vertices from levels which are far away. So every demand contains a physical edge at most once. A vertex occurs in its own level, and perhaps as a virtual place in one short level. So a
+physical edge occurs in at most four pairs of levels, and for each pair there is a bounded number of demands. Hence the sum in \eqref{eq:exclusion} is $O(m_0K/n)=O(n^{-\kappa})$.
+
+We obtain for each demand a sector $Y_0$ on the chosen entries, whose positive entries are $(1+o(1))/m_0$. All these supports are disjoint as sets of physical edges. The dispersion exponent is $\min(\frac{a_0}6,\frac1{32})\ge\frac{a_0}{10}$ and the gap is at least $n^{-B_0-4}$.
+
+\subsection{Regular subgraphs}\label{ss:regular}
+In the supports for $D^-$ we shall choose regular graphs of degree $b$. For $D$, the degrees are given in Table~\ref{tab:degrees}. Transitions between a window and the stages outside are ordinary.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+transition&designated&deterministic&free\\\midrule
+ordinary (not decisive, not inside a window)&$0$&$h$&$0$\\
+inside a window&$3$&$h-3$&$0$\\
+first decisive transition&$0$&$H$&$h-H$\\
+$j$-th decisive transition, $2\le j\le T$&$0$&$h-h_j$&$h_j$\\
+\bottomrule
+\end{tabular}
+\caption{The degrees of $D$ at the transitions. The segment of the short levels is treated separately.}\label{tab:degrees}
+\end{table}
+
+\step{Free parts} For a free demand let $u=h-H$ or $u=h_j$ be the degree in the table. We apply Corollary~\ref{cor:regular} to $Y_0$ and $u$. We have $u\ge r\ge n^{\kappa/11}$ and $u\max Y_0=O(h/m_0)\le n^{-\kappa}$. So we get a $u$-regular graph whose matrix divided by $u$ is a sector with gap at least $n^{-B_0-5}$ and dispersion exponent
+\[
+ \min\Bigl(\frac{a_0}{20},\frac\kappa{352},\frac\kappa8\Bigr)\ge\frac\kappa{500}.
+\]
+
+\step{Private sectors} Let $Y_0$ be the sector for a deterministic demand of $D$. We apply Theorem~\ref{thm:sparsification} to $p$ copies of $Y_0$ with the parameter $g=\lfloor n^\gamma\rfloor\ge n^{\gamma/2}$, where an exclusion class consists of the $p$ copies of the same entry. This is possible since $pg\max Y_0=O(pg/m_0)=o(1)$. We obtain $p$ sectors with disjoint supports, one for each colour of the first phase. Their dispersion exponent is $\min(\frac{a_0}{20},\frac\gamma{32})>a_2$, their positive entries are
+$(1+o(1))/g$, and their gap is at least $n^{-B_0-5}$. These are the private sectors. Let $E$ be the union of their supports. By \eqref{eq:thin2}
+\begin{equation}\label{eq:mandatory}
+ \En_E\le2pg\,\En_{Y_0}.
+\end{equation}
+
+\step{Deterministic parts} Let $u$ be the degree in the column ``deterministic'' of Table~\ref{tab:degrees}. By \eqref{eq:hj} and \eqref{eq:hierarchy}, $u\ge H$. We apply Lemma~\ref{lem:integral} to $F=uY_0$ and $E$. We have $u\max Y_0=o(1)$, and $\En_E\le(2pg/u)\En_F=o(1)\En_F$ because $pg\ll H$. This gives a $u$-regular graph which contains all private supports. For $D^-$ we apply the same lemma with $u=b$ and $E=\emptyset$.
+
+\subsection{The short levels}\label{ss:shortlevels}
+If $t=0$, there are no virtual places and no skips, and the transitions at the short levels are treated like all others. Let $t\ge1$; now we remove the virtual places. By Proposition~\ref{prop:placement} there is a sector for the pair $X,Z$, and hence a perfect matching between $X$ and $Z$. We choose $(h+b)t$ of its edges, which is possible since $m$ is larger than every power of $n$. We orient $ht$ of them from $X$ to $Z$; they belong to $D$, and are called \emph{skips}. The other $bt$ are oriented from $Z$ to $X$ and belong to $D^-$. None of these edges occurs elsewhere between real places, because the stages of $X$ and $Z$ are not consecutive.
+
+Consider the passage from $X$ to the first short level, with the sector $Y_0$ of the demand for $D$, whose columns are the $m-t$ real and the $t$ virtual places. We apply Lemma~\ref{lem:short}, with the dispersion exponent $\frac{a_0}{10}$. It gives a set of entries of $Y_0$ between $X$ and the real places which has degree $h$ at all columns, degree $h-1$ at the $ht$ vertices of $X$ where skips begin, and degree $h$ at the other vertices of $X$, and which contains all entries of $E$ between real places. The hypotheses hold, since $t=O(n^\kappa)\le n^{a_0/40}$, and
+$\En_E=O(pg)\En_{Y_0}=o(h)\En_{Y_0}$. For the passage from the last short level to $Z$ we exchange the roles of rows and columns: the degree is $h$, except at the $ht$ vertices of $Z$ where skips end; there it is $h-1$. If there are two short levels, we use the last part of the lemma for the passage between them. For $D^-$ we argue in the same way, with $b$ instead of $h$ and $E=\emptyset$.
+
+Now $D$ and $D^-$ are defined. $D$ has all in- and out-degrees equal to $h$, $D^-$ has all in- and out-degrees equal to $b$, no physical edge is used twice, and no virtual place is involved.
+
+\subsection{The remaining graph}
+We prove part (i) of Theorem~\ref{thm:reserve}. Let $E_D$ be the block of the edges of $D\cup D^-$ in the block of $G$, as a $0$-$1$ matrix. All its degrees are $\Delta=2h+2b=o(n^{1-\kappa})$. The block of $G_0$ is $dW-E_D$. We claim that
+\begin{equation}\label{eq:reservecost}
+ \En_{E_D}=o(d)\,\En_W .
+\end{equation}
+
+In the regime of high degree, $\En_{E_D}(f)\le2\Delta\norm f_2^2\le2\Delta n^{1/1000}\En_W(f)$ for centred $f$, and $d>n^2$.
+
+In the regime of low degree, $Y=W$ and $d=n$. Let $f=g+v$ with $g\in U_{1/2}$ and $v\perp U_{1/2}$. By \eqref{eq:fast} we have $\En_{E_D}(v)\le2\Delta\norm v_2^2\le4\Delta\En_W(v)$. For $g$ we use that all edges of $D\cup D^-$ join levels in consecutive stages, or $X$ and $Z$. So $E_D$ is contained in the union of the restrictions of $dW$ to the pairs of levels in \ref{R1}, in both directions. By Theorem~\ref{thm:restriction}(ii) each of them has on $U_{1/2}\subset U_{p_*/4}$ the energy $O(dK^{-2})\En_W(g)$. There are $O(K)$ of them, as $L$ is a constant.
+(In the case of one part the transposed pairs are obtained by exchanging the values of $g$ on the row and on the column of each vertex; since $W$ is symmetric, this preserves $\En_W$ and $U_{1/2}$.) Hence $\En_{E_D}(g)=O(d/K)\En_W(g)$. As $\En_{E_D}(g+v)\le2\En_{E_D}(g)+2\En_{E_D}(v)$ and $\En_W(g+v)=\En_W(g)+\En_W(v)$, this proves \eqref{eq:reservecost}.
+
+Since $d_0=(1-o(1))d$, it follows that $W_0=(dW-E_D)/d_0$ satisfies $\En_{W_0}\ge(1-o(1))\En_W$. Moreover $W_0\le(d/d_0)W$ entrywise. This proves (i).
+
+\subsection{The absorption property}
+We prove part (ii). Let $Q$ be a balanced orientation of a $2q$-regular subgraph of $G_0$, and $F=Q\cup D^-$. This is an oriented graph with all in- and out-degrees equal to $a_*=q+b$. We verify the hypotheses of Theorem~\ref{thm:absorption} for the levels in the order $V_1,\dots,V_J$ of Section~\ref{ss:levels}. In every passage from $V_i$ to $V_{i+1}$ the graph $D^-$ contains at least $b(m-t)\ge\frac12bm$ arcs from $V_{i+1}$ to $V_i$; this is also true for the passages at the short levels, if we do not count the arcs from $Z$ to $X$. In the case of two parts $J$ is even,
+$F$ is bipartite, and the two parts have the same size. We choose $(p-a_*)t$ of the $ht$ skips in $D$ for hypothesis (b). The private sectors are those constructed above, for the deterministic passages; their supports between real places are contained in $D$. The inequalities between the exponents are in Table~\ref{tab:exponents}; and $p\ge n^{1/2}$.
+
+So there are $p$ Hamilton cycles that contain all arcs of $Q\cup D^-$. The other arcs in these cycles are in $D$. At each vertex the $p$ cycles use $p-a_*$ outgoing and $p-a_*$ incoming arcs of $D$. All these arcs are chosen skips or belong to private supports, hence to the deterministic parts. The free parts and the designated matchings have not been touched. Let $D'$ be the graph of the remaining arcs of $D$. All its in- and out-degrees are $h-(p-a_*)=h'$. We verify the hypotheses of Proposition~\ref{prop:termination}.
+
+(a) At an ordinary transition, all outgoing arcs of $D$ from a level lead to its successor. So the remaining bipartite graph between the two levels is $h'$-regular, and between two stages of a window the arcs that are not designated form $(h'-3)$-regular graphs. The property of the designated matchings is Proposition~\ref{prop:network}.
+
+(b) If $t=0$, combine perfect matchings between consecutive levels. Let $t\ge1$, and consider the short levels. The remaining number of skips is $ht-(p-a_*)t=h't$. Let $\Sigma,\Sigma'$ be the first and the last short level, which may be equal. Consider the bipartite graph with rows $X\sqcup\Sigma'$ and columns $\Sigma\sqcup Z$, whose edges are the remaining arcs from $X$ to $\Sigma$, from $\Sigma'$ to $Z$, and the remaining skips from $X$ to $Z$. If $\Sigma=\Sigma'$, its vertices occur once as rows and once as columns. The graph is $h'$-regular. By K\"onig's theorem it is a union of $h'$ perfect matchings. In each of them the
+$m-t$ vertices of $\Sigma$ are matched with vertices of $X$, so exactly $t$ vertices of $X$ are matched with vertices of $Z$. If $\Sigma\ne\Sigma'$, the arcs from $\Sigma$ to $\Sigma'$ also form an $h'$-regular bipartite graph, and we combine each of the matchings above with one of its perfect matchings. This gives the $h'$ families of paths.
+
+(c) At the $j$-th decisive transition with $j\ge2$ the deterministic part has the degree $h-h_j-(p-a_*)=h'-h_j$, and the free part is $h_j$-regular; divided by $h_j$ it is a sector with exponents better than $(a_3,B_0+10,D_0+10)$. At the first decisive transition we declare \emph{all} remaining arcs to be free; this is allowed, because the deterministic passage changes the first letter and preserves the others. The degree is $(h-H)+H-(p-a_*)=h'=h_1$. The matrix, divided by $h'$, is the sum of $\frac{h-H}{h'}$ times the sector of the free part, and
+of a matrix with norm at most $\frac H{h'}=O(n^{-\delta_0/4+4\kappa})$. The first summand guarantees the gap. The dispersion exponent is at least $a_3$, because $\frac\kappa{500}>a_3$ and $\frac{\delta_0}4-4\kappa>a_3$. All these estimates are uniform; they do not depend on $Q$ or on the choice of the $p$ cycles.
+
+So Proposition~\ref{prop:termination} gives $h'$ further Hamilton cycles, and together we have $p+h'=q+b+h$. This proves Theorem~\ref{thm:reserve}. \qed

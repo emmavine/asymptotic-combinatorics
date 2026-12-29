@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Decomp.Meaning.hasExactDecomposition_iff",
+    "Decomp.Meaning.numDec_eq_partitions",
+    "Decomp.oddGraphTheorem_unconditional",
+    "Decomp.middleLevelsTheorem_unconditional",
+    "Decomp.Count.oddGraphCounting",
+    "Decomp.Count.middleLevelsCounting",
+    "Decomp.johnsonTheorem_unconditional",
+    "Decomp.CountLarge.johnsonCounting_all",
+    "Decomp.Pattern.criterion"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

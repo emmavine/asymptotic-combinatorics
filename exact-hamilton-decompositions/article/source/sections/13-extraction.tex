@@ -1,0 +1,62 @@
+\section{Extraction of most cycles, and counting}\label{sec:extraction}
+
+In this section we deduce Theorem~\ref{thm:criterion} from Theorem~\ref{thm:reserve}. Let $D,D^-$ be a reserve in $G$, and $G_0=G\setminus(D\cup D^-)$, of degree $d_0=d-2h-2b$.
+
+\subsection{Parity}\label{ss:parity}
+If $d$ is odd, so is $d_0$, and $N$ is even. By Theorem~\ref{thm:reserve}(i) the normalised block of $G_0$ is a weak sector with exponents $(4a_0,B_0+1,D_0)$. By Theorem~\ref{thm:law}, applied as in the proof of Corollary~\ref{cor:peelgraph}, $G_0$ has a Hamilton cycle whose block has an energy of at most $2\Csh\En_{W_0}$. Every second edge of this cycle forms a perfect matching of $G_0$, whose energy is not larger. We put it aside once and for all, and remove it
+from $G_0$. This costs a relative energy $O(1/d_0)$. If $d$ is even we remove nothing. In both cases let $G_1$ be the resulting graph and $d_1$ its degree, which is even, and $W_1$ its normalised block. It is a weak sector with dispersion exponent $a_0$ and exponents $B_0+3,D_0+3$. More precisely, in the regime of high degree its gap is at least $\frac14n^{-1/1000}$.
+
+It is important that the matching is chosen \emph{after} the reserve. Otherwise it could destroy the random copies of $\Pat$.
+
+\subsection{The random extraction}
+We remove Hamilton cycles from $G_1$ one after another, until the degree is $2q$. Let $u$ be the current degree, $W_{(u)}$ the current normalised block; the next cycle is chosen with a random orientation according to the law of Theorem~\ref{thm:law} for $W_{(u)}$ (one part) or for the two blocks $W_{(u)}$, $W_{(u)}^\top$ (two parts). All its arcs have the weight $1/u$.
+
+\step{Low degree} We have $2q/d_1\ge n^{-2\delta_0}\ge n^{-2\delta_*}$. By the choice of $\delta_*$ in Section~\ref{ss:exponents}, Corollary~\ref{cor:peelgraph} shows that the blocks $W_{(u)}$ remain weak sectors with fixed exponents, for all possible choices of the cycles. So the extraction never fails.
+
+\step{High degree} Here the number of steps may be so large that $2q/d_1$ is smaller than every power of $1/n$, and we use the randomness. Let $\mathcal L_u=I-P_u$, where $P_u$ is the walk of $W_{(u)}$, so that $\En_{W_{(u)}}(f)=\ip f{\mathcal L_uf}$, and let $\mathcal L=\mathcal L_{d_1}$. We consider these matrices on the space of centred functions, where $\mathcal L$ is positive definite, and put $R_u=\mathcal L^{-1/2}\mathcal L_u\mathcal L^{-1/2}$. We stop the process at the first $u$ with
+\begin{equation}\label{eq:stop}
+ \norm{R_u-I}>n^{-a_0/2},
+\end{equation}
+and let $R_{u'}=R_u$ for all $u'<u$ in this case. Suppose that the process has not been stopped at $u$. Then the gap of $W_{(u)}$ is at least half of the gap of $W_1$. Moreover $\norm{\mathcal L_u-\mathcal L}\le2n^{-a_0/2}$, and hence $\norm{W_{(u)}-W_1}\le2n^{-a_0/2}$. So $W_{(u)}$ is a weak sector with exponents $(\frac{a_0}4,B_0+4,D_0+3)$, and Theorem~\ref{thm:law} applies with a constant $\Csh$ which does not depend on $u$.
+
+Let $F$ be the block of the edges of the chosen cycle, with all degrees equal to $2$, let $\mathcal L_F$ be the matrix of the form $\En_F$, and $\Phi_u=\mathcal L^{-1/2}\mathcal L_F\mathcal L^{-1/2}$. As $(u-2)W_{(u-2)}=uW_{(u)}-F$, we have
+\[
+ R_{u-2}-R_u=\frac{2R_u-\Phi_u}{u-2},\qquad0\preceq \Phi_u\preceq2\Csh R_u,\qquad\E[\Phi_u\mid\text{the past}]=2R_u ;
+\]
+the last equality follows from Theorem~\ref{thm:law}(i), since the expectation of $F$ is $2W_{(u)}$. So $(R_u)$ is a matrix martingale, also after the time when it is stopped. As $\norm{R_u}\le2$, its increments are bounded by $C/(u-2)$, and $\sum_{u>2q}(u-2)^{-2}=O(1/q)$. The matrix version of Azuma's inequality \cite[Theorem~7.1]{Tro12}, applied to $R_{2q}-I$ and $I-R_{2q}$, shows that the process is stopped with probability at most
+\[
+ 4N\exp(-cqn^{-a_0})=o(1),
+\]
+since $qn^{-a_0}\ge n^{1/2}$ and $\log N\le n^{1/1000}$. So with probability $1-o(1)$ we reach the degree $2q$.
+
+\subsection{Existence}
+Consider a possible outcome of the extraction that reaches the degree $2q$. All vertices of the remaining graph have the even degree $2q$, so we can orient each of its components along an Euler tour. We obtain a balanced orientation $Q$. By Theorem~\ref{thm:reserve}(ii), the arcs of $Q\cup D^-\cup D$ are partitioned into $q+b+h$ Hamilton cycles. Together with the $\frac12(d_1-2q)$ cycles that have been extracted, these are
+\[
+ \frac{d_1}2+b+h=\Bigl\lfloor\frac d2\Bigr\rfloor
+\]
+cycles. With the perfect matching, if $d$ is odd, we have an exact Hamilton decomposition of $G$.
+
+\subsection{Counting}\label{ss:counting}
+\step{Lower bound} An \emph{extraction} is a sequence of $\frac12(d_1-2q)$ oriented Hamilton cycles of $G_1$ that can occur in the process and reaches the degree $2q$. By Theorem~\ref{thm:law}(ii) the process produces a given extraction with a probability of at most
+\[
+ \exp\Bigl(\sum_u\bigl(N+o(N)-N\log u\bigr)\Bigr),\qquad u=d_1,d_1-2,\dots,2q+2,
+\]
+where $o(N)$ is uniform in $u$. As an extraction is produced with probability at least $\frac12$, there are at least
+\[
+ \tfrac12\exp\Bigl(N\sum_u(\log u-1)-o(Nd)\Bigr)
+\]
+of them. We complete each of them to an exact decomposition of $G$, as above. How many extractions can lead to the same decomposition? Each of them is a sequence of different cycles of the decomposition, with orientations; so there are at most $2^{d/2}\lfloor d/2\rfloor!$, whose logarithm is $O(d\log d)=o(Nd)$. Comparing the sum with an integral,
+\[
+ \sum_u(\log u-1)=\tfrac12\bigl(d_1\log d_1-2d_1\bigr)-\tfrac12\bigl(2q\log(2q)-4q\bigr)+O(\log d).
+\]
+Moreover $d-d_1\le2h+2b+1$ and $q$ are $O(n^{1-\kappa})$, so that $(d-d_1+q)\log d=o(d)$: this is clear if $d=n$, and in the regime of high degree we have $d>n^2$ and $\log d\le\log N\le n^{1/1000}$. This proves $\log\Dec(G)\ge\frac{Nd}2(\log d-2)-o(Nd)$.
+
+\step{Upper bound} This holds for every $d$-regular graph. We count the sequences of $\lfloor d/2\rfloor$ oriented Hamilton cycles with disjoint edge sets; the perfect matching, if $d$ is odd, is then determined. If the edges of some cycles have been removed and the degree is $u$, an oriented Hamilton cycle of the remaining graph is a permutation supported on its adjacency matrix. By Br\`egman's inequality~\cite{Bre73} there are at most $(u!)^{N/u}$ of them. As $\frac1u\log u!=\log u-1+O(\frac{\log(2u)}u)$, the logarithm of the number of sequences is
+at most
+\[
+ N\sum_{u=d,d-2,\dots}\Bigl(\log u-1+O\Bigl(\frac{\log(2u)}u\Bigr)\Bigr)=\frac{Nd}2(\log d-2)+O(N\log^2(2d)),
+\]
+where $u\ge2$ in the sum. Since $d\ge\ell^a\to\infty$, the error is $o(Nd)$. This proves \eqref{eq:criterioncount}.
+
+\subsection{Symmetric graphs}
+Suppose that the automorphism group of $G$ is transitive on the edges. Fix an exact Hamilton decomposition with an order of its cycles, and apply a uniformly random automorphism. Then every edge lies in the $i$-th cycle with probability $N/\abs{E(G)}=2/d$, and in the perfect matching, if there is one, with probability $1/d$. This completes the proof of Theorem~\ref{thm:criterion}. \qed

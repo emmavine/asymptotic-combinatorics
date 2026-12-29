@@ -1,0 +1,124 @@
+\section{The levels, and the second phase}\label{sec:architecture}
+
+\subsection{The choice of the exponents}\label{ss:exponents}
+We now choose all constants. The order is important: $\delta_3$ below comes from \cite{V}, and must not depend on $T$. Real numbers are rounded to integers where this is necessary.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2.2em]
+\item $a_0,B_0,D_0$ were fixed in Section~\ref{ss:scale}. Let $\delta_*\le\frac1{100}a_0$ be so small that $\delta_*\le\frac12\delta$ for the number $\delta$ in Corollary~\ref{cor:peelgraph} for the exponents $(a_0,B_0+3,D_0+3)$. Let $0<\delta_0<\delta_*$, and
+\[
+ q=\Bigl\lfloor\frac{n^{1-\delta_0}}2\Bigr\rfloor,\qquad p=\lfloor n^{1-\delta_0/2}\rfloor,\qquad\gamma=\frac{\delta_0}8,\qquad g=\lfloor n^\gamma\rfloor,\qquad H=\lfloor n^{1-\delta_0/4}\rfloor .
+\]
+\item Let $a_2=\frac\gamma{100}$, then $0<\beta<10^{-5}a_2$, then $0<\kappa<\frac\beta{100}$, and
+\[
+ b=\lfloor n^{1-\delta_0/2-\beta}\rfloor,\quad a_*=q+b,\quad h=\lfloor n^{1-4\kappa}\rfloor,\quad m_0=\lfloor n^{1-2\kappa}\rfloor,\quad r=\lfloor n^{\kappa/10}\rfloor,\quad h'=h-p+a_* .
+\]
+\item Let $a_3=\frac\kappa{2000}$, and let $\delta_3$ be the number $\delta$ in Corollary~\ref{cor:closingmany} for the exponents $(a_3,B_0+10,D_0+10)$.
+\item Let $T\ge2$ be an integer with $\frac2T<\delta_3$, and $L=3^T$. We choose integers
+\begin{equation}\label{eq:hj}
+ h'=h_1>h_2>\dots>h_T>h_{T+1}=r\qquad\text{with}\quad n^{-\delta_3}\le\frac{h_{j+1}}{h_j}=o(1)\quad(1\le j\le T),
+\end{equation}
+for instance by rounding a geometric progression; note that $h'/r$ lies between $n^{1/2}$ and $n$.
+\end{enumerate}
+In this list $\delta_0,\beta,\kappa$ are functions of the previous constants. The number $L$ is a constant: it does not depend on $n$, and none of the exponents depends on it. We have
+\begin{equation}\label{eq:hierarchy}
+ r\ll q\ll b\ll p\ll pg\ll H\ll h\ll m_0\ll n^{1-\kappa},
+\end{equation}
+where $x\ll y$ means that $x\le yn^{-c}$ for some fixed $c>0$. In particular $a_*/p\asymp n^{-\beta}$, $b\ge a_*/2$ and $h'=(1+o(1))h$. Table~\ref{tab:exponents} contains the numbers and the inequalities between the exponents which will be used.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\textwidth}l@{}}
+\toprule
+quantity & meaning & size\\\midrule
+$q$ & half of the degree of the graph $Q$ to be absorbed & $\frac12n^{1-\delta_0}$\\
+$b$ & degree of the backward graph $D^-$ & $n^{1-\delta_0/2-\beta}$\\
+$p$ & number of colours of the first phase & $n^{1-\delta_0/2}$\\
+$g$ & degree of a private support & $n^{\delta_0/8}$\\
+$H$ & deterministic degree at the first decisive transition & $n^{1-\delta_0/4}$\\
+$h$ & degree of the forward graph $D$ & $n^{1-4\kappa}$\\
+$m_0$ & degree of the disjoint supports, before regularisation & $n^{1-2\kappa}$\\
+$K$ & number of stages & $n^\kappa$\\
+$r$ & number of the last cycles, and of the windows & $n^{\kappa/10}$\\\midrule
+exponent & meaning & value\\\midrule
+$a_0$ & dispersion of $W$ and of its restrictions to levels & \eqref{eq:a0}\\
+$a_2$ & dispersion of the private sectors & $\delta_0/800$\\
+$a_3$ & dispersion of the sectors at the decisive transitions & $\kappa/2000$\\\midrule
+where & inequality & \\\midrule
+Section~\ref{sec:absorption} & $\kappa<\beta/10$, $\ \beta<10^{-4}a_2$, $\ 2\kappa<a_2/2$, $\ \kappa<a_2/10$ & \\
+Section~\ref{sec:placement} & $\kappa<a_0/1000$ (density of the levels $\ge n^{-a_0/1000}$) & \\
+Section~\ref{sec:reserve} & $(1-2\kappa)+\kappa<1$ (exclusion classes) & \\
+& $\min(\frac{a_0}{20},\frac\gamma{32})>a_2$ (private sectors) & \\
+& $\min(\frac{a_0}{20},\frac\kappa{352},\frac\kappa8)\ge\frac\kappa{500}>a_3$ (free sectors) & \\
+& $\frac{\delta_0}4-4\kappa>a_3$ (first decisive transition), $\ \kappa<\frac{a_0}{40}$ (short levels) & \\
+Section~\ref{sec:architecture} & $\frac\kappa{10}>a_3$ (degrees at the decisive transitions) & \\
+\bottomrule
+\end{tabular}
+\caption{The main quantities, up to constant factors, and the inequalities between the exponents.}\label{tab:exponents}
+\end{table}
+
+\subsection{The order of the levels}\label{ss:levels}
+Let $K$ be an integer with $K\asymp n^\kappa$, odd in the case of one part and even in the case of two parts. There are $K$ \emph{stages}, in cyclic order. Each stage consists of $L$ levels, which are indexed by the \emph{words} $z=(z_1,\dots,z_T)\in\{0,1,2\}^T$. So there are $J=KL$ levels, and a level is a pair (stage, word). In the case of two parts the stages belong alternately to the left and
+to the right part. Let $m$ be the least multiple of $30$ with $mJ\ge N$. The levels have $m$ vertices, with the following exceptions. In the case of one part, one level has only $m-t$ vertices, where $t=mJ-N$. In the case of two parts, two levels with the same word in consecutive stages have only $m-t$ vertices each, where $t=(mJ-N)/2$; this is an integer, since $J$ and $N$ are even. In both cases $t<30J=O(n^\kappa)$, and the sizes of the levels add up to the
+number of vertices, in each part. If $t=0$, we still designate such levels and call them \emph{short}. The level with the same word before the short level or levels is called $X$, the one after them $Z$.
+
+Among the $K$ transitions between consecutive stages we designate $T$ \emph{decisive transitions}, in the cyclic order $1,\dots,T$. A transition is a \emph{deterministic passage} from the levels of one stage to those of the next: at a transition which is not decisive the word is preserved, and at the $j$-th decisive transition the letter $z_j$ is replaced by $z_j+\varepsilon_j(z)$ modulo $3$, where
+\[
+ \varepsilon_j(z)=\begin{cases}-1&\text{if }z_{j+1}=\dots=z_T=0,\\+1&\text{otherwise,}\end{cases}
+\]
+while the other letters are preserved. For $j=T$ the condition is empty, so $\varepsilon_T=-1$.
+
+\begin{lemma}[Order of the suffixes]\label{lem:suffix}
+For $0\le u\le T$, the deterministic passages of one tour around the circle of stages, from any starting stage, induce on the $3^u$ words $(z_{T-u+1},\dots,z_T)$ a permutation with a single cycle.
+\end{lemma}
+\begin{proof}
+The change of a letter depends only on the letters after it, so a tour induces a permutation of the suffixes of length $u$. Changing the starting stage replaces it by a conjugate permutation. So let the tour begin before the first decisive transition. For $u=0$ there is nothing to prove, and for $u=1$ the last letter decreases by $1$ in each tour. Suppose that the claim holds for some $u\ge1$. In $3^u$ tours the suffix of length $u$ takes each of its values once, at the time when the letter
+before it changes, and it returns to its initial value. The sum of the changes of the letter before it is $(3^u-1)-1\equiv1$ modulo $3$. So one needs three times as many tours for the suffix of length $u+1$ to return.
+\end{proof}
+
+For $u=T$ this gives a cyclic order $V_1,\dots,V_J$ of all levels, in which each level is followed by its deterministic successor. This is the order used in Theorem~\ref{thm:absorption}. We choose the short levels, $X$ and $Z$ in a segment of transitions that are not decisive, and $V_1$ outside of this segment. Note that $J$ is odd in the case of one part and even in the case of two parts; in the latter case the parity of $i$ determines the part to which $V_i$ belongs.
+
+Finally we designate $r$ disjoint \emph{windows}, each of which consists of $6\cdot314$ consecutive stages, far away from the decisive transitions and from the short levels. This is possible since $r=o(K)$. In the case of two parts each window begins with a stage in the left part. A window is divided into six \emph{phases} of $314$ stages, which also begin in the left part, because $314$ is even.
+
+\subsection{Termination}\label{ss:termination}
+We formulate the second phase as a statement about a regular oriented graph $D'$ on the levels, which will be the remainder of $D$ after the first phase. Its degree is $h'$. The $h'$ colours of the second phase are divided into \emph{groups} $S_1,\dots,S_T$ and $\Rlast$, with
+\[
+ \abs{S_j}=h_j-h_{j+1}\quad(1\le j\le T),\qquad\abs{\Rlast}=r .
+\]
+Two fixed colours of $S_T$ are called \emph{auxiliary}; for large $n$ this group has at least two elements, because $r=o(h_T)$ by \eqref{eq:hj}. The $r$ windows are assigned to the $r$ colours in $\Rlast$; the colour assigned to a window is the \emph{principal} colour of this window. A \emph{free arc} at the $j$-th decisive transition is an arc from a level with a word $z$ to a level with a word $z'$ in the next stage, such that
+\[
+ z'_j\ne z_j,\qquad z'_{i}=z_{i}\ \text{ for all }i>j;
+\]
+the letters before the $j$-th are arbitrary. In particular the arcs of the deterministic passage are of this kind.
+
+\begin{proposition}[Termination]\label{prop:termination}
+For large $n$ the following holds. Let $D'$ be an oriented graph on the vertices of all levels, with all in- and out-degrees equal to $h'$, whose arcs are partitioned as follows.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At a transition that is neither decisive nor in the segment from $X$ to $Z$, and not between two stages of a window, the arcs form for each word an $h'$-regular bipartite graph between the two levels with this word. Between two consecutive stages of a window there are three designated perfect matchings between the vertices of the two stages, which preserve the last letter of the word, one for the principal and one for each auxiliary colour; the other arcs form for each word
+an $(h'-3)$-regular graph. Moreover each window contains copies of $\Pat$ such that all switches permute only arcs of the three designated families of matchings, with the principal and the auxiliary colours as in Lemma~\ref{lem:commutator}. For each value of the last letter let $E$ be the set of the vertices with this last letter at the first stage of the window. The graph on $E$, in which the beginnings of any two principal paths are joined if some command transposes them, is connected.
+\item In the segment from $X$ to $Z$ the arcs of $D'$ which belong to the word of $X$ are partitioned into $h'$ families of paths. The paths of one family start in $X$, end in $Z$, give a bijection from $X$ to $Z$, and cover each vertex of the short levels exactly once. Arcs from $X$ to $Z$ are allowed as paths. For the other words the transitions of this segment are as in \textup{(a)}.
+\item At the $j$-th decisive transition the arcs are divided into a deterministic part, which is an $(h'-h_j)$-regular bipartite graph between any level and its deterministic successor, and a part of free arcs. For each suffix $(z_{j+1},\dots,z_T)$ the free arcs between the $3^j$ levels with this suffix in the two stages form an $h_j$-regular bipartite graph whose matrix, divided by $h_j$, is a sector with exponents $(a_3,B_0+10,D_0+10)$, uniformly.
+\end{enumerate}
+Then the arcs of $D'$ can be partitioned into $h'$ oriented Hamilton cycles.
+\end{proposition}
+\begin{proof}
+All arcs of $D'$ lead from one stage to the next, except those from $X$ to $Z$. By the choice of the short levels and of the windows, these arcs do not pass over a decisive transition or over the first stage of a window. So a path along the arcs of $D'$ goes through each decisive transition, and meets the first stage of each window, exactly
+once in every tour around the circle.
+
+By K\"onig's theorem a regular bipartite graph is a union of disjoint perfect matchings. We use this to distribute the following arcs among the $h'$ colours. At the transitions as in (a) each colour gets one perfect matching between any two consecutive levels with the same word; in a window, the principal and the two auxiliary colours get the designated matchings, and the other $h'-3$ colours the rest. In the segment from $X$ to $Z$ each colour gets one family of paths. At the $j$-th decisive transition the
+deterministic part is given to the colours in $S_1\cup\dots\cup S_{j-1}$, whose number is $h'-h_j$.
+
+It remains to distribute the free parts. We treat the groups $S_1,\dots,S_T$ in this order. When we come to $S_j$, the arcs at all decisive transitions with a smaller number have been distributed completely, and the free part of the $j$-th decisive transition is still untouched. Consider a colour $c\in S_j$. It has perfect matchings at all transitions, except for the $j$-th decisive one. So its arcs form disjoint paths from the stage after this transition once around the circle to the stage before it, which
+cover all vertices. We look at the letters after the $j$-th along such a path. They are not changed by free arcs at the decisive transitions $i<j$. At the decisive transitions $i>j$ the colour $c$ uses the deterministic part. In the windows it preserves the words, unless it is one of the auxiliary colours; but these belong to $S_T$, and for $j=T$ there is no letter after the $j$-th. So the path from a vertex in a level with a certain suffix $(z_{j+1},\dots,z_T)$ ends in a level whose suffix is given
+by the permutation of Lemma~\ref{lem:suffix}, with $u=T-j$. It is a cyclic permutation of the $3^{T-j}$ suffixes. We name the columns of the free part, that is, the vertices after the transition, by the ends of their paths. If $j<T$, there are at least three suffixes, which are permuted cyclically. If $j=T$, there is only one suffix, but no arc of the free part joins the end of a path to its beginning: every free arc changes the last letter, while the path, which does not use the $T$-th decisive
+transition, preserves it.
+
+Hence Corollary~\ref{cor:closingmany} applies to the $3^{T-j}\le n$ blocks of the free part at the $j$-th decisive transition, with $u_0=h_j$ and $u=h_{j+1}$; the degrees are at least $r\ge n^{a_3}$. We remove $h_j-h_{j+1}$ perfect matchings, one for each colour of $S_j$, using in each step the renaming that belongs to this colour. Each colour in $S_j$ becomes a Hamilton cycle. The rest of the free part is regular of degree $h_{j+1}$. We decompose it into perfect matchings, and give them to the $h_{j+1}$ colours in
+$S_{j+1}\cup\dots\cup S_T\cup\Rlast$, in any way. Then we go on with $S_{j+1}$.
+
+At the end each colour in $\Rlast$ is a spanning union of oriented cycles, which go around the circle of stages. Consider one of these colours, its window, and the set $E'$ of all vertices of the first stage of this window. Let $P$ be the first return map to $E'$. Between two visits there is exactly one tour, which passes the $T$-th decisive transition once, and this is the only place where the last letter is changed. So $x$ and $P(x)$ have different last letters. In the graph on $E'$ that has an edge
+between $x$ and $P(x)$, for all $x$, and an edge between any two vertices whose principal paths are transposed by some command, the vertices with a given last letter are connected to each other, by (a). Identify the vertices with the same last letter. We obtain a graph with three vertices without an isolated vertex. Such a graph is connected. By Lemma~\ref{lem:fusion} there is a setting of the commands of this window for which the colour has only one cycle. This changes only the matchings of the three
+colours of this window. The auxiliary colours keep their first return maps, so they remain Hamilton cycles. As the windows are disjoint, we can do this for all colours in $\Rlast$ independently. The three colours together use the same arcs as before.
+\end{proof}
+
+In (a) the designated matchings of a window are only required to preserve the last letter of the word. For the principal colour one cannot ask for more. The commands transpose paths that pass through the same copy of $\Pat$, and in our construction all places of a copy have the same word. So if the principal matchings
+preserved the whole word, the paths with a given last letter could not be connected with each other by the commands, as $T\ge2$. All colours that are neither principal nor auxiliary in a window preserve the word there.

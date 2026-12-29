@@ -1,0 +1,228 @@
+\section{Sectors, flows and thin cycles}\label{sec:sectors}
+
+\subsection{Energy and gap}
+Let $Y$ be a nonnegative matrix. For a function $f$ on its places let
+\[
+ \En_Y(f)=\sum_{x,y}Y_{xy}(f_x-f_y)^2 ,
+\]
+where $x$ runs over the rows and $y$ over the columns. A set of entries, or a bipartite graph between rows and columns, is identified with its $0$-$1$ matrix; so $\En_M$ is defined for a matching $M$. For a set $U$ of places, $\En_Y(\1_U)$ is the total weight of the entries
+with exactly one of their two places in $U$. Let $r_x$ be the sum of the entries in the row or column $x$, the \emph{degree} of $x$. The \emph{gap} of $Y$ is the largest $\lambda$ such that
+\[
+ \En_Y(f)\ge\lambda\min_{c\in\R}\sum_xr_x(f_x-c)^2\qquad\text{for all }f .
+\]
+If $Y$ is doubly stochastic, let $P$ be the symmetric matrix on the set of all places with the off-diagonal blocks $Y$ and $Y^\top$, the \emph{walk} of $Y$. Then $\En_Y(f)=\ip f{(I-P)f}$, the eigenvalues of $P$ are $\pm$ the singular values of $Y$, and the gap is $1-\sigma_2(Y)$. A function on the places is
+\emph{centred} if its sum is $0$. If $Y'\ge cY$ entrywise, then $\En_{Y'}\ge c\En_Y$. We often compare gaps in this way.
+
+\begin{definition}\label{def:sector}
+A \emph{sector} with exponents $(a_1,B_1,D_1)$, where $0<a_1<1$ and $B_1,D_1>0$, is a doubly stochastic matrix $Y$ such that
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+\item\label{S1} the gap of $Y$ is at least $n^{-B_1}$;
+\item\label{S2} $Y$ has at most $\exp(n^{D_1})$ places;
+\item\label{S3} the positive entries of $Y$ are at least $n^{-D_1}$;
+\item\label{S4} for all $C\in\mathbb N$, if $n\ge\nloc(C)$ and $\abs S,\abs{S'}\le n^C$, then $\norm{Y_{S,S'}}\le n^{-a_1}$.
+\end{enumerate}
+We call $a_1$ the \emph{dispersion exponent}. Several sectors are \emph{uniform} if they have the same exponents and the same function $\nloc$. A \emph{weak sector} satisfies \ref{S1}, \ref{S2}, \ref{S4}, but not necessarily \ref{S3}. All exponents may be made worse, that is, $a_1$ smaller and $B_1,D_1$ larger.
+\end{definition}
+
+The function $\nloc$ will always be determined by the data and the exponents chosen before. By \ref{S3} every place has at most $n^{D_1}$ neighbours in the support, and by \ref{S4} all entries are at most $n^{-a_1}$. A sector has more than $n^C$ places for every $C$, if $n$ is large, because a doubly stochastic matrix has norm $1$.
+A \emph{ball} is a ball in the graph of the support, and balls of fixed radius have polynomial size.
+
+If $Y$ is a sector and $Y'=(1+o(1))Y$ is doubly stochastic, then $Y'$ is a sector with slightly worse exponents. The same holds for $Y^\top$, and if the columns are renamed by a bijection.
+
+\subsection{Flows}
+
+\begin{lemma}[Flows and cuts]\label{lem:cutflow}
+Let $Y$ be a nonnegative matrix, $\beta$ a function on its places and $t\ge0$. There is a flow $F$ with $\abs F\le tY$ and $\dv F=\beta$ if and only if $\sum_x\beta_x=0$ and
+\begin{equation}\label{eq:cut}
+ \Bigl\lvert\sum_{x\in U}\beta_x\Bigr\rvert\le t\,\En_Y(\1_U)\qquad\text{for every set $U$ of places.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the max-flow min-cut theorem \cite{FF56} for the bipartite graph with capacity $tY_{xy}$ in both directions, after a source has been joined to the places with $\beta_x>0$ and a sink to those with $\beta_x<0$.
+\end{proof}
+
+A flow with divergence $\beta$ changes the degrees of a matrix: the degrees of $Y+F$ are $r_x+\sigma_x\beta_x$. Note that entries which join two places of $U$ contribute nothing to $\sum_{U}\beta_x$ if $\beta_x=\sigma_x\deg_Z(x)$ for a matrix $Z$.
+
+\begin{corollary}[Deletion]\label{cor:deletion}
+Let $Y$ be nonnegative, $0\le Z\le Y$ and $\En_Z\le\eta\En_Y$, where $0\le\eta<1$. There is a matrix with the same degrees as $Y$ whose entries lie between $(1\pm\frac{\eta}{1-\eta})(Y-Z)_{xy}$.
+\end{corollary}
+\begin{proof}
+We need a flow on $Y-Z$ with divergence $\beta_x=\sigma_x\deg_Z(x)$. We have $\abs{\sum_U\beta_x}\le\En_Z(\1_U)\le\eta\En_Y(\1_U)$ and $\En_{Y-Z}\ge(1-\eta)\En_Y$. Apply Lemma~\ref{lem:cutflow}.
+\end{proof}
+
+\begin{lemma}[Flows from the walk]\label{lem:flow}
+Let $Y$ be a doubly stochastic matrix with gap at least $n^{-B_2}$ and at most $\exp(n^{D_2})$ places, where $B_2,D_2>0$, let $P$ be its walk, and let $\beta$ be a centred function. For every integer $j\ge0$ there is a flow $F$ with $\dv F=\beta$ and $\abs F\le tY$, where
+\begin{equation}\label{eq:smooth}
+ t=C\bigl(j\norm\beta_\infty+n^{B_2+D_2}\norm{P^j\beta}_\infty\bigr)
+\end{equation}
+and $C$ is a constant depending only on $B_2,D_2$.
+\end{lemma}
+\begin{proof}
+This is \cite[Lemma~4.3]{V}; here is the argument. The lazy walk $P'=(I+P)/2$ has its spectrum in $[0,1-\frac12n^{-B_2}]$ on centred functions. Comparing the uniform with the Euclidean norm we lose at most a factor $\exp(n^{D_2})$, so $\norm{P'^{\,s}f}_\infty\le\frac12\norm f_\infty$ for centred $f$ and some
+$s=O(n^{B_2+D_2})$. Hence
+\[
+ g=\sum_{i<j}P^i\beta+\tfrac12\sum_{i\ge0}P'^{\,i}P^j\beta
+\]
+converges, $\norm g_\infty$ is bounded by the right side of \eqref{eq:smooth} for a suitable $C$, and $(I-P)g=\beta$ because $I-P=2(I-P')$. Put $F_{xy}=Y_{xy}(g_x-g_y)$. Then $\dv F=(I-P)g=\beta$.
+\end{proof}
+
+We shall use \eqref{eq:smooth} in the following way. The function $\beta$ is a random error in the degrees, of size $n^{-c}$ with small $c$; but it is a sum of local contributions, so that $P^j\beta$ is much smaller than any given power of $n$ if $j$ is large. Therefore the large factor $n^{B_2+D_2}$ does no harm.
+
+\subsection{Slow functions do not concentrate}\label{ss:slow}
+Let $Y$ be a sector with exponents $(a_1,B_1,D_1)$ and walk $P$. For each fixed $j$,
+\begin{equation}\label{eq:shortproduct}
+ \max_{x,y}(P^j)_{xy}\le C_j\,n^{-a_1j}.
+\end{equation}
+Indeed the paths of length $j$ from $x$ stay in a ball of polynomial size, and the restriction of $P$ to this ball has norm at most $n^{-a_1}$, by \ref{S4}.
+
+For $0<\theta\le1$ let $U_\theta$ be the space spanned by the eigenvectors of $P$ whose eigenvalue has modulus at least $\theta$. These are the \emph{slow} functions. The space $U_\theta$ contains the constants and is invariant under $P$, and
+\begin{equation}\label{eq:fast}
+ \En_Y(v)\ge(1-\theta)\norm v_2^2\qquad\text{if $v$ is orthogonal to }U_\theta.
+\end{equation}
+
+\begin{lemma}[Slow functions]\label{lem:slow}
+For every function $u\ge0$ on the places, every $j\ge0$ and $g\in U_\theta$,
+\begin{equation}\label{eq:slow}
+ \sum_xu_xg_x^2\le\theta^{-2j}\,\norm{P^ju}_\infty\,\norm g_2^2 .
+\end{equation}
+If $g$ is also centred, then $\norm g_2^2\le n^{B_1}\En_Y(g)$. In particular, if $\theta\ge n^{-a_1/4}$, then for every $C$ we have $g_x^2\le n^{-C}\En_Y(g)$ for all places $x$ and all centred $g\in U_\theta$, if $n$ is large.
+\end{lemma}
+\begin{proof}
+Write $g=P^jv$ with $v\in U_\theta$ and $\norm v_2\le\theta^{-j}\norm g_2$. By Jensen's inequality $g_x^2\le(P^j(v^2))_x$, and $P$ is symmetric, so the left side is at most $\ip{P^ju}{v^2}$. The second claim is the definition of the gap. For the last one take $u=\1_{\{x\}}$, use \eqref{eq:shortproduct}, and take $j$ large.
+\end{proof}
+
+\begin{lemma}[Removal of few places]\label{lem:removal}
+Let $0\le\alpha<a_1$. Remove from a sector $Y$ equally many rows and columns, at most $n^\alpha$ of each. The remaining rectangle carries a sector $Y'=(1+O(n^{\alpha-a_1}))Y$, whose gap is at least $(1-o(1))$ times the gap of $Y$. Moreover, let $\eta_x$ be the weight lost by the remaining place $x$, and $\eta_x=0$ for the removed places.
+Then
+\begin{equation}\label{eq:loss}
+ \sum_x\eta_xf_x^2=o(1)\,\En_Y(f)\qquad\text{for all centred functions $f$.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first part is a special case of \cite[Corollary~4.5]{V}. The estimate \eqref{eq:loss} is contained in its proof \cite[Lemma~4.4]{V}: write $f=(I-P^j)f+P^jf$. As $(1-x^j)^2\le2j^2(1-x)$ for $-1\le x\le1$, we have $\norm{(I-P^j)f}_2^2\le2j^2\En_Y(f)$, and Jensen's inequality gives
+\[
+ \sum_x\eta_xf_x^2\le4j^2\norm\eta_\infty\En_Y(f)+2\norm{P^j\eta}_\infty\norm f_2^2 .
+\]
+Here $\norm\eta_\infty\le n^{\alpha-a_1}$, $\norm f_2^2\le n^{B_1}\En_Y(f)$, and $\norm{P^j\eta}_\infty$ is smaller than any given power of $n$ for large $j$, by \eqref{eq:shortproduct}, since $\eta$ is supported on polynomially many places.
+\end{proof}
+
+\subsection{What we use from the paper on arc marginals}\label{ss:inputs}
+Besides the elementary facts above we use the following results of \cite{V}. The numbers refer to its second version.
+\begin{enumerate}[label=\textup{(V\arabic*)}]
+\item\label{V1} \emph{Theorem~1.3.} Let $V=V_0\sqcup\dots\sqcup V_{r-1}$ with $r\le n^{D_1}$ classes of the same size, and let $W$ be a matrix on $V$ whose support leads from each class $V_i$ to $V_{i+1}$ (indices modulo $r$), such that the blocks $W_i$ are uniform sectors; if $r=1$, the diagonal of $W$ is $0$. Then for large $n$ there is a random Hamilton cycle
+$H$, supported on $W$, with $\Prob(xy\in H)=W_{xy}$ for all $x,y$, such that always $\En_{H_i}\le C_0\En_{W_i}$, where $H_i$ is the set of the arcs of $H$ from $V_i$ to $V_{i+1}$. The constant $C_0$ depends only on the exponents, not on $\nloc$.
+\item\label{V2} \emph{The density.} In \ref{V1} one can also have $\Prob(H)\le e^{N+o(N)}\prod_{e\in H}W_e$ for each cycle $H$, where $N=\abs V$. This is shown at the end of the proof of Theorem~1.3 in \cite[Section~3]{V}.
+\item\label{V3} \emph{Lemma~3.2,} a convexity argument: if for every doubly stochastic $Y$ with the support of $W$ and $\abs{Y-W}\le\delta W$ there is a law $\pi_Y$ on the Hamilton cycles of $W$ whose arc probabilities differ from $Y$ by at most $\varepsilon Y$, where $\varepsilon<\delta/(1+\delta)$ and $0<\delta\le\frac12$, then a limit of mixtures of the laws $\pi_Y$ has the arc probabilities $W$.
+\item\label{V4} \emph{Section~7 and Lemma~8.1.} For each sector $Y$ there is a certain law on the perfect matchings of its support, which we call the \emph{standard law}. Let $\bar Y$ be another sector with the same exponents, or the same one, and $n^{-C}\le\eta\le1$. To each entry $(u,j)$ of $Y$ let there be attached a number $0\le c_{uj}\le\eta$ and, if
+$c_{uj}>0$, a row $\alpha_{uj}$ and a column $\beta_{uj}$ of $\bar Y$, such that in every perfect matching of $Y$ the entries with $c_{uj}>0$ have different rows $\alpha_{uj}$ and different columns $\beta_{uj}$. If for all functions $f$ on the places of $\bar Y$
+\[
+ \sum_{u,j}Y_{uj}c_{uj}(f_{\alpha_{uj}}-f_{\beta_{uj}})^2\le\eta\,\En_{\bar Y}(f),
+\]
+then for a matching $M$ with the standard law, except with negligible probability,
+\[
+ \sum_{(u,j)\in M}c_{uj}(f_{\alpha_{uj}}-f_{\beta_{uj}})^2\le20\,\eta\,\En_{\bar Y}(f)\qquad\text{for all }f .
+\]
+\item\label{V5} \emph{Lemma~6.2,} a concentration inequality for sums of random quadratic forms, quoted in the proof of Lemma~\ref{lem:slowforms}.
+\end{enumerate}
+
+The formalization described in \cite[Section~17]{V} concerns the main theorem and some of its consequences; \ref{V2}--\ref{V5} and the lemmas of \cite[Section~4]{V} quoted above are not stated there as separate formal theorems. The formal proof that belongs to the present paper does not assume them; see Section~\ref{ss:leancode}.
+
+We call a perfect matching $M$ in the support of $Y$, or more generally a graph $M$ of bounded degree between the rows and the columns, \emph{thin} in $Y$ if $\En_M\le C\En_Y$ with a constant $C$ that depends only on the exponents. If we take $\bar Y=Y$, $c_{uj}=\eta=1$, $\alpha_{uj}=u$ and $\beta_{uj}=j$ in \ref{V4}, we see that every sector contains a perfect matching with $\En_M\le20\En_Y$.
+
+\subsection{Thin random Hamilton cycles}
+In the regime of high degree, $1/d$ may be smaller than every power of $1/n$, so that \ref{S3} fails. We therefore need \ref{V1} without this condition.
+
+\begin{theorem}[Law of a thin Hamilton cycle]\label{thm:law}
+For all $0<a_1<1$ and $B_1,D_1\ge1$ there is a constant $\Csh$ with the following property. Let $W$ be a matrix on $V=V_0\sqcup\dots\sqcup V_{r-1}$ as in \ref{V1}, whose blocks $W_i$ are only required to be uniform \emph{weak} sectors with exponents $(a_1,B_1,D_1)$. Then for large $n$ there is a random Hamilton cycle $H$ supported on $W$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Prob(xy\in H)=W_{xy}$ for all $x,y$;
+\item $\Prob(H)\le e^{N+o(N)}\prod_{e\in H}W_e$ for each cycle $H$, where $N=\abs V$;
+\item $\En_{H_i}\le\Csh\En_{W_i}$ for all $i$, for every possible value of $H$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $M_0=\lceil n^{D_1+2B_1+10}\rceil$. Let $Y$ be any doubly stochastic matrix with the support of $W$ and $\abs{Y-W}\le\frac1nW$. We round each entry $Y_e$ independently to one of the two neighbouring multiples of $1/M_0$, such that the expectation is $Y_e$ (an entry which is already a multiple of $1/M_0$ is not changed). Let $X$ be the result. The variance of $X_e$ is at most $Y_e/M_0$. We claim that, except with probability at most $e^{-n}$, for every block
+\begin{equation}\label{eq:rounding}
+ \abs{\deg_X(x)-1}\le n^{-B_1-3}\ \text{for all places }x,\qquad\norm{X-Y}\le n^{-B_1-3}.
+\end{equation}
+For the degrees this follows from Bernstein's inequality, and for the norm from its matrix version \cite[Theorem~1.4]{Tro12}, applied to the symmetric matrices that have $X-Y$ and its transpose as off-diagonal blocks. The summands are bounded by $1/M_0$, the sum of the expected squares is a diagonal matrix with entries at most $1/M_0$, and so
+the exponent is at least $c\,n^{-2B_1-6}M_0\ge c\,n^{D_1+4}$, which is much larger than $n$ and the logarithm of the dimension. Let $\Good$ be the event \eqref{eq:rounding}. If we fix the value of a single $X_e$ to one of its two possible values, this has an effect of at most $1/M_0$, so the same estimate shows $\Prob(\Good^c\mid X_e)\le e^{-n}$. Hence
+\begin{equation}\label{eq:roundmean}
+ \E[X_e\1_{\Good^c}]\le e^{-n}Y_e .
+\end{equation}
+
+Suppose that $\Good$ holds. For large $n$ the gap of the blocks of $Y$ is at least $\frac12n^{-B_1}$, and $\En_X(f)$ differs from $\En_Y(f)$ by at most $2n^{-B_1-3}\norm f_2^2$ for centred $f$; so $\En_X=(1+O(n^{-3}))\En_Y$. Let $U$ be a set of places of a block and $s$ the smaller one of the numbers of places in $U$ and in its complement. Then $\En_X(\1_U)\ge\frac18sn^{-B_1}$, while the sum of
+$\sigma_x(1-\deg_X(x))$ over $U$ has absolute value at most $sn^{-B_1-3}$, because the sum over all places is $0$. By Lemma~\ref{lem:cutflow} there is a doubly stochastic matrix $Z=(1+O(n^{-3}))X$ with the support of $X$; we choose it as a function of $X$. Its positive entries are at least $\frac1{2M_0}$. Its norm on small submatrices is at most $(1+o(1))(2n^{-a_1}+n^{-B_1-3})\le n^{-a_1/2}$. So its blocks
+are uniform sectors, with exponents that depend only on $a_1,B_1,D_1$. If $r=1$ the diagonal is still $0$.
+
+Now draw $X$ conditionally on $\Good$, and then a Hamilton cycle $H$ according to the law of \ref{V1} and \ref{V2} for $Z$. Let $\pi_Y$ be the law of $H$. By \eqref{eq:roundmean}, $\E[X_e\mid\Good]=(1+O(e^{-n}))Y_e$, so $\pi_Y(e\in H)=\E[Z_e\mid\Good]=(1+O(n^{-3}))Y_e$. As the $X_e$ are independent,
+\begin{align*}
+ \pi_Y(H)&\le e^{N+o(N)}\,\E\Bigl[\prod_{e\in H}Z_e\Bigm|\Good\Bigr]\le e^{N+o(N)}\,\Prob(\Good)^{-1}\,\E\prod_{e\in H}X_e\\
+ &=e^{N+o(N)}\prod_{e\in H}Y_e\le e^{N+o(N)}\prod_{e\in H}W_e .
+\end{align*}
+Finally $\En_{H_i}\le C_0\En_{Z_i}\le2C_0\En_{W_i}$, where $C_0$ is the constant of \ref{V1} for the exponents of $Z$. By \ref{V3} with $\delta=1/n$ and $\varepsilon=O(n^{-3})$, a limit of mixtures of the laws $\pi_Y$ has the arc probabilities $W$. The bounds (ii) and (iii) hold for all $\pi_Y$, hence for mixtures and limits.
+\end{proof}
+
+\subsection{Peeling}
+Let $e\in\{1,2\}$. Suppose that $A$ is a $0$-$1$ matrix with all degrees equal to $u$, and that we subtract from it a $0$-$1$ matrix $F\le A$ with all degrees equal to $e$. The following lemma says that the normalised matrix remains a sector for a long time, if the matrices $F$ are thin.
+
+\begin{lemma}[Peeling]\label{lem:peeling}
+Let $0<a_1<1$, $B_1,D_1\ge1$ and $C\ge1$, and let $0<\delta<\min(\frac{a_1}3,\frac1{2C})$. For large $n$ the following holds. Let $A^{(0)}$ be a $0$-$1$ matrix with all degrees equal to $u_0\ge n^{a_1}$ such that $A^{(0)}/u_0$ is a weak sector with exponents $(a_1,B_1,D_1)$. Let
+$A^{(i+1)}=A^{(i)}-F^{(i)}$, where $F^{(i)}\le A^{(i)}$ is a $0$-$1$ matrix with all degrees equal to $e$ and
+\begin{equation}\label{eq:thinstep}
+ \En_{F^{(i)}}\le eC\,\En_{Y_i},\qquad Y_i=A^{(i)}/u_i,\quad u_i=u_0-ie .
+\end{equation}
+Then, as long as $u_i\ge u_0n^{-\delta}$, the matrix $Y_i$ is a weak sector with exponents $(\frac{a_1}2,B_1+2,D_1)$, with a function $\nloc$ that depends only on the one of $A^{(0)}/u_0$. If $u_0\le n^{D_1}$, then $Y_i$ is a sector with these exponents.
+\end{lemma}
+\begin{proof}
+From $u_{i+1}Y_{i+1}=u_iY_i-F^{(i)}$ and \eqref{eq:thinstep} we obtain
+\[
+ \En_{Y_{i+1}}\ge\frac{u_i-eC}{u_{i+1}}\En_{Y_i}=\Bigl(1-\frac{e(C-1)}{u_{i+1}}\Bigr)\En_{Y_i}.
+\]
+All $u_i$ that occur are larger than $n^{a_1-\delta}$, hence large. Since $\sum_{i'\le i}e/u_{i'}\le\log(u_0/u_i)+e/u_i$, the product of these factors is at least $\frac12(u_i/u_0)^{C-1}\ge\frac12n^{-\delta(C-1)}\ge\frac12n^{-1/2}$. So the gap of $Y_i$ is at least $n^{-B_1-1}$. Moreover $Y_i\le(u_0/u_i)Y_0\le n^{\delta}Y_0$
+entrywise, so the norm of small submatrices is at most $n^{\delta-a_1}\le n^{-2a_1/3}\le n^{-a_1/2}$. The entries of $Y_i$ are at least $1/u_0$.
+\end{proof}
+
+The point is that $C$ can be chosen \emph{before} $\delta$. Let $\Csh$ be the constant of Theorem~\ref{thm:law} for the exponents $(\frac{a_1}2,B_1+2,D_1+1)$. Then, as long as the peeling with $C=\Csh$ goes on, Theorem~\ref{thm:law} applies to $Y_i$ and provides thin matrices $F^{(i)}$ for the next step. There are two versions.
+
+\begin{corollary}[Closing many cycles]\label{cor:closingmany}
+For all $0<a_1<1$ and $B_1,D_1\ge1$ there is $\delta>0$ such that the following holds for large $n$. Let $A_0,\dots,A_{r-1}$, $r\le n$, be $0$-$1$ matrices of the same size, with disjoint sets of places and all degrees equal to $u_0$, where $n^{a_1}\le u_0\le n^{D_1}$, such that the $A_i/u_0$ are uniform sectors with exponents $(a_1,B_1,D_1)$. Let $u\ge u_0n^{-\delta}$ be an integer. We
+remove, one after another, $u_0-u$ perfect matchings $F$ from the support of $A=A_0\oplus\dots\oplus A_{r-1}$. Before each step an adversary, who knows the previous steps, chooses a bijection $\psi$ from the columns to the rows of $A$ that induces a cyclic permutation of the $r$ blocks, such that, if $r=1$, no entry $(x,y)$ of the current matrix has $\psi(y)=x$. Then we can choose each matching $F$ such that
+the permutation $x\mapsto\psi(F(x))$ of the rows has a single cycle.
+\end{corollary}
+\begin{proof}
+Rename the columns of the current normalised matrix by $\psi$. This changes neither the gaps nor the norms, and gives a matrix as in Theorem~\ref{thm:law} with $r$ classes. Take for $F$ one of the cycles provided by this theorem. By (iii) it satisfies \eqref{eq:thinstep} with $e=1$ and $C=\Csh$ in each block. Now apply Lemma~\ref{lem:peeling} in each block.
+\end{proof}
+
+\begin{corollary}[Removing Hamilton cycles from a graph]\label{cor:peelgraph}
+Let $G'$ be a $u_0$-regular graph, in the case of one or two parts, whose normalised block is a weak sector with exponents $(a_1,B_1,D_1)$, where $u_0\ge n^{a_1}$. Remove Hamilton cycles one after another, each chosen, with an orientation, in the support of the law of Theorem~\ref{thm:law} for the current graph. The normalised blocks remain weak sectors with exponents $(\frac{a_1}2,B_1+2,D_1)$ as long as the degree is at least $u_0n^{-\delta}$, where $\delta>0$ depends only on the
+exponents $a_1,B_1,D_1$.
+\end{corollary}
+\begin{proof}
+In the case of one part let $H$ be an oriented Hamilton cycle, chosen for the symmetric matrix $Y$ with $r=1$. The block of the removed edges is $F=H+H^\top$, and $\En_{H^\top}(f)=\En_H(f')\le\Csh\En_Y(f')=\Csh\En_Y(f)$, where $f'$ is obtained from $f$ by exchanging the values on the row and the column of each vertex. In the case of two parts we apply Theorem~\ref{thm:law}
+with $r=2$ and the two blocks $Y,Y^\top$; if $H_0,H_1$ are the two sets of arcs, then $F=H_0+H_1^\top$, and again $\En_F\le2\Csh\En_Y$. In both cases \eqref{eq:thinstep} holds with $e=2$.
+\end{proof}
+
+\subsection{Closing a family of paths}
+The following situation occurs in the absorption. Suppose that a set of vertices is covered by disjoint oriented paths, and that a sector $Z$ is given whose rows are the last vertices and whose columns are the first vertices of the paths. We want to choose a perfect matching in $Z$ which joins all paths to one cycle. If we contract the paths, this
+is a Hamilton cycle problem with one class, and \ref{V1} solves it, provided that no path can be closed by itself. The arcs that would do this must be deleted from $Z$. If the paths are sufficiently random, these arcs have little weight.
+
+\begin{lemma}[Closing]\label{lem:closing}
+Let $Z$ be a sector, and let a family of disjoint paths be given which cover a set of vertices, such that the last vertices of the paths are the rows and the first vertices the columns of $Z$. The paths depend on polynomially many independent random matchings, each with the standard law of a sector; all these sectors and $Z$ are uniform. Suppose
+that all their entries are at most $\eta$, where $\eta\ge n^{-C}$ for a fixed $C$. Suppose that the paths are divided into $l$ types, where $l$ is polynomial and $l\eta=o(1)$, such that each type satisfies one of the following conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For no path of this type is the entry (last vertex, first vertex) in the support of $Z$.
+\item There is one of the random matchings, $M$, belonging to a sector $Y$, such that after fixing all the \emph{other} matchings the following holds: there are a set $E_0$ of entries of $Y$ and injective maps $\alpha$, from the columns of $Y$ that occur in $E_0$ to the rows of $Z$, and $\beta$, from the rows of $Y$ that occur in $E_0$ to the columns of $Z$, such that the pairs (last vertex, first vertex) of the paths of this type are the pairs
+$(\alpha(j),\beta(u))$ with $(u,j)\in M\cap E_0$.
+\end{enumerate}
+Then for large $n$ there is an outcome of the matchings, each of them thin in its sector, and a perfect matching in the support of $Z$ that joins all paths to a single cycle.
+\end{lemma}
+The same matching $M$ may be used in (b) for several types.
+\begin{proof}
+Consider a type as in (b), and fix all matchings except $M$. As the matchings are independent, $M$ still has the standard law of $Y$. For $(u,j)\in E_0$ with $Z_{\alpha(j),\beta(u)}>0$ put $c_{uj}=Z_{\alpha(j),\beta(u)}\le\eta$, and $c_{uj}=0$ otherwise. Different entries $(u,j)$ give different entries of $Z$, and $Y_{uj}\le\eta$, so
+\[
+ \sum_{u,j}Y_{uj}c_{uj}(f_{\alpha(j)}-f_{\beta(u)})^2\le\eta\,\En_Z(f).
+\]
+By \ref{V4}, except with negligible probability, the entries of $Z$ that would close a path of this type have an energy, with their weights in $Z$, of at most $20\eta\En_Z$. There are polynomially many types and matchings. So there is an outcome in which all matchings are thin and the entries of $Z$ that would close some path have total energy at most
+$20l\eta\En_Z=o(1)\En_Z$. We delete them and restore the degrees by Corollary~\ref{cor:deletion}. The result is a sector $Z'=(1+o(1))Z$ on the remaining support. Now we name each column $y$ of $Z'$ by the last vertex of the path that begins in $y$. The diagonal is $0$, and \ref{V1} with $r=1$ gives a cycle through all paths.
+\end{proof}

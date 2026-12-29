@@ -1,0 +1,94 @@
+version: "v0.4"
+
+project:
+  name: "Exact Hamilton decompositions of odd graphs, middle levels graphs and generalized Johnson graphs"
+  description: >-
+    For large k, the edges of the odd graph and of the middle levels graph can be partitioned into Hamilton cycles and, if the
+    degree is odd, one perfect matching; the same holds for all generalized Johnson graphs on a large ground set, except perfect
+    matchings, and for their bipartite double covers. The logarithm of the number of these decompositions is determined to first
+    order for all these graphs. The proof uses a criterion for regular graphs, stated here for degrees up to a fixed power of the
+    logarithm of the number of vertices. All results are asymptotic, with no explicit threshold. The formal statements use Mathlib only.
+  authors:
+    - "Emma Vine"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Emma Vine"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C70", "05C48", "05D40", "05A16"]
+
+sources:
+  - title: "Exact Hamilton decompositions of odd graphs, middle levels graphs and generalized Johnson graphs"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25769140"
+    type: "original-proof"
+    relationship: "other"
+    location: "exact-hamilton-decompositions/article/exact-hamilton-decompositions.pdf in this repository"
+    note: >-
+      Formalized: Theorems 1.2 and 1.3; Theorem 4.3 (existence and number) when the degree is at most a fixed power of the
+      logarithm of the number of vertices. See status.scope.
+  - title: "Prescribing the arc marginals of a random Hamilton cycle"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25628471"
+    type: "paper"
+    relationship: "background"
+    note: "Its main theorem and intermediate results are used; everything needed is proved in this folder (ArcMarginals/ and Decomp/)."
+  - title: "On Hamilton cycles in graphs defined by intersecting set systems"
+    authors: ["Torsten Mütze"]
+    id: "arXiv:2311.08521"
+    type: "paper"
+    relationship: "background"
+    note: "Survey from which the conjecture of Biggs on the odd graphs is quoted."
+  - title: "Kneser graphs are Hamiltonian"
+    authors: ["Arturo Merino", "Torsten Mütze", "Namrata"]
+    id: "arXiv:2212.03918"
+    type: "paper"
+    relationship: "background"
+    note: "Existence of one Hamilton cycle in the connected generalized Johnson graphs, except the Petersen graph."
+
+related_formalizations:
+  - id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    relationship: "builds-on"
+    note: >-
+      ArcMarginals/VdW/ is ported, with modifications, from this project by Nima Anari (commit 325cda6, Apache-2.0). It gives the
+      lower bound on the permanent used in the proof; it does not contain the results stated here. See NOTICE.
+
+status:
+  scope: >-
+    The theorems of Challenge.lean: the comparison of the definitions with Mathlib; Theorem 1.2 and Theorem 1.3, existence and number, for
+    all parameters and all degrees; Theorem 4.3, existence and number, when the degree is at most a fixed power of log N. Not formalized:
+    Theorem 4.3 for larger degrees as it is stated in the article (the library has a version with stronger hypotheses, sufficient for the
+    generalized Johnson graphs); the random ordered decompositions, with the probabilities 2/d and 1/d; any explicit threshold; the
+    decompositions for k = 3, 4, 5, 6. For the Johnson graphs of large degree the formal proof of the existence and of the number takes another
+    route than the article, whose arguments for large degree are not formalized. The nine sorry of Challenge.lean are the statements to be
+    proved; their proofs are reached through Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Claude Code (for the Claude model)"
+      tool_setup: >-
+        The proof comes from notes written with Astra 6.3, which contributed the main ideas. The article, the Lean code and its audit are the work of
+        Claude Opus 5.6, as separate agents.
+  notes: >-
+    This work relies heavily on AI systems. The author directed the work. The library ArcMarginals was copied from the folder
+    arc-marginals of the same repository, where the tools used for it are declared.
+
+fidelity:
+  divergences: >-
+    In the criterion the spectral gap is a Poincare inequality and the norm of a submatrix a bound for a bilinear form; the equivalence
+    with the formulation of the article is not formalized. The error o(1) is written with an arbitrary epsilon and a threshold. The article also
+    treats larger degrees in the criterion, with its condition (G4)(b); this case is not formalized. The pattern is fixed by tables. Hamilton cycles and matchings are described by their graphs; the equivalence with
+    the notions of Mathlib is one of the statements. None other known.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human has reviewed the work. Three separate AI agents audited the formal statements: comparison with the article, tests
+    proved, three standard axioms only. The third audit covers Challenge.lean, the count for the Johnson graphs of large degree
+    (Decomp/CountLarge/) and the restatement of the criterion in Decomp/Pattern.lean. The proofs were not read line by line.
