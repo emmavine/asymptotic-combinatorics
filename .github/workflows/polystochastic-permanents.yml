@@ -1,0 +1,62 @@
+name: Check polystochastic permanents
+
+on:
+  push:
+    branches: [main]
+    paths: ["polystochastic-permanents/lean/**", ".github/workflows/polystochastic-permanents.yml"]
+  pull_request:
+    paths: ["polystochastic-permanents/lean/**", ".github/workflows/polystochastic-permanents.yml"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also replay the proof modules with leanchecker"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: "2"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "polystochastic-permanents/lean"
+      - name: Build, compare statements and check axioms
+        working-directory: polystochastic-permanents/lean
+        run: bash check.sh
+
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "polystochastic-permanents/lean"
+      - name: Build the proof libraries for this job
+        working-directory: polystochastic-permanents/lean
+        run: lake build Solution
+      - name: Replay one part with the kernel
+        working-directory: polystochastic-permanents/lean
+        run: bash scripts/kernel_check.sh --part ${{ matrix.part }}/7

@@ -1,0 +1,116 @@
+\section{The surviving triples}\label{sec:cubic}
+
+\subsection{Full size in dimension three}
+Take $k=n$, $d=3$. By \eqref{eq:tail} we first work at fixed $j$
+and $n\tau\le K$ with $K$ fixed. Omit the copy term from $Q_r$ in
+the triple case and give copies no bonus. The proof of
+\eqref{eq:payment} now gives the same surplus on every active row
+except members of isolated identical pairs of triples. An isolated
+pair consists of two identical triples sharing no letter with any
+other row. Even one row outside these pairs gives
+$\E(p_*+b_*)\ge2j+1/6$. Since only the omitted term needed $H\le N$,
+we may take $H=n^{1/4}$. Indeed $H\beta=\sqrt j\,n^{-1/4}$ and
+$H\sqrt{2\tau}\le\sqrt{2K}\,n^{-1/4}$ both tend to zero.
+The contribution of words with any such
+outside row is $O_{j,K}(H^{-1/6})$. The restriction to these words
+is legitimate because the order average is pointwise and the
+positive majorant can be integrated without restriction.
+
+It remains to consider $j=2r$ full triples in isolated pairs. Put
+$\nu(e)=n^2p(e)^2$. This measure has mass $\kappa$ and is dominated
+by $p$, since $n^2p(e)=\theta(e)\le1$. For a prescribed pairing,
+equality in pairs gives measure $n^{-2r}\nu^{\otimes r}$ on the
+representatives. The mass in $\nu^{\otimes r}$ with a letter
+shared by two representatives is $O_r(1/n)$. Thus no division by
+$\kappa$ is needed.
+
+At $V=1$ the present factors of \eqref{eq:read} are
+$a_x(a_x^2-2)=-a_x+O(D_x)$. There are $3r$ such letters and the
+outer sign in the product of \eqref{eq:read} is positive. Including
+$\Phi$, the reading is
+\[
+ (-1)^r Z(u)+O_r\left(1/n+\sum_{x\ \mathrm{present}}D_x\right).
+\]
+The product of absent amplitudes is bounded for fixed $r$. Under
+the representative measure the sum of defects here integrates to
+$O_r(\tau)$, since $\nu\le p$ and $\sum_{x\in X_i}D_x\le8n\tau$. To handle the row phases use
+\[
+ \E_p\Big|\prod_{x\in e}u_x-1\Big|^2
+       \le(1+4\tau)^3-2\la+1=O(\tau),\qquad
+ |\omega_e-1|\le2\Big|\prod_{x\in e}u_x-1\Big|.
+\]
+Dropping them costs $O_r(\sqrt\tau)$ in the representative integral.
+Also $|\la^{n-j}-\la^n|\le j\tau$. There are $(2r)!/(2^r r!)$
+pairings, so their total contribution is
+\[
+               \frac{(-\kappa/2)^r}{r!} W(u)+o_{r,K}(1).
+\]
+Summing by \eqref{eq:tail}, first truncating in $j$ and excluding
+$n\tau>K$ at cost $O(e^{-K/2})$, proves that the sector equals
+$e^{-\kappa/2}W(u)+o(1)$ uniformly. This finishes the proof of
+\cref{prop:sum}.
+
+\subsection{A uniform error at the centre}
+For completeness we give a quantitative argument for the central
+sector of dimension three, as used in the partial count~\cite{Vine}.
+Here all active rows are full triples and $h=0$. Each order
+$j\le\min(k,l)$ is unrestricted by the projection. We claim the
+contribution of words outside isolated pairs is $O(1/n)$ after
+summing over $j$.
+
+Take $j\ge1$, $\beta^2=j/n$, and suppose a word has $u_0>0$ rows
+outside isolated pairs and $s_0$ single letters. In a random order
+write $a_r$ for the number of old letters in row $r$, put
+$m_0=\sum_r\min(a_r,2)$, and let $g$ count copies of earlier
+triples. The proof of \eqref{eq:payment} without the copy bonus,
+counting all singles even when they were dropped there, gives
+\[
+ \E(2m_0+s_0)\ge 2j+u_0/6,\qquad
+                      g\ge(j-u_0)/2 .
+\]
+For example, a row of three singles contributes three to $2m_0+s_0$
+while it contributes only two to $p_r$ in \eqref{eq:payment}.
+The integer $q=m_0+\lceil s_0/2\rceil-j$ is at most $3j$ and has
+expectation at least $u_0/12$. Thus $q>u_0/24$ with probability
+at least $1/(72j)$. Restore the copy term in $Q_r$. For every order
+$\prod Q_r\ge\beta^{-2m_0}H^g$. On the indicated event,
+$q\ge1$ and $\beta^{-1}\ge H$, so
+\[
+ \beta^{-2q}H^g\ge\beta^{-2}H^{j/24-1}.
+\]
+Indeed $2(q-1)\ge u_0/24-1$ using integrality when $u_0<24$.
+Multiplying by the central reading bound
+$C^j\beta^{2\lceil s_0/2\rceil}$, or equivalently using
+$2m_0=2j+2q-2\lceil s_0/2\rceil$, we obtain
+\[
+ \beta^{2\lceil s_0/2\rceil}
+ \le72j\,\beta^{2j+2}H^{1-j/24}\,\E_{\rm order}\prod Q_r .
+\]
+Integrate over the words as before and multiply by $\binom kj$.
+The bound at this order is $C_1^j j^2 H^{1-j/24}/n$. Choose a
+sufficiently large fixed $H$ with $C_1 H^{-1/24}<1/2$, decreasing
+$\alpha$ if needed. Use $H=1$ for $j<H$. This proves the claim.
+
+On a word consisting of $r$ isolated pairs the reading differs
+from $(-1)^r$ by $O(C^{2r}/n)$ uniformly up to the cutoff. Indeed
+the product in each block is $(1-2V)^r$, and all centred moments
+of degrees two through $r$ are $O(1/n)$ there. To see the latter,
+$m_2=1/(n-1)$ and the recurrence following \eqref{eq:singles}
+keeps each subsequent moment below the maximum of the two preceding
+ones for $r\le\alpha n$. The absolute coefficient sum in $V-1$ is
+at most $3^r$. Dropping intersections between representatives costs
+$O(r^2/n)$ in their measure. Including the number of pairings, the
+main term at order $2r$ is therefore
+\[
+ \frac{(k)_{2r}}{n^{2r}}\frac{(-\kappa/2)^r}{r!},
+\]
+with summable errors $O(C_2^{2r}(1+r^2)/(n\,r!))$. Replacing
+$(k)_{2r}/n^{2r}$ by $(k/n)^{2r}$ costs at most $\binom{2r}2/n$
+by a union bound on collisions in $2r$ draws from $n$ letters,
+requiring all draws to lie among the first $k$. This also covers
+$2r>k$ with the falling factorial set to zero. The exponential
+series beyond $2r>l$ costs $O(1/n)$. We obtain
+$\exp(-\kappa k^2/(2n^2))+O(1/n)$ at the centre. Together with
+\eqref{eq:tail} for $h\ge3$ and \eqref{eq:sectors}, this proves
+the three-dimensional part of \cref{thm:partial}.
+

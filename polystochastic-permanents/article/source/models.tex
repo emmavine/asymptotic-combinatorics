@@ -1,0 +1,53 @@
+\section{Group constructions}\label{sec:models}
+
+In a finite abelian group the sum of all elements is the sum of the
+elements of order at most two, by pairing each element with its
+negative. This sum is zero unless there is a unique involution, when
+it is that involution. This follows by viewing the subgroup as a
+vector space over $\mathbb F_2$. In particular every group is
+admissible if $d$ is even or $n$ is odd. If $4\mid n$ we may take
+$\mathbb Z/2\times\mathbb Z/(n/2)$. If $n$ is twice an odd number
+the subgroup has order two, so no group is admissible for odd $d$.
+Indeed a full diagonal in \eqref{eq:group} would require admissibility
+by summing its equations.
+
+We evaluate the two constructions together. Let $m=1$ or $2$,
+let $A$ be abelian of order $Q=n/m$, and take maps $a_i:X_i\to A$
+with all fibres of size $m$. Put
+\[
+ \Delta_e=\sum_i a_i(x_i),\quad B=\sum_i\sum_{x\in X_i}a_i(x),
+ \qquad G=\{e:\Delta_e=0\},\qquad \theta=\frac1m\ind_G .
+\]
+This is polystochastic, with $\kappa=1/m$. Suppose $B=0$, which
+holds for $m=2$ and for the admissible examples with $m=1$.
+
+\begin{lemma}\label[lemma]{lem:examples}
+For the arrays just defined, $R=c/m+o(1)$ uniformly in the choices.
+\end{lemma}
+
+\begin{proof}
+Every character $\chi$ of $A$ gives a tuple $(\chi\circ a_i)_i$
+of phases with product one on $G$. Its representative in $\cA$
+has $W=1$ since $B=0$. These $Q$ tuples are orthonormal in each
+part. Moreover
+\[
+ \Lambda(u)=\sum_{\chi\in\widehat A}
+            \prod_i\ip{\chi\circ a_i}{u_i}.
+\]
+Indeed the density relative to the product law is $Q\ind_G$.
+Bound one part by its largest coefficient in modulus, apply
+Cauchy--Schwarz to two other parts and bound every remaining
+coefficient by one. Bessel's inequality then gives
+$|\Lambda(u)|\le\max_\chi|\ip{\chi\circ a_1}{u_1}|$ for unit $u$.
+Another member of $\cA$ would have value at most $1/4$.
+Now apply \eqref{eq:sum}.
+\end{proof}
+
+For $m=1$ this recovers the known main terms for these groups.
+In dimension three the count of an additive array is the number
+of complete mappings. In higher dimensions Eberhard's count of
+$d$-tuples of bijections with zero sum~\cite[Theorem~1.4]{E}
+is $n!$ times our count, since the entries there are ordered.
+The case $m=2$ supplies the exceptional lower bounds without needing
+to decide which integral arrays are best in higher dimensions.
+

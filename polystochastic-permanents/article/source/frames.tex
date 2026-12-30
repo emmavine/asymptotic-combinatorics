@@ -1,0 +1,87 @@
+\section{Choosing the stationary family}\label{sec:frames}
+
+We prove the geometric assertions of \cref{prop:sum}. All constants
+in the appendices may depend on fixed $d$. Take a small positive
+$\eps$, to be fixed after the width of the projections is chosen.
+
+\subsection{High values and angles}
+Call a unit tuple high at height $t$ if $|\Lambda|\ge1-t$.
+In $L^2(p)$ the two unit vectors
+\[
+ A_i(u)(e)=u_i(x_i),\qquad B_i(u)(e)=\ov{\prod_{j\ne i}u_j(x_j)}
+\]
+have inner product of modulus $|\Lambda(u)|$. For two tuples high
+at height $t\le\eps$, put $r_i=|\ip{u_i}{u'_i}|$, $r=\max_i r_i$
+and $g(x)=\sqrt{2-2x}$. The chordal distance modulo phase satisfies
+the triangle inequality. Proper marginals therefore give
+\begin{equation}\label{eq:chord}
+ g\Big(\prod_{j\ne i} r_j\Big)\le g(r_i)+2\sqrt{2t}.
+\end{equation}
+If $r\ge1/4$, take $i$ attaining it. The left side is at least
+$g(r^2)=\sqrt{1+r}\,g(r)\ge1.1g(r)$. Hence $g(r)\le30\sqrt t$,
+and \eqref{eq:chord} at this same index gives
+$g(r_j)\le33\sqrt t$ for every $j$.
+
+Say that a tuple of value $\Lambda(u)=\la\ge1-\eps$ is a local
+maximum for our purposes if no unit tuple sharing a correlation
+of modulus at least $1/4$ in even one part has larger absolute
+value. Every tuple $z$ high at height $\eps$ leads to such a
+maximum. Maximize $|\Lambda|$ among tuples having correlations of
+modulus at least $1/2$ with $z$ in all parts, then choose the phase.
+Any better tuple meeting this maximizer at the $1/4$ threshold
+would be at chordal distance at most $66\sqrt\eps$ from $z$ in
+every part, so would be among the competitors. We take
+$\eps\le10^{-6}$.
+
+The maximum satisfies \eqref{eq:stat}, since replacing any one
+component by any unit function cannot improve the value, and equality
+holds in Cauchy--Schwarz for the resulting linear functional.
+The constant tuple is such a maximum. By compactness take a maximal
+family $\cA$ of these maxima including the constant one, with pairwise
+correlations of modulus at most $1/4$ in every part. Every tuple
+high at height $t\le\eps$ leads to a maximum which meets some
+member of $\cA$ at the threshold. The two maxima have the same
+value. The chordal bound applied twice, now at height $t$, gives
+distances $O(\sqrt t)$ to that member in all parts. In particular
+this proves the required rounding property.
+
+\subsection{Counting at two scales}
+Projection of $B_i(u)$ onto functions of $x_i$ gives $\la A_i(u)$.
+Thus for two stationary members high at height $t$,
+\[
+ \la\la' r_i\le\prod_{j\ne i}r_j+
+                    \sqrt{1-\la^2}\sqrt{1-(\la')^2}.
+\]
+For distinct members this gives $(3/4)^2 r\le r^2+2t$ and hence
+$r\le7t$. With one of them constant the last product vanishes,
+so $r=0$. Moreover in \eqref{eq:stat}, conditional on one letter,
+any $d-2$ other letters are independent uniform. Split the remaining
+letters into two nonempty sets and use Cauchy--Schwarz. This gives
+$|u_v|\le1/\la$, whence $|u_v|^2\le1+4\tau$. The mean square
+is one, giving the asserted absolute deviation bound.
+
+For $J=|\cA|$ let $G_i$ be the sum of squares of the moduli of all
+$J^2$ inner products in part $i$. Choose $i$ maximizing $G_i$.
+Projection decreases the Gram matrix in positive semidefinite order,
+hence decreases the trace of its square. The Gram matrix of
+$(B_i(u))_{u\in\cA}$ has entries given by products of the other
+correlations, up to conjugation. Keeping one other part and bounding
+a further factor off the diagonal by $1/4$ gives
+\[
+  (1-\eps)^4G_i\le J+G_i/16,\qquad J^2\le nG_i .
+\]
+The second inequality uses rank at most $n$. Thus $J\le2n$.
+
+Now take $J=|\cA(K)|$. In one part the rank inequality gives
+$J^2\le n(J+J^2(7K/n)^2)$, proving \eqref{eq:cap} for $d\ge4$.
+For $d=3$ take the tensor $T$ of entries $n^{3/2}p(e)$ in Euclidean
+coordinates. Its squared norm is $n\kappa$. Its inner products
+with the unit tensors $\bigotimes_i(u_i/\sqrt n)$ are the real
+values $\la$. By Cauchy--Schwarz applied to their sum,
+\[
+ J^2(1-K/n)^2\le n\kappa\big(J+J^2(7K/n)^3\big).
+\]
+Using $J\le2n$ and $0\le K\le\eps n$ gives \eqref{eq:cap} also
+in this case. No positive lower bound independent of $n$ on
+$\kappa$ was used.
+

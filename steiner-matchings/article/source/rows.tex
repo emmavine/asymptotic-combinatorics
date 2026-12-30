@@ -1,0 +1,119 @@
+\section{Expansion about one direction}\label{sec:rows}
+
+Fix $v$ in \cref{lem:cover}. In this and the next two sections
+constants may depend on $d,R$. Set
+\[
+ A=A(z)=\ip v z,\qquad W_i=W_i(z)=\sqrt n\,z_i-u_i A .
+\]
+Thus $\sum_i\ov u_iW_i=0$. Expanding $F$ at $z=vA+W/\sqrt n$
+gives a term $\lambda A^d$, no term linear in $W$ by stationarity,
+and a term for each set $s\subseteq[d]$ of at least two active
+positions. For $|s|\ge3$ this term is
+\begin{equation}\label{eq:mask}
+       A^{d-|s|}\sum_{x\in X^d}\frac{w(x)}{n^d}
+          \prod_{j\notin s}u(x_j)\prod_{j\in s}W_{x_j}.
+\end{equation}
+
+\subsection{The two active positions}
+By symmetry it suffices to activate the first two positions.
+Write
+\[
+ M_{ij}=n^{-d/2}\sum_{y\in X^{d-2}}w(i,j,y)\prod_{\nu=1}^{d-2}v(y_\nu),
+ \qquad B_{ij}=M_{ij}-\lambda\ov v_i\ov v_j .
+\]
+Then the term is
+\begin{equation}\label{eq:twoactive}
+             A^{d-2}\sum_{i,j}\frac{B_{ij}}{n} W_iW_j.
+\end{equation}
+The subtraction leaves the polynomial unchanged. The flattening
+with two slots on one side gives $\sum|M_{ij}|^2\le1$ and
+$\sum M_{ij}v_iv_j=\lambda$. Consequently
+\begin{equation}\label{eq:matrix}
+ \sum_{i,j}|B_{ij}|^2\le2\tau,\qquad
+ \frac1n\sum_{i,j}|B_{ij}|\le\sqrt{2\tau},\qquad
+ n|B_{ij}|\le 2^{d-2}+4 .
+\end{equation}
+The last bound uses $\sum_y w(i,j,y)=n^{d-2}$ and $a_i\le2$.
+For $v=c$, $B$ vanishes. Otherwise $\sum_i v_i=0$, so
+$M_{ii}=0$ since $w(i,i,y)=1$. Collecting the diagonal parts of all
+$C_d$ pairs in \eqref{eq:twoactive} gives exactly
+\begin{equation}\label{eq:diag}
+ A^{d-2}\frac{C_d\lambda}{n}\cD,\qquad
+                      \cD=-\frac1n\sum_i\ov u_i^{\,2} W_i^2.
+\end{equation}
+This particular term will survive at two free points.
+
+\subsection{Organizing the powers}
+At $v=c$ all $h$ copies of $L$ equal $A$, and we put $p=0$.
+At every other $v$, $L=n^{-1}\sum_iW_i$ and we put $p=h$.
+Choose $j$ of the $k$ copies of $F$ in which to use terms other than
+$\lambda A^d$. We obtain the factor
+$\binom kj\lambda^{k-j}$ and a list of $N=j+p$ rows. A row is a
+choice of active positions and a weight on the letters in these
+positions. The first $j$ rows come from \eqref{eq:mask}, an
+off-diagonal pair in \eqref{eq:twoactive}, or \eqref{eq:diag}.
+Each of the other $p$ rows consists of one uniform letter. At $c$
+we omit the zero pair rows. There are at most $(2^d+1)^j$ lists
+of row types.
+
+For a fixed list let $\ell$ be the sum of the numbers of active
+positions. Their letters, in order, form a word $(x_1,\ldots,x_\ell)$.
+By the projection in \cref{lem:sectors} we keep precisely the lists
+with $\ell\le l$, and pair
+\[
+                  A^{m-\ell}\prod_{\nu=1}^\ell W_{x_\nu}
+\]
+with $Q_D$, summing over the words with their row weights.
+If $N=0$ this gives $\pair{L^m}{Q_D}=1$ at $c$.
+
+\begin{lemma}\label[lemma]{lem:single}
+For $N\ge1$ put $\beta=\sqrt{(d+R)N/n}$. If $\ell\le l$ and
+$\beta\le1$, then
+\begin{equation}\label{eq:single}
+ \left|\pair{A^{m-\ell}\prod_{\nu=1}^\ell W_{x_\nu}}{Q_D}\right|
+ \le C^N\prod_{i\,\mathrm{single}}
+       \big(\beta+|a_i^2-1|+\ind_{\{i\in D\}}\big),
+\end{equation}
+where a letter is single if it occurs exactly once in the word.
+\end{lemma}
+
+\begin{proof}
+Write $b_i$ for the multiplicities. In expanding the $W$'s,
+the factors $\sqrt n z_i$ retained must have distinct indices outside
+$D$. For any such set $S$, the pairing of the corresponding monomial
+times $A^{m-|S|}$ is
+\[
+          \frac{n^{|S|}}{(m)_{|S|}}\prod_{i\notin D\cup S}\ov u_i .
+\]
+This follows by taking the squarefree coefficient in the remaining
+power of $A$. Let $Y$ have density $y^m e^{-y}/m!$ on $y>0$ and
+$V=n/Y$, so that $\E V^b=n^b/(m)_b$ for $0\le b\le m$.
+Up to the common factor $\prod_i\phi_i^{b_i}\prod_{i\notin D}\ov\phi_i$,
+the pairing in \eqref{eq:single} is
+\begin{equation}\label{eq:gamma}
+ \prod_{\substack{i\notin D\\ b_i=0}}a_i
+ \prod_{i\in D}(-a_i)^{b_i}
+ \ \E\prod_{\substack{i\notin D\\ b_i>0}}
+       (-1)^{b_i}a_i^{b_i-1}(a_i^2-b_iV).
+\end{equation}
+Indeed, for each present letter outside $D$ one either retains no
+coordinate or chooses one of its $b_i$ occurrences. No division by an
+amplitude is involved.
+
+For $1\le\ell\le l$, $\norm{V-1}_{L^\ell}=O_R(\sqrt{\ell/n})$.
+To see this, $\norm{1/Y}_{L^{2\ell}}=((m)_{2\ell})^{-1/(2\ell)}
+=O(1/n)$. For $|t|\le1/2$,
+$\E e^{t(Y-m-1)}\le e^{(m+1)t^2}$ by the density.
+Taking $t=\pm\sqrt{\ell/n}$ and using
+$x^{2\ell}\le(2\ell/(e|t|))^{2\ell}e^{|t|x}$ for $x\ge0$
+gives $\norm{n-Y}_{L^{2\ell}}=O_R(\sqrt{n\ell})$.
+H\"older's inequality proves the claim.
+
+The absent amplitudes have product at most $e^{(r+\ell)/2}$ by
+$a_i\le e^{(a_i^2-1)/2}$ and $\sum a_i^2=n$. Apply H\"older with
+exponent $\ell$ to the at most $\ell$ random factors. Each repeated
+letter costs at most a constant to the power $b_i$, since $a_i\le2$.
+A single outside $D$ costs at most $|a_i^2-1|+O_R(\beta)$, and
+a single inside $D$ costs at most two. This gives \eqref{eq:single}.
+\end{proof}
+

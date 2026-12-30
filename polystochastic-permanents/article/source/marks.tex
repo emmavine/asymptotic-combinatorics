@@ -1,0 +1,153 @@
+\section{Correcting the labels}\label{sec:marks}
+
+Suppose now that
+\begin{equation}\label{eq:major}
+              \Pi=\Pr(Y=B)\ge1/2+\eta'
+\end{equation}
+for a fixed $\eta'>0$. We first change the labels on a bounded
+number of letters. We then show that for $m=1$ the corrected maps
+are bijections. All probabilities in \eqref{eq:major} are point
+probabilities.
+
+\subsection{Moving the large atoms to zero}
+If a sum of independent variables on an abelian group takes a value
+with probability $\Pi>1/2$, each summand has an atom of mass at
+least $\Pi$, and these atoms add to that value. To see this for
+$V+W$ at $B$, choose $a$ by averaging so that
+$t=\Pr(W=B-a)\ge\Pi$, and write $r=\Pr(V=a)$. Then
+\[
+ \Pi\le rt+(1-r)(1-t)=1/2+(2t-1)(r-1/2).
+\]
+Thus $r\ge\Pi$. Iterating proves the assertion.
+
+Only the factors indexed by $E$ can have a nonzero majority atom.
+For each such $v$ subtract that atom from its label. Each change
+requires $p_v>1/2$, so there are $O(1)$ changes. The new sum $B$
+is zero. Equations \eqref{eq:phase-close} and \eqref{eq:bad} and
+the bounded total multiplicity discrepancy still hold. Keep $E$
+fixed and use the new labels to define $Y,\Delta_e,p_v,s$. Given a
+letter $v\in E$, the chance of meeting another letter in $E$ is at
+most $|E|/n$. Off this event the new conditional law is obtained
+by translating the old defect by the negative of its majority atom.
+A coupling of the independent factors thus costs at most $|E|^2/n=o(1)$.
+For $v\notin E$ the change in $p_v$ is $O(1/n)$. Consequently
+\begin{equation}\label{eq:correct}
+ B=0,\quad\Pr(Y=0)=\Pi+o(1),\quad
+ \max_v p_v\le1-\Pi+o(1),\quad \max_{v\notin E}p_v=o(1).
+\end{equation}
+
+\subsection{A concentration bound}
+For a probability law $\nu$ on $A$ write $\widehat\nu(\chi)=\E_\nu\chi$.
+Using two independent copies in $|\widehat\nu|^2$ and keeping in
+$1-|\widehat\nu|^2$ only pairs with exactly one zero gives
+\[
+ |\widehat\nu(\chi)|\le
+ \exp\Big(-\nu(0)\sum_{g\ne0}\nu(g)(1-\Re\chi(g))\Big).
+\]
+Sum the weights $\nu(0)\nu(g)$ over all the independent factors to get
+$w_g$, $g\ne0$, of total mass
+\[
+ W_*=\sum_{\substack{e\ \mathrm{ordinary}\\\Delta_e\ne0}}(1-t_e)t_e+
+                           \sum_{v\in E}(1-p_v)p_v .
+\]
+For a uniform character, $\sum w_g\Re\chi(g)$ has mean zero and
+lies in $[-W_*,W_*]$. Bounding the exponential by its chord and
+using Fourier inversion yields
+\begin{equation}\label{eq:concentrate}
+ \Pr(Y=0)\le\E_\chi\exp\Big(-\sum_{g\ne0}w_g(1-\Re\chi(g))\Big)
+                       \le (1+e^{-2W_*})/2 .
+\end{equation}
+In particular if $\Pi\to1$ then $W_*=o(1)$, so
+$s/n^{d-2}=o(1)$. Indeed the sum of the ordinary defective masses
+$t_e$ and the exceptional rates $p_v$ dominates this quotient, and
+all their multipliers in $W_*$ are bounded below. Applying
+\eqref{eq:means} twice, first with $\mu_j=O(n^{-1/2})$ and then
+with $\mu_j=O(1/n)$, gives $\mu_i=o(1/n)$. The right side of
+\eqref{eq:mult} tends to zero. Since $n/Q=m+O(1/n)$, all
+multiplicities are then exactly $m$ and $Q=n/m$.
+
+\subsection{Ruling out a missing label}
+\begin{lemma}\label[lemma]{lem:bijective}
+If $m=1$ and \eqref{eq:major} holds, the corrected maps are bijections
+onto an admissible group.
+\end{lemma}
+
+\begin{proof}
+Suppose two letters in one part have the same label. Fix $d-2$
+other coordinates uniformly, leaving one last part free. The required
+label in the last part has at most one representative except on a
+fraction $O(1/n)$ of these choices. Indeed only $O(1)$ labels are
+repeated, and varying just one of the fixed coordinates gives bounded
+multiplicity. With at most one representative the two lines through
+the duplicate letters have total success weight at most one, by the
+line constraint in the duplicate part. Averaging, their combined
+success probability is at most $1+O(1/n)$, whereas \eqref{eq:correct}
+gives at least $2\Pi-o(1)$. Thus all maps are injective and $Q\ge n$.
+
+If $Q>n$, choose a missing label $b_i$ in each part. Mark an entry
+$e$ with mark $i$ whenever
+\[
+                        \Delta_e=a_i(x_i)-b_i .
+\]
+Each mark forces a nonzero defect. The total mass of a given mark,
+using weights $t_e$, lies between $(2n-Q)/n$ and $1$. Indeed the
+condition fixes the sum in the other $d-1$ parts. Fix $d-3$ of these
+coordinates freely. The last two label sets have $n$ elements each
+and give between $2n-Q$ and $n$ pairs of the required sum. Now sum
+over the line in part $i$. Recall that $Q=n+O(1)$.
+
+Discard all marks on entries containing two or more letters of $E$,
+at cost $O_d(|E|^2/n)$. Also discard all marks on multiply marked
+entries meeting $E$. This costs $O_d(|E|/n)$ for the following reason.
+For two marks $i,j$ and defect $g$ the corresponding labels are
+$b_i+g,b_j+g$. An exceptional letter in either place fixes $g$,
+so the total weight is at most $1/n$. If the exceptional letter is
+elsewhere and $d\ge4$, sum over $Q$ choices of $g$ with three
+letters prescribed, of weight $1/n^2$ each. In dimension three the
+remaining label must be $-b_i-b_j-g$, so it also determines $g$,
+and the entry has weight at most $1/n$.
+
+For $g\ne0$ write $U_g,V_g$ for the remaining masses of marks of
+defect $g$ on ordinary entries and on entries meeting $E$, respectively,
+both multiplied by $3/d$. For each type of mark and each $g$ the
+marked letter is fixed. Its total defective mass is $p_v$. On an
+ordinary entry that letter is outside $E$. By \eqref{eq:correct},
+for all sufficiently large $n$,
+\begin{equation}\label{eq:marks}
+  2.97\le\sum_g(U_g+V_g)\le3,\qquad
+  U_g\le0.03,\qquad U_g+V_g\le1.5 .
+\end{equation}
+We can use the lower weights $W_g=0.33U_g+V_g/2\le w_g$ in
+\eqref{eq:concentrate}. Indeed an ordinary entry carries at most
+$d$ marks and $1-t_e\ge0.99$. A retained exceptional entry has one
+mark and one letter $v\in E$. Its contribution before multiplication
+by $1-p_v$ is $t_e$ in the law conditional on $v$, and
+$1-p_v\ge1/2\ge3/(2d)$.
+
+Put $V=\sum_g V_g$ and $T=\sum_g W_g$. Equation \eqref{eq:marks} gives
+\[
+ 0.98+0.17V\le T\le1.5,\qquad
+ \sum_g W_g^2\le0.01T+3V/8,
+\]
+by bounding $0.33U_g$ by $0.01$ and $W_g$ by $3/4$.
+For $X=\sum_g W_g(1-\Re\chi(g))$ with $\chi$ uniform, orthogonality
+gives $\E X=T$ and $\E X^2\le T^2+\sum_g W_g^2$. For $x\ge0$,
+\[
+ e^{-x}\le P(x)=1-\tfrac{11}{16}x+\tfrac3{20}x^2 .
+\]
+For verification use $e^x\ge(1+x/4)^4$ and the identity
+\begin{align*}
+ 20480\big((1+x/4)^4 P(x)-1\big)
+  &=x\big(625(2x-3)^2+8x^2-4x+775\\
+  &\hspace{25mm} +(1044x+185x^2+12x^3)(x-2)^2\big).
+\end{align*}
+Since $T^2\le2.48T-1.47$ and $0\le V\le3$, we get
+\begin{align*}
+ \Pr(Y=0)&\le\E e^{-X}\\
+ &\le1-\tfrac{11}{16}T+\tfrac3{20}(T^2+0.01T+3V/8)\\
+ &\le0.47178+0.00287V\le0.48039 .
+\end{align*}
+This contradicts \eqref{eq:correct}. Thus $Q=n$ and the maps are
+bijective. Their corrected sum $B=0$ gives admissibility.
+\end{proof}
+

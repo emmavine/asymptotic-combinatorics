@@ -1,0 +1,155 @@
+\section{Introduction}
+
+How many points must one leave uncovered when choosing disjoint
+blocks of a Steiner quadruple system? Every three distinct points
+determine a fourth. This strong local condition still allows algebraic
+constraints on the uncovered set. For instance, take as blocks the
+four-element subsets of $\mathbb F_2^s$ with sum zero, for $s\ge2$. The points
+outside any matching also sum to zero. Thus if four points are left,
+they must themselves form a block. We show that in every sufficiently large quadruple
+system one can leave four points if $4\mid n$ and two if
+$n\equiv2\pmod4$, where $n$ is the number of points.
+
+\subsection{Results}
+A Steiner system $S(t,d,n)$ is a family $\mathcal B$ of $d$-subsets
+of an $n$-set $X$ such that each $t$-subset belongs to exactly one
+block. A matching, or partial parallel class, is an unordered
+subfamily of pairwise disjoint blocks. Throughout,
+\[
+                 t=d-1,\qquad d\ge4 \text{ is fixed}.
+\]
+Given $D\subseteq X$ of size $r$, let $M(D,k)$ count matchings of
+size $k$ disjoint from $D$. Call the $h=n-r-dk$ uncovered points
+outside $D$ \emph{free}. Write $(a)_b=a(a-1)\cdots(a-b+1)$ and put
+\[
+        \cL(r,k)=\frac{(n-r)_{dk}}{k!\,(d!\,(n+1-d))^k}.
+\]
+There are $(n-r)_{dk}/(k!\,(d!)^k)$ ways to place $k$ disjoint
+$d$-sets outside $D$. A uniformly random $d$-set in $X$ is a block with
+probability $1/(n+1-d)$. Thus $\cL$ is the prediction obtained by
+multiplying the individual probabilities.
+
+\begin{theorem}\label{thm:three}
+For every fixed $R$, uniformly over all $S(d-1,d,n)$, all sets $D$
+with $r\le R$ and all $k\ge0$ with $h\ge3$,
+\[
+             M(D,k)=(1+o(1))\cL(r,k)\qquad(n\to\infty).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:two}
+There is a constant $\delta_d>0$ such that, uniformly over all
+$S(d-1,d,n)$ with $n=dk+2$ and $n$ sufficiently large,
+\[
+      \delta_d\,\cL(0,k)\le M(\varnothing,k)
+                    \le (2+o(1))\cL(0,k).
+\]
+\end{theorem}
+
+\begin{corollary}\label[corollary]{cor:size}
+Every sufficiently large $S(d-1,d,n)$ has a matching of size
+$\lfloor n/d\rfloor$ if $n\bmod d\ge2$ and of size
+$\lfloor n/d\rfloor-1$ otherwise.
+\end{corollary}
+\begin{proof}
+Take $D=\varnothing$. The proposed sizes leave at least three points
+except at residue two, where \cref{thm:two} applies.
+\end{proof}
+
+The corollary gives the matching assertion of Kelly's
+Conjecture~A~\cite[p.~25]{Kelly} for $t=d-1$, $d\ge4$. For each
+fixed $d$ the finitely many smaller orders can be absorbed in the
+constant in that conjecture. Its edge-colouring assertion remains
+separate. We make no assertion about a perfect matching, about one
+free point, or about prescribing additional uncovered points in
+\cref{thm:two}. We do not know whether the factor two is sharp.
+
+The quantifiers range over systems that exist. By Hanani's
+quadruple system theorem~\cite[Section~3, p.~148]{Hanani}, the possible
+orders $n\ge4$ for $d=4$ are $2,4\bmod 6$. In particular
+$n=12a+10$ supplies arbitrarily large orders in \cref{thm:two}.
+If $3\mid d$ and $n=dk+2$, the number of blocks
+containing a fixed $(d-3)$-set would be $\binom{n-d+3}2/3$,
+which is not an integer.
+
+For completeness, \cref{thm:two} has instances of arbitrarily
+large order for every fixed $d$ with $3\nmid d$. Put $a=n-d+1$.
+The divisibility conditions for a design are
+$j\mid\binom{a+j-1}{j-1}$ for $2\le j\le d$, by counting blocks
+through $d-j$ points. They hold whenever $\gcd(a,d!)=1$, since
+$j!\mid a(a+1)\cdots(a+j-1)$. Choose $a\equiv3\pmod d$ and
+$a\equiv1\pmod p$ for primes $p\le d$ not dividing $d$.
+The Chinese remainder theorem gives arbitrarily large such $a$,
+and then $n\equiv2\pmod d$. Keevash's existence
+theorem~\cite[Theorem~1.4 and its application on p.~2]{Keevash}
+gives the systems for all sufficiently large orders so obtained.
+
+\subsection{Previous work}
+For quadruples, Gionfriddo~\cite[Theorem~2.1]{Gion} proved a lower bound of
+$\lfloor(n+2)/6\rfloor$ disjoint blocks. For triples the problem
+of a bounded number of uncovered points goes back to
+Brouwer~\cite{Brouwer}. Montgomery~\cite[Theorem~1.6]{Mont}
+proved that four suffice in every sufficiently large Steiner
+triple system.
+
+To compare bounds for general hypergraphs, observe that in our
+systems the number $D_j$ of blocks through any $j$-set is
+\[
+ D_j=\frac{\binom{n-j}{d-1-j}}{d-j}\quad(1\le j<d),\qquad
+ \frac{D_j}{D_{j+1}}=\frac{n-j}{d-j}\quad(1\le j<d-1).
+\]
+The simplicity hypothesis of Alon, Kim and Spencer~\cite{AKS}
+requires $D_2\le1$, whereas here $D_2$ tends to infinity.
+Kang, K\"uhn, Methuku and Osthus~\cite[Corollary~1.5]{KKMO}
+give at most $n^{(d-2)/(d-1)-\eta_d}$ uncovered points for some
+$\eta_d>0$. Using the higher codegrees, Gould and
+Kelly~\cite[Theorem~1.14(i)]{GK} give $n^{1/2+\eps}$ for each
+fixed $\eps>0$. Vu's result~\cite{Vu}, in the form given in
+\cite[Theorem~1.2 and the following discussion]{GK}, also gives
+$O_d(\sqrt n\log^{A_d}n)$ here. Indeed, take their $s=k=d-1$
+and $x$ a small constant times $\sqrt n$. We use their account
+of the exponent two in the codegree condition.
+
+For counting, Tang and Zhao~\cite[Theorem~4.1]{TZ} give a general
+upper bound. With $p=dk/n>0$ and
+$(1+\bd D_2)/D_1=O_d(1/n)$, it gives
+\[
+ M(\varnothing,k)\le
+ \left(\frac{D_1}{p e^{d-1}}\right)^k
+ (1-p)^{-(n-dk)}
+ \exp\big(O_d(n^{1-1/(d-1)})\big)
+\]
+with the continuous convention at $p=1$. By Stirling's formula
+the logarithm of the first two factors differs from $\log\cL(0,k)$
+by $O_d(\log n)$. Their near-spanning lower bounds concern Latin
+squares and Steiner triple systems. Hou and Zhang~\cite[Theorem~1.1]{HZ}
+count resolutions with high probability in the uniform random
+design model for admissible orders divisible by $d$. Their deterministic
+exchange hypothesis in \cite[Definition~2.1 and (H4)]{HZ} need not hold here.
+In the binary example above, two unions of disjoint blocks cannot
+differ by exchanging a single point for another.
+
+\subsection{Why two free points are different}
+We give a coefficient proof, developing the stationary direction
+method for triples in~\cite{Vine}. We complete the block indicator
+on tuples with repetitions so that every proper marginal is a product
+measure. The repetitions are invisible to the squarefree coefficient
+that counts matchings. A Gaussian integral reduces the calculation
+to at most $(1+o(1))n$ nearly orthogonal directions. The constant
+direction supplies the prediction $\cL$.
+
+Each free point supplies a linear factor. Away from the constant
+direction this factor has mean zero. Three such factors make the
+contribution of each other direction $o(1/n)$ in units of $\cL$.
+Two can leave a term on the scale $1/n$. To compute it we must keep every
+power of one diagonal quadratic form. Its sum compensates exactly,
+to first order, for the mass of repeated tuples in the completed
+measure.
+
+If the resulting terms almost cancelled the constant contribution,
+almost $n$ directions would be close to signs after rotation. The
+Steiner marginals then force exact balance and pairwise orthogonality.
+For quadruples two such signs already contradict the order modulo
+four. For larger blocks we compare the second moments on two points
+and on the complementary $d-2$ points of a random block.
+

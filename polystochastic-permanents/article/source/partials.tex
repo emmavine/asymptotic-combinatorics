@@ -1,0 +1,53 @@
+\section{Partial diagonals in higher dimensions}\label{sec:partials}
+
+Let $d\ge4$. At the centre, only full rows occur and the projection
+keeps precisely orders $j\le l$. We first bound the tail starting at
+$j=4$. For $j>0$, $\beta^2=j/n$, the reading is at most
+$C_d^j\beta^{s_0}$ for $s_0$ single letters. In each row ignore
+the first part. For each of the $d-1$ remaining letters charge a
+factor $1+\beta^{-2}\ind_{\{\mathrm{old}\}}$. The conditional mean
+of the product in this row is at most $2^{d-1}$, since these
+coordinates are independent uniform with at most $j$ old letters
+in each part. Every nonsingle occurrence is old with probability
+at least $1/2$ over orders. Jensen's inequality, as in
+Appendix~\ref{sec:words}, bounds the mean of the product of all charges
+from below by $\beta^{-(d-1)j+s_0}$. Integrate in reverse order.
+Including $\binom kj\le(e/\beta^2)^j$ yields
+\[
+ |S_j(\ind)|\le C_d^j(j/n)^{(d-3)j/2}.
+\]
+Extract $(j/n)^{2(d-3)}$ for $j\ge4$. For $\alpha$ small enough
+the remaining factors are bounded by a constant times $2^{-j}$,
+and the tail is $O_d(n^{6-2d})=O_d(n^{2-d})$.
+
+For the first three orders write $B=\theta-1/n$. Replacing $\theta$
+by $1/n+tB$ multiplies the full active row by $t$ and leaves
+the axial term unchanged, since all proper marginals are uniform.
+Thus for $j\le\min(k,l)$, extracting $t^j$ in \eqref{eq:coef} gives
+\[
+ S_j(\ind)=\frac{(k)_j n^j}{(n)_j^d}P_j(B).
+\]
+Indeed, after the $j$ entries with weight $B$ have been chosen,
+there are $(n-j)_{k-j}^d/(k-j)!$ choices for the remaining entries,
+each of weight $1/n$. The first order is zero, and the next two
+identities are due to Taranenko~\cite[Propositions~1 and~2]{order3},
+\[
+ P_2(B)=\frac{(-1)^d}{2}\sum_e B(e)^2,\qquad
+ P_3(B)=\frac{2^{d-1}}3\sum_e B(e)^3 .
+\]
+For a direct verification expand the distinctness conditions on
+ordered rows in each part. Any partition with a singleton gives
+zero by the line sum of $B$. The single block has coefficient $-1$
+at two rows and $2$ at three rows, and we divide by $j!$.
+
+We have $\sum B^2=n^{d-1}(\kappa-1/n)$ and $\sum|B|^3\le\sum B^2$.
+Hence the third order costs $O_d(n^{5-2d})$, and the second is
+\[
+ \frac{(-1)^d\kappa k(k-1)}{2n^{d-1}}+O_d(n^{2-d}).
+\]
+Orders exceeding $k$ are read as zero. Adding the zeroth order one,
+the residual in \eqref{eq:sectors} and the noncentral bounds from
+\eqref{eq:tail} proves the corrected formula for $k\le n-2$.
+For $k<n$ the second order is $O_d(n^{3-d})=O_d(n^{1-d/2})$.
+This completes the proof of \cref{thm:partial}.
+

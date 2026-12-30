@@ -1,0 +1,26 @@
+\section*{Formal verification}
+The accompanying Lean 4.36.0 development, with Mathlib 4.36.0,
+contains the statements and proofs of
+\cref{thm:max,thm:structure,thm:stable}.
+The definition of the maximum ranges over all Latin squares on
+three labelled copies of a finite set. The stability statement
+allows arbitrary sequences of orders tending to infinity.
+The conclusion on exact maximizers is the reduction to admissible
+abelian tables. It does not choose between different admissible groups.
+
+The code proves the Latin stationary formula with its additive
+error, the prescribed-deletion and prescribed-cell bounds, the cost
+of edits and the deterministic construction. For the deletion bound
+it completes the restricted array as in \eqref{eq:fill}, deletes one
+more triple and uses the weighted partial matching estimate
+of~\cite{Vine}. For admissible tables it uses the exact completion
+identity and the size $n-1$ estimate. Both earlier estimates are
+included in the accompanying library as
+\texttt{NearTransversals.weighted\_all\_sizes} and
+\texttt{NearTransversals.near\_estimate}.
+The proof here uses the
+stationary formula and a direct bound for weighted full diagonals.
+We make no separate formalization claim for that general weighted
+assertion, for the particular numerical constants in the proof, or
+for the historical comparisons.
+

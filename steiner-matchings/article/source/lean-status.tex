@@ -1,0 +1,26 @@
+\section*{Formal verification}
+
+The accompanying Lean 4.36.0 development, with Mathlib 4.36.0,
+proves \cref{thm:three,thm:two} and \cref{cor:size} as
+\texttt{SteinerMatchings.three\_free}, \texttt{two\_free}
+and \texttt{large\_matching}. Points are labelled by
+$\{0,\ldots,n-1\}$. A system is a finite set of $d$-subsets
+satisfying the unique completion property. Matchings are counted as
+unordered subfamilies. The error in \cref{thm:three} is quantified
+by an arbitrary positive tolerance, with the order threshold chosen
+before the system, the forbidden set and the matching size. In
+\cref{thm:two} the positive lower constant is chosen before the
+tolerance in the upper bound.
+
+The proofs include the coefficient identity, the contour argument,
+the estimates after projection and the sign argument. They reuse
+parts of the accompanying \texttt{NearTransversals} library from
+\cite{Vine}. To bound the words in \cref{lem:single}, the code first inserts
+the forbidden letters to reduce to the full test, and uses a finite
+moment functional defined by falling factorials. Formula~\eqref{eq:gamma}
+works directly on the reduced test with an inverse gamma variable. The code
+also reads the exceptional letters in \cref{lem:diag} recursively.
+The formal claims concern the three results above. They assume a
+system is given and do not include the results on existence of designs, the literature comparisons or an explicit value of the
+lower constant.
+

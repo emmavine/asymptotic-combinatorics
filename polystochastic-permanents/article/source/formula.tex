@@ -1,0 +1,91 @@
+\section{A formula for the full permanent}\label{sec:formula}
+
+Regard an entry $e=(x_1,\dots,x_d)$ as a set of $d$ letters,
+one in each part. Give it probability $p(e)=n^{1-d}\theta(e)$.
+Every proper subset of the coordinates is independent and uniform.
+Indeed, summing over any one coordinate gives the constant $n^{1-d}$.
+Use probability norms on each part, with $\ip{f}{g}=\E\ov f g$.
+For a tuple $u=(u_i)_{i=1}^d$ of complex functions, write
+$u_v=u_i(v)$ for $v\in X_i$, and set
+\[
+ \Lambda(u)=\E_p\prod_{v\in e}u_v,\qquad
+ b=\begin{cases}\kappa&d=3,\\1&d\ge4,\end{cases}
+ \qquad c=\begin{cases}e^{-\kappa/2}&d=3,\\1&d\ge4.\end{cases}
+\]
+Cauchy--Schwarz on two complementary nonempty sets of coordinates
+gives $|\Lambda(u)|\le\prod_i\norm{u_i}_2$.
+Call a tuple \emph{unit} if each of these norms is one. A stationary
+tuple is a unit tuple satisfying, for some real $\la>0$,
+\begin{equation}\label{eq:stat}
+ \E_p\Big[\prod_{w\in e\setminus\{v\}}u_w\,\Big|\,v\in e\Big]
+        =\la\ov{u_v}\qquad(v\in X_1\cup\cdots\cup X_d).
+\end{equation}
+Then $\Lambda(u)=\la$. Write
+\[
+ \tau=1-\la,\qquad Z(u)=\prod_v\ov{u_v},\qquad W(u)=\la^nZ(u).
+\]
+These quantities are unchanged by constant phases in the parts with
+product one. We have $|Z(u)|\le1$ by the arithmetic-geometric mean.
+
+\begin{proposition}[Stationary sum]\label[proposition]{prop:sum}
+For fixed $d$ and all sufficiently large $n$ one can choose a family
+$\cA$ of at most $2n$ stationary tuples, including the constant
+tuple $\ind$, with the following properties.
+\begin{enumerate}
+\item Every member has $\la\ge3/4$, $|u_v|\le1/\la$ and
+$\sum_{v\in X_i}\big||u_v|^2-1\big|\le8n\tau$. All members except
+$\ind$ have mean zero in every part.
+\item Distinct members have $|\ip{u_i}{u'_i}|\le1/4$ in every part.
+In $\cA(K)=\{u\in\cA:n\tau\le K\}$ this bound improves to
+$O_d(K/n)$, and
+\begin{equation}\label{eq:cap}
+                 |\cA(K)|\le bn+O_d((1+K)^2).
+\end{equation}
+\item If $|f_v|=1$ throughout and $n(1-|\Lambda(f)|)\le K$, some
+member of $\cA(K)$ satisfies
+$\sum_{v\in X_i}|u_v-\gamma_i f_v|^2=O_d(K)$ in each part for
+suitable constant phases $\gamma_i$.
+\end{enumerate}
+The last two assertions hold simultaneously for $0\le K\le c_d n$
+for some $c_d>0$. Uniformly over the arrays,
+\begin{equation}\label{eq:sum}
+                    R=\frac c n\sum_{u\in\cA}W(u)+o(1).
+\end{equation}
+\end{proposition}
+
+The appendices give a proof. Two consequences will be useful now.
+Keeping only $\cA(K)$ costs at most $2e^{-K}$ in the displayed main
+term. Thus \eqref{eq:cap} gives $R\le bc+o(1)$ by taking $n\to\infty$
+and then $K\to\infty$. Also, a tuple of phases whose product is one
+on the support is represented exactly, up to phases of product one.
+This follows by taking $K=0$.
+
+\begin{lemma}[Two fixed entries]\label[lemma]{lem:two}
+For distinct entries $x,y$ and all sufficiently large $n$,
+\[
+ \sum_{\substack{|D|=n\\ x,y\in D}}\prod_{e\in D}\theta(e)
+       =O_d\big(\theta(x)\theta(y)\PP\,n^{4-2d}\big),
+\]
+where the sum is over diagonals.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat the case in which the entries are disjoint.
+Put $m=n-2$. In each part retain all letters except those of $x,y$.
+Independently in each coordinate, replace a deleted letter by a
+uniform retained letter, leaving a retained one fixed. Applied to
+$p$, this gives a law with uniform proper marginals on the smaller
+sets. Multiplying it by $m^{d-1}$ gives a polystochastic array
+$\theta'$ that dominates $(m/n)^{d-1}\theta$ on retained entries.
+Deleting $x,y$ therefore bounds the sum by
+\[
+ \theta(x)\theta(y)(n/m)^{(d-1)m}P_m(\theta').
+\]
+Here $(n/m)^m\le e^2$. Apply \eqref{eq:sum} at order $m$ and use
+\[
+ \frac{m(m!)^{d-1}/m^m}{n(n!)^{d-1}/n^n}
+ =\frac mn\left(\frac nm\right)^m\frac{n^2}{(n(n-1))^{d-1}} .
+ \qedhere
+\]
+\end{proof}
+

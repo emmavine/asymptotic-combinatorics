@@ -1,0 +1,105 @@
+\section{A probability on the label group}\label{sec:law}
+
+The labels need not yet have the right multiplicities or sum.
+For a letter $v$ and entry $e$ put
+\[
+ p_v=\Pr_p(\Delta_e\ne0\mid v\in e),\qquad
+ t_e=np(e)=\theta(e)/n^{d-2},\qquad E=\{v:p_v>n^{-1/4}\}.
+\]
+We have $\sum_vp_v=dn\Pr_p(\Delta_e\ne0)=O(1)$ and $|E|=O(n^{1/4})$.
+Call an entry ordinary if it avoids $E$. Define $Y$ on $A$ as the
+sum of the following \emph{independent} variables.
+\begin{itemize}
+\item For each $v\in E$ take the defect $\Delta_e$ of an entry sampled
+from $p$ conditional on $v\in e$.
+\item For each ordinary entry $e$ take $\Delta_e$ with probability
+$t_e$ and zero otherwise.
+\end{itemize}
+The independent variables describe an auxiliary law. The defects in a
+full diagonal always sum to $B$.
+
+\begin{lemma}\label[lemma]{lem:law}
+Under \eqref{eq:threshold},
+\begin{equation}\label{eq:prob}
+ R=c\frac Qn\Pr(Y=B)+o(1).
+\end{equation}
+Independently of \eqref{eq:threshold}, let $a_i$ be any labels
+in a finite abelian group satisfying \eqref{eq:bad}. If $u$ is a
+stationary tuple satisfying \eqref{eq:phase-close} for a character
+$\chi$ of that group, then
+\begin{equation}\label{eq:onechar}
+ W(u)=\ov{\chi(B)}\,\E\chi(Y)+o(1)
+\end{equation}
+uniformly for bounded constants in these two estimates and
+$|u_v|\le2$, $\la\ge3/4$.
+\end{lemma}
+
+\begin{proof}
+Write $\zeta_v=\chi(a_i(v))$ on part $i$,
+$\Omega_e=\chi(\Delta_e)$ and $D_e=\Omega_e-1$. Put
+\[
+ m_i=\E_{v\in X_i}\ov{u_v}\zeta_v,\quad
+ x_v=m_i u_v\ov{\zeta_v},\quad \xi_v=1-x_v,\quad
+ 1+z_v=\ov{u_v}\zeta_v/m_i,\quad r=\la\prod_i m_i .
+\]
+The best phase in \eqref{eq:phase-close} gives
+$2n(1-|m_i|)=O(1)$, so $|m_i|\ge1/2$ for large $n$. Orthogonal
+projection gives
+\[
+ \sum_{v\in X_i} \xi_v=n(1-|m_i|^2)=
+               \sum_{v\in X_i}|\xi_v|^2=O(1).
+\]
+All these quantities are bounded, and $\sum_{v\in X_i}z_v=0$. Using one subscript
+per part for the corresponding letter in the random entry,
+\begin{align}
+ W(u)&=\ov{\chi(B)}\,r^n\prod_v(1+z_v),\label{eq:weight}\\
+ r(1+z_v)&=\E_p\Big[\Omega_e\prod_{j\ne i}x_j\ \Big|\ v\in e\Big],
+                   \qquad v\in X_i .\label{eq:cond}
+\end{align}
+The second equality follows from \eqref{eq:stat}.
+
+Averaging \eqref{eq:cond} shows that all $d$ products omitting a
+part have expectation $r$ after multiplication by $\Omega_e$.
+The full product has the same expectation by $\Lambda(u)=\la$.
+Sum the $d$ identities and subtract $d-1$ times the full one.
+Expanding $x_v=1-\xi_v$, the coefficient of a product on $J\subseteq[d]$
+is $(-1)^{|J|}(1-|J|)$. The linear terms vanish. In higher degrees
+a factor $D_e$ costs $O(n^{-3/2})$ in the expectation, since
+$\norm{D_e}_2=O(n^{-1/2})$ and the product of two errors has norm
+$O(1/n)$ by pairwise independence. Without $D_e$, proper products
+have expectation $O(n^{-|J|})$. The full product is $O(n^{-d/2})$
+in expectation by the contraction bound on $\Lambda$. Hence
+\begin{equation}\label{eq:r}
+                       r=1+\E_pD_e+O(n^{-3/2}).
+\end{equation}
+
+Write $d_v=\E_p[D_e\mid v\in e]$. Conditional on $v$, every other
+letter is uniform. A single error has mean $O(1/n)$ and second
+moment $O(1/n)$. Cauchy--Schwarz gives
+$|\E_p[D_e \xi_j\mid v\in e]|=O(\sqrt{p_v/n})$ for $j\ne i$. Two errors together cost
+$O(1/n)$ by the same inequality, even when the remaining letters
+are dependent. Equations \eqref{eq:cond} and \eqref{eq:r} give
+\[
+ |z_v-d_v|=O(1/n+\sqrt{p_v/n}),\qquad |d_v|\le2p_v.
+\]
+It follows that $\sum_v|z_v|=O(1)$,
+$\max_{v\notin E}|z_v|=o(1)$ and $\sum_{v\in E}|z_v-d_v|=o(1)$.
+
+Replacing $z_v$ by $d_v$ on $E$ in \eqref{eq:weight} costs $o(1)$
+by telescoping. For the other factors,
+\begin{align*}
+ r^n\prod_{v\notin E}(1+z_v)
+ &=\exp\Big(n\E_pD_e-\sum_{v\in E}d_v\Big)+o(1)\\
+ &=\prod_{e\ \mathrm{ordinary}}(1+t_eD_e)+o(1).
+\end{align*}
+Indeed, increments of bounded total absolute value and maximum $o(1)$
+have sum of squares in modulus $o(1)$, justifying exponentiation.
+Here $t_e\le1/n$ and $\sum_e t_e|D_e|=O(1)$. The exponent counts an
+entry meeting $E$ more than once with a spurious multiplicity.
+The resulting error is $O_d(|E|^2/n)$, since the total $t_e$ through
+two fixed letters is at most $1/n$. This proves \eqref{eq:onechar},
+including the case in which a factor $1+d_v$ vanishes. Now assume \eqref{eq:threshold}. For the labels of
+\cref{sec:reconstruction}, sum over the $Q$ characters in
+\eqref{eq:group-sum}. Fourier inversion gives \eqref{eq:prob}.
+\end{proof}
+

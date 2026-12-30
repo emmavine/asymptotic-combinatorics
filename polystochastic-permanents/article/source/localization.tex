@@ -1,0 +1,203 @@
+\section{Localization of the coefficient}\label{sec:localization}
+
+\subsection{The coefficient pairing}
+Now use Euclidean coordinates $z_i\in\C^{X_i}$ and write $v_i=u_i/\sqrt n$
+for the unit vector corresponding to a unit function $u_i$.
+Inner products on Euclidean vectors in the appendices use counting
+measure. Set
+\[
+ F(z)=n^{d/2}\Lambda(z),\quad L_i(z_i)=n^{-1/2}\sum_{x\in X_i}z_{i,x},
+ \quad L=\prod_i L_i,\quad Q(z)=\prod_{i,x}(\sqrt n\, z_{i,x}).
+\]
+For polynomials homogeneous of degree $n$ in each block define
+\[
+ [G,P]=\frac{\sum_\gamma\gamma!\,G_\gamma\ov{P_\gamma}}{(n!)^d}
+ =\frac{\int_{\C^{dn}}G(z)\ov{P(z)}e^{-\norm z^2}\dd z}
+            {\pi^{dn}(n!)^d}.
+\]
+The subscripts are coefficients in the monomial basis and the second
+equality follows by integration in each complex variable. Extracting
+the squarefree coefficient gives
+\begin{equation}\label{eq:coef}
+          U_k=[F^k L^{n-k},Q]\qquad(0\le k\le n).
+\end{equation}
+Indeed a diagonal contributes $k!$ orders and $((n-k)!)^d$ orders
+of its unused letters, with factors $n^{(1-d/2)k}$ from $F^k$,
+$n^{-d(n-k)/2}$ from $L^{n-k}$ and $n^{dn/2}$ from $Q$.
+
+Fix a small $\alpha>0$ and $l=\lfloor\alpha n\rfloor$. For $u\in\cA$,
+let $\Pi_u$ retain in each block the degrees at most $l$ in the
+subspace perpendicular to $v_i$. These projections are self-adjoint
+by unitary invariance, rotating each perpendicular subspace.
+
+\begin{lemma}\label[lemma]{lem:sectors}
+If $\eps$ in Appendix~\ref{sec:frames} is sufficiently small in terms of
+$\alpha,d$, then for some $\gamma>0$, uniformly in $k,\theta$,
+\begin{equation}\label{eq:sectors}
+ U_k=\sum_{u\in\cA}[\Pi_u(F^kL^{n-k}),Q]+O(e^{-\gamma n}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The residual test.}
+On the product of unit spheres $|Q|\le1$. Each degree component is
+a Fourier coefficient under rotation, so $\Pi_u Q$ is bounded by
+$(n+1)^d$. Put $P=Q-\sum_u\Pi_u Q$, bounded by
+$B=1+2n(n+1)^d$. If $|F|\ge1-\eps$ then the rounding argument of
+Appendix~\ref{sec:frames} gives a member with all perpendicular lengths at
+most $66\sqrt\eps$. The same holds for $|L|\ge1-\eps$ using the
+constant tuple. For every other member, the parallel lengths are
+at most $7\eps+66\sqrt\eps$.
+
+For a polynomial of degree $n$ in one block, vanishing to order $q$
+in a subspace, a component of length $t$ in that subspace contributes
+a factor at most $2^{-q}(1+3t^2)^{n/2}$ times the supremum on the
+sphere. Indeed dilate the component, divide by the $q$th power of
+the dilation variable and use the maximum principle at radius two.
+Telescope $Q-\Pi_u Q$ over the blocks for the chosen member, with
+$q=l+1$ in a perpendicular space. For other members use $q=n-l$
+in a parallel space. Taking $\alpha\le1/100$ and $\eps$ small gives
+$|P|\le B e^{-\alpha n/3}$ wherever $\max(|F|,|L|)\ge1-\eps$,
+for all sufficiently large $n$.
+
+\emph{One sphere.}
+Put $m=dn$, $\widetilde F=d^{d/2}F$, $\widetilde L=d^{d/2}L$ and
+$\widetilde P=d^{m/2}P$. On the unit sphere of $\C^m$ the first two
+are bounded by one and the third by $B$, since
+$d^{d/2}\prod_i\norm{z_i}\le1$. Choose a small $\delta>0$ with
+$(1-\delta)^d\ge1-\eps$ and $(1-\delta)^d\ge e^{-\alpha/3}$.
+For every $w\in\C^m$ there is $0\le b\le1$ with
+\begin{equation}\label{eq:transport}
+ |\widetilde P(w)|\le B(b\norm w)^m,\qquad
+ b^d|G(w)|\le ((1-\delta)\norm w)^d
+       \quad(G=\widetilde F,\widetilde L).
+\end{equation}
+Indeed, normalize each nonzero block to length one. Take $b=1-\delta$
+if the normalized tuple satisfies $\max(|F|,|L|)\ge1-\eps$ and $b=1$
+otherwise. Homogeneity and $d^{d/2}\prod_i\norm{w_i}\le\norm{w}^d$
+give both inequalities. If a block is zero they hold trivially.
+
+We bound the Gaussian pairing of
+$\widetilde F^k\widetilde L^{n-k}$ and $\widetilde P$ with
+denominator $\pi^m m!$. The original pairing is this pairing times
+$m!/(d^m(n!)^d)\le1$ by the multinomial theorem. We give the
+deformation argument since an absolute value on the original
+sphere loses too much.
+
+\emph{Matrix slices.}
+The tensor of $F$ has every nontrivial flattening of operator norm
+at most one. This follows by Cauchy--Schwarz and uniform proper
+marginals for the two groups of indices. For each block $i$ contract
+the tensor against $y_i$, and view the result as a matrix with one
+remaining index against the other $d-2$. Let $M(y)$ be the block
+diagonal sum of these matrices. With coordinate vectors $e_j$ and
+$B_j=M(e_j)$ we have
+\[
+ \norm{M(y)}_{\HS}\le\norm y,\qquad
+ \sum_j B_jB_j^*\le I,\qquad \sum_j B_j^*B_j\le I .
+\]
+The last two inequalities are the other two flattenings after
+grouping the last $d-2$ indices. Changing one argument at a time,
+for $\norm y,\norm{y'}\le R_0$,
+\begin{equation}\label{eq:matrix}
+ |G(y)-G(y')|\le D_d\,\norm{M(y-y')}_{\op}\,R_0^{d-1},
+             \qquad D_d=d^{1+d/2}.
+\end{equation}
+For $L$ use that $L_i$ is obtained from $F$ by inserting the other
+constant unit vectors.
+
+\emph{The deformation.}
+With $a>0$ and $0<s<1$ put
+\[
+ f(y)=\tfrac14\tr((M(y)^*M(y))^2),\quad
+ x=\arg\min_y\left(\tfrac12\norm{z-y}^2+a f(y)\right),\quad
+ p_0=z-x,\quad w=p_0+s^2 z .
+\]
+For $A=M(y)$ and $B'=M(y')$ the second real derivative in direction
+$y'$ equals
+\[
+ \tfrac12\norm{A^*B'+(B')^*A}_{\HS}^2+\norm{B'A^*}_{\HS}^2
+       \le2\norm{A^*B'}_{\HS}^2+\norm{B'A^*}_{\HS}^2 .
+\]
+Summing over $e_j,\ii e_j$ gives $\tr_\R\nabla^2f(y)\le6\norm y^2$
+by the two matrix inequalities. In particular $f$ is convex, the
+minimum is unique, and $x+a\nabla f(x)=z$ makes $x$ smooth.
+For $H=a\nabla^2 f(x)$ we have
+$0\le Dp_0=I-(I+H)^{-1}\le I$ and $Dp_0\le H$.
+Euler's identity $\Re\ip{x}{p_0}=4af(x)$ gives
+\begin{equation}\label{eq:prox}
+ \norm x,\norm{p_0}\le\norm z,\quad
+ a\norm{M(x)}_{\op}^4\le4af(x)\le\norm z^2,\quad
+ \Re\ip w z\ge\norm{p_0}^2+s^2\norm z^2 .
+\end{equation}
+
+Replace $\ov z$ by $\ov w$ in the conjugate polynomial and the
+exponent, inserting the complex Jacobian
+$\det(\partial_{\ov z}\ov w)$. To justify the identity let
+$W=(1-t)\ov z+t\ov w$, $A=\partial_{\ov z}W$, and let $J_j$ be the
+determinant of $A$ with column $j$ replaced by $\partial_tW$.
+For any entire function $U(z,W)$,
+\[
+ \partial_t(U(z,W)\det A)=
+            \sum_j\partial_{\ov z_j}(U(z,W)J_j).
+\]
+The derivatives on $U$ agree by $AJ=(\det A)\partial_tW$.
+Terms differentiating two different columns cancel in pairs by
+equality of mixed partials. Apply this with
+\[
+ U(z,W)=\widetilde F(z)^k\widetilde L(z)^{n-k}
+             \ov{\widetilde P(\ov W)}\exp(-\textstyle\sum_j z_jW_j).
+\]
+For $0\le t\le1$ the exponential is bounded in modulus by
+$e^{-s^2\norm z^2}$. The other factors and their needed derivatives
+grow at most polynomially for fixed $n$, since $(I+H)^{-1}$ has
+norm at most one and third derivatives of $f$ are linear.
+Integration by parts in real coordinates and integration in $t$
+prove the replacement.
+
+For $J_0$ multiplication by $\ii$, the complex linear part
+$C=(Dp_0+J_0^{-1}Dp_0J_0)/2$ is Hermitian positive semidefinite,
+and $\tr_\C C=\tr_\R(Dp_0)/2\le3a\norm z^2$.
+Thus $\partial_{\ov z}\ov w=s^2 I+\ov C$. Factoring out $s^2$ and
+applying $1+t\le e^t$ to the eigenvalues gives
+\[
+   |\det(\partial_{\ov z}\ov w)|
+                \le(s^2)^m\exp(6a\norm z^2/s^2).
+\]
+
+\emph{Estimating the deformed integral.}
+Take $\rho=\delta/100$, choose $0<\eta<1$ with
+$27e\eta/\rho\le\delta/2$, and set
+\[
+ s=\eta^d/(2D_d),\qquad a=\rho s^6/6,\qquad
+ R_*=\sqrt m+\norm{p_0}+s\norm z.
+\]
+We have $\norm w\le R_*$ and $\norm{w-p_0}\le s R_*$.
+By \eqref{eq:prox}, for $m$ large enough,
+$\norm{M(x)}_{\op}\le s^{d+1}R_*$, since it suffices to have
+$a s^{4(d+1)+2}m\ge1$. Use \eqref{eq:matrix} first from $z$ to
+$p_0$ with $R_0=R_*/s$ and then from $p_0$ to $w$ with $R_0=R_*$.
+This gives $|G(z)-G(w)|\le2D_d sR_*^d=(\eta R_*)^d$.
+Multiply by $b^d$ in \eqref{eq:transport} and use the binomial
+theorem. The absolute polynomial factor is at most
+\[
+ B\big[((1-\delta)\norm w+\eta R_*)\norm w\big]^m
+       \le B\big[(1-\delta)\norm{p_0}^2+3\eta R_*^2\big]^m ,
+\]
+using $\norm w^2-\norm{p_0}^2\le2sR_*^2$.
+
+The Jacobian and Gaussian together are bounded by
+\[
+ (s^2)^m e^{-\norm{p_0}^2-\rho s^2\norm z^2}
+                   e^{-(1-3\rho)s^2\norm z^2}.
+\]
+For $a_0=\norm{p_0}/\sqrt m$, $b_0=s\norm z/\sqrt m$, we have
+$a_0^2 e^{1-a_0^2-\rho b_0^2}\le1$ and
+$(1+a_0+b_0)^2e^{1-a_0^2-\rho b_0^2}\le9e/\rho$.
+The first exponential and polynomial factor therefore cost at most
+$B(m/e)^m(1-\delta/2)^m$. Use $(m/e)^m\le m!$. The remaining
+Gaussian with prefactor $(s^2/\pi)^m$ integrates to $(1-3\rho)^{-m}$.
+This proves exponential decay. Transfer the projections to the
+first argument of the pairing to get \eqref{eq:sectors}.
+\end{proof}
+

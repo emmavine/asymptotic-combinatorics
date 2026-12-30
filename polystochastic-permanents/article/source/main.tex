@@ -1,0 +1,55 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={The maximum permanent of a polystochastic array},
+  pdfauthor={Emma Vine},pdfsubject={Extremal combinatorics and Latin hypercubes},
+  pdfkeywords={Permanent, polystochastic array, Latin square, transversal, abelian group}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\begin{document}
+\title[The maximum polystochastic permanent]{The maximum permanent of a polystochastic array}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 15A15, 05B15. Secondary 05A16, 05D05}
+\keywords{Permanent, polystochastic array, Latin square, transversal, abelian group}
+\begin{abstract}
+Let $M_d(n)$ be the largest permanent of a nonnegative $d$-dimensional
+array of order $n$ whose lines sum to one.
+In dimension three, when $n\equiv2\pmod4$, the ratio of $M_3(n)$ to
+the maximum number of transversals in a Latin square tends to $e^{1/4}$.
+A construction with entries $0$ and $1/2$ attains this ratio
+asymptotically. We characterize all sequences attaining the limit.
+At every sufficiently large order outside this residue class, all
+maximizers in dimension three are relabelled abelian group tables.
+For fixed $d\ge4$, in units of $n(n!)^{d-1}/n^n$, the maximum tends to
+$1/2$ if $d$ is odd and $n\equiv2\pmod4$, and to $1$ otherwise.
+In the latter range all maximizers are again additive at sufficiently
+large orders. We also count partial diagonals uniformly up to length
+$n-1$. In particular, every Latin hypercube of fixed dimension and
+sufficiently large order has a near transversal. These results have been
+formally verified in Lean.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{formula}
+\input{models}
+\input{reconstruction}
+\input{law}
+\input{marks}
+\input{extrema}
+\appendix
+\input{frames}
+\input{localization}
+\input{words}
+\input{cubic}
+\input{partials}
+\input{lean-status}
+\input{disclosure}
+\input{references}
+\end{document}
+

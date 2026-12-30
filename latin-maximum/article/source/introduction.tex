@@ -1,0 +1,123 @@
+\section{Introduction}
+
+\subsection{The question}
+A transversal of a Latin square is a set of cells meeting every row,
+column and symbol once. Write $T(L)$ for the number of transversals of $L$.
+How large can $T(L)$ be, and which squares come close to the maximum?
+Put
+\[
+  M_n=\max_{L\text{ of order }n} T(L),
+  \qquad B_n=\frac{(n!)^2}{n^n},\qquad \T_n=e^{-1/2}nB_n .
+\]
+An addition table suggests the scale $\T_n$. There is an obstruction
+to using this example at every order. A transversal in the table of
+a finite abelian group $A$ gives, on summing the entries along it,
+$\sum_{a\in A}a=2\sum_{a\in A}a$. At order twice an odd number this is
+impossible. The same obstruction leaves a trace even when the maximum
+is taken over \emph{all} Latin squares.
+
+\begin{theorem}\label{thm:max}
+As $n\to\infty$,
+\[
+ \frac{M_n}{\T_n}=
+ \begin{cases}
+  \half+o(1)& n\equiv2\pmod4,\\
+  1+o(1)& n\not\equiv2\pmod4 .
+ \end{cases}
+\]
+\end{theorem}
+
+Call an abelian group \emph{admissible} if its elements sum to zero.
+We use the same adjective for any Latin square $P$ admitting three
+bijections $a,b,c$ from its row, column and symbol sets to such a group,
+with $c(P(x,y))=a(x)+b(y)$. Thus relabellings are independent in the
+three parts. Let $\HH(L,P)$ count the cells in which the symbols differ.
+
+\begin{theorem}\label{thm:structure}
+For every fixed $\delta>0$ there is a constant $C_\delta$ such that, for
+all sufficiently large $n$, every Latin square $L$ of order $n$ satisfying
+\[
+ T(L)\ge(\half+\delta)\T_n
+\]
+has $\HH(L,P)\le C_\delta n$ for some admissible $P$.
+\end{theorem}
+
+\begin{theorem}\label{thm:stable}
+Along any sequence of Latin squares of orders $n\to\infty$,
+$T(L)/\T_n\to1$ if and only if there are admissible squares $P$ with
+$\HH(L,P)=o(n)$ for all sufficiently late terms of the sequence.
+For all sufficiently large $n$ odd or divisible by four,
+every maximizer is admissible.
+\end{theorem}
+
+In particular the value of the maximum at these latter orders is
+\emph{exactly} the largest count among abelian addition tables of order $n$.
+One must still compare the groups. We leave open the identification
+of the maximizing squares at orders $2\bmod 4$. The constant in
+\cref{thm:structure} may depend on the excess over one half.
+
+\subsection{Previous work}
+McKay, McLeod and Wanless~\cite{MMW} studied $M_n$, computed small
+cases and gave general bounds. In their concluding questions
+\cite[Section 5]{MMW} they ask which squares attain the maximum,
+singling out abelian group tables and turn-squares. For all sufficiently
+large odd orders and multiples of four, \cref{thm:stable} answers the
+question about abelian tables up to independent relabellings. At orders
+$2\bmod4$, turn-squares give the asymptotic maximum by
+\cref{sec:construction}. Whether they attain the exact maximum at
+all such large orders remains open.
+
+The upper bound of
+Taranenko~\cite{Tar} and the lower bound of Glebov and Luria~\cite{GL}
+give $\log M_n=n\log n-2n+o(n)$. This leaves room for a constant
+factor even when the polynomial factors are fixed.
+
+Eberhard, Manners and Mrazovi\'c~\cite[Theorems 1.2 and 1.4]{EMM}
+obtained the count for group tables satisfying the Hall--Paige
+condition, including the first relative correction. The leading
+factor multiplying $e^{-1/2}B_n$ is the order of the abelianization.
+In particular the admissible abelian examples already give
+$(1+o(1))\T_n$. Their result on quasirandom Latin squares~\cite{EMMq}
+instead gives $(1+o(1))e^{-1/2}B_n$ under a spectral assumption,
+and for almost every square.
+
+Tang and Zhao~\cite[Theorem 1.1]{TZ} obtained the leading exponential
+term for the number $T_{n-1}(L)$ of partial transversals of size $n-1$.
+Lee~\cite[Corollary 2.2]{Lee} determined the leading correction to the
+logarithm of the total count over all sizes and the typical deficit.
+For deficit one, the partial transversal estimate of Vine~\cite{Vine}
+gives $T_{n-1}(L)=(1+O(n^{-1/2}))n\T_n$ uniformly. Indeed, the main
+term there is $n^2 B_n\exp(-(n-1)^2/(2n^2))$. Deleting one of the
+$n$ cells of a transversal gives $nT(L)\le T_{n-1}(L)$, since the
+missing row, column and symbol determine the deleted triple.
+Together with the group examples this already gives the second line of \cref{thm:max}.
+The issues here are the first line and the converse questions about
+structure. The proof below also gives the second line directly.
+
+\subsection{How the factor one half arises}
+Consider the trilinear form obtained by averaging a product of three
+functions over the cells of a square. A transversal count depends on
+both the values and the phases at its large stationary directions.
+We give an additive formula that remains valid when these contributions
+cancel. The analytic estimate is proved in the appendix.
+
+There are two different uses of a large collection of directions.
+Near one unit, their values on columns separate the columns so well
+that, after we identify the symbols with the columns using one row,
+most row permutations commute \emph{exactly}. This gives a regular
+abelian action. A separate estimate for transversals through prescribed
+cells shows that a small nonempty edit of an admissible square decreases
+the count.
+
+Above one half, the columns need no longer be separated by that argument.
+Instead we multiply functions and round the products back to stationary
+directions. Two subsets of more than half of a finite set have to meet.
+This observation closes the multiplication law and produces a finite
+abelian group. A priori its order and the three label sets may be wrong.
+To resolve this, we retain the complex phases in the count. The sum
+over characters becomes the probability of one value of a sum of
+independent random variables. A second use of the threshold one half
+forces the labels to be bijective after a bounded number of changes.
+In the opposite direction, a family of switches in a cyclic table gives
+the required lower bound at orders $2\bmod4$.
+

@@ -1,0 +1,133 @@
+\section{An atom of mass greater than one half}\label{sec:rigidity}
+
+We finish the proof of \cref{thm:structure}. All uses of $O(1)$ below
+are uniform in the labelling, with the constants in \cref{lem:labels}
+and the bound on $|E|$ now fixed.
+
+\subsection{Recentering the stars}
+If independent variables on an abelian group have a sum taking value
+$x$ with probability at least $1/2+d$, then each has a value of
+probability at least $1/2+d$, and the sum of those values is $x$.
+To prove this, write the sum as $V+W$ and choose a value $a$ of $V$
+such that $t=\Prob(W=x-a)\ge1/2+d$ by averaging. Put $r=\Prob(V=a)$.
+Every other value of $V$ requires a different value of $W$, of
+probability at most $1-t$. Thus
+\[
+ 1/2+d\le rt+(1-r)(1-t)=1/2+(2t-1)(r-1/2).
+\]
+This gives $r\ge1/2+d$ and permits induction on the remaining variables.
+
+By \eqref{eq:mass} the majority values of the stars, denoted $\mu_v$,
+sum to $B_0$, since ordinary trials have majority value zero. Put
+$\mu_v=0$ outside $E$ and define
+\[
+ b(v)=a_v-\mu_v,\qquad D(p)=\sum_{v\in p}b(v).
+\]
+Thus $\sum_v b(v)=0$. We continue to use the original random variable
+$Y$. In the star of an exceptional letter $v$, at most
+$(1/2-d)n+|E|$ cells have $D(p)\ne0$, because at most $|E|$ cells
+meet another exceptional letter. At a nonexceptional letter the
+corresponding bound is $n/100+|E|$.
+
+In each part retain one representative of each original label and
+discard exceptional representatives. This leaves $n-O(1)$ letters
+with distinct $b$-labels. Suppose two distinct letters of a part
+have the same $b$-label. Index both stars by letters of the next part.
+In each star exclude cells with $D(p)\ne0$ and those whose third
+letter was not retained. For large $n$ we exclude strictly fewer
+than half of the indices in each star. A common remaining index
+forces the same label, hence the same letter, in the third part.
+Two letters determine a unique cell, a contradiction.
+Thus each $b$-labelling is injective, so $Q\ge n$.
+
+\subsection{The cost of a missing label}
+Suppose $Q>n$ and choose a missing $b$-label $m_i$ in each part.
+Give a cell $p$ a mark of type $i$ when
+\[
+              D(p)=b(p_i)-m_i .
+\]
+A mark forces $D(p)\ne0$. For fixed $i$ the other two labels must
+sum to $-m_i$. Each of their image sets has size $n$, hence there
+are between $2n-Q$ and $n$ marks of this type. Each such pair
+of letters determines exactly one cell.
+
+Remove all marks on cells meeting two exceptional letters, and all
+marks on cells that meet $E$ and carry two or more marks.
+Only $O(1)$ marks are removed. Indeed two exceptional letters
+determine at most one cell. Two marks of types $i,j$ and defect $h$
+force the three labels in the corresponding order to be
+$h+m_i,h+m_j,-h-m_i-m_j$. Fixing one of the letters fixes $h$,
+and hence the cell by injectivity.
+
+Let $U_h,V_h$ be the numbers of remaining marks of defect $h$ on
+ordinary and on other cells, respectively, divided by $n$.
+Put $V=\sum_h V_h$. For large $n$,
+\begin{equation}\label{eq:marks}
+  2.97\le\sum_h(U_h+V_h)\le3,\qquad
+  U_h\le0.03,\qquad U_h+V_h\le1.5 .
+\end{equation}
+For each type and $h$, the relevant letter in that part, if it
+exists, is fixed by its label $h+m_i$. Its star has at most $n/2$
+new nonzero defects. For ordinary marks the letter is outside $E$
+and the original defect is unchanged on the counted cells,
+giving at most $n/100$ per type. This proves \eqref{eq:marks}.
+
+\subsection{Two moments}
+For $r$ unit complex numbers $z_j$, put $H=\sum_j(1-\Re z_j)$.
+Cauchy--Schwarz gives $|\sum_j(z_j-1)|^2\le2rH$, whence
+\[
+ \left|1+\frac1n\sum_j(z_j-1)\right|^2
+       \le1-2(1-r/n)H/n\le\exp(-2(1-r/n)H/n).
+\]
+In each ordinary factor of \eqref{eq:law} use $r=1$.
+For the star of $v\in E$ multiply its factor by $\chi(-\mu_v)$
+and omit zero increments. At most $n/2$ increments remain because
+$\mu_v$ is a majority value. Every retained nonordinary mark lies
+in just one star and is alone on its cell, with $D(p)=\Delta_p-\mu_v$.
+An ordinary cell bears at most three marks. Keeping only the resulting
+nonnegative losses in the exponent yields
+\[
+ |\E\chi(Y)|\le e^{-Y_\chi},\qquad
+ Y_\chi=\sum_h W_h(1-\Re\chi(h)),\qquad
+ W_h=0.33\,U_h+\half V_h .
+\]
+Indeed $3\cdot0.33\le1-1/n$ for $n\ge100$.
+Write $R=\sum_h W_h$. By \eqref{eq:marks} we have $W_0=0$,
+$0\le W_h\le3/4$ and
+\begin{equation}\label{eq:mom}
+ 0.98+0.17V\le R\le1.5,\qquad
+ \sum_h W_h^2\le 0.01 R+3V/8 .
+\end{equation}
+For the latter bound multiply each of the two terms defining $W_h$
+by $W_h$ and use $0.33\,U_h\le0.01$.
+
+For a uniform character, orthogonality gives $\E_\chi Y_\chi=R$ and
+$\E_\chi Y_\chi^2\le R^2+\sum W_h^2$, by bounding the square of a
+real part by the squared modulus. For $x\ge0$ use
+\[
+ e^{-x}\le P(x)=1-\tfrac{11}{16}x+\tfrac3{20}x^2.
+\]
+To check it, $e^x\ge(1+x/4)^4$ and
+\begin{align*}
+ 20480\big((1+x/4)^4P(x)-1\big)
+ &=x\big(625(2x-3)^2+8x^2-4x+775\\
+ &\hspace{35mm}+(1044x+185x^2+12x^3)(x-2)^2\big)\ge0 .
+\end{align*}
+Fourier inversion and \eqref{eq:mom} imply
+\[
+ \Prob(Y=B_0)\le\E_\chi e^{-Y_\chi}
+  \le1-\tfrac{11}{16}R+\tfrac3{20}(R^2+0.01R+3V/8)
+  \le0.481 .
+\]
+For the last inequality use $R^2\le2.48R-1.47$ on $[0.98,1.5]$,
+then $R\ge0.98+0.17V$ and $0\le V\le3$. This contradicts
+\eqref{eq:mass}.
+
+We conclude that $Q=n$, so the three $b$-labellings are bijective.
+If $S$ denotes the sum of all group elements then $3S=0$ by the
+recentering and $2S=0$ by inversion. Hence $S=0$.
+The table $P$ defined by $-b(P(x,y))=b(x)+b(y)$ is admissible.
+A cell where $L$ differs from $P$ has $\Delta_p\ne0$ or meets $E$,
+so there are at most $(C+|E|)n$ differences. This proves
+\cref{thm:structure}.
+

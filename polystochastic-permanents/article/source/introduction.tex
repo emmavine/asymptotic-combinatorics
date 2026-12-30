@@ -1,0 +1,193 @@
+\section{Introduction}
+
+\subsection{How much do fractional entries help?}
+Suppose each cell of an $n$ by $n$ square carries a probability
+distribution on $n$ symbols. Require each symbol to have total weight
+one in every row and column. Choose the symbols in the cells
+independently. How large can the expected number of transversals be?
+For a deterministic choice the constraints say exactly that we have
+a Latin square. At some orders the optimal strategy has to use
+randomness.
+
+Write the probabilities as $\theta(x,y,z)$. All three kinds of lines
+have sum one. A \emph{diagonal} is a set of entries distinct in every
+coordinate. The permanent $P_n(\theta)$ is the sum, over diagonals
+of size $n$, of the products of their entries. It equals the expectation
+above. Write $M_3(n)$ for its maximum and $L(n)$ for the maximum over
+zero-one arrays.
+
+Here is a useful way to play the game at order twice an odd number.
+Take an abelian group $A$ of order $n/2$ and label the rows, columns
+and symbols by maps $a,b,c$ onto $A$, each label occurring twice in
+each part. At $(x,y)$ choose uniformly between the two symbols $z$
+with $c(z)=-a(x)-b(y)$. Thus, putting
+\begin{equation}\label{eq:double}
+  G=\{(x,y,z):a(x)+b(y)+c(z)=0\},\qquad \theta_A=\half\ind_G ,
+\end{equation}
+we have $n^2$ units of mass spread over $2n^2$ entries.
+
+\begin{theorem}\label{thm:gap}
+As $n\to\infty$ through orders $n\equiv2\pmod4$,
+\[
+ M_3(n)\sim P_n(\theta_A)\sim\frac{e^{-1/4}}{2}\,
+                      \frac{(n!)^2}{n^{n-1}},
+ \qquad
+ \frac{M_3(n)}{L(n)}\longrightarrow e^{1/4}.
+\]
+The estimate is uniform over the groups and labellings in \eqref{eq:double}.
+In particular each such array beats every Latin square for all
+sufficiently large orders in this class.
+\end{theorem}
+
+\begin{theorem}\label{thm:stable}
+For a sequence of three-dimensional polystochastic arrays $\theta$
+with $n\equiv2\pmod4$ and $n\to\infty$, we have $P_n(\theta)/M_3(n)\to1$
+if and only if eventually there are groups and maps as in
+\eqref{eq:double}, allowed to vary along the sequence, with the
+same $G$ at each order for both estimates
+\begin{equation}\label{eq:stable}
+ \sum_{e\notin G}\theta(e)=o(n),\qquad
+ \sum_{e\in G}\big(\theta(e)-\half\big)^2=o(n^2).
+\end{equation}
+\end{theorem}
+
+The two error scales have different origins. A full diagonal cannot
+use just one entry outside $G$, since the sum of its labels is zero.
+Redistributing mass within $G$ changes a second moment that enters
+the count exponentially. We do not know the exact maximizers in
+\cref{thm:gap}.
+
+\subsection{The maximum in fixed dimension}
+Fix $d\ge3$ and let $X_1,\dots,X_d$ be disjoint sets of size $n$.
+An array $\theta$ on $\cX=\prod_i X_i$ is \emph{polystochastic} if
+its entries are nonnegative and every line obtained by varying one
+coordinate has sum one. Write
+\[
+ P_k(\theta)=\sum_{\substack{D\text{ diagonal}\\|D|=k}}
+                   \ \prod_{e\in D}\theta(e),\qquad
+ \PP=\frac{n(n!)^{d-1}}{n^n},\qquad R(\theta)=P_n(\theta)/\PP .
+\]
+Thus $\PP$ is $n$ times the permanent of the constant array $1/n$.
+Write $M_d(n)=\max_\theta P_n(\theta)$ over the polystochastic arrays.
+The maximum exists by compactness.
+
+Call an abelian group $A$ of order $n$ \emph{admissible} if
+$d\sum_{x\in A}x=0$. Given bijections $a_i:X_i\to A$, put
+\begin{equation}\label{eq:group}
+ G=\{x:\textstyle\sum_i a_i(x_i)=0\}.
+\end{equation}
+We call $\ind_G$ an admissible additive array when $A$ is admissible.
+An admissible group exists unless $d$ is odd and $n\equiv2\pmod4$.
+We call this last case \emph{exceptional}.
+
+\begin{theorem}\label{thm:max}
+For fixed $d\ge3$ the following table gives $M_d(n)/\PP$ up to $o(1)$.
+\[
+\begin{array}{c@{\qquad}cc}
+ \toprule
+  &\text{exceptional}&\text{all other orders}\\
+ \midrule
+ d=3 & e^{-1/4}/2 & e^{-1/2}\\
+ d\ge4 & 1/2 & 1\\
+ \bottomrule
+\end{array}
+\]
+At every sufficiently large nonexceptional order, every maximizer
+is an admissible additive array. In particular a zero-one array attains
+the maximum there.
+\end{theorem}
+
+We make no assertion that all admissible groups maximize. For odd
+$d\ge5$ at exceptional orders, the leading term alone does not decide
+whether there is an integral maximizer.
+
+\subsection{Partial diagonals}
+Set
+\[
+ \kappa=n^{1-d}\sum_e\theta(e)^2,\quad
+ (n)_k=n(n-1)\cdots(n-k+1),\quad
+ U_k=\frac{k!\, n^k}{(n)_k^d}P_k(\theta).
+\]
+We have $1/n\le\kappa\le1$ and $U_n=nR$.
+
+\begin{theorem}\label{thm:partial}
+For fixed $d\ge3$, uniformly over polystochastic arrays and $0\le k<n$,
+\[
+ U_k=\begin{cases}
+  \exp(-\kappa k^2/(2n^2))+O(n^{-1/2}) & d=3,\\
+  1+O_d(n^{1-d/2}) & d\ge4.
+ \end{cases}
+\]
+For $d\ge4$ and $0\le k\le n-2$ we have
+\[
+ U_k=1+\frac{(-1)^d\kappa k(k-1)}{2n^{d-1}}+O_d(n^{2-d}).
+\]
+\end{theorem}
+
+\begin{corollary}\label[corollary]{cor:near}
+Every polystochastic array of fixed dimension $d\ge3$ and sufficiently
+large order has a positive diagonal of length $n-1$. Every Latin
+hypercube of fixed dimension and sufficiently large order has a
+diagonal of $n$ cells displaying at least $n-1$ distinct symbols.
+\end{corollary}
+
+\begin{proof}
+The main terms at $k=n-1$ are bounded away from zero. The graph of
+a Latin hypercube of dimension $d-1$ is a polystochastic zero-one
+array of dimension $d$. Take the $n-1$ cells supplied by the first
+assertion and add the cell determined by the unused index in each
+coordinate. Dimension one is immediate.
+\end{proof}
+
+\subsection{Earlier work}
+Taranenko~\cite[Conjecture~5, p.~73]{survey} asked whether at least
+one maximizer on the polytope is a zero-one array. There is a small
+exception already in \cite[Example~3]{survey}. At order two and odd
+dimension the permanent is $2^{d-1}x(1-x)$, where $x$ is one entry.
+\Cref{thm:gap} gives a persistent gap at arbitrarily large orders.
+In the opposite direction, Taranenko~\cite[Theorem~2]{order3}
+has settled the maximum at \emph{order} three in all dimensions.
+Her earlier bound for real weights~\cite[Corollary~3 in the author's version]{Tar} gives
+$M_d(n)=n^{(d-2)n}\exp(-(d-1)n+o(n))$. For integral arrays see also
+Glebov and Luria~\cite{GL}. The leading terms for the admissible
+group examples are known from Eberhard~\cite[Theorem~1.4]{E}
+and Eberhard, Manners and Mrazovi\'c~\cite[Theorems~1.2 and~1.4]{EMM}.
+For related projection methods in the quasirandom case see~\cite{EMMq}.
+
+For Latin squares the existence assertion of \cref{cor:near} is due to
+Montgomery~\cite[Theorem~1.2]{Mont}. Tang and Zhao~\cite[Theorems~1.1
+and~1.3]{TZ} obtained counts on the exponential scale up to length
+$n-1$, with an asymptotic for $k=o(n^{2/3})$. Lee~\cite[Corollary~2.2]{Lee}
+determined the leading correction to the logarithm of the total count
+over all sizes and the typical deficit. We include the three-dimensional part of
+\cref{thm:partial} to specify the transition in dimension. It is
+the weighted estimate of~\cite{Vine}, with the count divided by
+$(n)_k^3/(k!\,n^k)$. The second assertion of
+\cref{cor:near} gives the fixed-dimensional, large-order case of
+Taranenko's near transversal conjecture~\cite[Conjecture~5]{near}.
+The positivity questions for the full permanent in even dimensions
+or at odd orders~\cite[Conjectures~2 and~3]{survey} remain open in
+general.
+
+\subsection{Plan of proof}
+We start with a formula for the permanent as a sum over stationary
+directions. In dimension three the second moment $\kappa$ appears
+twice. It sets the scale $e^{-\kappa/2}$ of each term and bounds
+the number of large terms by about $\kappa n$. For $\kappa<1$,
+two sets of large terms can therefore be forced to meet even if
+each has fewer than $n/2$ members. This observation lets us recover
+a finite abelian group by multiplying the large directions. Its dual labels the coordinates, initially with multiplicity
+close to one or two. The phases in the count determine a single
+point probability on this dual group. When this exceeds one half,
+we can correct the labels on a bounded number of letters. In the
+case of multiplicity close to one, a label still missing after
+correction would force the probability below one half.
+
+The next six sections carry out this argument, extending the
+corresponding method for Latin squares~\cite{Latin}. We include the argument for the Latin optimum needed in
+\cref{thm:gap}.
+The appendices prove the analytic estimates. The contour and the
+averaging over orders of exposure are related to the arguments for
+Steiner systems in~\cite{Steiner}. Here each coordinate has its own
+alphabet, and at full size we need the phases of all the large terms.
+

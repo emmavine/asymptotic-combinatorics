@@ -1,0 +1,33 @@
+Large matchings in Steiner systems of codimension one
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Origin of the code
+==================
+
+SteinerMatchings is the proof library for this article. Challenge.lean
+extracts the statements and their definitions. Solution.lean imports
+the proofs. The build and checking tools adapt those of the author's
+work "The maximum number of transversals in a Latin square".
+
+This package includes 117 supporting modules of NearTransversals
+from Emma Vine's work "Counting partial transversals in Latin squares
+and matchings in Steiner triple systems". The copies in this package
+include editorial changes to comments in Deformation, Sectors and
+Statement. SteinerMatchings.Slices.Polarization develops a rectangular
+version of the Gram square in NearTransversals.Polarization.
+
+The following earlier projects by Emma Vine use the Apache License,
+Version 2.0, in the same repository.
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+Prescribing the marginals of a random Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+NearTransversals.Statement adapts IsLatin and the three line
+conditions of Tristochastic from latin-marginals, Marginals.Statement.
+It also adapts IsSteiner from abelian-resolutions,
+Resolutions.Statement.
+
+Mathlib is a dependency installed separately. See the accompanying
+article for mathematical credits.

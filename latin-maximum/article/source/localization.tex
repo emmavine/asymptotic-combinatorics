@@ -1,0 +1,182 @@
+\section{Localization of the coefficient}\label{sec:localization}
+
+We prove \cref{prop:sum} for the normalization of
+\cref{sec:stationary}. We include the localization argument to make
+explicit why the stationary values alone, without a lower bound on
+the answer, suffice. The proof uses the high-degree projections
+from the partial transversal problem~\cite{Vine}. At full size every
+stationary class can contribute.
+
+\subsection{The coefficient pairing}
+In this appendix the variables $z_i\in\C^{X_i}$ have the Euclidean
+norm. A unit function $u_i$ in probability coordinates corresponds
+to $u_i/\sqrt n$ in these variables. Let
+\[
+ F(z)=n^{3/2}\Lambda(z),\qquad Q(z)=\prod_v(\sqrt n\,z_v).
+\]
+Both have supremum norm at most one on the three unit spheres.
+For polynomials homogeneous of degree $n$ in each block set
+\[
+ [G,P]=\frac1{(n!)^3}\sum_\gamma \gamma!\,G_\gamma\ov{P_\gamma}
+   =\frac{1}{\pi^{3n}(n!)^3}
+       \int_{\C^{3n}}G(z)\ov{P(z)}e^{-\norm z^2}\,dz .
+\]
+Here $\gamma$ is a multi-index, the subscripts denote coefficients
+and $dz$ is Lebesgue measure. The equality follows by integration
+in one complex variable at a time. This pairing is unitary invariant
+in each block. The squarefree coefficient in $F^n$ counts ordered
+diagonals, with a factor $n^{-n/2}$, so
+\begin{equation}\label{eq:coef}
+ [F^n,Q]=\operatorname{per}w/B_n,\qquad w=n^2\mu .
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:local}
+Fix $0<\delta<1$. Suppose $P$ has the above multidegree, is bounded
+by $(n+1)^6$ on the three unit spheres, and there satisfies
+$|P|\le e^{-\delta n}$ wherever $|F|\ge1-\delta$.
+Then $|[F^n,P]|\le e^{-c_\delta n}$ for all sufficiently large $n$,
+uniformly in $\mu$ and $P$, for some $c_\delta>0$.
+\end{lemma}
+
+\begin{proof}
+The flattenings of the tensor of $F$ are contractions into the
+Hilbert--Schmidt class. In fact, fixing a unit vector in one slot
+gives the conditional expectation kernel used in
+\cref{lem:geometry}, in orthonormal coordinates. Write $M(y)$ for
+the resulting matrix, linear in the vector $y$ in that slot.
+We use the following construction separately in each block.
+For positive $L$ let
+\[
+ f(y)=\tfrac14\tr((M(y)^*M(y))^2),\quad
+ x=\arg\min_y\left(\tfrac12\norm{z-y}^2+(L/n)f(y)\right),
+ \quad p=z-x .
+\]
+For $A=M(y)$ and $B=M(b)$ the second real derivative in direction
+$b$ is
+\[
+ \tfrac12\norm{A^*B+B^*A}_{\HS}^2+\norm{BA^*}_{\HS}^2
+ \le 2\norm{A^*B}_{\HS}^2+\norm{BA^*}_{\HS}^2.
+\]
+Thus $f$ is convex and its real Hessian has trace at most
+$6\norm y^2$. Indeed for $B_j=M(e_j)$ both
+$\sum_j B_jB_j^*$ and $\sum_j B_j^*B_j$ are at most $I$ by the
+other two flattenings. Sum over $e_j$ and $\ii e_j$. The minimum
+is unique by strict convexity and coercivity, and smooth in $z$ by
+$x+(L/n)\nabla f(x)=z$ and the inverse function theorem.
+Euler's identity and comparison with $y=0$ give
+\begin{equation}\label{eq:prox}
+ \Re\ip{x}{p}=4(L/n)f(x)\ge0,\quad
+ \norm{x},\norm p\le\norm z,\quad
+ \norm{M(x)}_{\op}\le (2n\norm z^2/L)^{1/4}.
+\end{equation}
+For $H=(L/n)\nabla^2 f(x)$ the real derivative
+$Dp=I-(I+H)^{-1}$ lies between zero and $I$, and is at most $H$.
+
+Reassemble the blocks and put $b=sz+p$ for $0<s<1$.
+In the Gaussian integral we may replace $\ov z$ by $\ov b$ in
+the conjugate polynomial and the exponent, multiplying by
+$\det(\partial_{\ov z}\ov b)$. To see this, put
+$W=(1-t)\ov z+t\ov b$, $A=\partial_{\ov z}W$ and let $J_j$ be the
+determinant obtained by replacing column $j$ of $A$ by $\partial_t W$.
+For any entire function $U(z,W)$ we have
+\[
+ \partial_t\big(U(z,W)\det A\big)
+       =\sum_j\partial_{\ov z_j}\big(U(z,W)J_j\big).
+\]
+The derivatives on $U$ agree by $AJ=(\det A)\partial_tW$.
+When the determinants are differentiated, terms from different
+columns cancel in pairs by equality of mixed partials. Apply this
+with $U=F(z)^n\ov{P(\ov W)}\exp(-\sum_j z_j W_j)$.
+The real part of $\sum z_j W_j$ is at least $s\norm z^2$ by
+\eqref{eq:prox}. All remaining factors and their needed derivatives
+have polynomial growth for fixed $n$, since twice differentiating the
+equation for $x$ uses $(I+H)^{-1}$ of norm at most one and a third
+derivative of $f$ linear in $x$. Integration by parts therefore gives
+the claimed change. The complex linear part of $Dp$ is positive,
+being the average of $Dp$ and its conjugate by multiplication by $\ii$.
+Its trace is bounded by the real trace estimate above. Consequently
+\[
+ |\det(\partial_{\ov z}\ov b)|\le
+ s^{3n}\exp\left(\frac{6L}{sn}\norm z^2\right).
+\]
+
+Take $\eta>0$ small in terms of $\delta$, $s=\eta^2$ and $L=\eta^{-14}$.
+Set $R^2=s\norm z^2/n$, $v=p/\sqrt n$ and $a_i=\norm{v_i}$.
+For large $n$ the determinant cost is absorbed by replacing the
+Gaussian density by
+\[
+ d\nu=(s/\pi)^{3n}\exp(-(1-\eta)s\norm z^2)\,dz ,
+ \qquad \nu(\C^{3n})=(1-\eta)^{-3n}.
+\]
+The exponent still supplies $\exp(-n\sum_i a_i^2)$.
+We have $\norm{b/\sqrt n-v}\le\eta R$ and
+\[
+ |F(z/\sqrt n)-F(v)|\le C\eta(1+R)^3
+\]
+for an absolute $C$. Indeed each of the three replacements
+uses a matrix of operator norm at most $2^{1/4}\eta^3\sqrt R$
+by \eqref{eq:prox} and two vectors of norm at most $R/\eta$.
+Using $n!\ge(n/e)^n$ and homogeneity, the absolute integral is
+bounded by the integral against $\nu$ of $|P(\widehat b)|\,D^n$,
+where $\widehat b_i=b_i/\norm{b_i}$ and
+\[
+ D=e^{3-\sum_i a_i^2}
+       \big(|F(v)|+C\eta(1+R)^3\big)\prod_i(a_i+\eta R).
+\]
+A zero block gives a zero integrand. Up to an additive error at most
+$C'\eta(1+R)^6$, the last expression equals
+\[
+ |F(\widehat v)|\prod_i a_i^2 e^{1-a_i^2},
+\]
+interpreted as zero at a zero block. This follows by expansion since
+every fixed power times $e^{-t^2}$ is bounded on $t\ge0$.
+Each factor $a_i^2e^{1-a_i^2}$ is at most one.
+
+To finish, first fix $R_0$ so large that $D\le e^{R^2/8}$ for
+$R\ge R_0$, using the polynomial bound just obtained.
+The contribution there is at most
+$(n+1)^6 e^{-nR_0^2/8}(3/4-\eta)^{-3n}$ by integrating
+$e^{nR^2/4}$. On $R\le R_0$, a norm $a_i$ outside $[1/2,2]$
+makes its factor less than $0.54$. Otherwise $\widehat b_i$
+and $\widehat v_i$ differ by at most $4\eta R_0$. Either
+$|F(\widehat b)|<1-\delta$ and $D\le1-\delta+O_{R_0}(\eta)$,
+or $|P(\widehat b)|\le e^{-\delta n}$ and
+$D\le1+O_{R_0}(\eta)$. Choosing $\eta$ sufficiently small absorbs
+the mass of $\nu$ and proves the lemma.
+\end{proof}
+
+\subsection{Separation into sectors}
+Fix a sufficiently small absolute $\alpha>0$ to be chosen in
+\cref{sec:words}. Put $m=\lfloor\alpha n\rfloor$. For $u\in\cA_\eps$
+let $\Pi_u$ retain in each block just the terms with degree at most
+$m$ in the orthogonal complement of the line $\C u_i$.
+The orthogonal projections here are for the coefficient pairing,
+as one sees in orthonormal coordinates along these lines.
+We claim that for $0<\eps\le\alpha/10^6$ sufficiently small and fixed,
+\begin{equation}\label{eq:caps}
+ [F^n,Q]=\sum_{u\in\cA_\eps}[\Pi_u F^n,Q]+O(e^{-c_\eps n}) .
+\end{equation}
+No simultaneous diagonalization of the different projections is needed.
+
+Indeed each individual degree is a Fourier coefficient under rotation
+of a subspace, so each product of degree cutoffs has supremum norm
+at most $(n+1)^3$ on $Q$. Thus $P=Q-\sum_u\Pi_u Q$ has supremum
+norm at most $(n+1)^6$ for large $n$. Suppose a component of a unit
+vector has length $s$ and a polynomial of degree $n$ in that block
+vanishes to order at least $q$ in this component. Its value is
+bounded by its supremum norm times
+$2^{-q}(1+3s^2)^{n/2}$. Scale the component by a complex variable,
+divide by its $q$th power and use the maximum principle at radius two.
+
+If $|F|\ge1-\eps$, \cref{lem:geometry} gives a representative whose
+perpendicular components at this input have lengths at most
+$24\sqrt\eps\le\sqrt\alpha/10$. Telescope the three block cutoffs in
+$Q-\Pi_u Q$. Each term vanishes to order $m+1$ in a perpendicular
+component. For every other class, a parallel component has length
+at most $12\eps+\sqrt\alpha/10$, and its required degree is at least
+$n-m$. The preceding bound makes the sum at most
+$(3+2n)(n+1)^3 e^{-\alpha n/2}$ for sufficiently small $\alpha$.
+This is at most $e^{-\eps n}$ for large $n$.
+Apply \cref{lem:local} and move projections to the first argument
+of the pairing to get \eqref{eq:caps}.
+

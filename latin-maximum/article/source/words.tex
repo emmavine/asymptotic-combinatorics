@@ -1,0 +1,250 @@
+\section{Evaluation of a sector}\label{sec:words}
+
+We continue with the notation of \cref{sec:localization}.
+We will show, uniformly over the stationary classes, that
+\begin{align}
+ |[\Pi_u F^n,Q]|&=O(1) &&\text{for every allowed law},\label{eq:all}\\
+ [\Pi_u F^n,Q]&=e^{-1/2}\lambda^n Z(u)+o(1)
+                          &&\text{for Latin squares}.\label{eq:latin}
+\end{align}
+Together with \eqref{eq:coef}, \eqref{eq:caps} and the class bound
+these prove \cref{prop:sum}.
+
+\subsection{The projected word}
+Write $u_v=\phi_v a_v$, $a_v=|u_v|$, with $\phi_v=1$ at a zero.
+Rotate both arguments of the pairing by substituting $\phi_v z_v$
+for $z_v$. The test contributes a global phase
+$\Phi=\prod_v\ov{\phi_v}$, the directions are now real, and the law in
+$F$ acquires the weight $\omega(p)=\prod_{v\in p}\phi_v$.
+In block $i$ let
+\[
+ e_v(z)=\sqrt n\, z_v,\qquad
+ \ell_i=\frac1n\sum_{v\in X_i}a_v e_v,\qquad
+ e_v^\perp=e_v-a_v\ell_i .
+\]
+Thus $\ell_i$ is the parallel linear form.
+On expanding the three slots of $F$, the parallel term is
+$\lambda\ell_1\ell_2\ell_3$ and the terms with just one
+perpendicular slot vanish by \eqref{eq:stat}. There remain four
+choices of an active row in the expansion, as follows.
+\begin{itemize}
+\item All three positions are active, with weight $\mu(p)\omega(p)$.
+\item Positions $i,j$ are active and slot $k$ supplies $\ell_k$.
+The weight at $(x,y)\in X_i\times X_j$ is $b_{ij}(x,y)/n^2$, where
+\[
+ b_{ij}(x,y)=\E_\mu[\omega(p)a_{p_k}\mid p_i=x,p_j=y]
+                      -\lambda a_xa_y .
+\]
+\end{itemize}
+Every active position contributes its form $e_v^\perp$.
+The subtracted rank-one term changes nothing since
+$\sum_{v\in X_i}a_v e_v^\perp=0$. Its coefficient $\lambda$ is the
+orthogonal projection coefficient. Conditional expectation contracts
+the norm, so $\norm{b_{ij}}_2^2\le1-\lambda^2$ and $|b_{ij}|\le6$
+by \cref{lem:geometry}. In particular the total variation of a
+two-letter row is at most $\sqrt{2\tau}$.
+
+Choose $j$ active rows in $F^n$, with a prescribed one of these four
+choices for each. The coefficient is $\binom nj\lambda^{n-j}$.
+In any block with $l$ active positions we discard the term if $l>m$.
+Otherwise, let $d_v$ be the multiplicity of each letter in the ordered
+list of active positions of this block. Define the linear functional
+$\mathcal M$ on polynomials of degree at most $n$ by
+$\mathcal M(V^q)=n^q/(n)_q$, where $(n)_q=n!/(n-q)!$.
+Pairing the block with its squarefree test gives the factor
+\begin{equation}\label{eq:word}
+ f_l=(-1)^l\mathcal M\left(
+       \prod_{d_v=0}a_v\prod_{d_v>0}a_v^{d_v-1}(a_v^2-d_v V)\right).
+\end{equation}
+In fact, keeping $q$ unprojected forms $e_v$ and using $\ell_i$ in
+the other $n-q$ slots gives zero for repeated kept letters, and
+$n^q/(n)_q$ times the product of the missing amplitudes otherwise.
+Expand each $e_v^\perp$. Of the $d_v$ occurrences we can keep
+none or just one, with $d_v$ choices. This proves \eqref{eq:word}
+including zero amplitudes. To obtain the sector, multiply the three
+factors $f_l$, sum with the row weights and the above coefficients,
+and multiply by $\Phi$. At $j=0$ the answer is $\lambda^n Z(u)$.
+
+For $1\le j\le 3m$ put $\beta=\sqrt{j/n}$ and
+$D_v=|a_v^2-1|$. Call a letter single if its total multiplicity
+in the word is one. There is an absolute $C$ such that
+\begin{equation}\label{eq:single}
+ \left|\prod_{i=1}^3 f_{l_i}\right|
+        \le C^j\prod_{v\ {\rm single}}(\beta+D_v).
+\end{equation}
+For a proof put $m_r=\mathcal M((V-1)^r)$. The identity
+$n\mathcal M((V-1)P)=\mathcal M(V^2P')$ for $\deg P<n$ gives
+$m_0=1$, $m_1=0$ and
+\[
+ (n-r+1)m_r=(r-1)(m_{r-2}+2m_{r-1})\qquad (2\le r\le n).
+\]
+For $r\le3j$ and $\beta\le1/16$, induction gives
+$0\le m_r\le(24\beta^2)^{\lceil r/2\rceil}\le(5\beta)^r$,
+since $(r-1)/(n-r+1)\le6\beta^2$. Expand in $V-1$ in each block.
+The product of absent amplitudes is at most $e^{l/2}$ by the
+arithmetic-geometric mean inequality. Each nonsingle present factor
+has coefficient sum in absolute value at most $8^{d_v}$, and a
+single costs at most $D_v+5\beta$. This proves \eqref{eq:single}.
+For fixed $j$, the same argument gives an $O_j(1/n)$ error on
+replacing all three $\mathcal M$ by evaluation at $1$.
+
+\subsection{Summability}
+Here we bound a prescribed sequence of row types before summing over
+the $4^j$ choices. Write $d\nu_i$ for the absolute row weight, with
+letters tagged by their parts. Its mass is at most six. Prescribing
+one letter costs at most $6/n$ in mass, prescribing two distinct
+letters at most $6/n^2$. We claim that if
+\[
+  1\le R\le j,\qquad R\beta\le1/48,\qquad
+  \sqrt{2\tau}\le1/R ,
+\]
+then
+\begin{equation}\label{eq:reveal}
+ \int\prod_{v\ {\rm single}}(\beta+D_v)\prod_i d\nu_i
+ \le C_0^j e^{3R\beta n\tau}\beta^{2j}R^{-j/6}
+\end{equation}
+for an absolute $C_0$. All integrals over letters are finite sums.
+
+Set $D'_v=D_v/(1+R\tau/\beta)$, $W_v'=\beta+D'_v$,
+$U_v=\beta+R D'_v$. Replacing $D$ by $D'$ costs at most
+$\exp(3jR\tau/\beta)=\exp(3R\beta n\tau)$.
+We have $\sum_vD'_v\le24n\beta/R$ by \cref{lem:geometry}.
+Reveal the rows in an arbitrary order. With $E$ the set of letters
+already seen, put
+\[
+ P_v=U_v/\beta+\bOne_{\{v\in E\}}/\beta^2.
+\]
+Then $\sum_v P_v\le30n$ because $|E|\le3j$. At a row with letter
+set $A_i$, define
+\[
+ Q_i=1+\sum_{v\in A_i}P_v+
+     \sum_{\substack{v,w\in A_i\\v\ne w}} P_vP_w
+       + R\bOne_{\{|A_i|=2\}}
+       + \frac R{\beta^4}\bOne_{\{\text{a previous triple equals } A_i\}} .
+\]
+For every history, $\int Q_i\,d\nu_i$ is bounded by an absolute
+constant. The first three terms use the marginal bounds. The fourth
+costs at most $R\sqrt{2\tau}$ and the last at most
+$6Rj/(n^2\beta^4)=6R/j$. Integrating backwards bounds the integral
+of $\prod_i Q_i$ by an absolute constant to the power $j$.
+
+For a fixed realization, let $a$ be the number of old letters in
+a row, $s$ its number of singles in the entire word, and set
+\[
+ p_i=2\min(a,2)+\min(s,2-\min(a,2)).
+\]
+Give $b_i$ the value one for a pair with $a=0$, a triple with $s=3$,
+or a copy of an earlier triple, and zero otherwise. Then
+\begin{equation}\label{eq:pay}
+ \beta^{-p_i}R^{b_i}
+       \prod_{v\in A_i\ {\rm single}} W_v'\le 16 Q_i .
+\end{equation}
+Indeed old letters cost $\beta^{-2}$ and singles cost $W_v'/\beta$,
+both at most $P_v$, using at most two letters. Any leftover single
+costs at most four. For a pair with $a=0$ expand
+$R\prod_{\rm single}(1+D'_v/\beta)$ and use the extra $R$ in $Q_i$.
+For three singles use $R W_v'W_w'\le5(U_v+U_w)$ and bound the third
+factor by its $U$. A copy is covered by the last term of $Q_i$.
+
+Average now over uniform orders of the rows, still at this same
+realization. We claim
+\[
+ \E p_i\ge2,\qquad \E(p_i+b_i)\ge2+1/6 .
+\]
+A letter occurring in $r$ rows is old with probability $1-1/r$.
+For a pair $p_i=2a+s$, so any letter in at least three rows
+already gives a surplus $1/3$. Otherwise the pair comes first among
+the rows touching it with probability at least $1/3$.
+For a triple with $s=1$ use $p_i\ge1+3a/2$ and $\E a\ge1$.
+For $s=2$ use $p_i=2+a$, and for $s=3$ use $b_i=1$.
+If $s=0$, then $p_i\ge4a/3$. A letter occurring at least three
+times gives $\E a\ge5/3$. In the remaining case each letter has
+one partner row. With two or more different partners,
+$\Prob(a=3)\le1/3$, giving $\E p_i\ge3-2/3$.
+With one partner the two triples are identical and touch no other
+row. Then $\E p_i=2$ and $\E b_i=1/2$.
+
+Put $p=\sum_i p_i$ and $b=\sum_i b_i$. Since $\beta R\le1$,
+Jensen's inequality gives
+\[
+  \E[\beta^{-p}R^b]
+  \ge (1/(\beta R))^{\E p}R^{\E(p+b)}
+  \ge (1/(\beta R))^{2j}R^{2j+j/6}=\beta^{-2j}R^{j/6}.
+\]
+The product of the $W'_v$ over single letters is independent of
+the order. Multiply \eqref{eq:pay} over the rows, average over the
+order and integrate over realizations. The preceding lower bound and
+the upper bound for the integral of $\prod Q_i$ give \eqref{eq:reveal}.
+
+For each choice of types the absolute contribution is therefore at
+most
+\[
+   C_1^j e^{-n\tau/2}R^{-j/6}
+\]
+by \eqref{eq:single}, $\binom nj\beta^{2j}\le e^j$ and
+$\lambda^{n-j}\le e^{-(n-j)\tau}$, with $\alpha$ small.
+Choose a fixed integer $R_0$ with $4C_1R_0^{-1/6}\le1/2$,
+then $\alpha$ with $\sqrt{3\alpha}R_0\le1/48$, then
+$\eps_*$ as required by the preceding estimates and
+$\sqrt{2\eps_*}R_0\le1$. Use $R=R_0$ for $j\ge R_0$ and $R=1$
+otherwise. This gives
+\begin{equation}\label{eq:tails}
+ \text{sum of absolute contributions at degree } j
+       \ \le C_2\,2^{-j}e^{-n\tau/2}
+\end{equation}
+also at $j=0$. In particular \eqref{eq:all} follows.
+
+\subsection{The surviving words}
+By \eqref{eq:tails} it suffices to work at fixed $j\ge1$ and
+$n\tau\le K$ for a fixed $K$. In the preceding argument omit the last
+term of $Q_i$ and give no bonus for copies. We may now take
+$R=n^{1/4}$, since only that term needed $R\le j$ and the other
+conditions hold eventually. The proof gives the same mean gain
+for every row except a triple paired with one identical triple and
+disjoint from all other rows. Such a row still has $\E p_i=2$.
+Even one row outside these pairs gives $\E(p+b)\ge2j+1/6$, so
+the same argument gains $R^{1/6}$. Consequently the contribution of realizations with even one row
+outside such a pair is $O_{j,K}(R^{-1/6})$ after multiplication by
+the binomial coefficient. Indeed the order average applies pointwise
+on this set, and the integral of the positive majorant over the set
+is bounded by its unrestricted integral.
+
+Suppose now that the law comes from a Latin square. We need only
+consider $j=2r$ triples in disjoint identical pairs. Each present
+letter has multiplicity two. At $V=1$ its factor in \eqref{eq:word}
+is $a_v(a_v^2-2)=-a_v+O(D_v)$. The sign $(-1)^{\sum l_i}$ is positive,
+and the $3r$ present letters give a sign $(-1)^r$. Including the
+global phase, the projected word thus equals
+\[
+ (-1)^r Z(u)+O_j\left(n^{-1}+\sum_{v\ {\rm present}} D_v\right).
+\]
+Here the absent product is bounded in terms of $j$, and no coordinate
+has been divided out.
+
+For a prescribed pairing the mass of equality within each pair is
+$n^{-2r}$. Conditionally, the $r$ cells are uniform and independent.
+Their probability of any common letter between different pairs is
+$O_j(1/n)$. The expected sum of the $D_v$ on these cells is
+$O_j(\tau)$. Also
+\[
+ \E_\mu |u(p)-1|^2
+  \le (1+4\tau)^3-2\lambda+1\le30\tau ,
+ \qquad |\omega(p)-1|\le 2|u(p)-1|.
+\]
+The first bound uses $|u_v|^2\le\lambda^{-2}\le1+4\tau$ and
+$\E u(p)=\lambda$. The second follows by comparing a complex
+number and its phase with $1$, including a zero. Thus dropping
+the row phases costs $O_j(\sqrt\tau)$ in conditional expectation.
+Replacing $\lambda^{n-j}$ by $\lambda^n$ costs at most $j\tau$.
+The number of pairings is $(2r)!/(2^r r!)$ and
+$\binom n{2r} n^{-2r}\to 1/(2r)!$. The contribution at degree
+$2r$ is therefore
+\[
+ \frac{(-1)^r}{2^r r!}\lambda^n Z(u)+o_{r,K}(1).
+\]
+This includes degree zero. First truncate the geometric tail, then
+exclude $n\tau>K$ at cost $O(e^{-K/2})$ by \eqref{eq:tails} and
+$|\lambda^n Z|\le e^{-K}$. The finite sum converges uniformly in the
+remaining parameters, and the exponential series gives
+\eqref{eq:latin}. This completes the proof of \cref{prop:sum}.
+

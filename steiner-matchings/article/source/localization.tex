@@ -1,0 +1,204 @@
+\section{Localization of the Gaussian integral}\label{sec:localization}
+
+A uniform loss on the unit sphere does not by itself give an
+adequate bound if one takes absolute values in the integral in
+\cref{sec:pairing}. We deform only the conjugate variables. This
+allows the polynomial that tests the coefficient to be evaluated
+close to the part of $z$ that matters for $F$.
+
+\begin{lemma}\label[lemma]{lem:transport}
+Fix $0<\delta<1$. Suppose $n/2\le m=dk+h\le n$ and $P$ is
+homogeneous of degree $m$. Let $B\ge0$. Suppose that for each $w_0\in\C^X$
+there exists $0\le b\le1$ such that
+\begin{equation}\label{eq:cut}
+ |P(w_0)|\le B(b\norm{w_0})^m,\qquad
+ b^e |G(w_0)|\le((1-\delta)\norm{w_0})^e
+                   \quad ((G,e)=(F,d),(L,1)).
+\end{equation}
+For $n$ sufficiently large in terms of $d,\delta$,
+\[
+                 |\pair{F^k L^h}{P}|\le B(1-\delta/4)^m .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{The matrix slice.}
+Let $M(y)$ be the $n$ by $N_0=n^{d-2}$ matrix obtained by inserting
+$y$ in the first slot of $T$, using the second slot as the row index.
+The flattening bounds give $\norm{M(y)}_{\HS}\le\norm y$ and, for
+$B_i=M(e_i)$ with $e_i$ the coordinate vectors,
+\[
+             \sum_i B_i^*B_i\le I_{N_0},\qquad \sum_i B_iB_i^*\le I_n.
+\]
+Indeed the respective quadratic forms are squared norms of the
+other two flattenings after grouping the last $d-2$ indices.
+For either $(G,e)$ in \eqref{eq:cut}, if $\norm y,\norm{y'}\le R_0$,
+\begin{equation}\label{eq:slice}
+ |G(y)-G(y')|\le d\,\norm{M(y-y')}_{\op}\, R_0^{e-1}.
+\end{equation}
+For $F$, change one argument at a time and use symmetry, with the
+remaining tensor product having norm at most $R_0^{d-1}$.
+For $L$, use $L(y)=T(y,c,\ldots,c)$.
+
+\emph{The deformation.}
+Fix small $s,a>0$ to be specified below. Set
+\[
+ f(y)=\tfrac14\tr\big((M(y)^*M(y))^2\big),\quad
+ x=\arg\min_y\left(\tfrac12\norm{z-y}^2+a f(y)\right),
+ \quad p=z-x,\quad w_0=p+s^2z .
+\]
+For $A=M(y)$ and $B'=M(y')$, the second real derivative of $f$
+in direction $y'$ equals
+\[
+ \tfrac12\norm{A^*B'+(B')^*A}_{\HS}^2+\norm{B'A^*}_{\HS}^2
+       \le2\norm{A^*B'}_{\HS}^2+\norm{B'A^*}_{\HS}^2.
+\]
+It is nonnegative. In the bound above the two sums are
+\begin{align*}
+ \sum_i\norm{A^*B_i}_{\HS}^2
+  &=\tr_n\left(AA^*\sum_i B_iB_i^*\right)\le\norm A_{\HS}^2,\\
+ \sum_i\norm{B_i A^*}_{\HS}^2
+  &=\tr_{N_0}\left(A^*A\sum_i B_i^*B_i\right)\le\norm A_{\HS}^2 .
+\end{align*}
+Here the subscript gives the size of the matrix in the trace.
+Summing over $e_i,\ii e_i$ gives
+$\tr_{\R}\nabla^2 f(y)\le6\norm y^2$.
+Strict convexity and coercivity now give the unique minimum.
+The equation $x+a\nabla f(x)=z$ makes $x$ smooth, and for
+$H=a\nabla^2 f(x)$ we have
+\[
+ 0\le Dp=I-(I+H)^{-1}\le I,\qquad Dp\le H .
+\]
+Euler's identity gives $\Re\ip x p=4af(x)\ge0$. In particular
+\begin{equation}\label{eq:prox}
+ \norm x,\norm p\le\norm z,\qquad
+ a\norm{M(x)}_{\op}^4\le4af(x)\le\norm z^2,\qquad
+ \Re\ip{w_0}z\ge\norm p^2+s^2\norm z^2 .
+\end{equation}
+
+In the Gaussian integral replace $\ov z$ in both the conjugate
+polynomial and the exponent by $\ov{w_0}$, inserting the complex
+Jacobian $\det(\partial_{\ov z}\ov{w_0})$. Here is a justification.
+Put $W=(1-t)\ov z+t\ov{w_0}$, $A=\partial_{\ov z}W$, and let $J_j$
+be the determinant of $A$ with column $j$ replaced by $\partial_t W$.
+For any entire function $U(z,W)$ we have
+\[
+  \partial_t\big(U(z,W)\det A\big)
+       =\sum_j\partial_{\ov z_j}\big(U(z,W)J_j\big).
+\]
+The derivatives on $U$ agree by $AJ=(\det A)\partial_tW$.
+When the determinants are differentiated, terms involving two
+different columns cancel in pairs by equality of mixed partials.
+Apply this with
+$U(z,W)=F(z)^k L(z)^h\ov{P(\ov W)}\exp(-\sum_j z_jW_j)$.
+The modulus of the exponential is at most $e^{-s^2\norm z^2}$ for
+$0\le t\le1$ by \eqref{eq:prox}, taking $s<1$. All other factors
+and the needed derivatives have polynomial growth for fixed $n$.
+Indeed a second differentiation of the equation for $x$ uses
+$(I+H)^{-1}$ of norm at most one and third derivatives of $f$
+linear in $x$. Integration by parts in real coordinates and then
+integration in $t$ prove the identity.
+
+Write $J_0$ for multiplication by $\ii$. The complex linear part
+$C=(Dp+J_0^{-1}DpJ_0)/2$ is Hermitian positive semidefinite, with
+$\tr_{\C}C=\tr_{\R}(Dp)/2\le\tr_{\R}H/2$.
+Thus $\partial_{\ov z}\ov{w_0}=s^2I_n+\ov C$.
+Applying $1+t\le e^t$ to the eigenvalues after factoring out $s^2$
+gives
+\begin{equation}\label{eq:det}
+ |\det(\partial_{\ov z}\ov{w_0})|
+     \le (s^2)^n\exp\big(6a\norm z^2/s^2\big).
+\end{equation}
+
+\emph{The cost of transport.}
+Take $\rho=\delta/100$, choose $0<\eta<1$ so that
+$27e\eta/\rho\le\delta/2$, and set
+\[
+ s=\eta^d/(2d),\qquad a=\rho s^6/6,\qquad
+ R_*=\sqrt m+\norm p+s\norm z.
+\]
+We have $\norm{w_0}\le R_*$ and $\norm{p-w_0}\le s R_*$.
+By \eqref{eq:prox} we have $\norm{M(x)}_{\op}\le s^{d+1}R_*$
+for $m$ sufficiently large. Indeed it suffices that
+$a s^{4(d+1)+2}m\ge1$. In \eqref{eq:slice} go from $z$ to $p$
+with $R_0=\norm z\le R_*/s$, then from $p$ to $w_0$ with $R_0=R_*$.
+For both factors this gives
+\[
+ |G(z)-G(w_0)|\le 2ds R_*^e\le(\eta R_*)^e.
+\]
+Multiplying by $b^e$, applying \eqref{eq:cut} and the binomial theorem,
+then taking the product over all factors, gives
+\begin{align*}
+ |F(z)^kL(z)^h P(w_0)|
+ &\le B\big[((1-\delta)\norm{w_0}+\eta R_*)\norm{w_0}\big]^m\\
+ &\le B\big[(1-\delta)\norm p^2+3\eta R_*^2\big]^m .
+\end{align*}
+The second line uses $\norm{w_0}^2-\norm p^2\le2sR_*^2$.
+
+By \eqref{eq:prox} and~\eqref{eq:det} the Jacobian times the exponential is
+bounded by
+\[
+ (s^2)^n e^{-\norm p^2-\rho s^2\norm z^2}
+                   e^{-(1-3\rho)s^2\norm z^2}.
+\]
+Put $u=\norm p/\sqrt m$, $v=s\norm z/\sqrt m$. Then
+\[
+ u^2e^{1-u^2-\rho v^2}\le1,\qquad
+ (1+u+v)^2e^{1-u^2-\rho v^2}\le9e/\rho .
+\]
+Thus the first exponential and the polynomial bound together cost
+at most $B(m/e)^m(1-\delta/2)^m$. Use $(m/e)^m\le m!$.
+The remaining Gaussian with the prefactor $(s^2/\pi)^n$ integrates
+to $(1-3\rho)^{-n}$. Since $n\le2m$, we have
+$(1-\delta/2)(1-3\rho)^{-2}\le1-\delta/4$, proving the lemma.
+\end{proof}
+
+\subsection{Projection to low orthogonal degrees}
+Fix $0<\alpha\le1/100$ and put $l=\lfloor\alpha n\rfloor$.
+For a unit vector $v$ and a polynomial $P$, write
+$z=y+x$ with $y=v\ip v z$ and $x\perp v$.
+Let $\Pi_v P$ keep the terms of degree at most $l$ in $t$ in
+$P(y+tx)$, evaluated at $t=1$. Distinct such degrees are orthogonal
+for the pairing, by rotating $v^\perp$ and using unitary invariance.
+In particular $\pair{G}{\Pi_v P}=\pair{\Pi_v G}{P}$.
+
+\begin{lemma}\label[lemma]{lem:sectors}
+Choose $b\le\alpha/256$ and $\cV$ as in \cref{lem:cover}, with fixed
+$b,\xi,\eps$. There is $\kappa>0$ such that, uniformly for $r\le R$,
+\begin{equation}\label{eq:sectors}
+ \pair{F^kL^h}{Q_D}
+     =\sum_{v\in\cV}\pair{\Pi_v(F^kL^h)}{Q_D}
+                      +O(e^{-\kappa n}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From $t\le e^{t-1}$ for $t\ge0$,
+\[
+ |Q_D(z)|\le e^{R/2}\exp\big(n(\norm z^2-1)/2\big).
+\]
+On the unit sphere Cauchy's coefficient bound on $|t|=1$ gives
+$|\Pi_v Q_D|\le(n+1)e^{R/2}$. If $\norm x^2\le\alpha/8$, use
+$|t|=e$ instead. The extra cost is at most $\exp(4n\norm x^2)$
+and the discarded degrees cost at most $\exp(-\alpha n)$.
+Hence
+\[
+ |Q_D-\Pi_vQ_D|\le(n+1)e^{R/2}e^{-\alpha n/2}.
+\]
+If $\norm y^2\le\alpha/8$, dilate $y$ instead. The degrees kept
+in $y$ are at least $m-l\ge\alpha n$, giving the same bound for
+$|\Pi_vQ_D|$.
+
+Put $P=Q_D-\sum_{v\in\cV}\Pi_v Q_D$. It is bounded on the sphere
+by $B=(1+2n(n+1))e^{R/2}$. If $1-|\ip v z|\le4b$ for a selected
+$v$, then $\norm x^2\le8b$ and for every other $v'$,
+$|\ip{v'}z|^2\le2(b^2+8b)\le\alpha/8$. Thus $|P|\le B e^{-\alpha n/2}$
+there. Outside all these caps $|F|\le1-\eps$ and $|L|\le1-4b$
+since $c$ is selected. Take $0<\delta\le\min(\eps/d,b,\alpha/4)$.
+The requirements of \cref{lem:transport} hold by homogeneity, using
+$1-\delta$ as the multiplier in \eqref{eq:cut} inside the caps and
+$1$ elsewhere. Apply the lemma and transfer each projection to the
+first argument. This proves \eqref{eq:sectors} without any simultaneous
+orthogonality assumption on different projections.
+\end{proof}
+

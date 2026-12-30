@@ -1,0 +1,142 @@
+\section{Proof of the extremal results}\label{sec:extrema}
+
+\subsection{The second moment in dimension three}
+Let $G=\{e:\Delta_e=0\}$ for the labels of \cref{sec:reconstruction},
+before or after the correction. We have $|G|=mn^2+O(n)$.
+Indeed fix a first letter and vary the second. Any required label
+in the third part arises a bounded number of times, so replacing
+all its multiplicities by $m$ costs $O(1)$ for this first letter
+by the bounded total discrepancy. Expanding a square gives
+\begin{equation}\label{eq:kappa}
+ \kappa=\frac1{n^2}\sum_G(\theta-1/m)^2+
+         \frac1{n^2}\sum_{G^c}\theta^2+
+         \frac2m(1-s/n^2)-\frac{|G|}{m^2 n^2}.
+\end{equation}
+In particular $\kappa\ge1/m-O(1/n)$.
+
+\subsection{Exceptional orders in dimension three}
+Suppose $n\equiv2\pmod4$ and $R\ge e^{-1/4}/2-o(1)$. Pass to
+subsequences with $m$ fixed. If $m=1$ then $\kappa=1+o(1)$ and
+\eqref{eq:prob} gives $\Pi\ge e^{1/4}/2-o(1)$. This contradicts
+\cref{lem:bijective}, since there is no admissible group.
+Thus $m=2$, and \eqref{eq:prob} and \eqref{eq:kappa} give
+\[
+ e^{-1/4}/2-o(1)\le R=e^{-\kappa/2}\Pi/2+o(1)
+                                  \le e^{-1/4}/2+o(1).
+\]
+Together with \cref{lem:examples} this proves the asserted maximum.
+
+Equality in the limit forces $\Pi\to1$ and $\kappa\to1/2$.
+After the correction, \eqref{eq:concentrate} and its consequences
+give $s=o(n)$ and all multiplicities equal to two. The other
+condition in \eqref{eq:stable} now follows from \eqref{eq:kappa}.
+
+Conversely, take maps as in \eqref{eq:double} satisfying
+\eqref{eq:stable}. Then $B=0$ and $\kappa=1/2+o(1)$ by
+\eqref{eq:kappa} and $\theta^2\le\theta$. For each of the $n/2$
+characters $\chi$ the tuple $(\chi\circ a_i)_i$ has cost at most
+$4s/n=o(1)$. By \cref{prop:sum} it rounds to a member of $\cA$
+at counting distance $o(1)$. The members obtained are distinct by
+orthogonality. For the law in \cref{sec:law} the sum of all
+conditional defect rates is $3s/n=o(1)$ and the total ordinary
+defective mass is at most $s/n$. Thus $\Pr(Y=0)=1-o(1)$, and
+\eqref{eq:onechar} gives $W=1+o(1)$ uniformly on these members.
+For each fixed $K>0$ they lie in $\cA(K)$ for all sufficiently
+large $n$. By \eqref{eq:cap} only $o(n)$ other members lie there.
+Letting $K\to\infty$ in \eqref{eq:sum} proves \cref{thm:stable}.
+
+\subsection{The Latin denominator}
+Zero-one polystochastic arrays in dimension three correspond exactly
+to Latin squares, and their full diagonals of weight one to transversals.
+We recall the exceptional case of~\cite[Theorem~1.1]{Latin} and give
+the argument in the present notation. Here $\kappa=b=1$ and
+$c=e^{-1/2}$. If $R/c\ge1/2+\delta$ on a subsequence of exceptional
+orders for some fixed $\delta>0$, then \eqref{eq:threshold} holds.
+We get $m=1$ and $Q/n\to1$. Equation \eqref{eq:prob} now gives
+$\Pi\ge1/2+\delta-o(1)$, impossible by \cref{lem:bijective}.
+
+For the other direction use the switches of~\cite[\S8]{Latin}.
+Write $n=2q$ with $q$ odd, $A=\mathbb Z/q\times\mathbb Z/2$ and
+$h=(0,1)$. Fix a positive integer $a$ and take $S\subset\mathbb Z/q$
+of size $a$. Put in row $(x,i)$ and column $(y,j)$ the symbol
+\[
+           (x+y,i+j)+\ind_{\{y-x\in S\}}h .
+\]
+This is Latin, since the first coordinate determines the missing
+index modulo $q$ and the second then determines the missing bit.
+Label the rows and columns by themselves and symbols by their
+negatives. Then $B=h$ and the defect is $h$ at exactly $2an$
+entries of weight one. Each letter belongs to $2a$ such entries.
+For a symbol with first coordinate $z$, use $y-x=z-2x$ and
+invertibility of two modulo $q$.
+
+Each of the $n$ characters gives a tuple of cost at most $8a$.
+Their roundings are distinct by orthogonality and lie in $\cA(4a)$.
+For fixed $K\ge4a$ at most $O_K(1)$ other terms lie in $\cA(K)$
+by \eqref{eq:cap}. Apply \eqref{eq:onechar} to these $n$ roundings.
+As $E$ is empty for large $n$, $Y$ has the law of $h$ times a
+binomial variable with parameters $2an,1/n$. By \eqref{eq:sum},
+character orthogonality and the tail bound as $K\to\infty$,
+\[
+ R/c=\Pr(Y=h)+o(1)=\frac{1-(1-2/n)^{2an}}2+o(1)
+                                  \longrightarrow\frac{1-e^{-4a}}2 .
+\]
+Taking the lower limit for the optimum first, then letting
+$a\to\infty$, gives $L(n)/\PP=e^{-1/2}/2+o(1)$. This proves
+the ratio in \cref{thm:gap}.
+
+\subsection{The other ranges}
+For $d\ge4$ a sequence of exceptional orders with $R\ge1/2+\delta$,
+$\delta>0$ fixed, would have $m=1$ and $\Pi\ge1/2+\delta-o(1)$
+by \eqref{eq:prob}. Again \cref{lem:bijective} rules this out.
+This proves the upper bound in this range. At nonexceptional
+orders the bound $R\le bc+o(1)$ gives the desired upper bound in
+all dimensions, since $x e^{-x/2}$ is increasing for $0\le x\le1$.
+All the lower bounds follow from \cref{lem:examples}.
+
+On a sequence of maximizers at nonexceptional orders,
+\cref{sec:reconstruction} gives $m=1$. In dimension three we have
+$\kappa=1+o(1)$ by \eqref{eq:kappa}. In all dimensions
+\eqref{eq:prob} gives $\Pi\to1$. After correction we have
+bijections onto an admissible group and
+\[
+                s=\sum_{G^c}\theta=o(n^{d-2}).
+\]
+
+\subsection{A strict loss}
+Write $P=P_n(\ind_G)\asymp_d\PP$. Each entry of $G$ is in
+$Pn^{2-d}$ full diagonals of $G$, by transitivity of translations
+whose sum is zero and double counting. Two distinct entries are
+together in $O_d(Pn^{4-2d})$ such diagonals by \cref{lem:two}.
+The total shortfall $\sum_G(1-\theta)$ equals $s$. On a diagonal
+of $G$ reject each entry independently with probability $1-\theta(e)$.
+The first two inclusion-exclusion terms for a rejection bound
+the contribution of diagonals contained in $G$ from above by
+\[
+                  P\big(1-sn^{2-d}+O_d(s^2 n^{4-2d})\big).
+\]
+A diagonal leaving $G$ uses at least two entries outside it, since
+its total defect is $B=0$. Applying \cref{lem:two} to $\theta$ itself
+and summing over pairs of outside entries bounds the remaining
+contribution by $O_d(Ps^2 n^{4-2d})$. For $s>0$ the linear loss
+dominates, however small $s$ is. This contradicts maximality.
+Thus $s=0$, and the line sums force $\theta=\ind_G$. An unbounded
+sequence of counterexamples would contradict this argument, which
+proves the exact assertion of \cref{thm:max}.
+
+\begin{corollary}\label[corollary]{cor:emm}
+If $n=2^a q$, $q$ odd and $a\ne1$, then
+\[
+ \frac{M_3(n)}{\PP}=e^{-1/2}\left(1+\frac1n
+       \left(\frac13+\frac{2^a}{4n}\right)+O(n^{-2})\right).
+\]
+\end{corollary}
+\begin{proof}
+After \cref{thm:max} it suffices to maximize over admissible
+abelian groups. Theorem~1.4 of Eberhard, Manners and
+Mrazovi\'c~\cite{EMM} gives the displayed expansion for each such
+group with $|A[2]|$ in place of $2^a$, with uniform error.
+Here $A[2]=\{x:2x=0\}$ includes the identity. Its order is at most
+$2^a$, attained by $(\mathbb Z/2)^a\times\mathbb Z/q$.
+\end{proof}
+

@@ -1,0 +1,125 @@
+\section{The probability behind the stationary sum}\label{sec:local}
+
+For a letter $v$, its star comprises the $n$ cells containing it.
+Write $b_v$ for the number of cells in this star with $\Delta_p\ne0$.
+Choose a small positive parameter $\theta$ and a set $E$ of exceptional
+letters of bounded size such that $b_v\le\theta n$ for $v\notin E$.
+A cell avoiding $E$ is called ordinary. Construct a $G$-valued
+random variable $Y$ by adding the following independent contributions.
+\begin{itemize}
+\item For each $v\in E$, choose a cell uniformly from its entire star
+and take its defect $\Delta_p$.
+\item For each ordinary cell $p$, take $\Delta_p$ with probability
+$1/n$, and zero otherwise.
+\end{itemize}
+Two exceptional stars use independent choices even where they meet.
+For any $\chi\in\wh G$ put $\Omega_p=\chi(\Delta_p)$ and
+$D_p=\Omega_p-1$. Then
+\begin{equation}\label{eq:law}
+ \E\chi(Y)=
+ \prod_{v\in E}\left(1+\frac1n\sum_{p\ni v}D_p\right)
+ \prod_{p\ {\rm ordinary}}\left(1+\frac{D_p}{n}\right).
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:localchar}
+Fix $C\ge1$. Suppose $|\{p:\Delta_p\ne0\}|\le Cn$,
+$\lambda(u)\ge3/4$, $u$ is stationary, and
+$\rho(u,\chi a)^2\le C$. If $|E|\le B$ then
+\[
+  W(u)=\ov{\chi(B_0)}\,\E\chi(Y)+O_C(\theta)+O_{C,B}(n^{-1/2}).
+\]
+In particular the constant multiplying $\theta$ is independent of $B$.
+\end{lemma}
+
+\begin{proof}
+Put $\zeta_v=\chi(a_v)$. For $v\in X_i$ define
+\[
+ m_i=\frac1n\sum_{w\in X_i}\ov{u_w}\zeta_w,\quad
+ x_v=m_i u_v\ov{\zeta_v},\quad e_v=1-x_v,\quad
+ r=\lambda\prod_i m_i,\qquad
+ 1+z_v=\ov{u_v}\zeta_v/m_i .
+\]
+The last definition is valid for large $n$. Indeed orthogonal
+projection of $\zeta$ onto $u$ in a part gives
+\[
+ \sum_{v\in X_i}e_v=n(1-|m_i|^2)=\sum_{v\in X_i}|e_v|^2\le C .
+\]
+In particular $|m_i|^2>1/2$, $\sum_{v\in X_i}z_v=0$, and we have
+the exact identity
+\begin{equation}\label{eq:localprod}
+ W(u)=\ov{\chi(B_0)}\,r^n\prod_v(1+z_v).
+\end{equation}
+This step keeps the product of the three scalars. No entry of $u$
+is inverted.
+
+Within a cell use subscripts $1,2,3$ for the corresponding letters.
+By stationarity, for $v\in X_i$ with remaining parts $j,k$,
+\begin{equation}\label{eq:star}
+ n r(1+z_v)=\sum_{p\ni v}\Omega_p x_jx_k .
+\end{equation}
+Summing over $v\in X_i$ gives $\sum_p\Omega_p x_j x_k=n^2r$.
+Also $\sum_p\Omega_p x_1x_2x_3=n^2r$ by the value of the form.
+Summing the three pair identities and subtracting twice the latter
+one cancels all linear errors, giving
+\[
+ \sum_p\Omega_p-n^2r
+    =\sum_p\Omega_p(e_1e_2+e_2e_3+e_3e_1-2e_1e_2e_3).
+\]
+For a pair, the sum with $\Omega_p$ replaced by one has modulus
+at most $C^2$ by pairwise independence and the projection identity.
+Its remaining part costs at most $2\sqrt{Cn}\,C$ by Cauchy--Schwarz,
+since $\sum_p|e_i e_j|^2\le C^2$. The triple costs at most
+$C\sqrt{nC}$ before the factor two. It follows that
+\begin{equation}\label{eq:scalar}
+ n(r-1)=n^{-1}\sum_pD_p+O_C(n^{-1/2}),\qquad r=1+O_C(n^{-1}).
+\end{equation}
+
+Set $d_v=n^{-1}\sum_{p\ni v}D_p$. Expanding $x_jx_k$ in
+\eqref{eq:star}, the two linear terms without $D_p$ cost at most
+$2C$ in total, since each other letter occurs once. Those with $D_p$
+cost at most $4\sqrt{Cb_v}$, and the quadratic term at most $C$.
+Since $|1+z_v|\le4$, \eqref{eq:scalar} gives
+\[
+ |z_v-d_v|=O_C((1+\sqrt{b_v})/n),\qquad |d_v|\le2b_v/n .
+\]
+Thus $\sum_v|z_v|=O_C(1)$ as $\sum_v b_v\le3Cn$.
+Away from $E$ the maximum of $|z_v|$ is at most
+$2\theta+O_C(n^{-1/2})$.
+
+Replace $1+z_v$ by $1+d_v$ on $E$, at total cost
+$O_{C,B}(n^{-1/2})$ by telescoping. For the other factors compare
+their sums of increments. By $\sum_v z_v=0$ and \eqref{eq:scalar},
+\[
+ n(r-1)+\sum_{v\notin E} z_v
+  =\frac1n\sum_{p\ {\rm ordinary}} D_p+O_{C,B}(n^{-1/2}).
+\]
+Indeed $\sum_{v\in E}d_v$ removes every cell hitting $E$ once,
+up to overcounting of at most $B^2$ incidences, since two letters
+determine at most one cell. For any finite family with
+$\sum |t_i|\le U$ we have
+\[
+ \left|\prod_i(1+t_i)-\exp\Big(\sum_i t_i\Big)\right|
+ \le e^{2U}\sum_i|t_i|^2
+\]
+by telescoping and the exponential series. Apply this to $n$ copies
+of $r-1$ and the $z_v$ off $E$, and to $D_p/n$ on the ordinary
+cells. Their absolute sums and those of the exceptional increments
+are bounded in terms of $C$ alone. The claimed error now follows
+from \eqref{eq:law} and \eqref{eq:localprod}.
+\end{proof}
+
+Choose $\theta\le1/100$ so small that the first error in
+\cref{lem:localchar} is at most $d/2$ for the constant in
+\cref{lem:labels}. Then take $E=\{v:b_v>\theta n\}$. Its size is at
+most $3C/\theta$, so the second error is at most $d/2$ for large $n$.
+Because $\cB\subseteq H\subseteq\cA_\eps$, \eqref{eq:density} gives
+$\Re\sum_{\chi}W(u_\chi)\ge(1/2+13d)n$. Character orthogonality,
+the preceding lemma and $Q\le(1+d)n$ imply
+\begin{equation}\label{eq:mass}
+ Q\Prob(Y=B_0)=\sum_\chi\ov{\chi(B_0)}\,\E\chi(Y)
+       \ge (1/2+11d)n,\qquad
+ \Prob(Y=B_0)\ge1/2+d .
+\end{equation}
+The real part in this argument is essential. An estimate on the
+modulus of the stationary sum by itself would not locate the atom.
+

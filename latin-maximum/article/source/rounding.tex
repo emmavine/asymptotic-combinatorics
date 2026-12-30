@@ -1,0 +1,170 @@
+\section{Reconstructing labels above one half}\label{sec:round}
+
+We now assume $T(L)\ge(1/2+\delta)\T_n$ with $\delta>0$ fixed.
+Choose $0<d\le1/100$ with $16d\le\delta$, set $K=1/d$, and fix
+$0<\eps\le\min(\eps_*,d/100)$ small enough for \cref{lem:geometry}.
+The constants implicit in the next three sections may depend on $d$.
+Let $\cB$ consist of the classes in $\cA_\eps$ with $n(1-\lambda)\le K$.
+For all large $n$ we have
+\begin{equation}\label{eq:density}
+ |\cA_\eps|\le(1+d)n,\qquad
+ \Re\sum_{\cA_\eps} W\ge(1/2+15d)n,\qquad
+ \sum_{\cA_\eps\setminus\cB}|W|\le 2dn .
+\end{equation}
+These follow from \cref{lem:geometry}, \eqref{eq:formula} and
+$e^{-K}\le d$. In particular $|\cB|\ge(1/2+d)n$ and
+$2|\cB|>|\cA_\eps|$.
+
+For unit triples use the distance modulo independent constant phases
+\[
+  \rho(u,v)=\max_i\min_{|c|=1}
+         \left(\sum_{x\in X_i}|u_x-cv_x|^2\right)^{1/2}.
+\]
+It satisfies the triangle inequality and is unchanged by multiplying
+both entries by the same triple of functions of modulus one. Distinct
+representatives in $\cA_\eps$ have $\rho\ge\sqrt n$ by the overlap
+bound. We say a triple is flat when each of its entries has modulus
+one. Products and conjugates below are pointwise.
+
+\begin{lemma}\label[lemma]{lem:round}
+There is a subset $H$ with $\cB\subseteq H\subseteq\cA_\eps$ carrying an
+abelian group law. Denoting its points by $u_g$ for $g\in H$, we can
+choose flat triples $s_g$ with
+\[
+ \mathcal E(s_g)=O(1),\qquad \rho(u_g,s_g)=O(1),\qquad
+ \rho(s_{g+h},s_gs_h)=O(1)
+\]
+uniformly for all $g,h$.
+\end{lemma}
+
+\begin{proof}
+A flat triple $w$ of bounded cost satisfies $\Re\Lambda(w)\ge1-O(1/n)$.
+By \cref{lem:geometry} it is at bounded $\rho$-distance from a unique
+point $R(w)\in\cA_\eps$. More precisely
+$\rho(w,R(w))\le24\sqrt{\mathcal E(w)}$ for large $n$.
+Uniqueness for any fixed bound follows from separation.
+Costs are unchanged by conjugation and satisfy
+$\mathcal E(wv)\le2(\mathcal E(w)+\mathcal E(v))$ on flat triples.
+
+Put $P=120K$. For $b\in\cB$, let $t_b=\phi(b)$ of cost at most $P$
+by \eqref{eq:flat}, so $R(t_b)=b$. Take $H$ to consist of all $R(w)$
+with $\mathcal E(w)\le4P$ and choose one such witness $s_g$ for
+each $g\in H$. We claim that every flat $w$ of cost at most $16P$
+is at bounded distance from a witness. Indeed the map
+\[
+ b\longmapsto R(wt_b),\qquad b\in\cB,
+\]
+is defined since the products have cost at most $34P$. It is injective,
+since a collision would put $t_b,t_{b'}$ at bounded distance by
+cancelling $w$, and hence $b=b'$. By \eqref{eq:density} its image
+meets $\cB$. Say $R(wt_b)=c\in\cB$. Then $w$ is at bounded distance
+from $t_c\ov{t_b}$, a triple of cost at most $4P$. This proves the
+claim. All bounds involve only a fixed number of triangle inequalities
+with costs at most $34P$, independently of $|H|$.
+
+Define addition by sending $s_gs_h$ to the index of its nearby witness.
+Define zero and negation by doing the same for $\bOne$ and $\ov{s_g}$.
+The claim applies in each case. Distinct witnesses are at distance at
+least $\sqrt n-O(1)$, so these choices are unique for large $n$.
+Both associations of a triple product lie within bounded distance of
+$s_gs_hs_k$, and thus have the same index. The identities for a
+commutative group follow in the same way from commutativity of
+multiplication, $s_g\bOne=s_g$ and $s_g\ov{s_g}=\bOne$.
+\end{proof}
+
+\subsection{From multiplication to characters}
+Let $G=\wh H$ be the character group, written additively, and put
+$Q=|G|$. Index the points furnished by \cref{lem:round} by
+$\chi\in\wh G$ via the evaluation isomorphism $H\simeq\wh G$.
+A labelling $a$ assigns an element $a_v\in G$ to every letter.
+Use the conventions
+\[
+ \Delta_p=\sum_{v\in p}a_v,\qquad B_0=\sum_v a_v,\qquad
+ (\chi a)_v=\chi(a_v).
+\]
+In this notation the symbol label has the opposite sign from the
+output label in an addition table.
+
+\newpage
+\begin{lemma}\label[lemma]{lem:labels}
+For a constant $C\ge1$ independent of $n$ one can choose $a$ so that
+\begin{align}
+  &\rho(u_\chi,\chi a)^2\le C\quad(\chi\in\wh G),\qquad
+             |\{p:\Delta_p\ne0\}|\le Cn,\label{eq:defect}\\
+  &Q\le n+C,\qquad |\{a_v:v\in X_i\}|\ge n-C\quad (1\le i\le3).
+                                                        \label{eq:size}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Work first in a single part and use the original indices $g\in H$.
+Choose phases $c_{gh}$ so that
+\[
+ e_{gh}(x)=|s_{g+h}(x)-c_{gh}s_g(x)s_h(x)|^2,
+ \qquad \sum_x e_{gh}(x)\le M
+\]
+for a fixed $M$. Choose $x_0$ minimizing $\sum_{g,h}e_{gh}(x_0)$.
+For $f_x(g)=s_g(x)\ov{s_g(x_0)}$, cancellation of $c_{gh}$ gives
+\[
+ \sum_{x,g,h}|f_x(g)f_x(h)-f_x(g+h)|^2
+       \le 2\sum_{x,g,h}(e_{gh}(x)+e_{gh}(x_0))\le4MQ^2 .
+\]
+For a function $f$ of modulus one on $H$ put
+$F_\psi=\sum_h f(h)\ov{\psi(h)}$. By Parseval,
+$\sum_\psi|F_\psi|^2=Q^2$, and applied to
+$h\mapsto f(g)f(h)-f(g+h)$ it gives
+\[
+ \sum_\psi|f(g)-\psi(g)|^2|F_\psi|^2
+       =Q\sum_h|f(g)f(h)-f(g+h)|^2 .
+\]
+Choose $a_x\in\wh H$ minimizing $\sum_g|f_x(g)-a_x(g)|^2$.
+Bounding the minimum by the weighted average shows that
+$T_g=\sum_x|s_g(x)-s_g(x_0)a_x(g)|^2$ satisfies
+$\sum_g T_g\le4MQ$. For any fixed $g$ choose $h$ with
+$T_h+T_{g+h}\le8M$. Compare $c_{gh}s_gs_h$ with $s_{g+h}$ and
+use the two approximations for $h$ and $g+h$. Cancelling the
+unit factors gives
+\[
+ \sum_x\left|s_g(x)-
+   \ov{c_{gh}}s_{g+h}(x_0)\ov{s_h(x_0)}a_x(g)\right|^2
+     \le 2M+4(T_h+T_{g+h})\le34M .
+\]
+Thus we have a uniform estimate for every $g$ in each of the
+three parts.
+
+Let $c_\chi$ be the product of the three approximating scalars.
+Telescoping the product on each cell and using that each letter
+appears in $n$ cells, we get from \cref{lem:round}
+\[
+ \sum_p|c_\chi\chi(\Delta_p)-1|^2=O(n)
+\]
+uniformly. Take $p_0$ minimizing the sum of these errors over $\chi$.
+By the squared triangle inequality,
+$\sum_{p,\chi}|\chi(\Delta_p)-\chi(\Delta_{p_0})|^2=O(nQ)$.
+A difference of labels contributes exactly $2Q$ by orthogonality.
+Subtract $\Delta_{p_0}$ from every row label. This only changes
+a scalar in the approximation, and gives \eqref{eq:defect}.
+
+For $\chi\ne1$, write $b_i=\sum_{v\in X_i}\chi(a_v)$.
+Comparing $u_\chi$ with $u_1$ in this part gives
+$|b_i|\le12\eps n+O(\sqrt n)\le n/2$ by \cref{lem:geometry}
+and \eqref{eq:defect}. Let $Dn$ bound the number of nonzero defects.
+Off these cells each character value is the conjugate of the product
+on the other two letters. Summing and using pairwise independence,
+\[
+ n|b_i|\le |b_j|\,|b_k|+2Dn .
+\]
+Taking the largest of the three gives $|b_i|\le4D$ for all $i$.
+For the label multiplicities $N_y$ in one part, with support size $s$,
+orthogonality now gives
+\[
+ Q\sum_y N_y^2\le n^2+16QD^2 .
+\]
+The sum of squares is at least $n$ and at least $3n-2s$, since
+$k^2\ge3k-2$ at positive integers. The first bound and $Q\le2n$
+give $Q-n\le32D^2$. The second gives
+$2Q(n-s)\le n(n-Q)+16QD^2$. As $s\le Q$ and $2Q-n\ge2dn$,
+we obtain $(2Q-n)(n-s)\le16QD^2$ and $n-s\le16D^2/d$.
+Increasing $C$ proves \eqref{eq:size}.
+\end{proof}
+

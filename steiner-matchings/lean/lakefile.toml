@@ -1,0 +1,37 @@
+name = "steinerMatchings"
+version = "1.0.0"
+description = "Large matchings in Steiner systems of codimension one"
+keywords = ["math", "combinatorics", "Steiner system", "quadruple system", "matching", "design theory"]
+license = "Apache-2.0"
+defaultTargets = ["Solution"]
+packagesDir = ".lake/packages"
+
+# Style diagnostics do not affect proof checking.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "NearTransversals"
+globs = ["NearTransversals.+"]
+
+[[lean_lib]]
+name = "SteinerMatchings"
+globs = ["SteinerMatchings.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,144 @@
+\section{Recovering an abelian group}\label{sec:reconstruction}
+
+\subsection{The number of useful directions}
+Work along a sequence with $n\to\infty$ on which, for some fixed
+$\eta>0$,
+\begin{equation}\label{eq:threshold}
+ R/c\ge\max(b/2,1/3)+3\eta .
+\end{equation}
+Constants may depend on $d$ and $\eta$. For $d\ge4$ this asks for
+a fixed margin above $1/2$ in $R$. For $d=3$ it follows already
+from $R\ge e^{-1/4}/2-o(1)$. Indeed $c\le1$, $e^{-1/4}/2>1/3$
+and $bc\le e^{-1/2}$ by the increase of $x e^{-x/2}$ on $[0,1]$.
+For a sufficiently large fixed $K$,
+$S=\cA(K)$ satisfies
+\begin{equation}\label{eq:many}
+ |S|\ge(\max(b/2,1/3)+\eta)n,\qquad
+                  |\cA(K')|<2|S|
+\end{equation}
+for every fixed $K'$ once $n$ is large enough in terms of $K'$.
+Here we used \eqref{eq:sum}, $|W|\le1$, the tail bound and
+\eqref{eq:cap}. If $R/c$ exceeds $1/2$ by a fixed margin we may also
+arrange $|S|\ge(1/2+\eta)n$, decreasing $\eta$ if necessary.
+
+\subsection{Multiplication and rounding}
+Measure distance by
+\[
+ \rho(u,v)=\max_i\min_{|\gamma|=1}
+                \Big(\sum_{x\in X_i}|u_i(x)-\gamma v_i(x)|^2\Big)^{1/2}.
+\]
+It satisfies the triangle inequality and is invariant under
+multiplication by a common tuple of phases. Distinct members of
+$\cA$ are at distance at least $\sqrt n$. Give a tuple of phases
+$f$ cost $D(f)=n\E_p|\prod_{v\in e} f_v-1|^2$. Products have cost at
+most twice the sum of the costs, and conjugation preserves cost.
+For every fixed bound on $D(f)$, \cref{prop:sum} gives a unique member
+of $\cA$ within bounded distance of $f$ for large $n$. More precisely
+it gives one at distance $O_d(\sqrt{D(f)})$ in $\cA(D(f)/2)$,
+and any two choices at bounded distance agree by separation.
+Call it the rounding of $f$.
+
+The phases $\phi_u$ of $u\in S$, with phase one at a zero, have
+bounded distance from $u$ and cost at most a fixed $P\ge1$.
+Indeed $\sum_v||u_v|-1|=O_d(K)$ by \cref{prop:sum}. Telescoping
+the product using $|u_v|\le2$ and uniform marginals changes the
+mean by $O_d(K/n)$. Thus $\phi_u$ rounds to $u$.
+
+Let $\cH$ consist of the roundings of all tuples of cost at most
+$4P$. It contains $S$. For any fixed $L$ consider $f$ with
+$D(f)\le L$. Round $f\phi_u$ for all $u\in S$. This map is
+injective, since cancellation of $f$ would otherwise put two
+members of $S$ at bounded distance. Its image and $S$ lie in
+$\cA(K')$ for a fixed $K'$ depending on $L$. By \eqref{eq:many}
+they meet. Thus $f$ lies at bounded distance from
+$\phi_v\ov{\phi_u}$ for some $u,v\in S$, a tuple of cost at most
+$4P$. Its rounding belongs to $\cH$.
+
+Choose a witness $s_g$ of cost at most $4P$ for each $g\in\cH$.
+Define $g+h$ by rounding $s_gs_h$, using the preceding argument
+with $L=16P$. Then $\rho(s_{g+h},s_gs_h)=O(1)$. Both bracketings
+of three summands lie within bounded distance of the same product,
+so they agree. In the same way the constant tuple gives the
+identity and conjugation gives inverses. This makes $\cH$ a finite
+abelian group. Repeating the phase estimate for $\cA(K'')$ in
+place of $S$ shows that $\cH$ contains $\cA(K'')$ for every fixed
+$K''$ and all sufficiently large $n$, with the threshold allowed
+to depend on $K''$. Thus
+\begin{equation}\label{eq:group-sum}
+    R=\frac c n\sum_{g\in\cH} W(u_g)+o(1),\qquad Q=|\cH|,
+\end{equation}
+where $u_g$ denotes the member indexed by $g$. Indeed the limsup
+of the omitted contribution is at most $2e^{-K''}$ for every $K''$.
+
+\subsection{Labels from characters}
+Put $A=\widehat{\cH}$ and write $\chi_g$ for the character of $A$
+given by evaluation at $g$. Use additive notation on both groups.
+We construct maps $a_i:X_i\to A$. For the moment work in one part
+$X$, suppressing its index. Choose phases $\gamma_{g,h}$ with
+\[
+  \sum_{x\in X}|s_{g+h}(x)-\gamma_{g,h}s_g(x)s_h(x)|^2\le M
+\]
+for a fixed $M$. Choose $x_0$ minimizing the sum of these errors
+over $g,h$. With $f_x(g)=s_g(x)\ov{s_g(x_0)}$, the constant phases
+cancel and the squared triangle inequality gives
+\[
+ \sum_{x,g,h}|f_x(g+h)-f_x(g)f_x(h)|^2\le4MQ^2.
+\]
+Write $F_x(\psi)=\sum_h f_x(h)\ov{\psi(h)}$ for $\psi\in A$.
+Parseval gives
+\begin{align*}
+ \sum_\psi|f_x(g)-\psi(g)|^2|F_x(\psi)|^2
+       &= Q\sum_h |f_x(g)f_x(h)-f_x(g+h)|^2,\\
+ \sum_\psi |F_x(\psi)|^2&=Q^2 .
+\end{align*}
+Choose $a(x)$ minimizing $\sum_g|f_x(g)-\psi(g)|^2$.
+Averaging with the displayed weights shows that
+$T_g=\sum_x|f_x(g)-a(x)(g)|^2$ satisfies $\sum_gT_g\le4MQ$.
+For any given $g$ choose $h$ with $T_h+T_{g+h}\le8M$.
+Compare the product $s_gs_h$ with $s_{g+h}$ and cancel the factor
+corresponding to $h$. This bounds the counting distance of $s_g$
+from $\chi_g\circ a$, up to a constant phase, by
+$\sqrt M+\sqrt{T_h}+\sqrt{T_{g+h}}$.
+Passing to $u_g$ and repeating this in each part yields
+\begin{equation}\label{eq:phase-close}
+ \min_{|\gamma|=1}\sum_{x\in X_i}
+       |u_{g,i}(x)-\gamma\chi_g(a_i(x))|^2=O(1)
+                  \qquad(g\in\cH,\ 1\le i\le d).
+\end{equation}
+
+Write $\Delta_e=\sum_i a_i(x_i)$. Telescoping the product of the
+phase witnesses, using their bounded cost and the uniform marginals,
+gives $\E_p|\gamma_g\chi_g(\Delta_e)-1|^2=O(1/n)$ for a phase
+$\gamma_g$. Take an entry in the support minimizing the sum of
+these errors over $g$. Subtract its label sum from every label in
+the first part. The squared triangle inequality then gives
+$\E_p\sum_g|\chi_g(\Delta_e)-1|^2=O(Q/n)$ for the new labels.
+By orthogonality,
+\begin{equation}\label{eq:bad}
+ \Pr_p(\Delta_e\ne0)=O(1/n),\qquad
+ s=\sum_{\Delta_e\ne0}\theta(e)=O(n^{d-2}).
+\end{equation}
+This shift preserves \eqref{eq:phase-close}. Put
+$B=\sum_i\sum_{x\in X_i}a_i(x)$ for the current labels.
+
+\subsection{The multiplicities}
+For $\chi=\chi_g\ne1$, the means $\mu_i=\E_{x\in X_i}\chi(a_i(x))$
+are $O(n^{-1/2})$ by \eqref{eq:phase-close} and centring. Also
+\begin{equation}\label{eq:means}
+ \Big|\mu_i-\prod_{j\ne i}\ov{\mu_j}\Big|
+                 \le 2\Pr_p(\Delta_e\ne0),
+\end{equation}
+by independence in the other parts. Thus $\mu_i=O(1/n)$. If
+$N_i(y)=|a_i^{-1}(y)|$, Parseval gives
+\begin{equation}\label{eq:mult}
+ \sum_{y\in A}(N_i(y)-n/Q)^2=\frac{n^2}Q\sum_{\chi\ne1}|\mu_i|^2=O(1).
+\end{equation}
+Some integer $m$ lies within $O(Q^{-1/2})$ of $n/Q$ and is unique
+in that interval for large $n$. All but $O(1)$ multiplicities
+are equal to $m$, and the exceptions are bounded. Hence
+\[
+ n=mQ+O(1),\qquad \sum_{i,y}|N_i(y)-m|=O(1).
+\]
+Since $(1/3+\eta)n\le Q\le2n$, we have $m\in\{1,2\}$.
+If $|S|\ge(1/2+\eta)n$ then $m=1$.
+

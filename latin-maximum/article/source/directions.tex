@@ -1,0 +1,138 @@
+\section{Stationary directions}\label{sec:stationary}
+
+Let $X_1,X_2,X_3$ be disjoint sets of size $n$. Regard a cell as
+a triple $p=(x,y,L(x,y))$ and write $v\in p$ for its three letters.
+Use the uniform probability measure on each part. In this section
+we allow a probability law $\mu$ on triples for which any two
+coordinates are independent uniform letters. A Latin square gives
+such a law, of mass $n^{-2}$ on each of its cells. Put
+\[
+  \Lambda(u)=\E_\mu u_1(x)u_2(y)u_3(z),\qquad
+  \ip{f}{g}=\E\ov f g .
+\]
+Use the shorthand $u_v$ for a coordinate and
+$u(p)=\prod_{v\in p}u_v$. If $\norm{u_i}_2=1$ for each $i$, we call
+$u$ a unit triple. Then $|\Lambda(u)|\le1$ by Cauchy--Schwarz and
+pairwise independence. We use the word \emph{stationary} for a unit
+triple such that, for some real $\lambda>0$,
+\begin{equation}\label{eq:stat}
+ \E_\mu\Big[\prod_{w\in p\setminus\{v\}}u_w\ \Big|\ v\in p\Big]
+       =\lambda\ov{u_v}\qquad(v\in X_1\cup X_2\cup X_3).
+\end{equation}
+In particular $\Lambda(u)=\lambda$. We identify stationary triples
+that differ by three constant phases of product one. Write
+$\cA_\eps$ for a set of representatives of all such classes of
+value at least $1-\eps$. It includes the class of $\bOne=(1,1,1)$.
+Define
+\[
+ \tau(u)=1-\lambda,\qquad Z(u)=\prod_v\ov{u_v},\qquad
+ W(u)=\lambda^n Z(u).
+\]
+Both products $Z,W$ are independent of the representative and
+$|Z|\le1$ by the arithmetic-geometric mean inequality. The conjugation
+in $Z$ will determine a sign in a Fourier inversion.
+
+\begin{proposition}[Stationary sum]\label[proposition]{prop:sum}
+For some absolute $\eps_*>0$ and each fixed $0<\eps\le\eps_*$,
+uniformly over Latin squares of order $n$,
+\begin{equation}\label{eq:formula}
+       \frac{T(L)}{\T_n}=\frac1n\sum_{u\in\cA_\eps} W(u)+o(1).
+\end{equation}
+More generally, if $w=n^2\mu$ for any law as above, then
+\[
+ \operatorname{per} w =
+ \sum_{\pi:X_1\simeq X_2}\ \sum_{\sigma:X_1\simeq X_3}
+      \prod_{x\in X_1}w(x,\pi(x),\sigma(x))=O(nB_n),
+\]
+where the sums range over bijections and the constant is absolute.
+\end{proposition}
+
+The second assertion will be used only for a square with prescribed
+deletions. We prove both assertions in
+\cref{sec:localization,sec:words}. The error in \eqref{eq:formula}
+is additive. In particular it allows the sum to vanish.
+We first collect the geometry that is used both in the proof and
+in its applications.
+
+\begin{lemma}\label[lemma]{lem:geometry}
+For all sufficiently small $\eps>0$ the following statements hold.
+\begin{enumerate}
+\item For $u\in\cA_\eps$ one has
+\[
+ |u_v|\le 1/\lambda,\qquad
+ \sum_{v\in X_i}\big||u_v|^2-1\big|\le 8n\tau(u).
+\]
+\item Distinct classes satisfy $|\ip{u_i}{u'_i}|\le12\eps$ in every
+part, and $|\cA_\eps|\le(1+16\eps)n$.
+\item If $a$ is a unit triple with $|\Lambda(a)|\ge1-\xi$,
+$0\le\xi\le\eps$, there is a stationary triple of value at least
+$1-\xi$ whose distance from $a$ in each part, after multiplication
+by an independent phase, is at most $24\sqrt{\xi}$ in $L^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The conditional laws of the other two letters in \eqref{eq:stat}
+have uniform marginals. Cauchy--Schwarz gives the pointwise bound.
+Now sum the positive parts of $|u_v|^2-1$ and use the fact that
+the signed sum is zero.
+
+Write $A_i$ for conditional expectation from the other two coordinates
+to the $i$th. It contracts the $L^2$ norm on the product space.
+With $r_i=|\ip{u_i}{u'_i}|$, apply Cauchy--Schwarz for the positive
+form $I-A_i^*A_i$ to $u_j\otimes u_k$ and $u'_j\otimes u'_k$,
+where $\{i,j,k\}=\{1,2,3\}$. By \eqref{eq:stat} the two diagonal
+entries are at most $2\eps$. Hence
+$\lambda\lambda' r_i\le r_j r_k+2\eps$, so $r_i\le r_j r_k+6\eps$.
+For $x=\max r_i$ this gives $x(1-x)\le6\eps$.
+Either $x\le12\eps$ or $x\ge1-12\eps$, in which case every
+$r_i\ge1-18\eps$.
+
+To settle the latter case, fix a unit function in one slot.
+The resulting bilinear form on the other two spaces has
+Hilbert--Schmidt norm at most one. Indeed its kernel in probability
+coordinates is the conditional expectation of that function given the
+other two letters. With $u_i$ fixed the entry at $(u_j,u_k)$ is
+$\lambda$, leaving a remainder of Hilbert--Schmidt norm at most
+$\sqrt{2\eps}$. Write $u'_i=c_i u_i+q_i$ with $q_i\perp u_i$
+and $s=\max\norm{q_i}_2\le6\sqrt\eps$. For a maximizing index $i$,
+test the stationary equation for $u'$ against $q_i$. The term with
+both other factors parallel vanishes by stationarity of $u$.
+Each term with one more perpendicular factor is at most
+$\sqrt{2\eps}s^2$ by the preceding remainder estimate. Thus
+\[
+ (1-\eps)s^2\le2\sqrt{2\eps}s^2+s^3.
+\]
+It follows that $s=0$, and positivity of the values forces the three
+phases to have product one.
+
+Take any $J$ distinct classes and let $G_i$ be their Gram matrix in
+part $i$. With $D$ diagonal with entries $\lambda$, contraction gives
+$D\ov{G_i}D\le G_j\circ G_k$ in positive semidefinite order, where
+$\circ$ is entrywise multiplication. The squared Hilbert--Schmidt
+norm is increasing in this order, since
+$\tr(B^2-A^2)=\tr((B-A)(B+A))\ge0$ for $0\le A\le B$.
+With $M=\max_i\norm{G_i}_{\HS}^2$ we obtain
+\[
+ J^2/n\le M,\qquad (1-\eps)^4 M\le J+144\eps^2 M .
+\]
+The first bound uses rank at most $n$, the second the overlap bound
+off the diagonal. They imply the asserted size bound, in particular
+finiteness.
+
+Finally maximize $|\Lambda(b)|$ on unit triples with
+$s=\max_i(1-|\ip{a_i}{b_i}|^2)^{1/2}\le1/10$.
+In the parallel and perpendicular expansion about $a$, the all-parallel
+term has modulus at most $\sqrt{1-s^2}$. For each of the six terms
+with one or two perpendicular factors, fix a parallel slot and use
+the same Hilbert--Schmidt remainder estimate at $a$. Hence
+\[
+ |\Lambda(b)|\le\sqrt{1-s^2}+3\sqrt{2\xi}(s+s^2)+s^3
+ \le 1-\tfrac25s^2+5\sqrt\xi\,s .
+\]
+The maximum is interior for small $\eps$ and has $s\le16\sqrt\xi$,
+by comparison with $a$. A phase makes its value positive. Maximizing
+separately on each sphere gives \eqref{eq:stat}. The minimum chordal
+distance in each part is at most $\sqrt2\,s$.
+\end{proof}
+

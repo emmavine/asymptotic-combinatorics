@@ -1,0 +1,95 @@
+\section{A coefficient and its stationary terms}\label{sec:pairing}
+
+\subsection{Two laws on ordered tuples}
+Write $q$ for the uniform law on ordered blocks, so every proper
+marginal is uniform without replacement. Indeed each ordered
+$(d-1)$-tuple of distinct points has exactly one completion. Define
+a symmetric weight on $X^d$ by
+\[
+ w(x)=\begin{cases}
+  1 &\text{if some coordinates coincide},\\
+  n+1-d &\text{if the coordinates are distinct and form a block},\\
+  0 &\text{otherwise}.
+ \end{cases}
+\]
+On each line the sum is $n$. Either the fixed entries already repeat,
+or there are $d-1$ repetitions and one completion. Thus $w/n^d$
+is a probability law whose proper marginals are independent uniform
+draws. On distinct tuples this law equals $c_n q$, where
+\begin{equation}\label{eq:mass}
+       c_n=(n)_d/n^d=1-\bd/n+O_d(n^{-2}).
+\end{equation}
+On the complement it agrees with the product law.
+
+Use the Euclidean norm on $\C^X$, with $\ip v z=\sum_i\ov v_i z_i$.
+Let $c=n^{-1/2}\bOne$ and define
+\[
+ T(z_1,\ldots,z_d)=n^{-d/2}\sum_{x\in X^d}w(x)\prod_{j=1}^d z_j(x_j),
+ \quad F(z)=T(z,\ldots,z),\quad L(z)=\ip c z.
+\]
+Every flattening of the tensor of $T$ into two nonempty groups of
+slots has operator norm at most one. Before scaling, the nonnegative
+matrix of size $a\times b$ has row sums $b$ and column sums $a$.
+Apply Cauchy--Schwarz to each row and use $ab=n^d$. In particular
+$|T(z_1,\ldots,z_d)|\le\prod_j\norm{z_j}$.
+
+\subsection{The squarefree test}
+Put $m=n-r=dk+h$ and $Q_D(z)=\prod_{i\notin D}\sqrt n\,z_i$.
+For homogeneous polynomials of degree $m$ put
+\[
+ \pair{G}{P}=\frac1{m!}\sum_\gamma \gamma!\,G_\gamma\ov{P_\gamma}
+   =\frac1{\pi^n m!}\int_{\C^X}G(z)\ov{P(z)}e^{-\norm z^2}\,dz.
+\]
+Here $dz$ is Lebesgue measure and the subscripts denote coefficients.
+Integrating monomials one variable at a time gives the second equality
+and hence unitary invariance. Our count is exactly
+\begin{equation}\label{eq:pairing}
+                  M(D,k)/\cL(r,k)=\pair{F^k L^h}{Q_D}.
+\end{equation}
+Indeed, only distinct letters occur in the test. Each matching has
+$k!$ orders, $(d!)^k$ orders within blocks and $h!$ orders of the
+remaining free points. The factors of $\sqrt n$ cancel, leaving
+$k!\,(d!\,(n+1-d))^k h!/m!$ per matching.
+
+\subsection{Directions}
+A stationary direction is a unit vector $v$ with
+\begin{equation}\label{eq:stationary}
+ \lambda=F(v)>0,\qquad
+ T(y,v,\ldots,v)=\lambda\ip v y\quad(y\in\C^X).
+\end{equation}
+The constant $c$ is one, with $\lambda=1$.
+For each direction use the notation
+\begin{gather*}
+ u=\sqrt n\,v,\quad a_i=|u_i|,\quad
+ \phi_i=u_i/a_i\ \ (a_i>0),\quad \phi_i=1\ \ (a_i=0),\\
+ Z=\prod_{i\in X}\ov{u_i},\qquad U=\frac1n\sum_{i\in X}\phi_i^2,
+ \qquad \tau=1-\lambda,\qquad C_d=\binom d2 .
+\end{gather*}
+The conjugation in $Z$ is important since the axis coordinate
+is $\ip v z$. Both $|Z|$ and $|U|$ are at most one.
+
+\begin{proposition}\label[proposition]{prop:formula}
+For fixed $d$ and $R$ there are sets $\cV$ of stationary directions,
+depending on the system, with $c\in\cV$ and
+\[
+ |\cV|\le(1+o(1))n,\qquad
+ \max_{v\ne v'\in\cV}|\ip v{v'}|=o(1),\qquad
+ \ip c v=0\quad(v\in\cV\setminus\{c\}).
+\]
+Here the maximum over an empty family is zero. Uniformly for $r\le R$,
+\begin{equation}\label{eq:formula}
+ \frac{M(D,k)}{\cL(r,k)}
+ =\begin{cases}
+ 1+o(1)&h\ge3,\\[4pt]
+ \displaystyle 1-\frac1n\sum_{v\in\cV\setminus\{c\}}
+ \big(\lambda_v(1+C_d/n)\big)^k Z_v U_v +o(1)
+                  &h=2,\ D=\varnothing.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+The first line proves \cref{thm:three}. Sections~\ref{sec:directions}
+and~\ref{sec:localization} isolate the directions. Sections~\ref{sec:rows}
+to~\ref{sec:diagonal} evaluate their contributions, proving
+\cref{prop:formula}. We deduce \cref{thm:two} in \cref{sec:signs}.
+

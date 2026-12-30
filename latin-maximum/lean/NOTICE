@@ -1,0 +1,39 @@
+The maximum number of transversals in a Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Origin of the code
+==================
+
+PerfectCovers is the proof library for this article. Challenge.lean
+extracts the statements and their definitions. Solution.lean imports
+the proofs. The build and checking tools adapt those of the author's
+abelian-resolutions project.
+
+NearTransversals supplies the 185 modules used from Emma Vine's work
+"Counting partial transversals in Latin squares and matchings in
+Steiner triple systems". The copies in this package include editorial
+changes to comments in Assembly, Deformation, Sectors and Statement.
+
+PerfectCovers.Full.Cost adapts parts of NearTransversals.RowLaw and
+NearTransversals.RowProcess. PerfectCovers.Full.Endpoint adapts parts
+of NearTransversals.Extraction and NearTransversals.Localization.
+
+The following earlier projects by Emma Vine use the Apache License,
+Version 2.0, in the same repository.
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+Prescribing the marginals of a random Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+NearTransversals.Statement adapts IsLatin and the three line
+conditions of Tristochastic from latin-marginals, Marginals.Statement.
+The adapted IsLatin also appears in Challenge.lean.
+
+NearTransversals.Statement adapts IsSteiner from abelian-resolutions,
+Resolutions.Statement. In NearTransversals.SingleOrder the lemmas
+block_eq, two_deg and card_blocks adapt Resolutions.UpperSteiner
+from that project, with points indexed by Fin n.
+
+Mathlib is a dependency installed separately. See the accompanying
+article for mathematical credits.

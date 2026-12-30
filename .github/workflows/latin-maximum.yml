@@ -1,0 +1,62 @@
+name: Check the maximum number of Latin transversals
+
+on:
+  push:
+    branches: [main]
+    paths: ["latin-maximum/lean/**", ".github/workflows/latin-maximum.yml"]
+  pull_request:
+    paths: ["latin-maximum/lean/**", ".github/workflows/latin-maximum.yml"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also replay the proof modules with leanchecker"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: "2"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "latin-maximum/lean"
+      - name: Build, compare statements and check axioms
+        working-directory: latin-maximum/lean
+        run: bash check.sh
+
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "latin-maximum/lean"
+      - name: Build the proof libraries for this job
+        working-directory: latin-maximum/lean
+        run: lake build Solution
+      - name: Replay one part with the kernel
+        working-directory: latin-maximum/lean
+        run: bash scripts/kernel_check.sh --part ${{ matrix.part }}/4

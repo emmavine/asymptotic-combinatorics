@@ -1,0 +1,114 @@
+\section{Admissible tables and local changes}\label{sec:edits}
+
+\subsection{The value at a group}
+In an abelian group the sum of all elements is the sum of the elements
+of the subgroup killed by two, by pairing each element with its
+negative. This subgroup is a vector space over $\mathbb F_2$.
+Its sum is zero except in dimension one. In particular every group
+of order $2q$ with $q$ odd that is abelian has nonzero sum, by
+Cauchy's and Lagrange's theorems. Admissible examples at all the
+remaining orders are given by a cyclic group at odd order and
+$\Z/2\Z\times\Z/(n/2)\Z$ at multiples of four.
+
+For an admissible table $P$, a partial transversal of size $n-1$
+always extends. Summing the labelling identity gives
+$c(z)=a(x)+b(y)$ for the missing letters, so
+$nT(P)=T_{n-1}(P)$. We can also read its leading term directly
+from \eqref{eq:formula}. Each character $\chi$ of the group gives
+the triple $(\chi\circ a,\chi\circ b,\ov{\chi\circ c})$ of value
+one and $Z=1$. These $n$ classes are distinct by orthogonality.
+All remaining terms together have modulus at most $16\eps n$ by
+\cref{lem:geometry}. Taking $n$ to infinity and then $\eps$ to
+zero gives, uniformly,
+\begin{equation}\label{eq:admissible}
+ T(P)=(1+o(1))\T_n,\qquad
+ T(L)\le(1+o(1))\T_n\quad\text{for every Latin square }L .
+\end{equation}
+For the latter bound just use $|W|\le1$ for every class.
+This proves the assertion of \cref{thm:max} away from $2\bmod4$.
+
+\subsection{Prescribing a bounded number of cells}
+We need upper bounds at specified letters, including those for which
+the number of completions is unusually large.
+
+\begin{lemma}\label[lemma]{lem:holes}
+Fix $b$. Delete any $d\le b$ letters in each part, with $m=n-d$.
+The number of partial transversals of size $m$ avoiding these letters is
+\[
+ O_b\left(n\frac{(m!)^2}{n^m}\right).
+\]
+In particular the number of transversals containing $d$ distinct
+prescribed cells is $O_b(n^{-d}\T_n)$.
+\end{lemma}
+
+\begin{proof}
+Restrict the indicator of the Latin triples to the remaining parts
+to get $w_{ijk}$. Write
+\[
+ a_{ij}=1-\sum_k w_{ijk},\quad
+ b_{ik}=1-\sum_j w_{ijk},\quad c_{jk}=1-\sum_i w_{ijk}.
+\]
+All are nonnegative. Put
+\[
+ x_i=\sum_j a_{ij}=\sum_k b_{ik},\quad
+ y_j=\sum_i a_{ij}=\sum_k c_{jk},\quad
+ z_k=\sum_i b_{ik}=\sum_j c_{jk}.
+\]
+Write $t=\sum_i x_i=\sum_j y_j=\sum_k z_k$. Each of $x_i,y_j,z_k$ is at most $d$. For instance in a retained row,
+at most $d$ retained columns have a deleted symbol. Set $R=1+3d/m$
+and complete the array by
+\begin{equation}\label{eq:fill}
+ R w'_{ijk}=w_{ijk}+\frac{a_{ij}+b_{ik}+c_{jk}}m
+   +\frac{3d-x_i-y_j-z_k}{m^2}+\frac{t}{m^3}.
+\end{equation}
+The added terms are nonnegative. Summing on $k$ gives
+$1+(x_i+y_j)/m+(3md-mx_i-my_j-t)/m^2+t/m^2=R$.
+The other two line sums follow by symmetry. Thus $w'/m^2$ is a
+probability law with uniform pairs. By positivity and \cref{prop:sum}
+the count is at most
+\[
+ R^m\operatorname{per}w'=O\left(e^{3d}m(m!)^2/m^m\right).
+\]
+Use $(n/m)^m\le e^d$ to finish. For compatible prescribed cells
+remove them from a transversal and delete their letters. The map
+is injective and $n!/m!\ge(n/2)^d$ for $n>2b$. Incompatible cells
+give count zero.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:cost}
+Let $L,P$ be Latin squares, $s=\HH(L,P)$ and $r=s/n$.
+Uniformly for large orders,
+\begin{align}
+ |T(L)-T(P)|&=O(r\T_n),\label{eq:lipschitz}\\
+ T(L)&=T(P)(1-r+O(r^2))\quad\text{if $P$ is admissible}.\label{eq:loss}
+\end{align}
+In particular some absolute $\eta_0>0$ has the property that
+$T(L)<T(P)$ whenever $P$ is admissible and $0<s\le\eta_0 n$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ be the set of changed cells. For $X=L,P$, denote by $H_X$
+the number of transversals meeting $D$, by $U_X$ the sum of the
+one-cell counts over $D$, and by $V_X$ the sum of the two-cell counts
+over ordered distinct pairs in $D$. A transversal meeting $D$ in $k$
+cells contributes $\bOne_{\{k>0\}}$, $k$, $k(k-1)$ respectively.
+The transversals avoiding $D$ are common to both squares. Thus
+\[
+ T(L)-T(P)=H_L-H_P,\qquad 0\le U_X-H_X\le V_X .
+\]
+By \cref{lem:holes}, $U_X=O(r\T_n)$ and $V_X=O(r^2\T_n)$, giving
+\eqref{eq:lipschitz}.
+
+If $P$ is admissible, translations of the rows and columns, with the
+sum translation on the symbols, act transitively on its cells.
+Each cell lies on $T(P)/n$ transversals, so $U_P=rT(P)$.
+Along a transversal of $L$, the defects $a(x)+b(y)-c(L(x,y))$
+sum to zero. A single changed cell is therefore impossible and
+$H_L\le V_L$. Consequently
+\[
+ 0\le T(L)-(1-r)T(P)=(U_P-H_P)+H_L\le V_P+V_L .
+\]
+Apply \eqref{eq:admissible} to get \eqref{eq:loss}. The linear term
+dominates for $0<r\le\eta_0$ with $\eta_0$ small enough.
+\end{proof}
+

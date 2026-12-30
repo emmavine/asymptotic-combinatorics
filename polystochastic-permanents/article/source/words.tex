@@ -1,0 +1,221 @@
+\section{The cost of a projected word}\label{sec:words}
+
+\subsection{Rows and letters}
+We evaluate one term in \eqref{eq:sectors}. Write $u_x=\phi_x a_x$
+with $a_x=|u_x|$ and phase one at a zero. Substitute $\phi_x z_x$
+for $z_x$ in both polynomials. The test contributes a global phase
+$\Phi=\prod_x\ov{\phi_x}$ to the pairing. Put
+\[
+ e_x=\sqrt n\,z_x,\qquad A_i=\frac1n\sum_{x\in X_i}a_x e_x,\qquad
+             W_x=e_x-a_x A_i\quad(x\in X_i).
+\]
+Here $A_i$ is the parallel form and $\sum_{x\in X_i}a_x W_x=0$.
+Write $\omega_e=\prod_{x\in e}\phi_x$ and
+$a_S(e)=\prod_{i\in S}a_{x_i}$ for $S\subseteq[d]$.
+
+Expand $F$ in these coordinates. The parallel term is
+$\la\prod_i A_i$, and terms with one perpendicular factor vanish
+by \eqref{eq:stat}. Each remaining choice of active parts $S$,
+$|S|\ge2$, gives a row
+\[
+ \left(\prod_{i\notin S}A_i\right)
+     \sum_e p(e)b_S(e)\prod_{i\in S} W_{x_i},
+ \quad b_S(e)=
+ \begin{cases}
+     \omega_e a_{S^c}(e)-a_S(e),&S\ne[d],\\
+     \omega_e,&S=[d].
+ \end{cases}
+\]
+The subtraction has mean zero against the product of the $W$'s
+by the proper marginal on $S$. For every proper active $S$ we have
+\begin{equation}\label{eq:smallpair}
+ \E_p |b_S|^2=2-2\Re\Lambda(u)=2\tau ,
+\end{equation}
+since both amplitude products have mean square one. Always
+$|b_S|\le 2^{d+1}$. In the constant direction only full rows remain.
+
+Let $j$ count active rows from $F^k$, with prefactor
+$\binom kj\la^{k-j}$. At $u=\ind$ the factors $L_i$ are parallel.
+Elsewhere the zero mean of $u_i$ gives
+$L_i(\phi z)=n^{-1}\sum_{x\in X_i}\phi_x W_x$.
+Regard each such factor as one free row of length one. Thus the
+number $h$ of free rows is zero at the centre and $d(n-k)$ elsewhere.
+Write $N=j+h$. In block $i$ there are $q_i$ active letters,
+counting repetitions, and a remaining factor $A_i^{n-q_i}$.
+A term survives the projection precisely when all $q_i\le l$, so
+$N\le dl$. At $N=0$ the contribution is $\la^k Z(u)$.
+
+\subsection{The reading in one block}
+A choice of letters in each row gives a word. Tag every letter by
+its part, and write $r_x$ for its multiplicity. On polynomials of
+degree at most $n$ use the linear functional
+$\mathcal M(V^q)=n^q/(n)_q$. The block pairing has value
+\begin{equation}\label{eq:read}
+ f_i=(-1)^{q_i}\mathcal M\left(
+       \prod_{r_x=0} a_x\prod_{r_x>0}a_x^{r_x-1}(a_x^2-r_x V)
+                           \right),
+\end{equation}
+with products over $X_i$. Indeed expand each $W_x$. Keeping $q$
+unprojected letters $e_x$ gives zero if any of them coincide.
+Otherwise the squarefree test gives $n^q/(n)_q$ times the product
+of the omitted amplitudes. Of $r_x$ occurrences one may keep none,
+or one in $r_x$ ways. This proves \eqref{eq:read} even at zero
+amplitudes. The reading of the whole word is $\Phi\prod_i f_i$.
+
+Suppose $N\ge1$, put $\beta^2=N/n$ and $D_x=|a_x^2-1|$. Call
+a letter single when it occurs once in the whole word. We have
+\begin{equation}\label{eq:singles}
+   \left|\prod_i f_i\right|\le C_d^N\prod_{x\ \mathrm{single}}(\beta+D_x).
+\end{equation}
+For a proof put $m_r=\mathcal M((V-1)^r)$. Directly on monomials,
+$n\mathcal M((V-1)P)=\mathcal M(V^2P')$ for $\deg P<n$. Thus
+$m_0=1$, $m_1=0$ and
+\[
+ (n-r+1)m_r=(r-1)(m_{r-2}+2m_{r-1})\quad(2\le r\le n).
+\]
+For $r\le dN$ and sufficiently small $\alpha$, induction gives
+$0\le m_r\le(8d\beta^2)^{\lceil r/2\rceil}$, using
+$(r-1)/(n-r+1)\le2d\beta^2$ and $8d\beta^2\le1$.
+Expand in $V-1$. The product of absent amplitudes is at most
+$e^{q_i/2}$ by the mean square condition. Each nonsingle present
+factor has absolute coefficient sum at most $8^{r_x}$.
+Each single costs at most $D_x+\sqrt{8d}\beta$, as required.
+At the centre, if there are $s_0$ singles in all, the same argument
+gives the stronger bound $C_d^N\beta^{2\lceil s_0/2\rceil}$.
+At fixed $N$, replacing all the functionals by evaluation at one
+costs $O_{d,N}(1/n)$, since $m_1=0$.
+
+\subsection{Exposing the rows}
+Fix the active parts in all rows. Write $\mu_r$ for the absolute row
+measure, given by $p(e)|b_S(e)|$ for a row from $F$, and uniform
+measure in the prescribed part for a free row. We integrate over
+the independent rows. For $H\ge1$ assume
+\begin{equation}\label{eq:budget}
+ H\beta\le1/(32d),\qquad H\sqrt{2\tau}\le1,\qquad
+                   H\le N\ \text{if }d=3 .
+\end{equation}
+We claim that
+\begin{equation}\label{eq:mixed}
+ \int\prod_{x\ \mathrm{single}}(\beta+D_x)\prod_r d\mu_r
+       \le C_d^N e^{dH\beta n\tau}\beta^{2j+h}H^{-j/6},
+\end{equation}
+where $C_d$ is independent of $H$.
+
+Replace $D_x$ by $D'_x=D_x/(1+H\tau/\beta)$. This costs at most
+$\exp(dNH\tau/\beta)=\exp(dH\beta n\tau)$ and ensures
+$\sum_x D'_x\le8dn\beta/H$. Reveal the rows in any order.
+Let $E_0$ be the active letters seen earlier, and put
+\[
+ W'_x=\beta+D'_x,\qquad
+ P_x=1+H D'_x/\beta+\beta^{-2}\ind_{\{x\in E_0\}} .
+\]
+Then $\sum_xP_x\le10dn$ since $|E_0|\le dN$. We assign a positive
+quantity $Q_r$ to a row with active letter set $A$. In a free row take
+$Q_r=P_x$. For a row of length two take
+$Q_r=\prod_{x\in A}P_x+H$. For $d\ge4$ and $|A|\ge3$, take the
+product of the $P_x$ over $A$, dropping the first part if
+$|A|=d$. Finally, for a full triple when $d=3$ take
+\[
+ Q_r=1+\sum_{x\in A}P_x+\sum_{\substack{x,y\in A\\x\ne y}}P_xP_y
+       +H\beta^{-4}\ind_{\{\text{an earlier triple equals }A\}} .
+\]
+For every history $\int Q_r\,d\mu_r\le C_d$. For products this
+uses the proper marginal and the bound on $b_S$. The extra $H$
+on a pair costs at most one by \eqref{eq:smallpair}. The last
+term on a triple costs at most $HN/(n^2\beta^4)=H/N\le1$,
+since each specified triple has mass at most $1/n^2$.
+Integrating backwards gives $\int\prod Q_r\le C_d^N$.
+
+Now fix the word and randomize the order uniformly. We specify
+exponents $p_r,b_r$ such that
+\begin{equation}\label{eq:payment}
+ \beta^{-p_r}H^{b_r}\prod_{\substack{x\in A\\x\ \mathrm{single}}}W'_x
+       \le C_d Q_r,\qquad
+ \E p_r\ge t_r,\qquad \E(p_r+b_r)\ge t_r+\frac{t_r-1}{6},
+\end{equation}
+where $t_r=1$ for free rows and $2$ otherwise. Call a letter old
+if it has been seen earlier. Each nonsingle letter has probability
+at least $1/2$ of being old.
+
+For all rows except full triples in dimension three, count two
+in $p_r$ per old letter and one per single among the letters retained
+in the product defining $Q_r$. These costs are paid by $P_x$,
+and a discarded single costs at most four. The expectation is at
+least the number retained, which suffices with $b_r=0$ except for
+pairs. For a pair take $b_r=1$ when neither letter is old and zero
+otherwise. The extra factor is paid by
+$H\prod(1+y_x)\le H+\prod(1+H y_x)$ on singles, with
+$y_x=D'_x/\beta$. A letter occurring at least three times gives
+a surplus $1/3$ in the expected exponent. Otherwise the pair meets
+at most two other rows and precedes both with probability at least
+$1/3$.
+
+For a full triple in dimension three, write $a$ for the number of
+old letters and $s_0$ for the number of singles in this row. Take
+\[
+ p_r=2\min(a,2)+\min(s_0,2-\min(a,2)).
+\]
+Give $b_r$ the value one for three singles or for a copy of an earlier
+triple, and zero otherwise. The product terms in $Q_r$ pay for up
+to two letters, and a copy uses the last term. For three singles
+use $H W'_x W'_y\le5(2\beta+HD'_x+HD'_y)$, which follows by
+expansion from $H\beta\le1$ and $D'_x,D'_y\le3$, and use
+$W'_z\le\beta P_z$ for the third.
+
+For $s_0=1$, $p_r\ge1+3a/2$ and $\E a\ge1$. For $s_0=2$,
+$p_r=2+a$ and $\E a\ge1/2$. For $s_0=3$ we have $p_r=2$, $b_r=1$.
+If $s_0=0$ then $p_r\ge4a/3$. When any letter occurs at least
+three times, $\E a\ge5/3$. Otherwise each letter has one partner
+row. With at least two distinct partners, $\Pr(a=3)\le1/3$, so
+$\E p_r=2\E a-2\Pr(a=3)\ge3-2/3$. With just one partner the
+two triples form an isolated identical pair. Then $\E p_r=2$
+and $\E b_r=1/2$. This proves \eqref{eq:payment}.
+
+Sum the exponents to get $p_*,b_*$. Jensen's inequality gives
+\[
+ \E[\beta^{-p_*}H^{b_*}]
+ \ge(\beta H)^{-\E p_*} H^{\E(p_*+b_*)}
+ \ge \beta^{-2j-h}H^{j/6}.
+\]
+The product over singles is independent of the order. Multiply
+\eqref{eq:payment} over rows, average, then integrate and use the
+bound on $\prod Q_r$ to prove \eqref{eq:mixed}.
+
+\subsection{The geometric bound}
+Call the summand indexed by $u$ in \eqref{eq:sectors} its sector.
+Write $S_j(u)$ for the contribution at order $j$ in this sector.
+There are at most $2^{dj}$ choices of the active parts. We have
+$\binom kj\beta^{2j}\le N^j/j!\le e^N$.
+At the centre $\la=1$. Elsewhere $j+n-k\le N\le d\alpha n$
+and hence $k-j\ge3n/4$ if $\alpha$ is small enough.
+Equations \eqref{eq:singles} and \eqref{eq:mixed} therefore give
+\begin{equation}\label{eq:boundorder}
+   |S_j(u)|\le C_d^{j+h}\beta^h H^{-j/6}e^{-n\tau/2}.
+\end{equation}
+The bound holds also with absolute values inside the word sum.
+
+Choose $H_0$ with $C_d H_0^{-1/6}\le1/4$. Choose $\alpha$ small
+enough that $H_0\sqrt{d\alpha}\le1/(32d)$, $C_d\sqrt{d\alpha}\le1/4$,
+and all earlier upper bounds on $\alpha$ hold. We may further
+decrease $\alpha$ for the central estimates below. Finally take
+$\eps$ sufficiently small for localization and
+$H_0\sqrt{2\eps}\le1$. Use $H=H_0$ for $N\ge H_0$ and $H=1$
+otherwise. For $r=0,d,2d$ with $h\ge r$ this gives
+\begin{equation}\label{eq:tail}
+ |S_j(u)|\le C'_d\,2^{-j} e^{-n\tau/2}n^{-r/2}.
+\end{equation}
+Indeed, keep $r$ factors $\beta$ and absorb
+$N^{r/2}4^{-j-h+r}$ into $O_d(2^{-j})$. The single case $N=0$
+follows from its exact value. In particular for $k<n$, the total
+over all noncentral members is $O_d(n^{1-d/2})$, and for $k\le n-2$
+it is $O_d(n^{1-d})$.
+
+At full size $k=n$, for $d\ge4$, the sector equals $W(u)+o(1)$
+uniformly. By \eqref{eq:tail} we can first restrict to $j$ bounded
+and $n\tau$ bounded, up to arbitrarily small error. For fixed $j>0$
+the restrictions in \eqref{eq:budget} then allow any fixed $H$ for
+all sufficiently large $n$. Sending $H$ to infinity in
+\eqref{eq:boundorder} proves the assertion. This argument leaves
+the family and the cutoff unchanged. Summing over at most $2n$
+members in \eqref{eq:sectors} proves \eqref{eq:sum} for $d\ge4$.
+

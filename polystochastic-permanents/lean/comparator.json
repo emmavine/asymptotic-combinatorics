@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ArrayPermanents.integrality_gap",
+    "ArrayPermanents.explicit_gap",
+    "ArrayPermanents.stability_three",
+    "ArrayPermanents.maximum_limit",
+    "ArrayPermanents.half_construction",
+    "ArrayPermanents.exact_reduction",
+    "ArrayPermanents.integral_maximum",
+    "ArrayPermanents.partial_three",
+    "ArrayPermanents.partial_higher",
+    "ArrayPermanents.partial_correction",
+    "ArrayPermanents.near_diagonal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

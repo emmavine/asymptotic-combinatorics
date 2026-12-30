@@ -1,0 +1,31 @@
+\section*{Formal verification}
+
+The accompanying Lean 4.36.0 development, with Mathlib 4.36.0, proves
+\cref{thm:gap,thm:stable,thm:max,thm:partial} and the positive diagonal
+assertion of \cref{cor:near}. In \texttt{ArrayPermanents} the two
+ratios to the integral optimum are \texttt{integrality\_gap} and
+\texttt{explicit\_gap}. The latter compares every indicated array with
+an attained positive integral maximum. In \texttt{stability\_three}
+the two implications are uniform in the array, with both distances
+measured using the same maps. The limits, construction at exceptional orders and exact
+reduction are \texttt{maximum\_limit}, \texttt{half\_construction}
+and \texttt{integral\_maximum}. For partial counts we prove \texttt{partial\_three}
+in dimension three and both \texttt{partial\_higher} and
+\texttt{partial\_correction} in higher dimensions. Diagonals are unordered sets, and
+\texttt{near\_diagonal} requires each of their entries to be positive.
+
+The proof includes the full-size stationary sum and the weighted
+two-entry bound of \cref{lem:two}. In the \texttt{NearTransversals} library the weighted estimate
+from \cite{Vine} is called \texttt{weighted\_all\_sizes}. Its relative error
+gives the additive error for $U_k$ since the exponential is at most one.
+The formal comparison of maxima invokes the Latin optimum theorem
+from \cite{Latin}, also included. The higher-dimensional proof
+uses the localization method of \cite{Steiner}. At the centre in higher dimensions,
+parity bounds suffice for the third order. The formal proof of
+\cref{lem:bijective} uses marks in three fixed directions and a
+cutoff chosen in terms of the tolerance. It needs only an upper
+bound of $1/2$ in the missing-label argument. The stationary family
+is existential and the two-entry estimate retains both weights. The interpretation in terms
+of Latin hypercubes and the expansion in \cref{cor:emm} using
+\cite{EMM} are outside the formal claims.
+

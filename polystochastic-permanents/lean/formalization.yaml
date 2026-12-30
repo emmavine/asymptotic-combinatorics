@@ -1,0 +1,80 @@
+version: "v0.4"
+
+project:
+  name: "The maximum permanent of a polystochastic array"
+  description: >-
+    Count unordered diagonals with nonnegative weights in fixed dimension at least
+    three. Determine the asymptotic maximum permanent and its gap from the integral
+    optimum in dimension three at orders congruent to two modulo four. Characterize
+    asymptotically optimal arrays in that case, prove exact additive reduction at
+    large nonexceptional orders, and count strictly partial diagonals uniformly.
+  authors: ["Emma Vine"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Emma Vine"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["15A15", "05B15", "05A16", "05D05"]
+
+sources:
+  - title: "The maximum permanent of a polystochastic array"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791623"
+    type: "original-proof"
+    relationship: "other"
+    location: "polystochastic-permanents/article/polystochastic-permanents.pdf in this repository"
+    note: >-
+      The source is the accompanying manuscript,
+      Theorems 1.1 through 1.4 and the positive diagonal assertion of Corollary 1.5.
+
+status:
+  scope: >-
+    The eleven exercises in Challenge.lean and their proofs through Solution.lean.
+    Exercise placeholders are excluded from the proof counts. An order is exceptional
+    when the dimension is odd and the order is two modulo four. The two gap statements
+    and stability concern exceptional orders in dimension three. The double-fibre
+    construction is stated for exceptional orders. Exact additive reduction and the
+    integral maximum concern sufficiently large nonexceptional orders. The uniform
+    partial counts stop at length n minus one, and their signed correction in higher
+    dimensions stops at n minus two. The formal claims exclude universal positivity
+    at full length, exact exceptional maximizers, the converse for admissible groups,
+    any second-order gap in higher odd dimensions, the Latin hypercube interpretation,
+    the finer group expansion and historical comparisons.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Neon", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original arguments for the fractional
+        maximum. Earlier work on the Latin square case used Astra 6.3 and Neon. Astra 6.3 also
+        developed the final proofs, wrote the Lean formalization and the manuscript, and checked
+        references. Separate sessions of the same model were used for mathematical review and
+        for the audit of the formal statements. Claude Opus 5.6 (Anthropic) was used for a
+        further literature search, a last check of the formal statements and small edits of the
+        text.
+  notes: >-
+    The author directed the project and selected the questions and results. Separate
+    sessions were used for mathematical review and for the audit of the formal statements.
+
+fidelity:
+  divergences: >-
+    Both ratios use an attained positive integral maximum. One compares the
+    unrestricted maximum to it and the other compares every double-fibre model to it.
+    Stability takes the form of two uniform implications with both errors measured
+    using the same maps. The full-size stationary sum uses an existential family,
+    without an exhaustive classification. The two-cell bound retains both weights
+    and does not assume a formula for arbitrary bounded deletions. The proof uses
+    parity at the centre, three fixed marking directions and an upper bound of
+    one half in the missing-label argument.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed the proofs. A separate session of Astra 6.3
+    audited the formal statements and found them faithful within the stated scope.
+    The public workflow makes a clean build and compares the statements and the axioms.

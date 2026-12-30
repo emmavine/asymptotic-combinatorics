@@ -1,0 +1,72 @@
+version: "v0.4"
+
+project:
+  name: "Large matchings in Steiner systems of codimension one"
+  description: >-
+    For each fixed block size at least four, count matchings in a given Steiner system
+    of codimension one. The uniform estimate allows a bounded forbidden set and at
+    least three further uncovered points. A separate pair of bounds handles exactly
+    two uncovered points with no forbidden set. The resulting matchings attain the
+    integral upper bound or fall one block short, according to the residue.
+  authors: ["Emma Vine"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Emma Vine"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "05C65", "05A16", "05D05"]
+
+sources:
+  - title: "Large matchings in Steiner systems of codimension one"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791386"
+    type: "original-proof"
+    relationship: "other"
+    location: "steiner-matchings/article/steiner-matchings.pdf in this repository"
+    note: >-
+      The source is the accompanying manuscript,
+      Theorems 1.1 and 1.2 and Corollary 1.3.
+
+status:
+  scope: >-
+    The three statements of Challenge.lean and their proofs through Solution.lean.
+    The exercise placeholders are excluded from the proof counts. The results assume
+    a system is given. The two uncovered points in Theorem 1.2 are unspecified.
+    There are no instances of that theorem at orders at least the block size when
+    three divides the block size. The formal claims exclude existence results for
+    designs, historical comparisons, a numerical lower constant, the sharpness of the
+    upper constant, and general guarantees with zero or one uncovered point.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original mathematical arguments. Astra 6.3
+        also developed the final proofs, wrote the Lean formalization and the manuscript, and
+        checked references. Separate sessions of the same model were used for mathematical
+        review and for the audit of the formal statements. Claude Opus 5.6 (Anthropic) was used
+        for a further literature search, a last check of the formal statements and small edits
+        of the text.
+  notes: >-
+    The author directed the project and selected the questions and results. Separate
+    sessions were used for mathematical review and for the audit of the formal statements.
+
+fidelity:
+  divergences: >-
+    The three statements use explicit quantifiers for uniformity and the matching
+    conclusion gives an actual witness of the stated size. To bound words, the code
+    inserts the forbidden letters and uses a finite moment functional defined by
+    falling factorials. The article directly uses an inverse gamma variable on the
+    reduced test. The code reads exceptional letters recursively.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed the proofs. A separate session of Astra 6.3 audited
+    the Lean statements and found them faithful. Another session of the same model
+    reviewed the manuscript. The public workflow makes a clean build and compares the statements and the axioms.

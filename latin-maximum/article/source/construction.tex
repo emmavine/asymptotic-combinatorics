@@ -1,0 +1,46 @@
+\section{Orders twice an odd number}\label{sec:construction}
+
+At these orders no admissible group exists. \Cref{thm:structure}
+therefore gives $M_n/\T_n\le1/2+o(1)$. For the reverse inequality
+we use a deterministic choice of switches in the family of
+turn-squares studied by Parker and others, discussed in~\cite{MMW}.
+The useful feature of the choice is that every letter sees exactly
+the same number of switches.
+
+Let $n=2q$ with $q$ odd, $A=\Z/q\Z\times\Z/2\Z$ and $h=(0,1)$.
+For $S\subset\Z/q\Z$ with $|S|=s$ put
+\[
+  L_S((x,i),(y,j))=(x+y,i+j)+\bOne_{\{y-x\in S\}}h .
+\]
+This is Latin, since in each row or column the first output determines
+the other first coordinate and the second output then determines
+the other bit. In a row or column each value of $y-x$ occurs twice.
+This also holds for a fixed symbol with first coordinate $z$, since
+$y-x=z-2x$ and $2$ is invertible modulo $q$.
+
+Each character $\chi$ of $A$ gives the triple
+$(\chi,\chi,\ov\chi)$. Its product on a cell is one or $\chi(h)$
+according as the cell is unchanged or switched. The same average
+holds in every star, so these are stationary triples when $4s<n$,
+of values
+\[
+ \lambda_\chi=
+ \begin{cases}
+ 1&\chi(h)=1,\\
+ 1-4s/n&\chi(h)=-1.
+ \end{cases}
+\]
+As the sum of the elements of $A$ is $h$, their phases are
+$Z=\chi(h)$. Half of the $n$ distinct classes have each sign.
+
+If $s=o(n)$ these classes all belong to $\cA_\eps$ for any fixed
+sufficiently small $\eps$ and large $n$. The other classes cost at
+most $16\eps n$ in the sum. Applying \eqref{eq:formula} and letting
+$\eps$ tend to zero gives
+\[
+  \frac{T(L_S)}{\T_n}=\frac{1-(1-4s/n)^n}{2}+o(1).
+\]
+For fixed $s$ the limit is $(1-e^{-4s})/2$, and choosing
+$s=\lfloor\sqrt q\rfloor$ makes it $1/2$.
+This proves \cref{thm:max}.
+

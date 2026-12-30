@@ -1,0 +1,107 @@
+\section{The diagonal contribution}\label{sec:diagonal}
+
+Here $h=2$, $D=\varnothing$, $m=n$ and $v\ne c$. We evaluate the
+remaining list at fixed order before summing.
+
+\begin{lemma}\label[lemma]{lem:diag}
+For fixed $j,K$ and $n\tau\le K$,
+\begin{equation}\label{eq:fixeddiag}
+        [A^{n-2j-2}L^2\cD^j,Q_\varnothing]_n
+                     =-ZU/n+O_{j,K}(n^{-2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $t_i=z_i/\sqrt n$, so that $A=\sum_i\ov u_i t_i$,
+$L=\sum_i t_i$ and $W_i=nt_i-u_iA$. Define
+\[
+  \gamma=\frac1n\sum_i a_i^4,\qquad
+  b_i=\ov u_i\big(2(a_i^2-1)-(\gamma-1)\big),\qquad
+  J=A+\sum_i b_i t_i.
+\]
+By \eqref{eq:defect}, $\sum_i|1-a_i|\le8K$, $n|\gamma-1|=O(K)$
+and $\sum_i|b_i|=O(K)$. Expanding \eqref{eq:diag} gives
+\[
+           \cD=AJ-n\sum_i\ov u_i^{\,2}t_i^2.
+\]
+Terms divisible by a square never contribute to the test. The pairing
+on the left of \eqref{eq:fixeddiag} therefore equals
+$[A^{n-j-2}L^2 J^j,Q_\varnothing]_n$.
+
+For $S\subseteq X$ write $Z(S)=\prod_{i\in S}\ov u_i$ and
+$P(S)=\sum_{i\in S}\phi_i$. If $|X\setminus S|\le j+2$, then
+\[
+       |Z(S)|\le e^{8K},\qquad |P(S)|\le8K+j+2 ,
+\]
+using $\sum_i u_i=0$. The identity
+\[
+ Z(S\setminus\{x\})
+   =\phi_x Z(S)+(1-a_x) Z(S\setminus\{x\})\qquad(x\in S)
+\]
+first gives $\sum_{x\in S}Z(S\setminus\{x\})=O_{j,K}(1)$
+when $|X\setminus S|\le j+1$. For $|X\setminus S|\le j$, apply
+it twice in the ordered sum over $x\ne y$ to obtain
+\begin{align}
+ \sum_{\substack{x,y\in S\\x\ne y}}Z(S\setminus\{x,y\})
+ &=Z(S)\left(P(S)^2-\sum_{x\in S}\phi_x^2\right)+O_{j,K}(1)
+ \notag\\
+ &=-nU Z(S)+O_{j,K}(1).\label{eq:twodraws}
+\end{align}
+Indeed, writing $d_x=1-a_x$, the error is the sum of
+$2\sum_x d_xZ(S\setminus\{x\})P(S\setminus\{x\})$ and
+$\sum_{x\ne y}d_xd_y Z(S\setminus\{x,y\})$ over $S$. Both are
+bounded by the preceding estimates. This argument also covers zeros
+among the $u_i$.
+
+Expand $J^j$ by choosing $b$ exceptional factors $\sum_i b_i t_i$.
+For any one choice the pairing is
+\[
+ \frac1{(n)_{b+2}}\sum_{\substack{i_1,\ldots,i_b\\\text{distinct}}}
+ b_{i_1}\cdots b_{i_b}
+ \sum_{\substack{x,y\in S\\x\ne y}}Z(S\setminus\{x,y\}),
+        \qquad S=X\setminus\{i_1,\ldots,i_b\}.
+\]
+This follows by reading the $b+2$ specified letters and placing the
+remaining power of $A$ in all orders. By \eqref{eq:twodraws} and
+$\sum_i|b_i|=O(K)$, each choice with $b\ge1$ contributes
+$O_{j,K}(n^{-2})$. The choice $b=0$ gives $-ZU/n+O_{j,K}(n^{-2})$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:formula}]
+Fix the $\alpha,\tau_0$ of \cref{sec:words} and choose
+$\eps\le\tau_0$ in \cref{lem:cover}. We claim that uniformly in
+the selected directions,
+\begin{equation}\label{eq:each}
+ \pair{\Pi_v(F^kL^h)}{Q_D}=
+ \begin{cases}
+ 1+o(1)&v=c,\\
+ o(1/n)&v\ne c,\ h\ge3,\\
+ -(\lambda(1+C_d/n))^k ZU/n+o(1/n)&v\ne c,\ h=2,\ D=\varnothing .
+ \end{cases}
+\end{equation}
+At $c$ the order zero term is one. At two free points and away from
+$c$, the list of $j$ diagonal pairs, when $2j+2\le l$, contributes
+\[
+ \binom kj\lambda^k(C_d/n)^j
+             [A^{n-2j-2}L^2\cD^j,Q_\varnothing]_n.
+\]
+After scaling by $n$, compare this to
+$-\binom kj\lambda^k(C_d/n)^j ZU$ at each order, even beyond the
+cutoff where the original term vanishes. The comparison terms are
+bounded by $C_d^j e^{-n\tau/(8d)}/j!$ since $k=(n-2)/d$.
+Together with \eqref{eq:tail} this allows us first to discard
+large $j$, then large $n\tau$, at arbitrarily small total cost in
+the scaled error. For bounded $j,n\tau$ the comparison follows from
+\cref{lem:diag} since $2j+2\le l$ eventually. All other terms tend
+to zero on their respective scales by the end of \cref{sec:words}.
+The binomial theorem gives \eqref{eq:each}.
+
+For each fixed $b\le\alpha/256$ and $\xi>0$ small enough,
+\cref{lem:sectors} now gives \eqref{eq:formula} with a uniform
+$o(1)$ error, by summing at most $(1+\xi)n$ terms. To ensure the
+two vanishing bounds in the proposition, take $b,\xi$ tending to
+zero in steps. At step $s$ choose $\eps$ as above for these fixed
+parameters, then an increasing threshold on $n$ beyond which the
+total error is at most $1/s$. Use that family up to the next threshold.
+\end{proof}
+

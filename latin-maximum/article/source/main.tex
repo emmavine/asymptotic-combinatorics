@@ -1,0 +1,50 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={The maximum number of transversals in a Latin square},pdfauthor={Emma Vine},
+  pdfsubject={Extremal combinatorics and Latin squares},
+  pdfkeywords={Latin squares, transversals, abelian groups, stability, permanent}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\begin{document}
+\title[The maximum number of Latin transversals]{The maximum number of transversals in a Latin square}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 05B15, 05D99. Secondary 05A16, 05D05}
+\keywords{Latin square, transversal, abelian group, stability, permanent}
+\begin{abstract}
+Let $M_n$ denote the largest number of transversals in a Latin square
+of order $n$. In units of $e^{-1/2}(n!)^2/n^{n-1}$, the maximum tends to
+$1/2$ for $n\equiv2\pmod4$ and to $1$ for all other orders.
+For every fixed $\delta>0$ and all sufficiently large $n$, any square
+with at least $1/2+\delta$ units differs in $O_\delta(n)$ cells from a
+relabelled addition table of an abelian group whose elements sum to zero.
+Along any sequence with $n\to\infty$, the count tends to one unit if
+and only if the squares eventually differ from such tables in $o(n)$
+cells. At all sufficiently large odd orders and multiples of four,
+every maximizer is such a table. The proof recovers the group from
+stationary values of a trilinear form. These results have been formally
+verified in Lean.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{directions}
+\input{edits}
+\input{stability}
+\input{rounding}
+\input{local}
+\input{rigidity}
+\input{construction}
+\input{lean-status}
+\input{disclosure}
+\appendix
+\input{localization}
+\input{words}
+\input{references}
+\end{document}
+

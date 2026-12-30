@@ -1,0 +1,47 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Large matchings in Steiner systems of codimension one},
+  pdfauthor={Emma Vine},pdfsubject={Design theory and extremal combinatorics},
+  pdfkeywords={Steiner systems, quadruple systems, matchings, partial parallel classes}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\begin{document}
+\title[Large matchings in Steiner systems]{Large matchings in Steiner systems of codimension one}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 05B05, 05C65. Secondary 05A16, 05D05}
+\keywords{Steiner system, quadruple system, matching, partial parallel class}
+\begin{abstract}
+Every sufficiently large Steiner quadruple system has a matching
+leaving at most four points uncovered, and just two suffice when
+the order is $2\bmod 4$. More generally, fix $d\ge4$.
+In every sufficiently large $S(d-1,d,n)$ we find
+$\lfloor n/d\rfloor$ disjoint blocks if $n\bmod d\ge2$,
+and at least $\lfloor n/d\rfloor-1$ otherwise.
+We count matchings of size $k$ avoiding $r$ prescribed points.
+For bounded $r$ and $n-r-dk\ge3$, their number is asymptotic to
+$(n-r)_{dk}/(k!\,(d!\,(n+1-d))^k)$, uniformly in the system,
+the prescribed points and $k$. When $n=dk+2$ and $r=0$ we obtain
+upper and lower bounds within constant factors of this expression.
+These results have been formally verified in Lean.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{pairing}
+\input{directions}
+\input{localization}
+\input{rows}
+\input{words}
+\input{diagonal}
+\input{signs}
+\input{lean-status}
+\input{disclosure}
+\input{references}
+\end{document}
+

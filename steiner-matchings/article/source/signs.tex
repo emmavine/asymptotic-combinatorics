@@ -1,0 +1,167 @@
+\section{Two free points}\label{sec:signs}
+
+We prove \cref{thm:two}. Throughout this section $n=dk+2$ and
+$D=\varnothing$. Write $\E$ for uniform averaging on $X$ and
+$\E_q$ for averaging over ordered blocks.
+
+\subsection{The largest possible contribution}
+For every $v\in\cV\setminus\{c\}$ we have
+\begin{equation}\label{eq:repeats}
+        \lambda=c_n\E_q\prod_{\ell=1}^d u(x_\ell)+O_d(n^{-2}),
+          \qquad \lambda\le c_n+O_d(n^{-2}).
+\end{equation}
+Indeed, for independent uniform draws the product of the $u$'s
+has expectation zero on imposing any one equality of two positions,
+by the zero mean of a remaining letter. The intersection of any two
+different equalities has probability $n^{-2}$. As $a_i\le2$, the
+total contribution of repeated tuples is $O_d(n^{-2})$.
+
+For the inequality, split the positions into two nonempty groups
+and apply Cauchy--Schwarz. Within each group the mean of the product
+of the $a_i^2$ under sampling without replacement is at most
+$(\E a^2)^{\text{group size}}=1$. This elementary symmetric mean
+inequality follows by taking a maximizer at fixed sum with minimum
+sum of squares. Replacing two unequal entries by their average can
+only increase the elementary symmetric polynomial, and strictly
+decreases the sum of squares. This proves $\E_q\prod_\ell a(x_\ell)\le1$.
+
+By \eqref{eq:mass} and~\eqref{eq:repeats},
+\[
+            \big(\lambda(1+C_d/n)\big)^k\le1+O_d(1/n).
+\]
+Since $|ZU|\le1$, \cref{prop:formula} proves the upper bound.
+For the lower bound suppose it fails. Then we can choose a sequence
+of systems with $n\to\infty$ and $M(\varnothing,k)/\cL(0,k)\to0$.
+Taking real parts in \eqref{eq:formula}, the sum of the real parts
+of the terms inside the sum is $n+o(n)$. Each is at most
+$1+O_d(1/n)$ and there are at most $(1+o(1))n$ terms. Discarding
+$o(n)$ of them, we obtain $J=(1+o(1))n$ directions for which
+\begin{equation}\label{eq:tight}
+          |Z|=1-o(1),\qquad |U|=1-o(1),\qquad
+                   \lambda=c_n+o(1/n)
+\end{equation}
+uniformly. In detail, the sum of the nonnegative deficits from the
+common upper bound is $o(n)$. Discard deficits larger than the square
+root of their mean, retaining all terms when the mean is zero.
+All three moduli tend uniformly to one, and taking a $k$th root
+in the real power gives the last relation.
+
+Since $\sum_i a_i^2=n$,
+\[
+           \sum_i(a_i-1)^2=2\sum_i(1-a_i)\le-2\log|Z|=o(1).
+\]
+Thus every amplitude tends uniformly to one. Moreover
+\[
+ 0\le \E_q\left[\prod_\ell a(x_\ell)
+                    \left(1-\Re\prod_\ell\phi(x_\ell)\right)\right]
+       \le 1-\lambda/c_n+O_d(n^{-2})=o(1/n).
+\]
+We can remove the weights. Indexing the phase functions by the
+retained directions, we conclude that, uniformly for $i\ne j$,
+\begin{gather}
+ \E\phi_i=o(1),\qquad \E\ov{\phi_i}\phi_j=o(1),\qquad
+        |\E\phi_i^2|=1-o(1),\label{eq:phases}\\
+              \E_q\left|\prod_{\ell=1}^d\phi_i(x_\ell)-1\right|^2
+                         =o(1/n).\label{eq:phaseblock}
+\end{gather}
+The first two relations follow from centering and the overlaps in
+\cref{prop:formula}. We show that this family cannot exist.
+
+\subsection{Rounding the phases}
+Fix one of the phases $\phi$. Put $w_1=\phi^2$, $\mu=\E w_1$,
+$f=w_1-\mu$ and $V=\E |f|^2=1-|\mu|^2=o(1)$.
+By $|z^2-1|\le2|z-1|$ on the unit circle,
+\[
+          1-o(1/n)\le\Re\E_q\prod_{\ell=1}^d w_1(x_\ell).
+\]
+Expand in $\mu+f$. The linear terms vanish and a pair of centered
+factors has mean $-\E f^2/(n-1)$ by sampling without replacement.
+Any term with at least three centered factors is bounded in modulus
+after averaging by $2^{d-3}\sqrt{n/(n-1)}\,V^{3/2}$. Indeed bound
+all factors after the first three by two, then apply Cauchy--Schwarz
+to the first two together and the third, using
+$\E_q|f(x_1)f(x_2)|^2\le nV^2/(n-1)$. It follows that
+\[
+ 1-o(1/n)\le|\mu|^d+O_d(V/n+V^{3/2})
+              \le1-V+O_d(V/n+V^{3/2}).
+\]
+Since $V=o(1)$, this implies $V=o(1/n)$.
+
+Choose $b$ with $b^2=\mu/|\mu|$. For each $x$ choose a sign
+$\sigma(x)$ minimizing $|\phi(x)-b\sigma(x)|$. The other distance
+is at least $\sqrt2$, and the product of the distances is
+$|w_1(x)-b^2|$. Consequently
+\[
+        \E|\phi-b\sigma|^2\le1-|\mu|\le V=o(1/n).
+\]
+By telescoping the product on a block, using the single-position
+marginals and \eqref{eq:phaseblock}, we get
+$\E_q|b^d\prod_\ell\sigma(x_\ell)-1|^2=o(1/n)$.
+Choose the sign $t$ nearest to $\ov b^{\,d}$. A product different
+from $t$ costs at least two in squared distance. Thus each retained
+direction gives a sign function and a sign $t_i$ such that
+\begin{equation}\label{eq:signblock}
+          \Prob_q\left(\prod_{\ell=1}^d\sigma_i(x_\ell)\ne t_i\right)
+                       =o(1/n).
+\end{equation}
+
+\subsection{Exact balance}
+Take $\sigma=\sigma_i$ or $\sigma_i\sigma_j$ for $i\ne j$.
+Its mean $m_1$ is $o(1)$ by \eqref{eq:phases} and the rounding bound,
+conjugating the first factor in the second case. The conclusion
+of \eqref{eq:signblock} holds with $t=t_i$ or $t_it_j$ by a union
+bound. Write $H_r=\E_q\prod_{\ell=1}^r\sigma(x_\ell)$ for
+$0\le r\le d-1$. Then $H_0=1$, $H_1=m_1$ and
+\begin{equation}\label{eq:rec}
+ (n-r)H_{r+1}=nm_1 H_r-rH_{r-1}\qquad(1\le r\le d-2).
+\end{equation}
+Indeed, given the first $r$ letters, the next is uniform on the
+remaining points. Multiply its conditional mean by the first $r$
+signs and use $\sigma^2=1$.
+
+It follows that $H_r=o(1)$ for $1\le r\le d-1$.
+But $|H_{d-1}-tm_1|=o(1/n)$ by \eqref{eq:signblock}.
+Equation~\eqref{eq:rec} at $r=d-2$ now gives
+\[
+             |m_1|\le o(1)|m_1|+o(1/n),
+\]
+since $d-3\ge1$. Thus $nm_1=o(1)$, uniformly in the indices.
+This is an integer, hence zero for every index for all sufficiently
+large $n$. All the functions $\sigma_i$ are exactly balanced and
+pairwise orthogonal.
+
+If $d=4$, take two of them. The number of points where both are
+positive is $\frac14\sum_x(1+\sigma_i(x))(1+\sigma_j(x))=n/4$.
+This contradicts $n=4k+2$.
+
+\subsection{Complementary parts of a block}
+Suppose $d\ge5$ and put $r_0=d-2\ge3$. Define
+\[
+ S(x_1,\ldots,x_{r_0})=\sum_{i=1}^J t_i\prod_{\ell=1}^{r_0}\sigma_i(x_\ell),
+ \qquad T_2(y,z)=\sum_{i=1}^J\sigma_i(y)\sigma_i(z).
+\]
+On independent uniform draws the second moment of $S$ is $J$,
+even with all but one draw fixed, by orthogonality. Conditional on
+a specified pair of equal draws, there is still a free independent
+draw, so the second moment is again $J$. By a union bound, the
+contribution to the second moment from tuples with no repeated letter
+is at least $(1-\binom{r_0}2/n)J$. Conditioning on distinctness
+only increases this lower bound, giving
+\[
+                 \E_q S^2\ge(1-\tbinom{r_0}2/n)J.
+\]
+Use the last two positions of the block for $T_2$. Its second
+moment on independent draws is $J$ and $T_2(y,y)=J$. Hence
+\[
+                \E_q T_2^2=\frac{nJ-J^2}{n-1}=o(n).
+\]
+On a block, the $i$th summands of $S$ and $T_2$ agree except when the
+event in \eqref{eq:signblock} occurs. Cauchy--Schwarz gives
+\[
+ \E_q(S-T_2)^2\le4J\sum_{i=1}^J
+         \Prob_q\left(\prod_{\ell=1}^d\sigma_i(x_\ell)\ne t_i\right)=o(n).
+\]
+This contradicts $S^2\le2T_2^2+2(S-T_2)^2$, since $J\sim n$.
+The contradiction proves the positive uniform lower bound and
+completes the proof of \cref{thm:two}. \qed
+

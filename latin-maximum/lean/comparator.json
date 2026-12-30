@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PerfectCovers.maximum_limit",
+    "PerfectCovers.half_stability",
+    "PerfectCovers.stability_iff",
+    "PerfectCovers.admissible_maximizers",
+    "PerfectCovers.edit_bound",
+    "PerfectCovers.edit_cost_direct",
+    "PerfectCovers.strict_loss_direct"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

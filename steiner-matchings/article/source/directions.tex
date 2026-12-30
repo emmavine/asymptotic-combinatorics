@@ -1,0 +1,78 @@
+\section{Selecting the directions}\label{sec:directions}
+
+\begin{lemma}\label[lemma]{lem:cover}
+Let $0<b<1/4$ and $0<\xi<1$. For all sufficiently small
+$\eps>0$ depending on $b,\xi$, there is a family $\cV$ of
+stationary directions including $c$, all with $\lambda\ge1-\eps$,
+of size at most $(1+\xi)n$. Distinct members have inner products
+of modulus at most $b$, and every member other than $c$ is
+orthogonal to $c$. If $\norm z=1$ and $|F(z)|\ge1-\eps$, some
+$v\in\cV$ satisfies $1-|\ip v z|\le4b$.
+\end{lemma}
+
+\begin{proof}
+For $x=(i,y)$, where $y$ consists of $d-1$ letters, put
+\[
+ P_v(x)=\frac{\sqrt{w(x)}}{n^{(d-1)/2}}\,v_i,\qquad
+ R_v(x)=\frac{\sqrt{w(x)}}{\sqrt n}\,\ov{\prod_{j=1}^{d-1}v(y_j)} .
+\]
+The two proper marginals give
+\[
+ \ip{P_u}{P_v}=\ip u v,\quad
+ \ip{R_u}{R_v}=\ov{\ip u v}^{\,d-1},\quad
+ \ip{R_v}{P_u}=T(u,v,\ldots,v).
+\]
+Each unit vector with $|F(v)|\ge1-\eps$ can be rotated so that
+$F(v)$ is positive. Then $\norm{P_v-R_v}^2\le2\eps$.
+For any two such unit vectors, with $t=|\ip u v|$, comparison of the
+two inner products gives
+\[
+       t(1-t)\le t-t^{d-1}\le2\sqrt{2\eps}.
+\]
+Thus $t\le b$ or $1-t\le b$ if $4\sqrt{2\eps}\le b$.
+
+Given $z$ as in the lemma, maximize $|F|$ over the compact cap
+$\norm v=1$, $|\ip z v|\ge1/2$. By the dichotomy a maximizer lies
+in its relative interior. Rotate it and differentiate the real part
+of $F((v+ty)/\norm{v+ty})$ at $t=0$ for real $t$. Symmetry gives
+the real part of \eqref{eq:stationary}, and replacing $y$ by $\ii y$
+gives the imaginary part.
+
+Consider a finite family of $J$ such stationary directions with
+distinct overlaps at most $1/2$, hence at most $b$. Write
+$G=\sum_{v,v'}|\ip v{v'}|^2$. By stationarity
+$R_v-\lambda_vP_v$ is orthogonal to the range of $P$. Therefore
+the Gram matrix of the $R_v$ dominates that of the $\lambda_vP_v$
+in the positive semidefinite order. Taking traces of squares preserves
+this inequality, since the trace of the product of two positive
+semidefinite matrices is nonnegative. It follows that
+\[
+ (1-\eps)^4 G\le\sum_{v,v'}|\ip v{v'}|^{2(d-1)}
+                      \le J+b^2G,\qquad J^2\le nG.
+\]
+The last bound is Cauchy--Schwarz on the at most $n$ nonzero
+eigenvalues of the Gram matrix of the $v$. We may always decrease
+$b$ before choosing $\eps$, ensuring
+$(1+\xi)((1-\eps)^4-b^2)\ge1$. Thus $J\le(1+\xi)n$.
+
+Choose a family of maximum cardinality containing $c$ under these
+conditions. Each cap maximizer is either selected or has overlap at
+least $1-b$ with a selected direction. Applying the triangle
+inequality after optimal rotations, for the distance
+$\sqrt{2-2|\ip u v|}$, gives the asserted cover. Finally for
+$\mu=\ip c v$ the line sums and \eqref{eq:stationary} give
+$\lambda\ov\mu=\mu^{d-1}$. This forces $\mu=0$ when $|\mu|\le1/2$.
+\end{proof}
+
+We will need a stronger amplitude bound than the Euclidean norm gives.
+Condition on the first letter $i$ under $w/n^d$. The expectation of
+the product of the other $d-1$ values of $u$ equals $\lambda\ov u_i$.
+Split them into two nonempty groups. Within each group the conditional
+law is a product law, since the group together with $i$ is proper.
+Cauchy--Schwarz gives $\lambda a_i\le1$. For $\lambda\ge3/4$ this yields
+\begin{equation}\label{eq:defect}
+ a_i^2\le1+4\tau,\qquad
+          \sum_i|a_i^2-1|\le8n\tau ,
+\end{equation}
+by summing the positive deviations and using $\sum_i a_i^2=n$.
+
