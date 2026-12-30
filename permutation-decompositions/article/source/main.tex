@@ -1,0 +1,47 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Hamilton decompositions of transposition graphs and Cartesian products},
+  pdfauthor={Emma Vine},pdfsubject={Hamilton cycles and graph decompositions},
+  pdfkeywords={transposition graph, bubble-sort graph, Hamilton decomposition, Cartesian product}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title[Hamilton decompositions of transposition graphs]{Hamilton decompositions of transposition graphs\\ and Cartesian products}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 05C45, 05C70. Secondary 05C30, 05C76, 05C25}
+\keywords{Hamilton decomposition, transposition graph, bubble-sort graph, Cartesian product}
+\begin{abstract}
+We prove the conjectures of Shi and Niu on the complete transposition
+graph and of Shi and Lu on the bubble-sort graph for all sufficiently
+large $n$. In both cases the edges on the $n!$ permutations split into
+Hamilton cycles and, when the degree is odd, one perfect matching.
+More generally, we treat symmetric
+generating sets of the symmetric and alternating groups with bounded
+supports and low incidence at each letter. We also obtain decompositions
+of Cartesian products of many connected regular graphs of polynomially
+bounded order, subject to a bound on the largest degree. These include
+all sufficiently large Cartesian powers of the Petersen graph.
+For each family we count the decompositions up to a factor
+$\exp(o(ND))$, where $N$ is the number of vertices and $D$ the degree.
+\leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{criterion}
+\input{moves}
+\input{energy}
+\input{groups}
+\input{products}
+\input{parameters}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}

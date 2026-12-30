@@ -1,0 +1,61 @@
+name: Check Hamilton decompositions of transposition graphs and Cartesian products
+
+on:
+  push:
+    branches: [main]
+    paths: ["permutation-decompositions/lean/**", ".github/workflows/permutation-decompositions.yml"]
+  pull_request:
+    paths: ["permutation-decompositions/lean/**"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      # Installs Lean in the version of `lean-toolchain` and downloads the compiled files of Mathlib.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "permutation-decompositions/lean"
+      - name: Build, statements and axioms
+        working-directory: permutation-decompositions/lean
+        run: bash check.sh
+
+  # The second check by the kernel, in four parts. Each part builds the project, then checks its modules one after the other.
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "permutation-decompositions/lean"
+      - name: Build
+        working-directory: permutation-decompositions/lean
+        run: lake build PermutationDecompositions
+      - name: Second check by the kernel, part ${{ matrix.part }} of 4
+        working-directory: permutation-decompositions/lean
+        run: bash scripts/kernel_check.sh --part ${{ matrix.part }}/4

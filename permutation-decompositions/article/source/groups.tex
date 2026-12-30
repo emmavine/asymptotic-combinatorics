@@ -1,0 +1,82 @@
+\section{Permutation groups}\label{sec:groups}
+
+Assume the hypotheses of \cref{thm:perm}, with $n\ge s+5$. A vertex
+$x$ has coordinates $(x(1),\ldots,x(n))$. Right multiplication
+$R_t x=xt$ changes just the coordinates in $L_t$ by injectivity of $x$.
+Disjointly supported permutations commute. Summing
+\eqref{eq:incidence} over the at most $s$ letters in $L_t$ proves
+\eqref{eq:room}.
+
+\subsection{Local incidence}
+For $X\subseteq[n]$, $|X|=m\ge1$, there are at most $m^{2s}$
+permutations supported on at most $s$ letters of $X$ and fixing
+the complement. Record the ordered pairs $(i,t(i))$ for the moved
+letters in increasing order of $i$, padding to $s$ pairs with $(j,j)$
+for one fixed $j\in X$. This code determines the permutation.
+In particular $D\le n^{2s}$. Since $\Gamma$ is transitive, the
+supports of the generators cover $[n]$, whence $n\le sD$.
+
+Set $\eta=1/(2s+1)$. The minimum over $i\in X$ of the count
+in~\eqref{eq:thin} is at most $m^{2s}$, and it is also at most $sD/m$
+by summing over $i$. Use the first bound for $m\le D^\eta$ and
+the second otherwise. This gives~\eqref{eq:thin} with
+$h=sD^{1-\eta}$.
+
+\subsection{Short words}
+\begin{lemma}\label[lemma]{lem:diam}
+Every element of $\Gamma$ has word length at most $n^{2s+5}$ in $T$.
+\end{lemma}
+
+\begin{proof}
+Put $Q=n^{2s}$. For $t\in T$ its conjugacy class under $\Gamma$ has
+size at most $Q$ by the code above. Join each conjugate to its
+conjugates by elements of $T$. This undirected graph is connected
+since $T$ generates $\Gamma$. A path of length at most $Q-1$ from
+$t$ therefore expresses each conjugate by a word of length at most
+$1+2(Q-1)=2Q-1$. The same bound holds for conjugation by $S_n$. Indeed, an
+odd conjugator can be made even by multiplying it on the right by a
+transposition of two fixed points of $t$.
+
+Take $t\in T$, a moved letter $i$, and a fixed letter $j$.
+For $\tau=(i\,j)$ we have
+\[
+  (\tau t\tau)t^{-1}=(i\,j)(t(i)\,j).
+\]
+The right side is a $3$-cycle. Conjugating this identity by arbitrary
+permutations and applying the preceding bound to $t$ and $t^{-1}$
+gives every $3$-cycle in length at most $4Q-2$, hence certainly $4Q+2$.
+
+Every permutation is a product of at most $n$ transpositions, by
+writing each cycle separately. For an even permutation, pair these
+transpositions consecutively. Two transpositions cancel, give a
+$3$-cycle or, when disjoint, give two $3$-cycles by the identity
+\[
+ (i\,j)(k\,l)=(i\,j)(j\,k)(j\,k)(k\,l).
+\]
+Thus at most $n$ three-cycles suffice. If $\Gamma=S_n$, one member
+of $T$ is odd, so one further step suffices for odd permutations.
+Finally $n(4Q+2)+1\le n^{2s+5}$.
+\end{proof}
+
+\subsection{Energy under translation}
+Write $m=n^{2s+5}$. For a real function $f$ on $\Gamma$ consider
+the vector $F(u)=(f(xu))_{x\in\Gamma}$. For $u\sim v$,
+\[
+  \norm{F(u)-\sigma F(v)}^2
+  =\sum_{x\in\Gamma}(f(xu)-\sigma f(xv))^2 \le \En_\sigma(f),
+\]
+since left translation preserves adjacency and the starting vertices
+$xu$ are distinct. With $\sigma=1$, apply \eqref{eq:walk} from the
+identity to $u$ along a word from \cref{lem:diam}. Averaging in $u$ gives
+\[
+  \frac1N\sum_{x,y\in\Gamma}(f(x)-f(y))^2
+  \le m^2\En_+(f).
+\]
+For some $y$ the sum over $x$ is at most this bound, so $c=f(y)$
+works in~\eqref{eq:ordinary}. In the nonbipartite case take
+$\sigma=-1$ and an odd closed walk at the identity of length at most
+$2m+1$. Equation~\eqref{eq:walk} gives
+$4\sum_x f(x)^2\le(2m+1)^2\En_-(f)$. Both estimates hold with
+\begin{equation}\label{eq:Lperm}
+ L=(2m+1)^2.
+\end{equation}

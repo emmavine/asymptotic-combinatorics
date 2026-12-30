@@ -1,0 +1,66 @@
+\section{A criterion for decomposition and counting}\label{sec:criterion}
+
+We give the form of the criterion we need, including how its constants
+are chosen. Let $G$ have $N$ vertices and degree $D>0$, and put
+$w=\lceil\log(2N)\rceil$. If $G$ is bipartite, let $I,J$ be its two
+parts in a fixed bipartition. They have the same size by regularity.
+Otherwise put $I=J=V(G)$. In both cases let $M=|I|=|J|$ and set
+\[
+  W_{xy}=D^{-1}\mathbf 1_{\{x\sim y\}}\qquad(x\in I,\ y\in J).
+\]
+The two copies of a vertex in the second case have distinct roles
+as a row and a column. Write $H$ for the graph on the $850$-sets
+and $851$-sets of $[b]$, with inclusion as adjacency.
+
+\begin{criterion}
+Fix $0<a<1$, $B\ge1$, $R\ge2$ and a function $w_0\colon\N\to\N$.
+Suppose $D\le w^R$ and the following conditions hold.
+\begin{enumerate}
+\item[\textup{(G1)}] For all real $f$ on $I$ and $g$ on $J$, some
+$c\in\R$ satisfies
+\[
+ w^{-B}\left(\sum_{x\in I}(f(x)-c)^2+\sum_{y\in J}(g(y)-c)^2\right)
+ \le \sum_{x\in I,y\in J} W_{xy}(f(x)-g(y))^2.
+\]
+\item[\textup{(G2)}] For each $E\in\N$ with $w\ge w_0(E)$,
+if $S\subseteq I$, $T\subseteq J$ and $|S|,|T|\le w^E$, the
+Euclidean operator norm of $W_{S,T}$ is at most $w^{-a}$.
+\item[\textup{(G3)}] There is a random injective map $\phi$ of $H$
+to $G$ taking edges to edges, the lower level to $I$ and the upper
+level to $J$. For distinct vertices $P,Q$ of $H$,
+\[
+ \Prob(\phi(Q)=y\mid \phi(P)=x)\le w^{-a}
+\]
+whenever the conditioning event has positive probability.
+\item[\textup{(G4)}] Each $\phi(P)$ is uniform on its designated side.
+For adjacent $P,Q$ in $H$ and all $x,y$,
+\[
+ \Prob(\phi(P)=x,\ \phi(Q)=y)\le 2/(MD).
+\]
+\end{enumerate}
+Then, for every $\eps>0$, \eqref{eq:count} holds for all sufficiently
+large $N$, uniformly over the graphs satisfying these conditions.
+\end{criterion}
+
+\begin{proof}
+Apply~\cite[Definition~4.1 and Theorem~4.3]{Exact}. Since $W$ is doubly stochastic,
+the eigenvalues of the symmetric matrix with off-diagonal blocks
+$W,W^\top$ and zero diagonal blocks are the signed singular values
+of $W$. Writing $A$ for this matrix, the quadratic form of $\mathrm{Id}-A$
+is the right side of (G1). The minimum over $c$ on the left removes
+the constant direction. Thus (G1) gives the required bound on the
+second singular value.
+
+By~\cite[Lemma~3.1]{Exact} the fixed pattern in that theorem embeds
+in $H$, its left places in the lower level. Restrict $\phi$ to this
+embedding. Take $\rho=1/2$, $C_1=2$ and an integer
+$\Theta\ge\max\{1000(B+2)+1,R/2\}$ in the notation of~\cite{Exact}.
+We are in the range $D\le w^{2\Theta}$. Uniformity of each image makes
+the discrepancy in condition (G4)(a) of that paper zero, so the zero
+flow suffices. The bound on a pair of adjacent images supplies the
+remaining requirement.
+\end{proof}
+
+We first prove (G2)--(G4) from two properties of moves in a graph.
+For (G1) we use walks, with separate arguments for the two families.
+We choose the exponents and the function $w_0$ in \cref{sec:parameters}.

@@ -1,0 +1,52 @@
+\section{Choice of parameters}\label{sec:parameters}
+
+\begin{proof}[Proof of \cref{thm:perm,thm:prod}]
+Write $r=n$ in the permutation case. We use a fixed integer $p$ and
+an exponent $\eta$ as follows.
+\[
+\begin{array}{c|cc}
+ &p&\eta\\ \hline
+ \text{permutations}& 2s+5 & 1/(2s+1)\\
+ \text{products}& \lceil C\rceil+2 & \text{as in \cref{thm:prod}}
+\end{array}
+\]
+In both cases we may use $h=pD^{1-\eta}$ in \cref{lem:local}.
+For all sufficiently large $r$,
+\begin{equation}\label{eq:growth}
+  2^r\le4N,\qquad N\le(r^p)^r,\qquad r\le pD,\qquad
+  D\le r^p,\qquad L\le r^{4p+4}.
+\end{equation}
+For permutations use $r!/2\le N\le r!$, $2^r\le 2r!$,
+the incidence estimates of \cref{sec:groups}, and \eqref{eq:Lperm}.
+For products we have $2\le m_i\le r^{p-1}$, so
+$2^r\le N\le(r^p)^r$ and $r\le D\le r^p$.
+In~\eqref{eq:Lprod} take $m=r^p$ and use $2m+1\le rm$.
+
+Thus $r\le4w$ for large $r$, since $r\log 2\le\log 2+w$.
+Also $w\le 2+rp\log r\le r^4$, and $r\le D^2$ for large $r$.
+Consequently
+\begin{equation}\label{eq:conversion}
+ r\le w^2,\qquad w\le D^8 .
+\end{equation}
+Choose
+\[
+  a=\eta/32,\qquad B=10p+10,\qquad R=2p .
+\]
+Then $D\le w^R$ and $2DL\le r^{5p+5}\le w^B$, proving (G1)
+by \cref{lem:gap}. Moreover $w^{4a}\le D^\eta\le D$ by
+\eqref{eq:conversion}. For $w^a\ge 2b$ we have $D^\eta\ge 2b$
+and $2/D\le w^{-a}$, so \cref{lem:cube} supplies (G3) and (G4).
+
+For each fixed $E\in\N$ choose $w_0(E)$ so that for all $w\ge w_0(E)$,
+\[
+  4p\log(2w^E)\le w^{2a}\log 2.
+\]
+This is possible since $\log w=o(w^{2a})$. Taking $k=w^E$ in
+\cref{lem:local}, the right side of \eqref{eq:local} is now at most
+$w^{2a}/D^\eta\le w^{-2a}$. This verifies (G2).
+
+All the data of the criterion, including the whole function $w_0$,
+are fixed before the choice of graph. Apply the criterion with the
+given $\eps$. By \eqref{eq:growth} its threshold on $N$ holds
+uniformly once $r$ is sufficiently large.
+\end{proof}

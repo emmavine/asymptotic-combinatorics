@@ -1,0 +1,57 @@
+\section{Cartesian products}\label{sec:products}
+
+Assume the hypotheses of \cref{thm:prod}. In a Cartesian product each
+edge changes just one coordinate. We need to index the neighbours
+by permutations even if the factors have few automorphisms.
+
+\subsection{The moves}
+For factor $G_i$, put its adjacency relation between two copies of its
+vertices. This bipartite graph is $d_i$-regular. A set of $k$ vertices
+on the left sends out $kd_i$ edges, and each right neighbour receives
+at most $d_i$. By Hall's theorem there is a perfect matching.
+Removing it and repeating partitions the relation into $d_i$
+bijections. Extend each to a permutation of the whole product by
+changing only coordinate $i$.
+
+The resulting $D$ moves list the neighbours of every vertex without
+repetition, and moves on different coordinates commute. Since every
+move in direction $i$ has support $\{i\}$, the number meeting that
+support is exactly $d_i$. Thus \eqref{eq:room} holds once $D^\eta\ge 2b$,
+and \eqref{eq:thin} holds with $h=D^{1-\eta}$.
+
+\subsection{Energy in the fibres}
+Let $m\ge1$ bound all $m_i$. We show that
+\eqref{eq:ordinary} and~\eqref{eq:minus} hold with
+\begin{equation}\label{eq:Lprod}
+   L=r^2 m(2m+1)^2 .
+\end{equation}
+The $i$-fibre through $x$ is the copy of $G_i$ obtained by fixing all
+coordinates other than $i$. Let $A_i^\sigma(x)$ be the energy of the
+restriction of $f$ to that fibre, counting both orientations.
+Each fibre occurs $m_i$ times in the sum over $x$. Hence
+\begin{equation}\label{eq:fibres}
+ \sum_x A_i^\sigma(x)\le m\,\En_\sigma(f).
+\end{equation}
+Two points $z,z'$ in the same fibre are joined there by a path of
+length at most $m$. Applying \eqref{eq:walk} inside the fibre yields
+$(f(z)-f(z'))^2\le m^2 A_i^+(z)$, since each squared edge difference
+is one of the summands in the fibre energy.
+
+Choose $X,Y$ independently and uniformly on the product. Starting
+from $X$, replace coordinates $1,\ldots,r$ in order by those of $Y$.
+At step $i$ the initial vertex $Z$ is uniform, having the first $i-1$
+coordinates of $Y$ and the remaining coordinates of $X$. By
+\eqref{eq:fibres} the expected squared change in $f$ at this step is
+at most $m^3\En_+(f)/N$. By Cauchy--Schwarz,
+\[
+  N\,\E\big[(f(X)-f(Y))^2\big]\le r^2 m^3\En_+(f).
+\]
+Choose a value of $Y$ with conditional expectation no larger than
+this average to obtain~\eqref{eq:ordinary}.
+
+If the product is nonbipartite then some $G_i$ is nonbipartite,
+since otherwise adding the factor colours modulo two would give
+a bipartition. In each fibre of this direction use an odd closed
+walk through $x$ of length at most $2m+1$. By \eqref{eq:walk},
+$4 f(x)^2\le(2m+1)^2 A_i^-(x)$. Summing and
+using~\eqref{eq:fibres} gives~\eqref{eq:minus} with \eqref{eq:Lprod}.

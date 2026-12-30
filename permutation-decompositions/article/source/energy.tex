@@ -1,0 +1,50 @@
+\section{Two energy estimates}\label{sec:energy}
+
+For $\sigma\in\{1,-1\}$ define
+\[
+  \En_\sigma(f)=\sum_{x\sim y}(f(x)-\sigma f(y))^2 ,
+\]
+counting both orientations of every edge. Write $\En_+$ and
+$\En_-$ for the two energies. We seek a common constant $L$ such that
+for every $f\colon V(G)\to\R$,
+\begin{align}
+  \min_{c\in\R}\sum_x(f(x)-c)^2 &\le L\En_+(f),\label{eq:ordinary}\\
+  \sum_x f(x)^2 &\le L\En_-(f)
+     &&\text{if $G$ is nonbipartite}.\label{eq:minus}
+\end{align}
+
+\begin{lemma}\label[lemma]{lem:gap}
+Equations~\eqref{eq:ordinary} and~\eqref{eq:minus} imply \textup{(G1)}
+provided $2DL\le w^B$.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ denote the right side of (G1). In the bipartite case take the
+function equal to $f$ on $I$ and $g$ on $J$. Its ordinary energy is
+$2DQ$. Apply~\eqref{eq:ordinary}.
+
+Otherwise $I=J=V(G)$. Set $u=(f+g)/2$ and $v=(f-g)/2$. On each
+oriented edge the sum of $(u(x)-u(y))^2$ and $(v(x)+v(y))^2$ is the
+average of $(f(x)-g(y))^2$ and $(f(y)-g(x))^2$. Thus
+$\En_+(u)+\En_-(v)=DQ$. For a minimizing $c$ in~\eqref{eq:ordinary}
+for $u$,
+\[
+ \sum_x\big((f(x)-c)^2+(g(x)-c)^2\big)
+ =2\sum_x\big((u(x)-c)^2+v(x)^2\big)\le 2LDQ .
+\]
+This proves (G1) in both cases.
+\end{proof}
+
+We use two elementary facts about walks. If $F$ has values in a
+Euclidean space and $\norm{F(x)-\sigma F(y)}^2\le A$ on each edge,
+then on a walk of length $\ell$ from $x$ to $z$,
+\begin{equation}\label{eq:walk}
+ \norm{F(x)-\sigma^\ell F(z)}^2\le \ell^2 A .
+\end{equation}
+Indeed, telescope the successive differences with coefficients
+$1,\sigma,\ldots,\sigma^{\ell-1}$ and use the triangle inequality.
+Also, in a connected nonbipartite graph of diameter at most $m$,
+through each $x$ there is an odd closed walk of length at most $2m+1$.
+Colour the vertices by the parity of their distances from $x$.
+An edge with both ends of the same colour, together with shortest
+paths from $x$ to its ends, gives such a walk.

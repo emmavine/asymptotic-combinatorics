@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PermutationDecompositions.complete_transpositions",
+    "PermutationDecompositions.bubble_sort",
+    "PermutationDecompositions.small_supports",
+    "PermutationDecompositions.many_factors",
+    "PermutationDecompositions.petersen_powers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

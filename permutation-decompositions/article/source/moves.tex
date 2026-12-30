@@ -1,0 +1,97 @@
+\section{Moves with disjoint supports}\label{sec:moves}
+
+Suppose the vertices have coordinates indexed by a finite set
+$\Omega$, with different vertices distinguished by their coordinates.
+We have $D$ permutations $R_t$ of the vertex set, called moves.
+At each $x$, the $R_t x$ run through the neighbours of $x$ exactly
+once. Move $t$ changes precisely the coordinates in a nonempty
+set $L_t\subseteq\Omega$, independently of $x$. We require
+$R_t R_u=R_u R_t$ whenever $L_t\cap L_u=\varnothing$.
+
+\subsection{Random copies}
+Suppose that
+\begin{equation}\label{eq:room}
+ |\{u:L_u\cap L_t\ne\varnothing\}|\le D/(2b)
+ \qquad\text{for every }t.
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:cube}
+Under \eqref{eq:room} there is a random embedding of $H$ satisfying
+\textup{(G4)} and the conditional bound in \textup{(G3)} with $2/D$
+in place of $w^{-a}$.
+\end{lemma}
+
+\begin{proof}
+Choose an ordered $b$-tuple $(t_1,\ldots,t_b)$ uniformly among those
+with pairwise disjoint supports. Such tuples exist, as fewer than $b$
+previous choices exclude at most $(b-1)D/(2b)$ moves. Moreover,
+given all entries except $t_j$, the conditional law of $t_j$ is
+uniform over at least $D/2$ moves. Choosing the axes successively
+and uniformly among the remaining options need not give this law.
+
+Independently choose $X$ uniformly in $I$. For $P\subseteq[b]$ put
+\[
+  R_P^*=\prod_{j\in P}R_{t_j},\qquad \phi(P)=R_P^*X .
+\]
+The product is independent of the order. The coordinates where
+$\phi(P)$ differs from $X$ form exactly $\bigcup_{j\in P}L_{t_j}$,
+since each changes once. These unions distinguish the subsets.
+Changing one bit gives an edge by commutation. When $G$ is bipartite
+each move interchanges $I$ and $J$, so the two levels of $H$ land
+on the prescribed sides since $850$ is even. Each image is uniform
+on its side even given the tuple, because $R_P^*$ restricts to
+a bijection from $I$ onto that side.
+
+Take distinct $P,Q$ in $H$. For a joint probability we can exchange
+$(P,x)$ and $(Q,y)$, so take $j\in Q\setminus P$. Condition on all
+axes except $t_j$. The event $\phi(P)=x$ determines $X$, if possible,
+and costs probability $1/M$ in this case. It does not restrict $t_j$.
+Now $\phi(Q)=y$ prescribes $R_{t_j}$ at the fixed vertex
+$R_{Q\setminus\{j\}}^*X$. There is at most one such move.
+Consequently
+\begin{equation}\label{eq:two}
+  \Prob(\phi(P)=x,\ \phi(Q)=y)\le \frac{2}{MD}.
+\end{equation}
+Dividing by the marginal $1/M$ when positive proves the conditional
+bound in either order.
+\end{proof}
+
+\subsection{Small sets}
+For a real $h\ge0$, suppose that every nonempty $X\subseteq\Omega$
+contains a coordinate $i$ with
+\begin{equation}\label{eq:thin}
+ |\{t:i\in L_t,\ L_t\subseteq X\}|\le h .
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:local}
+Under \eqref{eq:thin}, for $k\ge1$ and $|S|,|T|\le k$,
+\begin{equation}\label{eq:local}
+ \norm{W_{S,T}}^2\le\frac{4h\log(2k)}{D\log 2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every nonempty set $U$ of vertices contains a vertex with at most
+$h\log_2|U|$ neighbours in $U$. For a singleton this is immediate.
+Otherwise let $X$ be the set of coordinates that vary in $U$ and
+choose $i$ as in~\eqref{eq:thin}. Split $U$ according to whether the
+$i$-th coordinate has one particular value occurring in $U$.
+Both sides are nonempty. Keep a smaller side $U'$. A move across
+the split must change $i$ and have its whole support in $X$.
+Each vertex retained thus loses at most $h$ neighbours. Induction
+inside $U'$ gives the assertion since $|U'|\le|U|/2$.
+
+Orient the edges on $S\cup T$ by repeatedly removing a vertex of
+small degree as above and directing its remaining incident edges
+outwards. The outdegrees are at most $K=h\log_2(2k)$ and the
+indegrees at most $D$. For any real $f,g$ on $S,T$, Cauchy--Schwarz
+gives
+\[
+ \left(\sum_{\substack{x\in S,\ y\in T\\x\to y}} |f(x)g(y)|\right)^2
+ \le K\sum_{x\in S} f(x)^2\cdot D\sum_{y\in T}g(y)^2 .
+\]
+For the opposite orientation the roles of the two bounds are
+exchanged. This argument also applies when $S$ and $T$ overlap.
+Take square roots, add the two bounds and divide by $D$. This
+gives $\norm{W_{S,T}}\le 2\sqrt{K/D}$ and hence \eqref{eq:local}.
+\end{proof}

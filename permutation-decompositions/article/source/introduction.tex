@@ -1,0 +1,130 @@
+\section{Two sets of transpositions}\label{sec:intro}
+
+Arrange all $n!$ permutations in a cyclic list so that consecutive
+permutations differ by a transposition. How many such lists can we
+form without repeating any unordered pair of consecutive permutations?
+We consider two choices of exchanges.
+In the \emph{complete transposition graph} $\CT_n$ one may exchange
+any two positions. In the \emph{bubble-sort graph} $B_n$ one may
+exchange positions $i$ and $i+1$ for $1\le i<n$.
+
+An \emph{exact Hamilton decomposition} of a finite simple $D$-regular
+graph $G$ is a partition of its edges into $\lfloor D/2\rfloor$
+Hamilton cycles and, if $D$ is odd, one perfect matching.
+Write $\Dec(G)$ for the number of these partitions on the given
+vertex set. Cycles are unoriented and unordered. If $N=|V(G)|$,
+our counting estimate is
+\begin{equation}\label{eq:count}
+  \Dec(G)>0,\qquad
+  \left|\log\Dec(G)-\frac{ND}{2}(\log D-2)\right|\le \eps ND .
+\end{equation}
+All logarithms are natural. We take $\eps>0$ arbitrarily small
+before the threshold on the order.
+
+\begin{theorem}\label{thm:swaps}
+For every $\eps>0$ and all sufficiently large $n$, \eqref{eq:count}
+holds for both $\CT_n$ and $B_n$, with $N=n!$ and degrees
+$\binom n2$ and $n-1$, respectively.
+\end{theorem}
+
+Thus we obtain $\lfloor n(n-1)/4\rfloor$ cycles in $\CT_n$ and
+$\lfloor(n-1)/2\rfloor$ in $B_n$. The matching is present in $\CT_n$
+for $n\equiv2,3\pmod4$ and in $B_n$ for even $n$.
+The theorem gives no explicit cutoff and does not settle all intermediate
+orders.
+
+Shi and Niu~\cite{SN} posed the decomposition problem for $\CT_n$.
+Hung~\cite[Conjecture~3.5]{Hung} asked for $n-1$ edge-disjoint
+Hamilton cycles for $n\ge5$, and Hussak~\cite{Hussak} proved this.
+For $B_n$ we follow Shi, Niu and Lu~\cite{SNL}, who attribute the
+conjecture for both parities to Shi and Lu~\cite{SL} and prove it for
+$n=5,6$. Beggas and Neggazi~\cite{BN} show that, for odd $n\ge3$, a
+decomposition of $B_n$ gives $(n-1)/2$ edge-disjoint Hamilton cycles
+and a disjoint perfect matching in $B_{n+1}$. We know the contents
+of~\cite{SL,BN} only through secondary accounts.
+
+In both graphs a given position is involved in few exchanges.
+We embed a fixed pattern using moves that change disjoint sets of
+coordinates and orient small subgraphs by splitting on a position. These ideas
+verify the local hypotheses of the decomposition criterion
+in~\cite{Exact}. They also work for Cartesian products.
+
+\subsection{Two general results}
+Write $[n]=\{1,\ldots,n\}$ and $S_n,A_n$ for the symmetric and
+alternating groups on $[n]$. For a permutation $t$ let
+$L_t=\{i:t(i)\ne i\}$. In $\operatorname{Cay}(\Gamma,T)$ the
+neighbours of $x$ are the elements $xt$ with $t\in T$.
+Put $b=1701$, the dimension used in the criterion.
+
+\begin{theorem}\label{thm:perm}
+Fix an integer $s\ge2$ and $\eps>0$. For all sufficiently large $n$,
+let $\Gamma=S_n$ or $A_n$ and let $T=T^{-1}\subseteq\Gamma\setminus
+\{1\}$ generate $\Gamma$. Suppose $|L_t|\le s$ for all $t\in T$ and
+\begin{equation}\label{eq:incidence}
+  2bs\,|\{t\in T:i\in L_t\}|\le |T| \qquad(i\in[n]).
+\end{equation}
+Then \eqref{eq:count} holds for $\operatorname{Cay}(\Gamma,T)$,
+with $N=|\Gamma|$ and $D=|T|$.
+\end{theorem}
+
+In particular the conclusion holds eventually along any sequence
+with bounded supports and maximum incidence $o(D)$. The point at
+which~\eqref{eq:incidence} starts to hold may depend on the sequence.
+The hypothesis excludes the star of transpositions through a fixed
+letter. There are connected Cayley graphs of arbitrarily large degree
+with no Hamilton decomposition~\cite{BD}.
+
+\begin{proof}[Proof of \cref{thm:swaps} from \cref{thm:perm}]
+Both sets of transpositions generate $S_n$, since adjacent exchanges
+can sort any list. Use $s=2$. The largest incidences are $n-1$ and
+at most $2$, respectively. Their ratios to the degrees tend to zero.
+\end{proof}
+
+In the Cartesian product $G_1\boxprod\cdots\boxprod G_r$ two tuples
+are adjacent when they agree outside one coordinate $i$ and the
+two entries there form an edge of $G_i$.
+
+\begin{theorem}\label{thm:prod}
+Fix $C>0$, $0<\eta<1$ and $\eps>0$. For all sufficiently large $r$,
+let $G_1,\ldots,G_r$ be connected regular graphs with orders $m_i\le r^C$
+and degrees $d_i\ge1$. Write $D=\sum_i d_i$ and suppose
+\begin{equation}\label{eq:dominance}
+ \max_i d_i\le D^{1-\eta}.
+\end{equation}
+Their Cartesian product satisfies \eqref{eq:count} with
+$N=\prod_i m_i$ and degree $D$.
+\end{theorem}
+
+For bounded orders the degree condition holds eventually since
+$D\ge r$. In this case Geisler~\cite[Theorem~1.2]{Geisler}
+obtained a Hamilton cycle for sufficiently many factors.
+A related question of Bermond~\cite{Bermond,West} concerns the product
+of two graphs each already decomposed into Hamilton cycles.
+The rank of a factor is the number of cycles in its decomposition.
+See Stong~\cite{Stong} for several cases, Goel~\cite{Goel} when at
+least one rank is large, and the recent announcement of
+Rutz~\cite{Rutz} for all positive ranks.
+Here the factors need not even contain a Hamilton cycle.
+
+\begin{corollary}\label[corollary]{cor:petersen}
+For the $r$-fold Cartesian power of the Petersen graph, \eqref{eq:count}
+holds for every $\eps>0$ and all sufficiently large $r$, with
+$N=10^r$ and $D=3r$.
+\end{corollary}
+
+\begin{proof}
+The Petersen graph has as vertices the ten pairs from a five-element
+set, with disjointness as adjacency. It is cubic and connected, since
+two intersecting distinct pairs have a common neighbour. Apply
+\cref{thm:prod} with $C=1$ and $\eta=1/2$.
+\end{proof}
+
+For comparison, the Petersen graph itself has no Hamilton cycle.
+Label its vertices $x_i=\{2i,2i+1\}$, $y_i=\{2i+2,2i+4\}$ modulo $5$.
+The edges are $x_ix_{i+1}$, $y_iy_{i+2}$ and the spokes $x_iy_i$.
+A Hamilton cycle would use two or four spokes. With two, their
+indices would have to be adjacent in both pentagons, which is
+impossible. With four, say omitting $x_0y_0$, the edges at
+$x_0$ and $y_0$ are forced. So is $y_1y_4$, since $y_3$ and $y_2$
+already have both incident cycle edges. This closes the five-cycle
+$x_0x_1y_1y_4x_4x_0$.

@@ -1,0 +1,70 @@
+Hamilton decompositions of transposition graphs and Cartesian products
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Origin of the code
+==================
+
+PermutationDecompositions/ contains the proof modules for Theorems 1.1,
+1.2 and 1.3 and Corollary 1.4. Challenge.lean contains the definitions
+and the five exercises. Solution.lean imports their proofs.
+
+The code reuses the following work by the same author under the
+Apache License, Version 2.0, from
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+Exact Hamilton decompositions of odd graphs, middle levels graphs
+and generalized Johnson graphs (2026), DOI 10.5281/zenodo.25769140,
+directory exact-hamilton-decompositions/lean/.
+
+The 179 files of Decomp/ and 165 files of ArcMarginals/ in this package
+are unmodified copies from that distribution. The build and checking
+tools are adapted for the present theorem list. The edge-partition
+definitions in PermutationDecompositions/Statement.lean and
+Challenge.lean are adapted from Decomp/Meaning.lean.
+PermutationDecompositions/Meaning.lean adapts that module, with edits
+to the comments and removal of redundant tactics. It retains the
+Decomp.Meaning namespace. The original module drew on formal audit
+tests for that earlier project.
+
+The following five files of Decomp/ contain modified copies of proofs
+from other folders of the repository, by the same author under the
+same license.
+
+- Decomp/Count/Bregman.lean, from circular-schedules/lean/GrayCodes/Bregman.lean
+- Decomp/Sector/Witness.lean, from ArcMarginals/Realization/Witness/Lemma.lean
+- Decomp/Sector/Resample.lean, from ArcMarginals/Realization/Witness/Tests.lean
+- Decomp/Extract/Energy.lean, from ArcMarginals/Realization/Reduction/Energy.lean
+- Decomp/Mask/Energy.lean, from ArcMarginals/Realization/Slicing/ActiveGap.lean
+
+ArcMarginals/
+
+contains unmodified copies of 165 Lean files of arc-marginals/lean of the same repository, by the same author, under the same
+license. Only the files needed here were taken. This includes the third-party code described below.
+
+Third-party code: ArcMarginals/VdW/ (22 Lean files)
+==================================================
+
+This folder is derived from
+
+    formalization-beyond-bethe
+    https://github.com/nimaanari/formalization-beyond-bethe
+    commit 325cda6
+    Copyright (c) 2026 Nima Anari
+    Licensed under the Apache License, Version 2.0
+    (copy in ArcMarginals/VdW/LICENSE-Apache-2.0.txt)
+
+The files have been MODIFIED. They were ported from Lean/Mathlib v4.30.0 to v4.36.0, and the module paths were
+renamed from BeyondBethe.* to ArcMarginals.VdW.*. They were then converted to the Lean module system (`module`,
+`public import`, `@[expose] public section`), with one added import in two files. Each file says so in its header, and
+changes to the code are marked with a comment "PORT:". One theorem of the original that is not needed was left out
+(see ArcMarginals/VdW/SourceBetheLower.lean). The namespace BeyondBethe of the original is kept.
+
+Only the files needed for Gurvits's Bethe lower bound on the permanent were taken.
+
+Mathlib (v4.36.0) is used as a dependency.
+
+Mathematical credits
+====================
+
+See README.md and the article.

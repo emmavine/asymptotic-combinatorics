@@ -1,0 +1,35 @@
+\newcommand{\leanabstract}{The existence and counting statements for all these families have been verified in Lean 4.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+
+The accompanying development uses Lean 4.36.0 and Mathlib 4.36.0.
+The statements appear in \texttt{Challenge.lean}, with the proofs
+imported by \texttt{Solution.lean}. In the namespace
+\texttt{PermutationDecompositions}, the two parts of \cref{thm:swaps}
+are \texttt{complete\_transpositions} and \texttt{bubble\_sort}.
+The other results are \texttt{small\_supports} for \cref{thm:perm},
+\texttt{many\_factors} for \cref{thm:prod} and
+\texttt{petersen\_powers} for \cref{cor:petersen}.
+Each conclusion includes regularity, positivity of the count and
+the inequality in \eqref{eq:count}. The counted objects are sets
+of sets of undirected edges. A cycle is the edge set of a Hamilton
+cycle in the sense of Mathlib. The matching, when required, is the
+edge set of a perfect matching subgraph.
+
+For \cref{thm:perm}, Lean uses any faithful permutation representation
+of a finite group whose image contains $A_n$. The image is $A_n$ or
+$S_n$, since $A_n$ has index two for $n\ge2$.
+The representation identifies the Cayley graph with the graph on
+its image. All thresholds come after the fixed parameters and
+$\eps$, and before the choice of graph.
+
+The proof imports the formalized counting criterion of~\cite{Exact}
+in the polynomial degree range. Its gap hypothesis is already in
+the form of (G1). The random map used there is the restriction to
+the fixed pattern. The stages are numbered from zero in Lean, so the
+even stages map to the lower level. The proof of \cref{lem:diam}
+uses stabilization of sets of short words of bounded support in
+place of the conjugacy graph. The observation about the Petersen graph itself having no Hamilton
+cycle is outside the formalization. No numerical threshold, small-order
+classification or assertion about historical priority is formalized.
+}
