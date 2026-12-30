@@ -1,0 +1,129 @@
+\section{Requiring vertices and colours}\label{sec:recurrences}
+
+For $S\subseteq V$ let $X_j(S)$ be the sum defining $b_j$ restricted
+to packings covering $S$. Let $Y_j^c(S)$ impose the further requirement
+that the colour $c$ is used. Here and below colours are in $C$.
+These sums replace the polynomial variables of the previous section.
+Set all sums with negative subscript to zero. At $j=0$ only
+$X_0(\varnothing)=b_0=1$ is nonzero.
+
+Write $S+u$ and $S-u$ for adjoining and deleting a vertex.
+On functions on subsets of $V$ put
+\[
+ (L_u f)(S)=
+ \begin{cases}
+ -f(S+u),&u\notin S,\\
+ f(S-u)-2f(S),&u\in S .
+ \end{cases}
+\]
+Operators at distinct vertices commute. The two useful properties of
+\eqref{eq:t} are that every line sums to zero and that its absolute
+sum is at most $2/n$, whichever index varies. Throughout, sums over
+two vertex indices run over ordered pairs unless indicated otherwise.
+
+\begin{lemma}\label[lemma]{lem:rec}
+For $j\ge0$ and $x\notin S$,
+\begin{align}
+ Y_{j+1}^c(S)&=\frac12\sum_{u,v}t^c_{uv}
+       L_u L_v(X_j-Y_j^c)(S),\label{eq:Y}\\
+ X_{j+1}(S+x)&=\sum_{y,c} t^c_{xy}
+   \big[(L_yY_j^c)(S+x)-(L_yY_j^c)(S)\big],\label{eq:X}\\
+ (j+1)b_{j+1}&=-\frac12\sum_{a,b,c} t^c_{ab}Y_j^c(\{a,b\}).
+ \label{eq:base}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Remove the unique triple of colour $c$. The remaining packing avoids
+$c$, accounting for $X_j-Y_j^c$. If $u$ belongs to the removed
+triple, the remaining packing must cover $S-u$ and avoid $u$.
+This operation is $f(S-u)-f(S+u)=((I+L_u)f)(S)$.
+Apply it to both endpoints. Every summand using $I$ in either place
+vanishes on summing a line. Dividing by two gives \eqref{eq:Y}.
+
+Instead remove the triple covering $x$. Its orientation is fixed.
+For the remaining packing use
+\[
+ ((I+L_y)(X_j-Y_j^c))(S)-((I+L_y)(X_j-Y_j^c))(S+x).
+\]
+The terms in $X_j$ vanish on summing in $c$, and those using $I$
+vanish on summing in $y$. This proves \eqref{eq:X}.
+Finally sum \eqref{eq:Y} over $c$ at $S=\varnothing$.
+The $X_j$ term cancels, and each packing on the left has $j+1$
+colours.
+\end{proof}
+
+\subsection{The initial coefficients}
+As a check on the signs and the factor of two, \eqref{eq:base}
+at $j=0$ gives $b_1=0$. Covering $a,b$ and $c$ with one triple
+forces that triple, so $Y_1^c(\{a,b\})=t^c_{ab}$ for $a\ne b$.
+At $j=1$ the same recurrence therefore gives
+\[
+ 2b_2=-\tfrac12\sum_{a,b,c}(t^c_{ab})^2
+     =-\frac{n-2}{2n}.
+\]
+Indeed each of the $n(n-1)$ ordered pairs of distinct vertices
+contributes $(1-1/M)/n^2$. For $n=4$ we get $D_2=8$ and
+$S(z)=1-z^2$. Thus $S(1)=0$, as it should be since any two
+disjoint edges of $K_4$ have the same colour. The issue at large
+orders is to keep the gain from such cancellations as more vertices
+are prescribed.
+
+\subsection{Uniform bounds}
+Call $k$ the number of requirements, so $k=|S|$ for $X_j(S)$
+and $k=|S|+1$ for $Y_j^c(S)$. Let $Z_j$ denote either sum.
+The following estimate makes the recurrences useful at large $j$.
+
+\begin{lemma}\label[lemma]{lem:bound}
+Fix $q=1/16$ and an integer $H\ge3$. There are constants
+$A,B\ge1$, $0<p<1$ and $\alpha>0$, depending only on $H$, such
+that for $n\ge A$ and $2j+\max(1,k)\le\alpha n$,
+\begin{equation}\label{eq:bound}
+ |Z_j|\le B q^j p^k (A/n)^{g(k)},\qquad
+ g(k)=\min(H,\lceil k/3\rceil).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k\ge1$ use \eqref{eq:Y} or \eqref{eq:X} to reduce $j+1$
+to $j$. For $X$ choose one required vertex $x$. In \eqref{eq:Y}
+call the step a hit if $u$ or $v$ is in $S$, and in \eqref{eq:X}
+if $y\in S$. The total absolute coefficients, after expanding the
+operators, satisfy
+\[
+\begin{array}{c|c|c}
+ &\text{new number of requirements}&\text{absolute sum}\\ \hline
+ \text{no hit}& k+1,\ k+2 &\le4\\
+ \text{hit}& \max(0,k-3),\ldots,k+2&\le40k/n .
+\end{array}
+\]
+Indeed, without a hit a new vertex gives just one term, requiring
+that vertex. In \eqref{eq:Y} a hit restricts the pair to at most
+$2k$ lines, each of mass at most $2/n$, and each operator has
+absolute coefficient sum at most three. The factor $1/2$ cancels the cost of the two functions
+$X_j$ and $Y_j^c$. In \eqref{eq:X} only $y$ can hit a remaining
+requirement, and the added colour is always new. Terms with
+$y=x$ or $u=v$ have zero weight.
+
+Choose $p$ small, then $A$ large, then $\alpha$ small so that
+\[
+ 4p\le q/2,\qquad 40(3H+2)p^{-3}/A\le q/2,\qquad
+ 40\alpha p^{-3}\le q/2 .
+\]
+Divide by the weight $p^k(A/n)^{g(k)}$. A step without a hit costs
+at most $4p$. A hit costs at most $40kp^{-3}/A$ if $k\le3H+2$,
+since the exponent drops by at most one. For $k\ge3H+3$ it cannot
+drop and the cost is at most $40\alpha p^{-3}$.
+This gives the factor $q$. The upper bound $k+2$ preserves the
+range of the induction.
+
+When $k=0$ use \eqref{eq:base}. Here $2(j+1)+1=2j+3$,
+so the estimate is available for the three requirements on the
+right. Since $\frac12\sum_{a,b,c}|t^c_{ab}|\le n$, the cost
+is at most $Ap^3/(j+1)$. Choose an integer $J\ge\max(1,Ap^3/q)$
+and in the induction use $J^{\min(j,J)}$ in place of $B$ at level $j$.
+The extra factor $J$ suffices for $j<J$ and the denominator suffices
+thereafter. The initial values satisfy the estimate. This proves
+\eqref{eq:bound} with $B=J^J$.
+\end{proof}
+

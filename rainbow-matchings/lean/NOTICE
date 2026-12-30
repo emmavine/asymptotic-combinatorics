@@ -1,0 +1,54 @@
+Counting perfect rainbow matchings in one-factorizations
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Origin of the code
+==================
+
+RainbowMatchings contains 92 proof modules for Theorems 1.1 and 6.1.
+Challenge.lean extracts their definitions and statements. Solution.lean
+imports the proofs. The build and checking tools adapt those of the
+author's work on polystochastic arrays.
+
+The 172 supporting modules in this distribution come from the following
+works by Emma Vine under the Apache License, Version 2.0.
+
+Counting partial transversals in Latin squares and matchings in
+Steiner triple systems
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 117 modules of NearTransversals. The copies of
+Deformation, Sectors and Statement include editorial changes to comments.
+
+Large matchings in Steiner systems of codimension one
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 31 modules of SteinerMatchings.
+SteinerMatchings.Slices.Polarization develops a rectangular version of
+the Gram square in NearTransversals.Polarization.
+
+The maximum permanent of a polystochastic array
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 24 modules of ArrayPermanents. All 172 supporting
+modules match the versions prepared for that work.
+
+Earlier attributions
+====================
+
+The following earlier projects by Emma Vine use the Apache License,
+Version 2.0, in the same repository.
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+Prescribing the marginals of a random Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+NearTransversals.Statement adapts IsLatin and the three line
+conditions of Tristochastic from latin-marginals, Marginals.Statement.
+The latter conditions are part of Polystochastic in NearTransversals.
+
+NearTransversals.Statement adapts IsSteiner from abelian-resolutions,
+Resolutions.Statement.
+
+Mathlib is a dependency installed separately. See the accompanying
+article for mathematical credits.

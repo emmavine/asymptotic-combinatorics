@@ -1,0 +1,96 @@
+\section{Introduction}
+
+A round-robin tournament on $n=2m$ teams has $n-1$ rounds, each a
+perfect matching. Fix the schedule. In how many ways can we select
+$m$ games, all in different rounds, so that each team plays
+in exactly one selected game? The question concerns the choices
+\emph{within} any given schedule. For the enumeration of schedules
+themselves see \cite{schedule}.
+
+Write $V$ for the vertex set of $K_n$, $C$ for a set of $M=n-1$
+colours and $\chi$ for a proper edge-colouring with palette $C$.
+The colour classes form a one-factorization. A matching is
+\emph{rainbow} if its edges have distinct colours. Let $R=R(\chi)$
+count unordered perfect rainbow matchings. Woolbright and Fu
+\cite[Theorem~1.1]{WF} proved that $R>0$ for $m\ge3$.
+They attribute the existence question to Rosa.
+
+Write $(a)_j=a(a-1)\cdots(a-j+1)$ and put
+\[
+ \bench=\frac{n!}{2^m m!}\frac{(M)_m}{M^m},
+ \qquad \Rnorm=R/\bench .
+\]
+Here $\bench$ is the expected count if the edge colours are chosen
+independently and uniformly. Let $Q=Q(\chi)$ be the sum,
+over unordered pairs of colours, of the number of four-cycles in
+the union of the two colour classes.
+
+\begin{theorem}\label{thm:main}
+Uniformly over the one-factorizations of $K_n$, as $n=2m\to\infty$,
+\begin{equation}\label{eq:main}
+ \Rnorm=e^{-1/4}\left(1+\frac{-1/3+Q/n^3}{n}+O(n^{-2})\right).
+\end{equation}
+\end{theorem}
+
+The coefficient varies even at a fixed order. Every pair of colours
+contributes at most $n/4$ cycles. When $V=\mathbb F_2^a$ and the
+colour is the sum of the endpoints, each pair attains this bound.
+Indeed the two translations generate orbits of size four.
+In the usual cyclic schedule, on $\mathbb Z_M\cup\{\infty\}$, give
+$i,j$ the colour $(i+j)/2$ and $\infty,i$ the colour $i$.
+No alternating four-cycle avoids $\infty$, since equality of the
+two pairs of opposite sums would give two equal vertices.
+A cycle $\infty,i,k,j$ requires $2i=k+j$ and $2j=i+k$, so
+$3(i-j)=0$ and $k$ is determined. Hence $Q=O(n)$ in this case.
+At orders $2^a$ the binary schedule thus has
+$1+1/(8n)+O(n^{-2})$ times as many choices as the cyclic one.
+
+\subsection{Related results}
+A general upper bound follows by fixing a palette of $m$ colours.
+Form a triple system on these colours and the $2m$ vertices, with
+one triple per edge of a chosen colour, including that colour.
+It is $m$-regular with codegrees at most one. Apply Tang and Zhao
+\cite[Theorem~4.1]{TZ} with $3m$ vertices, uniformity three,
+$m$ edges in a matching and parameter $\rho=4/m$. Summing over
+palettes gives
+\[
+ R\le \binom M m(m/e^2)^m\exp(O(\sqrt m)).
+\]
+By Stirling's formula $\bench\asymp\binom M m\sqrt m\,(m/e^2)^m$.
+Lee \cite{Lee} studies the partition function of regular hypergraphs
+at fixed positive activities. Here we need the coefficient at the
+largest possible size.
+
+Across a balanced cut the same question becomes one about
+permutations with no repeated colour. The counting estimates of
+Perarnau and Serra \cite[Theorem~3 of the preprint]{PS} require
+at most $m/k$ occurrences of each colour with $k\ge12$.
+On every such cut the average class has size $m^2/M>m/2$.
+A recent proof proposal \cite{Ar}, submitted by Gabriel Arellano,
+gives a candidate relative asymptotic for bipartite boards under
+a feasibility condition. Its general formula, if valid, would imply the leading
+equivalent here after averaging over balanced cuts. We give the
+reduction in Appendix~\ref{sec:comparison}. The relative error
+$o(1)$ in that proposal leaves the correction in \eqref{eq:main}
+undetermined. Our proof is independent of it.
+
+For a precedent for the dependence of a correction on small
+configurations, Eberhard, Manners and Mrazovi\'c
+\cite[Theorem~1.4 and Section~8]{EMM} obtained a correction involving
+involutions in their count of complete mappings of a group.
+
+\subsection{Outline}
+We interpolate between independent colours and the given colouring.
+The coefficient of degree $j$ is a signed sum on $j$ edges, times
+a factor recording sampling without replacement. A bound on a circle
+of radius greater than one lets us discard all degrees beyond an
+arbitrarily small fixed fraction of $n$. The key to that bound is
+the unused half of the colour coordinates.
+
+In the remaining range we require a few specified vertices and
+colours to be covered. Removing one edge gives closed recurrences.
+Their first approximation leads to the differential equation
+$B'(u)=-uB(u)/2$. At the next order, two different ways of pairing
+four vertices leave the term $Q$. In \cref{sec:orders} we use the
+same recurrences to get a formula to any fixed order.
+

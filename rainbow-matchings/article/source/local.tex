@@ -1,0 +1,205 @@
+\section{The four-cycle term}\label{sec:local}
+
+Set $\gamma=Q/n^3$. We have $0\le\gamma\le1/8$ by counting pairs
+of colours. Apply \cref{lem:bound} with $H=3$, and fix an integer
+$d\ge\max(16,4/\alpha)$. For $0\le j\le L=\lfloor n/d\rfloor$
+write $\orderr r$ for $O(q^j n^{-r})$, uniformly in the indicated
+vertices, colours and factorization. A bounded shift in $j$ only
+changes the constant. We will prove the following recurrence.
+
+\begin{proposition}\label[proposition]{prop:local}
+For $n$ sufficiently large and $0\le j\le L$,
+\begin{equation}\label{eq:local}
+ (j+1)b_{j+1}=
+ \left(-\frac12+\frac1n\right)b_{j-1}+
+ \frac2n b_{j-2}+\frac{-5/2+4\gamma}{n} b_{j-3}+\orderr2 .
+\end{equation}
+\end{proposition}
+
+We give the calculation, keeping the contribution of the repeated
+pair separate from that of the cycles. In arguments of $X,Y$ we
+write a string of distinct letters for the set of those vertices.
+Define
+\begin{align}
+ S_V&=\sum_{y,c}(t^c_{xy})^2=\frac{n-2}{n^2},\qquad
+ S_C=\frac12\sum_{u,v}(t^c_{uv})^2=\frac{n-2}{2nM},\label{eq:norms}\\
+ K_{ab,uv}&=\sum_c t^c_{ab}t^c_{uv}
+ =\frac{\bOne_{a\ne b,\,u\ne v}}{n^2}
+ \left(\bOne_{\chi(a,b)=\chi(u,v)}-\frac1M\right).
+ \label{eq:K}
+\end{align}
+These identities follow by summing \eqref{eq:t} on lines. In a line
+with one vertex and the colour fixed, the exceptional entry occurs
+at the other endpoint of the corresponding edge. For distinct
+$x,y$ the exceptional positions are distinct. Thus
+\begin{equation}\label{eq:overlap}
+ \sum_z |t^c_{xz}t^c_{yz}|\le
+ \frac{2}{n^2M}+\frac{n}{n^2M^2}=O(n^{-3}).
+\end{equation}
+In general the absolute sum of $t$ with one index fixed is $O(1)$,
+and with two indices fixed it is $O(1/n)$.
+
+\subsection{Up to three requirements}
+For bounded $s=|S|$, the following are lower bounds on the number
+of requirements on the right after expanding the operators.
+The entries in the second row refer to removing a vertex of $S$.
+\[
+\begin{array}{c|ccc}
+ &\text{no hit}&\text{one vertex hit}&\text{two vertices hit}\\ \hline
+ Y_j^c(S)&s+2&s&s-2\\
+ X_j(S),\ s>0&s+1&s-1&\text{---}
+\end{array}
+\]
+The cost is $O(1)$ in the first column and $O(1/n)$ in each of
+the other two. In particular \eqref{eq:bound} gives
+\begin{equation}\label{eq:improved}
+ X_j(abc)=\orderr2,\qquad
+ X_j(abcdef)=\orderr3,\qquad Y_j^c(abcde)=\orderr3 .
+\end{equation}
+For $X$ on three vertices the two available columns leave at
+least four and two requirements respectively. On six vertices
+they leave at least seven and five. Both bounds follow immediately
+after including the cost of a hit. For $Y$ on five vertices the
+last column can leave as few as three requirements. The only such
+term is $X_{j-1}$ on three vertices, just bounded.
+All applications with a bounded number of extra letters lie within
+the range of \cref{lem:bound} for large $n$.
+
+In \eqref{eq:Y} for $S=ab$ only two hits can leave zero
+requirements. Both orders give the same result. Hence
+\begin{equation}\label{eq:first}
+ Y_j^c(ab)=t^c_{ab}b_{j-1}+\orderr2.
+\end{equation}
+Also $Y_j^c(a)=\orderr2$. Here the terms with no hit contain
+$X_{j-1}$ on three vertices or $Y_{j-1}^c$ on three vertices.
+Use \eqref{eq:improved} for the first and \eqref{eq:bound} for the
+second. In \eqref{eq:X} for $X_j(ab)$, removing $a$, the only
+term left to consider after \eqref{eq:first} is
+\[
+ b_{j-2}\sum_{y\notin\{a,b\},\,c}t^c_{ay}t^c_{by}=\orderr2
+\]
+by \eqref{eq:overlap}, summing the bound $O(n^{-3})$ over $M$
+colours. In detail the no-hit terms here are
+\[
+ \sum_{y\notin\{a,b\},\,c}t^c_{ay}
+       (Y_{j-1}^c(by)-Y_{j-1}^c(aby)).
+\]
+The term on three vertices has four requirements and the hit terms
+have mass $O(1/n)$ with at least one requirement. Thus
+$X_j(ab)=\orderr2$ as well.
+Substitution at a single requirement gives
+\begin{equation}\label{eq:single}
+ Y_j^c(\varnothing)=-S_C b_{j-2}+\orderr2,\qquad
+ X_j(a)=-S_V b_{j-2}+\orderr2 .
+\end{equation}
+Indeed, for the first identity sum
+$t^c_{uv}(X_{j-1}(uv)-Y_{j-1}^c(uv))/2$.
+For the second, sum $t^c_{ay}(Y_{j-1}^c(y)-Y_{j-1}^c(ay))$.
+All these identities hold also at $j=0$ by the initial conditions.
+
+\subsection{Four vertices}
+For a four-element set $S$, write $\sum_{ab|uv}$ for the three
+partitions of $S$ into pairs. We claim
+\begin{align}
+ Y_j^c(S)&=-2 b_{j-2}\sum_{ab|uv}t^c_{ab}t^c_{uv}+\orderr3,
+       \label{eq:fourY}\\
+ X_j(S)&=- b_{j-2}\sum_{ab|uv}K_{ab,uv}+\orderr3 .
+       \label{eq:fourX}
+\end{align}
+In \eqref{eq:Y}, no hit leaves at least six requirements, with
+$X$ on six vertices covered by \eqref{eq:improved}. One hit
+leaves at least four, at a cost $O(1/n)$. On hitting $a,b$ the
+only term needed is $-Y_{j-1}^c(uv)$, as $X$ on two or three
+vertices is $\orderr2$. Either pair may be hit first, giving
+\eqref{eq:fourY} by \eqref{eq:first}.
+
+In \eqref{eq:X} remove $a$. Hitting $b$ again leaves
+$-Y_{j-1}^c(uv)$ as the only term to retain. Summing in $c$ gives
+the corresponding $K$ term. With no hit the difference involves
+$Y_{j-1}^c(S+y)$, bounded in \eqref{eq:improved}, and
+$Y_{j-1}^c((S-a)+y)$. Apply \eqref{eq:fourY} to the latter. For
+each choice of $b$ in $S-a$, with $u,v$ the two remaining vertices,
+\[
+ \sum_c |t^c_{uv}|\sum_{y\notin S}|t^c_{ay}t^c_{by}|=O(n^{-4})
+\]
+by \eqref{eq:overlap}. This proves \eqref{eq:fourX}.
+
+\subsection{A pair and a colour}
+For distinct $a,b$ put
+\[
+ \Delta^c_{ab}=\sum_{u,v}t^c_{uv}K_{au,bv},\qquad
+ A_* = 4S_V+3S_C-\frac1{2n}.
+\]
+We now refine \eqref{eq:first} to
+\begin{equation}\label{eq:pair}
+ Y_j^c(ab)= t^c_{ab}b_{j-1}-4(t^c_{ab})^2 b_{j-2}
+       +(A_* t^c_{ab}-\Delta^c_{ab})b_{j-3}+\orderr3 .
+\end{equation}
+For $j\ge1$ abbreviate $f=X_{j-1}-Y_{j-1}^c$.
+Split \eqref{eq:Y} according to the number of vertices hit.
+
+\emph{Two.} The contribution is
+\[
+ t^c_{ab}\big(f(\varnothing)-2f(a)-2f(b)+4f(ab)\big).
+\]
+Using \eqref{eq:first} and \eqref{eq:single} gives the first two
+terms of \eqref{eq:pair} and $(4S_V+S_C)t^c_{ab}b_{j-3}$ up to
+$\orderr3$.
+
+\emph{One.} The contribution from hitting just $a$ is
+\[
+ -\sum_{u\notin\{a,b\}}t^c_{au}\big(f(bu)-2f(abu)\big).
+\]
+Only the main term of $Y_{j-1}^c(bu)$ in \eqref{eq:first} needs
+attention, and it gives $\orderr3$ by \eqref{eq:overlap}. The same
+holds for $b$.
+
+\emph{None.} Insert \eqref{eq:fourY} and \eqref{eq:fourX} into
+$\frac12\sum_{u,v\notin\{a,b\}}t^c_{uv}f(abuv)$, omitting $u=v$.
+In the resulting products we may extend to all $u,v$ at cost
+$\orderr3$, since the added absolute mass is $O(1/n)$ and the
+products and $K$ are $O(n^{-2})$. The two crossed products of
+three $t$'s are negligible, since
+\[
+ \sum_{u,v}|t^c_{uv} t^c_{au}t^c_{bv}|
+ \le n^{-1}(2/n)^2 .
+\]
+The parallel product gives $2S_Ct^c_{ab}$ as coefficient of
+$b_{j-3}$. The two crossed $K$ terms give $-\Delta^c_{ab}$ by
+interchanging $u,v$. Finally the parallel term gives
+\[
+ -\frac12\sum_{u,v} t^c_{uv} K_{ab,uv}=-\frac1{2n}t^c_{ab}.
+\]
+Indeed each colour occurs on exactly $n$ ordered pairs and
+$\sum_{u,v}t^c_{uv}=0$. This proves \eqref{eq:pair}, including
+$j=0$ by inspection.
+
+\begin{proof}[Proof of \cref{prop:local}]
+Use \eqref{eq:pair} in \eqref{eq:base}. Since the total absolute
+mass there is at most $n$, the accumulated error is $\orderr2$.
+Directly from \eqref{eq:t} and \eqref{eq:norms},
+\[
+ \frac12\sum_{a,b,c}(t^c_{ab})^2=\frac12-\frac1n,\qquad
+ 2\sum_{a,b,c}(t^c_{ab})^3=
+ \frac{2(M-1)(M-2)}{n^2M}=\frac2n+O(n^{-2}),
+\]
+and $A_*=5/n+O(n^{-2})$. The remaining coefficient is
+\begin{equation}\label{eq:cycle}
+ \frac12\sum_{a\ne b,\,c}t^c_{ab}\Delta^c_{ab}
+ =\frac12\sum_{a,b,u,v}K_{ab,uv}K_{au,bv}
+ =\frac{4Q}{n^4}+O(n^{-2}).
+\end{equation}
+In the product in \eqref{eq:K} require $a\ne b$, $u\ne v$,
+$a\ne u$, $b\ne v$. The simultaneous equalities
+\[
+ \chi(a,b)=\chi(u,v),\qquad \chi(a,u)=\chi(b,v)
+\]
+have $8Q+nM$ solutions. For four distinct vertices we traverse
+the cycle $a,b,v,u$ in eight ways. If vertices coincide, properness
+forces $a=v$ and $b=u$, giving the other $nM$ solutions. With
+just one equality imposed there are at most $n^3$ choices and
+the extra coefficient is $-1/M$. With neither imposed it is
+$1/M^2$ on at most $n^4$ choices. This proves \eqref{eq:cycle}
+and gives \eqref{eq:local}.
+\end{proof}
+

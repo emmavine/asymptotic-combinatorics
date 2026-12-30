@@ -1,0 +1,90 @@
+version: "v0.4"
+
+project:
+  name: "Counting perfect rainbow matchings in one-factorizations"
+  description: >-
+    Count perfect matchings that use each colour at most once in any
+    one-factorization of the complete graph of even order. Prove a uniform
+    asymptotic formula and determine its first correction from the number
+    of alternating four-cycles. Extend the estimate to each fixed order
+    using coefficients of a formal logarithm and polynomial tests.
+  authors: ["Emma Vine"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Emma Vine"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05A16", "05C15", "05C30"]
+
+sources:
+  - title: "Counting perfect rainbow matchings in one-factorizations"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25792680"
+    type: "original-proof"
+    relationship: "other"
+    location: "rainbow-matchings/article/rainbow-matchings.pdf in this repository"
+    note: >-
+      The mathematical source
+      is the accompanying manuscript, Theorems 1.1 and 6.1.
+
+status:
+  scope: >-
+    The three exercises RainbowMatchings.leading, RainbowMatchings.corrected
+    and RainbowMatchings.all_orders in Challenge.lean and their proofs through
+    Solution.lean. The proof counts exclude the exercise placeholders.
+    For n = 2m tending to infinity, the normalized count of unordered perfect
+    rainbow matchings tends to exp(-1/4) uniformly over all one-factorizations.
+    Theorem 1.1 gives the first correction with absolute error at most C/n^2.
+    Theorem 6.1 gives an expansion to arbitrary fixed order. A single family
+    of real polynomials P_r of degree at most 2r has the prescribed values
+    at every nonnegative integer. For each fixed h >= 0 a common C > 0
+    and threshold work uniformly over all even n above the threshold and all
+    one-factorizations. The expansion error is at most C/n^(h+1) and the
+    logarithm coefficients satisfy |w_i| <= C/n^ceil((i-2)/4) for 2 <= i <= 4h+2.
+    The w_i may depend on the colouring and n. The formal statements exclude
+    growing h, the connected-graph interpretation, the detailed example
+    following Theorem 6.1, the comparison of the binary and cyclic schedules,
+    and the conditional argument in Appendix B. No effective threshold is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original arguments. Astra 6.3 also
+        developed the final proofs, wrote the Lean formalization and the manuscript, and checked
+        references. Separate sessions of the same model were used for mathematical review and
+        for the audit of the formal statements. Claude Opus 5.6 (Anthropic) was used for a
+        further literature search, a last check of the formal statements and small edits of the
+        text.
+  notes: >-
+    The author directed the project and selected the question and results.
+    Separate sessions were used for mathematical review and for the audit
+    of the formal statements.
+
+fidelity:
+  divergences: >-
+    Vertices and symbols use separate labellings by Fin n. A symmetric
+    table has a common extra diagonal symbol and a permutation in every
+    row. A matching is a set of triples with its two vertices in increasing
+    order and the actual edge colour. The cycle count divides the number
+    of rooted traversals in both directions by eight. Dividing the bound
+    C/n^2 by exp(-1/4) places the error inside the parentheses in Theorem
+    1.1. The packing series stops at m. The logarithm is formal. For i >= 2,
+    natural division (i+1)/4 equals the ceiling of (i-2)/4. A finite
+    roots-of-unity filter controls the tail. The proof bounds the error
+    in the truncated product recurrence after clearing denominators and
+    tests shifted powers to control Euler derivatives at one. The first
+    correction has a separate proof.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed the proofs. A separate session of Astra 6.3
+    independently audited all three formal statements and found them faithful
+    within this scope. The public workflow makes a clean build and compares the
+    statements and the axioms.

@@ -1,0 +1,156 @@
+\section{A formula to any fixed order}\label{sec:orders}
+
+Write $E=u\,\mathrm d/\mathrm du$ and define
+\begin{equation}\label{eq:formal}
+ w_s=[u^s]\log\left(\sum_{j=0}^m b_j u^j\right),\qquad
+ P_r(j)=[t^r]\prod_{i=0}^{j-1}
+ \frac{1-t}{(1-(2i+1)t)(1-(i+1)t)} .
+\end{equation}
+The logarithm is formal. In particular $w_s$ uses only packings
+of size at most $s$. Each $P_r$ is a polynomial of degree at most
+$2r$, as proved below. Thus the formula will require only finitely
+many differentiations, independent of $n$.
+
+\begin{theorem}\label{thm:all}
+For every fixed integer $h\ge0$, uniformly over one-factorizations,
+\begin{equation}\label{eq:all}
+ \Rnorm=\left.\sum_{r=0}^h n^{-r} P_r(E)
+      \exp\left(\sum_{s=2}^{4h+2} w_s u^s\right)\right|_{u=1}
+      +O_h(n^{-h-1}).
+\end{equation}
+For $2\le s\le4h+2$ one has $w_s=O_h(n^{-\lceil(s-2)/4\rceil})$.
+\end{theorem}
+
+Here the $w_s$ are evaluated on the given factorization and can
+depend on $n$. For example, at $h=1$ the first terms are
+\[
+ \begin{aligned}
+ w_2&=-\tfrac14+\tfrac1{2n},&
+ w_3&=\tfrac2{3n}+O(n^{-2}),\\
+ w_4&=(-5/8+\gamma)/n+O(n^{-2}),&
+ w_5,w_6&=O(n^{-2}).
+ \end{aligned}
+\]
+Indeed $w_2=b_2$. For the rest, divide the formal relation
+\eqref{eq:local} through degree five by $\sum_j b_j u^j$.
+The inverse series has bounded coefficients through that degree by
+\cref{lem:bound} and $b_0=1$, so the errors stay $O(n^{-2})$.
+Integrating the resulting logarithmic derivative gives the display.
+Together with $P_1(j)=(3j^2-j)/2$ this explains how
+\eqref{eq:all} recovers \eqref{eq:main}.
+
+One may also read $w_s$ as a sum over connected configurations.
+Let $I(e,f)$ indicate that two triples have a vertex or a colour in
+common, so $I(e,e)=1$. With $\tau(e)$ the weight in \eqref{eq:t},
+\[
+ w_s=\frac1{s!}\sum_{e_1,\ldots,e_s}
+ \left(\prod_i\tau(e_i)\right)
+ \sum_{G\ \mathrm{connected\ on}\ [s]}(-1)^{|E(G)|}
+       \prod_{ij\in E(G)}I(e_i,e_j).
+\]
+Here triples may repeat, each with an unordered vertex pair, and
+$G$ is simple. Indeed expanding $\prod_{i<j}(1-I(e_i,e_j))$
+gives all graphs. For a fixed graph the unrestricted sum factors
+over components. Grouping by their vertex partition and using
+the exponential formula proves the identity.
+
+\begin{proof}[Proof of \cref{thm:all}]
+Use \cref{lem:bound} with $H=\max(3,h+2)$ and take
+$d\ge\max(16,4/\alpha)$ fixed accordingly. Again put
+$L=\lfloor n/d\rfloor$ and $B(u)=\sum_{j=0}^L b_j u^j$.
+
+\emph{First returns.}
+Collect all sums with a positive number of requirements into a
+vector $Z_j$. Order the vertices once and for all, and in
+\eqref{eq:X} remove the first required vertex. The recurrences
+\eqref{eq:Y}--\eqref{eq:base} have the form
+\[
+ Z_{j+1}=T Z_j+v b_j,\qquad (j+1)b_{j+1}=\lambda Z_j.
+\]
+The column $v$ gives precisely the steps returning to zero
+requirements. Its only possible nonzero entries are $t^c_{ab}$
+at $Y^c(ab)$. Since $Z_0=0$ we may use the first recurrence also
+at negative $j$, with zero extension. For $D=4h+1$ this gives
+\begin{equation}\label{eq:paths}
+ (j+1)b_{j+1}
+ =\sum_{s=2}^{D+1}a_s b_{j+1-s}+\lambda T^D Z_{j-D},
+ \qquad a_s=\lambda T^{s-2}v .
+\end{equation}
+Taking $j=s-1\le D$ eliminates the remainder. Since $b_1=0$,
+comparison with the formal logarithmic derivative in
+\eqref{eq:formal} gives $a_s=s w_s$.
+
+After the initial row $\lambda$, every path starts with three
+requirements. After $t\le D$ further steps, of which $r$ are hits
+in the sense of \cref{lem:bound}, the number remaining is at least
+$3+t-4r$ and at most $3+2D$. Even a step hitting two vertices
+counts as one hit. The total absolute weight of paths with these
+parameters is at most
+\[
+ n\binom tr4^{t-r}\left(\frac{40(3+2D)}n\right)^r .
+\]
+This follows by the row sum bounds in the proof of
+\cref{lem:bound}. A return at $t=s-1$ requires
+$r\ge\lceil(s+2)/4\rceil$, giving the asserted bound on $w_s$.
+
+In the last term of \eqref{eq:paths} the final number $k$ is positive
+and $k\ge4(h+1-r)$. Thus $r+g(k)\ge h+2$. Indeed for $r\le h$ use
+$\lceil4x/3\rceil\ge x+1$ at $x=h+1-r$, and for $r>h$ use $g(k)\ge1$.
+Applying \eqref{eq:bound} to each endpoint now gives, for $0\le j\le L$,
+\[
+ |\lambda T^D Z_{j-D}|=O_h(q^j n^{-h-1}).
+\]
+The initial range condition $2j+3\le\alpha n$ holds for large $n$
+and is preserved at every step.
+
+\emph{The exponential.}
+Set $G(u)=\sum_{s=2}^{D+1}w_s u^s$. The bounds on $w_s$ give
+uniform bounds on $G$ and its derivatives on $[0,1]$.
+By \eqref{eq:paths}, $B'-G'B$ and its first $2h$ derivatives
+are $O_h(n^{-h-1})$. For degrees below $L$ use
+$\sum_j(1+j)^{2h}q^j<\infty$, and for degrees $L$ through $L+D$
+use $O_h((1+L)^{2h}q^{L-D})$. Integrating $(e^{-G}B)'$ and then
+using the equation successively for the derivatives of $B-e^G$
+gives
+\[
+ \sup_{0\le u\le1}|(B-e^G)^{(i)}(u)|=O_h(n^{-h-1})
+ \qquad(0\le i\le2h).
+\]
+
+\emph{The remaining factors.}
+Denote the product in \eqref{eq:formal} by $D_j(t)$, so that
+$D_j(1/n)=D_j$. Its logarithm has coefficient
+\[
+ [t^\ell]\log D_j(t)=
+ \frac1\ell\left(\sum_{i<j}\big((2i+1)^\ell+(i+1)^\ell\big)-j\right)
+ \qquad(\ell\ge1).
+\]
+This is a polynomial of degree at most $\ell+1$. Exponentiation
+gives $\deg P_r\le2r$.
+
+For a uniform remainder, expand the two factors for each $i$ as
+\[
+ \sum_{\ell\ge0}(2i+1)^\ell t^\ell,\qquad
+ 1+\sum_{\ell\ge1}i(i+1)^{\ell-1}t^\ell.
+\]
+All coefficients are nonnegative. Increasing one exponent by one
+multiplies its coefficient by at most $2i+1$ or $i+1$, respectively,
+in the sense of an inequality also when the coefficient vanishes.
+Every term of degree $r+1$ is obtained at least once this way. Thus
+\[
+ P_{r+1}(j)\le S_j P_r(j),\qquad S_j=\sum_{i<j}(3i+2)=(3j^2+j)/2.
+\]
+Apply this inequality $h+1$ times to each term of the tail. For
+$j\le L$ the series converge at $1/n$, so
+\[
+ 0\le D_j-\sum_{r=0}^h n^{-r} P_r(j)
+        \le (S_j/n)^{h+1}D_j .
+\]
+This argument works even for $S_j\ge n$. Since $D_j\le2^j$
+and $|b_j|\le B_0 q^j$ with $B_0$ depending only on $h$, the
+summed error is $O_h(n^{-h-1})$. Finally $Eu^j=ju^j$, so we may
+apply $P_r(E)$ to $B$ and evaluate at one. Replacing $B$ by $e^G$
+costs $O_h(n^{-h-1})$ by the derivative bounds above.
+Together with \eqref{eq:tail} this proves \eqref{eq:all}.
+\end{proof}
+

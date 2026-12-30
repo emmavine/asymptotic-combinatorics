@@ -1,0 +1,139 @@
+\section{A bound for a Gaussian integral}\label{sec:contour}
+
+We give the deformation argument of \cite{Steiner,arrays} in the
+special case used here.
+Taking absolute values in the original integral would lose an
+exponential factor. The idea is to move only the conjugate variables.
+The price for moving them is controlled by a trace bound.
+
+\begin{lemma}\label[lemma]{lem:deform}
+Fix $0<\delta<1$ and $D\ge1$. Let $N=4m$, and let $U,J_*$ be
+homogeneous polynomials on $\C^N$ of degrees $4,N$ respectively.
+Suppose
+\[
+ |U(y)|\le((1-\delta)\norm y)^4,\qquad
+ |J_*(y)|\le\norm y^N .
+\]
+Let $\mathcal M$ be a complex linear map to square matrices satisfying
+\eqref{eq:slices} with $B_i=\mathcal M(e_i)$. Suppose also that
+\[
+ |U(y)-U(y')|\le D\norm{\mathcal M(y-y')}_{\op} R^3
+ \quad\text{for }\norm y,\norm{y'}\le R .
+\]
+Then, for $N$ sufficiently large in terms of $\delta,D$,
+\[
+ \left|\int_{\C^N} U(y)^m\ov{J_*(y)}
+       e^{-\norm y^2}\frac{\dd y}{\pi^N N!}\right|\le1.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{The choice of contour.}
+For parameters $a>0$, $0<\sigma<1$ to be specified, put
+\[
+ f(v)=\tfrac14\tr((\mathcal M(v)^*\mathcal M(v))^2),\qquad
+ v=\arg\min_h\left(\tfrac12\norm{y-h}^2+a f(h)\right),
+ \quad p=y-v,\quad w=p+\sigma^2y.
+\]
+For $A=\mathcal M(v)$ and $B=\mathcal M(h)$ the second real
+derivative of $f$ in direction $h$ is
+\[
+ \tfrac12\norm{A^*B+B^*A}_{\HS}^2+\norm{BA^*}_{\HS}^2
+ \le 2\norm{A^*B}_{\HS}^2+\norm{BA^*}_{\HS}^2 .
+\]
+Summing over the directions $e_i,\ii e_i$ and using
+\eqref{eq:slices} gives $\tr_\R\nabla^2 f(v)\le6\norm v^2$.
+Also $f$ is convex. The strictly convex coercive objective has a
+unique minimum. The equation $v+a\nabla f(v)=y$ makes $v$ smooth
+and, with $H=a\nabla^2 f(v)$,
+\[
+ 0\le Dp=I-(I+H)^{-1}\le I,\qquad Dp\le H .
+\]
+By Euler's identity $\Re\ip{v}{p}=4af(v)\ge0$. In particular
+\begin{equation}\label{eq:prox}
+ \norm v,\norm p\le\norm y,\qquad
+ a\norm{\mathcal M(v)}_{\op}^4\le4af(v)\le\norm y^2,\qquad
+ \Re\ip y w\ge\norm p^2+\sigma^2\norm y^2 .
+\end{equation}
+
+\emph{The integral identity.}
+Replace $\ov y$ by $\ov w$ in the conjugate polynomial and the
+exponent, with the factor $\det(\partial_{\ov y}\ov w)$.
+To justify this set $W=(1-t)\ov y+t\ov w$ and $A_0=\partial_{\ov y}W$,
+the matrix of Wirtinger derivatives
+$(\partial W_i/\partial\ov y_j)_{ij}$.
+Let $K_j$ be the determinant of $A_0$ with column $j$ replaced by
+$\partial_t W$. For the entire function
+\[
+ V(y,W)=U(y)^m\ov{J_*(\ov W)}\exp(-\textstyle\sum_i y_i W_i)
+\]
+we have
+\[
+ \partial_t(V(y,W)\det A_0)=
+       \sum_j\partial_{\ov y_j}(V(y,W)K_j).
+\]
+The derivatives on $V$ agree by $A_0 K=(\det A_0)\partial_t W$.
+Differentiating the replaced column gives the derivative of the
+determinant on the left. The other terms cancel in pairs by
+commutation of mixed partials. For $0\le t\le1$ the exponential
+has modulus at most $e^{-\sigma^2\norm y^2}$ by \eqref{eq:prox}.
+All other factors and their required derivatives grow polynomially
+for fixed $N$. Indeed $Dv=(I+H)^{-1}$ has norm at most one and
+the third derivatives of $f$ are linear, giving
+$\norm{D^2v}=O_{a,N}(\norm y)$. Integration by parts in real
+coordinates and integration in $t$ prove the identity.
+
+For $I_0$ multiplication by $\ii$, the complex linear part
+$C=(Dp+I_0^{-1}Dp I_0)/2$ is Hermitian positive semidefinite,
+with $\tr_\C C=\tr_\R(Dp)/2\le3a\norm y^2$.
+Thus $\partial_{\ov y}\ov w=\sigma^2 I+\ov C$. Factoring out
+$\sigma^2$ and using $1+t\le e^t$ on the eigenvalues gives
+\begin{equation}\label{eq:jacobian}
+ |\det(\partial_{\ov y}\ov w)|\le
+       \sigma^{2N}\exp(6a\norm y^2/\sigma^2).
+\end{equation}
+
+\emph{The bound.}
+Set $\rho=\delta/100$, choose $0<\eta<1$ with
+$27e\eta/\rho\le\delta/2$, and put
+\[
+ \sigma=\eta^4/(2D),\qquad a=\rho\sigma^6/6,\qquad
+ R_*=\sqrt N+\norm p+\sigma\norm y .
+\]
+Then $\norm w\le R_*$ and $\norm{w-p}\le\sigma R_*$.
+By \eqref{eq:prox}, if $a\sigma^{22}N\ge1$ then
+$\norm{\mathcal M(v)}_{\op}\le\sigma^5R_*$, since
+$a\norm{\mathcal M(v)}_{\op}^4\le R_*^2/\sigma^2$.
+Apply the variation bound from $y$ to $p$ with $R=R_*/\sigma$,
+and from $p$ to $w$ with $R=R_*$. In the second step use
+$\norm{\mathcal M(w-p)}_{\op}\le\norm{w-p}$. We get
+\[
+ |U(y)-U(w)|\le 2D\sigma R_*^4=(\eta R_*)^4 .
+\]
+By the binomial theorem and $4m=N$,
+\begin{align*}
+ |U(y)^m\ov{J_*(w)}|
+ &\le [((1-\delta)\norm w+\eta R_*)\norm w]^N\\
+ &\le [(1-\delta)\norm p^2+3\eta R_*^2]^N ,
+\end{align*}
+using $\norm w^2-\norm p^2\le2\sigma R_*^2$.
+
+By \eqref{eq:prox} and \eqref{eq:jacobian}, the Jacobian and
+Gaussian together are bounded in modulus by
+\[
+ \sigma^{2N}e^{-\norm p^2-\rho\sigma^2\norm y^2}
+                   e^{-(1-3\rho)\sigma^2\norm y^2}.
+\]
+For $u=\norm p/\sqrt N$, $b=\sigma\norm y/\sqrt N$ we have
+\[
+ u^2 e^{1-u^2-\rho b^2}\le1,\qquad
+ (1+u+b)^2e^{1-u^2-\rho b^2}\le9e/\rho
+\]
+by bounding the three squares separately. The first exponential
+and the polynomial factor therefore cost at most
+$(N/e)^N(1-\delta+27e\eta/\rho)^N\le N!(1-\delta/2)^N$.
+The remaining Gaussian with prefactor $(\sigma^2/\pi)^N$
+integrates to $(1-3\rho)^{-N}$. Since $3\rho<\delta/2$ this
+proves the lemma.
+\end{proof}
+

@@ -1,0 +1,166 @@
+\section{Interpolation and truncation}\label{sec:extraction}
+
+An unordered pair $ab$ and a colour $c$ form a triple. We allow
+all colour choices, with the signed weight
+\begin{equation}\label{eq:t}
+ t^c_{ab}=\frac1n\bOne_{a\ne b}
+     \left(\bOne_{\chi(a,b)=c}-\frac1M\right).
+\end{equation}
+Set the weight to zero on the diagonal. A packing consists of
+triples using distinct vertices and distinct colours. Let $b_j$ be
+the sum of the products of the weights over unordered packings of
+size $j$, with $b_0=1$. Put
+\begin{equation}\label{eq:D}
+ D_j=\prod_{i=0}^{j-1}\frac1{(1-(2i+1)/n)(1-i/M)},
+ \qquad S(z)=\sum_{j=0}^m D_j b_j z^j.
+\end{equation}
+
+\begin{proposition}\label[proposition]{prop:circle}
+We have $S(1)=\Rnorm$. For every fixed $r>1$, for all sufficiently
+large even $n$ and every $\chi$,
+\begin{equation}\label{eq:circle}
+ \sup_{|z|\le5/4}|S(z)|\le 2r^m.
+\end{equation}
+Consequently for any fixed integer $d\ge16$, putting $L=\lfloor n/d\rfloor$,
+\begin{equation}\label{eq:tail}
+ \sum_{j=L+1}^m |D_j b_j|\le 20(9/10)^{L+1}
+\end{equation}
+for all sufficiently large $n$ depending only on $d$.
+\end{proposition}
+
+For the identity alone, take a uniform perfect matching, and sum
+over distinct labels on its edges with weights $1/M+zn t^c_{ab}$.
+Divide by $(M)_m/M^m$. At $z=1$ the only surviving labelling is
+the actual colouring, if rainbow. In degree $j$, a prescribed
+packing contributes the probability
+$\prod_{i<j}(n-2i-1)^{-1}$ of seeing its edges, times
+$n^j(M-j)_{m-j}M^{j-m}/((M)_m/M^m)$ and the product of its weights.
+This gives exactly \eqref{eq:D}. We now represent the same
+polynomial in a form that also gives the bound.
+
+\subsection{Two alphabets}
+Add one colour $s$ and put $\chi(i,i)=s$. The completed table has
+bijective rows and columns. For $x,w$ in the two copies of $\C^n$
+indexed by $V$ and $C\cup\{s\}$, write
+\[
+ X_i=\sqrt n\,x_i,\quad W_c=\sqrt n\,w_c,\quad
+ \ell(v)=n^{-1/2}\sum_i v_i,\quad H(w)=M^{-1}\sum_{c\in C}W_c.
+\]
+Use the usual Euclidean norm. Define
+\begin{align*}
+ T(x,y,w)&=n^{-1/2}\sum_{a,b}x_a y_b w_{\chi(a,b)},\\
+ F&=T(x,x,w),\qquad A=\ell(x)^2 H(w),\qquad G_z=A+z(F-A).
+\end{align*}
+Let $J=\prod_i X_i\prod_c W_c$, including $s$. For a polynomial
+$U$ of degree $n$ in each block set
+\[
+ \readout(U)=
+ \frac1{\pi^{2n}(n!)^2}
+ \int_{\C^{2n}} U(x,w)\ov{J(x,w)}e^{-\norm x^2-\norm w^2}\dd x\dd w.
+\]
+Lebesgue measure is taken in real and imaginary coordinates.
+By integration of monomials this extracts the coefficient of
+$\prod_i x_i\prod_c w_c$ multiplied by $n^n/(n!)^2$.
+
+\begin{lemma}\label[lemma]{lem:reading}
+For every complex $z$,
+\[
+ S(z)=2(M/n)^m\,\readout\big(G_z^m\ell(w)^m\big).
+\]
+\end{lemma}
+
+\begin{proof}
+In one block, $k$ distinct normalized letters completed by
+$\ell^{n-k}$ give the factor $W(n,k)=n^k/(n)_k$. Indeed the
+remaining letters can be placed in $(n-k)!$ orders. Any repetition
+gives zero. In particular every diagonal term of $F-A$ disappears.
+
+Choose $j$ factors $F-A$. In the colour block we now have $j$
+specified real colours, $H^{m-j}$ and $\ell^m$. Exactly one
+occurrence of $W_s/n$ must be taken in
+$\ell^m=(W_s/n+(M/n)H)^m$. For distinct specified colours the
+factor is therefore
+\[
+ \frac mn\left(\frac Mn\right)^{m-1}
+ \left(\frac nM\right)^{n-j-1}W(n,j+1)
+ =\frac mn\left(\frac nM\right)^{m-j}W(n,j+1).
+\]
+With $2(M/n)^m$ this becomes $W(M,j)$. The vertex block gives
+$W(n,2j)$. For $a\ne b$ and $c\in C$ the coefficient of
+$X_aX_bW_c$ in $F-A$ is $2t^c_{ab}/n$, counting both orientations.
+Thus the coefficient of $z^j$ on the right is
+\[
+ \binom mj j!(2/n)^j W(n,2j) W(M,j)b_j=D_j b_j,
+\]
+by cancelling the even factors of $(n)_{2j}$. This includes $j=0,m$.
+\end{proof}
+
+\subsection{The gain from the unused colours}
+Write $y=(x,w)$ and set $P_z(y)=4G_z\ell(w)$. For $|z|\le5/4$,
+\begin{equation}\label{eq:sphere}
+ |P_z(y)|\le (1+12/\sqrt n)\norm y^4.
+\end{equation}
+To see this, in any one of the three positions of $T$, contraction
+against a vector gives a matrix of Hilbert--Schmidt norm equal to
+the norm of that vector. Indeed the coordinate slices are permutation
+matrices divided by $\sqrt n$, with disjoint supports. In particular
+$|T(x,x,w)|\le\norm x^2\norm w$.
+
+Let $e$ be the constant unit vector. Since $T(x,x,e)=\ell(x)^2$,
+replacing $H$ by $\ell$ changes $G_z$ into $T(x,x,w_z)$ with
+$w_z=\ell(w)e+z(w-\ell(w)e)$. As $|z|^2\le2$,
+\[
+ \norm{w_z}^2\le 2\norm w^2-|\ell(w)|^2,
+ \qquad \norm{w_z}|\ell(w)|\le \norm w^2.
+\]
+It is the extra $\ell(w)$ in $P_z$ that absorbs the dilation.
+Now $4\norm x^2\norm w^2\le\norm y^4$, and restoring $H$ costs
+at most $12\norm y^4/\sqrt n$, since $|1-z|\le3$ and
+$|H(w)-\ell(w)|\le4\norm w/\sqrt n$. This proves \eqref{eq:sphere}.
+
+We also need a bound on variation in certain directions. Form
+the block diagonal matrix
+\[
+ \mathcal M(y)=T(x,\cdot,\cdot)\oplus T(\cdot,\cdot,w).
+\]
+For the coordinate vectors $e_i$ in the sum of the two spaces,
+write $B_i=\mathcal M(e_i)$. The slice description gives
+\begin{equation}\label{eq:slices}
+ \norm{\mathcal M(y)}_{\HS}=\norm y,\qquad
+ \sum_i B_i^* B_i=\sum_i B_i B_i^*=I .
+\end{equation}
+For $\norm y,\norm{y'}\le R_*$ we claim
+\begin{equation}\label{eq:transport}
+ |P_z(y)-P_z(y')|\le 224\norm{\mathcal M(y-y')}_{\op} R_*^3.
+\end{equation}
+For $F$, change one argument at a time, using symmetry for the
+second occurrence of $x$. The linear factors are controlled too,
+since $\ell(x)=T(x,e,e)$, $\ell(w)=T(e,e,w)$ and, for any vertex
+coordinate vector $e_a$,
+\[
+ H(w)=(n/M)(\ell(w)-T(e_a,e_a,w)).
+\]
+Thus $H$ costs at most a factor four, both for its value and for
+its variation. Changing the four arguments of $4zF\ell(w)$ and
+of $4(1-z)A\ell(w)$ gives $4(2\cdot4+3\cdot16)=224$.
+
+\begin{proof}[Conclusion of \cref{prop:circle}]
+Take $r>1$ and fix $0<\delta<1-r^{-1/4}$. Set $N=2n=4m$,
+$U=P_z/r$ and $J_*=2^n J$. By \eqref{eq:sphere}, for $n$ sufficiently
+large, $|U(y)|\le ((1-\delta)\norm y)^4$.
+The arithmetic--geometric mean inequality gives
+$|J_*(y)|\le\norm y^N$. By \eqref{eq:slices} and
+\eqref{eq:transport}, \cref{lem:deform} in Appendix~\ref{sec:contour}
+bounds the Gaussian integral of $U^m\ov{J_*}$, with denominator
+$\pi^N N!$, by one in modulus. Passing to the two blocks gives
+\[
+ |\readout(G_z^m\ell(w)^m)|
+ \le r^m \frac{(2n)!}{4^m2^n(n!)^2}\le r^m.
+\]
+This and \cref{lem:reading} give \eqref{eq:circle}.
+For fixed $d$ choose $r>1$ with $r^d\le9/8$.
+Cauchy's estimate gives $|D_jb_j|\le2r^m(4/5)^j$.
+For $j>n/d$ we have $m<dj$, giving $2(9/10)^j$ as an upper bound.
+Summing proves \eqref{eq:tail}.
+\end{proof}
+

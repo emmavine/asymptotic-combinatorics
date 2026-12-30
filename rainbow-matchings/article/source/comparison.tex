@@ -1,0 +1,185 @@
+\section{Comparison with the bipartite problem}\label{sec:comparison}
+
+We explain the relation to the proposed asymptotic in
+\cite[formula (2)]{Ar}. The calculation here is conditional.
+We have not verified the proposed proof, and no part of the preceding
+argument relies on it.
+
+\begin{proposition}\label[proposition]{prop:conditional}
+If the relative formula of \cite{Ar} holds for every sequence of
+boards satisfying its hypotheses with one extra label per cell,
+then $\Rnorm=e^{-1/4}+o(1)$ uniformly in $\chi$.
+\end{proposition}
+
+\begin{proof}
+Take a uniform $m$-subset of $V$ and regard the edges across the
+cut as a board of side $m$, with their colours as extra labels.
+Let $N$ count rainbow permutations and $r_c$ count cells of colour $c$.
+Each perfect matching crosses $2^m$ such ordered cuts, so
+\[
+ \E N=2^m R/\binom{2m}m,\qquad
+ \Rnorm=\E N/L_m,\quad L_m=m!(M)_m/M^m .
+\]
+Call a board good if $\max_c r_c\le0.9m$. On good boards the
+constant matrix $1/m$ witnesses strict feasibility with slack $0.1$,
+and properness gives linearity. Uniformity on this class follows from
+the proposed formula for every sequence.
+
+We can generate the cut using independent uniform signs $\epsilon_x$
+conditioned on having sum zero, an event of probability
+$\asymp m^{-1/2}$. Before conditioning, each $r_c$ is binomial
+with parameters $m,1/2$. By the exponential bound
+$\Prob(r_c-m/2>t)\le\exp(-2t^2/m)$, the chance of a bad board
+after conditioning is $O(m^{3/2}e^{-0.32m})$.
+The bound follows by applying Markov's inequality to the exponential
+of the centred sum and using $\cosh x\le e^{x^2/2}$.
+Since $N\le m!$ and $\log(m!/L_m)=(1-\log 2)m+O(1)$,
+bad boards contribute $o(1)$ to the ratio.
+
+\emph{Typical cuts.}
+Write $b=1-m/M$, $\delta_c=r_c/m-m/M$ and let $B_0$ be the
+$2m$ by $M$ incidence matrix between vertices and colours across
+the cut, divided by $m$. Let $D$ be the matrix of the same size
+with every entry $1/(2m)$. In probability, uniformly over $\chi$,
+\begin{equation}\label{eq:typical}
+ \norm\delta_\infty=o(1),\qquad \norm\delta_2^2=\tfrac12+o(1),
+ \qquad \norm{B_0-D}_{\op}=o(1).
+\end{equation}
+The first estimate follows from the same binomial bound. For the
+second let $X_c=m-2r_c=\sum_{xy\ \mathrm{of\ colour}\ c}\epsilon_x\epsilon_y$.
+In $\sum_c X_c^2-Mm$ there are $O(m^3)$ monomials on four distinct
+vertices, each with multiplicity at most six. Their orthogonality
+before conditioning gives second moment $O(m^3)$, hence
+$O(m^{7/2})=o(m^4)$ after conditioning. Divide by $4m^2$ in
+the original sum. Recentering from $1/2$ to $m/M$ subtracts
+$M(m/M-1/2)^2=O(1/m)$ because $\sum_c r_c=m^2$.
+
+For a vertex $y$, let $L_y(x,c)$ indicate $x\ne y$ and
+$\chi(x,y)=c$. Each $L_y$ is a partial permutation matrix. Put
+$Z=\sum_y\epsilon_y L_y$. Then
+$B_0-D=-\operatorname{diag}(\epsilon)Z/(2m)$. Before conditioning,
+$\E\norm Z_{\op}^4\le\E\tr((ZZ^\top)^2)=O(m^3)$, since only
+$O(m^2)$ even index patterns contribute and each trace is at most
+$2m$ in modulus. After conditioning and dividing by $(2m)^4$ the
+fourth moment is $O(m^{-1/2})$. This proves \eqref{eq:typical}.
+
+\emph{The proposed formula and its size on good boards.}
+Use coordinates $z$ indexed by the two sets of axes and by the
+colours. For a cell $e=(i,j)$ of colour $c$ put
+$p_e=\exp(z_i+z_j+z_c)$, $s_c=\exp z_c$. On the orthogonal
+complement of $g=(\bOne_m,-\bOne_m,0)/\sqrt{2m}$ minimize
+\[
+ \Psi(z)=\sum_e p_e+\sum_c(s_c-1)-\sum_a z_a ,
+\]
+where $a$ runs over all coordinates. At the minimum $z^*$ the row
+and column sums of $p_e$ equal one, and $\sum_{e\in c}p_e+s_c=1$.
+Indeed $\Psi$ is constant along $g$. Let $H^*$ be the full Hessian
+there, $\Gamma=\det(H^*+gg^\top)$ and $S_2=\sum_e(p_e^*)^2$.
+As $\Psi(z^*)=-\sum_a z_a^*$, the prediction of \cite{Ar} is
+\begin{equation}\label{eq:prediction}
+ N=(1+o(1))F_m,\qquad
+ F_m=\frac{m!}{m^m}\exp(-m+\Psi(z^*))\sqrt{2/\Gamma}\,e^{-S_2/2}.
+\end{equation}
+
+We justify the minimum and the uniform bounds needed to average
+this expression. For $t_c=1-r_c/m\ge0.1$ the potential differs
+by a constant from
+\[
+ \sum_e I(1/m,p_e)+\sum_c I(t_c,s_c),
+ \qquad I(x,y)=x\log(x/y)-x+y\ge0.
+\]
+Sublevel sets bound all the logarithms for fixed $m$, hence all
+row plus column coordinates and then all coordinates on $g^\perp$.
+The Hessian is positive definite there, since a null vector has
+zero colour coordinates and all row plus column sums zero.
+This proves existence and uniqueness on $g^\perp$.
+
+Let $z^0$ have axis coordinates $-\tfrac12\log(mb)$ and colour
+coordinates $\log b$, so $p_e^0=1/m$. The displayed cost at $z^0$
+is $O(m)$, and hence so is the minimum. As $s_c^*\le1$ and
+$\sum_e p_e^*=m$, nonnegativity gives
+\[
+ \sum_c|\log s_c^*|=O(m),\qquad
+ -O(1)\le m^{-2}\sum_e\log(mp_e^*)\le0 .
+\]
+Write $a_i=z_i^*+\tfrac12\log m$ for each axis.
+These have equal means on the two sides. Averaging
+$\log(mp_e^*)=a_i+a_j+\log s_c^*$ over cells bounds these means
+in absolute value, using $r_c\le m$. In any row or column the
+colours are distinct, so the average of $\log s_c^*$ is bounded
+below, whereas the average of $\log(mp_e^*)$ is at most zero.
+Thus all $a_i$ are bounded above. The axis sums and $s_c^*\le1$
+then bound them below. Finally $1-s_c^*\le C_0 s_c^*$ for an
+absolute $C_0$ by summing $p_e^*$ over colour $c$. We obtain
+\begin{equation}\label{eq:scale}
+ p_e^*\asymp 1/m,\qquad s_c^*\asymp1 .
+\end{equation}
+
+Where these bounds hold, the Hessian on $g^\perp$ is bounded
+above and below by positive multiples of the identity. Its
+quadratic form on $(x,y,h)\perp g$ is comparable to
+\[
+ m^{-1}\sum_{ij}(x_i+y_j+h_{\chi(i,j)})^2+\norm h_2^2.
+\]
+Since $r_c\le m$, this controls
+$m^{-1}\sum_{ij}(x_i+y_j)^2\ge\norm x_2^2+\norm y_2^2$
+using $\sum_i x_i=\sum_j y_j$. The upper bound follows directly.
+
+Let $P=(p_{ij}^*)$, let $B$ be the vertex-colour incidence
+matrix with each incidence weighted by $p_e^*$, and let $g_A$
+denote the restriction of $g$ to the axes. The colour block
+of $H^*$ is the identity. Its Schur complement gives
+\[
+ \Gamma=\det(I+K),\qquad
+ K=\begin{pmatrix}0&P\\P^\top&0\end{pmatrix}
+       +g_Ag_A^\top-BB^\top.
+\]
+The lower bound for $H^*+gg^\top$ passes to $I+K$ by minimization
+over the colour coordinates. Since $\norm P_{\HS}^2=S_2=O(1)$ and
+$\norm B_{\HS}^2=2S_2$, we have $\norm K_{\HS}=O(1)$ and
+$\tr K=1-2S_2$. Expanding the logarithm on the spectrum gives
+$\log\Gamma=\tr K+O(\norm K_{\HS}^2)=O(1)$. Now
+\[
+ \Psi(z^*)\le\Psi(z^0)=m\log m-(M-m)\log b,\qquad
+ L_m=m!e^{-m}b^{-(M-m)}b^{-1/2}(1+O(m^{-1}))
+\]
+by direct substitution and Stirling's formula, respectively.
+Thus $F_m/L_m=O(1)$ on every good board.
+
+\emph{The typical prediction.}
+Along a sequence satisfying \eqref{eq:typical} let
+$z^1=z^0-(0,0,\delta)$. The axis part of $\nabla\Psi(z^1)$ is
+$B_0(e^{-\delta}-\bOne)$, and each colour entry is
+$(1+\delta_c)e^{-\delta_c}-1$. Since $D\delta=0$ and
+$\norm{\delta^2}_2\le\norm\delta_\infty\norm\delta_2=o(1)$,
+this gradient has norm $o(1)$. Bounds \eqref{eq:scale} hold along
+the segment from $z^1$ to $z^*$ by geometric interpolation.
+The Hessian bounds imply $\norm{z^*-z^1}=o(1)$ and
+$\Psi(z^*)=\Psi(z^1)+o(1)$. Also
+\[
+ \Psi(z^1)-\Psi(z^0)
+  =\sum_c\big((1+\delta_c)(e^{-\delta_c}-1)+\delta_c\big)
+  =-\tfrac12\norm\delta_2^2+o(1)=-\tfrac14+o(1).
+\]
+In particular $mp_e^*=1+o(1)$ uniformly, so $S_2=1+o(1)$.
+Replacing $P$ by the constant matrix of entries $1/m$ and $B$ by
+$B_0$ costs $o(1)$ in Hilbert--Schmidt norm. Hence
+$\norm{B-D}_{\op}=o(1)$ and
+\[
+ \norm{BB^\top-DD^\top}_{\HS}
+ \le(\norm B_{\HS}+\norm D_{\HS})\norm{B-D}_{\op}=o(1).
+\]
+For $w=\bOne_{2m}/\sqrt{2m}$ the constant off-diagonal blocks
+together with $g_Ag_A^\top$ give $ww^\top$, while
+$DD^\top=(M/(2m))ww^\top$. Thus $\norm K_{\HS}=o(1)$ and
+$\log\Gamma=1-2S_2+o(1)=-1+o(1)$. In \eqref{eq:prediction}
+the factor $\sqrt{2/\Gamma}\,e^{-S_2/2}$ tends to $\sqrt2$, as
+does $b^{-1/2}$ in $L_m$.
+
+Setting the prediction to zero on bad boards, we have proved
+$F_m/L_m\to e^{-1/4}$ in probability. The uniform bound gives
+the same limit in expectation. Applying the proposed relative
+estimate on good boards and the initial bound on the others
+proves the conditional assertion.
+\end{proof}
+

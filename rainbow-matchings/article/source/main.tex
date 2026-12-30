@@ -1,0 +1,49 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Counting perfect rainbow matchings in one-factorizations},
+  pdfauthor={Emma Vine},pdfsubject={Enumerative combinatorics},
+  pdfkeywords={One-factorization, rainbow matching, complete graph, alternating cycle}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\begin{document}
+\title[Counting perfect rainbow matchings]{Counting perfect rainbow matchings in one-factorizations}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 05C70, 05A16. Secondary 05C15, 05C30}
+\keywords{One-factorization, rainbow matching, complete graph, alternating cycle}
+\begin{abstract}
+Let the edges of $K_n$, where $n=2m$, be partitioned into $n-1$
+perfect matchings. How many perfect matchings take at most one edge
+from each part? Divide their number by the number of perfect matchings
+and by the probability that $m$ independent uniform draws from the
+$n-1$ parts are distinct. As $n$ tends to infinity, the ratio is
+\[
+ e^{-1/4}\left(1+\frac{-1/3+Q/n^3}{n}+O(n^{-2})\right),
+\]
+uniformly over all such partitions. Here $Q$ counts the four-cycles
+alternating between two parts. Thus the partition first affects the
+answer at relative order $1/n$. We also give a formula to any fixed
+order in terms of configurations of bounded size. These results have
+been formally verified in Lean.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{extraction}
+\input{recurrences}
+\input{local}
+\input{evaluation}
+\input{orders}
+\appendix
+\input{contour}
+\input{comparison}
+\input{lean-status}
+\input{disclosure}
+\input{references}
+\end{document}
+

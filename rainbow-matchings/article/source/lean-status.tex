@@ -1,0 +1,36 @@
+\section*{Formal verification}
+
+The accompanying development in Lean 4.36.0 with Mathlib 4.36.0
+proves \cref{thm:main,thm:all}. In the namespace \texttt{RainbowMatchings},
+\texttt{leading} gives the uniform limit $e^{-1/4}$, and
+\texttt{corrected} gives \eqref{eq:main} with absolute error at most
+$C/n^2$ in $\Rnorm$.
+
+The definition \texttt{Factorization} completes $\chi$ to
+a symmetric table on $n$ symbols. Every row is a permutation, with
+the same extra symbol on the diagonal. Conversely, in any such
+table each other symbol occurs exactly once off the diagonal in
+each row and therefore gives a perfect matching.
+The function \texttt{rainbowCount} counts sets of $m$ triples, each
+consisting of two vertices in increasing order and their assigned colour.
+The pairs are disjoint and the colours distinct.
+The function \texttt{cycles} counts ordered traversals
+on four distinct vertices with both pairs of opposite edges equal
+in colour, divided by eight. The function \texttt{reference} is $\bench$.
+
+The theorem \texttt{all\_orders} gives a single family of polynomials
+satisfying \eqref{eq:formal} and $\deg P_r\le2r$. For each $h\ge0$
+it gives both the bounds on $w_s$ and the error bound in \eqref{eq:all},
+with constants and threshold chosen before $n$ and the factorization.
+The proof uses a finite roots-of-unity filter for the tail.
+It estimates the Euler derivatives at one by testing the recurrences
+against shifted powers. For the product it clears the two denominators
+at each step and bounds the error of the truncated recurrence.
+
+The examples following \cref{thm:all}, the connected-graph
+interpretation of $w_s$, the comparison of the two schedules and
+the conditional result in \cref{prop:conditional} are outside these
+formal statements. The proof of \cref{thm:main} is independent of
+the example at $h=1$.
+\newpage
+
