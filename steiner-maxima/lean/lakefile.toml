@@ -1,0 +1,47 @@
+name = "steinerMaxima"
+version = "1.0.0"
+description = "Steiner systems with the most parallel classes"
+keywords = ["math", "combinatorics", "Steiner systems", "parallel classes"]
+license = "Apache-2.0"
+defaultTargets = ["SteinerMaxima"]
+# The compiled packages; the folder of the Lake default.
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "NearTransversals"
+globs = ["NearTransversals.+"]
+
+[[lean_lib]]
+name = "PerfectCovers"
+globs = ["PerfectCovers.+"]
+
+[[lean_lib]]
+name = "SteinerMatchings"
+globs = ["SteinerMatchings.+"]
+
+[[lean_lib]]
+name = "SteinerMaxima"
+globs = ["SteinerMaxima.+"]
+
+# The statements to read, and their proofs under the same names (checked by Comparator, see `comparator.json`).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

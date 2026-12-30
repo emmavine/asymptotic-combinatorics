@@ -1,0 +1,49 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Steiner systems with the most parallel classes},
+  pdfauthor={Emma Vine},pdfsubject={Design theory and extremal combinatorics},
+  pdfkeywords={Steiner triple system, Steiner quadruple system, parallel class, perfect matching}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title[Steiner systems with the most parallel classes]{Steiner systems with the most parallel classes}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 05B05, 05D05. Secondary 05A16, 05B25, 05C65}
+\keywords{Steiner triple system, Steiner quadruple system, parallel class, perfect matching}
+\begin{abstract}
+A parallel class partitions the points of a Steiner system into blocks.
+Which systems have the most parallel classes?
+For all sufficiently large $a$, the unique maximizers up to isomorphism
+among Steiner triple systems on $3^a$ and $4^a-1$ points are the
+ternary affine and binary projective line systems, respectively.
+For all sufficiently large $a$, the binary affine plane system is the
+unique maximizer up to isomorphism among Steiner quadruple systems
+on $2^a$ points. We determine each maximum up to
+a factor $1+o(1)$. Thus having the most parallel classes forces the
+algebraic structure: the proof recovers coordinates from the count.
+\leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{expansion}
+\input{models}
+\input{reconstruction}
+\input{comparison}
+\input{directions}
+\input{rows}
+\input{bounds}
+\input{evaluation}
+\appendix
+\input{localization}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}

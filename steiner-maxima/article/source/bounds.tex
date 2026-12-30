@@ -1,0 +1,138 @@
+\section{A summable bound for the orders}\label{sec:bounds}
+
+We need a bound even when $j$ grows with $n$. We use the sum of
+the absolute values of the coefficients as the norm of a polynomial
+in $z_0$. All estimates in this section apply to both kinds of axis.
+
+For $b<a$ prescribed positions, the sum of $|t_a|$ over all other
+positions is $O(n^{1-b})$ by the proper marginals and the bounds
+after \eqref{eq:centred}. The same holds for $b=a$ if $a<d$.
+A specified row of length $d$ has weight $O(n^{2-d})$, improved
+to $O(n^{1-d})$ on a repetition. Thus for \emph{every} row with
+a repetition the bound is $O(n^{1-a})$. In particular two prescribed
+positions always cost $O(1/n)$ in total mass.
+
+For a large constant $L$ put
+\[
+  \rho(x)=\frac1n\sum_y |B_2(x,y)|,\qquad
+  g_x=1+L\rho(x),\qquad 1\le g_x\le G,
+\]
+where $G$ is a common bound depending only on $L,d$.
+By \eqref{eq:second} and the pointwise bound on $B_2$,
+\begin{equation}\label{eq:rho}
+  \E_y\rho(y)=O(\sqrt\tau),\qquad
+  \frac1n\sum_y |B_2(x,y)|g_y\le g_x/L+O(L\sqrt\tau).
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:major}
+Fix $0<q_0<2^{-2d}$ and $0<\sigma<1/(8d)$. There are constants
+$L,C_0,C_1,C_2\ge1$, $0<p_0<1$ and $\eta>0$ such that the
+following holds for all large $n$. Write
+\[
+ s'=|S|,\quad T_*=|H|+s'+dj+n\tau,\quad
+ R=\frac{C_1+C_2T_*}{n},\qquad V=C_0+\sigma T_*.
+\]
+If $T_*\le\eta n$, then $R\le1$ and
+\begin{equation}\label{eq:major}
+ \norm{X_j(H,S)}
+ \le q_0^j e^{|H|/2}p_0^{s'}
+       \Big(\prod_{x\in S} g_x\Big) R^{b(s')}\err_j(V),
+ \quad b(s')=\min(2,\lceil s'/d\rceil),\quad
+ \err_j(V)=\sum_{i=0}^j V^i/i! .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use induction on $j$, the initial case following from
+$|Z_H|\le e^{|H|/2}$. In either recurrence $|H|+|S|$ increases
+by at most $d$, so we may use the parent values of $T_*,V,R$
+to bound the terms of order $j-1$. The exponential in $|H|$
+costs at most $e^{d/2}$ in the comparison. Group letters by value.
+On repeated letters and those already in $H$ or $S$ use the
+definition of $D_y$ and $N_y^2=0$. On each remaining letter use
+\eqref{eq:fresh}. The number of terms per word and the amplitude
+factors are bounded in terms of $d$. In the following comparisons
+$K_d$ and $K_G$ denote constants depending only on $d$ and on
+$(G,d)$ respectively, which may increase from line to line.
+
+\emph{A row through a required point.}
+In \eqref{eq:pin} compare with the right side of \eqref{eq:major},
+leaving out the cost $q_0^{-1}$ and using $\err_{j-1}\le\err_j$.
+The resulting ratio is bounded by
+\begin{equation}\label{eq:ratioPin}
+ K_G p_0^{-d}\left(\frac{2d+1}{C_1}+\eta+\frac1n\right)
+ +\frac{K_G}{p_0 C_2}+K_G p_0
+ +K_d\left(\frac1L+L\sqrt\eta\right).
+\end{equation}
+To verify this bound, first consider rows with a repetition or a
+hit on $S-x$. Their mass is $O((s'+1)/n)$, since $x$ is fixed.
+At most $d$ requirements disappear. Thus the loss is at most one
+power of $R$, and this loss is possible only for $s'\le2d$.
+Pay for it by $R^{-1}\le n/C_1$. For larger $s'$ use
+$s'\le\eta n$. Removed factors $g_y$ have inverses at most one.
+
+Otherwise a hit on $H$, or a factor $\Delta_y$ in the expansion,
+costs $O((|H|+\sum_y|\Delta_y|)/n)=O(T_*/n)$ in mass by the
+two-position bound. Only $x$ can disappear from the original
+requirements. This gives a ratio at most $K_G T_*/(np_0R)$.
+
+Finally, if every other letter becomes required, the new number
+of requirements is $s'+a-2$. For $a\ge3$ this gains a factor $p_0$.
+For $a=2$ the individual weights give exactly $g_y/g_x$.
+Use \eqref{eq:rho} divided by $g_x$. In particular, the constant in
+the last term of \eqref{eq:ratioPin} is independent of $G$.
+
+\emph{An unrestricted row.}
+For \eqref{eq:free}, factor out
+$q_0^{j-1}e^{|H|/2}\err_{j-1}(V)$. Repetitions cost $O_G(1)$,
+by counting $O(n^{a-1})$ words. In a row without repetitions
+call a position constrained if it is in $H$ or has supplied a
+factor $\Delta_y$. Each other position becomes required.
+With no constraint, at least two requirements are created and
+the bound is $O_G(np_0^2R)$. With a constraint and at least one
+requirement left, the bound is $O_G(T_* R)$, by the one-position
+bound. If no requirements remain there are at least two
+constraints. The two-position bound gives
+\[
+             O_d\left(\frac1n
+                  \Big(|H|+\sum_y|\Delta_y|\Big)^2\right)
+                    =O_d(T_*^2/n).
+\]
+Since $V\err_{j-1}(V)\le j\err_j(V)$, it suffices to have
+\begin{equation}\label{eq:ratioFree}
+ K_G\big(1+p_0^2 C_1+(p_0^2 C_2+R+T_*/n)T_*\big)
+             \le q_0(C_0+\sigma T_*).
+\end{equation}
+
+\emph{Choosing the constants.}
+Make \eqref{eq:ratioPin} at most $q_0$ and impose
+\eqref{eq:ratioFree} as follows. First choose $L$ so that
+$K_d/L<q_0/10$. This fixes $G$. Choose $D$ with $K_G/D<q_0/10$
+and set $C_2=D/p_0$. Choose $p_0$ sufficiently small that
+$K_Gp_0<q_0/10$ and $K_G Dp_0<q_0\sigma/4$. Next take $C_1$
+large for \eqref{eq:ratioPin}, then $C_0$ large for the constant
+term of \eqref{eq:ratioFree}. At this point
+$R\le C_1/n+C_2\eta$. Taking $\eta$ small and then $n$ large
+makes all remaining terms small enough, with $R\le1$.
+This closes the induction.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:tail}
+There are fixed $\alpha>0$ and $t_0>0$ such that if
+$\tau\le t_0$ and $|H|\le8$, then the $j$th summand of
+\eqref{eq:orders} is bounded in modulus by
+\[
+             C(2^d q_0 e^{d\sigma})^j \exp(-n\tau/(4d)).
+\]
+In particular every sector is $O(1)$.
+\end{corollary}
+
+\begin{proof}
+Take $\alpha\le\min(1/100,\eta/(2d),1/(2d))$ and
+$t_0\le\min(\eta/4,1/4)$. Only $2j\le l$ contribute.
+Thus $T_*\le\eta n$, $k-j\ge n/(2d)$ for large $n$, and
+$n^r/(m)_r\le2^r$ for $r\le l$. The nonzero coefficients have
+$r\le dj$. Apply \eqref{eq:major} with $S=\varnothing$ and use
+$(k)_j/n^j\le1$, $\lambda^{k-j}\le e^{-(k-j)\tau}$ and
+$\err_j(V)\le e^V$. The geometric ratio is strictly below one.
+\end{proof}

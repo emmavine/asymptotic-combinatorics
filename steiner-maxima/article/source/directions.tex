@@ -1,0 +1,134 @@
+\section{Separating the directions}\label{sec:directions}
+
+We give the coefficient argument for \cref{prop:expansion}.
+The choice of directions and the Gaussian localization follow
+\cite{steiner}. We spell them out to allow zero
+free points, both block sizes, and the prescribed family of
+directions used in \cref{lem:model}.
+
+\subsection{Euclidean coordinates and the coefficient}
+Use $\ip v z=\sum_x\ov{v_x} z_x$ and the associated Euclidean norm.
+Put $c=n^{-1/2}\bOne$ and define
+\[
+ T(z_1,\ldots,z_d)=n^{-d/2}\sum_{x\in X^d}w(x)\prod_{i=1}^d z_i(x_i),
+ \qquad F(z)=T(z,\ldots,z)=\Lambda(\sqrt n\,z).
+\]
+Every flattening of $T$ into two nonempty groups of positions
+has operator norm at most one. Indeed, the unscaled nonnegative
+matrix of size $a\times b$ has row sums $b$ and column sums $a$
+by the line sums. Cauchy--Schwarz in each row gives the bound
+since $ab=n^d$. In particular $|F(z)|\le\norm z^d$.
+
+The unit vectors $v=u/\sqrt n$ corresponding to
+\eqref{eq:stationary} will be called axes. Their defining equation is
+\begin{equation}\label{eq:axis}
+             F(v)=\lambda>0,\qquad
+             T(y,v,\ldots,v)=\lambda\ip v y\quad (y\in\C^X).
+\end{equation}
+The constant axis $c$ has $\lambda=1$.
+For homogeneous polynomials of degree $m$ define
+\begin{equation}\label{eq:pairing}
+ \pair{G}{P}=\frac1{m!}\sum_{\gamma}\gamma!\,G_\gamma\ov{P_\gamma}
+ =\frac1{\pi^n m!}\int_{\C^X}G(z)\ov{P(z)} e^{-\norm z^2}\dd z .
+\end{equation}
+Here the subscripts denote coefficients, $\gamma!=\prod_x\gamma_x!$,
+and $\dd z$ is Lebesgue measure. The equality follows by integrating
+one coordinate at a time. In particular the pairing is unitarily
+invariant. With $m=dk=n-|H|$ and $Q_H(z)=\prod_{x\notin H}\sqrt n\,z_x$,
+we obtain
+\begin{equation}\label{eq:read}
+                     \pair{F^k}{Q_H}=M_H(E)/T_H .
+\end{equation}
+Only distinct letters occur in the test. Each partition has
+$k!$ orders and $(d!)^k$ orders within its blocks. The factors
+of $\sqrt n$ cancel, giving $k!b_d^k/m!$ per partition.
+
+\subsection{A cover containing prescribed axes}
+\begin{lemma}\label[lemma]{lem:cover}
+Let $0<\xi<1$. Choose $0<b<1/4$ and $0<\eps<1/4$ such that
+\[
+ 4\sqrt{2\eps}\le b,\qquad (1+\xi)((1-\eps)^4-b^2)\ge1.
+\]
+Any family of axes containing $c$, with $\lambda\ge1-\eps$ and
+pairwise overlaps $|\ip v{v'}|\le1/2$, can be extended to a family
+$\cV$ of such axes of size at most $(1+\xi)n$. The pairwise
+overlaps in $\cV$ are at most $b$ and every axis other than $c$
+is orthogonal to $c$. If $\norm z=1$ and $|F(z)|\ge1-\eps$, some
+$v\in\cV$ satisfies $1-|\ip v z|\le4b$.
+\end{lemma}
+
+\begin{proof}
+For $x=(i,y)$, with $y$ a tuple of $d-1$ letters, put
+\[
+ P_v(x)=\frac{\sqrt{w(x)}}{n^{(d-1)/2}}\,v_i,\qquad
+ R_v(x)=\frac{\sqrt{w(x)}}{\sqrt n}\,\ov{\prod_{j=1}^{d-1}v_{y_j}} .
+\]
+The two proper marginals give
+\[
+ \ip{P_z}{P_v}=\ip z v,\quad
+ \ip{R_z}{R_v}=\ov{\ip z v}^{\,d-1},\quad
+ \ip{R_v}{P_z}=T(z,v,\ldots,v).
+\]
+For a unit vector with $|F(v)|\ge1-\eps$, rotate to make $F(v)$
+positive. Then $\norm{P_v-R_v}^2\le2\eps$. For two such vectors,
+comparing the two inner products gives, with $t=|\ip z v|$,
+\[
+                 t(1-t)\le t-t^{d-1}\le2\sqrt{2\eps}.
+\]
+Thus $t\le b$ or $1-t\le b$.
+
+Given $z$ as in the lemma, maximize $|F|$ over the compact cap
+$\norm v=1$, $|\ip z v|\ge1/2$. By the dichotomy a maximizer lies
+in its relative interior. Rotate it as above, and differentiate
+the real part of $F((v+ty)/\norm{v+ty})$ at $t=0$ for real $t$.
+Symmetry gives the real part of \eqref{eq:axis}. Replacing $y$
+by $\ii y$ gives the imaginary part.
+
+Take $J$ axes with pairwise overlaps at most $1/2$, hence at most
+$b$, and $\lambda\ge1-\eps$. Write $G=\sum_{v,v'}|\ip v{v'}|^2$.
+By \eqref{eq:axis}, $R_v-\lambda_vP_v$ is orthogonal to the range
+of $P$. The Gram matrix of the $R_v$ therefore dominates that of
+the $\lambda_vP_v$ in positive semidefinite order. Taking traces
+of squares preserves the inequality since the trace of the product
+of two positive semidefinite matrices is nonnegative. Hence
+\[
+ (1-\eps)^4G\le\sum_{v,v'}|\ip v{v'}|^{2(d-1)}\le J+b^2G,\qquad
+                   J^2\le nG.
+\]
+The last bound uses the Gram matrix of the $v$, of rank at most $n$.
+This proves $J\le(1+\xi)n$.
+
+Choose an extension of maximum cardinality. Each cap maximizer
+is selected or has overlap greater than $1/2$ with some selected
+axis, hence at least $1-b$. Applied twice, the triangle inequality
+for $\sqrt{2-2|\ip z v|}$, the distance after optimal rotation,
+gives the cover. Finally for $\mu=\ip c v$, \eqref{eq:axis} and
+the line sums give $\lambda\ov\mu=\mu^{d-1}$. This forces
+$\mu=0$ for $|\mu|\le1/2$.
+\end{proof}
+
+\subsection{Sectors}
+Fix $0<\alpha\le1/100$ and put $l=\lfloor\alpha n\rfloor$.
+For a unit vector $v$ write $z=y+x$, where
+$y=v\ip v z$ and $x\perp v$. Let $\Pi_v P$ keep the terms of
+degree at most $l$ in $t$ in $P(y+tx)$, evaluated at $t=1$.
+These degrees, called transverse degrees, are mutually orthogonal
+for \eqref{eq:pairing} by rotating $v^\perp$. Thus the projection
+can be applied to either argument.
+
+\begin{lemma}\label[lemma]{lem:sectors}
+Choose $b\le\alpha/256$ and the family in \cref{lem:cover}.
+For fixed parameters, uniformly in the system and $H$,
+\begin{equation}\label{eq:sectors}
+ \pair{F^k}{Q_H}=\sum_{v\in\cV}\pair{\Pi_v(F^k)}{Q_H}+o(1).
+\end{equation}
+\end{lemma}
+
+The proof is in \cref{sec:localization}. Projections belonging to
+different axes need not be orthogonal. We next show that the
+constant axis contributes $O(1)$ and that each other sector gives
+\[
+           \pair{\Pi_v(F^k)}{Q_H}
+            =e^{\beta-\dlt}\lambda^k Z_H(u)+o(1).
+\]
+The error must be uniform because there can be order $n$ terms.

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SteinerMaxima.affine_triples",
+    "SteinerMaxima.projective_triples",
+    "SteinerMaxima.affine_quadruples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

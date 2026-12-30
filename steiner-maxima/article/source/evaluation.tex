@@ -1,0 +1,158 @@
+\section{The coefficient at a fixed order}\label{sec:evaluation}
+
+For the rest of the computation take a mean-zero direction.
+First keep $j,|H|,|S|,n\tau$ bounded. All error estimates for
+polynomials refer to the coefficient norm of \cref{sec:bounds}.
+Equation~\eqref{eq:major} gives
+\[
+ X_j(H,S)=
+ \begin{cases}
+ O(1)& |S|=0,\\
+ O(n^{-1})& 1\le |S|\le d,\\
+ O(n^{-2})& |S|>d .
+ \end{cases}
+\]
+We need to know when the middle bound can contribute at leading order.
+
+\begin{lemma}\label[lemma]{lem:pinned}
+If $|S|=d$ and $\mathbf s$ is any ordering of $S$, then
+\begin{align}
+ X_j(H,S)&=d!\,z_0^d t_d(\mathbf s)X_{j-1}(H\cup S,\varnothing)
+       +O\left(n^{-2}+\frac1n\sum_{x\in S}\rho(x)\right).
+       \label{eq:full}
+\end{align}
+If $d=4$ and $|S|=3$, then
+\begin{equation}\label{eq:three}
+ X_j(H,S)=O\left(n^{-3/2}+\frac1n\sum_{x\in S}\rho(x)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both assertions are immediate for $j=0$. In \eqref{eq:pin}
+choose $x\in S$. To leave no requirement when $|S|=d$, the other
+positions must use all letters of $S-x$ with their $N_y$ terms.
+This gives the first term in \eqref{eq:full}, including the factor $d!$.
+Among terms leaving a requirement, a repetition, a hit on $H$ or
+$S-x$, or a factor $\Delta_y$ costs $O(1/n)$ in mass and another
+$O(1/n)$ from the remaining requirement. Without these events, a
+row of length at least three leaves more than $d$ requirements.
+A row of length two has mass $\rho(x)$. This proves \eqref{eq:full}.
+
+For $d=4$ and $|S|=3$, terms leaving no requirement prescribe
+three positions, costing $O(n^{-2})$ by the bounds on $t_3,t_4$.
+The same estimates as above handle terms leaving a requirement
+except for an unrestricted choice of two new required letters
+in a row of length three. This leaves four requirements.
+Apply \eqref{eq:full} to them. Now $t_4=O(n^{-2})$ even on a block.
+The two old letters cost their $\rho$ terms in \eqref{eq:three}.
+For each new letter $y$, its mass with $x$ fixed is $O(1/n)$,
+so its contribution is $O(n^{-2}\sum_y\rho(y))=O(n^{-3/2})$
+by \eqref{eq:rho}.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:fixed}
+Uniformly for bounded $j,|H|,n\tau$ we have
+\[
+              X_j(H,\varnothing)=Z_H(u)P_j(z_0)+o(1),
+\]
+where $P_{-1}=0$, $P_0=1$, and for $j\ge1$,
+\begin{equation}\label{eq:scalar}
+ jP_j=C_d z_0^2 P_{j-1}-6\ind_{d=3}z_0^6P_{j-2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We induct on $j$ for every fixed bound on $|H|$, allowing
+a larger bound at smaller orders. The case $j=0$ is exact.
+We examine \eqref{eq:free}.
+
+\emph{Equal pairs.}
+For a length-two row $(y,y)$ use \eqref{eq:double}.
+The term $-2u_yD_y$ costs $o(1)$ in total. Indeed the weight is
+$O(1/n)$, so $y\in H$ costs $O(1/n)$. Outside $H$, use
+\eqref{eq:fresh} with $\sum_y|\Delta_y|=O(1)$ and the bound
+$O(1/n)$ for a nonempty requirement. By \eqref{eq:second}
+the term $-u_y^2I$ gives
+\[
+       C_d z_0^2\lambda\left(\frac1n\sum_y|u_y|^4\right)
+                    X_{j-1}(H,\varnothing).
+\]
+The mean in parentheses is $1+O(\tau)$ by \eqref{eq:defect}.
+
+\emph{Longer rows with repetitions.}
+Rows of length $a\ge3$ with at most $a-2$ distinct letters have
+total mass $O(1/n)$. With $a-1$ distinct letters there is a letter
+occurring exactly once. If it lies in $H$ or gives $\Delta_y$, the
+pointwise bound $O(n^{1-a})$ on the weight gives $O(1/n)$
+after summation. Otherwise it leaves a requirement, and the total
+mass before this saving is $O(1)$.
+
+\emph{Distinct letters.}
+A constraint as in the proof of \cref{lem:major} costs $O(1/n)$
+overall, since $T_*=O(1)$ and $R=O(1/n)$. If every letter becomes
+required, rows of length two cost $O(n^{-1}\sum_x\rho(x))=o(1)$.
+For the longer rows use \cref{lem:pinned}. Its errors sum to $o(1)$,
+since the total mass is $O(n)$ and the mass at a fixed letter is
+$O(1)$. For $d=4$ the leading term of \eqref{eq:full} also gives
+only $O(1/n)$.
+
+\emph{The double triple.}
+For $d=3$ the surviving term of \eqref{eq:full} gives
+\begin{equation}\label{eq:triples}
+ -6z_0^6 n^{-4}\!
+ \sum_{(x,y,z)} B_3(x,y,z)^2 u_xu_yu_z\,
+             X_{j-2}(H\cup\{x,y,z\},\varnothing),
+\end{equation}
+on distinct triples outside $H$. The minus sign comes from three
+uses of $-u_y$ in \eqref{eq:fresh}. The coefficient is a square
+without conjugation, since both factors come from the row expansion.
+For $j=1$ the term is zero. Otherwise replace $B_3^2$ by $w^2$
+at cost $O(1/n)$, using $B_3=w+O(1)$ and $\sum w=n^3$.
+There are $n(n-1)$ ordered blocks of weight $(n-2)^2$ in $w^2$,
+and a fraction $O(1/n)$ meet $H$. Thus after normalization by $n^4$
+their mass tends to one.
+
+For $U=u_xu_yu_z$ on a uniform ordered block,
+$\E_q U=1+O(1/n)$ by \eqref{eq:ceiling}, and
+$\E_q|U|^2\le1+O(1/n)$ by \eqref{eq:defect}. Hence
+$\E_q|U-1|^2=O(1/n)$. By induction the last factor in
+\eqref{eq:triples} equals $Z_{H\cup\{x,y,z\}}P_{j-2}+o(1)$.
+We may replace $U$ by $\ov U$ in the average at cost $o(1)$,
+since these factors are bounded. Now
+$\ov U Z_{H\cup\{x,y,z\}}=Z_H$ exactly, even if a coordinate
+vanishes. This gives the second term in \eqref{eq:scalar}
+and completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:expansion}]
+From \eqref{eq:scalar}, by differentiation of the generating series,
+\[
+           \sum_{j\ge0}P_j(1)t^j=\exp(C_d t-3\ind_{d=3}t^2).
+\]
+Fix a bound on $n\tau$. For each fixed $j$, the ratio
+$n^r/(m)_r$ tends to one uniformly for $r\le dj$, the cutoff
+eventually includes these degrees and $(k)_j/n^j\to d^{-j}$.
+Also $\lambda^{k-j}-\lambda^k=o(1)$. By \cref{lem:fixed} the
+$j$th summand in \eqref{eq:orders} therefore differs from
+$\lambda^k Z_H P_j(1)d^{-j}$ by $o(1)$. The tails are uniformly
+small by \cref{cor:tail} and absolute convergence of the generating
+series. Evaluating at $t=1/d$ yields
+\[
+           \pair{\Pi_v(F^k)}{Q_H}
+            =\lambda^k Z_H\exp(\beta-\dlt)+o(1).
+\]
+This holds uniformly for $\tau\le t_0$. Indeed on $n\tau>K$
+the sector and the proposed main term are both $O(e^{-K/(4d)})$
+by \cref{cor:tail} and $\lambda^k\le e^{-k\tau}$. Choose $K$
+large before using the bounded range. There is no need for the
+phases $Z_H$ themselves to converge.
+
+Choose $\alpha$ as in \cref{cor:tail}, then $b$ sufficiently
+small and $\eps\le t_0$ as in \cref{lem:cover,lem:sectors}.
+Adjoin $c$ to the prescribed family of axes and extend it by
+\cref{lem:cover}. Use \eqref{eq:read} and \eqref{eq:sectors}.
+The constant axis contributes $O(1)$ by \cref{cor:tail}.
+All other axes have mean zero, so the sum of their errors is
+$o(n)$. Removing $c$ and returning to $u=\sqrt n\,v$ gives
+\eqref{eq:expansion} for sufficiently large $n$.
+\end{proof}

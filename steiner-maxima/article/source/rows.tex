@@ -1,0 +1,111 @@
+\section{Reading one sector}\label{sec:rows}
+
+Fix an axis $v$ as above. Write $u=\sqrt n\,v$, $Y_x=\sqrt n\,z_x$
+and $A=\ip v z=n^{-1}\sum_x\ov{u_x}Y_x$. We use either
+$\E u=0$ or $u=\bOne$. No lower bound on $|u_x|$ will be needed.
+
+\subsection{Centred coefficients}
+Expand $Y=Au+(Y-Au)$. The linear term in $Y-Au$ vanishes by
+\eqref{eq:stationary}, giving
+\begin{equation}\label{eq:centred}
+ F(z)=\lambda A^d+\sum_{a=2}^d A^{d-a} n^{-a}
+        \sum_{\mathbf x\in X^a} B_a(\mathbf x)\prod_{i=1}^a Y_{x_i}.
+\end{equation}
+To obtain $B_a$, average $w$ in $d-a$ positions against the
+corresponding factors of $u$ with uniform measure and multiply by
+$\binom da$. On each remaining position apply
+\[
+                  b(x)\longmapsto b(x)-\ov{u_x}\E_y u_y b(y).
+\]
+Thus $B_a$ is symmetric and its contraction against $u$ in any
+position vanishes. We have $B_a=O(1)$ for $a<d$ and $B_d=w+O(1)$.
+Indeed each nontrivial projection term averages at least one
+position of $w$ and all amplitude factors are bounded.
+
+For $B(x,y)=\E_p[\prod_{i=3}^d u_{x_i}\mid x_1=x,x_2=y]$ we have
+\[
+                 B_2(x,y)=C_d(B(x,y)-\lambda\ov{u_xu_y}).
+\]
+By Jensen, $\E_{x,y}|B(x,y)|^2\le1$, using the proper marginal
+on the remaining positions. Its component on
+$\ov u\otimes\ov u$ has coefficient $\lambda$. Hence
+\begin{equation}\label{eq:second}
+ \E_{x,y}|B_2(x,y)|^2=O(\tau),\qquad
+ B_2(x,x)=-C_d\lambda\ov{u_x}^2\quad\text{if }\E u=0.
+\end{equation}
+The second identity follows since $B(x,x)=(\E u)^{d-2}$.
+For the constant direction $B_2$ vanishes identically.
+
+\subsection{Ordered rows}
+A row of length $a$ is an ordered word of $a$ letters of $X$,
+where $2\le a\le d$. Give it weight
+\[
+       z_0^a t_a(\mathbf x),\qquad
+       t_a(\mathbf x)=n^{1-a}B_a(\mathbf x),
+\]
+where $z_0$ is a formal variable. For disjoint $H,S\subset X$
+let $X_j(H,S)$ be the sum over \emph{sets} of $j$ rows with all
+letters distinct across and within rows, avoiding $H$ and covering $S$.
+Each summand is the product of the row weights times $\ov{u_x}$
+for each letter $x$ outside $H$ left uncovered. In particular
+$X_0(H,\varnothing)=Z_H(u)$. Negative indices give zero.
+
+In the $Y$-variables the test $Q_H$ reads the coefficient of
+$\prod_{x\notin H}Y_x$, multiplied by $n^m/m!$.
+Let $R_a(Y)=n^{-a}\sum_{\mathbf x\in X^a}B_a(\mathbf x)
+\prod_iY_{x_i}$. The zero contractions give
+$R_a(Au+t(Y-Au))=t^aR_a(Y)$. Thus it is the full sum
+$R_a$ in \eqref{eq:centred} that has transverse degree $a$.
+We apply the degree cutoff to products of these sums before
+expanding them into individual words. This gives
+\begin{equation}\label{eq:orders}
+ \pair{\Pi_v(F^k)}{Q_H}
+ =\sum_{j=0}^k\frac{(k)_j}{n^j}\lambda^{k-j}
+       \sum_{r=0}^{l}\frac{n^r}{(m)_r}
+                 [z_0^r]X_j(H,\varnothing).
+\end{equation}
+Indeed, there are $(k)_j$ placements of the $j$ rows in the
+$k$ factors. The remaining $m-r$ letters come from $A^{m-r}$
+and supply $(m-r)!/n^{m-r}$ times their conjugated amplitudes.
+This accounts also for the factor $n^{-j}$ in \eqref{eq:orders}.
+
+\subsection{Two recurrences}
+For functions of disjoint pairs write $H+y=H\cup\{y\}$,
+$S-y=S\setminus\{y\}$ and put
+\[
+ N_y f(H,S)=
+ \begin{cases}
+ 0& y\in H,\\
+ f(H+y,S-y)&y\notin H,
+ \end{cases}
+ \qquad D_y=N_y-u_y I.
+\]
+The $N_y$ commute and $N_y^2=0$. For a word $\mathbf y$ put
+$D_{\mathbf y}=\prod_i D_{y_i}$. Either distinguish a row or,
+if $x\in S$, remove the unique row covering $x$. For $j\ge1$ this gives
+\begin{align}
+ jX_j(H,\varnothing)
+ &=\sum_{a=2}^d z_0^a\!\!\sum_{\mathbf y\in X^a} t_a(\mathbf y)
+     (D_{\mathbf y}X_{j-1})(H,\varnothing),\label{eq:free}\\
+ X_j(H,S)
+ &=\sum_{a=2}^d az_0^a\!\!\sum_{\mathbf y\in X^{a-1}} t_a(x,\mathbf y)
+     (D_{\mathbf y}X_{j-1})(H+x,S-x).\label{eq:pin}
+\end{align}
+Indeed, these identities first hold with $N$ in place of $D$.
+The factor $a$ counts the positions of $x$. The sums are over
+\emph{unrestricted} words, since the shifts themselves kill
+repetitions and forbidden letters. Replacing $N$ by $D$ is now
+valid since every extra summand contains a zero contraction.
+
+If $y\notin H\cup S$, splitting according as $y$ is covered or
+uncovered gives
+\begin{equation}\label{eq:fresh}
+ (D_y X_j)(H,S)=\Delta_y X_j(H+y,S)-u_y X_j(H,S+y).
+\end{equation}
+For a repeated letter we may always use $N_y^2=0$. In particular
+\begin{equation}\label{eq:double}
+                     D_y^2=-u_y^2I-2u_yD_y.
+\end{equation}
+In products of operators these rules can be used one distinct
+letter at a time, since changes to the status of one letter do
+not affect any other letter.

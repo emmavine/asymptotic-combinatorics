@@ -1,0 +1,190 @@
+\section{Recovering the geometry}\label{sec:reconstruction}
+
+The error scale in \eqref{eq:phase} will allow us to identify
+\emph{every} point, including points lying in many exceptional
+blocks. The first step is to find the group in which the labels lie.
+
+\begin{proposition}\label[proposition]{prop:rigid}
+Under the conclusion of \cref{lem:saturation}, for orders as in
+\cref{thm:main}, we may label the points by those of the corresponding
+model so that all but $o(n^{d-2})$ blocks of $E$ have sum zero.
+\end{proposition}
+
+Let $S$ be the set of functions in \cref{lem:saturation}.
+A word is a product of a bounded number of members of $S$ and their
+conjugates, including the empty product. By telescoping and
+Cauchy--Schwarz, \eqref{eq:phase} holds for each such word. All
+errors below are uniform for bounded length. It suffices to compare
+words of length at most twelve, using the product estimate up to length
+twenty-four.
+
+\subsection{Separation up to a constant phase}
+
+\begin{lemma}\label[lemma]{lem:two}
+Let $r=|\E_x f(x)\ov{g(x)}|$ for two words $f,g$.
+Uniformly for words of bounded length, we have
+\[
+ r=o(n^{-1/2})\quad\text{if }r\le1/2,\qquad
+ \min_{|z|=1}\sum_{x\in X}|f(x)-zg(x)|^2=o(1)
+ \quad\text{if }r>1/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $w=f\ov g$, $\mu=\E w$, $r=|\mu|$, $v=1-r^2$ and
+$Y=\prod_{i=2}^d w(x_i)$. Equation~\eqref{eq:phase} gives
+\[
+             \norm{Y-\ov{w(x_1)}}_{L^2(q)}=o(n^{-1/2}).
+\]
+Changing to independent draws of the last $d-1$ letters costs
+$O(1/n)$ for a bounded function, so $|\mu^{d-1}-\ov\mu|=o(n^{-1/2})$.
+If $r\le1/2$, the left side is at least $r-r^{d-1}\ge r/2$.
+
+Now suppose $r>1/2$. We need a more accurate comparison for the
+second moment. Under the independent law,
+\[
+ W=\E_{\rm ind}|Y-\ov\mu|^2
+   =1+r^2-2\Re\mu^d\ge 1+r^2-2r^3\ge(1+r^2)v .
+\]
+On conditioning on one specified equality of two letters, each
+letter is still uniform. Telescoping the product about $\mu^{d-1}$
+bounds the conditional second moment by
+$2(d-1)^2v+2|\mu^{d-1}-\ov\mu|^2=O(W)$, by the preceding inequality
+and Jensen's inequality. Subtracting collisions therefore gives
+\[
+ (1-O(1/n))(1+r^2)v\le \E_q|Y-\ov\mu|^2
+                   \le\big(\sqrt v+o(n^{-1/2})\big)^2 .
+\]
+The coefficient of $v$ on the left is at least $6/5$ for large $n$.
+Taking square roots gives $v=o(1/n)$. The minimum in the lemma
+is $2n(1-r)$.
+\end{proof}
+
+Define $f\sim g$ by $|\E f\ov g|>1/2$. For large $n$ this is
+an equivalence relation, by the triangle inequality for the square root
+of the minimum in \cref{lem:two}. It is preserved by conjugation and
+multiplication by a common word, and hence by termwise multiplication
+whenever the words being compared have the indicated lengths.
+Distinct members of $S$ are inequivalent.
+
+\subsection{The group of quotients}
+Consider $J$ pairwise inequivalent words as unit vectors with
+the normalized inner product. Their Gram matrix has trace $J$,
+rank at most $n$ and squared Hilbert--Schmidt norm at most
+$J+o(J^2/n)$ by \cref{lem:two}. Cauchy--Schwarz on the nonzero
+eigenvalues gives $J^2/n\le J+o(J^2/n)$, so $J\le(1+o(1))n$.
+For any word $w$ of length at most four, $wS$ and $S$ must meet
+modulo equivalence. Thus $w$ is equivalent to a quotient of two
+members of $S$.
+
+Take the equivalence classes of $S/S$, with the product induced
+by multiplication of functions. The preceding argument gives
+closure. Compatibility gives independence of representatives.
+The two ways of multiplying three quotients give representatives
+equivalent to the same word of length six, proving associativity.
+The constant one gives the identity, and conjugation gives inverses.
+Write the resulting abelian group $B$ additively. For $f_0\in S$
+the quotients $S/f_0$ give $|S|$ distinct classes, so
+$Q=|B|=(1+o(1))n$. Choose representatives $s_g$ for $g\in B$.
+For $g\ne0$ we have $|\E_x s_g(x)|=o(n^{-1/2})$. Also there are
+constants $|c_{gh}|=1$ such that, uniformly in $g,h$,
+\begin{equation}\label{eq:projective}
+        \sum_x|s_{g+h}(x)-c_{gh}s_g(x)s_h(x)|^2=o(1).
+\end{equation}
+
+\subsection{Labelling all the points at once}
+Let $A=\widehat B$ be the character group, written additively,
+and write $\chi_g(a)=a(g)$ for $a\in A$. By averaging, choose
+$x_0$ where the squared error in \eqref{eq:projective}, averaged
+over $g,h$, is $o(1/n)$. Dividing out the phases at this one point
+removes the constants $c_{gh}$. More precisely, for
+$r_x(g)=s_g(x)/s_g(x_0)$,
+\[
+ \E_{x,g,h}|r_x(g+h)-r_x(g)r_x(h)|^2=o(1/n),
+\]
+since the squared difference is at most twice the sum of the two
+squared errors at $x$ and $x_0$.
+
+For any $r\colon B\to\C$ of modulus one, put
+$\widehat r(a)=\E_g r(g)\ov{a(g)}$. Orthogonality gives
+\[
+ \Re\E_{g,h}r(g)r(h)\ov{r(g+h)}
+ =\sum_{a\in A}|\widehat r(a)|^2\Re\widehat r(a)
+ \le\max_{a\in A}\Re\widehat r(a).
+\]
+Here the weights sum to one. Thus the mean squared distance to
+a maximizing character is at most the mean squared failure of
+multiplicativity. Choosing this character for each $x$ gives a map
+$a\colon X\to A$. With $\gamma_g=s_g(x_0)$ we have
+\begin{equation}\label{eq:labels}
+           \E_{x,g}|s_g(x)-\gamma_g\chi_g(a(x))|^2=o(1/n).
+\end{equation}
+Using the uniform one-point marginals in \eqref{eq:phase}, we may
+replace the $d$ values of $s_g$ by these approximations in mean
+square over $g$ and an ordered block $e$. We obtain
+\[
+       \E_{e,g}\left|\gamma_g^d\chi_g\Big(\sum_{x\in e}a(x)\Big)-1\right|^2
+       =o(1/n).
+\]
+Fix a block whose mean error over $g$ is at most this average and
+write $C$ for its label sum. Subtract the corresponding expressions.
+Two distinct characters on $B$ have mean squared distance two, so
+\begin{equation}\label{eq:bad}
+                 \Prob_{e\sim q}\Big(\sum_{x\in e}a(x)\ne C\Big)=o(1/n).
+\end{equation}
+Call the blocks in this event bad. There are $\binom{n}{d-1}/d$
+blocks in all and only $o(n^{d-2})$ bad ones.
+
+\subsection{No two points receive the same label}
+Let $N_y=|a^{-1}(y)|$. We have
+\[
+ \sum_{g\ne0}|\E_x\chi_g(a(x))|^2
+ \le 2\sum_{g\ne0}|\E_x s_g(x)|^2+
+       2Q\E_{x,g}|s_g(x)-\gamma_g\chi_g(a(x))|^2=o(1).
+\]
+Orthogonality gives $Q\sum_y N_y^2=(1+o(1))n^2$. Since $Q\sim n$,
+$\sum_y N_y(N_y-1)=o(n)$. Only $o(n)$ points have a repeated label.
+
+Suppose two distinct points $v,w$ share a label. For a $(d-2)$-set
+$U$ avoiding both, complete $U\cup\{v\}$ and $U\cup\{w\}$ to blocks.
+For all but $o(n^{d-2})$ choices both are good, since a bad block
+accounts for boundedly many choices. Also the first completion point
+has a unique label for all but $o(n^{d-2})$ choices. Indeed, for
+a specified last point $y$, there are at most $\binom{n-2}{d-3}$
+choices, since $v,y$ and another $d-3$ points determine the block.
+Take a $U$ meeting both requirements. The two completion points
+have the same label and hence coincide at some $y$ distinct from
+$v,w$. Now $U\cup\{y\}$ has two completions, a contradiction.
+
+\subsection{Recovering the full point set}
+We use the following observation on triples. Suppose $Y\subset A$,
+$|Y|\sim|A|\sim n$, and a Steiner triple system on $Y$ has sum $D$
+on all but $o(n)$ blocks. If $u\in A\setminus Y$, then for all
+but $o(n)$ points $x\in Y$ we have $y=D-u-x\in Y$. When $y\ne x$,
+the pair $(x,y)$ must be in an exceptional block, since the predicted
+completion is missing. Each exceptional block accounts for just six
+ordered pairs. Thus $2x=D-u$ for almost every $x\in A$. A fibre
+of a homomorphism containing more than half the group is the whole
+group. Hence $2A=0$ and $u=D$. This applies to every missing
+element, so $Y=A\setminus\{D\}$.
+
+If $Y=A$, take $y=D-2x$. A distinct pair $(x,y)$ of this form
+would predict $x$ as completion and must again be exceptional.
+Thus $3x=D$ for almost every $x$, giving $3A=0$ and $D=0$.
+
+\begin{proof}[Conclusion of the proof of \cref{prop:rigid}]
+For triples apply the observation with $Y=a(X)$ and $D=C$.
+If there is a missing point, translate $D$ to zero. The sum on
+good blocks becomes $C-3D=0$ since $2A=0$. The binary dimension
+is even since $3\mid n$. With no missing point we get the ternary
+space. In both cases the group is a vector space over the indicated
+field by integer multiplication, and the order determines which
+case occurs.
+
+For quadruples choose a point $v$ in $o(n)$ bad blocks, possible
+by averaging \eqref{eq:bad}. Removing $v$ from the blocks through
+it gives a Steiner triple system on $Y=a(X)\setminus\{a(v)\}$
+with sum $D=C-a(v)$ except on $o(n)$ blocks. The missing point
+$a(v)$ forces $2A=0$, $a(v)=C-a(v)$ and $a(X)=A$. Hence $C=0$,
+as required.
+\end{proof}

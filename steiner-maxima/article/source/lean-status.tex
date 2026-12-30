@@ -1,0 +1,35 @@
+\newcommand{\leanabstract}{Both parts of the theorem, including the asymptotic counts, have been verified in Lean 4.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+
+The accompanying development in Lean 4.36.0 with Mathlib 4.36.0
+proves \cref{thm:main}. The file \texttt{Challenge.lean} gives the
+statements and \texttt{Solution.lean} imports the proofs.
+In the namespace \texttt{SteinerMaxima},
+part~(i) follows from \texttt{affine\_triples} and
+\texttt{projective\_triples}. The statement for part~(ii) is
+\texttt{affine\_quadruples}.
+Each gives existence of the model, the characterization of all
+maximizers and the relative estimate for each copy. For every
+$\varepsilon>0$ the threshold on $n$ precedes the choice of
+dimension and system.
+
+Points are labelled by $\mathrm{Fin}\,n$. A model admits an
+injective map to the specified vector space, with image the entire
+space or, for projective triples, its nonzero vectors. Its blocks are
+exactly the $d$-sets of sum zero. A class is counted as a set of
+$n/d$ pairwise disjoint blocks. At the orders in the theorem,
+once $n$ is large, $d$ divides $n$ and the falling factorial
+$(n)_{d(n/d)}$ in the reference count is $n!$.
+
+The proof evaluates linear tests of the row coefficients by shifting
+the degree directly. Its summable estimate keeps one required letter
+distinguished and uses $(V+j)^j/j!$ in place of the truncated
+exponential in \eqref{eq:major}. It passes to the limit in the
+differences of the sector terms. The comparison uses a lower
+bound after deleting one model block and an upper bound after
+deleting two disjoint blocks. The full two-sided estimate
+\eqref{eq:model} after one deletion is not part of the final
+statements. The finite example at order $27$,
+the Stirling reformulation and the historical comparisons are outside
+the three statements.}

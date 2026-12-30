@@ -1,0 +1,108 @@
+\section{A counting estimate with prescribed deletions}\label{sec:expansion}
+
+Throughout, $d=3$ or $4$ and $E$ is an $S(d-1,d,n)$ on $X$.
+For $H\subset X$ with $s=|H|\le8$ and $m=n-s=dk$, let
+$M_H(E)$ count partitions of $X\setminus H$ into blocks of $E$. Put
+\begin{equation}\label{eq:normal}
+ T_H=\frac{m!}{k!\,b_d^k},\quad
+ \beta=\frac{d-1}2,\quad \dlt=\frac{\ind_{d=3}}3,\quad
+ C_d=\binom d2.
+\end{equation}
+The factor $b_d$ always uses the original order $n$.
+When $d\mid n$ we have $M_\varnothing=M$ and $T_\varnothing=T_d(n)$.
+
+\subsection{Two distributions}
+Let $q$ be the uniform distribution on ordered blocks.
+Its proper marginals are uniform samples without replacement, since
+each ordered tuple of $d-1$ distinct points has just one completion.
+For $x\in X^d$ set
+\[
+ w(x)=\begin{cases}
+ 1 &\text{if some letters of $x$ coincide},\\
+ n+1-d &\text{if the letters are distinct and form a block},\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+On every line the sum of $w$ is $n$. Either the fixed entries
+already contain a repeated letter, or there are $d-1$ choices
+producing a repetition and one giving a block. Thus $p=w/n^d$
+is a probability distribution whose proper marginals consist of
+independent uniform draws. Its restriction to distinct tuples is
+$c_n q$, where
+\begin{equation}\label{eq:cn}
+ c_n=\frac{(n)_d}{n^d}=1-\frac{C_d}{n}+O(n^{-2}),
+ \qquad (n)_d=n(n-1)\cdots(n-d+1).
+\end{equation}
+On repeated tuples $p$ agrees with the independent law.
+
+For $u\in\C^X$ write $\Lambda(u)=\E_p\prod_i u_{x_i}$.
+A \emph{stationary direction} will mean a vector $u$ satisfying
+\begin{equation}\label{eq:stationary}
+ \E_x|u_x|^2=1,\quad \lambda=\Lambda(u)>0,\quad
+ \E_p\left[\prod_{i=2}^d u_{x_i}\,\middle|\,x_1=x\right]
+              =\lambda\ov{u_x}\quad(x\in X).
+\end{equation}
+Here and below $\E_x$ alone refers to one uniform point.
+By splitting the positions into two nonempty groups, Cauchy--Schwarz
+gives $\lambda\le1$. Conditioned on $x_1$, any proper subset of
+the remaining positions still consists of independent uniform draws.
+Splitting these positions into two groups gives $\lambda |u_x|\le1$.
+Write $\tau=1-\lambda$ and $\Delta_x=1-|u_x|^2$. If $\tau\le1/4$,
+\begin{equation}\label{eq:defect}
+ |u_x|^2\le1+4\tau,\qquad \sum_x|\Delta_x|\le8n\tau .
+\end{equation}
+The second inequality follows by summing the positive and negative
+parts separately.
+
+\subsection{The estimate}
+Write $Z_H(u)=\prod_{x\notin H}\ov{u_x}$.
+We call a family separated if
+$|\E_x u_x\ov{u'_x}|\le1/2$ for distinct members.
+
+\begin{proposition}\label[proposition]{prop:expansion}
+For each $0<\xi<1$ there is an $\eps\in(0,1/4)$ with the following property
+for all sufficiently large $n$. Every separated family of mean-zero
+stationary directions with $\lambda\ge1-\eps$ extends to such a
+family $\U$ of size at most $(1+\xi)n$ for which, simultaneously
+for the sets $H$ above,
+\begin{equation}\label{eq:expansion}
+ \left|\frac{M_H(E)}{T_H}
+       -e^{\beta-\dlt}\sum_{u\in\U}\lambda(u)^k Z_H(u)\right|
+ \le \xi n .
+\end{equation}
+\end{proposition}
+
+In asymptotic applications we send $\xi$ to zero in steps. For
+$\xi=1/j$, $j\ge2$, take increasing thresholds on $n$, large
+enough also that the directions we wish to prescribe qualify.
+These will have $\lambda\to1$ uniformly. We can then use
+$|\U|\le(1+o(1))n$ and error $o(n)$ in \eqref{eq:expansion}.
+
+\begin{lemma}\label[lemma]{lem:ceiling}
+Uniformly in $E$ and $H$ we have $M_H(E)=O(nT_H)$.
+For $d\mid n$ we have
+\[
+                  M(E)\le(1+o(1))e^{-\dlt}nT_\varnothing .
+\]
+\end{lemma}
+
+\begin{proof}
+The first bound follows from \cref{prop:expansion} and
+\[
+ |Z_H(u)|\le \exp\left(\tfrac12\sum_{x\notin H}(|u_x|^2-1)\right)
+           \le e^{s/2}.
+\]
+For a mean-zero direction in $\U$, the independent expectation of
+$\prod_i u_{x_i}$ restricted to any one equality $x_i=x_j$ vanishes
+by a remaining free letter. Two different equalities hold together
+with probability $n^{-2}$. The amplitudes are bounded, so
+\begin{equation}\label{eq:ceiling}
+ \lambda=c_n\E_q\prod_i u_{x_i}+O(n^{-2})\le c_n+O(n^{-2}).
+\end{equation}
+The inequality uses real parts. To see it, split the positions into
+two groups of size at most two and use Cauchy--Schwarz. On a
+distinct pair, the mean of $|u_xu_y|^2$ is at most one since
+$\E_x|u_x|^4\ge1$. In particular $\E_q\prod_i|u_{x_i}|\le1$.
+For $H=\varnothing$, $|Z_H|\le1$ and $c_n^{n/d}\to e^{-\beta}$.
+Substitution in \eqref{eq:expansion} proves the assertion.
+\end{proof}

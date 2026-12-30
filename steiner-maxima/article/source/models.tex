@@ -1,0 +1,110 @@
+\section{Equality in the counting bound}\label{sec:models}
+
+\begin{lemma}\label[lemma]{lem:model}
+For any of the three models $\G$ and for $H$ empty or a single
+block of $\G$,
+\begin{equation}\label{eq:model}
+             M_H(\G)=(1+o(1)) e^{-\dlt}nT_H
+\end{equation}
+uniformly in $H$.
+\end{lemma}
+
+\begin{proof}
+We will prescribe at least $n-1$ directions in \cref{prop:expansion}.
+They will all have
+\begin{equation}\label{eq:targets}
+       \lambda=c_n+O(n^{-2}),\qquad Z_H=1+O(n^{-1}).
+\end{equation}
+In all three spaces the sum of the points is zero for the dimensions
+under consideration.
+
+\emph{The two affine systems.}
+Take each nontrivial character $u$ of the additive group. The
+directions have mean zero, modulus one and pairwise zero overlap.
+Their products on any block and on all points are one. Translation
+by $t$ preserves $w$ and multiplies the conditional expectation in
+\eqref{eq:stationary} by $u_t^{d-1}=\ov{u_t}$. Thus the conditional
+expectation is a multiple of $\ov{u_x}$, and multiplication by
+$u_x$ and averaging identifies the multiplier as $\Lambda(u)$.
+Inversion of all points gives reality. The calculation of the
+repeated tuples in \eqref{eq:ceiling} gives
+$\Lambda(u)=c_n+O(n^{-2})>0$, as desired.
+
+\emph{The projective system.}
+For each nontrivial character $\sigma$ of the binary group of order
+$n+1$, set
+\[
+ b_*=\sqrt{\frac{n-1}{n+1}},\qquad
+ u_x=\frac{\sigma(x)+1/n}{\sqrt{1-1/n^2}}
+ =\begin{cases}
+ 1/b_* &\sigma(x)=1,\\
+ -b_* &\sigma(x)=-1.
+ \end{cases}
+\]
+On the nonzero points the two multiplicities are $(n-1)/2$
+and $(n+1)/2$. The vectors have mean zero and mean square one.
+Distinct vectors have overlap $-1/(n-1)$ by character orthogonality
+before deleting zero. The number of negative signs is even, so
+$Z_\varnothing=b_*$. The product on any block is $1+O(1/n)$.
+
+To check stationarity, condition on the first point $x$ of an
+ordered block. The two remaining signs have product $\sigma(x)$
+and each has mean $(-1-\sigma(x))/(n-1)$. Thus their contribution
+to the conditional expectation of the product of the two $u$-values
+depends only on $\sigma(x)$. The same holds for the contribution of
+repetitions, by permuting points of the same sign. The conditional
+expectation has mean zero by the two-point marginal of $p$.
+It is therefore proportional to $u_x$, with multiplier $\Lambda(u)$.
+On expanding the product of the three numerators on a block,
+the constant term is one and the three terms linear in $1/n$
+have total expectation $-3/n^2$, since each pair of signs has
+product the remaining sign. The other terms are $O(n^{-2})$.
+Equation~\eqref{eq:ceiling} gives the claimed value and positivity
+of $\Lambda(u)$.
+
+In both arguments \eqref{eq:targets} gives $\lambda^k=e^{-\beta}+o(1)$.
+Only $o(n)$ further directions can enter the sum, each contributing
+$O(1)$. This proves \eqref{eq:model}.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:saturation}
+Let $E$ run through a sequence of systems of the orders in
+\cref{thm:main}, with $n\to\infty$ and $M(E)\ge M(\G)$.
+There are $(1-o(1))n$ functions $f\colon X\to\C$ of modulus one
+such that distinct functions satisfy $|\E_x f(x)\ov{g(x)}|\le3/4$
+and uniformly
+\begin{equation}\label{eq:phase}
+                 \E_q\left|\prod_{i=1}^d f(x_i)-1\right|^2=o(1/n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:expansion} with $H=\varnothing$, multiply the sum
+by $e^\beta$. Its real part is at least $(1-o(1))n$ by
+\cref{lem:model}. It has at most $(1+o(1))n$ terms, each of
+modulus at most $1+o(1)$ by \eqref{eq:ceiling}. Thus $(1-o(1))n$
+terms have modulus $1+o(1)$ uniformly. Indeed, discard terms
+whose deficit from the common upper bound exceeds the square root
+of the mean deficit. On the retained directions both factors must
+approach their bounds, so
+\[
+ |Z_\varnothing|=1-o(1),\qquad
+ \lambda^k/c_n^k=1+o(1),\qquad \lambda=c_n+o(1/n).
+\]
+For the last implication take logarithms and use $k=n/d$.
+
+Since $\log t\le t-1$ and $\sum_x|u_x|^2=n$,
+\[
+ \sum_x(|u_x|-1)^2\le-2\log |Z_\varnothing|=o(1).
+\]
+Hence $|u_x|=1+o(1)$ uniformly even pointwise.
+The functions $f(x)=u_x/|u_x|$ retain the required separation.
+Moreover
+\[
+ \E_q\prod_i|u_{x_i}|\left|\prod_i f(x_i)-1\right|^2
+ =2\left(\E_q\prod_i|u_{x_i}|-\Re\E_q\prod_i u_{x_i}\right)
+ =o(1/n)
+\]
+by \eqref{eq:ceiling} and the bound on the absolute product there.
+Removing the weight proves \eqref{eq:phase}.
+\end{proof}

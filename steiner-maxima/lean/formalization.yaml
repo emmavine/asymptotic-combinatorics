@@ -1,0 +1,99 @@
+version: "v0.4"
+
+project:
+  name: "Steiner systems with the most parallel classes"
+  description: >-
+    Determine the systems with the largest number of partitions into
+    blocks. In the triple case the orders are 3^a and 4^a - 1. In the
+    quadruple case the order is 2^a. At all sufficiently large orders in
+    these families the corresponding geometry is the unique maximizer
+    up to isomorphism. The formal proofs also determine each maximum
+    with vanishing relative error.
+  authors: ["Emma Vine"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Emma Vine"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "05D05", "05A16", "05B25", "05C65"]
+
+sources:
+  - title: "Steiner systems with the most parallel classes"
+    authors: ["Emma Vine"]
+    id: "https://github.com/emmavine/asymptotic-combinatorics"
+    type: "original-proof"
+    relationship: "other"
+    location: "../article/steiner-maxima.pdf"
+    note: >-
+      The identifier refers to the repository. The mathematical source
+      is Theorem 1.1 in the accompanying manuscript.
+  - title: "Counting partial transversals in Latin squares and matchings in Steiner triple systems"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25770847"
+    type: "paper"
+    relationship: "background"
+    note: "The supporting modules from NearTransversals are included here."
+  - title: "The maximum number of transversals in a Latin square"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791231"
+    type: "paper"
+    relationship: "background"
+    note: "The supporting modules from PerfectCovers are included here."
+  - title: "Large matchings in Steiner systems of codimension one"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791386"
+    type: "paper"
+    relationship: "background"
+    note: "The supporting modules from SteinerMatchings are included here."
+
+status:
+  scope: >-
+    Theorem 1.1(i) is stated as SteinerMaxima.affine_triples and
+    SteinerMaxima.projective_triples. Part (ii) is stated as
+    SteinerMaxima.affine_quadruples. For every positive tolerance
+    there is a threshold on n before the choice of dimension or system.
+    For the indicated orders the model exists and the maximizers among all
+    systems with the same parameters are precisely its labelled copies.
+    Each copy has count within the given relative tolerance of the stated
+    scale. No numerical threshold, formula for every finite order, second
+    maximum or count of resolutions is claimed. The exercise placeholders
+    in Challenge.lean are excluded from the count of gaps in the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original arguments.
+        Astra 6.3 also developed the common proof for the three families, wrote the
+        manuscript and the Lean formalization, and checked references. Claude Opus 5.6
+        (Anthropic) was used for a further literature search, a last check of the formal
+        statements and small edits of the text.
+  notes: >-
+    The author directed the project and selected the question and results.
+    Separate sessions were used for mathematical review and for the audit
+    of the formal statements.
+
+fidelity:
+  divergences: >-
+    The coordinates use vectors of residues with p = 2 or 3. In the
+    projective case the zero vector is omitted and the vector space has
+    dimension 2a. A parallel class is an unordered set of n/d disjoint
+    blocks. Here d divides n above a fixed threshold. The proof uses
+    shifted degrees to evaluate row coefficients. Its stationary sum
+    accommodates at most eight prescribed deletions. The final comparison
+    uses a one-sided estimate for a deleted model block. The two-sided
+    estimate with one block deleted, the example at order 27 and the
+    Stirling reformulation lie outside the three statements.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed the proofs. A separate session of
+    Astra 6.3 audited all three formal statements and found them faithful within
+    this scope. The public workflow makes a clean build and compares the statements
+    and the axioms.

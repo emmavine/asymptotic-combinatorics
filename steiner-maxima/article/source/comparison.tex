@@ -1,0 +1,43 @@
+\section{Why any remaining change costs classes}\label{sec:comparison}
+
+\begin{proof}[Proof of \cref{thm:main} given \cref{prop:expansion}]
+The asymptotics follow from \cref{lem:model}.
+If the assertion about the maximizers fails at arbitrarily large
+orders, take a sequence of competitors $E$ not isomorphic to $\G$ with
+$M(E)\ge M(\G)$. Pass to one of the families. By
+\cref{lem:saturation,prop:rigid} we can relabel $E$ so that
+\[
+           0<t=|\G\setminus E|=|E\setminus\G|=o(n^{d-2}),
+\]
+where the two differences have the same size since both systems
+have $\binom{n}{d-1}/d$ blocks. Put $k=n/d$.
+
+A class of $\G$ is lost if it contains at least one of the $t$
+removed blocks. By \cref{lem:model} the sum of the numbers of
+classes containing each such block is
+\begin{equation}\label{eq:linear}
+       (1+o(1))t\,\frac{b_d k}{(n)_d} M(\G).
+\end{equation}
+Only disjoint pairs can occur in the same class. By
+\cref{lem:ceiling,lem:model} with $2d$ and zero deleted points,
+respectively, the sum of double incidences is at most
+\begin{equation}\label{eq:quadratic}
+ O\left(t^2\frac{b_d^2(k)_2}{(n)_{2d}}M(\G)\right)
+             =O\left(t^2n^{4-2d}M(\G)\right).
+\end{equation}
+Subtracting double incidences from single incidences gives a
+lower bound on the loss.
+
+Now every block of $E\setminus\G$ has nonzero sum, whereas the sum
+of all the points is zero. A new class must therefore contain at
+least \emph{two} added blocks. Summing over pairs and applying
+\cref{lem:ceiling} to $E$ gives the same bound \eqref{eq:quadratic}
+on the gain. But $b_d k/(n)_d$ equals $2/(n-1)$ for triples and
+$6/((n-1)(n-2))$ for quadruples. Thus \eqref{eq:quadratic} is
+$o(1)$ times \eqref{eq:linear}. This contradicts $M(E)\ge M(\G)$.
+\end{proof}
+
+It remains to prove \cref{prop:expansion}. The comparison needs uniform
+estimates after deleting one or two blocks. The proposition gives
+them with a single set of directions for all deletions of at most
+eight points.
