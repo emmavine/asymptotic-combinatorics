@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LatinPlexes.universal_upper",
+    "LatinPlexes.abelian_sharp",
+    "LatinPlexes.group_estimate",
+    "LatinPlexes.partial_estimate",
+    "LatinPlexes.one_short"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

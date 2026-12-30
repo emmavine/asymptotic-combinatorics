@@ -1,0 +1,114 @@
+\section{Omitting two prescribed letters}\label{sec:omit}
+
+\begin{lemma}\label[lemma]{lem:slice}
+If a polystochastic array $S$ of order $N$ has one slice all of
+whose entries are $1/N$, then $P_N(S)=o(N U_N)$ uniformly.
+\end{lemma}
+
+\begin{proof}
+Suppose $S(a,y,z)=1/N$ for all $y,z$. Apply \cref{lem:sectors}.
+For a nonconstant member $u=(f,g,h)$ of the family, the stationary
+equation \eqref{eq:stationary} gives
+\[
+     \lambda\ov{f(a)}
+                 =N^{-2}\Big(\sum_y g(y)\Big)\Big(\sum_z h(z)\Big)=0.
+\]
+Thus $f(a)=0$. We show that this saves a factor $N^{-1/2}$ in
+each such term of \eqref{eq:sectors}.
+
+The operator $D=z_{1,a}\partial_{z_{1,a}}$ is self-adjoint for
+the pairing and $DQ=Q$. It commutes with $\Pi_u$, since the
+coordinate vector at $a$ is perpendicular to $f$. Indeed we may
+include it in an orthonormal basis of the perpendicular space and
+both operators are diagonal on the resulting monomials. The
+uniform slice gives $\partial_{z_{1,a}}F=\ell_2\ell_3/\sqrt N$.
+Hence
+\[
+ [\Pi_uF^N,Q]=[\Pi_uDF^N,Q]
+             =[\Pi_u(Z_{1,a}F^{N-1}\ell_2\ell_3),Q].
+\]
+
+Compare the last expression with $[\Pi_uG_{N-1},Q]$.
+In the local expansion of~\cite[Section~6.1, (6.4)]{Partial}
+write $R_{i,x}$ for the perpendicular part of $Z_{i,x}$.
+The zero means give $\ell_i=N^{-1}\sum_x R_{i,x}$, and
+$R_{1,a}=Z_{1,a}$. Thus the three factors $\ell_i$ in
+$G_{N-1}$ give three free letters. Fixing the first to be $a$
+and multiplying by $N$ gives exactly our expression. The
+projection keeps or discards an entire list of types independently
+of these letters.
+
+For this restriction we need an absolute bound after pairing each
+word with $Q$. We spell out where it enters the proof
+of~\cite[Proposition~8.1]{Partial}. Expand $j$ of the $N-1$
+factors of $F$ into terms containing perpendicular variables.
+There are four choices for each, three pairs and one triple.
+Put $s=j+3$ and $\beta^2=s/N$. In~\cite[(6.8)]{Partial} the
+pairing of each word is bounded in modulus. The row weights
+are then taken in absolute value, and Proposition~7.4 there
+bounds the resulting nonnegative sum. Consequently the bound
+in~\cite[(8.2)--(8.3)]{Partial} for the sum at order $j$,
+\[
+        4^j\binom{N-1}{j}2^{44s}\beta^{2j+3}R^{-j/6},
+\]
+holds also for the restricted sum before multiplication by $N$.
+Here $R$ is chosen as in~\cite[(8.1)]{Partial}. It equals one
+for a fixed initial range of $s$ and is a sufficiently large
+absolute constant thereafter.
+Since $\binom{N-1}{j}\beta^{2j}\le e^s$ and
+$\beta^3=s^{3/2}N^{-3/2}$, summing gives $O(N^{-3/2})$.
+
+After multiplication by $N$ we have $O(N^{-1/2})$ per
+nonconstant tuple. There are at most $2N$ of them. The constant
+term is bounded by \cref{lem:sectors}, giving $P_N(S)/U_N
+=O(1+\sqrt N)=o(N)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:omit}]
+We may take $a,b$ in the first part. For $N\ge4$ redistribute the
+two slices by putting
+\[
+ B(x,y,z)=
+ \begin{cases}
+  1/N & x\in\{a,b\},\\
+  (1-2/N)T(x,y,z)+\big(T(a,y,z)+T(b,y,z)\big)/N
+                                      & x\notin\{a,b\}.
+ \end{cases}
+\]
+The line sums in the last two parts are one. In the first part,
+put $s=T(a,y,z)+T(b,y,z)$ and sum to get
+$2/N+(1-2/N)(1-s)+(N-2)s/N=1$.
+Write $J$ for the array with every entry $1/N$ and set
+\[
+ S=(1-1/N)B+J/N,\qquad \ell=(1-1/N)(1-2/N).
+\]
+Then $S$ is polystochastic, equals $1/N$ on the two slices and
+satisfies $S\ge\ell T+1/N^2$ elsewhere.
+
+We mark the entries retained from a partial diagonal. For this
+use of distinguished copies in a completion argument see Tang
+and Zhao~\cite[proof of Theorem~4.1, equation~(4.9)]{TZ}.
+In each full diagonal take $1/N$ on the two slices. On the other
+$N-2$ entries expand the product of the lower bounds, keeping
+only terms that take $\ell T$ at exactly $k$ entries. All terms
+are nonnegative. Every diagonal of size $k$ avoiding $a,b$ occurs
+as a marked set. Indeed its $h$ unused letters in the first part
+can be matched to the unused letters of the other two parts by
+any two bijections. These extra triples may lie outside the support
+of $T$. Different marked sets give different terms even if the full
+diagonal is the same. Counting just one completion per marked set gives
+\[
+ P_N(S)\ge \ell^k N^{-2}N^{-2(h-2)}P_k^{a,b}(T).
+\]
+For $N\ge4$, $\ell^k\ge e^{-6}$ by
+$\log(1-x)\ge-2x$ on $[0,1/2]$. It follows from
+\cref{lem:slice} that $P_k^{a,b}(T)=o(N^{2h-1}U_N)$.
+Since
+\[
+  \frac{V_{N,N-h}}{U_N}
+       =\frac{N^h(N)_h}{(h!)^3}
+       \sim\frac{N^{2h}}{(h!)^3},
+\]
+this is the asserted estimate. The same proof applies to either
+other part by a permutation of the coordinates.
+\end{proof}

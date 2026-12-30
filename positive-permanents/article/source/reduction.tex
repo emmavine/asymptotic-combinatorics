@@ -1,0 +1,174 @@
+\section{Reduction to a bounded group}\label{sec:reduction}
+
+A single proposition will imply both results in the introduction.
+In it, $R_2(v)=\E_0(nv)^2$ is defined even for subarrays whose
+line sums need not be constant.
+
+\begin{proposition}\label[proposition]{prop:bounded}
+Fix $\alpha,D>0$ and an integer $Q\ge0$ with $D<Q+1$. Suppose
+there exists a function $0\le v\le w$ such that
+\begin{equation}\label{eq:witness}
+           \beta=\E_0(nv)\ge\alpha,\qquad R_2(v)\le D\beta^2.
+\end{equation}
+Then $U(w)\le Q+o(1)$. Moreover, $U(w)$ is bounded below by
+a positive constant depending only on $d,\alpha,D,Q$ at all
+sufficiently large orders satisfying, for all positive integers $q,m$,
+\begin{equation}\label{eq:safe}
+ n=qm,\quad 1\le q\le Q
+ \quad\Longrightarrow\quad
+ d\text{ is even, or }q\text{ is odd, or }m\text{ is even}.
+\end{equation}
+\end{proposition}
+
+\begin{lemma}\label[lemma]{lem:few}
+Under \eqref{eq:witness} there is a fixed $s>0$ depending only on
+$d,\alpha,D,Q$ with $|\cA(sn)|\le Q$. Consequently,
+\begin{equation}\label{eq:finite}
+           U(w)=A(w)\sum_{u\in\cA(sn)}W(u)+o(1)
+\end{equation}
+uniformly over the arrays in \cref{prop:bounded}.
+\end{lemma}
+
+\begin{proof}
+For $u\in\cA(sn)$ put $f_u(e)=\prod_{z\in e}u_z$.
+Under the uniform measure on cells these functions have norm one.
+For distinct members the absolute inner product is at most $(Fs)^d$
+when $s\le 1/F$. Since $|f_u|\le(1-s)^{-d}$, we have
+\[
+ \Re\E_0[nv f_u]\ge 1-s-(1-\beta)(1-s)^{-d}
+ \ge \beta r(s),\qquad
+ r(s)=1-\frac{s+(1-s)^{-d}-1}{\alpha}.
+\]
+Take $s$ so small that $r(s)>0$ and
+$(Q+1)(r(s)^2-D(Fs)^d)>D$. If $k=|\cA(sn)|$, Cauchy--Schwarz
+applied to the sum of the $f_u$ gives
+\[
+                 (k\beta r(s))^2\le D\beta^2\big(k+k^2(Fs)^d\big),
+\]
+whence $k\le Q$. In \eqref{eq:sectors} the discarded terms cost
+$O_d(n e^{-sn}+1/n)$ by \eqref{eq:decay}. Apply \eqref{eq:center}
+to the at most $Q$ remaining terms.
+\end{proof}
+
+Since $0<A(w)\le1$ and $|W(u)|\le1$, this proves the upper bound.
+It also shows that $Q\ge1$ whenever the hypotheses hold for a
+sufficiently large order. We now explain how to rule out cancellation.
+
+\subsection{Two cutoffs of the same size}
+Let $G$ be a finite abelian group, written additively. Given labels
+$a_i\colon X_i\to G$, put
+\[
+ \Delta_e=\sum_i a_i(x_i),\qquad
+ B=\sum_i\sum_{x\in X_i}a_i(x),\qquad
+ p_z=\Prob_\mu(\Delta_e\ne0\mid z\in e).
+\]
+Here $B$ is the sum of the defects $\Delta_e$ in any full diagonal.
+For a set $E$ of letters define $Y$ as a sum of independent variables.
+For each $z\in E$ include a copy of $\Delta_e$ sampled conditionally
+on $z\in e$. For each cell disjoint from $E$ include $\Delta_e$ with
+probability $t_e=n\mu(e)$ and zero otherwise. The independence refers
+to this auxiliary sum alone. Since $d\ge3$, $t_e\le1/n$.
+
+\begin{lemma}\label[lemma]{lem:read}
+Fix $K\ge1$ and $Q\ge1$. There are constants $K'\ge K$ and $M\ge1$
+depending only on $d,K,Q$ with the following property. For all
+sufficiently large $n$, if $\cA(K)=\cA(K')$ and $|\cA(K)|\le Q$,
+there are labels in an abelian group $G$ of order $|\cA(K)|$ with
+\begin{equation}\label{eq:labels}
+ n\Prob_\mu(\Delta_e\ne0)\le M,\qquad
+ \left|\sum_{x\in X_i}\chi(a_i(x))\right|\le M
+          \quad(i\in[d],\ \chi\ne1).
+\end{equation}
+For $E=\{z:p_z>n^{-1/4}\}$ the resulting law satisfies
+\begin{equation}\label{eq:prob}
+             \sum_{u\in\cA(K)} W(u)=|G|\Prob(Y=B)+o(1).
+\end{equation}
+The error is uniform with $d,K,Q$ fixed.
+\end{lemma}
+
+\begin{proof}
+Use the distance
+\[
+  \rho(u,f)=\max_i\min_{|\gamma|=1}
+       \left(\sum_{x\in X_i}|u_i(x)-\gamma f_i(x)|^2\right)^{1/2}.
+\]
+It satisfies the triangle inequality and is unchanged by multiplying
+both tuples by the same phases at each letter. Distinct members
+of $\cA$ are separated by at least $\sqrt n$.
+For a tuple of phases $f$ put
+$D(f)=n\E_\mu|\prod_{z\in e}f_z-1|^2$. Then
+$n(1-|\Lambda(f)|)\le D(f)/2$ and
+$D(fg)\le2D(f)+2D(g)$.
+
+For $u\in\cA(K)$ let $\phi_u$ be its phases, using one at a zero.
+We have $\sum_z|u_z-\phi_{u,z}|=O_d(K)$ by the first family
+property. As $|u_z|\le2$, telescoping the products and using the
+uniform marginals gives $D(\phi_u)\le P$ for a constant $P=P(d,K)$.
+Also $\rho(u,\phi_u)=O_{d,K}(1)$. Choose $K'\ge\max(K,2P)$.
+The third property and the equality of the two sets assign
+$\phi_u\phi_v$ a member $u+v$ of $\cA(K)$ at bounded distance.
+Such a member is unique by separation for sufficiently large $n$.
+Both bracketings of a triple have bounded distance from the product
+of the three phase tuples, so the operation is associative.
+The constant tuple is the identity. Rounding $\ov{\phi_u}$ gives
+an inverse by the same distance argument. Thus $\cH=\cA(K)$ is
+an abelian group. This is the bounded-size case of the rounding
+argument in \cite[Section 4]{Arrays}.
+
+Take $G=\widehat{\cH}$ and write $\chi_u$ for evaluation at $u$ on
+$G$. In one part, suppress the part index and choose phases
+$\gamma_{u,v}$ such that
+\[
+    \sum_x|\phi_{u+v}(x)-\gamma_{u,v}\phi_u(x)\phi_v(x)|^2=O_{d,K}(1).
+\]
+Choose $x_0$ minimizing the sum of the squared errors over $u,v$.
+Then $f_x(u)=\phi_u(x)\ov{\phi_u(x_0)}$ satisfies
+$\sum_{x,u,v}|f_x(u+v)-f_x(u)f_x(v)|^2=O_{d,K,Q}(1)$.
+For a phase function $f$ on $\cH$, Parseval gives
+\[
+ \E_{u,v}|f(u+v)-f(u)f(v)|^2
+  =\sum_{\psi\in G}|\widehat f(\psi)|^2\E_u|\psi(u)-f(u)|^2
+\]
+with normalized Fourier coefficients. The weights on the right sum
+to one. Choosing a minimizing character $a_i(x)$ for each $x$ and
+repeating in all parts gives, for each $u$,
+\begin{equation}\label{eq:phase}
+    \rho\big(u,(\chi_u\circ a_i)_i\big)=O_{d,K,Q}(1).
+\end{equation}
+
+The bounded costs of $\phi_u$ and \eqref{eq:phase} give phases
+$\xi_u$ with $\E_\mu|\xi_u\chi_u(\Delta_e)-1|^2=O_{d,K,Q}(1/n)$.
+Indeed the mean square cost of replacing a factor of a product of
+phases is its mean square error in the corresponding part.
+Choose a cell minimizing the sum of these errors over $u$, and
+subtract its defect from all labels in the first part. This leaves
+\eqref{eq:phase} unchanged. By the triangle inequality and character
+orthogonality the new labels satisfy
+\[
+ 2|G|\Prob_\mu(\Delta_e\ne0)
+     =\E_\mu\sum_u|\chi_u(\Delta_e)-1|^2=O_{d,K,Q}(1/n).
+\]
+For $\chi\ne1$, the means $m_i=\E_x\chi(a_i(x))$ are $O(n^{-1/2})$
+by centring and \eqref{eq:phase}. Independence in the other parts
+gives
+\[
+       \left|m_i-\prod_{j\ne i}\ov{m_j}\right|
+                         \le2\Prob_\mu(\Delta_e\ne0).
+\]
+Since $d\ge3$, $m_i=O(1/n)$. This proves \eqref{eq:labels}.
+
+We now use the single-character assertion of
+\cite[Lemma 5.1]{Arrays}. For a stationary tuple with $\la\ge3/4$
+and $|u_z|\le2$, the bounded cost in \eqref{eq:labels} and the
+bounded distance in \eqref{eq:phase} give
+\[
+               W(u)=\ov{\chi_u(B)}\,\E\chi_u(Y)+o(1).
+\]
+This assertion of that lemma is independent of its hypothesis
+on the size of the permanent. Its exceptional set is precisely
+$E$ above, of size $O_{d,K,Q}(n^{1/4})$ since
+$\sum_z p_z=dn\Prob_\mu(\Delta_e\ne0)$. The conjugation accounts
+for the prescribed total. The $\chi_u$ run through all characters of
+$G$, so summing the at most $Q$ estimates gives \eqref{eq:prob}.
+\end{proof}
+

@@ -1,0 +1,99 @@
+version: "v0.4"
+
+project:
+  name: "Counting plexes in Latin squares"
+  description: >-
+    Count sets of cells in a Latin square of order n, with at most r
+    entries in each row, each column and each symbol. For fixed r, obtain
+    an upper bound at full size and an asymptotic formula at every fixed
+    positive deficit. For even r, determine the full count in every group
+    table up to a vanishing relative error. Abelian tables attain the bound
+    asymptotically in this case.
+  authors: ["Emma Vine"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Emma Vine"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05A16", "05D05", "15A15", "20D60"]
+
+sources:
+  - title: "Counting plexes in Latin squares"
+    authors: ["Emma Vine"]
+    id: "https://github.com/emmavine/asymptotic-combinatorics"
+    type: "original-proof"
+    relationship: "other"
+    location: "../article/latin-plexes.pdf"
+    note: >-
+      The identifier refers to the repository. The mathematical source
+      is Theorems 1.1 to 1.3 and Corollary 1.4 of the accompanying manuscript.
+  - title: "Counting partial transversals in Latin squares and matchings in Steiner triple systems"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25770847"
+    type: "paper"
+    relationship: "background"
+    note: "The supporting modules from NearTransversals are included here."
+  - title: "The maximum number of transversals in a Latin square"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791231"
+    type: "paper"
+    relationship: "background"
+    note: "The supporting modules from PerfectCovers are included here."
+  - title: "The maximum permanent of a polystochastic array"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791623"
+    type: "paper"
+    relationship: "background"
+    note: "The argument for full size uses localization in dimension three."
+
+status:
+  scope: >-
+    The two parts of Theorem 1.1 are LatinPlexes.universal_upper and
+    LatinPlexes.abelian_sharp. LatinPlexes.group_estimate is Theorem 1.2,
+    with the order of the abelianization as a factor, even if it is one.
+    LatinPlexes.partial_estimate is Theorem 1.3 for every fixed positive
+    deficit. LatinPlexes.one_short is Corollary 1.4. The thresholds
+    precede the choice of group, labelling or Latin square. No explicit
+    threshold, odd-index group asymptotic, completion of a given partial
+    plex or general existence theorem for full plexes is claimed.
+    The placeholders in Challenge.lean are excluded from the count
+    of gaps in the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original arguments.
+        Astra 6.3 also developed the proof using the two signs and the
+        uniform slices, wrote the manuscript and the Lean formalization,
+        and checked references. Claude Opus 5.6 (Anthropic) was used for a further
+        literature search, a last check of the formal statements and small edits.
+  notes: >-
+    The author directed the project and selected the question and results.
+    Separate sessions were used for mathematical review and for the audit
+    of the formal statements. The manuscript reviewer supplied the two
+    full-size arguments from the work on partial transversals.
+
+fidelity:
+  divergences: >-
+    The upper bounds on degrees force equality at size rn, as proved
+    in LatinPlexes.Upper.tight. The formal proof classifies stationary
+    tuples by translation and uniqueness after transfer to the flat array.
+    Coefficient recovery uses real analyticity in the perturbation parameter.
+    The formal proof uses a uniform error per direction before summation.
+    The sharper intermediate rates in the two applications at full size,
+    the order-16 comparison, earlier reductions, Remark 4.3 and numerical
+    order thresholds are outside the five statements.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed the proofs. A separate session of
+    Astra 6.3 audited all five formal statements and found them faithful within
+    this scope. The public workflow makes a clean build and compares the statements
+    and the axioms.

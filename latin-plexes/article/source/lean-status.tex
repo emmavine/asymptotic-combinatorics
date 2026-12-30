@@ -1,0 +1,30 @@
+\newcommand{\leanabstract}{The three theorems and the existence corollary have been verified in Lean 4.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+
+The accompanying development uses Lean 4.36.0 and Mathlib 4.36.0.
+The statements appear in \texttt{Challenge.lean} and the proofs
+are imported by \texttt{Solution.lean}. In the namespace
+\texttt{LatinPlexes}, \texttt{universal\_upper} and
+\texttt{abelian\_sharp} are the two parts of \cref{thm:maximum}.
+The next two theorems are \texttt{group\_estimate} and
+\texttt{partial\_estimate}, and \cref{cor:one} is
+\texttt{one\_short}. The counted objects are finite sets of cells.
+At size $rn$ the bounds on the degrees force equality in all three
+parts. Groups come with a bijection to the $n$ labels. Each error
+tolerance precedes the threshold, which precedes the choice of
+square or group.
+
+The formal proof uses weighted localization and a uniform $o(1)$
+error for each stationary term before summation. The exact comparison
+under $D_\chi$ and the derivative argument in \cref{lem:slice}
+give sharper intermediate bounds on paper. In \cref{lem:character}
+Lean transfers a high value to the flat array and obtains a nearby
+stationary tuple. Left translation and uniqueness up to phases
+show that the first component is proportional to a character.
+Separation then identifies the original direction. The extraction
+in \cref{prop:simple} uses real analyticity in $t$ on $(0,4/3)$
+after taking the coefficient limit. The five formal statements
+exclude the sharper intermediate bounds, the order-$16$ comparison,
+the historical reductions, \cref{rem:flat} and numerical order thresholds.
+}

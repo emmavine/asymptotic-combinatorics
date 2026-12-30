@@ -1,0 +1,61 @@
+name: Check Counting plexes in Latin squares
+
+on:
+  push:
+    branches: [main]
+    paths: ["latin-plexes/lean/**", ".github/workflows/latin-plexes.yml"]
+  pull_request:
+    paths: ["latin-plexes/lean/**"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      # Installs Lean in the version of `lean-toolchain` and downloads the compiled files of Mathlib.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "latin-plexes/lean"
+      - name: Build, statements and axioms
+        working-directory: latin-plexes/lean
+        run: bash check.sh
+
+  # The second check by the kernel, in four parts. Each part builds the project, then checks its modules one after the other.
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          lake-package-directory: "latin-plexes/lean"
+      - name: Build
+        working-directory: latin-plexes/lean
+        run: lake build LatinPlexes
+      - name: Second check by the kernel, part ${{ matrix.part }} of 4
+        working-directory: latin-plexes/lean
+        run: bash scripts/kernel_check.sh --part ${{ matrix.part }}/4

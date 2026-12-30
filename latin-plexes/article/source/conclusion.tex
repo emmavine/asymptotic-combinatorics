@@ -1,0 +1,35 @@
+\section{Returning to sets of cells}\label{sec:end}
+
+\begin{proof}[Proof of \cref{thm:group,thm:partial} and \cref{cor:one}]
+Apply \cref{prop:simple}. For the projection $S_D$ of
+$D\in\cS_k$ write $W(S_D)=\prod_x d_x(S_D)!$.
+By \cref{lem:lifts},
+\begin{equation}\label{eq:cost}
+         (r!)^{3n}K_{r,k}(L)=\sum_{D\in\cS_k}W(S_D).
+\end{equation}
+The deficits in each part sum to $h=N-k$. Hence
+$1\le W(S_D)\le(h!)^3$. For $h=0,1$ every weight is one. This
+proves \cref{thm:group} and the case $h=1$ of \cref{thm:partial}.
+Positivity of the latter estimate for all sufficiently large $n$
+gives \cref{cor:one}.
+
+For fixed $h\ge2$, a weight different from one requires two unused
+copies of the same letter. For each of the $3n\binom r2$ possible
+pairs, \cref{prop:omit} applied to $T_0$ bounds the number of such
+diagonals by $o(r^k V_{N,k}/N)$, since each supported diagonal
+has weight $r^{-k}$. Thus the number of exceptional diagonals
+is $o(r^k V_{N,k})$. The factor $(h!)^3$ is fixed, so replacing
+$W$ by one in \eqref{eq:cost} changes the right side by
+$o(r^k V_{N,k})$. This proves \cref{thm:partial}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:maximum}]
+Delete a marked cell from an $r$-plex. The unique deficient row
+and column determine the deleted cell, so
+\[
+           N K_{r,N}(L)\le K_{r,N-1}(L).
+\]
+Since $A_{r,N-1}/A_{r,N}=N^2/r=Nn$, the bound follows from
+\cref{thm:partial} at $h=1$. For even $r$ and an abelian group,
+\cref{thm:group} gives the claimed asymptotic equality since $q=n$.
+\end{proof}

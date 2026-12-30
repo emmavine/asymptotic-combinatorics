@@ -1,0 +1,51 @@
+Counting plexes in Latin squares
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Origin of the code
+==================
+
+LatinPlexes contains the 56 proof modules for Theorems 1.1 to 1.3
+and Corollary 1.4.
+Challenge.lean extracts the definitions and states five results.
+Solution.lean imports their proofs. The build and checking tools adapt
+those of the author's exact-hamilton-decompositions project.
+
+The 178 supporting modules come from the following works by Emma Vine
+under the Apache License, Version 2.0.
+
+Counting partial transversals in Latin squares and matchings in
+Steiner triple systems
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 150 modules of NearTransversals. The copies of
+Deformation, Sectors and Statement include editorial changes to comments.
+
+The maximum number of transversals in a Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 28 modules of PerfectCovers.
+
+PerfectCovers.Full.Cost adapts NearTransversals.RowLaw and
+NearTransversals.RowProcess. PerfectCovers.Full.Endpoint adapts
+NearTransversals.Extraction and NearTransversals.Localization.
+
+Earlier attributions
+====================
+
+The following earlier projects by Emma Vine use the Apache License,
+Version 2.0, in the same repository.
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+Prescribing the marginals of a random Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+NearTransversals.Statement adapts IsLatin and the three line
+conditions of Tristochastic from latin-marginals, Marginals.Statement.
+The latter conditions are part of Polystochastic in NearTransversals.
+
+NearTransversals.Statement adapts IsSteiner from abelian-resolutions,
+Resolutions.Statement.
+
+Mathlib is a dependency installed separately. See the accompanying
+article for mathematical credits.

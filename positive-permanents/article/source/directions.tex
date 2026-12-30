@@ -1,0 +1,161 @@
+\section{An estimate for each direction}\label{sec:directions}
+
+Write $X_i$ for the $i$th copy of $[n]$, call its elements letters,
+and identify a cell $e$ with a set of $d$ letters. For complex
+functions on $X_i$ use the uniform probability norm and inner
+product $\ip{f}{g}=\E\ov f g$. For a tuple $u=(u_1,\ldots,u_d)$ write
+$u_v=u_i(v)$ for $v\in X_i$. Put
+\[
+ \Lambda(u)=\E_\mu\prod_{v\in e}u_v,\qquad
+ A(w)=\begin{cases}\exp(-\kappa(w)/2)&d=3,\\1&d\ge4.\end{cases}
+\]
+Every proper subset of the coordinates under $\mu$ is independent
+and uniform, by summing on a line. Cauchy--Schwarz on two complementary
+nonempty subsets yields $|\Lambda(u)|\le\prod_i\norm{u_i}_2$.
+Call a tuple unit if $\norm{u_i}_2=1$ for each $i$.
+For $n\ge2$ let $\sigma(w)$ be the largest $|\Lambda(u)|$ on unit
+tuples with $\E u_i=0$ for every $i$.
+
+\begin{theorem}\label{thm:spectral}
+Uniformly over polystochastic arrays,
+\begin{equation}\label{eq:spectral}
+       U(w)=A(w)+O_d\big(n^{-1}+n\exp(-n(1-\sigma(w)))\big).
+\end{equation}
+In particular $P_n(w)=0$ implies $n(1-\sigma(w))\le\log n+O_d(1)$.
+For fixed $\eps>0$, if $R_2(w)\le2-\eps$ then
+$U(w)=1+O_{d,\eps}(1/n)$.
+\end{theorem}
+
+For Latin squares, Eberhard, Manners and Mrazovi\'c
+\cite[Theorem 1.2]{Quasi} obtain the main term $e^{-1/2}$ under a
+spectral condition on an operator on pairs. Our hypothesis in
+\eqref{eq:spectral} concerns one multilinear form. It can allow
+$\sigma(w)$ to approach one. In particular the estimate is useful
+also for some arrays with no diffuse mass.
+
+\subsection{Local estimates from the full-size expansion}
+We record the inputs from \cite{Arrays}, including their
+normalization. A unit tuple is stationary if
+\begin{equation}\label{eq:stationary}
+ \E_\mu\left[\prod_{z\in e\setminus\{v\}}u_z\ \middle|\ v\in e\right]
+                 =\la\ov{u_v}\qquad\text{for every letter }v
+\end{equation}
+for some real $\la>0$. Then $\Lambda(u)=\la$. Write
+\[
+ X(u)=n(1-\la),\qquad W(u)=\la^n\prod_v\ov{u_v}.
+\]
+In each part the geometric mean of the moduli is at most one, so
+$|W(u)|\le e^{-X(u)}$.
+
+By \cite[Proposition 2.1 and Appendix A]{Arrays} there is a family
+$\cA$ of at most $2n$ stationary tuples, including the constant
+tuple $\ind$. For a fixed $F=F(d)\ge1$ it has the following
+properties. We may choose the small fixed cutoffs used below as
+in that paper. Put $\cA(K)=\{u\in\cA:X(u)\le K\}$.
+\begin{enumerate}
+\item Every member satisfies $\la\ge3/4$, $|u_v|\le1/\la$ and
+$\sum_{v\in X_i}\big||u_v|^2-1\big|\le8X(u)$ for every $i$.
+Each $u\ne\ind$ is centred in every part.
+\item Distinct $u,u'\in\cA$ have $|\ip{u_i}{u'_i}|\le1/4$ in
+each part. For $u,u'\in\cA(K)$ this is at most $FK/n$ whenever
+$0\le K\le n/F$.
+\item If $|f_v|=1$ throughout and $n(1-|\Lambda(f)|)\le K\le n/F$,
+some $u\in\cA(K)$ satisfies
+$\min_{|\gamma|=1}\sum_{v\in X_i}|u_v-\gamma f_v|^2\le FK$
+in every part.
+\end{enumerate}
+All the cutoffs $K$ use the same family.
+
+To specify the terms of the expansion, take Euclidean variables
+$z_i\in\C^{X_i}$, let $L(z)=n^{d/2}\Lambda(z)$ and
+$T(z)=\prod_v(\sqrt n\,z_v)$. Use the coefficient pairing
+$[P,T]=\sum_\nu\nu!\,P_\nu\ov{T_\nu}/(n!)^d$ on polynomials of
+degree $n$ in each part. Extracting the squarefree coefficient gives
+$U(w)=[L^n,T]$, since every full diagonal has $n!$ orders. For a small
+fixed $a>0$, let $\Pi_u$ retain in each part degrees at most
+$\floor{an}$ perpendicular to the unit vector $u_i/\sqrt n$.
+The localization lemma \cite[Lemma B.1]{Arrays} gives, for some
+$b>0$ depending only on $d$ and the cutoffs,
+\begin{equation}\label{eq:sectors}
+ U(w)=\sum_{u\in\cA} S(u)+O_d(e^{-bn}),\qquad
+               S(u)=[\Pi_u L^n,T].
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:pointwise}
+With these choices, uniformly in $w$ and $u\in\cA$,
+\begin{align}
+ S(u)&= A(w)W(u)+o(1),\qquad S(\ind)=A(w)+O_d(1/n),\label{eq:center}\\
+ |S(u)|&\le C_d\big(e^{-X(u)}+n^{-2}\big).\label{eq:decay}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We detail how to use the estimates of \cite[Appendices C--E]{Arrays}
+at full size. The first estimate in \eqref{eq:center} is the last
+calculation in Appendix C for $d\ge4$ and the isolated pairs
+calculation in Appendix D for $d=3$. In the latter calculation
+the surviving contribution at order $2r$ for bounded $r$ and
+$X(u)$ is $(-\kappa/2)^r W(u)/r!+o(1)$.
+The geometric tail there is uniform in $u$.
+At the centre the second calculation of Appendix D gives the
+error $O(1/n)$ for the sum of all orders, including at full size.
+For $d\ge4$, Appendix E bounds the central tail from order four
+by $O_d(n^{6-2d})$. At orders one, two and three the contributions
+are zero, $O_d(n^{3-d})$ and $O_d(n^{5-2d})$ respectively, by the
+formulas there with $k=n$. The restriction $k<n$ in the partial
+diagonal theorem of \cite{Arrays} is used to bound the sum
+\emph{away} from the centre.
+
+For \eqref{eq:decay} write $X=X(u)$ and expand $L^n$ according to
+the number $j$ of factors using a perpendicular component. Order zero
+gives $W(u)$. At $j>0$, set $\beta^2=j/n$ and $\tau=1-\la$.
+There are no unused letters to supply extra factors. We spell out
+the bound from \cite[(C.3)--(C.5)]{Arrays} before the geometric
+estimate there. For a fixed choice of the active parts in each of
+the $j$ factors, the bound for reading one word and the bound for
+exposing its rows give
+\[
+  \binom nj \la^{n-j}
+    C_d^j \exp(dH\beta X)\,\beta^{2j} H^{-j/6}.
+\]
+Indeed the former charges $\beta+\big||u_v|^2-1\big|$ for each
+letter occurring once, and the latter bounds the integral of
+their product against the absolute row measures. This is the case
+$h=0$, $N=j$ of those bounds. Absorb the at most $2^{dj}$ choices
+of active parts and $\binom nj\beta^{2j}\le e^j$ into $C_d^j$.
+
+Each of the $j$ active factors uses at least one perpendicular
+component. Thus $j\le d\floor{an}$ for the terms retained by $\Pi_u$.
+Choose $H_0\ge1$ with $C_d H_0^{-1/6}\le1/4$. Take the cutoffs in
+\cite[Appendices A--C]{Arrays} so that $H_0\sqrt{da}\le 1/(32d)$ and
+$H_0\sqrt{2\tau}\le1$. Use $H=H_0$ for $j\ge H_0$, and $H=1$
+otherwise. This gives
+\[
+ |S_j(u)|\ll_d 4^{-j}\la^{n-j}\exp(dH\sqrt{j/n}\,X).
+\]
+In particular the last two factors together are at most $e^{-X/2}$
+by decreasing $a$ if necessary. When $X\ge\sqrt n$ this is
+$O(n^{-2})$. When $X\le\sqrt n$, keep the power $\la^{n-j}$.
+For $n\ge16$ we have $\tau\le1/4$, so the logarithm of the last
+two factors is at most
+\[
+ -X+j\tau+dH_0\sqrt j
+ \ \le\ -X+(dH_0)^2+j/2 .
+\]
+As $e^{1/2}<2$, summing over $j$ gives \eqref{eq:decay}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:spectral}]
+Off the centre $\la\le\sigma(w)$. Sum \eqref{eq:decay} over the
+at most $2n$ such terms and use \eqref{eq:sectors} and
+\eqref{eq:center}. Since $A(w)\ge e^{-1/2}$, a zero requires
+$n\exp(-n(1-\sigma(w)))$ bounded below by a positive constant.
+For a centred unit tuple,
+\[
+ |\Lambda(u)|=\left|\E_0(nw(e)-1)\prod_{v\in e}u_v\right|
+       \le \sqrt{R_2(w)-1}.
+\]
+If $R_2(w)\le2-\eps$, this leaves a fixed gap from one. Also
+$\kappa=O(1/n)$, so $A(w)=1+O(1/n)$.
+\end{proof}
+

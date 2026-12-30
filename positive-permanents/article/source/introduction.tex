@@ -1,0 +1,152 @@
+\section{Introduction}
+
+A \emph{polystochastic array} of dimension $d$ and order $n$ is a
+function $w\colon[n]^d\to[0,\infty)$ with sum one on each line
+parallel to a coordinate axis. A diagonal of size $k$ is a set of $k$
+cells whose projections on the $d$ coordinates all have size $k$.
+Write $P_k(w)$ for the sum over such diagonals of the product of
+their entries. The permanent is $P_n(w)$. The uniform array $J$ has
+entries $1/n$ and permanent $B_{n,d}=(n!)^{d-1}/n^n$. We write
+\[
+ U(w)=P_n(w)/B_{n,d},\qquad \mu(e)=w(e)/n^{d-1}.
+\]
+Thus $\mu$ is a probability on the cells. Throughout, $d\ge3$ is
+fixed and the order tends to infinity.
+
+Taranenko conjectured that $P_n(w)>0$ when $d$ is even and also when
+$n$ is odd \cite[Conjectures 2 and 3]{Survey}. We prove a quantitative
+form of these conjectures under a condition on part of the mass.
+
+\begin{theorem}\label{thm:diffuse}
+Fix $C,\alpha>0$. Suppose
+\begin{equation}\label{eq:light}
+              \mu\{e:nw(e)\le C\}\ge\alpha .
+\end{equation}
+Then $U(w)\le C/\alpha+o(1)$. If $d$ is even or $n$ is odd, there
+is a constant $c=c(d,C,\alpha)>0$ such that $U(w)\ge c$ for all
+sufficiently large $n$. Both bounds are uniform over $w$.
+\end{theorem}
+
+The remaining mass can lie on entries of order one. Zeros are
+allowed anywhere. On the other hand, a Latin square gives a
+three-dimensional zero-one array by putting a one at $(i,j,L(i,j))$.
+For $n>C$ its mass in \eqref{eq:light} is zero. Thus
+\cref{thm:diffuse} does not settle Ryser's conjecture on transversals
+in Latin squares of odd order.
+
+For example, consider a $d$-partite $d$-uniform hypergraph with $n$
+vertices per part. By codegrees we mean the numbers of extensions
+of a choice of one vertex from each of $d-1$ distinct parts. If all
+codegrees are $r\ge\gamma n$ for fixed $\gamma>0$, then in the
+parities of the lower bound the number of perfect matchings is
+\begin{equation}\label{eq:matchings}
+          \Theta_{d,\gamma}\big((n!)^{d-1}(r/n)^n\big).
+\end{equation}
+In fact the ratio to the expression inside the parentheses is $U(w)$
+for $w$ equal to $1/r$ on the edges and zero elsewhere. Every entry
+is at most $1/(\gamma n)$.
+
+\subsection{The cost of a parity obstruction}
+Let $\E_0$ denote the uniform average over the $n^d$ cells. Write
+\[
+ \kappa(w)=\frac{\sum_e w(e)^2}{n^{d-1}},\qquad
+ R_2(w)=\E_0(nw)^2=n\kappa(w).
+\]
+Here $1/n\le\kappa(w)\le1$. In the remaining parities the power of
+two dividing $n$ determines an exact boundary for the second moment.
+
+\begin{theorem}\label{thm:dyadic}
+Fix an integer $t\ge1$ and $\eps>0$. Let $n=2^t m$ with $m$ odd. If
+$R_2(w)\le2^t-\eps$, then
+\[
+          c(d,t,\eps)\le U(w)\le 2^t-1+o(1)
+\]
+for a positive constant $c(d,t,\eps)$ and all sufficiently large $n$.
+In odd dimension, at every such order there is a polystochastic
+array with $R_2(w)=2^t$ and $U(w)=0$.
+\end{theorem}
+
+For the hypergraph above $R_2(w)=n/r$. Thus \eqref{eq:matchings}
+holds in every dimension when $r/n\ge 2^{-t}+\eta$ for a fixed
+$\eta>0$, with constants depending on $d,t,\eta$. For odd $d$ the
+example at equality $r/n=2^{-t}$ has no perfect matching.
+The gap from the boundary and $t$ are fixed in the positive result.
+
+\subsection{How the bounds arise}
+The permanent admits a decomposition into terms indexed by
+stationary points of a multilinear form \cite{Arrays}. A single term
+can have size comparable with $B_{n,d}$, and there can be order $n$
+terms. The error in the formula for the maximum in \cite{Arrays}
+is too large on the scale of a single term. In
+\cref{sec:directions} we return to the estimates before summation.
+This also gives a spectral test for $U(w)$ to be close to its
+central term.
+
+The cells in \eqref{eq:light} limit the number of significant terms.
+We show in \cref{sec:reduction} that they can be indexed, to any
+required accuracy, by the characters of a group of bounded order.
+Their sum is governed by the probability that a sum of independent
+group elements takes one prescribed value. Its probability could
+in principle be arbitrarily small. The main step,
+\cref{sec:correction}, shows that in this case some quotient of
+order $q$ must have $q\mid n$, $q$ even, and both $d$ and $n/q$ odd.
+In particular $q$ must contain the entire power of two dividing $n$.
+This contradicts the bound on the number of terms in
+\cref{thm:dyadic}. We give the deductions and the example in
+\cref{sec:consequences}.
+
+In \cref{sec:noise} we allow the diffuse fraction to tend to zero in
+a specific way, by requiring $w\ge\delta/n$ throughout. For $\delta>0$
+every diagonal already has positive weight. We ask how large $\delta$
+must be for deviations from the central term to vanish uniformly.
+Deficits disappear when $n\delta\to\infty$. To control both signs the
+necessary and sufficient condition is $n\delta-\log n\to\infty$.
+
+\subsection{Related results}
+For order four, Perezhogin, Potapov, Taranenko and Vladimirov
+\cite{PPTV} determined the zero sets in odd dimensions and proved
+positivity in even dimensions. Taranenko \cite{Three} determined
+the extrema at order three. The obstruction by a cyclic sum is
+classical \cite{CW}. For $t=1$ the support in \cref{thm:dyadic}
+is the parity construction of \cite[Example 4]{Survey} and
+\cite[Example 1]{AGS}. It is the equal-halves case of the
+construction in the proof of \cite[Lemma 10]{KO}. For $d=3$,
+Barvinok and Samorodnitsky \cite[Section 1.4]{BS} give this example
+with weights divided by $n$, crediting a discussion with Jeff Kahn.
+For $d=3$ and general $t$, the obstruction is also the absence
+of a balanced diagonal in the cyclic frequency square with
+multiplicity $m$ \cite[Theorem 15]{CM}. Our contribution at this
+boundary is the uniform lower bound for weighted arrays a fixed
+distance below it.
+
+For a finite abelian group, Eberhard \cite[Theorems 1.3 and 1.4]{E}
+counts ordered tuples of $d\ge3$ bijections with prescribed pointwise
+sum and compatible total. For an arbitrary finite group $G$,
+Eberhard, Manners and Mrazovi\'c \cite[Theorem 1.7]{EMM} count
+triples of bijections with prescribed pointwise product $f$ when
+$\prod_i f(i)=\prod_{x\in G}x$ in the abelianization of $G$.
+
+Barvinok and Samorodnitsky \cite{BS} estimated partition functions
+for perfect matchings up to polynomial factors under bounded ratios
+of positive weights. For multipartite hypergraphs with all codegrees
+above $(1/2+\eps)n$, Ferber, Hardiman and Mond
+\cite[Corollary 3.6]{FHM} gave a counting lower bound with a
+subexponential loss. Hou and Zhang \cite[Theorem 1.6]{HZ} obtained
+resolutions in a regular setting above the half-density threshold.
+Equality of the codegrees in \eqref{eq:matchings} is important. It
+gives independent uniform projections of $\mu$ on every proper
+subset of the coordinates, even at small positive density.
+
+We owe two ideas to the work of OpenAI Codex for Cinna Davis's
+project \cite{DavisMany,DavisCorrection} on odd Latin squares
+without transversals. One is to multiply and round at two scales
+where the number of directions has stopped growing. The other
+is to pass to a quotient by periods, prove divisibility from
+fractional label counts, and use Hall's theorem to balance the
+labels. The correction result in \cite{DavisCorrection} finds
+a bounded matching with a prescribed sum in a labelled Latin
+square. Here we need a uniform positive probability for a sum of
+independent variables in a weighted problem. We group low-probability
+events before applying the addition theorem. The line sums then
+control the error in the fractional counts in all $d$ parts.
+

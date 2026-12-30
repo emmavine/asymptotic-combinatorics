@@ -1,0 +1,75 @@
+Positive permanents of polystochastic arrays with diffuse mass
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Origin of the code
+==================
+
+PositivePermanents contains 84 modules on diffuse mass, parity,
+centred correlations and mixing with the uniform array.
+The statement file Challenge.lean uses the definitions of
+ArrayPermanents and PositivePermanents to state sixteen results.
+Solution.lean imports their proofs. The build and checking tools adapt
+those of the author's exact-hamilton-decompositions project.
+
+The 608 supporting modules come from the following works by Emma Vine
+under the Apache License, Version 2.0.
+
+Counting partial transversals in Latin squares and matchings in
+Steiner triple systems
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 185 modules of NearTransversals. The copies of
+Assembly, Deformation, Sectors and Statement have edited comments.
+
+The maximum number of transversals in a Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 167 modules of PerfectCovers.
+
+PerfectCovers.Full.Cost adapts NearTransversals.RowLaw and
+NearTransversals.RowProcess. PerfectCovers.Full.Endpoint adapts
+NearTransversals.Extraction and NearTransversals.Localization.
+
+Large matchings in Steiner systems of codimension one
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 96 modules of SteinerMatchings.
+SteinerMatchings.Slices.Polarization develops a rectangular version of
+the Gram square in NearTransversals.Polarization.
+
+The maximum permanent of a polystochastic array
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 160 modules of ArrayPermanents.
+Coefficients.Words extends NearTransversals.OrderedWords.
+Extrema.Catalogue, Convolution, Faithful, Overlap, Projection, Rays
+and Stationary adapt the modules of PerfectCovers credited there.
+PositivePermanents.Higher.Factor adapts ArrayPermanents.Charges.Mixed,
+Choices and Sum.
+
+The correction of label multiplicities takes inspiration from the
+work of OpenAI Codex for Cinna Davis credited in the manuscript.
+The finite argument in PositivePermanents.Blocks was written for
+this project. No source code from that work is included.
+
+Earlier attributions
+====================
+
+The following earlier projects by Emma Vine use the Apache License,
+Version 2.0, in the same repository.
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+Prescribing the marginals of a random Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+NearTransversals.Statement adapts IsLatin and the three line
+conditions of Tristochastic from latin-marginals, Marginals.Statement.
+The latter conditions are part of Polystochastic in NearTransversals.
+
+NearTransversals.Statement adapts IsSteiner from abelian-resolutions,
+Resolutions.Statement. Three lemmas of NearTransversals.SingleOrder
+adapt Resolutions.UpperSteiner from the same project.
+
+Mathlib is a dependency installed separately. See the accompanying
+article for mathematical credits.

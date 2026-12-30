@@ -1,0 +1,48 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Counting plexes in Latin squares},pdfauthor={Emma Vine},
+  pdfsubject={Latin squares and asymptotic enumeration},
+  pdfkeywords={Latin square, plex, duplex, transversal, finite group, permanent}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title{Counting plexes in Latin squares}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 05B15, 05A16. Secondary 05D05, 15A15, 20D60}
+\keywords{Latin square, plex, duplex, partial transversal, permanent, finite group}
+\begin{abstract}
+An $r$-plex in a Latin square of order $n$ is a set of cells meeting
+each row, column and symbol exactly $r$ times. For every fixed even
+$r\ge2$, every abelian group table has asymptotically as many
+$r$-plexes as the best Latin square of its order. For the same fixed even $r$, the number of $r$-plexes in the
+table of any group $G$ of order $n$ is asymptotic to
+\[
+ |G^{\rm ab}|\,
+ \frac{((rn)!)^2}{n^{rn}(r!)^{3n}}
+ \exp\left(-\frac{1+(r-1)^3}{2r}\right).
+\]
+For every fixed $r\ge1$ and $h\ge1$, we give an asymptotic formula
+for the number of sets of $rn-h$ cells meeting each row, column and
+symbol at most $r$ times. The answer is uniform over all Latin
+squares.
+\leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{copies}
+\input{pivots}
+\input{groups}
+\input{omissions}
+\input{conclusion}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}

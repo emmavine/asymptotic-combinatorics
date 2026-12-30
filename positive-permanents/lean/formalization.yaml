@@ -1,0 +1,110 @@
+version: "v0.4"
+
+project:
+  name: "Positive permanents of polystochastic arrays with diffuse mass"
+  description: >-
+    For fixed dimension d at least three, bound the permanent of a
+    polystochastic array from a diffuse fraction of its mass. Count
+    perfect matchings with equal codegrees. Give an exact dyadic
+    obstruction and two thresholds for mixing with the uniform array.
+  authors: ["Emma Vine"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Emma Vine"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["15A15", "05C65", "05A16", "05B15", "11B13"]
+
+sources:
+  - title: "Positive permanents of polystochastic arrays with diffuse mass"
+    authors: ["Emma Vine"]
+    id: "https://github.com/emmavine/asymptotic-combinatorics"
+    type: "original-proof"
+    relationship: "other"
+    location: "../article/positive-permanents.pdf"
+    note: >-
+      The identifier refers to the repository. The mathematical source
+      is the accompanying manuscript, Sections 1, 2, 3 and 6.
+  - title: "Counting partial transversals in Latin squares and matchings in Steiner triple systems"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25770847"
+    type: "paper"
+    relationship: "background"
+    note: "The supporting modules from NearTransversals are included here."
+  - title: "The maximum number of transversals in a Latin square"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791231"
+    type: "paper"
+    relationship: "background"
+    note: "The supporting modules from PerfectCovers are included here."
+  - title: "Large matchings in Steiner systems of codimension one"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791386"
+    type: "paper"
+    relationship: "background"
+    note: "The supporting modules from SteinerMatchings are included here."
+  - title: "The maximum permanent of a polystochastic array"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25791623"
+    type: "paper"
+    relationship: "background"
+    note: "The 160 supporting modules of ArrayPermanents are included."
+
+status:
+  scope: >-
+    In dimension d at least three, PositivePermanents.diffuse and
+    PositivePermanents.bounded give Theorem 1.1 and Proposition 3.1.
+    PositivePermanents.dense_counting and PositivePermanents.dyadic_counting
+    give the two matching counts for equal transversal codegrees.
+    PositivePermanents.dyadic_lower and PositivePermanents.dyadic_example
+    give the lower bound and example of Theorem 1.2. The upper bound
+    follows by applying Proposition 3.1. PositivePermanents.spectral,
+    PositivePermanents.centered_bound, PositivePermanents.below_two and
+    PositivePermanents.zero_condition give the results of Theorem 2.1.
+    PositivePermanents.mixture_identity and PositivePermanents.mixture_profiles
+    give the full-size identity and both approximations in Lemma 6.2.
+    PositivePermanents.noise_thresholds, PositivePermanents.noise_window
+    and PositivePermanents.minimum_limit give Theorem 6.1.
+    PositivePermanents.minimum_error is the estimate of Proposition 6.3
+    for odd d at even orders. No numerical threshold for the order,
+    general existence of transversals in odd Latin squares or classification
+    at equality is asserted. The exercise statements in Challenge.lean
+    are separate from the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original arguments.
+        Astra 6.3 also developed the finite correction argument and the
+        bounds for the two noise thresholds, wrote the manuscript and
+        the Lean proofs, and checked references. Claude Opus 5.6 (Anthropic) was used
+        for a further literature search, a last check of the formal statements and
+        small edits.
+  notes: >-
+    The author directed the project and selected the question and results.
+    Separate sessions of Astra 6.3 reviewed the arguments and
+    the manuscript and audited the formal statements.
+
+fidelity:
+  divergences: >-
+    The formal spectral estimate accepts any upper bound on the centred
+    correlation. The formal proof of Lemma 4.1 derives a sufficient
+    sumset growth bound directly. The sharper intermediate bound (4.4)
+    is outside the claims. For the two-layer example the formal proof
+    uses the weaker bound 1024/n for large n. The partial identity is
+    proved in PositivePermanents.Mixture.partial_identity. The extrema
+    are suprema and an infimum, with no assertion of attainment.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed the proofs. A separate session of
+    Astra 6.3 audited the sixteen formal statements and found them faithful within
+    this scope. The public workflow makes a clean build and compares the statements
+    and the axioms.

@@ -1,0 +1,48 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Positive permanents of polystochastic arrays with diffuse mass},pdfauthor={Emma Vine},
+  pdfsubject={Permanents and perfect matchings},
+  pdfkeywords={Permanent, polystochastic array, perfect matching, parity, finite abelian group}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title[Positive permanents with diffuse mass]{Positive permanents of polystochastic arrays with diffuse mass}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 15A15, 05C65. Secondary 05A16, 05B15, 11B13}
+\keywords{Permanent, polystochastic array, perfect matching, parity, finite abelian group}
+\begin{abstract}
+Let $w$ be a nonnegative $d$-dimensional array of order $n$ whose
+lines sum to one, with $d\ge3$ fixed. Suppose a fixed positive
+fraction of its mass lies in entries of size at most $C/n$ for some
+fixed $C$. If $n$ is odd or $d$ is even, then for all sufficiently
+large $n$ the permanent is bounded above and below by positive
+constant multiples of $(n!)^{d-1}/n^n$. This counts perfect matchings
+in dense $d$-partite $d$-uniform hypergraphs with equal crossing
+$(d-1)$-codegrees. If $d$ is odd
+and $n=2^t m$ with $m$ odd and $t\ge1$ fixed, we obtain the same
+bounds when the mean square of $nw$ is at most $2^t-\varepsilon$
+for fixed $\varepsilon>0$. At $2^t$ the permanent can vanish.
+We also give a spectral estimate and determine two thresholds for
+mixing with the uniform array.
+\leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{directions}
+\input{reduction}
+\input{correction}
+\input{consequences}
+\input{noise}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}
+

@@ -1,0 +1,166 @@
+\section{Correcting the total of the labels}\label{sec:correction}
+
+We prove the probability bound for an arbitrary set $E$ in the
+definition of $Y$. The important point is uniformity in the number
+and sizes of the individual probabilities.
+
+\begin{lemma}\label[lemma]{lem:correct}
+Fix an integer $Q\ge1$ and a real $M\ge1$. There is $\eta=\eta(d,Q,M)>0$ with the
+following property for all sufficiently large $n$. Suppose
+$|G|\le Q$ and \eqref{eq:labels} holds. If $\Prob(Y=B)<\eta$, some
+quotient $H$ of $G$ of order $q\ge2$ satisfies
+\begin{equation}\label{eq:forced}
+       n=qm,\qquad dm\sum_{y\in H}y\ne0 \quad\text{in }H .
+\end{equation}
+In particular $q$ is even and $d,m$ are odd.
+\end{lemma}
+
+\begin{proof}
+Write $Y=\sum_{j\in J_0}Y_j$ for the independent variables specified
+above. Their total probability of taking nonzero values is at most
+$M_0=(d+1)M$. Indeed the sum for letters is at most
+$\sum_z p_z\le dM$ and that for cells at most
+$n\Prob_\mu(\Delta_e\ne0)\le M$.
+
+\subsection*{A gap in the probabilities}
+Fix an integer $L\ge 2M_0+Q$. Starting with $\alpha_0=1/Q$, perform
+$Q$ steps. Given $\alpha_i$, choose $\tau_i>0$ small enough that,
+with $\delta_i=Q\tau_i$,
+\begin{equation}\label{eq:tiny}
+  3Q\delta_i<1/2,\qquad (L+1)\delta_i<\alpha_i,\qquad
+                   (6Q+L)\delta_i<1/(2Q).
+\end{equation}
+Choose $0<\alpha_{i+1}<\alpha_i$ such that
+$Q\alpha_{i+1}<\tau_i^{L+1}$. These choices depend only on $Q,L$.
+Take $\eta=\alpha_Q$ and take $n$ sufficiently large that
+$1/n\le\min_i\tau_i$.
+
+The sets $\{y:\Prob(Y=y)\ge\alpha_i\}$ are nested and the first is
+nonempty. Two consecutive sets are equal. Write $S$ for their
+common value and $\alpha,\tau,\delta$ for the parameters at the
+earlier step. Since $\Prob(Y=B)<\eta$, $B\notin S$.
+Pass to $H=G/\{h:S+h=S\}$ of order $q$ and project all labels and
+variables. Keep the same set of letters $E$ and use the same
+notation for the images. The set $S$ in
+$H$ is nonempty and proper, has no nonzero period, and still omits
+$B$, since the original $S$ was a union of cosets. On $S$ the
+point probabilities are at least $\alpha$ and off $S$ they are less
+than $\tau^{L+1}$. The bounds in \eqref{eq:labels} persist, as a
+nontrivial character of $H$ pulls back to a nontrivial character of
+$G$. Projection can only reduce the probabilities of nonzero values.
+
+\subsection*{Grouping small probabilities}
+For a block $I$ of indices let $T_I$ consist of the values of
+$\sum_{j\in I}Y_j$ of probability at least $\tau$. For any partition
+into $\ell\le L+1$ blocks we have
+\begin{equation}\label{eq:blocks}
+                   S=T_{I_1}+\cdots+T_{I_\ell}.
+\end{equation}
+Indeed, a sum on the right has probability at least
+$\tau^\ell\ge\tau^{L+1}$. Conversely the probability that some
+block falls outside its set is at most $\ell q\tau<\alpha$.
+Thus every element of $S$ has a representation.
+Kneser's addition theorem \cite[Theorem 1]{DeVos} gives
+\begin{equation}\label{eq:kneser}
+       \sum_{a=1}^\ell(|T_{I_a}|-1)\le |S|-1\le q-2 .
+\end{equation}
+Every partial sum is aperiodic since a period would persist in $S$.
+In particular at most $q-2$ blocks have two or more choices and the
+sum of the cardinalities of their choice sets is at most $2(q-2)$.
+
+Write $b_j=\Prob(Y_j\ne0)$ and $F=\{j:b_j>\delta\}$.
+At most $2M_0$ indices have $b_j>1/2$. For
+$\delta<b_j\le1/2$ the singleton block $\{j\}$ has both zero
+and a nonzero choice. There are fewer than $q$ such indices, since
+we could isolate any $q$ and take the rest as one block in
+\eqref{eq:kneser}. Thus $|F|\le L$. All members of $F$ are letters
+in $E$, since a cell variable is nonzero with probability at most $1/n$.
+
+We claim
+\begin{equation}\label{eq:rest}
+                       \sum_{j\notin F} b_j<3Q\delta .
+\end{equation}
+Otherwise we can form $q$ disjoint blocks outside $F$ with sums
+$u=\sum_{j\in I}b_j$ between $2\delta$ and $3\delta$, adding terms
+until reaching $2\delta$ each time. In each block all variables
+vanish with probability at least $1-u$. The probability of exactly
+one nonzero term is at least $\sum_{j\in I}b_j(1-u)=u(1-u)>\delta$.
+Thus each such block has at least two choices, again contradicting
+\eqref{eq:kneser}. This proves \eqref{eq:rest}. It implies
+\begin{equation}\label{eq:residual}
+ n\Prob_\mu(\Delta_e\ne0,\ e\cap F=\varnothing)<3Q\delta.
+\end{equation}
+Indeed cells avoiding $E$ are counted in the cell variables and
+the others on the left are covered by letters of $E\setminus F$.
+When the letters of $F$ are isolated in \eqref{eq:blocks}, the
+remaining block has zero as a choice, by \eqref{eq:rest}. Hence
+every sum of choices for $F$ belongs to $S$. An empty block here
+or above contributes just $\{0\}$.
+
+\subsection*{Fractional counts}
+Temporarily replace the label $a_z$ of each $z\in F$ by $a_z-Y_z$,
+where $a_z$ denotes $a_i(z)$ for $z\in X_i$. All other labels
+stay fixed. We show that the expected count of every $y\in H$ in
+each part differs from $n/q$ by at most
+\begin{equation}\label{eq:error}
+             6Q\delta+(M^2+2L^2+2LM)/n .
+\end{equation}
+Fix a part $i$ and a nontrivial character $\chi$ of $H$. Write
+$g(e)=\chi(a_i(x_i))$ and
+$h(e)=\chi(a_i(x_i)-\Delta_e)=\prod_{j\ne i}\ov{\chi(a_j(x_j))}$.
+The expected character sum in this part is
+\[
+  n\E_\mu\big[g+\ind_{\{x_i\in F\}}(h-g)\big]
+     = n\E_\mu h+n\E_\mu\big[\ind_{\{x_i\notin F\}}(g-h)\big].
+\]
+The first term has modulus at most $M^2/n$, by independence of
+the other $d-1\ge2$ coordinates, \eqref{eq:labels} and $n\ge M$.
+
+Cells avoiding $F$ cost at most $6Q\delta$ in the second term,
+by \eqref{eq:residual}. On the other cells replace the indicator
+there by $\sum_{z\in F\setminus X_i}\ind_{\{z\in e\}}$. If
+$r=|e\cap F|\ge1$, the sum exceeds the indicator by $r-1$,
+at most the number of ordered pairs of distinct letters of $F$
+in $e$. Each pair occurs with probability at most $1/n^2$.
+Since $|g-h|\le2$, the error is at most $2L^2/n$. For a single $z\in F\setminus X_i$,
+\[
+  n\E_\mu[\ind_{\{z\in e\}}(g-h)]=\E_\mu[g-h\mid z\in e].
+\]
+The conditional mean of $g$ has modulus at most $M/n$.
+For $h$, one coordinate is fixed and the other $d-2\ge1$
+coordinates in its product are conditionally independent uniform.
+The same bound holds. Summing the contributions and using Fourier
+inversion gives \eqref{eq:error}.
+
+For $z\in F$ allow only labels in $a_z-T_{\{z\}}$, moving the
+discarded probability onto any allowed label. Elsewhere allow just
+the original label. This changes an expected count by at most
+$L\delta$. By \eqref{eq:tiny} and \eqref{eq:error}, for all
+sufficiently large $n$ each expected count now differs from $n/q$
+by strictly less than $1/q$.
+
+\subsection*{Integral counts}
+If $q\nmid n$, every integer is at distance at least $1/q$ from
+$n/q$. Each value in every part must therefore occur in an allowed
+set of size at least two, since otherwise its count is deterministic.
+The sum of the sizes of these nonsingleton sets is then at least
+$dq$, contradicting the bound $2(q-2)$ from \eqref{eq:kneser}.
+Thus $n=qm$.
+
+In one part take a set $V$ of letters and let $T$ be the union of
+their allowed labels. The expected number of labels in $T$ is at
+least $|V|$ and at most $m|T|$ plus an error strictly less than one.
+Consequently $|V|\le m|T|$. Hall's theorem \cite{Hall}, with $m$
+copies of each label, gives a choice in this part using every label
+exactly $m$ times. Do this in every part. The corrected total is
+$dm\sum_{y\in H}y$. If it were zero, the defects chosen for $F$
+would sum to $B$, which would put $B$ in $S$. This proves
+\eqref{eq:forced}.
+
+Finally, pairing elements with their inverses shows that the group
+sum is killed by two and is zero for odd $q$. More precisely it is
+nonzero exactly when $H$ has a unique involution. The elements killed
+by two form a vector space over $\mathbb F_2$, and their sum is zero
+unless its dimension is one. This proves the last assertion.
+\end{proof}
+

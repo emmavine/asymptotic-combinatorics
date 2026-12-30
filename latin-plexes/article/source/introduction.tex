@@ -1,0 +1,145 @@
+\section{Introduction}
+
+How many ways are there to choose two cells in every row of a
+Latin square, using each column and each symbol exactly twice?
+It is open whether such a set, called a \emph{duplex}, always
+exists for order at least two. We show that the addition table of \emph{any}
+abelian group of large order is asymptotically extremal for this
+count. The same holds for every fixed even multiplicity.
+
+Let $L$ be a Latin square of order $n$. We call its row names, column
+names and symbols the letters of three disjoint parts. A \emph{partial
+$r$-plex} is a set of cells in which each letter occurs at most $r$
+times. An \emph{$r$-plex} has exactly $r$ occurrences of every letter.
+Equivalently it is a partial $r$-plex of size $N=rn$. We count sets,
+so cells are distinct and there is no ordering or colouring of them.
+Write $K_{r,k}(L)$ for the number of partial $r$-plexes of size $k$.
+
+Put $(N)_k=N!/(N-k)!$ and
+\begin{equation}\label{eq:scale}
+ c_r=\exp\left(-\frac{1+(r-1)^3}{2r}\right),\qquad
+ A_{r,k}=\frac{r^k (N)_k^3}{k!\,N^k(r!)^{3n}},\qquad
+ A_{r,N}=\frac{(N!)^2}{n^N(r!)^{3n}}.
+\end{equation}
+All limits are as $n\to\infty$. The positive integer $r$ is fixed.
+All errors are uniform in the indicated squares or groups.
+
+\begin{theorem}\label[theorem]{thm:maximum}
+Every Latin square of order $n$ satisfies
+\[
+ K_{r,N}(L)\le (1+o(1))\,n c_r A_{r,N}.
+\]
+For even $r$, every abelian group table of order $n$ has
+$(1+o(1))\,n c_r A_{r,N}$ such plexes.
+\end{theorem}
+
+For $r=1$ the plexes are transversals. The addition table of an even
+cyclic group has none. Indeed, summing the equations $x+y=z$ over
+a transversal would force the sum of all group elements to be zero.
+At even multiplicity the group dependence takes a particularly
+simple form.
+
+\begin{theorem}\label[theorem]{thm:group}
+Let $r$ be even. In the multiplication table $L_G$ of a group $G$
+of order $n$, put $q=|G^{\ab}|$, the order of its abelianization.
+Then
+\[
+ K_{r,N}(L_G)=(1+o(1))\,q c_r A_{r,N}.
+\]
+\end{theorem}
+
+Davis, Jedwab, Wanless and Wiebe~\cite[Theorem~1.1]{DJWW} counted
+the duplexes in the table of $C_2^4$. They found
+$7\,112\,932\,178\,789\,358\,720$. At this order the main term
+$16e^{-1/2}(32!)^2/(16^{32}2^{48})$ is about
+$7.01515\cdot10^{18}$, within $1.4\%$ of their count.
+
+Omitting just one cell changes the answer. The dependence on the
+group disappears, and the same formula works for every Latin square.
+
+\begin{theorem}\label[theorem]{thm:partial}
+For every fixed integer $h\ge1$, put $k=rn-h$. Then
+\[
+ K_{r,k}(L)=(1+o(1))\,c_r A_{r,k}.
+\]
+\end{theorem}
+
+\begin{corollary}\label[corollary]{cor:one}
+For every fixed $r\ge1$, every sufficiently large Latin square of
+order $n$ has a partial $r$-plex of size $rn-1$.
+\end{corollary}
+
+At $r=2$, a completion requires the deficient row and column to
+meet in an unused cell bearing the deficient symbol. Even the
+first requirement can fail. In the addition table of $C_4$, take
+$(0,0)$ and the six cells $(x,y)$ with $x,y,x+y$ all nonzero.
+The unique deficient row, column and symbol are all labelled zero,
+but $(0,0)$ is already used. The conjecture that every Latin square
+of order at least two has a duplex is attributed to Rodney by
+Wanless~\cite{Wanless,Survey}, who also discusses stronger questions
+about partitions into plexes.
+At $h=r^2$, \cref{thm:partial} counts sets of size $r(n-r)$.
+This gives the fixed-$r$, sufficiently large order case of
+Ballif's Conjecture~16~\cite{Ballif}. The order threshold here
+may depend on $r$.
+
+\subsection{Earlier results}
+
+Kline~\cite[Theorems~1 and~14]{Kline} determines the logarithm of
+the maximum number of $r$-plexes and, when they exist, the logarithm
+of their number in group tables. To see the connection with difference
+matrices, normalize a column of three entries by right multiplication
+to $(x,y^{-1},1)$. Its quotients are $x,y^{-1},xy$. Thus a set of
+distinct normalized columns of index $r$ is precisely an $r$-plex of
+$L_G$. Kline allows the index to grow. For fixed $r$, the error
+in the logarithm is $o(n)$. We work at fixed index and obtain the
+multiplicative factors in \cref{thm:maximum,thm:group}.
+
+For transversals, Taranenko~\cite{Tar} and Glebov and Luria~\cite{GL}
+give the exponential scale of the maximum. For the corresponding maximum
+problem see also~\cite{Maximum}.
+Eberhard, Manners and Mrazovi\'c~\cite{EMM} count transversals
+in group tables satisfying the Hall--Paige condition. Their formula
+already involves $q$. Partitions of group tables into transversals
+are counted on the logarithmic scale in~\cite{Groups}.
+Existence of even plexes in group tables also follows from known
+results. A group satisfying Hall--Paige has a transversal and its
+translates partition the table. In the remaining case there is a
+partition into duplexes~\cite[Theorem~7]{Wanless}.
+
+For partial transversals see Montgomery~\cite{Mont} on existence,
+Tang and Zhao~\cite{TZ} on enumeration near full size and
+Lee~\cite{Lee} on matching statistics. The case $r=1$ of
+\cref{thm:partial} follows from~\cite[Theorem~A]{Partial}.
+There is also a short reduction when $r=2$ and $h=1$.
+Replace each letter by two copies. Independently for each cell,
+fill its $2\times2$ block with either Latin square on the two
+symbol copies, with equal probabilities. In the resulting Latin
+square of order $2n$, a partial transversal meets a block at most
+once, since opposite positions have the same symbol. Compare the
+projection in~\cite[Proposition~2.1]{DJWW}. Thus Montgomery's
+theorem already gives existence at size $2n-1$. Each admissible
+set of $k=2n-1$ cells has $2^{3n}$ assignments of distinct copies
+to the occurrences of each letter, and each assignment works with
+probability $2^{-k}$. Averaging~\cite[Theorem~A]{Partial} gives
+\cref{thm:partial} in this case, hence also the upper bound in
+\cref{thm:maximum} for $r=2$ by deletion.
+
+\subsection{Idea of the proof}
+
+Make $r$ copies of every letter and allow all $r^3$ triples above
+each cell, with weight $1/r$ each. This gives a weighted count in
+which the same cell may be used several times. The difficulty is to
+extract the contribution of the sets. Cloning the letters occurs
+in Kline's proof~\cite[p.~16]{Kline}. For a related use of replicated
+cells see Cavenagh and Mammoliti~\cite[Section~4]{CM}. Barvinok
+uses random block permanents for contingency tables~\cite[Theorem~1.2]{Barvinok}.
+
+We perturb the weights in each cell independently while keeping
+all line sums equal to one. The two signs of the perturbation have
+the same second moment. Their difference detects cells used at
+least three times. What remains is a generating polynomial for
+the cells used twice. Knowing it on a short interval suffices to
+recover its constant term. For $h\ge2$ we must also control the
+cost of leaving two copies of one letter unused. We make two slices
+uniform and bound this cost by a full permanent.

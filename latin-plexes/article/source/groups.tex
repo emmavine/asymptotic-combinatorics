@@ -1,0 +1,179 @@
+\section{The full permanent on group tables}\label{sec:groups}
+
+\subsection{Localization at full size}
+
+Here the three parts have size $N$. Use the uniform probability
+norm and inner product on each part. A unit tuple $u=(f,g,h)$
+consists of three complex functions of norm one. Write
+\[
+ \Lambda_T(u)=\frac{1}{N^2}\sum_{x,y,z}T(x,y,z)f(x)g(y)h(z).
+\]
+Under the probability law $T/N^2$ any two coordinates are
+independent uniform. Cauchy--Schwarz gives $|\Lambda_T(u)|\le1$.
+A stationary tuple of value $\lambda>0$ satisfies
+\begin{equation}\label{eq:stationary}
+ \frac1N\sum_{y,z}T(x,y,z)g(y)h(z)=\lambda\ov{f(x)}
+\end{equation}
+and the other two equations obtained by changing the distinguished
+part. Then $\Lambda_T(u)=\lambda$.
+
+We need only two facts about the local terms at full size.
+We give the reduction to the estimates for partial diagonals
+in~\cite{Partial}. The general stationary formula is discussed
+in~\cite{Arrays}.
+
+Fix the absolute constants $\alpha_0,\eps$ of~\cite[(8.1)]{Partial},
+writing $\alpha_0$ for the cut-off parameter there. In particular
+$0<\eps<10^{-6}$. Starting with the constant tuple $c$, take
+a maximal family $\A$ of stationary tuples with $\lambda\ge1-\eps$
+in which distinct members have inner products of modulus at most
+$12\eps$ in each part. By~\cite[Proposition~3.1 and its proof]{Partial},
+$|\A|\le2N$ and the nonconstant members have mean zero in each part.
+The proof bounds every separated family and obtains the covering
+property by maximality. Thus we may start with any such separated
+family containing $c$.
+
+In Euclidean variables $z=(z_1,z_2,z_3)$ write
+\[
+ Z_{i,x}=\sqrt N\,z_{i,x},\qquad \ell_i=\frac1N\sum_x Z_{i,x},
+ \qquad F(z)=N^{3/2}\Lambda_T(z),\qquad Q(z)=\prod_{i,x}Z_{i,x}.
+\]
+For polynomials homogeneous of degree $N$ in each part put
+\[
+        [G,H]=\frac{\sum_\gamma \gamma!\,G_\gamma\ov{H_\gamma}}{(N!)^3},
+        \qquad G_k=F^k(\ell_1\ell_2\ell_3)^{N-k},
+\]
+with subscripts denoting monomial coefficients. This pairing is
+unitarily invariant in each part. The squarefree coefficient gives
+$[G_k,Q]=P_k(T)/V_{N,k}$ by~\cite[Lemma~2.1]{Partial}.
+For $u\in\A$, let $\Pi_u$ retain in each part the degrees at most
+$\lfloor\alpha_0N\rfloor$ perpendicular to the corresponding unit
+vector $u_i/\sqrt N$.
+
+\begin{lemma}\label[lemma]{lem:sectors}
+For some absolute $\gamma>0$, uniformly over polystochastic $T$,
+\begin{equation}\label{eq:sectors}
+ \frac{P_N(T)}{U_N}=\sum_{u\in\A}[\Pi_u F^N,Q]+O(e^{-\gamma N}),
+ \qquad
+ [\Pi_c F^N,Q]=e^{-\kappa(T)/2}+O(N^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the three-part setting $\mathrm L$ of~\cite{Partial}, with
+$n=m=k=N$ in its notation. Proposition~5.2 there permits $k=m$,
+giving the first formula. For the second, the central calculation
+in~\cite[(9.6) and (9.9)]{Partial} has $a_0=0$ and $b_0=\kappa(T)$.
+It too includes $k=m$. The strict inequality $k<m$ in Theorem~C
+enters when bounding the remaining terms, which we treat below.
+\end{proof}
+
+\subsection{Characters account for the whole family}
+
+Suppose now that $L=L_G$ and $T$ is admissible. For a character
+$\chi:G\to\{z\in\C:|z|=1\}$ write
+\[
+ u_\chi=(\chi(x),\chi(y),\ov{\chi(z)})
+\]
+on the copies of $x,y,z$. Each product is one on the support of $T$, so $u_\chi$ is
+stationary with value one. Indeed, with the first letter fixed the
+last two factors multiply to the conjugate of the first, and the
+slice has mass $N$. The other two equations follow in the same way.
+There are $q$ such characters by duality on $G^{\ab}$, and different
+ones are orthogonal in every part.
+
+\begin{lemma}\label[lemma]{lem:character}
+The $q$ tuples $u_\chi$ already form a maximal family $\A$.
+\end{lemma}
+
+\begin{proof}
+Let $u=(f,g,h)$ be any stationary tuple of value at least
+$1-\eps$. Since $2T-T_0$ is polystochastic,
+\[
+ |\Lambda_{T_0}(u)|\ge 2|\Lambda_T(u)|-1\ge1-2\eps.
+\]
+We show that $f$ has large correlation with a character. Index
+rows and columns by the copies in the first and third parts, and put
+\[
+ M_{xz}=\frac1N\sum_y T_0(x,y,z)g(y).
+\]
+Here $x,y,z$ denote individual copies. The squared Frobenius norm
+of $M$ is at most
+\[
+            \frac1{N^2}\sum_{x,y,z}T_0(x,y,z)|g(y)|^2=1,
+\]
+by the line sums in the middle part. In Euclidean coordinates let
+$w=\ov f/\sqrt N$, $v=h/\sqrt N$. Then
+$|\ip w{Mv}|=|\Lambda_{T_0}(u)|\ge1-2\eps$. Hence the largest
+eigenvalue of $MM^*$ is at least $(1-2\eps)^2>1/2$ and is simple,
+since the trace is at most one. For a unit eigenvector $a$ at this
+eigenvalue, the sum of the other eigenvalues is at most $4\eps$,
+so
+\[
+        (1-2\eps)^2\le\norm{M^*w}^2\le|\ip a w|^2+4\eps .
+\]
+
+The rows of $M$ agree on copies of a letter, so the entries of
+$a$ agree there as well. Left multiplication by $s\in G$ in the
+first and third parts, leaving copy indices fixed, preserves $M$
+because $(sx)y=s(xy)$. It follows that $MM^*$ commutes with the
+left translations. Its top eigenspace is one-dimensional, so
+$a(sx)=\psi(s)a(x)$ with $|\psi(s)|=1$. Applying this twice gives
+$\psi(st)=\psi(s)\psi(t)$. Thus $a(x)=\beta\psi(x)/\sqrt N$
+on all copies, with $|\beta|=1$. Put $\chi=\ov\psi$. As
+$w=\ov f/\sqrt N$, we have
+\[
+        |\ip f\chi|^2=|\ip a w|^2\ge 1-8\eps,
+\]
+where the left inner product uses probability measure and the
+right one is Euclidean. Thus $u$ cannot be added to the family
+while maintaining separation.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:input}, full size]
+Use this family in \cref{lem:sectors}. The diagonal unitary map
+$D_\chi$ multiplying the coordinates by the entries of $u_\chi$
+sends $c$ to $u_\chi$. It preserves $F$ by the support condition.
+It also preserves $Q$, since the multiplier is
+\[
+                 \left(\prod_{x\in G}\chi(x)\right)^r=1.
+\]
+Indeed inversion permutes $G$, so the product of the
+character values equals its inverse, and $r$ is even.
+The map takes parallel and perpendicular components to the
+corresponding components at $u_\chi$, giving
+\[
+        (\Pi_{u_\chi}F^N)(D_\chi z)=(\Pi_c F^N)(z).
+\]
+Consequently $[\Pi_{u_\chi}F^N,Q]=[\Pi_cF^N,Q]$ exactly.
+Equation~\eqref{eq:sectors} gives
+\[
+ \frac{P_N(T)}{qU_N}
+  =e^{-\kappa(T)/2}+O(N^{-1})+O(e^{-\gamma N}/q).
+\]
+This proves \eqref{eq:test} even when $q=1$. A global error
+$o(N)$ before division by $q$ would have been insufficient.
+\end{proof}
+
+\begin{remark}\label[remark]{rem:flat}
+The specialization to $T_0$ also follows from
+Eberhard, Manners and Mrazovi\'c~\cite[Theorem~1.7]{EMM}.
+For even $r$, apply their result to the group $H=G\times C_r$
+of order $N$ and the pointwise product of three bijections onto
+$H$, prescribed to be $(1,t_i)$ at position $i$. In $G^{\ab}$ the
+compatibility condition holds by inversion and evenness of $r$.
+In $C_r$ it prescribes the sum of the $t_i$, leaving $r^{N-1}$
+choices. For each such choice their count is
+\[
+  \left(\exp(-\operatorname{coll}(t)/N^2)+o(1)\right)
+                      rq\,\frac{(N!)^3}{N^N},
+\]
+where $\operatorname{coll}(t)$ counts equal pairs $t_i=t_j$ with
+$i<j$. Averaged over the choices the exponential tends to
+$e^{-1/(2r)}$, since the first $N-1$ letters are independent uniform
+and the last is determined. The sum of the counts is
+$N!r^N P_N(T_0)$, by inverting the third bijection pointwise
+and ordering the triples of a diagonal. This yields
+\eqref{eq:test} at $t=0$ in the perturbation. The tests at nonzero
+parameters also depend on the cell and the three copy indices.
+\end{remark}

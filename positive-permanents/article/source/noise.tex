@@ -1,0 +1,173 @@
+\section{Mixing with the uniform array}\label{sec:noise}
+
+For $0\le\delta\le1$ let $\cW(\delta)$ consist of polystochastic
+arrays $W$ with $W(e)\ge\delta/n$ at every cell. Write
+\[
+ \begin{split}
+ D_n(\delta)&=\sup_{W\in\cW(\delta)}|U(W)-A(W)|,\\
+ D_n^-(\delta)&=\sup_{W\in\cW(\delta)}(A(W)-U(W))_+,\qquad
+ m_n(\delta)=\inf_{W\in\cW(\delta)} U(W).
+ \end{split}
+\]
+Here $x_+=\max(x,0)$. These extrema are attained since $\cW(\delta)$
+is compact and contains $J$. Set $a_3=e^{-1/2}$ and $a_d=1$ for
+$d\ge4$. For convenience record the maximum from
+\cite[Theorem 1.3]{Arrays} in our normalization,
+\begin{equation}\label{eq:max}
+ \frac1n\max_w U(w)=\tau_{d,n}+o(1),\qquad
+ \tau_{d,n}=
+ \begin{cases}
+  e^{-1/4}/2& d=3,\ n\equiv2\pmod4,\\
+  1/2& d\ge5\text{ odd},\ n\equiv2\pmod4,\\
+  a_d&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The maximum is over all polystochastic arrays.
+
+\begin{theorem}\label{thm:noise}
+Let $\delta=\delta_n\in[0,1]$ be any sequence. Then
+\begin{align*}
+ D_n(\delta)\longrightarrow0
+    &\quad\Longleftrightarrow\quad n\delta-\log n\longrightarrow+\infty,\\
+ D_n^-(\delta)\longrightarrow0
+    &\quad\Longleftrightarrow\quad n\delta\longrightarrow+\infty .
+\end{align*}
+If $n\delta-\log n\to t\in\R$ then
+$D_n(\delta)=\tau_{d,n}e^{-t}+o(1)$.
+If $n\delta\to c\in[0,\infty)$ then
+$m_n(\delta)\to a_d(1-e^{-c})$.
+\end{theorem}
+
+The centre $A(W)$ depends on the observed array in dimension three.
+In particular $D_n$ in the transition window measures the largest
+deviation from the corresponding centre. For a particular family
+of arrays the deviation can vanish at smaller values of $\delta$.
+
+\subsection{The binomial identity}
+Put $\rho=1-\delta$ and $w_\rho=\rho w+(1-\rho)J$. Every member
+of $\cW(\delta)$ has this form. For $\rho>0$ subtract the floor
+$\delta/n$ and divide by $\rho$, as in the interpolation in
+\cite[proof of Theorem 1]{Local}. At $\rho=0$ the only choice is $J$.
+For $0\le k\le n$ define
+\[
+  U_k(w)=\frac{k!\, n^k P_k(w)}{(n)_k^d},\quad
+  (n)_k=\frac{n!}{(n-k)!},\qquad
+  g_w(x)=\begin{cases} e^{-\kappa(w)x^2/2}&d=3,\\1&d\ge4.\end{cases}
+\]
+In particular $U_n=U$, $U_k(J)=1$ and $g_w(1)=A(w)$.
+
+\begin{lemma}\label[lemma]{lem:mix}
+For every $0\le m\le n$,
+\begin{equation}\label{eq:binom}
+ U_m(w_\rho)=\sum_{k=0}^m\binom mk\rho^k(1-\rho)^{m-k}U_k(w).
+\end{equation}
+The identity holds for any real array and real $\rho$. For
+polystochastic $w$ and $0\le\rho\le1$, put $p=\rho^n$ and
+$h_n=n^{1-d/2}$. Uniformly in $w,\rho$,
+\begin{align}
+ U(w_\rho)&=pU(w)+(1-p)A(w_\rho)+O_d((1-p)h_n),\label{eq:profile}\\
+ U(w_\rho)&=pU(w)+g_w(\rho)-pA(w)+O_d((1-p)h_n).\label{eq:profile2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Equation \eqref{eq:binom} is the weighted form of the complementary
+board identity of Alayont and Krzywonos \cite[(2)]{AK}. Their
+identity on zero-one arrays extends by multiaffinity in the
+individual entries. Directly, fix the $k$ cells whose terms come
+from $w$ in the product for an $m$-diagonal. There are
+$\binom{n-k}{m-k}^d((m-k)!)^{d-1}$ extensions of their diagonal,
+obtained by choosing the unused letters and matching them to the
+first part. Each extension contributes the factor
+$\rho^k((1-\rho)/n)^{m-k}$ times the product on those $k$ cells.
+Normalizing gives \eqref{eq:binom}.
+
+Take $m=n$ and let $K$ be binomial with parameters $n,\rho$.
+By \cite[Theorem 1.4]{Arrays}, $U_k(w)=g_w(k/n)+O_d(h_n)$
+uniformly for $0\le k<n$. Keeping $K=n$ separate gives
+\[
+ U(w_\rho)=pU(w)+\E g_w(K/n)-pA(w)+O_d((1-p)h_n).
+\]
+In dimension three $|g_w''|\le1$ on $[0,1]$, so the difference
+between $\E g_w(K/n)$ and $g_w(\rho)$ is at most
+$\rho(1-\rho)/(2n)\le(1-p)/(2n)$ by Taylor's theorem.
+In higher dimensions it is zero. This proves \eqref{eq:profile2}.
+To obtain \eqref{eq:profile}, observe that
+\[
+       \kappa(w_\rho)=\rho^2\kappa(w)+(1-\rho^2)/n.
+\]
+Only dimension three needs consideration. Then
+$|g_w(\rho)-A(w_\rho)|\le (1-\rho^2)/(2n)$, and
+$p|A(w_\rho)-A(w)|\le p(1-\rho)\le (1-p)/n$
+by summing the geometric series. The errors retain the factor $1-p$
+all the way to $\rho=1$.
+\end{proof}
+
+\subsection{Small values in every parity}
+For later use put
+\[
+ b_{d,n}(\rho)=\begin{cases}
+  \exp(-(\rho^2+(1-\rho^2)/n)/2)&d=3,\\
+  1&d\ge4 .
+ \end{cases}
+\]
+Since $\kappa(w)\le1$, we have $A(w_\rho)\ge b_{d,n}(\rho)\ge a_d$.
+
+\begin{proposition}\label[proposition]{prop:min}
+For odd $d$ and even $n$, uniformly in $0\le\delta\le1$,
+\begin{equation}\label{eq:fine}
+       m_n(\delta)=(1-p)b_{d,n}(\rho)+O_d((1-p)h_n).
+\end{equation}
+In every parity there are polystochastic arrays $v=v_n$ with
+$\kappa(v)\to1$ and $U(v)\to0$.
+\end{proposition}
+
+\begin{proof}
+The lower bound in \eqref{eq:fine} follows from \eqref{eq:profile}
+and $U(w)\ge0$. Use the group $\Z/n\Z$ in each part, with each
+label used once. Let $T_j$ be the indicator of the cells with
+sum $j$. When $d$ is odd and $n$ even, $U(T_0)=0$ by the sum of
+the labels, and $\kappa(T_0)=1$. Take $v=T_0$ and use
+\eqref{eq:profile} with $w=v$ for the matching upper bound.
+
+In the other parities we vary the weights in Taranenko's two-layer
+construction \cite[Proposition 4]{Survey}. Put
+$v=(1-\xi)T_0+\xi T_1$ with $\xi=n^{-1/2}$ and $n\ge4$.
+Every full diagonal supported on these two layers uses a multiple
+of $n$ cells in $T_1$, since the total label sum is zero.
+Thus
+\[
+ U(v)=(1-\xi)^nU(T_0)+\xi^n U(T_1),\qquad
+ \kappa(v)=(1-\xi)^2+\xi^2 .
+\]
+By \eqref{eq:max}, $U(v)=O_d(n e^{-\sqrt n})$.
+The unequal weights make $\kappa(v)\to1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:noise}]
+Write $M_n=\max_w U(w)$. Subtract $A(w_\rho)$ in
+\eqref{eq:profile}, and for the lower bound take $w$ attaining $M_n$.
+For a constant $C_d$ we get
+\begin{equation}\label{eq:bracket}
+ p(M_n-1)-C_d h_n\le D_n(\delta)\le p(M_n+1)+C_d h_n .
+\end{equation}
+For $D_n^-$, \eqref{eq:profile} gives the upper bound $p+C_dh_n$.
+Taking $w=v$ from \cref{prop:min} gives the lower bound
+$p(a_d-U(v))-C_d h_n$. Thus the two convergence conditions are
+equivalent respectively to $np\to0$ and $p\to0$, by \eqref{eq:max}.
+
+For completeness let $x=n\delta$. Since $p\le e^{-x}$, the
+corresponding conditions on $x$ suffice. On any subsequence
+with $x-\log n$ bounded above, $\delta=O((\log n)/n)$ and
+$\log p=-x+O(x^2/n)=-x+o(1)$. This proves both converses, since
+a subsequence with bounded $x$ also satisfies this estimate.
+For $x-\log n\to t$ we obtain $np\to e^{-t}$, giving the assertion
+on $D_n$ by \eqref{eq:bracket} and \eqref{eq:max}.
+
+Finally, if $x\to c$ then $p\to e^{-c}$ and $\rho\to1$.
+For all $w$, \eqref{eq:profile} bounds $U(w_\rho)$ below by
+$(1-p)a_d-O_d((1-p)h_n)$. For $w=v$ we have
+$\kappa(v_\rho)\to1$ and $U(v)\to0$, so the bound is sharp
+up to $o(1)$. This proves the asserted limit for the minimum.
+\end{proof}
+

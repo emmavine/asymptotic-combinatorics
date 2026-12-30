@@ -1,0 +1,91 @@
+\section{Removing repeated cells}\label{sec:pivots}
+
+\begin{proposition}\label[proposition]{prop:simple}
+In each case of \cref{prop:input},
+\[
+                   |\cS_k|=(c_r+o(1))\,b r^k V_{N,k}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{The local perturbation.}
+For a pivot $a\in[r]$, put $v_a(i)=1-r\ind_{\{i=a\}}$.
+In each block choose three independent uniform pivots $a,b',d$,
+independently between blocks. Use the same three pivots throughout
+a block. For real $|t|<1/(2r^3)$ set
+\[
+ T_t(x_i,y_j,z_\ell)=
+ \frac{1+t v_a(i)v_{b'}(j)v_d(\ell)}{r}
+ \quad\text{if }z=L(x,y)
+\]
+and set all other entries to zero. Since $|v_a(i)|\le r$, the
+weights on the blocks are at least $1/(2r)$. Also
+$\sum_i v_a(i)=0$ and $\sum_i v_a(i)^2=r(r-1)$.
+Thus $T_t$ is admissible and the sum of squares in a block is
+$r+t^2[r(r-1)]^3/r^2$. For every choice of pivots,
+\begin{equation}\label{eq:kappa}
+ \kappa(T_t)=\frac1r+2\alpha t^2,\qquad
+ \alpha=\frac{(r-1)^3}{2r}.
+\end{equation}
+
+Fix $D\in\calD_k$. Suppose $D$ uses $m$ triples of a given block.
+The $m$ copy indices in each part are distinct. On any $s$ of these
+triples, the mean of the product of the $s$ values of $v_a$ is
+\[
+                    \frac{r-s}r+\frac sr(1-r)=1-s,
+\]
+according as the pivot misses or hits one of the indices. Expand the
+product of the $m$ weights and average independently in the three
+parts. After omitting the factor $r^{-m}$, the result is
+\begin{equation}\label{eq:local}
+              p_m(t)=\sum_{s=0}^m\binom ms(1-s)^3t^s .
+\end{equation}
+In particular $p_0=p_1=1$ and $p_2(t)=1-t^2$.
+
+\emph{Comparing the signs.}
+Fix $0<t<1/(2r^3)$. For $m\le r$, positivity of the original
+weights and the signs of the coefficients give $0<p_m(t)\le1$.
+Every odd term of positive degree in \eqref{eq:local} has a
+nonpositive coefficient, so $p_m(-t)\ge p_m(t)$. For $3\le m\le r$
+the terms of degree three alone give
+\begin{equation}\label{eq:gain}
+ p_m(-t)-p_m(t)\ge16\binom m3 t^3\ge16t^3p_m(t).
+\end{equation}
+Write $m_e(D)$ for the multiplicity over cell $e$, and put
+$w=1/(b r^k V_{N,k})$. By independence between blocks,
+\begin{align*}
+ H(t)&=\frac{\E P_k(T_t)}{b V_{N,k}}
+     =w\sum_{D\in\calD_k}\prod_e p_{m_e(D)}(t)\\
+     &=\exp(-1/(2r)-\alpha t^2)+o(1)
+\end{align*}
+by \cref{prop:input} and \eqref{eq:kappa}. The same estimate holds
+at $-t$ and at zero with the corresponding exponent.
+Let $B(t)$ be the contribution to $H(t)$ of the diagonals having
+some $m_e(D)\ge3$. At least one factor gains the multiplier in
+\eqref{eq:gain} and no factor decreases. Consequently
+\[
+              0\le16t^3 B(t)\le H(-t)-H(t)=o(1).
+\]
+Here the small quantity is the weight of these diagonals at the
+fixed positive parameter $t$. We need no estimate on $B(0)$.
+
+\emph{Extracting the constant term.}
+Write $j(D)$ for the number of cells used twice and form the polynomial
+\[
+ F_n(z)=w\sum_{\substack{D\in\calD_k\\ \max_e m_e(D)\le2}}z^{j(D)} .
+\]
+Then $F_n(0)=w|\cS_k|$ and, for $0<t<1/(2r^3)$,
+\[
+ F_n(1-t^2)=H(t)-B(t)=\exp(-1/(2r)-\alpha t^2)+o(1).
+\]
+Its coefficients are nonnegative and their sum is at most
+$H(0)\le2$ for all large $n$. From any sequence of the data with
+$n\to\infty$ extract a subsequence on which every coefficient
+converges, inserting zeros above the degree. On $|z|\le R<1$ the
+tail after degree $j$ is bounded by $2R^{j+1}$. The limit is thus
+analytic on the open unit disc. On the interval
+$1-1/(4r^6)<z<1$ it equals
+$\exp(-1/(2r)-\alpha(1-z))$. By the identity theorem its value at
+zero is $c_r$. This proves $F_n(0)=c_r+o(1)$ uniformly, since any
+sequence violating this estimate would have such a subsequence.
+\end{proof}

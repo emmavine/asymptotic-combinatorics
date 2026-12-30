@@ -1,0 +1,85 @@
+\section{Copies of the letters}\label{sec:copies}
+
+A three-dimensional array $T$ of order $N$ is \emph{polystochastic}
+if its entries are nonnegative and sum to one on each line obtained
+by fixing two coordinates. A \emph{diagonal} is a set of triples
+with no repeated coordinate in any part. Put
+\[
+ P_k(T)=\sum_{|D|=k}\prod_{e\in D}T(e),\qquad
+ V_{N,k}=\frac{(N)_k^3}{k!\,N^k},\qquad
+ \kappa(T)=\frac{1}{N^2}\sum_e T(e)^2,
+\]
+where $D$ runs over diagonals. The constant array $1/N$ has
+$P_k=V_{N,k}$. Write $U_N=V_{N,N}=(N!)^2/N^N$.
+Since every entry of $T$ is at most one and the sum of all entries
+is $N^2$, we have $0\le\kappa(T)\le1$.
+
+Give each letter $x$ of $L$ copies $x_1,\dots,x_r$. The triples
+$(x_i,y_j,z_\ell)$ with $z=L(x,y)$ form the block of the cell
+$(x,y)$. Define $T_0$ to be $1/r$ on these blocks and zero elsewhere.
+Every line meets one block in $r$ entries, so $T_0$ is polystochastic.
+We call a polystochastic array $T$ on the copies \emph{admissible}
+if $T$ vanishes outside the blocks and $T\ge T_0/2$.
+
+Let $\calD_k$ be the diagonals of size $k$ supported on the blocks.
+The projection of a triple in a block is the underlying cell.
+Write $\cS_k\subseteq\calD_k$ for the diagonals with injective
+projection, and call these diagonals \emph{simple}.
+This distinction is essential for counting plexes as opposed
+to multiplexes, which allow repetition~\cite{Multi}.
+
+\begin{lemma}\label[lemma]{lem:lifts}
+If $S$ is a partial $r$-plex of size $k$, put
+$d_x(S)=r-\deg_S(x)$ for each of the $3n$ letters $x$.
+There are exactly
+\[
+                  \frac{(r!)^{3n}}{\prod_x d_x(S)!}
+\]
+diagonals in $\cS_k$ projecting onto $S$.
+\end{lemma}
+
+\begin{proof}
+For each letter $x$ assign distinct copies to its occurrences in $S$.
+This gives $(r)_{\deg_S(x)}=r!/d_x(S)!$ choices independently for
+each $x$. Each cell then specifies one triple. Conversely the unique
+triple over each selected cell recovers all the assignments.
+\end{proof}
+
+We will use two estimates for the weighted sums.
+
+\begin{proposition}\label[proposition]{prop:input}
+For admissible $T$ one has, uniformly,
+\begin{equation}\label{eq:test}
+ \frac{P_k(T)}{b V_{N,k}}=\exp(-\kappa(T)/2)+o(1)
+\end{equation}
+in the following two cases.
+\begin{enumerate}
+\item $k=N-h$ for fixed $h\ge1$, $L$ arbitrary, $b=1$.
+\item $k=N$, $L=L_G$, $r$ even, $b=|G^{\ab}|$.
+\end{enumerate}
+\end{proposition}
+
+For the first case, Theorem~C of~\cite{Partial} gives, for every
+polystochastic $T$ and every $k<N$,
+\[
+ \frac{P_k(T)}{V_{N,k}}=
+    \exp\left(-\frac{\kappa(T)k^2}{2N^2}\right)
+    \left(1+O(N^{-1/2})\right).
+\]
+Replacing $k^2/N^2$ by one in the exponent costs at most $h/N$
+in the ratio. We prove the second case in \cref{sec:groups}.
+The use of perturbations will require the estimate for all admissible
+arrays, including ones whose entries vary from block to block.
+
+\begin{proposition}\label[proposition]{prop:omit}
+Let $k=N-h$ for fixed $h\ge2$. For any polystochastic array $T$ of
+order $N$, write $P_k^{a,b}(T)$ for the sum restricted to diagonals
+omitting distinct letters $a,b$ of the same part. Uniformly in the
+array, part and pair,
+\[
+                     P_k^{a,b}(T)=o(V_{N,k}/N).
+\]
+\end{proposition}
+
+We prove this in \cref{sec:omit}. It will be used only for the
+passage from simple diagonals to ordinary counts at deficit at least two.

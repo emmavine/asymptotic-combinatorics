@@ -1,0 +1,61 @@
+\section{Proof of the bounds}\label{sec:consequences}
+
+\begin{proof}[Proof of \cref{prop:bounded}]
+By \cref{lem:few} it remains to bound the real part of the sum
+in \eqref{eq:finite} below under \eqref{eq:safe}. Assume $Q\ge1$.
+For any fixed $K\ge1$ obtain $K'$ and $M$ from \cref{lem:read}
+and then $\eta>0$ from \cref{lem:correct}. Choose a new cutoff
+$K^+>K$, at least $K'$, with $Qe^{-K^+}\le\eta/4$.
+If $\cA(K)=\cA(K^+)$ and $K^+\le sn$, then \cref{lem:read}
+applies at $K$. Condition \eqref{eq:safe} rules out
+\eqref{eq:forced}, as $q\le |G|\le Q$. Hence for sufficiently large
+$n$,
+\[
+ \Re\sum_{u\in\cA(K)} W(u)\ge |G|\eta-\eta/2\ge\eta/2 .
+\]
+The remaining terms up to $sn$ have total modulus at most
+$Qe^{-K^+}$.
+
+Start at $K=1$ and repeat the choice of $K^+$ a total of $Q$ times.
+Each choice uses the probability bound for the \emph{preceding}
+cutoff. All these cutoffs are fixed before $n$ and $w$ are chosen.
+Take $n$ so large that they lie below $sn$ and all the estimates
+hold simultaneously. The cardinalities start at one or more and
+end at most $Q$, so two consecutive sets coincide. The minimum
+of the finitely many $\eta/4$ is a uniform positive lower bound
+for the real part in \eqref{eq:finite}. Since $A(w)\ge e^{-1/2}$,
+this proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:diffuse}]
+Take $v=w\ind_{\{nw\le C\}}$ and $\beta=\E_0(nv)$. By
+\eqref{eq:light}, $\beta\ge\alpha$ and
+$R_2(v)\le C\beta\le (C/\alpha)\beta^2$. Apply
+\cref{prop:bounded} with $D=C/\alpha$ and $Q=\floor D$.
+If $d$ is even or $n$ is odd, \eqref{eq:safe} holds automatically.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:dyadic}]
+Take $v=w$, $\alpha=1$, $D=2^t-\min(\eps,1)$ and $Q=2^t-1$.
+Any divisor $q$ of $n$ with odd quotient is divisible by $2^t$.
+Thus \eqref{eq:safe} holds, giving both bounds.
+
+For sharpness let $d$ be odd and take $q=2^t$. Label each part by
+$\Z/q\Z$ with $m$ letters of each label. Put weight $1/m$ on
+cells whose labels sum to zero and zero elsewhere. Every line
+has $m$ positive entries, so the array is polystochastic and
+$R_2=n/m=q$. In a full diagonal the sum of all labels is
+\[
+        dm\sum_{y\in\Z/q\Z}y=dm(q/2)=q/2\ne0 \quad\text{in }\Z/q\Z.
+\]
+It cannot be supported on the positive entries.
+\end{proof}
+
+\begin{remark}
+For equal codegrees with $r/n\ge1/2+\eta$, \cref{thm:spectral}
+improves the ratio in \eqref{eq:matchings} to
+$1+O_{d,\eta}(1/n)$ in every parity, since $R_2=n/r$ then has a
+fixed gap below two. In particular for $n\equiv2\pmod4$ this
+short proof reaches the same boundary.
+\end{remark}
+

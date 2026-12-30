@@ -1,0 +1,31 @@
+\newcommand{\leanabstract}{The positivity, counting, spectral and noise estimates have been verified in Lean 4.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+
+The accompanying proofs use Lean 4.36.0 and Mathlib 4.36.0.
+The file \texttt{Challenge.lean} lists sixteen statements in
+the namespace \texttt{PositivePermanents}. The file
+\texttt{Solution.lean} imports their proofs. Diagonals are unordered sets of cells
+with injective projections. In the uniform estimates the order
+threshold precedes the choice of array or hypergraph.
+
+The formal results include \cref{thm:diffuse,thm:dyadic}, both
+counting bounds and the example at equality. The upper bound
+in \cref{thm:dyadic} follows by taking $Q=2^t-1$ in
+\texttt{bounded}, the statement of \cref{prop:bounded}.
+In \cref{thm:spectral} Lean accepts any upper bound for
+the centred correlation. For \cref{thm:noise} the code uses
+suprema and an infimum without requiring attainment. It proves
+the binomial identity, both approximations of \cref{lem:mix},
+the two equivalences and both limits, as well as \eqref{eq:fine}.
+
+Some intermediate estimates differ. For \cref{lem:correct}
+the formal proof gives a direct lower bound of $|T|/2$ for the
+growth of an aperiodic sum on adding a set $T$ of size at least
+two. This suffices in place of the sharper \eqref{eq:kneser}.
+In \cref{prop:min} the formal proof only needs $U(v)\le1024/n$
+for the two-layer example at large orders. The verification
+excludes these sharper intermediate estimates, the historical
+comparisons and numerical thresholds for the order.
+}
+
