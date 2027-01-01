@@ -1,0 +1,111 @@
+version: "v0.4"
+
+project:
+  name: "Splitting Latin squares and Steiner triple systems into plexes of prescribed sizes"
+  description: >-
+    Every sufficiently large Latin square and Steiner triple system has ordered
+    partitions into plexes of all admissible sizes of positive proportion, and
+    their number is given by the entropy of the proportions. In particular every
+    large Latin square of order divisible by 8 splits into four n/4-plexes.
+  authors: ["Emma Vine"]
+  responsible_maintainers: ["Emma Vine"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05B07", "05A16", "05C65", "05C70"]
+
+sources:
+  - title: "Splitting Latin squares and Steiner triple systems into plexes of prescribed sizes"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25872232"
+    type: "original-proof"
+    relationship: "formalizes"
+    location: "Theorem 1.2, Corollary 1.1 and the colouring of order 8 in Section 1 of ../article/latin-splittings.pdf"
+    note: "The formal proof has the same main steps, with the differences listed in the article."
+  - title: "Proper plexes in Latin squares and Steiner triple systems"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25867516"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem 1.3 and Section 8, Question 2"
+    note: "The theorem with one large part. Its formalization is reused here."
+  - title: "Indivisible partitions of latin squares"
+    authors: ["Judith Egan", "Ian M. Wanless"]
+    id: "doi:10.1016/j.jspi.2010.06.020"
+    type: "paper"
+    relationship: "background"
+    note: "Partitions of Latin squares into plexes."
+  - title: "A generalization of plexes of Latin squares"
+    authors: ["Kyle Pula"]
+    id: "arXiv:1008.0176"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem 3 and Section 3"
+    note: "A signed integral weight and a question about partitions into proper plexes."
+
+status:
+  scope: >-
+    The four theorems of Challenge.lean, with existence and a two-sided count
+    for Latin squares and Steiner triple systems. The order threshold is
+    existential and depends only on the lower bound for the proportions, the
+    number of parts and the error. Parts are labelled. No explicit threshold is
+    given. The sharper error in the exponent mentioned in the last section of the
+    article, a number of parts growing with the order and sizes of sublinear
+    degree are outside the scope. The four deliberate statement placeholders
+    in Challenge.lean are excluded from the proof statistics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LatinSplittings.ordered_splittings"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinSplittings.four_quarters"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinSplittings.four_quarters_explicit"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinSplittings.cyclic_eight"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Astra 6.3"]
+      framework: "Claude Code (for Claude), Codex (for Astra)"
+      tool_setup: "Claude Opus 5.6 (Anthropic), used through Claude Code, found the proof and wrote the Lean code in Splitting. The reused ProperPlex library was written by Astra 6.3, used through Codex."
+  notes: >-
+    The author directed the project. The directories Port and SteinerShape of
+    Splitting are mechanical adaptations of modules of ProperPlex. The file
+    NOTICE gives the details.
+
+fidelity:
+  divergences: >-
+    Rows, columns, symbols and points are indexed by Fin n. An ordered partition
+    is a colouring of the cells or blocks, and the count is the number of such
+    colourings. The error o(1) in the article is stated with an arbitrary positive
+    epsilon and a threshold independent of the object and of the sizes. The proof
+    uses finite Fourier sums on a grid in place of integrals, and a finite transfer
+    argument in place of the theorem of Hastad used in the article.
+
+review:
+  status: "agent-reviewed"
+  notes: "No human expert has reviewed the proofs. A separate AI session audited the definitions, the quantifiers, examples satisfying the hypotheses, the adapted modules and the axioms. Another AI session reviewed the article."

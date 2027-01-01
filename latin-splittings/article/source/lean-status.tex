@@ -1,0 +1,46 @@
+% The only place where the state of the formal verification is described.
+\newcommand{\leanabstract}{The existence and counting statements have been verified in Lean~4.}
+
+\newcommand{\leansection}{%
+\section*{Formal verification}
+We used Lean 4.36.0 and Mathlib v4.36.0. All names below are in the namespace \texttt{Splitting}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Declaration & Scope \\
+\midrule
+\Cref{thm:main} & \texttt{ordered\_splittings\_all} & Both structures, existence and number \\
+\Cref{cor:quarters} & \texttt{four\_quarters\_all} & With the definition of a partition \\
+\Cref{cor:quarters} & \texttt{four\_quarters\_explicit} & With rows, columns and symbols \\
+Square of order $8$ & \texttt{cyclic\_eight} & The colouring in the introduction \\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal definitions require bijections in each row and column of a square, and exactly one triple per pair of distinct points in a
+Steiner triple system. Ordered partitions are colourings of the cells, and the parts are labelled even if their sizes are equal. For each
+$\eps>0$ the formal theorem gives one threshold $n_0(\alpha,m,\eps)$ for all objects and all $k_1,\dots,k_m$, beyond which a partition exists and the
+number of partitions lies between $\exp((H-\eps)N)$ and $\exp((H+\eps)N)$. The rate in \cref{sec:questions} has not been
+formalized for \cref{thm:main}. The proofs use only the standard axioms of Lean.
+
+\emph{What is reused.} The definitions, the selection of $X$ and $G$ (\cref{thm:selection}) and the arithmetic behind \cref{lem:divisible} are
+imported from the formalization of~\cite{V}. The analysis behind \cref{thm:analysis} was formalized there for probabilities with
+a large part. Its modules that do not depend on the definition of these probabilities are imported. The other $117$ were
+adapted after condition \eqref{eq:largepart} had been removed from the
+hypotheses. Apart from names, $106$ of them are unchanged, $7$ differ in at most three lines, and $4$ short modules that pass
+the hypotheses on were rewritten. The formal version of \cref{lem:eighteen} was adapted in the same way from the part of~\cite{V} on
+Steiner triple systems of order divisible by $3$, without the hypothesis on the order. The adapted modules confirm the corresponding claim for the formal
+analysis, namely that it does not use the condition.
+
+\emph{Differences between the two proofs.} The formal proof has the same main steps, namely the balanced weight, the separation argument, the
+inequality for one integral relation, and the three cases of \cref{sec:steiner,sec:often,sec:crossings}. It differs from the text in the following points.
+\begin{itemize}
+\item The logarithm is replaced by an integer parameter $r$ with $r^{1000}\le n$, and the exponents are different.
+\item We scale relations up before rounding, so that $Y\ge n$ in \cref{prop:one}. The formal proof does not use this. It proves the
+inequality for every $b$ and treats small $Y$ separately, by rounding $b$ to integers.
+\item In \cref{sec:proofmain} the correction of the phases uses \cref{lem:transfer}, which rests on H{\aa}stad's theorem. The formal
+proof uses a finite Fourier argument on a grid instead. H{\aa}stad's theorem is not formalized. The analysis is also carried out on a finite grid, as explained in~\cite{V}.
+\item In \cref{sec:often} the formal proof takes the subgroup for one type from a theorem on sets of small doubling in Mathlib, and derives the
+statement for the other types from it.
+\item In \cref{sec:crossings} the formal proof does not list the crossings. It uses a closed formula for their signed number.
+\end{itemize}
+}

@@ -1,0 +1,51 @@
+\section{Steiner triple systems}\label{sec:steiner}
+
+In this section we prove \cref{prop:one} for Steiner triple systems. The next lemma holds for all orders. It says that the phase
+$\varphi$ is nearly an $18$-th root of unity at \emph{every} point.
+
+\begin{lemma}\label[lemma]{lem:eighteen}
+Let $j$ and $\varphi$ satisfy \textup{(J3)} and \textup{(J4)} in a Steiner triple system of large order $n$. Then for every point
+$v$ there are $A_v\in\Z$ and $\xi_v\in\R$ with
+\[
+ \varphi_v\equiv\frac{2\pi A_v}{18}+\xi_v\pmod{2\pi},\qquad|\xi_v|\le\frac1{100}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathrm z_v=e^{\ii\varphi_v}$ and $S_t=\sum_v\mathrm z_v^t$ for $t=1,2,3$. For a point $v$ let $|j|_v=\sum_{e\ni v}|j_e|$.
+For a block $\{v,v',v''\}=e$ we have
+$\mathrm z_v^t\mathrm z_{v'}^t-\overline{\mathrm z_{v''}^t}=\overline{\mathrm z_{v''}^t}(e^{\ii t\varphi_e}-1)$. The map $v'\mapsto v''$
+is a permutation of the points other than $v$. Summing over all $v'\ne v$ and using (J4),
+\begin{equation}\label{eq:reflection}
+ \big|\mathrm z_v^t(S_t-\mathrm z_v^t)-\overline{(S_t-\mathrm z_v^t)}\big|\le2\sum_{e\ni v}\frac{2\pi t|j_e|}q\le\frac{C|j|_v}n .
+\end{equation}
+By (J3), $|j|_v\le nK$ for each $v$, and $\sum_v|j|_v\le3nK$.
+
+\emph{One of the sums is large.} We show that $|S_t|\ge\frac n{10}$ for some $t\in\{1,2,3\}$. Suppose that
+$|S_1|,|S_2|<\frac n{10}$. For $t=1$, \eqref{eq:reflection} reads
+$\mathrm z_vS_1-\mathrm z_v^2-\overline{S_1}+\overline{\mathrm z_v}=\eps_v$ with $\sum_v|\eps_v|\le CK$. Summing over $v$ gives
+\[
+ S_1^2-n\overline{S_1}=S_2-\overline{S_1}+O(K),
+\]
+so $\frac9{10}n|S_1|\le|S_2|+|S_1|+O(K)\le\frac n5+O(K)$ and $|S_1|\le1$ for large $n$. Multiplying by $\mathrm z_v$ first and then summing gives
+\[
+ S_1S_2-S_3-|S_1|^2+n=O(K).
+\]
+Hence $|S_3|\ge n-\frac n{10}-1-O(K)\ge\frac n{10}$.
+
+\emph{Conclusion.} Let $|S_t|\ge\frac n{10}$ and $\omega=\overline{S_t}/S_t$, so $|\omega|=1$. By \eqref{eq:reflection},
+$|\mathrm z_v^tS_t-\overline{S_t}|\le CK$ for \emph{all} $v$, so $\mathrm z_v^t=\omega+O(\frac Kn)$. Summing over $v$,
+$S_t=n\omega+O(K)$. We insert this in $\omega S_t=\overline{S_t}$ and get $\omega^2=\overline\omega+O(\frac Kn)$, that
+is, $\omega^3=1+O(\frac Kn)$. So $\mathrm z_v^{3t}=1+O(\frac Kn)$ for all $v$. Since $3t$ divides $18$, we have
+$\mathrm z_v^{18}=1+O(\frac Kn)$, and the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:one} for Steiner triple systems]
+Let $\Xi$ be the set of active blocks with $|j_e|>\frac q{100}$. By (J1) and (J3), $\Xi\cap G=\varnothing$ and
+$|\Xi|\le100nK/q\le n\ell^{-4}$. Let $e\in\cA\setminus\Xi$. By (J4) and \cref{lem:eighteen},
+\[
+ \frac{2\pi}{18}\sum_{v\in e}A_v\equiv\frac{2\pi j_e}q-\xi_e\pmod{2\pi}.
+\]
+The right side has modulus at most $\frac{2\pi}{100}+\frac3{100}<\frac{2\pi}{18}$. So $18$ divides $\sum_{v\in e}A_v$, and
+the right side is a multiple of $2\pi$ of modulus less than $2\pi$. Hence $\frac{2\pi j_e}q=\xi_e$ as real numbers. So
+$j_e=\beta_e$ for all $e\in\cA\setminus\Xi$, with $\beta_v=\frac q{2\pi}\xi_v$. Apply \cref{lem:additive}.
+\end{proof}

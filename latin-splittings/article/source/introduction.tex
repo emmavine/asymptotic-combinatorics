@@ -1,0 +1,214 @@
+\section{Introduction}
+
+\subsection{The question and the result}
+
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with
+$n$ symbols so that each symbol occurs once in each row and once in each
+column. A \emph{$k$-plex} is a set of cells that meets each row, each
+column and each symbol exactly $k$ times. If the cells of a square are
+partitioned into a $k_1$-plex, a $k_2$-plex, \dots, and a $k_m$-plex,
+then $k_1+\dots+k_m=n$. Which lists $k_1,\dots,k_m$ occur in every square?
+
+There is one well-known obstruction. If $n$ is even, the addition table of $\Z_n$ has
+no $k$-plex with $k$ odd, see Wanless~\cite[Theorem~7]{Wanless}. So for
+even $n$ all the $k_i$ have to be even. We show that for parts of
+positive proportion and large $n$ there is no other restriction. Here is the
+simplest new case.
+
+\begin{corollary}\label[corollary]{cor:quarters}
+Every Latin square of sufficiently large order $n$ divisible by $8$ can
+be partitioned into four $\frac n4$-plexes. In other words, its cells can be
+coloured with four colours so that each colour occurs exactly $\frac n4$ times in
+each row, in each column and on each symbol.
+\end{corollary}
+
+For example, this is such a colouring of the addition table of
+$\Z_8$. The entry in row $x$ and column $y$ is the symbol $x+y$, and its
+colour $a$, $b$, $c$ or $d$ is written as an index.
+\[
+\setlength{\arraycolsep}{5pt}
+\begin{array}{cccccccc}
+0_d&1_a&2_b&3_c&4_a&5_c&6_d&7_b\\
+1_b&2_d&3_a&4_a&5_c&6_c&7_d&0_b\\
+2_a&3_c&4_b&5_b&6_d&7_d&0_a&1_c\\
+3_a&4_d&5_d&6_b&7_a&0_b&1_c&2_c\\
+4_c&5_b&6_c&7_a&0_d&1_a&2_b&3_d\\
+5_d&6_a&7_c&0_c&1_b&2_a&3_b&4_d\\
+6_b&7_b&0_a&1_d&2_c&3_d&4_c&5_a\\
+7_c&0_c&1_d&2_d&3_b&4_b&5_a&6_a
+\end{array}
+\]
+
+A \emph{Steiner triple system} of order $n$ is a set of $n$ points with
+a family of $3$-element subsets, called blocks, such that any two points
+lie in exactly one block. Each point lies in $(n-1)/2$ blocks. A
+\emph{$k$-plex} of the system is a set of blocks that contains each point
+exactly $k$ times, also called a $k$-parallel class. It has $kn/3$
+blocks, so $3\mid kn$.
+
+We treat both structures together. Write $\rho=n$ for a Latin square of
+order $n$ and $\rho=\frac{n-1}2$ for a Steiner triple system of order
+$n$. An integer $k$ is \emph{admissible} if one of the following holds.
+\begin{itemize}
+\item We consider Latin squares of odd order.
+\item We consider Latin squares of even order, and $k$ is even.
+\item We consider Steiner triple systems of order $n$, and $3\mid kn$.
+\end{itemize}
+For positive numbers $x_1,\dots,x_m$ with sum $1$ let
+$\Ent(x_1,\dots,x_m)=-\sum_ix_i\log x_i$.
+
+\begin{theorem}\label[theorem]{thm:main}
+For every $\alpha>0$ and $m\ge2$ there is $n_0(\alpha,m)$ such that the
+following holds for every Latin square and every Steiner triple system of order
+$n\ge n_0(\alpha,m)$. Let $k_1,\dots,k_m\ge\alpha\rho$ be admissible
+integers with $k_1+\dots+k_m=\rho$. Then the cells (or blocks) can be
+partitioned into a $k_1$-plex, a $k_2$-plex, \dots, and a $k_m$-plex. The number of
+such ordered partitions is
+\[
+ \exp\Big(\Big(\Ent\Big(\frac{k_1}\rho,\dots,\frac{k_m}\rho\Big)+o(1)\Big)N\Big),
+\]
+where $N$ is the number of cells or blocks, and the $o(1)$ tends to $0$ as
+$n\to\infty$, uniformly in the square or system and in $k_1,\dots,k_m$,
+for fixed $\alpha$ and $m$.
+\end{theorem}
+
+\Cref{cor:quarters} is the case $m=4$, $\alpha=\frac14$ for
+Latin squares. For Steiner triple systems of order $n=18t+1$ we have
+$\rho=9t$, and the theorem gives a partition into three $3t$-plexes when $t$ is large.
+
+In the earlier paper~\cite[Theorem~1.3]{V} we proved \cref{thm:main}
+under the additional condition
+\begin{equation}\label{eq:largepart}
+ \max_ik_i\ge\Big(\frac13+\alpha\Big)\rho .
+\end{equation}
+We asked there~\cite[Section~8, Question~2]{V} whether this condition is necessary, and
+mentioned four equal parts as an example. The answer is that it is not. The
+condition \eqref{eq:largepart} always holds for $m=2$ once $\alpha\le\frac16$, which we may assume, so the
+existence of single plexes is not new here.
+
+\subsection{What was known}
+
+\emph{Typical squares and systems.} Bowtell and
+Montgomery~\cite[Theorem~1.1]{BM} proved that almost every Latin square
+can be partitioned into $n$ transversals, that is, $1$-plexes. Grouping the transversals gives
+partitions with all lists $k_1,\dots,k_m$. Hou and
+Zhang~\cite{HZ} counted these decompositions and proved
+the analogue for almost all Steiner triple systems of order
+$n\equiv3\pmod6$. \Cref{thm:main} concerns \emph{every} large
+square and system. Some of them have no transversal, or no parallel class:
+for Latin squares take the addition table of $\Z_n$ with $n$ even, and for Steiner triple
+systems of infinitely many orders $n\equiv3\pmod 6$ see Bryant and Horsley~\cite{BH}.
+
+\emph{Duplexes.} Rodney's conjecture asks for a $2$-plex, or duplex, in
+every Latin square of order at least two.
+Wanless~\cite[Conjectures~2 and~3]{Wanless} formulated the stronger
+conjecture that every Latin square of order $n$ has $\lfloor\frac n2\rfloor$ disjoint
+duplexes, and verified it up to order $8$. Egan and
+Wanless~\cite[Theorem~4.3]{EWpart} reached order $9$. See
+\cite[Conjectures~1.1 and~1.2]{EWpart} for the attribution to Rodney. This
+conjecture would give the existence part of \cref{thm:main} for Latin squares of even order by taking
+unions. Cavenagh and Wanless~\cite{CW} study which Cayley tables of
+abelian groups can be partitioned into symmetric duplexes, and relate such
+partitions to balanced tournament designs.
+
+\emph{Partitions into plexes.} Egan and Wanless~\cite{EWpart} study
+partitions of Latin squares into plexes that contain no smaller plexes.
+Pula~\cite[Section~3]{Pula} asked whether every Latin square of order
+$n>2$ can be partitioned into proper plexes. For
+large orders this was answered in~\cite{V}. Egan and
+Wanless~\cite{EW} constructed for every even $n>2$ a Latin square with no
+$k$-plex for any odd $k<\lfloor\frac n4\rfloor$.
+
+\emph{Approximate degrees.} Alon, Haxell, Milojevi\'c and
+Verstra\"ete~\cite[Theorem~1.3]{AHMV} proved that a $\rho$-regular
+$3$-uniform hypergraph has, for each $1\le k\le\rho$, a spanning
+subhypergraph with all degrees in $\{k,k+1,k+2\}$. This covers all
+Latin squares and Steiner triple systems, but the degrees need not be equal.
+
+We have found no earlier result on partitions of every large Latin square into
+plexes of prescribed sizes without condition \eqref{eq:largepart}.
+
+\subsection{Idea of the proof}\label{sec:idea}
+
+We recall the method of~\cite{V}. A \emph{letter} is a row, a column or a symbol, or a point of the
+Steiner triple system. Give each cell $e$ a random colour $i\in\{1,\dots,m\}$
+with probability $p^i_e$, independently. The
+probabilities are chosen so that each letter expects $k_i$ cells of colour $i$. One
+has to show that all these numbers are correct with positive probability.
+This probability is an integral over phases $\theta=(\theta_v)$, one
+for each colour $i<m$ and each letter. The integrand is small unless nearly all sums
+$\theta_e=\sum_{v\in e}\theta_v$ are close to multiples of $2\pi$. There can
+be several regions of this kind, and in each of them the contribution must have
+the right sign. This happens if $p^i$ takes the same values as an
+integral weight on a certain list of relations. A \emph{relation} here is a vector
+$(\delta_e)$ of small real numbers $\delta_e\equiv\theta_e\pmod{2\pi}$.
+
+\emph{Where the third comes from.} Pula's weight $\Phi_f$ is an
+integral function on the cells with equal sums at all letters. It
+equals $3-n$ at the cell $f$ of a Latin square, $1$ at the cells that share one letter with $f$, and $0$
+elsewhere. The sum at each letter is $2$. In~\cite{V} one takes
+$p^i=\frac{k_i}nM$ plus small corrections, where $M$ is $\frac n2$ times the average of $\Phi_f$
+over a set $G$ of good cells. The set $G$ contains almost all
+cells, and $M$ is close to $1$ on it. But a cell outside $G$
+can lie in no $\Phi_f$ with the negative coefficient $3-n$, and then $M$ is
+close to $\frac32$ there. So on such a cell the colours $i<m$ need the
+total probability $\frac32\sum_{i<m}\frac{k_i}n$. This is at most $1$
+only if $k_m\ge\frac n3$. This is the source of \eqref{eq:largepart}.
+
+\emph{How it disappears.} We replace $M$ by a weight $Q$ with values in
+$[0,1+\zeta]$, where $\zeta\to0$, which is close to $1$ on $G$ and may be as small as $0$ on
+the cells outside $G$. We need $Q$ to have the same
+letter sums as $M$ and the same value as $M$ on every short relation.
+Then
+\[
+ \frac{k_i}n\big((1-\alpha)Q+\alpha M\big)+\text{small corrections}
+\]
+works for each colour $i<m$. It is bounded below by a positive constant where it
+has to be, because of the term $\alpha M$, and its sum over $i<m$ is at most
+$(1-\alpha)(1+\frac\alpha2)+o(1)<1$.
+
+\emph{Why $Q$ exists.} By separation of convex sets, $Q$ exists unless one linear
+combination of short relations violates a certain inequality. We scale and round this combination,
+and obtain a single integral relation that violates it. Such a relation is described by integers $j_e$, one for
+each cell, which vanish on $G$ and have the same sum $J$ at each letter. One
+must show that
+\begin{equation}\label{eq:introineq}
+ \frac{3n}2J\le\sum_{e}j_e^+ +\text{error},
+\end{equation}
+together with a version in which an arbitrary function $\sum_{v\in e}b_v$ is subtracted. This is
+not obvious. Since $\sum_ej_e=nJ$, the inequality says that if $J>0$ there
+must also be negative $j_e$, of total size about $\frac n2J$. In a
+Latin square the letters have labels $\psi_v\in\Z_n$ such that the
+sum of the three labels of $e$ is $j_e$ modulo $n$. We distinguish two cases.
+
+If some label is repeated often, then almost all labels lie in a proper
+coset structure, and $j_e$ is itself of the form $\sum_{v\in e}r_v$ except on a few
+cells. Then the inequality is easy. This is also what happens in every
+Steiner triple system.
+
+If no label is repeated often, think of $j_e$ as a motion of a label by
+$|j_e|$ unit steps around the cycle $\Z_n$. Each step crosses one of the $n$ cuts
+between consecutive elements. For a fixed letter $x$ we count the signed crossings
+of each cut by the cells containing $x$. The key fact is that this number is
+\emph{exactly zero}, for most letters $x$, unless the cut is one of a small number of
+exceptional cuts. So we can discard all steps across ordinary cuts
+without changing the sums. What remains are the crossings of
+exceptional cuts. Counting them in the three coordinates gives
+\eqref{eq:introineq} with the factor $\frac32$.
+
+\subsection{Limits}
+The number $n_0(\alpha,m)$ is not computed. The proportions
+$k_i/\rho$ are bounded below by a constant, so the theorem says nothing about
+plexes of fixed size. In particular it says nothing about Rodney's
+conjecture, or about partitions of a whole square into duplexes or
+transversals. For even $n$ we do not say which squares have partitions with
+some odd $k_i$.
+
+\subsection{Plan}
+\Cref{sec:setup} fixes the notation. \Cref{sec:quoted} states what we
+use from~\cite{V} and explains why it does not depend on
+\eqref{eq:largepart}. \Cref{sec:prob} states the existence of the weight $Q$
+(\cref{prop:balanced}) and deduces \cref{thm:main}. \Cref{sec:duality} reduces
+\cref{prop:balanced} to an inequality for a single integral relation (\cref{prop:one}).
+\Cref{sec:potentials} proves the easy case of this inequality, \cref{sec:steiner}
+treats Steiner triple systems, and \cref{sec:latin} treats Latin squares.

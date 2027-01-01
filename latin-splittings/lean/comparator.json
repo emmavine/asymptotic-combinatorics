@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LatinSplittings.ordered_splittings",
+    "LatinSplittings.four_quarters",
+    "LatinSplittings.four_quarters_explicit",
+    "LatinSplittings.cyclic_eight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

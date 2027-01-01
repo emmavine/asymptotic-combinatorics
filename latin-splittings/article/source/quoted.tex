@@ -1,0 +1,181 @@
+\section{What we use from the earlier paper}\label{sec:quoted}
+
+\subsection{From probabilities to partitions}
+
+The first result contains the whole analytic part of~\cite{V}. It says that suitable
+probabilities give partitions.
+
+\begin{theorem}[{\cite[Sections~5--7]{V}}]\label[theorem]{thm:analysis}
+Let $m\ge2$ and $c_0,C_0>0$. There are $n_1$ and $C$, depending only on
+$m,c_0,C_0$, such that the following holds for $n\ge n_1$. Let $k_1,\dots,k_m$ be positive
+admissible integers with sum $\rho$, and $\kappa_i=k_i/\rho$. Let $X\subset V$ and let $G\subset\cS$ be a set of
+cells without letters in $X$. Let $p^1,\dots,p^m:\cS\to[0,1]$
+be functions with $\sum_ip^i=1$. Assume the following.
+\begin{enumerate}
+\item[(a)] $|X|\le\ell^{30}$ and $|\cS\setminus G|\le n\ell^{31}$, and
+every letter $v\notin X$ lies in at most $\zeta n$ cells that have no
+letter in $X$ and are not in $G$.
+\item[(b)] If $E_X(\theta)\le T$, then $\norm{\theta_e}\le\ell^{-6}$ for
+all active cells $e$.
+\item[(c)] All star sums of $p^i$ are equal to $k_i$, for $1\le i\le m$.
+\item[(d)] If $e\in R(X)$ then $p^m_e=1$. If $e$ is active, then
+$c_0\le p^i_e\le1-c_0$ for $1\le i\le m$. If $e\in G$, then
+$|p^i_e-\kappa_i|\le C_0\zeta$ for $1\le i\le m$.
+\item[(e)] If $i<m$ and $E_X(\theta)\le T$, and $\delta_e\in(-\pi,\pi]$
+represents $\theta_e$, then
+\[
+ \sum_{e\in\cA}p^i_e\delta_e\equiv k_i\sum_v\theta_v+O(n^{-10})\pmod{2\pi},
+\]
+where the constant in $O(\cdot)$ is at most $C_0$.
+\end{enumerate}
+Then the number of ordered partitions of $\cS$ into a $k_1$-plex, \dots, and a
+$k_m$-plex is at least
+\begin{equation}\label{eq:lower}
+ \exp\Big(\Ent(\kappa_1,\dots,\kappa_m)\,|\cS|-\frac{Cn^2}{(\log n)^3}\Big)>0 .
+\end{equation}
+\end{theorem}
+
+In~\cite{V} this is not stated as a separate theorem. There the $k_i$
+satisfy \eqref{eq:largepart}, and the $p^i$ are the functions built in~\cite[Section~4]{V}. We now
+explain which lines have to be read differently.
+
+\begin{proof}[Proof, from~\cite{V}]
+Put $d=m-1$. Section~5 of~\cite{V} begins with a paragraph that orders the $k_i$
+so that $k_m$ is the largest and deduces $\sum_{i<m}\kappa_i\le\frac23-\alpha$
+from \eqref{eq:largepart}. This is used twice in that paragraph and nowhere else.
+\begin{itemize}
+\item It allows one to apply \cite[Proposition~4.1]{V} to
+each $k_i$ with $i<m$. This yields $p^1,\dots,p^{m-1}$ with the
+properties (a), (b), (c), (e), and with the bounds of (d) for $i<m$.
+\item It gives $\sum_{i<m}p^i_e\le\frac32(\frac23-\alpha)+C\zeta\le1-\alpha$
+for active $e$. With this the paragraph proves
+\cite[display~(5.1)]{V}, that is,
+\[
+ c\le p^i_e\le1-c\quad(e\in\cA),\qquad p^i_e=\kappa_i+O(\zeta)\quad(e\in G)\qquad(1\le i\le m),
+\]
+for $p^m=1-\sum_{i<m}p^i$, where $c=c(\alpha,m)>0$.
+\end{itemize}
+In our theorem all of this is assumed. So this paragraph is replaced by
+the hypotheses (a)--(e), with $c=c_0$. We list what the rest of the argument uses.
+\begin{itemize}
+\item \emph{Section~5 of~\cite{V} after the first paragraph.} The Fourier formula (5.2) uses
+only that the cells are coloured independently with probabilities
+$p^i_e$. The gauge invariance of its integrand is \eqref{eq:gaugesum}, for
+admissible $k_i$. The bounds on the characteristic functions (Lemma~5.1) and on the
+quadratic form of the Gaussian model (display~(5.5)) use $p^i_e\ge c$ for active $e$, and that the
+cells of $R(X)$ have a fixed colour. Lemma~5.2 does not involve the $p^i$. Lemma~5.3 is about Gaussian
+vectors with this quadratic form, and uses only (5.5). Lemma~5.4
+uses (a), the estimate $p^i_e=\kappa_i+O(\zeta)$ on $G$ and a lower bound $\kappa_i\ge c$. Here (d), applied to a
+cell of $G$, gives $\kappa_i\ge c_0-C_0\zeta\ge c_0/2$ for large $n$.
+\item \emph{Section~6 of~\cite{V}.} The classes of phases, the minimisers and all upper bounds use the results of Section~5 and the
+bound on $|X|$. Proposition~6.4, on the classes of low energy, uses in addition the bound on $|\cS\setminus G|$ in (a), (b), (c),
+(e), the estimate on $G$, and $p^i_e=0$ for $e\in R(X)$ and $i<m$, which follows from (d).
+\item \emph{Section~7 of~\cite{V}.} The existence proof combines the results of Section~6
+and gives the lower bound $e^{-Cn\ell}$ for the probability $\mathsf P$ that the
+random colouring is a partition of the required kind. In such a
+colouring all cells of $R(X)$ have colour $m$. By (d) the
+logarithm of the probability of one such partition is
+$\sum_i|S_i|\log\kappa_i+O(\zeta n^2)+O(n\ell^{31})=-\Ent(\kappa_1,\dots,\kappa_m)|\cS|+O(\zeta n^2)$,
+where $S_i$ is the $k_i$-plex. Dividing gives \eqref{eq:lower}.
+\end{itemize}
+Neither the order of the $k_i$ nor the number $\alpha$ appears in these arguments, except through the
+constant $c$.
+\end{proof}
+
+For the reader's convenience we recall how the argument runs. By Fourier
+inversion, $\mathsf P$ is the integral over $\theta\in(\T^V)^{m-1}$ of
+a product over the cells. Outside the region where $E_X(\theta)\le K_0n\ell$ the
+integrand is negligible. This region splits into at most $e^{O(\ell^2)}$
+classes of phases that are close to each other up to gauges. If the
+minimal energy in a class is more than $T$, its contribution is negligible.
+If it is at most $T$, then by (c) and (e) the linear terms of the exponent cancel, and the
+integral over the class is a positive number times the integral around $\theta=0$, up to a small
+error. The latter is computed by a cubic perturbation of a Gaussian integral, and
+its real part is positive.
+
+\subsection{Choice of the good cells}
+
+The second result is the selection of $X$ and $G$. It concerns only the
+structure $\cS$. There are no degrees $k_i$ in it.
+
+\begin{theorem}[{\cite[Section~4.1]{V}}]\label[theorem]{thm:selection}
+Let $n$ be sufficiently large. There are a set $X\subset V$, a set $G\subset\cS$ of cells without
+letters in $X$, and a finite set $\Lambda\subset\T^V$ of phases
+such that (a) and (b) of \cref{thm:analysis} and the following properties hold.
+\begin{enumerate}
+\item[(f)] $|\Lambda|\le2\ell$. If $\Lambda=\varnothing$ then
+$X=\varnothing$ and $G=\cS$.
+\item[(g)] For $\lambda\in\Lambda$ and $e\in\cA$ there is a real number
+$\delta_e(\lambda)\equiv\lambda_e\pmod{2\pi}$ with
+$|\delta_e(\lambda)|\le\ell^{-8}$.
+\item[(h)] For $x\in\R^\Lambda$ put $\delta_e(x)=\sum_\lambda x_\lambda\delta_e(\lambda)$
+for $e\in\cA$, and
+\[
+ \norm x_X=\min_{b\in\R^V}\sum_{e\in\cA}|\delta_e(x)-b_e|
+ +n^{-20}\max_\lambda|x_\lambda| .
+\]
+For a cell $f$ without letters in $X$ put $\Psi_f(x)=\sum_{e\in\cA}\Phi_f(e)\delta_e(x)$.
+Then for all $f,f'\in G$ and $x\in\R^\Lambda$
+\begin{equation}\label{eq:G}
+ |\Psi_f(x)-\Psi_{f'}(x)|\le4|\Lambda|\,\ell^{-20}\norm x_X .
+\end{equation}
+\item[(i)] If $E_X(\theta)\le T$, then there are
+$x\in\{-1,0,1\}^\Lambda$, a gauge $\gamma$ and real numbers $\xi_v$ such
+that
+\begin{equation}\label{eq:decomposition}
+ \theta=\gamma+\sum_\lambda x_\lambda\lambda+\xi\ \text{ in }\T^V,\qquad
+ \sum_v\xi_v^2\le\frac{\ell^{64}}n .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Here (g) is property (I2) of~\cite[Section~4.1]{V}, and \eqref{eq:G} and
+\eqref{eq:decomposition} are the displays (4.4) and (4.5) there. The
+construction is as follows. One starts with $X=\varnothing$ and $\Lambda=\varnothing$. As long as there is
+a phase with $E_X(\theta)\le T$ that is not close to a sum $\sum x_\lambda\lambda$ with
+$x\in\{-1,0,1\}^\Lambda$, one adds it to $\Lambda$, and adds the letters of its
+cells with $\norm{\theta_e}>\ell^{-8}$ to $X$. Otherwise one computes for each $f$
+how much the sums $\Psi_f$ can deviate from their typical values, and adds to $X$ the
+letters that lie in more than $\zeta n$ cells with a large deviation. A
+packing argument bounds $|\Lambda|$, and a volume argument shows that the procedure
+stops. The set $G$ consists of the cells without letters in $X$ that do not have a
+large deviation at the end.
+
+\subsection{Divisibility and transfer}
+
+From now on, $X$, $G$, $\Lambda$ are as in \cref{thm:selection}. For each $\lambda\in\Lambda$ choose a
+real number $\sigma(\lambda)\equiv\sum_v\lambda_v\pmod{2\pi}$, and extend $\sigma$ to a
+linear form on $\R^\Lambda$. If $\Lambda\neq\varnothing$, fix a cell $f_*\in G$. If $x\in\Z^\Lambda$, the numbers $\delta_e(x)$
+represent the phase $\sum_\lambda x_\lambda\lambda$ on the active cells, and
+$\Phi_f=0$ on $R(X)$ for $f\in G$. By \eqref{eq:wsum},
+\begin{equation}\label{eq:cong}
+ \Psi_f(x)\equiv w\sigma(x)\pmod{2\pi}\qquad(f\in G,\ x\in\Z^\Lambda).
+\end{equation}
+So the linear form
+\begin{equation}\label{eq:u}
+ u(x)=\frac{\Psi_{f_*}(x)-w\sigma(x)}{2\pi}
+\end{equation}
+is integer-valued on $\Z^\Lambda$.
+
+\begin{lemma}[{\cite[Lemma~4.2]{V}}]\label[lemma]{lem:divisible}
+Suppose that $w\nmid k$ for some admissible $k$. If $x\in\Z^\Lambda$ and
+$\norm x_X<K_*$, then $u(x)\in w\Z$.
+\end{lemma}
+
+The hypothesis means that $\cS$ is a Latin square of odd order or a Steiner
+triple system of order $n\equiv3\pmod6$. The lemma rests on an arithmetic
+statement about such structures, \cite[Lemma~3.1]{V}.
+
+\begin{lemma}[{\cite[Lemma~4.3]{V}}]\label[lemma]{lem:transfer}
+Let $D=|\Lambda|\ge1$. Let $u_0$ be a linear form on $\R^\Lambda$ such that $\norm x_X\ge K_*$
+whenever $x\in\Z^\Lambda$ and $u_0(x)\notin\Z$. Then there is a linear
+form $u_1$ on $\R^\Lambda$ such that $u_1-u_0$ is integer-valued on
+$\Z^\Lambda$ and
+\[
+ |u_1(x)|\le\frac{D(6D^2+1)}{2K_*}\norm x_X\qquad(x\in\R^\Lambda).
+\]
+\end{lemma}
+
+This follows from the transference theorem of
+H{\aa}stad~\cite{Hastad}. Neither lemma involves the degrees
+$k_i$. Note that $u_0$ may be any real linear form. This will be important.

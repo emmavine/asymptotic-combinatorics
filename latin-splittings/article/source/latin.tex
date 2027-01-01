@@ -1,0 +1,305 @@
+\section{Latin squares}\label{sec:latin}
+
+In this section we prove \cref{prop:one} for Latin squares. So $\rho=q=n$ and $w=2$.
+
+\subsection{Labels}
+
+Let $j$, $J$, $\varphi$ satisfy (J1)--(J4). By (J4) there are $\beta_1,\beta_2,\beta_3\in\T$ and $\psi_v\in\Z_n$ with
+$\varphi_v=\beta_i+\frac{2\pi}n\psi_v$ for $v\in V_i$. The sum $\beta_1+\beta_2+\beta_3$ is a multiple of $\frac{2\pi}n$, since
+$n\varphi_e=0$. Changing $\beta_3$ and all $\psi_v$ with $v\in V_3$, we may assume that it is $0$. Then
+\begin{equation}\label{eq:labels}
+ \psi_{v_1}+\psi_{v_2}+\psi_{v_3}\equiv j_e\pmod n\qquad\text{for every cell }e=\{v_1,v_2,v_3\}.
+\end{equation}
+We call $\psi_v$ the \emph{label} of $v$. For $t\in\Z_n$ let $m_i(t)$ be the number of letters of type $i$ with label
+$t$. For a letter $v$ let $|j|_v=\sum_{e\ni v}|j_e|$. By (J3), $\sum_{v\in V_i}|j|_v\le nK$ for each type. By (J2), $nJ=\sum_ej_e$, and so $|J|\le K$. Let
+\[
+ \mu_1=K\ell^5 .
+\]
+
+\subsection{Labels that are repeated often}\label{sec:often}
+
+Suppose that $\mu=\max_{i,t}m_i(t)\ge\mu_1$. We show that $j$ is a potential outside a small set.
+
+Let $T_1=100K$ and call a letter $v$ \emph{light} if $|j|_v\le T_1$. At most $\frac n{100}$ letters of each type are not light. Let
+$\{a,b,c\}=\{1,2,3\}$ and let $v\in V_c$ be light. At most $T_1$ cells $e\ni v$ have $j_e\neq0$. In the other cells
+a letter of type $a$ with label $t$ is joined with a letter of type $b$ with label $-\psi_v-t$. So
+\begin{equation}\label{eq:reflect}
+ |m_a(t)-m_b(-\psi_v-t)|\le T_1\qquad(t\in\Z_n).
+\end{equation}
+Let $\bar v\in V_c$ also be light and $d=\psi_v-\psi_{\bar v}$. We apply \eqref{eq:reflect} to $v$ at $t$ and to $\bar v$ at $t+d$, and
+get
+\begin{equation}\label{eq:shift}
+ m_a(t+d)\ge m_a(t)-2T_1 .
+\end{equation}
+
+For each type $i$ let $A_i\subset\Z_n$ be the set of labels of the light letters of type $i$, and $D_i=A_i-A_i$. Since each label
+occurs at most $\mu$ times, $|A_i|\ge\frac{0.99n}\mu$. By the choice of $\mu$ and \eqref{eq:reflect}, each type $a$ has a label $x_a$ with
+$m_a(x_a)\ge\mu-T_1$. By \eqref{eq:shift}, applied twice,
+\[
+ m_a(x_a+d+d')\ge\mu-5T_1\ge0.99\mu\qquad(d\in D_b,\ d'\in D_c).
+\]
+Here we used $\mu\ge\mu_1\ge500T_1$. So $|D_b+D_c|\le\frac n{0.99\mu}\le1.03\,|A_b|$.
+
+\emph{$D_b$ is a subgroup.} Let $d=x-y$ with $x,y\in A_b$. The sets $x-A_b$ and $y-A_b$ lie in $D_b$, which has fewer than
+$\frac32|A_b|$ elements. So they have more than $\frac12|A_b|$ elements in common. This means that more than half of the elements $s$ of $A_b$
+satisfy $s-d\in A_b$. If $d'\in D_b$ is a second difference, there is $s\in A_b$ with
+$s-d\in A_b$ and $s-d'\in A_b$. So $d-d'=(s-d')-(s-d)\in D_b$.
+
+\emph{One subgroup for all types.} The subgroup $D_b+D_c$ contains $D_b$ and has at most $1.03|A_b|\le1.03|D_b|$ elements. So
+$D_b+D_c=D_b$. This holds for all pairs of types. Therefore $D_1=D_2=D_3=:H$. Let $\lambda=n/|H|$, so that $H=\lambda\Z_n$ and
+\[
+ \lambda\ge0.99\mu\ge0.99\,K\ell^5 .
+\]
+
+\emph{Integer values of the letters.} The labels of the light letters of type $i$ lie in one coset $\tau_i+H$. At most
+$0.03n^2$ cells contain a letter that is not light, and at most $nK$ cells have $j_e\ne0$. So some cell has three light
+letters and $j_e=0$, and $\tau_1+\tau_2+\tau_3\in H$ by \eqref{eq:labels}. We may choose $\tau_3$ such that
+$\tau_1+\tau_2+\tau_3=0$. We replace $\psi_v$ by $\psi_v-\tau_i$ for $v\in V_i$. Then \eqref{eq:labels} still holds, and
+$\psi_v\in H$ for all light $v$.
+
+For each letter $v$ let $r_v$ be an integer of smallest modulus with $r_v\equiv\psi_v\pmod\lambda$. This makes sense because $\lambda\mid n$. If
+$e\ni v$ and the other two letters of $e$ are light, then $j_e\equiv r_v\pmod\lambda$, and so $|j_e|\ge|r_v|$. There are at least
+$0.98n$ such cells. By (J3), $0.98n|r_v|\le nK$ and hence $|r_v|\le2K$.
+
+Let $\Xi=\{e\in\cA:|j_e|\ge\frac\lambda2\}$. Then $\Xi\cap G=\varnothing$ and
+\[
+ |\Xi|\le\frac{2nK}\lambda\le3n\ell^{-5}\le n\ell^{-4}.
+\]
+If $e\in\cA\setminus\Xi$, then $r_e\equiv j_e\pmod\lambda$ and $|j_e-r_e|<\frac\lambda2+6K<\lambda$. So $j_e=r_e$.
+\Cref{lem:additive} with $\beta=r$ gives $L\le\frac\zeta2Y$, as required.
+
+\subsection{Crossings}\label{sec:crossings}
+
+From now on we assume that
+\begin{equation}\label{eq:rare}
+ m_i(t)<\mu_1=K\ell^5\qquad\text{for all $i$ and $t$.}
+\end{equation}
+Place the elements of $\Z_n$ on a circle. The \emph{cut} $s\in\Z_n$ is the gap between $s-1$ and $s$.
+Let $e$ be a cell, $v$ its letter of type $i$ and $p=\psi_v$. We move a point from $p$ to $p-j_e$ in
+$|j_e|$ unit steps. The $k$-th step, $0\le k<|j_e|$, crosses the cut
+\[
+ p_i(e,k)=\begin{cases}p-k&\text{if }j_e>0,\\p+1+k&\text{if }j_e<0.\end{cases}
+\]
+If $|j_e|>n$ the same cut is crossed several times. Let $x$ be the letter of type $c$ of $e$, and let $a,b$ be the other types. By
+\eqref{eq:labels},
+\begin{equation}\label{eq:match}
+ p_b(e,|j_e|-1-k)=1-\psi_x-p_a(e,k)\qquad(0\le k<|j_e|).
+\end{equation}
+Indeed, let $p,p'$ be the labels of the letters of types $a$ and $b$, so $p+p'=j_e-\psi_x$. If $j_e>0$, the sum of the two
+cuts is $p-k+p'-j_e+1+k$. If $j_e<0$, it is $p+1+k+p'+1+|j_e|-1-k$. Both are equal to $1-\psi_x$.
+
+For a letter $x$ of type $c$ and a type $a\ne c$ let
+\[
+ h^a_x(s)=\sum_{e\ni x}\sgn(j_e)\,\#\{k:p_a(e,k)=s\}
+\]
+be the signed number of crossings of $s$ by the cells containing $x$. By \eqref{eq:match},
+\begin{equation}\label{eq:hmatch}
+ h_x^a(s)=h_x^b(1-\psi_x-s).
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:identity}
+For each type $i$ there is a function $F_i:\Z_n\to\R$ such that for all $\{a,b,c\}=\{1,2,3\}$, all letters $x$ of type
+$c$ and all $s\in\Z_n$
+\[
+ h^a_x(s)=\frac Jn-F_a(s)-F_b(1-\psi_x-s).
+\]
+\end{lemma}
+\begin{proof}
+Since $\sum_t(m_i(t)-1)=0$, there is a unique function $F_i$ with $F_i(t+1)-F_i(t)=m_i(t)-1$ and $\sum_tF_i(t)=0$. For a single cell
+$e$ with label $p$ at type $a$, consider the function $\chi(s)=\sgn(j_e)\#\{k:p_a(e,k)=s\}$. Each unit step shows that
+$\chi(s)-\chi(s+1)=\bOne[s=p]-\bOne[s=p-j_e]$. Now sum over the cells $e\ni x$. By \eqref{eq:labels}, $p-j_e=-\psi_x-p'$, where $p'$ is the
+label of the letter of type $b$. So
+\[
+ h_x^a(s)-h_x^a(s+1)=m_a(s)-m_b(-\psi_x-s).
+\]
+The function $-F_a(s)-F_b(1-\psi_x-s)$ has the same differences. So the two functions differ by a constant.
+Summing over $s$, and using $\sum_sh_x^a(s)=\sum_{e\ni x}j_e=J$, we see that the constant is $\frac Jn$.
+\end{proof}
+
+\subsection{Ordinary cuts are crossed zero times}
+
+Put
+\[
+ R=\ell^4,\qquad T_0=\mu_1K^4R^2\ell^{12}.
+\]
+These are powers of $\ell$. Let $N_i(s)$ be the number of cells $e$ with $p_i(e,k)=s$ for at least one $k$. Call $s$ \emph{charged} at type $i$
+if $N_i(s)\ge\frac nR$, and let $S_i$ be the set of these cuts. Since $\sum_sN_i(s)\le\sum_e|j_e|\le nK$,
+\begin{equation}\label{eq:charged}
+ |S_i|\le KR .
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:zero}
+Let $\{a,b,c\}=\{1,2,3\}$, and let $x_0$ be a letter of type $c$ with $|j|_{x_0}\le T_0$. Let $s\notin S_a$ be a cut such that $t=1-\psi_{x_0}-s\notin S_b$. Then
+$h^a_{x_0}(s)=0$.
+\end{lemma}
+\begin{proof}
+Consider a letter $y'$ of type $a$ and letters $x,x'$ of type $c$. There are $n^3$ triples $(y',x,x')$. Define
+\begin{itemize}
+\item $z$ as the letter of type $b$ in the cell containing $y'$ and $x_0$,
+\item $z'$ as the letter of type $b$ in the cell containing $y'$ and $x'$,
+\item $y$ as the letter of type $a$ in the cell containing $x$ and $z$,
+\item $x''$ as the letter of type $c$ in the cell containing $y$ and $z'$.
+\end{itemize}
+Let $s'=1-\psi_{x'}-t$. We claim that for some triple all the following conditions hold.
+\begin{enumerate}
+\item[(1)] $j=0$ at the four cells $\{y',x_0,z\}$, $\{y',x',z'\}$, $\{y,x,z\}$ and $\{y,x'',z'\}$.
+\item[(2)] $h^a_x(s)=0$.
+\item[(3)] $h^a_{x'}(s')=0$.
+\item[(4)] $h^a_{x''}(s')=0$.
+\end{enumerate}
+We count the triples that violate them.
+
+\emph{Condition \textup{(1)}.} At most $T_0$ letters $y'$ have $j\neq0$ at the first cell. When $(y',x')$ varies, the second cell runs once through
+all cells. The map $y'\mapsto z$ is bijective, so when $(y',x)$ varies, the third cell runs once through all cells. For fixed $y'$, the map $x\mapsto y$ is a bijection onto $V_a$, and $x'\mapsto z'$ is a bijection onto
+$V_b$. So when $(x,x')$ varies, the fourth cell runs once through all cells. By (J3), at most $T_0n^2+3Kn^2$ triples violate (1).
+
+\emph{Condition \textup{(2)}.} If $h^a_x(s)\ne0$, then some cell containing $x$ crosses $s$ at type $a$. The number of these
+$x$ is at most $N_a(s)<\frac nR$. So at most $n^3/R$ triples violate (2).
+
+\emph{Condition \textup{(3)}.} By \eqref{eq:hmatch}, $h^a_{x'}(s')=h^b_{x'}(t)$. As $t\notin S_b$, at most
+$n^3/R$ triples violate (3).
+
+\emph{Condition \textup{(4)}.} Fix $y'$ and $x'$. Then $z$, $z'$ and $s'$ are fixed, and $x\mapsto y\mapsto x''$ is a
+bijection. So at most $N_a(s')$ letters $x$ violate (4). When $x'$ varies, $s'=1-\psi_{x'}-t$ takes each value less than
+$\mu_1$ times, by \eqref{eq:rare}. So at most $n\,\mu_1\sum_sN_a(s)\le\mu_1Kn^2$ triples violate (4).
+
+The total is at most $(T_0+3K+\mu_1K)n^2+2n^3/R<n^3$, which proves the claim. Fix a triple with (1)--(4). By (1) and
+\eqref{eq:labels},
+\[
+ \psi_{x''}=-\psi_y-\psi_{z'}=(\psi_x+\psi_z)+(\psi_{y'}+\psi_{x'})=\psi_x+\psi_{x'}-\psi_{x_0}.
+\]
+Let $t'=1-\psi_x-s$. Then $1-\psi_{x''}-s'=\psi_{x_0}-\psi_x+t=t'$. So by \cref{lem:identity} the conditions (2), (3), (4) say that
+\[
+ F_a(s)+F_b(t')=F_a(s')+F_b(t)=F_a(s')+F_b(t')=\frac Jn .
+\]
+The first expression plus the second minus the third is $F_a(s)+F_b(t)=\frac Jn$. By \cref{lem:identity},
+$h_{x_0}^a(s)=0$.
+\end{proof}
+
+So the numbers $J/n-F_a(s)-F_b(t)$ satisfy a quadrangle condition, and a fourth corner is obtained from three others.
+
+\subsection{Discarding the ordinary crossings}
+
+For a cell $e$ let
+\[
+ a_i(e)=\#\{k:p_i(e,k)\in S_i\}\quad(i=1,2,3),\qquad
+ \hj_e=\sgn(j_e)\min\big(|j_e|,\,a_1(e)+a_2(e)+a_3(e)\big).
+\]
+Every cut is crossed by $e$ at most $1+\frac{|j_e|}n$ times at each type. So by \eqref{eq:charged}
+\begin{equation}\label{eq:asize}
+ |\hj_e|\le a_1(e)+a_2(e)+a_3(e)\le3KR\Big(1+\frac{|j_e|}n\Big).
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:total}
+We have $\big|\frac32nJ-\sum_{e\in\cS}\hj_e\big|\le n\ell^{-5}$.
+\end{lemma}
+\begin{proof}
+For $\{a,b,c\}=\{1,2,3\}$ and a cell $e$ with letter $x$ of type $c$ let
+\[
+ \alpha_c(e)=\#\{k:p_a(e,k)\in S_a\text{ or }1-\psi_x-p_a(e,k)\in S_b\}.
+\]
+By \eqref{eq:match} this is symmetric in $a$ and $b$, and
+\begin{equation}\label{eq:alphabounds}
+ \max(a_a(e),a_b(e))\le\alpha_c(e)\le a_a(e)+a_b(e).
+\end{equation}
+For a letter $x$ of type $c$,
+\[
+ \sum_{e\ni x}\sgn(j_e)\alpha_c(e)=\sum_{s\in S(x)}h_x^a(s),\qquad S(x)=\{s:s\in S_a\text{ or }1-\psi_x-s\in S_b\}.
+\]
+If $|j|_x\le T_0$, then by \cref{lem:zero} the sum on the right does not change if we extend it to all $s$. So it is $J$.
+
+\emph{Heavy letters.} Suppose $|j|_x>T_0$. We claim that
+\begin{equation}\label{eq:sqrt}
+ |h_x^a(s)|\le4\sqrt{\mu_1|j|_x}\qquad(s\in\Z_n).
+\end{equation}
+Let $g$ be the number of pairs $(e,k)$ with $e\ni x$ and $p_a(e,k)=s$. Then $|h_x^a(s)|\le g\le|j|_x$, and
+$g\le\sum_{e\ni x}(1+\frac{|j_e|}n)\le n+K\le2n$. Given $k$ and the sign of $j_e$, the cut $s$ determines the label of the letter of type
+$a$ in $e$, so there are fewer than $2\mu_1$ pairs for each $k$. If $g<4\mu_1$, then $g^2\le4\mu_1|j|_x$. If $g\ge4\mu_1$, let
+$\kappa=\lfloor g/4\mu_1\rfloor$, so that $\frac g{8\mu_1}\le\kappa\le n$. At least $\frac g2$ of the pairs have $k\ge\kappa$. If a cell $e$ occurs in
+$r\ge1$ of these pairs, then $|j_e|>\kappa+(r-1)n\ge r\kappa$. Hence $|j|_x\ge\frac g2\kappa\ge\frac{g^2}{16\mu_1}$. This proves
+\eqref{eq:sqrt}.
+
+There are at most $nK/T_0$ heavy letters of type $c$, and $|S(x)|\le2KR$. By the Cauchy--Schwarz inequality,
+\begin{align*}
+ \Big|nJ-\sum_{e}\sgn(j_e)\alpha_c(e)\Big|
+ &\le\frac{nK}{T_0}|J|+8KR\sqrt{\mu_1}\sum_{x\text{ heavy}}\sqrt{|j|_x}\\
+ &\le\frac{nK^2}{T_0}+8KR\sqrt{\mu_1}\cdot\frac{nK}{\sqrt{T_0}}\le9n\ell^{-6},
+\end{align*}
+by the choice of $T_0$.
+
+\emph{Cells with two charged types.} We compare $\frac12\sum_c\alpha_c(e)$ with $|\hj_e|$. If at most one of the numbers
+$a_i(e)$ is not $0$, say $a_i(e)$, then \eqref{eq:alphabounds} gives $\alpha_c(e)=a_i(e)$ for $c\ne i$ and $\alpha_i(e)=0$, so both quantities
+equal $a_i(e)$. In general both lie between $0$ and $a_1(e)+a_2(e)+a_3(e)$. So
+\[
+ \Big|\sum_e\hj_e-\frac12\sum_{c=1}^3\sum_e\sgn(j_e)\alpha_c(e)\Big|\le\sum_{e\in\mathcal D}\big(a_1(e)+a_2(e)+a_3(e)\big),
+\]
+where $\mathcal D$ is the set of cells for which at least two of the $a_i(e)$ are positive. Let $h=K^2R\ell^6$. By
+\eqref{eq:asize} and (J3), the cells with $|j_e|\ge h$ contribute at most
+\[
+ 3KR\Big(\frac{nK}h+K\Big)\le4n\ell^{-6}.
+\]
+If $e\in\mathcal D$ and $|j_e|<h$, then for two types the label of the letter of $e$ has distance at most $h$ from a charged
+cut. By \eqref{eq:charged} and \eqref{eq:rare} there are at most $(2h+1)KR\mu_1$ such letters of each type, and two letters
+determine the cell. So these cells contribute at most $3\big((2h+1)KR\mu_1\big)^2\cdot6KR$, which is a power of $\ell$.
+
+Adding everything, $|\frac32nJ-\sum_e\hj_e|\le\frac32\cdot9n\ell^{-6}+5n\ell^{-6}\le n\ell^{-5}$.
+\end{proof}
+
+\subsection{End of the proof}
+
+For a letter $v$ of type $i$ let $\tau_v\ge0$ be the largest integer such that the cuts $\psi_v+1,\dots,\psi_v+\tau_v$ all lie in $S_i$. So
+$\tau_v\le|S_i|\le KR$, and the cut $\psi_v+\tau_v+1$ is not charged at type $i$. A cell $e\ni v$ with $j_e<-\tau_v$ crosses this
+cut at type $i$. Hence
+\begin{equation}\label{eq:fewlong}
+ \text{fewer than }\frac nR\text{ cells }e\ni v\text{ have }j_e<-\tau_v .
+\end{equation}
+By \cref{lem:spread} we may subtract a real gauge from $b$ so that
+\begin{equation}\label{eq:bspread}
+ \sum_{v\notin X}|b_v|\le\frac CnY .
+\end{equation}
+Let $u_v=(-b_v-\tau_v)^+$.
+
+\emph{The sum of the $u_v$.} If $v\notin X$ then $u_v\le|b_v|$. Let $v\in X$. By \eqref{eq:fewlong}, at least $n-|X|-\frac nR\ge\frac n2$
+cells $e\ni v$ have $j_e\ge-\tau_v$ and their two other letters $v',v''$ outside $X$. They lie in $\cA\setminus G$, and
+$z_e=j_e-b_e\ge-\tau_v-b_v-|b_{v'}|-|b_{v''}|$. So
+$u_v\le z_e^++|b_{v'}|+|b_{v''}|$. Summing over these cells and over $v\in X$ we get
+\[
+ \frac n2\sum_{v\in X}u_v\le Y+|X|\sum_{v'\notin X}|b_{v'}|\le2Y .
+\]
+Together with \eqref{eq:bspread},
+\begin{equation}\label{eq:usum}
+ \sum_{v\in V}u_v\le\frac CnY .
+\end{equation}
+
+\emph{The sum $L$.} By \eqref{eq:L}, \cref{lem:total} and $n\sum_vb_v=\sum_{e\in\cS}b_e$,
+\[
+ L\le n\ell^{-5}+\sum_{e\in\cS}(\hj_e-b_e)+\sum_{e\in G}b_e-\sum_{e\in\cA\setminus G}z_e^+ .
+\]
+On $G$ we have $j_e=\hj_e=0$. So
+\begin{equation}\label{eq:Lsplit}
+ L\le n\ell^{-5}+\sum_{e\in\cA\setminus G}\big((\hj_e-b_e)-(j_e-b_e)^+\big)+\sum_{e\in R(X)}(\hj_e-b_e).
+\end{equation}
+
+\emph{Cells in $\cA\setminus G$.} If $j_e\ge0$ or $\hj_e=j_e$, then $\hj_e\le j_e$ and the term is at most $0$. Let $B$ be the set of the
+other cells in $\cA\setminus G$. For $e\in B$ we have $j_e<0$ and $a_1(e)+a_2(e)+a_3(e)<|j_e|$. Let $v_i$ be the letter of type $i$ of $e$. If
+$|j_e|\le\tau_{v_i}$ for some $i$, then all cuts that $e$ crosses at type $i$ are charged, and $a_i(e)=|j_e|$, a contradiction. So
+$|j_e|>\tau_{v_i}$ for all $i$. Then the first $\tau_{v_i}$ cuts crossed at type $i$ are charged, and $a_i(e)\ge\tau_{v_i}$. Hence
+$\hj_e\le-\tau_{v_1}-\tau_{v_2}-\tau_{v_3}$ and
+\[
+ \hj_e-b_e\le\sum_{v\in e}(-b_v-\tau_v)\le\sum_{v\in e}u_v .
+\]
+By \eqref{eq:fewlong} each letter lies in fewer than $\frac nR$ cells of $B$. So the first sum in \eqref{eq:Lsplit} is at most
+$\frac nR\sum_vu_v$.
+
+\emph{Cells in $R(X)$.} Here $-b_v\le u_v+\tau_v\le u_v+KR$. Each letter lies in at most $|X|$ cells of $R(X)$, and $|R(X)|\le|X|^2$. By
+\eqref{eq:asize} and (J3), the second sum in \eqref{eq:Lsplit} is at most
+\[
+ 3KR\big(|X|^2+K\big)+3KR|X|^2+|X|\sum_vu_v\le n\ell^{-5}+|X|\sum_vu_v .
+\]
+
+\emph{Conclusion.} By \eqref{eq:usum} and the hypothesis $Y\ge n$ of \cref{prop:one},
+\[
+ L\le2n\ell^{-5}+\Big(\frac nR+|X|\Big)\frac CnY\le\big(2\ell^{-5}+2C\ell^{-4}\big)Y\le\frac\zeta2Y,
+\]
+since $R=\ell^4$ and $\zeta=\ell^{-3}$. This completes the proof of \cref{prop:one}, and with it the proofs of
+\cref{prop:balanced} and \cref{thm:main}.\qed

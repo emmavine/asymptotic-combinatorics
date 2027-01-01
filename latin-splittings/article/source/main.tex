@@ -1,0 +1,53 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Splitting Latin squares and Steiner triple systems into plexes of prescribed sizes},pdfauthor={Emma Vine},
+  pdfsubject={Latin squares and combinatorial designs},
+  pdfkeywords={Latin square, plex, Steiner triple system, orthogonal partition, asymptotic enumeration}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title[Splitting Latin squares and Steiner triple systems]%
+{Splitting Latin squares and Steiner triple systems\\into plexes of prescribed sizes}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 05B15, 05B07. Secondary 05A16, 05C65, 05C70}
+\keywords{Latin square, plex, Steiner triple system, orthogonal partition, asymptotic enumeration}
+\begin{abstract}
+Into which plexes can every large Latin square be split? A $k$-plex
+meets each row, column and symbol exactly $k$ times. Fix $m\ge2$ and
+$\alpha>0$, and let $k_1,\dots,k_m\ge\alpha n$ be integers with sum $n$,
+all even if $n$ is even. We prove that every Latin square of
+sufficiently large order $n$ can be partitioned into a $k_1$-plex,
+\dots, and a $k_m$-plex. For example, every large Latin
+square of order divisible by $8$ splits into four $\frac n4$-plexes. An
+earlier theorem required one part to exceed a third of the
+square, and we remove this condition. The same holds for Steiner
+triple systems under the necessary divisibility condition. In both cases
+the number of ordered partitions is $\exp((H+o(1))N)$, where $N$ is the
+number of cells or blocks and $H$ is the entropy of the proportions.
+The new ingredient is a weight on the cells that
+vanishes where the earlier probabilities were too large. Its
+existence reduces by convex duality to an inequality for one integral
+relation at a time. \leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{setup}
+\input{quoted}
+\input{probabilities}
+\input{duality}
+\input{potentials}
+\input{steiner}
+\input{latin}
+\input{questions}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}

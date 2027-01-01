@@ -1,0 +1,81 @@
+\section{Potentials and nearly additive relations}\label{sec:potentials}
+
+A potential that is small on $G$ comes from small numbers $b_v$, apart from the letters in $X$.
+
+\begin{lemma}\label[lemma]{lem:spread}
+Let $b\in\R^V$. There is a real gauge $t$ such that
+\[
+ \sum_{v\notin X}|b_v-t_v|\le\frac Cn\sum_{e\in G}|b_e| .
+\]
+\end{lemma}
+\begin{proof}
+Put $V'=V\setminus X$, $Y_0=\sum_{e\in G}|b_e|$ and $W_0=\sum_{v\in V'}|b_v|$. By (a) each $v\in V'$ lies in
+at most $2\zeta n$ cells that are not in $G$.
+
+\emph{Latin squares.} Let $V_i'=V_i\setminus X$ and $B_i=\sum_{v\in V_i'}b_v$. Adding constants $t_i$ with
+$t_1+t_2+t_3=0$ to $b$ on the three types changes $B_i$ by $t_i|V'_i|$. So after subtracting a real gauge we may assume
+$B_1=B_2=B_3=B$. Let $v\in V_1'$. Each letter of $V_2\cup V_3$ lies in exactly one cell with $v$. Therefore
+\[
+ nb_v+2B=\sum_{e\in G,\,e\ni v}b_e+r_v,
+\]
+where $|r_v|$ is at most $2\zeta n|b_v|$ plus the sum of $|b_{v'}|$ over the letters $v'\in V'$ of other types
+whose common cell with $v$ is not in $G$. A given $v'$ occurs for at most $2\zeta n$ letters $v$, so
+$\sum_{v\in V_1'}|r_v|\le4\zeta nW_0$. Summing over $v$, first with and then without absolute values, we get
+\[
+ \sum_{v\in V_1'}|nb_v+2B|\le Y_0+4\zeta nW_0,\qquad
+ (n+2|V_1'|)\,|B|\le Y_0+4\zeta nW_0 .
+\]
+Hence $n\sum_{v\in V_1'}|b_v|\le(Y_0+4\zeta nW_0)+2n|B|\le3(Y_0+4\zeta nW_0)$. The same holds for the other types,
+and $W_0\le\frac9nY_0+36\zeta W_0$. Since $\zeta\to0$, this gives $W_0\le\frac{10}nY_0$.
+
+\emph{Steiner triple systems.} Let $B=\sum_{v\in V'}b_v$. As each point other than $v$ lies in exactly
+one block with $v$, and $q=\rho-1$, we have
+$qb_v+B=\sum_{e\in G,\,e\ni v}b_e+r_v$ for $v\in V'$, with $\sum_v|r_v|\le C\zeta nW_0$. So
+$\sum_{v\in V'}|qb_v+B|$ and $(q+|V'|)|B|$ are both at most $3Y_0+C\zeta nW_0$, and we conclude as before with $t=0$.
+\end{proof}
+
+The next lemma proves \cref{prop:one} when $j$ is a potential up to a small set of cells.
+
+\begin{lemma}\label[lemma]{lem:additive}
+Let $j$, $J$, $b$, $z$ be as in \cref{prop:one}. Suppose that there are $\beta\in\R^V$ and a set $\Xi\subset\cA\setminus G$ with
+$|\Xi|\le n\ell^{-4}$ such that $j_e=\beta_e$ for all $e\in\cA\setminus\Xi$. Then
+$L\le\frac\zeta2Y$.
+\end{lemma}
+\begin{proof}
+For $e\in G$ we have $\beta_e=j_e=0$. By \cref{lem:spread}, after subtracting a real gauge from $\beta$ we have
+$\beta_v=0$ for all $v\notin X$.
+
+\emph{The value of $J$.} We claim that $\frac3wJ=\sum_v\beta_v$. There are letters outside $X$, of each type in
+the case of a Latin square, that lie in no cell of $\Xi$. Let $v$ be one of them. Its star consists of active cells
+outside $\Xi$, so $J=\sum_{e\ni v}\beta_e$. Since $\beta_v=0$, this is the sum of $\beta_{v'}$ over all letters
+$v'$ that lie in a common cell with $v$. For a Steiner triple system we get $J=\sum_v\beta_v$, and $w=3$. For a Latin
+square it is the sum of $\beta$ over the two other types. Adding the equations for the three types we get
+$3J=2\sum_v\beta_v$, and $w=2$.
+
+\emph{The defect.} Let $c=\beta-b$. On $G$ we have $c_e=-b_e$. By \cref{lem:spread} we can subtract a real gauge from $b$
+such that
+\begin{equation}\label{eq:cspread}
+ \sum_{v\notin X}|c_v|\le\frac Cn\sum_{e\in G}|b_e|\le\frac CnY .
+\end{equation}
+By \eqref{eq:L} and the claim,
+\[
+ L=\rho\sum_vc_v-\sum_{e\in G}c_e-\sum_{e\in\cA\setminus G}z_e^+
+ =\sum_{e\in\cA\setminus G}(c_e-z_e^+)+\sum_{e\in R(X)}c_e .
+\]
+If $e\in\cA\setminus(G\cup\Xi)$ then $z_e=c_e\le z_e^+$. If $e\in\Xi$ we use $c_e-z_e^+\le c_e^+$. So
+\[
+ L\le\sum_{e\in\Xi\cup R(X)}c_e^+\le\sum_{e\in\Xi\cup R(X)}\ \sum_{v\in e}c_v^+ .
+\]
+
+\emph{The letters in $X$.} Let $v\in X$. At least $\rho-|X|-|\Xi|\ge\frac\rho2$ cells $e\ni v$ are not in $\Xi$
+and have their two other letters $v',v''$ outside $X$. Such a cell lies in $\cA\setminus(G\cup\Xi)$, so $c_e=z_e$ and
+$c_v^+\le z_e^++|c_{v'}|+|c_{v''}|$. We sum over these cells and over $v\in X$. Each such cell has only one letter in $X$, and each
+$v'\notin X$ occurs at most once for each $v\in X$. Thus
+\[
+ \frac\rho2\sum_{v\in X}c_v^+\le Y+|X|\sum_{v'\notin X}|c_{v'}|\le\Big(1+\frac{C|X|}n\Big)Y\le2Y .
+\]
+Together with \eqref{eq:cspread}, $\sum_{v\in V}c_v^+\le\frac CnY$.
+
+\emph{Conclusion.} A letter lies in at most $|\Xi|+|X|\le n\ell^{-4}+\ell^{30}$ cells of
+$\Xi\cup R(X)$. So $L\le(n\ell^{-4}+\ell^{30})\frac CnY\le2C\ell^{-4}Y\le\frac\zeta2Y$.
+\end{proof}

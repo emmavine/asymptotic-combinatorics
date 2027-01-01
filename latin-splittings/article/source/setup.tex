@@ -1,0 +1,95 @@
+\section{Setting}\label{sec:setup}
+
+We use the notation of~\cite{V}. Let $\cS$ be a Latin square or a
+Steiner triple system of order $n$. We have a set $V$ of \emph{letters}
+and regard $\cS$ as a set of $3$-element subsets of $V$, called
+\emph{cells}.
+\begin{itemize}
+\item For a Latin square, $V=V_1\cup V_2\cup V_3$, where $V_1$ is the
+set of rows, $V_2$ the set of columns and $V_3$ the set of symbols, taken to be
+disjoint. A cell is $\{v_1,v_2,v_3\}$, where $v_3$ is the symbol in row $v_1$
+and column $v_2$. We call $1,2,3$ the \emph{types}.
+\item For a Steiner triple system, $V$ is the set of points and the
+cells are the blocks.
+\end{itemize}
+The \emph{star} of a letter is the set of cells containing it. For a
+function on the cells, its \emph{star sums} are its sums over the stars. We use the
+following numbers.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+&$|V|$&$\rho$&$q$&$w$&$|\cS|$\\
+\midrule
+Latin square&$3n$&$n$&$n$&$2$&$n^2$\\
+Steiner triple system&$n$&$\frac{n-1}2$&$\frac{n-3}2$&$3$&
+$\frac{n(n-1)}6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each star has $\rho$ cells, so $|\cS|=\rho|V|/3$. Two letters lie in at
+most one common cell. In a Latin square two letters of different types lie in exactly one
+common cell, and in a Steiner triple system any two letters do.
+
+\begin{lemma}[{Pula~\cite[Theorem~3]{Pula}, \cite[Lemma~2.1]{V}}]\label[lemma]{lem:weight}
+For cells $e,f$ let $\Phi_f(e)=|e\cap f|$ if $e\ne f$, and
+$\Phi_f(f)=3-q$. Then $\Phi_f(e)=\Phi_e(f)$, and all star sums of $\Phi_f$
+are equal to $w$. Moreover $\sum_f|\Phi_f(e)|\le4n$ for every
+cell $e$, if $n\ge9$.
+\end{lemma}
+\begin{proof}
+If $v\notin f$, then $v$ lies in exactly one common cell with each letter of $f$, except
+with the letter of its own type in a Latin square. So the star sum at $v$ is $w$. If
+$v\in f$, it is $(\rho-1)+(3-q)=w$. Finally,
+$\sum_f|\Phi_f(e)|=3(\rho-1)+(q-3)\le4n$.
+\end{proof}
+
+For $b\in\R^V$ and a cell $e$ we write $b_e=\sum_{v\in e}b_v$. We call
+the function $e\mapsto b_e$ a \emph{potential}. If $g$ is a function on the cells whose
+star sums are all equal to $a$, then
+\begin{equation}\label{eq:pair}
+ \sum_{e\in\cS}g_eb_e=a\sum_{v\in V}b_v .
+\end{equation}
+In particular $\sum_eb_e=\rho\sum_vb_v$. A \emph{real gauge} is the zero vector for a Steiner
+triple system. For a Latin square it is a vector
+$t\in\R^V$ that is constant on each type, with three constants of sum $0$. If
+$t$ is a real gauge then $t_e=0$ for all $e$ and $\sum_vt_v=0$.
+
+Let $\T=\R/2\pi\Z$, and for $x\in\T$ let $\norm x$ be the distance from
+$x$ to $0$. A \emph{phase} is an element $\theta\in\T^V$. We write
+$\theta_e=\sum_{v\in e}\theta_v$. A \emph{gauge} is a phase $\gamma$ of the
+following form. For a Latin square, $\gamma$ is constant on each type and the three
+constants have sum $0$. For a Steiner triple system $\gamma$ is constant and
+$3\gamma=0$. Then $\gamma_e=0$ for all $e$. If $k$ is admissible, then
+\begin{equation}\label{eq:gaugesum}
+ k\sum_v\gamma_v=0 .
+\end{equation}
+This is clear for Latin squares. For Steiner triple systems the left side is
+$\frac{kn}3\cdot3\gamma$.
+
+For real numbers $\delta=(\delta_e)_{e\in\cS}$ put
+$\Psi_f(\delta)=\sum_e\Phi_f(e)\delta_e$. If
+$\delta_e\equiv\theta_e\pmod{2\pi}$ for all $e$, then, as
+$\Phi_f$ is integral,
+\begin{equation}\label{eq:wsum}
+ \Psi_f(\delta)\equiv w\sum_v\theta_v\pmod{2\pi}\qquad(f\in\cS).
+\end{equation}
+
+For $X\subset V$ let $R(X)$ be the set of cells whose three letters all lie
+in $X$. Since two letters determine at most one cell, $|R(X)|\le|X|^2$, each
+letter lies in at most $|X|$ cells of $R(X)$, and a letter outside $X$ lies in at
+most $|X|$ cells that meet $X$. We call the
+cells outside $R(X)$ \emph{active}, and write
+\[
+ \cA=\cS\setminus R(X),\qquad E_X(\theta)=\sum_{e\in\cA}\norm{\theta_e}^2 .
+\]
+If a cell $f$ contains no letter of $X$, then $\Phi_f=0$ on $R(X)$.
+
+\emph{Conventions.} Let $\ell=\log n$ and
+\begin{equation}\label{eq:parameters}
+ T=\ell^4,\qquad\zeta=\ell^{-3},\qquad K_*=\ell^{10},\qquad K=\ell^{61}.
+\end{equation}
+The letters $C,c>0$ denote constants that may change from line to
+line. They depend only on $\alpha$ and $m$. The order $n$ is assumed to
+be large in terms of these parameters, and all $O(\cdot)$ and $o(\cdot)$ are uniform in
+$\cS$ and in the $k_i$. We write $x^+=\max(x,0)$ and $x^-=\max(-x,0)$. We treat $K$ and the other powers of
+$\ell$ as integers, since rounding them changes nothing.

@@ -1,0 +1,159 @@
+\section{The balanced weight and the probabilities}\label{sec:prob}
+
+\subsection{The mean weight}
+
+Let
+\[
+ M=\frac\rho{w|G|}\sum_{f\in G}\Phi_f .
+\]
+By \cref{lem:weight}, all star sums of $M$ are equal to $\rho$, and
+$M=0$ on $R(X)$. For $v\in V$ let $g_v$ be the number of cells of $G$ containing
+$v$. The definition of $\Phi_f$ gives
+\[
+ M_e=\frac\rho{w|G|}\Big(\sum_{v\in e}g_v-q\,\bOne_G(e)\Big).
+\]
+If $v\in X$ then $g_v=0$. If $v\notin X$, then by (a) at most
+$|X|+\zeta n\le2\zeta n$ cells containing $v$ are not in $G$, so
+$g_v=\rho+O(\zeta n)$. Also $|G|=|\cS|(1+O(\zeta))=\frac{\rho|V|}3(1+O(\zeta))$, and
+$\frac{\rho^2}{w|\cS|}=\frac{3\rho}{w|V|}=\frac12+O(\frac1n)$ for both structures. Hence
+\begin{equation}\label{eq:mean}
+ M_e=1+O(\zeta)\ \text{ if }e\in G,\qquad
+ \tfrac12-C\zeta\le M_e\le\tfrac32+C\zeta\ \text{ if }e\in\cA\setminus G,
+\end{equation}
+because $M_e=\frac j2+O(\zeta)$ for an active cell $e\notin G$ with $j\in\{1,2,3\}$ letters
+outside $X$. In particular $M\ge0$.
+
+\subsection{The balanced weight}
+
+\begin{proposition}\label[proposition]{prop:balanced}
+Let $n$ be sufficiently large and $\Lambda\ne\varnothing$. There is a function $Q:\cS\to\R$ with the following
+properties.
+\begin{enumerate}
+\item[(i)] $Q=0$ on $R(X)$. If $e\in\cA$ then $0\le Q_e\le1+\zeta$. If $e\in G$
+then $|Q_e-1|\le\zeta$.
+\item[(ii)] All star sums of $Q$ are equal to $\rho$.
+\item[(iii)] If $x\in\Z^\Lambda$ and $\norm x_X<K_*$, then
+$\sum_{e\in\cA}Q_e\delta_e(x)=\sum_{e\in\cA}M_e\delta_e(x)$.
+\end{enumerate}
+\end{proposition}
+
+The weight $M$ has the properties (ii) and (iii), but its values go up to $\frac32$. The weight $Q$ has
+no lower bound outside $G$ except $0$. \Cref{sec:duality,sec:potentials,sec:steiner,sec:latin} are devoted
+to the proof of this proposition. We first show that it implies \cref{thm:main}.
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.2} from \texorpdfstring{\cref{prop:balanced}}{Proposition 4.1}}\label{sec:proofmain}
+
+Let $k_1,\dots,k_m$ be as in \cref{thm:main}, in any order, and $\kappa_i=k_i/\rho\ge\alpha$. So
+$\alpha\leq\frac1m\le\frac12$.
+
+\emph{Upper bound for the number.} A $k_i$-plex has
+$k_i|V|/3=\kappa_iN$ cells. So there are at most
+$N!/\prod_i(\kappa_iN)!\le\exp(\Ent(\kappa_1,\dots,\kappa_m)N)$ ordered partitions.
+
+\emph{Lower bound.} We construct $p^1,\dots,p^m$ satisfying the hypotheses of
+\cref{thm:analysis} with $X$ and $G$ from \cref{thm:selection}. Then \eqref{eq:lower} gives
+the existence and the lower bound, since $n^2/(\log n)^3=o(N)$.
+
+\emph{The case $\Lambda=\varnothing$.} Here $X=\varnothing$ and
+$G=\cS$. Put $p^i_e=\kappa_i$ for all $e$ and $i$. Then (c) and (d) are clear. In (e), by \eqref{eq:decomposition} we have
+$\theta=\gamma+\xi$ with $|\xi_e|\le3\ell^{32}n^{-1/2}<\pi$, so $\delta_e=\xi_e$.
+By \eqref{eq:pair} and \eqref{eq:gaugesum}, $\sum_e\kappa_i\xi_e=k_i\sum_v\xi_v\equiv k_i\sum_v\theta_v$.
+
+\emph{The case $\Lambda\neq\varnothing$.} Let $D=|\Lambda|$, so $1\le D\le2\ell$. Let
+$Q$ be as in \cref{prop:balanced}. We
+fix a colour $i<m$ and write $k=k_i$, $\kappa=\kappa_i$. We look for $p=p^i$ of the form
+\begin{equation}\label{eq:form}
+ p=\kappa\big((1-\alpha)Q+\alpha M\big)+\zeta W,
+\end{equation}
+where $W:\cS\to[-1,1]$ vanishes on $R(X)$ and has star sums $0$. Let $\cW$ be
+the set of these functions $W$. In the rest of this section, sums that
+contain $\delta_e(x)$ run over $e\in\cA$. For $x\in\R^\Lambda$ put
+\[
+ \mathsf M(x)=\sum_eM_e\delta_e(x)=\frac\rho{w|G|}\sum_{f\in G}\Psi_f(x),\qquad
+ \mathsf E(x)=\kappa(1-\alpha)\sum_e(M_e-Q_e)\delta_e(x).
+\]
+Then $\sum_e\kappa((1-\alpha)Q_e+\alpha M_e)\delta_e(x)=\kappa\mathsf M(x)-\mathsf E(x)$.
+
+\emph{Step 1. An integral weight.} Write $k=wk_0+k'$ with integers $k_0\ge0$ and
+$0\le k'<w$. The set of $y\in\R^G$ with $y_f\ge0$,
+$\sum_fy_f=\frac kw$ and $\sum_fy_f\Psi_f(\lambda)=\kappa\mathsf M(\lambda)$ for all $\lambda\in\Lambda$
+is a compact polytope. It is not empty, since it contains the point with all
+$y_f=\frac k{w|G|}$. Let $y$ be a vertex. It has at most $D+1$ nonzero
+coordinates. Let $\lfloor y_f\rfloor$ and $\{y_f\}$ be the integer
+and fractional parts. Then $\sum_f\{y_f\}=h+\frac{k'}w$ with an integer $h\ge0$. The function
+\[
+ g=\sum_{f\in G}\lfloor y_f\rfloor\Phi_f+h\,\Phi_{f_*}
+\]
+has integer values, vanishes on $R(X)$, and its star sums are
+$w(\sum_f\lfloor y_f\rfloor+h)=wk_0=k-k'$. Let
+\[
+ F(x)=\sum_eg_e\delta_e(x)+\frac{k'}w\Psi_{f_*}(x)-\kappa\mathsf M(x)
+ =\sum_{f\in G}\{y_f\}\big(\Psi_{f_*}(x)-\Psi_f(x)\big).
+\]
+By \eqref{eq:G}, $|F(x)|\le(D+1)\,4D\ell^{-20}\norm x_X\le\frac\zeta2\norm x_X$.
+
+\emph{Step 2. Correction of the phases.} Consider the linear form
+\[
+ u_0=-\frac{k'}wu+\frac1{2\pi}\mathsf E ,
+\]
+with $u$ as in \eqref{eq:u}. Let $x\in\Z^\Lambda$ with $\norm x_X<K_*$. By
+\cref{prop:balanced}(iii), $\mathsf E(x)=0$. If $k'\neq0$ then \cref{lem:divisible} applies, and
+$u(x)\in w\Z$. So $u_0(x)\in\Z$ in all cases, and $u_0$ satisfies the hypothesis of
+\cref{lem:transfer}. Let $u_1$ be as in that lemma and $U=2\pi u_1$. Then
+\begin{equation}\label{eq:U}
+ U(x)\equiv-2\pi\frac{k'}wu(x)+\mathsf E(x)\pmod{2\pi}\quad(x\in\Z^\Lambda),\qquad
+ |U(x)|\le\frac\zeta2\norm x_X\quad(x\in\R^\Lambda),
+\end{equation}
+because $D\le2\ell$ and $K_*=\ell^{10}$.
+
+\emph{Step 3. Choice of $W$.} By the duality between the $\ell^1$ and
+$\ell^\infty$ norms,
+\[
+ \min_{b\in\R^V}\sum_e|\delta_e(x)-b_e|=\max_{W\in\cW}\sum_eW_e\delta_e(x).
+\]
+Hence $\zeta\norm\cdot_X$ is the support function of the compact convex set of the linear forms
+$x\mapsto\zeta\sum_eW_e\delta_e(x)+\zeta n^{-20}\sum_\lambda z_\lambda x_\lambda$
+with $W\in\cW$ and $\sum_\lambda|z_\lambda|\le1$. A linear form bounded
+by the support function of such a set belongs to the set. We apply this to $F+U$. So there is $W\in\cW$ with
+\begin{equation}\label{eq:W}
+ \zeta\sum_eW_e\delta_e(x)=F(x)+U(x)+O\big(n^{-20}\max_\lambda|x_\lambda|\big)\qquad(x\in\R^\Lambda).
+\end{equation}
+We define $p=p^i$ by \eqref{eq:form} with this $W$.
+
+\emph{Step 4. Property \textup{(e)}.} Let $x\in\{-1,0,1\}^\Lambda$. By \eqref{eq:W}, the
+definition of $F$ and \eqref{eq:U}, modulo $2\pi$,
+\begin{align*}
+ \sum_ep_e\delta_e(x)&=\kappa\mathsf M(x)-\mathsf E(x)+F(x)+U(x)+O(n^{-20})\\
+ &\equiv\sum_eg_e\delta_e(x)+\frac{k'}w\big(\Psi_{f_*}(x)-2\pi u(x)\big)+O(n^{-20}).
+\end{align*}
+The bracket is $w\sigma(x)$. Since $g$ is integral, vanishes on $R(X)$ and has
+star sums $k-k'$, the first sum is congruent to $(k-k')\sigma(x)$. Therefore
+\begin{equation}\label{eq:phase}
+ \sum_ep_e\delta_e(x)\equiv k\sigma(x)+O(n^{-20})\pmod{2\pi}.
+\end{equation}
+Now let $E_X(\theta)\le T$, and write $\theta=\gamma+\sum_\lambda x_\lambda\lambda+\xi$ as in
+\eqref{eq:decomposition}. For active $e$ the number $\delta_e(x)+\xi_e$ represents
+$\theta_e$, and its absolute value is at most
+$D\ell^{-8}+3\ell^{32}n^{-1/2}<\pi$. So $\delta_e=\delta_e(x)+\xi_e$ in (e). Since $p$ has star
+sums $k$ and vanishes on $R(X)$, \eqref{eq:pair} gives $\sum_ep_e\xi_e=k\sum_v\xi_v$. With \eqref{eq:phase} and
+\eqref{eq:gaugesum},
+\[
+ \sum_ep_e\delta_e\equiv k\sigma(x)+k\sum_v\xi_v+O(n^{-20})\equiv k\sum_v\theta_v+O(n^{-20}).
+\]
+
+\emph{Step 5. Properties \textup{(c)} and \textup{(d)}.} We have defined $p^1,\dots,p^{m-1}$. Let
+$p^m=1-\sum_{i<m}p^i$. The star sums of $p^i$ are $\kappa_i\rho=k_i$ for $i<m$, and hence those of
+$p^m$ are $\rho-\sum_{i<m}k_i=k_m$. On $R(X)$ we have $p^i=0$ for $i<m$ and $p^m=1$. On $G$, by
+\eqref{eq:mean} and \cref{prop:balanced}(i), $p^i=\kappa_i+O(\zeta)$ for $i<m$, and so also for $i=m$.
+Let $e$ be active. By \eqref{eq:mean} and $Q_e\ge0$, for $i<m$,
+\[
+ p^i_e\ge\kappa_i\alpha\big(\tfrac12-C\zeta\big)-\zeta\ge\frac{\alpha^2}3 .
+\]
+Moreover $\sum_{i<m}\kappa_i=1-\kappa_m\le1-\alpha$, so
+\begin{align*}
+ \sum_{i<m}p^i_e&\le(1-\alpha)\Big((1-\alpha)(1+\zeta)+\alpha\big(\tfrac32+C\zeta\big)\Big)+m\zeta\\
+ &\le(1-\alpha)\Big(1+\frac\alpha2\Big)+C\zeta\le1-\frac\alpha2 .
+\end{align*}
+Thus $p^m_e\ge\frac\alpha2$. All $p^i_e$ are positive and have sum $1$, so (d) holds with $c_0=\frac{\alpha^2}3$ and
+$C_0$ depending only on $\alpha$ and $m$. This completes the
+proof of \cref{thm:main}, given \cref{prop:balanced}.\qed

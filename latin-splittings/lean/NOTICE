@@ -1,0 +1,29 @@
+Splitting Latin squares and Steiner triple systems into plexes of prescribed sizes
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Splitting contains 151 modules written for this article or adapted for it.
+ProperPlex contains 125 modules. It is a partial copy of the library
+ProperPlex of the directory proper-plexes in the same repository, and its
+files are unchanged. That directory belongs to the article "Proper plexes in
+Latin squares and Steiner triple systems" and has the same author and license.
+
+Two directories of Splitting adapt other files of the same library.
+
+* Splitting/Port is a mechanical adaptation of 117 modules, in which the
+  hypothesis that one part is large has been removed. Apart from names, 106
+  modules are unchanged and 7 differ in at most three lines. The other 4
+  (Colors/Families, Counting/Reduction, Uniform/Main and Final/Closure) are
+  short and were rewritten.
+* Splitting/SteinerShape adapts 8 modules of ProperPlex/SteinerArithmetic.
+  The hypothesis that 3 divides the order has been removed.
+
+Each of these files names its source in the first lines. Splitting/Assemble
+and Splitting/RealTransfer also contain proofs adapted from ProperPlex, as
+noted there.
+
+The build configuration, declaration comparison, source scan, axiom
+inspection and optional kernel replay adapt tools from the author's project
+on the universality of block counts in Latin squares.
+
+Mathlib is a dependency installed separately. Mathematical references
+are listed in the article.

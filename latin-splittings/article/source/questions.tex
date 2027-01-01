@@ -1,0 +1,26 @@
+\section{Remarks and questions}\label{sec:questions}
+
+\emph{Rate.} The proof gives more than the error $o(N)$ in the exponent of \cref{thm:main}. By \eqref{eq:lower} the number of
+ordered partitions is at least
+\[
+ \exp\Big(\Ent\Big(\frac{k_1}\rho,\dots,\frac{k_m}\rho\Big)N-\frac{Cn^2}{(\log n)^3}\Big)
+\]
+with $C$ depending only on $\alpha$ and $m$, and it is at most the same expression with $C=0$.
+
+\emph{Why the jumps matter.} The structure of $j$ has to be used in \cref{prop:one}. Suppose that there were a relation with
+$j_e\ge0$ for all $e$ and $J>0$. Take $b=0$. Then $\sum_ej_e^+=nJ$ in a Latin square, which is less than $\frac32nJ$. No weight with values in
+$[0,1+\zeta]$ could then have the same value as $M$ on this relation. \Cref{prop:one} shows that there is no such relation. Indeed, $J$ is a positive
+integer. Apply the proposition with $b=0$ to $j$ if $J\ge2$ and to $2j$ if $J=1$. In both cases $Y\ge n$, since a cell with a letter
+outside $X$ is active.
+
+\begin{enumerate}
+\item \emph{Many parts.} In \cref{thm:main} the number of parts is fixed and each part has positive proportion. What happens if
+$m$ grows with $n$?
+
+\item \emph{Odd parts in even order.} Let $n$ be even. Which Latin squares of order $n$ can be partitioned into plexes of prescribed sizes some
+of which are odd? For single plexes this is~\cite[Section~8, Question~3]{V}.
+
+\item \emph{Explicit bounds.} Find an explicit order from which every Latin square of order divisible by $8$ splits into four equal
+plexes. Is the statement true for every order divisible by $8$? This would follow from
+the conjecture of Wanless on disjoint duplexes.
+\end{enumerate}

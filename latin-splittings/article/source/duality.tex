@@ -1,0 +1,157 @@
+\section{Reduction to one integral relation}\label{sec:duality}
+
+From here to the end of \cref{sec:latin} we prove \cref{prop:balanced}. Let $\Lambda\neq\varnothing$.
+
+\subsection{Separation}
+
+Let $\cB$ be the set of $Q\in\R^{\cA}$ with $0\le Q_e\le1+\zeta$ for $e\in\cA$ and
+$|Q_e-1|\le\zeta$ for $e\in G$. Let $\cR$ be the set of $x\in\Z^\Lambda$
+with $\norm x_X<K_*$. It is finite, since $\norm\cdot_X$ is a norm. Let $\cU\subset\R^{\cA}$ be the space of the vectors
+\[
+ \big(\delta_e(x)-b_e\big)_{e\in\cA},\qquad x\in\operatorname{span}_\R\cR,\ b\in\R^V .
+\]
+Suppose that $Q\in\cB$ satisfies
+\begin{equation}\label{eq:moments}
+ \sum_{e\in\cA}Q_eu_e=\sum_{e\in\cA}M_eu_e\qquad(u\in\cU).
+\end{equation}
+Extend $Q$ by $0$ to $R(X)$. Taking $x=0$ and for $b$ the indicator vectors of the letters, we see that $Q$
+and $M$ have the same star sums. So $Q$ has all the properties of \cref{prop:balanced}. For $u\in\R^{\cA}$ let
+\begin{align*}
+ Y(u)&=\sum_{e\in G}|u_e|+\sum_{e\in\cA\setminus G}u_e^+,\\
+ L(u)&=\sum_{e\in\cA}M_eu_e-\sum_{e\in G}u_e-\sum_{e\in\cA\setminus G}u_e^+ .
+\end{align*}
+Clearly
+\[
+ \max_{Q\in\cB}\sum_{e\in\cA}Q_eu_e=\sum_{e\in G}u_e+\sum_{e\in\cA\setminus G}u_e^++\zeta Y(u).
+\]
+The restrictions of the forms $u\mapsto\sum Q_eu_e$, $Q\in\cB$, to $\cU$ form a compact
+convex subset of the dual space of $\cU$. If the restriction of $u\mapsto\sum M_eu_e$ is not in this set, it can
+be separated from it. So if no $Q\in\cB$ satisfies \eqref{eq:moments}, then
+\begin{equation}\label{eq:violation}
+ L(u)>\zeta Y(u)\qquad\text{for some }u\in\cU .
+\end{equation}
+
+\subsection{Scaling and rounding}
+
+\begin{lemma}\label[lemma]{lem:round}
+Suppose that \eqref{eq:violation} holds. Then there are $x\in\Z^\Lambda$ and $b\in\R^V$ such that
+the vector $u=(\delta_e(x)-b_e)_{e\in\cA}$ has the following properties.
+\begin{enumerate}
+\item[(i)] The numbers $\Psi_f(x)$, $f\in G$, are all equal.
+\item[(ii)] $Y(u)\ge9\ell^{14}$ and $\sum_{e\in\cA}|u_e|\le\ell^{15}$.
+\item[(iii)] $L(u)>\frac\zeta2Y(u)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $u$ be as in \eqref{eq:violation}. If $Y(u)=0$, then
+$u=0$ on $G$ and $u\le0$ on $\cA\setminus G$, so $L(u)=\sum M_eu_e\le0$ because $M\ge0$. This is a
+contradiction. So $Y(u)>0$. Both sides of \eqref{eq:violation} are homogeneous. Put
+\[
+ \eta=\ell K_*=\ell^{11}
+\]
+and multiply $u$ by a positive number so that $Y(u)=10\eta/\zeta=10\,\ell^{14}$.
+
+Since $L(u)>0$, \eqref{eq:mean} gives
+\[
+ 0<C\zeta\sum_{e\in G}|u_e|+\Big(\frac12+C\zeta\Big)\sum_{e\in\cA\setminus G}u_e^+
+ -\Big(\frac12-C\zeta\Big)\sum_{e\in\cA\setminus G}u_e^- .
+\]
+Hence $\sum_{e\in\cA\setminus G}u_e^-\le2Y(u)$ and $\sum_{e\in\cA}|u_e|\le3Y(u)$.
+
+Let $x^1,\dots,x^p\in\cR$ be a basis of $\operatorname{span}_\R\cR$. Then $p\le|\Lambda|\le2\ell$, and by the definition
+of $\cR$ there are $b^i\in\R^V$ with $\sum_{e\in\cA}|\delta_e(x^i)-b^i_e|<K_*$. Write
+$u_e=\sum_ic_i\delta_e(x^i)-b_e$ with real $c_i$. Let $c_i'$ be an
+integer nearest to $c_i$ and put
+\[
+ x'=\sum_ic_i'x^i,\qquad b'=b+\sum_i(c_i'-c_i)b^i,\qquad u'_e=\delta_e(x')-b'_e .
+\]
+Then $u'-u=\sum_i(c'_i-c_i)(\delta(x^i)-b^i)$, so
+$\sum_{e\in\cA}|u'_e-u_e|\le\frac p2K_*\le\eta$. By \eqref{eq:mean} the function $L$ changes by at most $2\eta$ and
+$Y$ changes by at most $\eta$ when we pass from $u$ to $u'$. So $Y(u')\ge9\eta/\zeta=9\ell^{14}$ and
+\[
+ L(u')>\zeta Y(u)-2\eta\ge\zeta Y(u')-3\eta\ge\frac\zeta2Y(u').
+\]
+Also $\sum|u'_e|\le3Y(u)+\eta\le31\ell^{14}\le\ell^{15}$. This proves (ii) and (iii) for $u'$, $x'$, $b'$.
+
+For (i), let $x\in\cR$ and $f,f'\in G$. By \eqref{eq:cong},
+$\Psi_f(x)-\Psi_{f'}(x)$ is a multiple of $2\pi$. By \eqref{eq:G} its modulus is at most $8\ell^{-19}K_*<1$. So it is
+$0$. Thus $\Psi_f-\Psi_{f'}$ vanishes on $\cR$, and by linearity at $x'$.
+\end{proof}
+
+Note that we scaled \emph{up} before rounding. This gives the lower bound for $Y(u)$, which
+makes some error terms harmless later.
+
+\subsection{The integers \texorpdfstring{$j_e$}{j\_e}}
+
+\begin{lemma}\label[lemma]{lem:integers}
+Let $x$, $b$, $u$ be as in \cref{lem:round}. There are integers $J$ and $j_e$ $(e\in\cS)$, a phase $\varphi$ and a vector
+$b'\in\R^V$ with the following properties.
+\begin{enumerate}
+\item[(J1)] $j_e=0$ for $e\in G$.
+\item[(J2)] All star sums of $j$ are equal to $J$.
+\item[(J3)] $\sum_{e\in\cS}|j_e|\le nK$.
+\item[(J4)] $\varphi_e\equiv\frac{2\pi j_e}q\pmod{2\pi}$ for all $e\in\cS$. If
+$\cS$ is a Latin square, then $n\varphi_v$ depends only on the type of $v$.
+\item[(J5)] $u_e=\frac{2\pi}q(j_e-b'_e)$ for $e\in\cA$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+This is the reduction of~\cite[Section~3.1]{V}. Let $\theta=\sum_\lambda x_\lambda\lambda$, and let
+$\delta_e=\delta_e(x)$ for $e\in\cA$. For $e\in R(X)$ choose $\delta_e\equiv\theta_e$ with
+$|\delta_e-b_e|\le\pi$. Then $\delta_e\equiv\theta_e\pmod{2\pi}$ for all
+$e\in\cS$, and $\delta'_e=\delta_e-b_e$ satisfies
+\[
+ \sum_{e\in\cS}|\delta'_e|\le\ell^{15}+\pi|X|^2\le K .
+\]
+For $f\in G$ we have $\Psi_f(\delta)=\Psi_f(x)$, since $\Phi_f=0$ on
+$R(X)$. Let $P$ be the common value of these numbers. By \eqref{eq:wsum},
+\[
+ j_f=\frac{P-\Psi_f(\delta)}{2\pi}
+\]
+is an integer for every $f\in\cS$. Clearly (J1) holds.
+
+By \eqref{eq:pair}, $\Psi_f(\delta)=w\sum_vb_v+\Psi_f(\delta')$, and by \cref{lem:weight},
+$\sum_f|\Psi_f(\delta')|\le4nK$. As $|G|>8nK$, some $f\in G$ has $|\Psi_f(\delta')|<\frac12$. So
+$|P-w\sum_vb_v|<\frac12$. If $j_f\ne0$, then
+$|\Psi_f(\delta')|\ge2\pi|j_f|-\frac12\ge4|j_f|$. Summing over $f$ gives (J3).
+
+Let $\Delta=\sum_e\delta_e$ and $\Delta_v=\sum_{e\ni v}\delta_e$. Since $\Phi_f(e)=\Phi_e(f)$, the sum of
+$\Psi_f(\delta)$ over the star of $v$ is $w\Delta$. So the star sums of $j$ are equal to
+$J=(\rho P-w\Delta)/2\pi$. This is (J2). Put
+\[
+ a_v=\frac1q\Big(\Delta_v-\frac P3\Big),\qquad\varphi=\theta-a\in\T^V.
+\]
+By the definition of $\Phi_e$ we have $\Psi_e(\delta)=\sum_{v\in e}\Delta_v-q\delta_e$. Hence
+\begin{equation}\label{eq:delta}
+ \delta_e-a_e=\frac{P-\Psi_e(\delta)}q=\frac{2\pi j_e}q\qquad(e\in\cS),
+\end{equation}
+and the first part of (J4) follows. If $\cS$ is a Latin square and, say, $v\in V_1$, then
+$\Delta_v\equiv n\theta_v+\sum_{v'\in V_2\cup V_3}\theta_{v'}$, so
+$n\varphi_v\equiv\frac P3-\sum_{v'\in V_2\cup V_3}\theta_{v'}$ does not depend on $v\in V_1$. The other types are
+similar. Finally (J5) follows from \eqref{eq:delta} with $b'=\frac q{2\pi}(b-a)$.
+\end{proof}
+
+Let $j$, $J$, $b'$ be as in the lemma and write $b$ for $b'$. Put
+\[
+ z_e=j_e-b_e\qquad(e\in\cA).
+\]
+Then $u=\frac{2\pi}qz$ on $\cA$. For $f\in G$ we have $\sum_e\Phi_f(e)j_e=3J-qj_f=3J$ by (J2) and (J1). So
+$\sum_{e\in\cA}M_ej_e=\frac{3\rho}wJ$. With \eqref{eq:pair} we get, as $j=0$ on $G$,
+\begin{align}
+ L(z)&=\frac{3\rho}wJ-\rho\sum_vb_v+\sum_{e\in G}b_e-\sum_{e\in\cA\setminus G}z_e^+,\label{eq:L}\\
+ Y(z)&=\sum_{e\in G}|b_e|+\sum_{e\in\cA\setminus G}z_e^+ .\label{eq:Y}
+\end{align}
+By \cref{lem:round}(ii), $Y(z)=\frac q{2\pi}Y(u)\ge n$. By \cref{lem:round}(iii), $L(z)>\frac\zeta2Y(z)$. So
+\cref{prop:balanced} follows from the next statement.
+
+\begin{proposition}\label[proposition]{prop:one}
+Let $n$ be sufficiently large. Let $j_e$, $J$ and $\varphi$ satisfy \textup{(J1)--(J4)}, let $b\in\R^V$, and let
+$z_e=j_e-b_e$ for $e\in\cA$. If $Y(z)\ge n$, then
+\[
+ L(z)\le\frac\zeta2Y(z),
+\]
+where $L(z)$ and $Y(z)$ are given by \eqref{eq:L} and \eqref{eq:Y}.
+\end{proposition}
+
+We write $L$ and $Y$ for $L(z)$ and $Y(z)$. Subtracting a real gauge from $b$ changes neither the numbers
+$b_e$ nor $\sum_vb_v$, so it does not change $L$ and $Y$.
