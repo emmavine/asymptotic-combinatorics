@@ -1,0 +1,55 @@
+\section{Small orders}\label{sec:numerics}
+
+\Cref{tab:numerics} compares \eqref{eq:triples} with the exact number of
+simple $2$-$(n,3,\lambda)$ designs for $6\le n\le12$. We list $\lambda\le(n-2)/2$, since
+complementation replaces $\lambda$ by $n-2-\lambda$. For $n=8$ there is no
+admissible $\lambda$ with $0<\lambda<6$. For $n=12$ the admissible value $\lambda=4$ is
+missing, because we did not compute the exact number.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrcrlcc@{}}
+\toprule
+$n$ & $\lambda$ & $p$ & exact number & formula \eqref{eq:triples} & exact/formula & $n^2/\lambda^3$\\
+\midrule
+$6$ & $2$ & $0.500$ & $12$ & $2.556\cdot10^{1}$ & $0.469$ & $4.5$\\
+$7$ & $1$ & $0.200$ & $30$ & $2.850\cdot10^{1}$ & $1.053$ & $49.0$\\
+$7$ & $2$ & $0.400$ & $120$ & $3.398\cdot10^{2}$ & $0.353$ & $6.1$\\
+$9$ & $1$ & $0.143$ & $840$ & $9.016\cdot10^{2}$ & $0.932$ & $81.0$\\
+$9$ & $2$ & $0.286$ & $1929816$ & $2.611\cdot10^{6}$ & $0.739$ & $10.1$\\
+$9$ & $3$ & $0.429$ & $108001320$ & $1.687\cdot10^{8}$ & $0.640$ & $3.0$\\
+$10$ & $2$ & $0.250$ & $1301946240$ & $1.675\cdot10^{9}$ & $0.777$ & $12.5$\\
+$10$ & $4$ & $0.500$ & $21795478264980$ & $3.131\cdot10^{13}$ & $0.696$ & $1.6$\\
+$11$ & $3$ & $0.333$ & $280957383636955200$ & $3.771\cdot10^{17}$ & $0.745$ & $4.5$\\
+$12$ & $2$ & $0.200$ & $42441661637458650$ & $5.083\cdot10^{16}$ & $0.835$ & $18.0$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact numbers of simple triple systems and the values of \eqref{eq:triples}
+without its error factor.}
+\label{tab:numerics}
+\end{table}
+
+The agreement is moderate, and in the rows $(6,2)$ and $(7,2)$ the formula is too large by
+factors of about $2$ and $3$. This does not contradict the theorem. The last column shows the quantity
+that controls the relative error. It is not small for any row, and the implied constant is not $1$. For
+$\lambda$ close to $n/2$ the error is $O(1/n)$, and in the rows
+$(6,2)$, $(9,3)$, $(10,4)$ the ratio moves towards $1$, but orders up to $12$ are too small to see
+the limit. The rows with $\lambda=1$ count Steiner triple systems. They are included for completeness only:
+index one is outside the range of the theorem for every large $n$, and the good
+agreement there is a coincidence of small orders. What the table does show is
+the size of the corrections. Without the second exponential in \eqref{eq:triples} the ratios would
+lie between $0.001$ and $0.025$.
+
+A check of the general formula is easier for graphs, $(t,q)=(1,2)$, where \eqref{eq:main} with
+$J=1$ has relative error $O(1/n)$ at constant density. For $(n,\lambda)=(8,3)$, $(12,5)$ and $(16,7)$ the
+ratio of the exact number of regular graphs to this value is $0.951$, $0.973$ and $0.981$.
+
+The exact numbers of triple systems were obtained by a C++ program that
+removes one point at a time and stores the numbers for the remaining
+multiplicities up to relabelling. The number for $(n,\lambda)=(11,3)$ comes from a second program, which works in parts and
+uses less memory. A Python program recomputes the values of the formulas and the smaller
+exact numbers, checks \cref{lem:basis,lem:det} in small cases, and
+evaluates \cref{tab:diagrams} independently, by running over all
+configurations of triples. All three are in \programsplace.

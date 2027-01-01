@@ -1,0 +1,56 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={The number of simple designs of polynomial index},pdfauthor={Emma Vine},
+  pdfsubject={Asymptotic enumeration of simple t-designs},
+  pdfkeywords={simple t-design, triple system, asymptotic enumeration, Fourier inversion, local limit theorem}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title{The number of simple designs of polynomial index}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 05A16. Secondary 05B05, 05B07, 60F05}
+\keywords{simple $t$-design, triple system, asymptotic enumeration, Fourier inversion, local limit theorem}
+\begin{abstract}
+How many simple $t$-$(n,q,\lambda)$ designs are there on $n$ labelled
+points? For fixed $t<q$ we determine this number with relative error
+$O(n^{-P})$, for any fixed $P$, whenever $\lambda$ and
+$\binom{n-t}{q-t}-\lambda$ are at least a fixed positive power of $n$
+and the divisibility conditions hold. The answer is a Gaussian factor
+times the exponential of a finite sum of computable corrections.
+In this range the Gaussian factor alone is asymptotically correct exactly when $\lambda$ and
+$\binom{n-t}{q-t}-\lambda$ are much larger than $n^t$, so never for $q\le2t$.
+For triple systems, $t=2$ and $q=3$, we give an explicit asymptotic
+formula when $\lambda$ and $n-2-\lambda$ are at least
+$n^{2/3+\varepsilon}$. We also count, in terms of the solution of a system of equations, the designs that contain one given
+sparse family of blocks and avoid another, and we count the partitions of all
+$q$-sets into designs. The proof is by Fourier inversion. A polynomial
+deformation of the contour removes the corrections near the points where
+the integrand is largest, and a comparison localized on the large
+coordinates controls the rest of the torus. Bounded index, in particular Steiner
+systems, is not covered.
+\leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{general}
+\input{lattice}
+\input{stability}
+\input{expansion}
+\input{contour}
+\input{outside}
+\input{realizing}
+\input{corrections}
+\input{numerics}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}

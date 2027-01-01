@@ -1,0 +1,86 @@
+\section{The incidence lattice}\label{sec:lattice}
+
+For $0\le k\le n$ and $S\subset[n]$ let $[S]_k$ be the function on the
+$k$-subsets of $[n]$ with $[S]_k(R)=1$ if $S\subset R$ and $0$ otherwise. Call
+$S=\{s_1<\dots<s_i\}$ \emph{standard} if $s_j\ge2j$ for all $j$. Subsets of
+standard sets are standard, since removing elements can only increase
+the $j$-th smallest one. The next lemma is due to Bier~\cite{Bier}. We include a proof.
+
+\begin{lemma}\label[lemma]{lem:basis}
+The functions $[S]_k$, with $S$ standard and $\abs S\le\min(k,n-k)$, form a
+basis of the $\Z$-module of integer functions on the $k$-subsets of
+$[n]$. For $i\le n/2$ there are $h_i$ standard sets of size $i$.
+\end{lemma}
+\begin{proof}
+We use induction on $n$. The cases $k=0$ and $n=0$ are clear. Let $1\le k\le n/2$.
+Order rows ($k$-sets $R$) and columns (sets $S$) according to whether
+they contain $n$. If $n\in S$ and $n\notin R$ the entry is zero, so the
+matrix is block triangular. The block $n\notin R$, $n\notin S$ is the
+matrix for $(n-1,k)$: the sizes allowed there are $\abs S\le\min(k,n-1-k)$, and if $n=2k$ a
+standard $S$ of size $k$ has $s_k\ge2k=n$, so the sets $S$ of size $k$ do contain $n$. The
+block $n\in R$, $n\in S$ is, after removing $n$, the matrix for
+$(n-1,k-1)$: the condition on the last element $n$ of $S$ is $n\ge2\abs S$, which
+holds, and $\min(k-1,n-k)=k-1$. Both blocks are unimodular by induction.
+
+If $k>n/2$, replace $R$ by its complement $R^c$, of size $n-k<k$. Then
+\[
+ [S]_k(R)=\ind_{S\cap R^c=\varnothing}=\sum_{T\subset S}(-1)^{\abs T}[T]_{n-k}(R^c).
+\]
+All $T$ are standard, so the change from the functions $[T]_{n-k}$, which
+form a basis by the case just proved, is triangular with diagonal
+entries $\pm1$.
+
+The number of standard sets of size at most $k\le n/2$ is therefore
+$\binom nk$. Take differences.
+\end{proof}
+
+Let $A_0$ be the incidence matrix for $\cE=\cB$. If $\abs S=i\le t$ then
+\begin{equation}\label{eq:eigen}
+ A_0[S]_t=\binom{q-i}{t-i}[S]_q,
+\end{equation}
+because a block containing $S$ contains $\binom{q-i}{t-i}$ of the $t$-sets
+$a\supset S$. Let $\bT=\R/2\pi\Z$. The matrix $A_0$ also acts from $\bT^\cA$
+to $\bT^\cB$. Let $\Gamma\subset\bT^\cA$ be the kernel of this action.
+
+\begin{lemma}\label[lemma]{lem:kernel}
+Let $n\ge2q$ and $0\le t<q$. The real matrix $A_0$ is injective and $\abs\Gamma=K$, with $K$ as
+in \eqref{eq:QK}. Every element of $\Gamma$ is a sum of elements
+\begin{equation}\label{eq:generators}
+ \theta\,[S]_t,\qquad \abs S=i\le t,\quad \theta\in\bT,\quad
+ \binom{q-i}{t-i}\theta=0\ \text{in }\bT,
+\end{equation}
+and all the elements \eqref{eq:generators}, for arbitrary $S$, lie in $\Gamma$. In particular the
+coordinates of every element of $\Gamma$ are multiples of $2\pi/h$, where
+$h=\lcm_{0\le i\le t}\binom{q-i}{t-i}$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:basis} every $y\in\bT^\cA$ can be written in a unique way as
+$\sum_S\theta_S[S]_t$ with $S$ standard, $\abs S\le t$ and $\theta_S\in\bT$.
+Then $A_0y=\sum_S\binom{q-\abs S}{t-\abs S}\theta_S[S]_q$. The $[S]_q$ are part of a basis
+of the integer functions on $\cB$, because $t<q\le n-q$. So $A_0y=0$ if and only if each coefficient is
+zero. This gives the number of elements and the form of each of them. The same argument over $\R$
+gives injectivity. The remaining claim follows from \eqref{eq:eigen}.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:det}
+For $n\ge 2q$,
+\[
+ \det(A_0^\tp A_0)=\prod_{i=0}^t
+ \left(\binom{q-i}{t-i}\binom{n-t-i}{q-t}\right)^{h_i}.
+\]
+\end{lemma}
+\begin{proof}
+Let $S$ be standard of size $i\le t$, let $a\in\cA$ and $l=\abs{a\cap S}$. The
+value of $A_0^\tp[S]_q$ at $a$ is the number of blocks containing
+$a\cup S$, a set of size $t+i-l$, hence it is
+$F(l)=\binom{n-t-i+l}{n-q}$. Expand $F(l)=\sum_{j=0}^ic_j\binom lj$. Here
+$c_i$ is the $i$-th difference of $F$ at $0$, which by Pascal's rule is
+$\binom{n-t-i}{n-q-i}=\binom{n-t-i}{q-t}$. Since
+$\binom lj=\sum_{R\subset S,\abs R=j}[R]_t(a)$, we have
+\[
+ A_0^\tp A_0[S]_t=\binom{q-i}{t-i}\Bigl(\binom{n-t-i}{q-t}[S]_t
+   +\sum_{R\subsetneq S}c_{\abs R}[R]_t\Bigr).
+\]
+The sets $R$ are standard. So $A_0^\tp A_0$ is triangular in the basis
+of \cref{lem:basis}, with the stated diagonal.
+\end{proof}

@@ -1,0 +1,20 @@
+The number of simple designs of polynomial index
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+DesignCount contains 54 modules written for this article.
+
+The proof of the formula for the mass of a Gaussian function in
+DesignCount/Gauss.lean is that of the module BlockLaws.Gaussian of the
+directory latin-universality in the same repository, which has the same
+author and license.
+
+The theorems m2000 to m3333 of DesignCount/Wick/Quartic.lean and the
+theorems fourth_expand and fourth of DesignCount/Wick/Sums.lean were
+written by a program. Lean checks each of them like the others.
+
+The build configuration, declaration comparison, source scan, axiom
+inspection and optional kernel replay adapt tools from the author's project
+on the universality of block counts in Latin squares.
+
+Mathlib is a dependency installed separately. Mathematical references
+are listed in the article.

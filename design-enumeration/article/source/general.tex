@@ -1,0 +1,205 @@
+\section{The general theorem and its consequences}\label{sec:general}
+
+\subsection{Setting}
+Throughout $1\le t<q$ are fixed. Let $\cA$ be the set of $t$-subsets and
+$\cB$ the set of $q$-subsets of $[n]$. The letters $a,a'$ denote elements of
+$\cA$, and $B,C$ elements of $\cB$, called blocks. The numbers $N,M,d,b,h_i$ are as in the
+introduction. Let $\cE\subset\cB$ be a family of available blocks, the \emph{host}.
+We always assume that
+\begin{equation}\label{eq:host}
+ \text{every $a\in\cA$ lies in at most $c_*d$ blocks of $\cB\setminus\cE$,}
+\end{equation}
+where $c_*=c_*(t,q)>0$ is the constant of \cref{prop:stability}. Let
+$A=(\ind_{a\subset B})_{B\in\cE,a\in\cA}$ be the incidence matrix. For a
+vector $x=(x_a)$, whose entries may themselves be vectors, we write
+$x_B=\sum_{a\subset B}x_a$.
+
+Let $m\ge1$. The blocks of $\cE$ receive independent colours in
+$\{0,1,\dots,m\}$, and $B$ receives colour $j$ with probability
+$p_{Bj}>0$, where $\sum_jp_{Bj}=1$. Colour $0$ plays a special role. For
+designs it means that the block is absent. Let $X_B\in\R^m$ be the $j$-th
+unit vector when $B$ has colour $j\ge1$, and $0$ when it has colour $0$.
+Let $V_B$ be the covariance matrix of $X_B$. We assume that the expected degrees
+\begin{equation}\label{eq:margins}
+ k_{aj}=\sum_{B\in\cE,\,B\supset a}p_{Bj}\qquad(a\in\cA,\ 1\le j\le m)
+\end{equation}
+are integers and that
+\begin{equation}\label{eq:arith}
+ \binom{q-i}{t-i}\ \Bigm|\ \sum_{a\supset S}k_{aj}
+ \qquad(S\subset[n],\ \abs S=i\le t,\ 1\le j\le m).
+\end{equation}
+Condition \eqref{eq:arith} holds for the degrees of any colouring, since a
+block containing $S$ contains $\binom{q-i}{t-i}$ of the sets $a\supset S$.
+Put
+\begin{equation}\label{eq:QK}
+ x^\tp\cQ x=\sum_{B\in\cE}x_B^\tp V_Bx_B\quad(x\in\R^{D}),\qquad
+ D=mN,\qquad K=\prod_{i=0}^t\binom{q-i}{t-i}^{h_i}.
+\end{equation}
+
+Near $0$ let
+\begin{equation}\label{eq:cumulants}
+ \log\E\exp\bigl(\ii(X_B-\E X_B)^\tp u\bigr)=\sum_{r\ge2}f_{B,r}(u),
+ \qquad f_{B,2}(u)=-\tfrac12u^\tp V_Bu,
+\end{equation}
+with $f_{B,r}$ a homogeneous polynomial of degree $r$. Let $G$ be a centred Gaussian vector in $\R^D$ with covariance
+$\cQ^{-1}$, and define $\gamma_j$ for $j\ge1$ as the coefficient of
+$z^{2j}$ in the formal power series
+\begin{equation}\label{eq:gammageneral}
+ \log\E\exp\left(\sum_{r\ge3}z^{r-2}\sum_{B\in\cE}f_{B,r}(G_B)\right).
+\end{equation}
+We will see that $\cQ$ is invertible, that the coefficients of odd powers of $z$ vanish, and that the
+$\gamma_j$ are real.
+
+\emph{Sizes.} Different colours may have probabilities of different orders of magnitude.
+Choose numbers $0<w_j\le1$ for $1\le j\le m$, and let
+\begin{equation}\label{eq:sizes}
+ w=\min_jw_j,\qquad g=wd,\qquad
+ L=2+m+\max_{B\in\cE,\,j\ge1}\max\Bigl(\frac{p_{Bj}}{w_j},\frac{w_j}{p_{Bj}}\Bigr)
+     +\max_{B\in\cE}\frac1{p_{B0}}.
+\end{equation}
+Thus $w_j$ is the order of magnitude of the probability of colour $j$, and
+$g$ is that of the smallest expected degree among the colours $j\ge1$.
+
+\begin{theorem}\label[theorem]{thm:general}
+Fix $1\le t<q$, $\alpha\in(0,1)$ and $P>0$. There are an integer $J$ and a
+number $\delta>0$, depending only on these parameters, such that the
+following holds for $n\ge n_0(t,q,\alpha,P)$. Assume \eqref{eq:host},
+that the $k_{aj}$ are integers satisfying \eqref{eq:arith}, and that
+\begin{equation}\label{eq:range}
+ g\ge n^\alpha,\qquad L\le n^\delta.
+\end{equation}
+Then the probability that for all $a\in\cA$ and $1\le j\le m$ exactly
+$k_{aj}$ blocks of $\cE$ containing $a$ have colour $j$ is
+\begin{equation}\label{eq:general}
+ \frac{K^m}{(2\pi)^{D/2}\sqrt{\det\cQ}}
+ \exp\left(\sum_{j=1}^J\gamma_j\right)\bigl(1+O(n^{-P})\bigr).
+\end{equation}
+Moreover $\abs{\gamma_j}\le C_jL^{C_j}Dg^{-j}$ for $j\le J$, with $C_j$ depending only on $t,q,\alpha,P$.
+\end{theorem}
+
+The sections up to \cref{sec:outside} prove this theorem. We stress that the
+probabilities $p_{Bj}$ are part of the data: they must reproduce
+the prescribed degrees exactly through \eqref{eq:margins}.
+
+\subsection{Counting}
+Suppose that there are real numbers $u_{aj}$ with
+\begin{equation}\label{eq:exponential}
+ \log\frac{p_{Bj}}{p_{B0}}=\sum_{a\subset B}u_{aj}
+ \qquad(B\in\cE,\ 1\le j\le m).
+\end{equation}
+Write $H(p_B)=-\sum_{j=0}^mp_{Bj}\log p_{Bj}$.
+
+\begin{lemma}\label[lemma]{lem:entropy}
+Under \eqref{eq:margins} and \eqref{eq:exponential}, every colouring of $\cE$ with degrees
+$k_{aj}$ has probability $\exp(-\sum_{B\in\cE}H(p_B))$.
+\end{lemma}
+\begin{proof}
+The logarithm of the probability of a colouring is
+$\sum_B\log p_{B0}$ plus the sum of $u_{aj}$ times the degree of $a$ in
+colour $j$. It is therefore the same number for all colourings with the prescribed
+degrees, and this number is also the expectation of the logarithm
+under the product measure, because $k_{aj}$ is the
+expected degree.
+\end{proof}
+
+Hence the number of such colourings is \eqref{eq:general} multiplied by
+$\exp(\sum_BH(p_B))$. For two colours the probabilities can be
+constructed when the degrees are nearly proportional to
+$d_a=\#\{B\in\cE:B\supset a\}$.
+
+\begin{theorem}\label[theorem]{thm:count}
+Fix $1\le t<q$. There is $c_3=c_3(t,q)\in(0,1)$ such that the following holds for
+fixed $\alpha\in(0,1)$, $P>0$ and integer $J>(P+t)/\alpha$. Let $\cE$ satisfy \eqref{eq:host}, let
+$0<p<1$ and $p_*=\min(p,1-p)$ with $p_*d\ge n^\alpha$, and let $(k_a)_{a\in\cA}$ be
+integers with $\binom{q-i}{t-i}\mid\sum_{a\supset S}k_a$ for $\abs S=i\le t$
+and
+\begin{equation}\label{eq:near}
+ \abs{k_a-p\,d_a}\le c_3p_*d\qquad(a\in\cA).
+\end{equation}
+For large $n$ there is a unique vector $u\in\R^\cA$ such that the numbers
+$p_B=(1+e^{-u_B})^{-1}$ satisfy $\sum_{B\in\cE,B\supset a}p_B=k_a$
+for all $a$. Let $v_B=p_B(1-p_B)$. The number of families $\cF\subset\cE$ in which each
+$a\in\cA$ lies in exactly $k_a$ members is
+\begin{equation}\label{eq:count}
+ \frac{K\exp\bigl(\sum_{B\in\cE}H(p_B)\bigr)}
+  {(2\pi)^{N/2}\sqrt{\det(A^\tp\diag(v_B)A)}}
+  \exp\left(\sum_{j=1}^J\gamma_j\right)\bigl(1+O(n^{-P})\bigr),
+\end{equation}
+where $\gamma_j$ is given by \eqref{eq:gammageneral} with $m=1$ and $p_{B1}=p_B$, and
+$\abs{\gamma_j}=O_j(N(p_*d)^{-j})$.
+\end{theorem}
+\begin{proof}
+\Cref{prop:realize} provides $u$, its uniqueness, and the
+bounds $e^{-1}\le p_B/p\le e$ and $e^{-1}\le(1-p_B)/(1-p)\le e$. Suppose first
+$p\le1/2$. Apply \cref{thm:general} with $m=1$, $p_{B1}=p_B$ and $w_1=p$. Then
+$g=pd$ and $L\le3+e+2e$ is bounded, so \eqref{eq:range} holds for large
+$n$. \Cref{lem:entropy} gives
+\eqref{eq:count} for the integer $J_0$ of \cref{thm:general}, with the
+stated bounds for $\gamma_j$. These bounds hold for every
+$j$: apply the theorem with larger $P$, for which $J_0$ increases.
+For $j>(P+t)/\alpha$ we get $\gamma_j=O(n^{t-\alpha j})$, which is $O(n^{-P})$.
+So any $J>(P+t)/\alpha$ can replace $J_0$.
+
+If $p>1/2$, count the complements $\cE\setminus\cF$. They have degrees $d_a-k_a$ and
+probabilities $1-p_B$. The divisibility conditions hold because
+$\sum_{a\supset S}d_a$ is $\binom{q-i}{t-i}$ times the number of blocks of
+$\cE$ containing $S$. All the factors in \eqref{eq:count} are unchanged.
+For $\gamma_j$ this is because passing to the complement replaces $f_{B,r}(u)$ by
+$f_{B,r}(-u)$, and $-G$ has the same law as $G$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Take $\cE=\cB$, $p=\lambda/d$ and $k_a=\lambda$ in \cref{thm:count}. Then
+$d_a=d$, $p_*d=\ls$, and $p_B=p$ for all $B$ by uniqueness, with
+$u$ constant. Since $\sum_{a\supset S}\lambda=\lambda\binom{n-i}{t-i}$, the divisibility condition
+is \eqref{eq:divisible}. By \cref{lem:det},
+\[
+ \det(vA^\tp A)=v^N\prod_{i=0}^t
+  \left(\binom{q-i}{t-i}\binom{n-t-i}{q-t}\right)^{h_i},
+\]
+so $K/\sqrt{\det(vA^\tp A)}=v^{-N/2}\prod_i(\binom{q-i}{t-i}/\binom{n-t-i}{q-t})^{h_i/2}$
+and the main factor in \eqref{eq:count} is $\mathcal G_{t,q}(n,\lambda)$.
+Finally $G$ has covariance $(vA^\tp A)^{-1}$, so $(G_B)_B=AG$ has covariance
+$v^{-1}A(A^\tp A)^{-1}A^\tp=\Pi/v$, and
+$f_{B,r}(u)=\ii^r\kappa_ru^r/r!$ for $r\ge2$. Hence \eqref{eq:gammageneral} is \eqref{eq:recipe}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:avoid}]
+Let $f_a$ and $o_a$ be the numbers of members of $\cF_0$ and $\cO$
+containing $a$. Apply \cref{thm:count} with
+\begin{equation}\label{eq:avoidparams}
+ \cE=\cB\setminus(\cF_0\cup\cO),\qquad k_a=\lambda-f_a,\qquad p=\lambda/d.
+\end{equation}
+The families $\cF$ counted there are the sets $\cF'\setminus\cF_0$ for the
+designs $\cF'$ in question. We have $d_a=d-f_a-o_a$, so $\cB\setminus\cE$ covers
+each $a$ at most $2c\ls\le c_*d$ times if $c\le c_*/2$. Moreover
+\[
+ \abs{k_a-pd_a}=\abs{-(1-p)f_a+p\,o_a}\le c\ls\le c_3\ls=c_3p_*d
+\]
+if $c\le c_3$. For $\abs S=i$ the sum $\sum_{a\supset S}f_a$ is
+$\binom{q-i}{t-i}$ times the number of members of $\cF_0$ containing $S$,
+so the divisibility conditions hold. The expression \eqref{eq:count}
+is positive for large $n$.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:partitions}
+Fix $1\le t<q$, $\alpha\in(0,1)$ and $P>0$. There are $J$ and $\delta>0$
+such that the following holds for large $n$. Let $1\le m\le n^\delta$ and let
+$\lambda_0,\dots,\lambda_m\ge n^\alpha$ be integers of sum $d$, each
+satisfying \eqref{eq:divisible}, numbered so that $\lambda_0$ is the
+largest. Put $p_j=\lambda_j/d$. The
+number of ordered partitions of $\cB$ into simple
+$t$-$(n,q,\lambda_j)$ designs, $0\le j\le m$, is
+\[
+ \frac{K^m\exp\bigl(-M\sum_{j=0}^mp_j\log p_j\bigr)}
+ {(2\pi)^{mN/2}\,(p_0p_1\cdots p_m)^{N/2}\,\det(A^\tp A)^{m/2}}
+ \exp\left(\sum_{j=1}^J\gamma_j\right)\bigl(1+O(n^{-P})\bigr).
+\]
+\end{corollary}
+\begin{proof}
+We have $p_0\ge1/(m+1)$. Apply \cref{thm:general} with $\cE=\cB$, $p_{Bj}=p_j$ and
+$w_j=p_j$ for $j\ge1$. Here $g=\min_{j\ge1}\lambda_j\ge n^\alpha$ and $L\le2m+4$.
+Relation \eqref{eq:exponential} holds with $u_{aj}=b^{-1}\log(p_j/p_0)$. The matrix
+$V=\diag(p_1,\dots,p_m)-(p_ip_j)_{i,j}$ has determinant
+$p_0p_1\cdots p_m$, and $\cQ=A^\tp A\otimes V$.
+\end{proof}

@@ -1,0 +1,270 @@
+\section{Evaluating the corrections}\label{sec:corrections}
+
+In this section $\cE=\cB$, there is one colour besides $0$, and $p_B=p=\lambda/d$. As in the introduction,
+$v=p(1-p)$, $\Pi=A(A^\tp A)^{-1}A^\tp$ is the projection onto the image of
+$A$, and $\xi$ is a centred Gaussian vector with covariance $\Pi/v$. By symmetry,
+$\Pi_{BC}$ depends only on $\abs{B\cap C}$. The trace of $\Pi$ is $N$, so its diagonal entries are
+\[
+ h_0':=N/M=b/d .
+\]
+The constant vector is in the image of $A$, hence
+$\sum_C\Pi_{BC}=1$ for all $B$. The first cumulants are
+\begin{equation}\label{eq:kappas}
+\begin{gathered}
+ \kappa_2=v,\quad\kappa_3=v(1-2p),\quad\kappa_4=v(1-6v),\\
+ \kappa_5=v(1-2p)(1-12v),\quad\kappa_6=v(1-30v+120v^2),
+\end{gathered}
+\end{equation}
+by the rule $\kappa_{r+1}=v\,d\kappa_r/dp$. Note that $(1-2p)^2=1-4v$.
+
+\subsection{The first correction}
+
+\begin{lemma}\label[lemma]{lem:gammaone}
+For fixed $t<q$, uniformly in $p$,
+\[
+ \gamma_1=-\frac{M}{4}\Bigl(\frac bd\Bigr)^2-\frac{1-4v}{12v}\sum_{B,C}\Pi_{BC}^3,
+ \qquad \sum_{B,C}\Pi_{BC}^3=\frac Nd\Bigl(1+O\Bigl(\frac1n\Bigr)\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The coefficient of $z^2$ in \eqref{eq:recipe} for $j=1$ is the mean of
+$\frac{\kappa_4}{24}\sum_B\xi_B^4$ plus half the mean of the square of
+$\frac{\ii^3\kappa_3}6\sum_B\xi_B^3$. We have $\E\xi_B^4=3h_0'^2/v^2$ and
+\[
+ v^3\,\E\xi_B^3\xi_C^3=9h_0'^2\Pi_{BC}+6\Pi_{BC}^3 .
+\]
+Hence
+\[
+ \gamma_1=\frac{M\kappa_4h_0'^2}{8v^2}
+  -\frac{\kappa_3^2}{72v^3}\Bigl(9h_0'^2M+6\sum_{B,C}\Pi_{BC}^3\Bigr).
+\]
+Insert \eqref{eq:kappas}. The terms with $h_0'^2M$ add up to
+$\frac{(1-6v)-(1-4v)}{8v}h_0'^2M=-\frac14h_0'^2M$.
+
+For the sum of cubes, let $X=A^\tp A/d$. The entry of $X-I$ at $(a,a')$ is $0$ for $a=a'$, and is
+at most $d^{-1}\binom{n-t-l}{q-t-l}=O(n^{-l})$ if $\abs{a'\setminus a}=l\ge1$. Since
+$X^{-1}-I=-X^{-1}(X-I)$ and $X^{-1}$ has bounded line sums by
+\cref{cor:plain}, the entries of $X^{-1}-I$ are $O(1/n)$. Therefore
+\[
+ \Pi_{BC}=\frac1d\sum_{a\subset B,\,a'\subset C}(X^{-1})_{aa'}=P_{BC}+O\Bigl(\frac1{dn}\Bigr),
+ \qquad P_{BC}=\frac1d\binom{\abs{B\cap C}}t .
+\]
+We have $\sum_{B,C}\Pi_{BC}^2=\tr\Pi=N$. Also $\sum_{B,C}P_{BC}^2=O(N)$, because
+$P_{BC}\le b/d$ and $\sum_CP_{BC}=b$. Replacing $\Pi$ by $P$ in the
+sum of cubes thus costs $O(N/(dn))$. For given $B$, the number of $C$ with $\abs{B\cap C}=t$
+is $b\binom{n-q}{q-t}=bd(1+O(1/n))$, and $O(d/n)$ sets $C$ have a larger intersection with $B$. So
+$\sum_{B,C}P_{BC}^3=Mbd\cdot d^{-3}(1+O(1/n))$, and $Mb=Nd$.
+\end{proof}
+
+With $M(b/d)^2=bN/d$ this is \eqref{eq:gammaone}. Both terms of
+\eqref{eq:gammaone} are negative or zero.
+
+\begin{proof}[Proof of \cref{cor:threshold}]
+Take $P=q$ in \cref{thm:main}. Since $\gamma_j=O(N/\ls^j)$ and $\ls\ge1$, the terms with
+$j\ge2$ contribute $O(N/\ls^2)$. Put $p_*=\min(p,1-p)=\ls/d$, so that
+$p_*/2\le v\le p_*$. The upper bound
+$\abs{\gamma_1}\le CN/\ls$ is clear. If $p_*\le1/4$, then $1-4v\ge1/4$ and the
+second term in \eqref{eq:gammaone} is at most $-cN/(dp_*)=-cN/\ls$. If $p_*>1/4$ the first term is
+$-bN/(4d)\le-cN/\ls$. Hence the logarithm of the ratio is $\gamma_1(1+O(1/\ls))+O(n^{-q})$.
+It tends to $0$ if and only if $N/\ls\to0$. Finally $\ls\le d/2=O(n^{q-t})$, which is $O(n^t)$ for
+$q\le2t$.
+\end{proof}
+
+For $q=2t$ and $p$ bounded away from $0$ and $1$, $N/d=1+O(1/n)$ and the correction factor is
+$\exp(-\frac b4-\frac{1-4v}{12v})$ up to a factor $1+O(1/n)$. For $(t,q)=(1,2)$ and such $p$ one finds
+\[
+ D_{1,2}(n,\lambda)=\bigl(1+O(1/n)\bigr)\sqrt2\,\bigl(2\pi v(n-1)\bigr)^{-n/2}
+ \exp\Bigl(\binom n2H(p)+\frac13-\frac1{12v}\Bigr),
+\]
+which by Stirling's formula agrees with the formula
+$\sqrt2\,e^{1/4}(p^p(1-p)^{1-p})^{\binom n2}\binom{n-1}{\lambda}^n$ of McKay and Wormald~\cite{MW}.
+
+\subsection{Triple systems: the projection}
+Now $t=2$, $q=3$, $d=n-2$, $b=3$. Write $\pi_i=\Pi_{BC}$ for $\abs{B\cap C}=i$.
+
+\begin{lemma}\label[lemma]{lem:pi}
+For $n\ge6$
+\[
+ \pi_3=\frac3{n-2},\quad\pi_2=\frac{n-5}{(n-2)(n-3)},\quad
+ \pi_1=\frac{-2\pi_2}{n-4},\quad\pi_0=\frac{-3\pi_1}{n-5},
+\]
+and
+\[
+ \gamma_1=-\frac{3(n+1)}8-\frac{1-4v}{24v}(n+3)+O\Bigl(\frac1{nv}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The diagonal gives $\pi_3$. Since $\Pi A=A$, the sum of $\Pi_{BC}$ over the $C$
+containing a fixed pair is $1$ if the pair lies in $B$ and $0$ otherwise. For
+pairs with $2$, $1$ and $0$ points in $B$ this says that
+\[
+ \pi_3+(n-3)\pi_2=1,\qquad 2\pi_2+(n-4)\pi_1=0,\qquad 3\pi_1+(n-5)\pi_0=0 .
+\]
+We have $M\pi_3^2=\frac{3n(n-1)}{2(n-2)}=\frac{3(n+1)}2+O(1/n)$. Next,
+\[
+ \sum_{B,C}\Pi_{BC}^3=M\sum_{i=0}^3\binom3i\binom{n-3}{3-i}\pi_i^3 .
+\]
+The term $i=3$ is $\frac{27n(n-1)}{6(n-2)^2}=\frac92+O(1/n)$. The term $i=2$ is
+\[
+ \frac{n(n-1)(n-5)^3}{2(n-2)^2(n-3)^2}=\frac n2-3+O\Bigl(\frac1n\Bigr).
+\]
+The terms $i=1$ and $i=0$ are $O(1/n)$ and $O(1/n^3)$. So the sum is $\frac{n+3}2+O(1/n)$. Use \cref{lem:gammaone}.
+\end{proof}
+
+\subsection{Triple systems: the second correction}
+We compute $\gamma_2$ from Wick's formula. Let $\mathbf r=(r_1\le\dots\le r_k)$ be a list of
+integers $r_i\ge3$ with $\sum_i(r_i-2)=4$. Give vertex $i$ of a graph $r_i$ labelled half-edges, and
+pair up all the half-edges, loops and multiple edges being allowed. This gives
+a multigraph with vertices $1,\dots,k$ and $\frac12\sum r_i=k+2$ edges. For a multigraph $\mathsf H$ put
+\begin{equation}\label{eq:weight}
+ \Omega(\mathsf H)=\sum_{B_1,\dots,B_k\in\cB}\ \prod_{ij\in E(\mathsf H)}\Pi_{B_iB_j},
+\end{equation}
+where a loop at $i$ gives the factor $\Pi_{B_iB_i}$ and edges are counted with multiplicity.
+The Gaussian moments are sums over pairings. Taking the logarithm
+keeps the connected multigraphs only, since the sum \eqref{eq:weight} factorizes over the
+components. Hence
+\begin{equation}\label{eq:wick}
+ \gamma_2=\sum_{\mathbf r}\frac{\prod_i\kappa_{r_i}}{v^{k+2}}\,T_{\mathbf r}(n),\qquad
+ T_{\mathbf r}(n)=\frac{(-1)^{k+2}}{\prod_ir_i!\prod_s\mu_s!}
+ \sum_{\mathsf H}w_{\mathbf r}(\mathsf H)\,\Omega(\mathsf H),
+\end{equation}
+where $\mu_s$ is the number of $i$ with $r_i=s$, the inner sum is over the connected multigraphs up to
+isomorphism, and $w_{\mathbf r}(\mathsf H)$ is the number of pairings that give a
+multigraph isomorphic to $\mathsf H$.
+
+Every connected multigraph decomposes into \emph{pieces}: its loops, its bridges, and
+the remaining maximal $2$-connected submultigraphs, which have at least two vertices and contain no bridge. Let
+$\nu(\mathsf H)$ be the number of pieces that are not bridges.
+
+\begin{lemma}\label[lemma]{lem:diagram}
+For a fixed connected multigraph $\mathsf H$ with $k$ vertices and $e$ edges,
+\[
+ \Omega(\mathsf H)=M\,n^{-(e-k+1)}\bigl(3^{\nu(\mathsf H)}+O(1/n)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+For a connected multigraph the sum over the other blocks with $B_1$ fixed does not depend on
+$B_1$, nor on which vertex is chosen for the fixed block, by the symmetry under permutations of
+$[n]$. So $\Omega(\mathsf H)/M$ is the product of
+the same quantity over the pieces. A bridge gives $\sum_C\Pi_{BC}=1$ and a loop gives
+$\pi_3=\frac3n(1+O(\frac1n))$.
+
+Let $\mathsf H$ now be a piece with $k\ge2$ vertices that is not a bridge. It is $2$-connected, loopless
+and bridgeless. By \cref{lem:pi}, $\pi_i=O(n^{-\beta_i})$ with $(\beta_0,\beta_1,\beta_2,\beta_3)=(3,2,1,1)$, so that
+$\beta_i\ge\max(1,3-i)$, and $\pi_2=\frac1n(1+O(\frac1n))$. Divide the $k$-tuples
+$(B_1,\dots,B_k)$ with $B_1$ given into finitely many types up to permutations of
+$[n]$. A type whose union has $\mathsf u$ points contains $O(n^{\mathsf u-3})$
+tuples. Let $\mathsf T$ be a spanning tree, explored from the root $1$ or from any other vertex. Along
+an edge of $\mathsf T$ the new block brings at most $3-i$ new points, where $i$ is the size of
+its intersection with the parent block. The other edges cost at least
+one each. So
+\begin{equation}\label{eq:cost}
+ \sum_{\text{edges}}\beta\ \ge\ (\mathsf u-3)+(e-k+1).
+\end{equation}
+The types for which \eqref{eq:cost} is strict contribute $O(n^{-(e-k+1)-1})$.
+
+Suppose there is equality in \eqref{eq:cost}. Then there is equality for every spanning tree and every root. Every edge is
+missed by some spanning tree, because $\mathsf H$ has no bridge. So every edge has $\beta=1$, and adjacent blocks
+share at least two points. Every vertex $i$ is the last one explored for a
+suitable tree and root, because $\mathsf H$ is $2$-connected. By equality, $B_i$ brings exactly one
+new point, which lies in no other block. If $i,j$ are adjacent, $B_i\cap B_j$ has at least two points and contains neither private point.
+So $B_i$ and $B_j$ have the same remaining pair of points. By connectedness all the
+blocks consist of one common pair and distinct private points. Conversely, such tuples give equality in \eqref{eq:cost}. For given $B_1$ there are
+$3(n-3)(n-4)\cdots(n-k-1)$ of them, each with product $\pi_2^e$. The sum is $3n^{k-1-e}(1+O(1/n))$.
+\end{proof}
+
+In \eqref{eq:wick} we have $e-k+1=3$, and $M=\frac{n^3}6(1+O(\frac1n))$. Hence
+$\Omega(\mathsf H)=3^{\nu(\mathsf H)}/6+O(1/n)$. \Cref{tab:diagrams} lists all connected multigraphs for the five
+possible lists $\mathbf r$. Here $\mathsf D_s$ denotes two vertices joined by $s\ge2$ edges, $\mathsf T_{122}$ a triangle
+with edge multiplicities $1,2,2$, $\mathsf C_{1212}$ a $4$-cycle with multiplicities $1,2,1,2$, and $\mathsf K_4$ the complete graph.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llrrcr@{}}
+\toprule
+$\mathbf r$ & pieces that are not bridges & $w_{\mathbf r}(\mathsf H)$ & $\nu$ & sum $S_{\mathbf r}=\sum w_{\mathbf r}3^\nu/6$ & $T_{\mathbf r}$\\
+\midrule
+$6$ & three loops & $15$ & $3$ & $135/2$ & $-3/32$\\
+\addlinespace
+$3,5$ & $\mathsf D_3$, one loop & $60$ & $2$ & & \\
+ & three loops & $45$ & $3$ & $585/2$ & $13/32$\\
+\addlinespace
+$4,4$ & $\mathsf D_2$, two loops & $72$ & $3$ & & \\
+ & $\mathsf D_4$ & $24$ & $1$ & $336$ & $7/24$\\
+\addlinespace
+$3,3,4$ & $\mathsf T_{122}$ & $216$ & $1$ & & \\
+ & $\mathsf D_2$, two loops (at a $3$ and at the $4$) & $216$ & $3$ & & \\
+ & triangle with multiplicities $2,1,1$, one loop & $216$ & $2$ & & \\
+ & $\mathsf D_3$, one loop & $144$ & $2$ & & \\
+ & three loops & $108$ & $3$ & $2106$ & $-39/32$\\
+\addlinespace
+$3,3,3,3$ & triangle with multiplicities $2,1,1$, one loop & $3888$ & $2$ & & \\
+ & $\mathsf C_{1212}$ & $1944$ & $1$ & & \\
+ & $\mathsf D_2$, two loops & $1944$ & $3$ & & \\
+ & $\mathsf K_4$ & $1296$ & $1$ & & \\
+ & three loops & $648$ & $3$ & $19116$ & $59/96$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The connected multigraphs for the second correction. The total numbers
+of pairings are $15$, $105$, $96$, $900$ and $9720$. The last column is
+$T_{\mathbf r}=\lim_nT_{\mathbf r}(n)=(-1)^kS_{\mathbf r}/(\prod r_i!\prod\mu_s!)$.}
+\label{tab:diagrams}
+\end{table}
+
+The numbers $w_{\mathbf r}$ are products of elementary choices. For
+instance, to get $\mathsf K_4$ one assigns at each vertex the three half-edges to the three
+neighbours, in $6^4=1296$ ways. For $\mathsf C_{1212}$ there are $3$
+choices of the pairs of vertices joined by double edges, $2$ ways to
+place the two single edges, $3^4$ choices of the half-edges
+on single edges and $2^2$ ways to join the double edges, in total
+$1944$. As a check, the sum of the $w_{\mathbf r}$ is the number of connected pairings. These numbers are
+\[
+ 5!!=15,\quad 7!!=105,\quad 7!!-3^2=96,\quad 9!!-15\cdot3=900,\quad 11!!-3\cdot15^2=9720 .
+\]
+
+\begin{lemma}\label[lemma]{lem:gammatwo}
+For $t=2$, $q=3$ and $\ls\ge1$,
+\[
+ \gamma_2=\frac1{12v}-\frac23+O\Bigl(\frac1{nv^2}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Each $\kappa_r$ is $v$ times a bounded function, so $\prod_i\kappa_{r_i}/v^{k+2}=O(v^{-2})$. By
+\cref{lem:diagram} we may replace $T_{\mathbf r}(n)$ in \eqref{eq:wick} by its limit at a cost $O(1/(nv^2))$. With
+\eqref{eq:kappas},
+\begin{align*}
+ \gamma_2={}&\frac1{v^2}\Bigl[-\frac3{32}(1-30v+120v^2)+\frac{13}{32}(1-4v)(1-12v)
+  +\frac7{24}(1-6v)^2\\
+ &\qquad-\frac{39}{32}(1-4v)(1-6v)+\frac{59}{96}(1-4v)^2\Bigr]
+ +O\Bigl(\frac1{nv^2}\Bigr).
+\end{align*}
+In the bracket the constant terms cancel, the coefficient of $v$ is $\frac1{12}$, and that of
+$v^2$ is $-\frac23$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:triples}]
+The divisibility conditions \eqref{eq:divisible} for $i=0,1,2$ read
+$3\mid\lambda\binom n2$, $2\mid\lambda(n-1)$ and $1\mid\lambda$. Here $h_0=1$, $h_1=n-1$
+and $h_2=\binom n2-n$, so that
+\[
+ K=3\cdot2^{n-1},\qquad
+ \det(A^\tp A)=3(n-2)\,[2(n-3)]^{n-1}(n-4)^{\binom n2-n},
+\]
+and $\mathcal G_{2,3}(n,\lambda)$ is the first factor in \eqref{eq:triples} times $\exp(\binom n3H(p))$.
+Apply \cref{thm:main} with $\alpha=\frac23$, $P=1$ and $J=5$. The terms with $j\ge3$ contribute
+$O(n^2/\ls^3)$. We have $p_*/2\le v\le p_*=\ls/(n-2)$. So the errors in
+\cref{lem:pi,lem:gammatwo} are $O(1/\ls)$ and $O(n/\ls^2)$. Both are $O(n^2/\ls^3)$, and so is
+$n^{-P}=1/n$, because $\ls\le n$. It remains to add up
+\begin{align*}
+ \gamma_1+\gamma_2&=-\frac{3(n+1)}8-\frac{n+3}{24v}+\frac{n+3}6+\frac1{12v}-\frac23
+  +O\Bigl(\frac{n^2}{\ls^3}\Bigr)\\
+ &=-\frac{(5+1/v)\,n+13+1/v}{24}+O\Bigl(\frac{n^2}{\ls^3}\Bigr),
+\end{align*}
+and $n^2/\ls^3\to0$ by assumption.
+\end{proof}
+
+For smaller $\ls$ one needs more terms. If $\ls\ge n^{\alpha}$, the terms with $j\le2/\alpha$
+suffice for a relative error $o(1)$. The same method, with the exact values of $\pi_i$, gives each of them by
+a finite sum over multigraphs.

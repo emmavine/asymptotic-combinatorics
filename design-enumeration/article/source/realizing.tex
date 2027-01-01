@@ -1,0 +1,53 @@
+\section{Probabilities with prescribed expected degrees}\label{sec:realizing}
+
+We prove the part of \cref{thm:count} that was left open.
+
+\begin{proposition}\label[proposition]{prop:realize}
+There are $c_3\in(0,1)$ and $n_0$, depending on $t,q$ only, such that the following holds for
+$n\ge n_0$. Let $\cE$ satisfy \eqref{eq:host}, let $0<p<1$, $p_*=\min(p,1-p)$,
+and let $k\in\R^\cA$ satisfy $\abs{k_a-pd_a}\le c_3p_*d$ for all
+$a$. Then there is a unique $u\in\R^\cA$ with
+\begin{equation}\label{eq:system}
+ \sum_{B\in\cE,\,B\supset a}\sigma(u_B)=k_a\quad(a\in\cA),\qquad
+ \sigma(x)=\frac1{1+e^{-x}} .
+\end{equation}
+It satisfies $e^{-1}\le\sigma(u_B)/p\le e$ and
+$e^{-1}\le(1-\sigma(u_B))/(1-p)\le e$ for all $B\in\cE$.
+\end{proposition}
+\begin{proof}
+Let $\Phi(u)\in\R^\cA$ be the left side of \eqref{eq:system}. It is the gradient of
+$\sum_{B\in\cE}\log(1+e^{u_B})$, which is strictly convex because $A$ is
+injective. This gives uniqueness.
+
+Let $u^0$ be the constant vector with $\sigma(u^0_B)=p$, that is,
+$u^0_a=b^{-1}\log(p/(1-p))$. Then $\Phi(u^0)_a=pd_a$. We solve the differential equation
+\begin{equation}\label{eq:ode}
+ \dot u(s)=\partial\Phi(u(s))^{-1}(k-\Phi(u^0)),\qquad u(0)=u^0 ,
+\end{equation}
+where $\partial\Phi(u)=A^\tp\diag(\sigma'(u_B))A$ is positive definite. As long as the solution exists,
+$\Phi(u(s))=\Phi(u^0)+s(k-\Phi(u^0))$. Let $v=p(1-p)=\sigma'(u_B^0)$. Since
+$(\log\sigma')'=1-2\sigma$ has absolute value at most $1$, in the region
+\[
+ \mathcal U=\{u:\abs{u_B-u_B^0}\le1\text{ for all }B\in\cE\}
+\]
+we have $e^{-1}v\le\sigma'(u_B)\le ev$. By \cref{cor:plain} there is a constant $C_4=C_4(t,q)$ with
+$\norm{\partial\Phi(u)^{-1}\mathbf f}_\infty\le C_4(vd)^{-1}\norm{\mathbf f}_\infty$ for $u\in\mathcal U$. As $v\ge p_*/2$,
+\[
+ \norm{\dot u}_\infty\le\frac{C_4}{vd}\,c_3p_*d\le2C_4c_3\le\frac1{2b}
+ \qquad\text{if }c_3\le\frac1{4bC_4}.
+\]
+So for $s\le1$ we have $\abs{u_B(s)-u^0_B}\le\frac12$ as long as the solution stays in
+$\mathcal U$. It therefore never reaches the boundary of $\mathcal U$ and exists up to $s=1$, where
+$\Phi(u(1))=k$.
+
+The last bounds hold for $\abs{u_B-u_B^0}\le1$ because $\log\sigma$ and
+$\log(1-\sigma)$ have derivatives of absolute value at most $1$.
+\end{proof}
+
+\begin{remark}
+For unequal expected degrees beyond \eqref{eq:near}, and for more than two
+colours, \cref{thm:general} with \eqref{eq:exponential} gives the number of
+colourings whenever suitable probabilities are known. Deciding which
+families of degrees admit them is not addressed here. For $t=1$
+this question is treated in \cite{GIMM}.
+\end{remark}

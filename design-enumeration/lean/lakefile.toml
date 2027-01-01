@@ -1,0 +1,35 @@
+name = "designEnumeration"
+version = "1.0.0"
+description = "The number of simple designs of polynomial index"
+keywords = ["mathematics","combinatorics","block designs","asymptotic enumeration","Lean 4"]
+license = "Apache-2.0"
+defaultTargets = ["DesignCount","Solution"]
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The proofs for this article.
+[[lean_lib]]
+name = "DesignCount"
+globs = ["DesignCount.+"]
+
+# Statements and proofs are compared in separate environments.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,231 @@
+\section{Outside the boxes}\label{sec:outside}
+
+\subsection{Enlarging a set of bad coordinates}
+The next lemma concerns $t$-sets only. It is applied with a set $F$ of $t$-sets that carry a large
+coordinate.
+
+\begin{lemma}\label[lemma]{lem:enlarge}
+There is $C=C(t,q)$ such that for $n$ large, $0<\eta<1$ and $F\subset\cA$ there is a set $F^+$ with $F\subset F^+\subset\cA$,
+determined by $F$ and $\eta$, such that
+\begin{enumerate}
+\item $\abs{F^+}\le C\eta^{-t}\abs F$;
+\item for $a\notin F^+$, the number $z_a$ of blocks $B\in\cE$ that contain
+$a$ and some element of $F^+$ is at most $\eta d$;
+\item $\sum_{a\notin F^+}z_a\le bd\,\abs{F^+}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $U\subset[n]$ with $\abs U\le t$ let $f_U$ be the proportion of elements of $F$ among the
+$t$-sets containing $U$. Let $c_1\in(0,1)$ be a small constant, and put
+$\tau_i=(c_1\eta)^{t-i}$. Call $U$, of size $i$, \emph{marked} if $f_U\ge\tau_i$. Let
+$F^+$ be the set of $t$-sets that contain a marked set. The marked sets of
+size $t$ are the elements of $F$, so $F\subset F^+$.
+
+For (1), the number of $t$-sets above marked sets of size $i$ is at most
+$\tau_i^{-1}\sum_{\abs U=i}\#\{a\in F:a\supset U\}=\tau_i^{-1}\binom ti\abs F$.
+
+For (2), let $a\notin F^+$ and let $B$ be uniform among the $d$ blocks of $\cB$ containing
+$a$. If $B$ contains an element of $F^+$, it contains a marked set $U$. Put
+$U_0=U\cap a$ and $i=\abs{U_0}$. No subset of $a$ is marked, so
+$j:=\abs U>i$ and $f_{U_0}<\tau_i$. Consider a fixed $U_0\subset a$ of size $i$, and a
+set $U_1$ of $j-i$ points of $B\setminus a$ in fixed positions when the points of
+$B\setminus a$ are listed in random order. Then $U_1$ is uniform
+among the $(j-i)$-subsets of $[n]\setminus a$. For a uniform
+$(j-i)$-subset of $[n]\setminus U_0$ the average of $f_{U_0\cup U_1}$ is
+exactly $f_{U_0}$, and the probability that it avoids $a$ is at least
+$1/2$ for large $n$. Hence $\E f_{U_0\cup U_1}\le2f_{U_0}\le2\tau_i$ and
+$\Prob(f_{U_0\cup U_1}\ge\tau_j)\le2\tau_i/\tau_j\le2c_1\eta$. The number of choices of
+$U_0$, $j$ and positions is bounded in terms of $t,q$. For small $c_1$ the sum is at most
+$\eta$.
+
+For (3), at most $d\abs{F^+}$ blocks contain an element of $F^+$, and each
+contains $b$ of the sets $a$.
+\end{proof}
+
+\subsection{A pointwise comparison}
+We use the lemma with $\eta=c_2L^{-C_2}$, where $c_2,C_2$ depend only on $t,q,\alpha,P$ and are
+chosen in \cref{ss:integration}. Until then the constants in
+$\pL$ may depend on them, with the exception of $C_3$ below.
+
+Let $\theta\in\bT_S$ lie outside all the boxes. Let $\zeta\in\Gamma_S$ be closest to
+$\theta$ for $\norm\cdot_S$ (ties are broken by a fixed order on $\Gamma_S$), and let $y$ be the representative of
+$\theta-\zeta$ with coordinates in $(-\pi s_j,\pi s_j]$. Then $\cJ(\theta)=\cJ(y)$. Put
+\begin{equation}\label{eq:F}
+\begin{gathered}
+ F=\{a:\max_j\abs{y_{aj}}>r\},\quad\mathsf B=F^+,\quad
+ \mathsf G=\cA\setminus\mathsf B,\\
+ y^0=y\,\ind_{\mathsf G},\quad u=y\,\ind_{\mathsf B}.
+\end{gathered}
+\end{equation}
+Since $\theta$ is in no box, $F\ne\varnothing$. All coordinates of $y^0$ are at most $r$ in absolute value.
+A block is called \emph{touched} if it contains an element of $\mathsf B$. At most
+$d\abs{\mathsf B}$ blocks are touched.
+
+\begin{lemma}\label[lemma]{lem:energy}
+For large $n$,
+$\displaystyle\sum_{B\text{ touched}}\norm{u_B}_S^2\ge cd\norm u_2^2$, and
+$\norm u_2^2\ge r^2\abs F$.
+\end{lemma}
+\begin{proof}
+The second claim holds because $F\subset\mathsf B$. For the first, let $\kappa\in\Gamma_S$, represented by its
+principal representative. On $\mathsf B$ we have $u=y$. On
+$\mathsf G$ we have $u=0$ and $\abs{y_{aj}}\le r$, and a nonzero $\kappa_{aj}$ satisfies
+$\abs{\kappa_{aj}}\ge2\pi/h$, whence
+$(\abs{y_{aj}}+\abs{\kappa_{aj}})^2\le(1+Cr)\kappa_{aj}^2$. By the choice of $\zeta$,
+\[
+ \norm u_2^2+\norm{y^0}_2^2=\norm y_2^2\le\norm{y-\kappa}_S^2
+ \le(1+Cr)\norm{u-\kappa}_S^2+\norm{y^0}_2^2 .
+\]
+So $\norm{u-\kappa}_S^2\ge\frac12\norm u_2^2$ for all $\kappa\in\Gamma_S$. Apply
+\cref{prop:stability} in each colour $j$, after dividing by $s_j$. Blocks that are not touched have $u_B=0$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:local}
+Let $\mathbf h=\Delta(W(y))$ and $\mathbf h^0=\Delta(y^0)$. Then
+$W(y^0)=y^0$,
+\begin{align}
+ &\norm{W(y)-y^0}_1\le Cmr\abs{\mathsf B},\qquad
+ \norm{\mathbf h-\mathbf h^0}_1\le\pL r^2\abs{\mathsf B},\label{eq:local1}\\
+ &\log\abs{\det\partial Y(y)}\le\log\abs{\det\partial Y(y^0)}+\pL r\abs{\mathsf B}.\label{eq:local2}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first statement is in \cref{lem:retraction}. We have $W(y)-y^0=A^+(\chi(Ay)-Ay^0)$. If $B$ is not touched, then $y_B=y^0_B$ has coordinates at most $br$, so $\chi(y_B)=y^0_B$. If $B$ is touched, each of the $m$ coordinates of $\chi(y_B)-y^0_B$ is at
+most $3br$. Since the column sums of $A^+$ are $O(1/d)$, the first bound follows. In the same way,
+\[
+ \partial W(y)-I=A^+(\diag(\chi'(Ay))-I)A
+\]
+has nonzero contributions only from the touched blocks, and the sum of the absolute values of all its entries is at most
+$Cm\abs{\mathsf B}$.
+
+The segment from $y^0$ to $W(y)$ lies in the region $\norm\cdot_\infty\le C_2'r$ for a constant $C_2'$, where
+\cref{lem:Delta} applies. The column sums in \eqref{eq:Delta1} give the second bound in
+\eqref{eq:local1}. Write
+\[
+ \partial Y(y)-\partial Y(y^0)=\partial\Delta(W(y))\,(\partial W(y)-I)
+   +\bigl(\partial\Delta(W(y))-\partial\Delta(y^0)\bigr).
+\]
+The sum of the absolute values of all entries is at most $\pL r\abs{\mathsf B}$: use
+\eqref{eq:Delta1} for the first term, and \eqref{eq:Delta2} together with
+$\norm{W(y)-y^0}_1\le Cmr\abs{\mathsf B}$ for the second. On the segment between the matrices $\partial Y(y^0)$ and $\partial Y(y)$, the line sums
+of the difference to $I$ are at most $1/2$. Hence the inverse matrices have entries of absolute value
+at most $2$, and the derivative of $\log\abs\det$ along the segment is at most twice the sum just
+estimated.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:lossphi}
+There are an absolute constant $c_0'>0$ and constants $c,C$ such that for $x\in\R^m$ and $x'\in\C^m$ with
+$\norm{x'}_\infty\le c_0'$
+\begin{equation}\label{eq:lossphi}
+ \abs{\varphi_B(x+x')}\le\exp\bigl(CwL^2\norm{x'}_2^2-cwL^{-2}\norm x_S^2\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Z$ be as in the proof of \cref{lem:phi}. Then
+\[
+ \varphi_B(x+x')=\E\bigl(e^{-Z^\tp\im x'}e^{\ii Z^\tp(x+\re x')}\bigr)
+ =\varphi_B(\ii\im x')\;\widetilde\E e^{\ii Z^\tp(x+\re x')},
+\]
+where under $\widetilde\E$ the colours have probabilities proportional to
+$p_{Bj}$ times factors in $[e^{-4c_0'},e^{4c_0'}]$. By \eqref{eq:phi} the first factor is at most
+$\exp(CwL^2\norm{x'}_\infty^2)$. Let $\tilde p_j$ be the new probabilities and
+$\psi=x+\re x'$. In the formula for the square of the modulus of a weighted mean of unit complex numbers
+keep only the pairs $\{0,j\}$:
+\[
+ \bigl|\widetilde\E e^{\ii Z^\tp\psi}\bigr|^2
+ \le1-2\sum_{j\ge1}\tilde p_0\tilde p_j\bigl(1-\cos(\psi_j/s_j)\bigr)
+ \le1-c\sum_{j\ge1}p_{B0}\frac{p_{Bj}}{s_j^2}\norm{\psi_j}^2
+ \le1-cwL^{-2}\norm\psi_S^2 .
+\]
+Here $\norm{\psi_j}$ is the distance from $\psi_j$ to $2\pi s_j\Z$. Finally
+$\norm\psi_S^2\ge\frac12\norm x_S^2-\norm{x'}_2^2$, and $1-\tau\le e^{-\tau}$.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:comparison}
+There is a constant $C_3$ depending on $t,q,\alpha,P$, but not on
+the choice of $c_2,C_2$, such that for large $n$
+\begin{equation}\label{eq:comparison}
+\begin{split}
+ \abs{\cJ(y)}\le\abs{\cJ(y^0)}\exp\Bigl(&-cL^{-2}g\norm u_2^2
+ +C_3L^{C_3}w\sum_{a\in\mathsf G}z_a\norm{y_a}_2^2\\
+ &+\pL(r+gr^3+gr^4)\abs{\mathsf B}\Bigr).
+\end{split}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The determinants are compared in \eqref{eq:local2}. If $B$ is not touched, the arguments of
+$\varphi_B$ in $\cJ(y)$ and $\cJ(y^0)$ are $y^0_B+\mathbf h_B$ and $y^0_B+\mathbf h^0_B$. Both, and the segment
+between them, are $O(r)$ in the norm $\norm\cdot_\infty$. By \eqref{eq:phi}, the logarithms
+differ by at most $CwL^2r\norm{(\mathbf h-\mathbf h^0)_B}_\infty$. Sum over $B$. Each $a$ is in at most $d$
+blocks, so by \eqref{eq:local1} the total is at most
+$\pL wrd\,r^2\abs{\mathsf B}=\pL gr^3\abs{\mathsf B}$.
+
+Let $B$ be touched. In $\cJ(y)$ the argument is $u_B+(y^0_B+\mathbf h_B)$. Apply
+\eqref{eq:lossphi} with $x=u_B$ and $x'=y^0_B+\mathbf h_B$, where
+$\norm{x'}_2^2\le2\norm{y^0_B}_2^2+\pL r^4$. In $\cJ(y^0)$ the argument is $y^0_B+\mathbf h^0_B$, and \eqref{eq:phi} gives
+\[
+ \abs{\varphi_B(y^0_B+\mathbf h^0_B)}\ge\exp\bigl(-CwL^2\norm{y^0_B}_2^2-\pL wr^4\bigr).
+\]
+The errors $\pL wr^4$ add up to $\pL gr^4\abs{\mathsf B}$. By the Cauchy--Schwarz inequality
+\[
+ \sum_{B\text{ touched}}\norm{y^0_B}_2^2\le b\sum_{a\in\mathsf G}z_a\norm{y_a}_2^2 .
+\]
+The coefficient of this sum is $CwL^2$ with $C$ independent of $\eta$. The gain from the
+touched blocks is $cwL^{-2}\sum\norm{u_B}_S^2$, which is at least
+$cL^{-2}g\norm u_2^2$ by \cref{lem:energy}.
+\end{proof}
+
+By \cref{lem:enlarge}(1), $\abs{\mathsf B}\le\pL\abs F$, and $gr^2=g^{1/2}$.
+The last term in \eqref{eq:comparison} is at most
+$\pL(1/(gr)+r+r^2)\,gr^2\abs F\le\pL n^{-\alpha/4}g^{1/2}\abs F$. By
+\cref{lem:energy} and \eqref{eq:absorb} it is at most half of the gain. Hence, with another $c>0$,
+\begin{equation}\label{eq:clean}
+ \abs{\cJ(y)}\le\abs{\cJ(y^0)}\exp\Bigl(-cL^{-2}g^{1/2}\abs F
+  +C_3L^{C_3}w\sum_{a\in\mathsf G}z_a\norm{y_a}_2^2\Bigr).
+\end{equation}
+
+\subsection{Integration}\label{ss:integration}
+The point $y^0$ lies in the box $Q_0$. By \eqref{eq:central},
+\[
+ \abs{\cJ(y^0)}\le2e^{C_*}\exp\Bigl(-\frac g2(y^0)^\tp H_*y^0\Bigr).
+\]
+Let $H_{\mathsf G}$ be the principal
+block of $H_*$ on $\mathsf G\times\{1,\dots,m\}$, and let
+\[
+ E_{\mathsf G}=2C_3L^{C_3}\diag\bigl(z_a/d\bigr)_{a\in\mathsf G,\,1\le j\le m}.
+\]
+Since $g=wd$, the last term in \eqref{eq:clean} is $\frac g2(y^0)^\tp E_{\mathsf G}y^0$. By \cref{lem:enlarge}(2),
+$E_{\mathsf G}\preceq2C_3L^{C_3}\eta I$. We now choose $\eta=c_2L^{-C_2}$ so small that
+$0\preceq E_{\mathsf G}\preceq\frac12H_{\mathsf G}$. This is possible by
+\cref{lem:hstar} because $C_3$ does not depend on $\eta$. Using
+$-\log(1-\tau)\le2\tau$ for $0\le\tau\le\frac12$ on the eigenvalues of
+$H_{\mathsf G}^{-1/2}E_{\mathsf G}H_{\mathsf G}^{-1/2}$, we get
+\begin{equation}\label{eq:detG}
+ \log\frac{\det H_{\mathsf G}}{\det(H_{\mathsf G}-E_{\mathsf G})}
+ \le2\tr(H_{\mathsf G}^{-1}E_{\mathsf G})
+ \le\pL\,\frac1d\sum_{a\in\mathsf G}z_a\le\pL\abs{\mathsf B},
+\end{equation}
+by \cref{lem:enlarge}(3).
+
+Fix $\zeta\in\Gamma_S$ and a set $F$ with $\abs F=f\ge1$, and integrate $\abs\cJ$ over
+the points $\theta$ with these data. We enlarge the range of the coordinates in $\mathsf G$ to $\R$. They
+contribute at most
+\[
+ 2e^{C_*}\int\exp\Bigl(-\frac g2x^\tp(H_{\mathsf G}-E_{\mathsf G})x\Bigr)dx
+ =2e^{C_*}\Bigl(\frac{2\pi}g\Bigr)^{m\abs{\mathsf G}/2}\det(H_{\mathsf G}-E_{\mathsf G})^{-1/2}.
+\]
+Compare this with $Z=(2\pi/g)^{D/2}(\det H_*)^{-1/2}$. The Schur complement of $H_{\mathsf G}$ in $H_*$ is at most
+the block of $H_*$ on $\mathsf B$, so
+$\det H_*/\det H_{\mathsf G}\le(bL)^{m\abs{\mathsf B}}$. With \eqref{eq:detG} the contribution is at most
+$2e^{C_*}Z\exp(\pL\abs{\mathsf B}\log n)$. The coordinates in $\mathsf B$ have
+ranges of length $2\pi s_j\le2\pi w^{-1/2}\le2\pi d^{1/2}$, because $wd=g\ge1$. They contribute a factor of the same form. So for given
+$\zeta$ and $F$ the integral of $\abs\cJ$ is at most
+\[
+ 2e^{C_*}Z\exp\bigl(-cL^{-2}g^{1/2}f+\pL f\log n\bigr).
+\]
+There are at most $N^f$ sets $F$ of size $f$. By \eqref{eq:absorb} and $g\ge n^\alpha$ the gain
+$cL^{-2}g^{1/2}f$ exceeds twice the sum of $\pL f\log n$ and $f\log N$ for large $n$, and the sum over
+$f\ge1$ is $O(n^{-P-1})e^{C_*}Z$. Finally sum over the $K^m$ elements $\zeta$. Together
+with \eqref{eq:boxes} this proves \eqref{eq:target}, and hence
+\cref{thm:general}. At this point all constants are determined, and we fix $\delta$ so that
+\eqref{eq:absorb} holds.\qed

@@ -1,0 +1,267 @@
+\section{A change of variables near the origin}\label{sec:expansion}
+
+From here to the end of \cref{sec:outside} we prove \cref{thm:general}. We fix
+\begin{equation}\label{eq:J}
+ J=\left\lceil\frac{4(P+q+t+4)}{\alpha}\right\rceil,\qquad J'=2J,\qquad
+ r=g^{-1/4}.
+\end{equation}
+Constants $c,C>0$ now depend only on $t,q,\alpha,P$. We write $\pL$ for a quantity of
+absolute value at most $CL^C$. The constants differ from one occurrence to the next,
+but their number is bounded in terms of $t,q,\alpha,P$. Therefore we can choose
+$\delta>0$ at the end, depending on the same parameters, so that for $L\le n^\delta$ and $n\ge n_0$
+\begin{equation}\label{eq:absorb}
+ \text{every factor $\pL$ that occurs is at most }n^{\alpha/32}.
+\end{equation}
+Note that $n^\alpha\le g\le d\le n^{q-t}$ and $D\le Ln^t$.
+
+\subsection{Scaling the colours}
+Let $s_j=\sqrt{w_j/w}\ge1$ and $S=\diag(s_1,\dots,s_m)$. We use the same letter for the matrix
+acting in this way on the $m$ coordinates at every $a\in\cA$. Put
+\[
+ \varphi_B(u)=\E\exp\bigl(\ii(X_B-\E X_B)^\tp S^{-1}u\bigr)\quad(u\in\C^m),\qquad
+ H_*=\frac1gS^{-1}\cQ S^{-1},\qquad \Sigma=H_*^{-1}.
+\]
+\begin{lemma}\label[lemma]{lem:hstar}
+We have $cL^{-2}I\preceq H_*\preceq bL\,I$. The line sums of $H_*$ and $\Sigma$ are
+$\pL$.
+\end{lemma}
+\begin{proof}
+For $u\in\R^m$, $u^\tp S^{-1}V_BS^{-1}u$ is the variance of the variable that
+takes the value $u_j/s_j$ with probability $p_{Bj}$ and $0$ with probability
+$p_{B0}$. It lies between $p_{B0}\sum_{j\ge1}p_{Bj}u_j^2/s_j^2$ and
+$\sum_{j\ge1}p_{Bj}u_j^2/s_j^2$. Since $p_{Bj}/s_j^2=w\,p_{Bj}/w_j$ we get
+\begin{equation}\label{eq:varbounds}
+ wL^{-2}I\preceq S^{-1}V_BS^{-1}\preceq wL\,I .
+\end{equation}
+Sum over $B$ and use $cdI\preceq A^\tp A\preceq bdI$ for each colour. This gives the
+first claim. The entry of $H_*$ at $(aj,a'j')$ is at most
+$wL/g=L/d$ times the number of blocks containing $a\cup a'$, hence at most
+$CLn^{-\abs{a'\setminus a}}$. Apply \cref{lem:inverse} with $\Lambda=CL^2$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:phi}
+There is an absolute constant $c_0\in(0,1)$ such that for $u\in\C^m$ with $\norm u_\infty\le c_0$ the
+logarithm $\log\varphi_B$ is well defined and holomorphic, vanishes at $0$, and
+satisfies
+\begin{equation}\label{eq:phi}
+ \abs{\log\varphi_B(u)}\le CwL^2\norm u_\infty^2,\qquad
+ \norm{\nabla\log\varphi_B(u)}_1\le CwL^2\norm u_\infty .
+\end{equation}
+For each $l\ge2$ the sum of the absolute values of the coefficients of its
+homogeneous part of degree $l$, which is $f_{B,l}(S^{-1}u)$, is at most $C_lwL^2$.
+\end{lemma}
+\begin{proof}
+Let $Z=S^{-1}(X_B-\E X_B)$. As $\norm{S^{-1}X_B}_1\le1$ we have $\norm Z_1\le2$,
+and
+\[
+ \E\norm Z_1^2\le4\E\norm{S^{-1}X_B}_1^2=4\sum_{j\ge1}\frac{p_{Bj}}{s_j^2}\le4mwL\le4wL^2 .
+\]
+Since $\E Z=0$, $\abs{\varphi_B(u)-1}\le\E\abs{Z^\tp u}^2e^{\abs{Z^\tp u}}$ and
+$\norm{\nabla\varphi_B(u)}_1\le\E\norm Z_1\abs{Z^\tp u}e^{\abs{Z^\tp u}}$. With $\norm Z_1\le2$
+the first bound is at most $1/2$ for small $c_0$, and \eqref{eq:phi} follows. For the last claim expand
+$\log(1+\sum_{k\ge2}\ii^k\E(Z^\tp u)^k/k!)$. The sum of the absolute values of the coefficients of
+$\E(Z^\tp u)^k$ is at most $\E\norm Z_1^k\le2^{k-2}\E\norm Z_1^2$. In each product keep this
+bound for one factor and use $\norm Z_1\le2$ in the others.
+\end{proof}
+
+\subsection{Controlled polynomials}\label{ss:controlled}
+We use polynomials in the $D$ variables $x_{aj}$, denoted here $x_1,\dots,x_D$, with
+complex coefficients and degree bounded in terms of $J$. For such a polynomial let $\lone f$ be the sum
+of the absolute values of its coefficients. Then $\lone{ff'}\le\lone f\lone{f'}$, and
+$\sum_i\lone{\partial_if}\le(\deg f)\lone f$.
+We call a polynomial $f$ \emph{controlled} if
+\begin{equation}\label{eq:scalar}
+ \lone f\le D\pL,\qquad \max_i\lone{\partial_if}\le\pL,
+\end{equation}
+and a polynomial map $v=(v_1,\dots,v_D)$ \emph{controlled} if
+\begin{equation}\label{eq:field}
+ \max_i\lone{v_i}\le\pL,\qquad \max_i\sum_k\lone{\partial_iv_k}\le\pL .
+\end{equation}
+The identity map $x$ is controlled. Let $\partial v=(\partial_iv_k)_{k,i}$ be the
+Jacobian matrix. Replacing each entry by its $\lone\cdot$ norm gives, for
+controlled $v$, a matrix with line sums $\pL$: the column sums by
+definition and the row sums by the remark on degrees. Similarly, for
+each $i$ the sum of the norms of \emph{all} entries of
+$\partial_i(\partial v)$ is $\pL$.
+
+\begin{lemma}\label[lemma]{lem:rules}
+Let $f$ be a controlled polynomial, $v,v'$ controlled maps, and $W$ a matrix
+with line sums $\pL$.
+\begin{enumerate}
+\item $\nabla f$ and $Wv$ are controlled maps, and $v^\tp Wv'$ is a controlled polynomial.
+\item $f\circ v$ is a controlled polynomial and $v'\circ v$ a controlled map.
+\item The trace of a product of a bounded number of Jacobian matrices of controlled
+maps is a controlled polynomial.
+\item If $W$ is constant, then $\cL f=\sum_{i,k}W_{ik}\partial_i\partial_kf$ is controlled.
+\item The polynomials
+$F_l(x)=g^{-1}\sum_{B\in\cE}f_{B,l+2}(S^{-1}x_B)$, $1\le l\le J'$, are controlled.
+\end{enumerate}
+Sums of a bounded number of controlled objects are controlled.
+\end{lemma}
+\begin{proof}
+(1) For $\nabla f$ the second condition is $\sum_k\lone{\partial_i\partial_kf}\le(\deg f)\lone{\partial_if}$.
+For $Wv$ use the row sums of $W$ for the first condition and its column sums for the
+second. For $v^\tp Wv'$ we have $\lone{v^\tp Wv'}\le\sum_k\lone{v_k}\lone{(Wv')_k}\le D\pL$, and
+$\partial_i$ falls on one of the two controlled maps $v$ and $Wv'$, while the other one is
+bounded coordinatewise, so $\lone{\partial_i(v^\tp Wv')}\le\pL$.
+
+(2) The norms of the coordinates of $v$ are $\pL$ and degrees are bounded,
+so $\lone{f\circ v}\le D\pL$ and $\lone{(\partial_kf)\circ v}\le\pL$. By the chain
+rule $\lone{\partial_i(f\circ v)}\le\sum_k\lone{(\partial_kf)\circ v}\lone{\partial_iv_k}\le\pL$.
+Similarly
+$\sum_l\lone{\partial_i(v'_l\circ v)}\le\sum_k\lone{\partial_iv_k}\sum_l\lone{(\partial_kv'_l)\circ v}\le\pL$.
+
+(3) Products of matrices with line sums $\pL$ have the same property, and the
+trace has $D$ terms. In the derivative $\partial_i$ of the trace bring the differentiated
+factor to the front by cyclicity. The sum of the norms of all its entries
+is $\pL$ and the entries of the rest have norms $\pL$.
+
+(4) We have $\lone{\cL f}\le\max\abs{W_{ik}}\,(\deg f)^2\lone f$. The same holds for
+$\partial_if$, and $\cL$ commutes with $\partial_i$.
+
+(5) By \cref{lem:phi} and $x_B=\sum_{a\subset B}x_a$ we get $\lone{F_l}\le g^{-1}MCwL^2=CNL^2/b$, because
+$M/g=N/(bw)$. Only the at most $d$ blocks containing $a$ contribute to
+a derivative in a variable $x_{aj}$, so its norm is at most $g^{-1}dCwL^2=CL^2$.
+\end{proof}
+
+The rules also hold for polynomials in $x$ and an additional
+parameter $z$, of bounded degree in $z$, when $\lone\cdot$ includes the powers of $z$ and no derivative in $z$ is taken.
+
+\subsection{Removing the corrections}
+We work with power series in $z$ whose coefficients are polynomials in
+$x$. For such a map $T=x+O(z)$, $\log\det\partial T$ means
+$\sum_{k\ge1}\frac{(-1)^{k+1}}k\tr(\partial T-I)^k$.
+
+\begin{proposition}\label[proposition]{prop:formal}
+There are controlled maps $v_1,\dots,v_{J'}$ with $\deg v_j\le j+1$, and numbers
+$a_1,\dots,a_{J'}$, such that $T_z(x)=x+\sum_{j=1}^{J'}z^jv_j(x)$ satisfies
+\begin{equation}\label{eq:formal}
+ -\tfrac12T_z^\tp H_*T_z+\sum_{j=1}^{J'}z^jF_j(T_z)+\log\det\partial T_z
+ =-\tfrac12x^\tp H_*x+\sum_{j=1}^{J'}a_jz^j\pmod{z^{J'+1}} .
+\end{equation}
+Moreover $a_j=0$ for odd $j$, $a_{2j}=g^j\gamma_j\in\R$, and $\abs{a_j}\le D\pL$.
+\end{proposition}
+\begin{proof}
+Suppose $v_1,\dots,v_{j-1}$ have been found so that \eqref{eq:formal} holds modulo $z^j$.
+Let $P_j$ be the coefficient of $z^j$ on the left when $v_j=0$.
+By \cref{lem:rules} it is controlled. Its degree is at most $j+2$, because in every term
+each factor $z^k$ raises the degree in $x$ by at most $k$ above that of $x^\tp H_*x$, and $\partial v_k$ has degree
+at most $k$. Adding $z^jv_j$ changes this
+coefficient by $-x^\tp H_*v_j+\dv v_j$. Set $v_j=\Sigma\nabla h_j$ and
+$\cL=\sum_{i,k}\Sigma_{ik}\partial_i\partial_k$. The change is $-(x\cdot\nabla-\cL)h_j$, and we must solve
+\begin{equation}\label{eq:homological}
+ (x\cdot\nabla-\cL)h_j=P_j-a_j .
+\end{equation}
+Treat the degrees $l=j+2,\dots,1$ in this order. At each step add to $h_j$ the
+homogeneous part of degree $l$ of the current right side divided by $l$. On it
+$x\cdot\nabla$ acts as multiplication by $l$, and $\cL$ produces a term of degree $l-2$,
+which is added to the right side. By \cref{lem:rules}(4) and \cref{lem:hstar} everything stays controlled. What
+remains at the end is a constant, and this is $a_j$, with $\abs{a_j}\le D\pL$. So $h_j$ is controlled of degree at most $j+2$, and
+$v_j=\Sigma\nabla h_j$ is controlled of degree at most $j+1$.
+
+\emph{Parity.} The coefficients of $F_j$ lie in $\ii^j\R$ and $F_j$ has the parity of $j$ in
+$x$. By induction, the same is true of $P_j$ and $h_j$, while $v_j$ has parity
+$j+1$ and coefficients in $\ii^j\R$. So the constant $a_j$ is zero for odd $j$ and real for even $j$.
+
+\emph{Identification of $a_j$.} Let
+\[
+ R_z(x)=\exp\Bigl(-\frac12x^\tp H_*x+\sum_{j=1}^{J'}z^jF_j(x)\Bigr),
+\]
+understood as $\exp(-\frac12x^\tp H_*x)$ times a power series in $z$ with polynomial coefficients. The integral over $\R^D$ is defined coefficient by
+coefficient. We claim that
+\begin{equation}\label{eq:invariance}
+ \int R_z(T_z(x))\det\partial T_z(x)\,dx=\int R_z(x)\,dx .
+\end{equation}
+Let $Y_s=x+s(T_z-x)$ and let $\operatorname{adj}$ denote the adjugate matrix. Since the divergence of each column of
+$\operatorname{adj}(\partial Y_s)$ vanishes (Piola's identity), we have
+\[
+ \partial_s\bigl(R_z(Y_s)\det\partial Y_s\bigr)
+ =\dv_x\bigl(R_z(Y_s)\operatorname{adj}(\partial Y_s)\,\partial_sY_s\bigr).
+\]
+The coefficients of the field on the right are polynomials times a Gaussian, so
+their divergences have integral zero. Integrate over $s\in[0,1]$ to get \eqref{eq:invariance}.
+
+By \eqref{eq:formal} the left side of \eqref{eq:invariance} is
+$\exp(\sum a_jz^j)\int\exp(-\frac12x^\tp H_*x)\,dx$ modulo $z^{J'+1}$. Hence
+\[
+ \sum_{j=1}^{J'}a_jz^j=\log\E\exp\Bigl(\sum_{j=1}^{J'}z^jF_j(G_*)\Bigr)\pmod{z^{J'+1}},
+\]
+where $G_*$ is a centred Gaussian vector with covariance $\Sigma$. If $G$ is as in
+\eqref{eq:gammageneral}, we may take $G_*=\sqrt g\,SG$, because $g S\cQ^{-1}S=\Sigma$. Then
+\[
+ F_j(G_*)=g^{-1}\sum_Bf_{B,j+2}(\sqrt g\,G_B)=g^{j/2}\sum_Bf_{B,j+2}(G_B).
+\]
+Thus $a_j$ is $g^{j/2}$ times the coefficient of $z^j$ in \eqref{eq:gammageneral}.
+\end{proof}
+
+In particular $\abs{\gamma_j}\le D\pL g^{-j}$ for $j\le J$, as claimed in \cref{thm:general}. We set
+\begin{equation}\label{eq:Cstar}
+ C_*=\sum_{j=1}^{J}\gamma_j=\sum_{j=1}^{J'}a_jg^{-j/2}\in\R .
+\end{equation}
+
+\subsection{The error in the true integrand}
+We now put $x=\sqrt g\,y$ and $z=g^{-1/2}$. Let
+\begin{equation}\label{eq:Delta}
+ \Delta(y)=g^{-1/2}T_{g^{-1/2}}(\sqrt g\,y)-y=\sum_{j=1}^{J'}g^{-(j+1)/2}v_j(\sqrt g\,y).
+\end{equation}
+It is a polynomial map from $\R^D$ to $\C^D$.
+
+\begin{proposition}\label[proposition]{prop:analytic}
+For large $n$ and for all $y\in\R^D$ with $\norm y_\infty\le r$,
+\begin{equation}\label{eq:analytic}
+ \sum_{B\in\cE}\log\varphi_B\bigl((y+\Delta(y))_B\bigr)+\log\det(I+\partial\Delta(y))
+ =-\tfrac g2y^\tp H_*y+C_*+O(n^{-P-1}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For fixed $x=\sqrt g\,y$ consider the function
+\[
+ \Psi(z)=\frac1{gz^2}\sum_{B\in\cE}\log\varphi_B\bigl(zT_z(x)_B\bigr)+\log\det\partial T_z(x).
+\]
+Its value at $z=g^{-1/2}$ is the left side of \eqref{eq:analytic}. Since
+$\frac1{gz^2}\sum_Bf_{B,l+2}(zS^{-1}x_B)=z^lF_l(x)$ for $l\ge1$, and this is
+$-\frac12x^\tp H_*x$ for $l=0$, the Taylor coefficients of $\Psi$ at $0$ up to order $J'$ are those of the left side of
+\eqref{eq:formal}.
+
+Let $X=1+\norm x_\infty$ and consider the disc $\abs z\le\varrho$ with
+$\varrho=1/(C_1L^{C_1}X)$. By \eqref{eq:field} and the degrees of the $v_j$,
+we have $\norm{z^jv_j(x)}_\infty\le\varrho^j\pL X^{j+1}$, and the line sums of
+$z^j\partial v_j(x)$ are at most $\varrho^j\pL X^j$. So for $C_1$ large
+enough and $\abs z\le\varrho$,
+\[
+ \norm{T_z(x)}_\infty\le2X,\qquad \text{the line sums of }\partial T_z(x)-I\text{ are at most }\tfrac12,
+ \qquad \norm{zT_z(x)_B}_\infty\le c_0 .
+\]
+Hence $\Psi$ is holomorphic in the disc, where the trace series for the determinant is bounded by $CD$. By
+\eqref{eq:phi} the first part of $\Psi$ on the circle $\abs z=\varrho$ is at most
+\[
+ \frac{M}{g\varrho^2}\,CwL^2(2b\varrho X)^2\le CNL^2X^2 .
+\]
+By the maximum principle $\abs\Psi\le D\pL X^2$ in the disc. Now
+$g^{-1/2}X\le g^{-1/2}+r\le2r$, so $g^{-1/2}/\varrho\le\pL r\le\frac12$ for large $n$. Cauchy's
+estimates bound the difference between $\Psi(g^{-1/2})$ and its Taylor
+polynomial of degree $J'$ by
+\[
+ D\pL X^2r^{J'+1}\le\pL\,n^t\cdot4g^{1/2}\cdot n^{-\alpha J'/4}
+ \le\pL\,n^{t+q}\,n^{-2(P+q+t+4)}\le n^{-P-1}.
+\]
+We used \eqref{eq:J} and $X\le1+\sqrt g\,r\le2g^{1/4}$. The Taylor polynomial at $z=g^{-1/2}$ is
+$-\frac g2y^\tp H_*y+C_*$ by \eqref{eq:formal}.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:Delta}
+Let $C_2$ be a constant. For $y\in\R^D$ with $\norm y_\infty\le C_2r$,
+\begin{align}
+ &\norm{\Delta(y)}_\infty\le\pL r^2,\qquad
+  \text{the line sums of }\partial\Delta(y)\text{ are at most }\pL r,\label{eq:Delta1}\\
+ &\max_i\sum_{k,l}\abs{\partial_i\partial_k\Delta_l(y)}\le\pL. \label{eq:Delta2}
+\end{align}
+The exponents in $\pL$ depend on $C_2$, $t,q,\alpha,P$ only.
+\end{lemma}
+\begin{proof}
+A monomial of degree $h\le j+1$ in $v_j$ contributes to $\Delta$ with the
+factor $g^{-(j+1-h)/2}$. After $k$ derivatives, $k\le2$, it is at most its
+coefficient times $C(g^{-1/2}+C_2r)^{j+1-k}$. As $j\ge1$, this is
+$O(r^{2-k})$. Sum with \eqref{eq:field}, and for \eqref{eq:Delta2} use the
+bound on the sum of all entries of $\partial_i(\partial v_j)$.
+\end{proof}

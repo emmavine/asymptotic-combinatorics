@@ -1,0 +1,244 @@
+\section{Introduction}
+
+A simple $t$-$(n,q,\lambda)$ design is a family of $q$-subsets of
+$[n]=\{1,\dots,n\}$, called blocks, such that every $t$-subset lies in
+exactly $\lambda$ blocks. Simple means that no block is repeated. How
+many such designs are there on $n$ labelled points? For triple systems,
+where $t=2$ and $q=3$, the following theorem answers the question when
+$\lambda$ is not too small.
+
+\begin{theorem}\label[theorem]{thm:triples}
+Fix $\varepsilon>0$. Let $n\to\infty$ and let $\lambda$ be an integer with
+$\lambda(n-1)$ even and $3\mid\lambda\binom n2$. Put
+$\ls=\min(\lambda,n-2-\lambda)$,
+\[
+ p=\frac{\lambda}{n-2},\qquad v=p(1-p),\qquad
+ H(p)=-p\log p-(1-p)\log(1-p),
+\]
+and suppose $\ls\ge n^{2/3+\varepsilon}$. The number of simple
+$2$-$(n,3,\lambda)$ designs on $[n]$ is
+\begin{equation}\label{eq:triples}
+\begin{split}
+ D_{2,3}(n,\lambda)={}&
+ \frac{3\cdot2^{n-1}}
+ {(2\pi v)^{\binom n2/2}
+  \sqrt{3(n-2)\,[2(n-3)]^{n-1}(n-4)^{\binom n2-n}}}\\
+ &\times\exp\left(\binom n3H(p)-\frac{(5+1/v)n+13+1/v}{24}\right)
+ \left(1+O_\varepsilon\Bigl(\frac{n^2}{\ls^3}\Bigr)\right),
+\end{split}
+\end{equation}
+uniformly in $\lambda$.
+\end{theorem}
+
+When $p$ stays away from $0$ and $1$ the relative error is $O(1/n)$.
+The arithmetic conditions are the obvious necessary ones, from counting
+the blocks through a point and all the blocks. The term in $n$ in the
+second exponential cannot be dropped, since it tends to $-\infty$.
+
+\subsection{The general count}
+Fix integers $1\le t<q$ and write
+\[
+ N=\binom nt,\quad M=\binom nq,\quad d=\binom{n-t}{q-t},\quad
+ b=\binom qt,\quad h_i=\binom ni-\binom n{i-1}\ (0\le i\le t),
+\]
+with $\binom n{-1}=0$. Thus $d$ is the largest possible index, $Nd=Mb$
+and $\sum_{i\le t}h_i=N$. Counting pairs of blocks and $t$-sets through
+an $i$-set shows that a $t$-$(n,q,\lambda)$ design can exist only if
+\begin{equation}\label{eq:divisible}
+ \binom{q-i}{t-i}\ \Bigm|\ \lambda\binom{n-i}{t-i}
+ \qquad(0\le i\le t).
+\end{equation}
+For $0<\lambda<d$ put $p=\lambda/d$, $v=p(1-p)$,
+$\ls=\min(\lambda,d-\lambda)$ and
+\begin{equation}\label{eq:gauss}
+ \mathcal G_{t,q}(n,\lambda)=(2\pi v)^{-N/2}e^{MH(p)}
+ \prod_{i=0}^t\left(\binom{q-i}{t-i}\Big/\binom{n-t-i}{q-t}\right)^{h_i/2}.
+\end{equation}
+
+\begin{theorem}\label[theorem]{thm:main}
+Fix $1\le t<q$, $\alpha\in(0,1)$ and $P>0$, and let $J$ be an integer with
+$J>(P+t)/\alpha$. Uniformly in the integers $\lambda$ with
+\eqref{eq:divisible} and $\ls\ge n^\alpha$, the number of simple
+$t$-$(n,q,\lambda)$ designs on $[n]$ is
+\begin{equation}\label{eq:main}
+ D_{t,q}(n,\lambda)=\mathcal G_{t,q}(n,\lambda)
+  \exp\left(\sum_{j=1}^J\gamma_j\right)
+  \bigl(1+O(n^{-P})\bigr).
+\end{equation}
+Here $\gamma_j=\gamma_j(n,\lambda)$ is the real number given by the finite
+computation \eqref{eq:recipe}, and $\abs{\gamma_j}=O_j(N/\ls^j)$.
+\end{theorem}
+
+The constants implied by $O$ depend on $t,q,\alpha,P,J$. The numbers
+$\gamma_j$ do not depend on $J$. We describe them now. Let $\Pi$ be the
+orthogonal projection of $\R^M$, with coordinates indexed by the
+$q$-sets, onto the span of the $N$ vectors
+$(\ind_{a\subset B})_B$, $\abs a=t$. Let $\xi=(\xi_B)$ be a centred
+Gaussian vector with covariance $\Pi/v$, and let $\kappa_r$ be the
+cumulants of a Bernoulli variable of mean $p$, so that
+$\log(1-p+pe^u)=\sum_{r\ge1}\kappa_ru^r/r!$. Then $\gamma_j$ is the
+coefficient of $z^{2j}$ in the formal logarithm
+\begin{equation}\label{eq:recipe}
+ \log\E\exp\left(\sum_{r=3}^{2j+2}z^{r-2}\,\frac{\ii^r\kappa_r}{r!}
+      \sum_B\xi_B^r\right).
+\end{equation}
+One expands the exponential as a power series in $z$ and takes Gaussian
+moments, so only finitely many moments enter and no convergence is
+involved. The entry $\Pi_{BC}$ depends only on $\abs{B\cap C}$ and is a
+rational function of $n$. Thus each $\gamma_j$ can be computed once and
+for all. For example
+\begin{equation}\label{eq:gammaone}
+ \gamma_1=-\frac{bN}{4d}-\frac{1-4v}{12v}\sum_{B,C}\Pi_{BC}^3
+ =-\frac Nd\left(\frac b4+\frac{1-4v}{12v}\right)
+  \left(1+O\Bigl(\frac1n\Bigr)\right).
+\end{equation}
+
+If $p$ is bounded away from $0$ and $1$, then
+$\gamma_j=O(n^{t-j(q-t)})$ and the terms with $j\le t/(q-t)$ suffice for a
+relative error $O(1/n)$. For $q=t+1$ these are the first $t$ terms. For
+$q>2t$ there are none. The next statement gives the exact range in which
+the corrections can be forgotten.
+
+\begin{corollary}\label[corollary]{cor:threshold}
+Fix $t<q$ and $\alpha\in(0,1)$. Uniformly in the $\lambda$ with
+\eqref{eq:divisible} and $\ls\ge n^\alpha$,
+\[
+ \log\frac{D_{t,q}(n,\lambda)}{\mathcal G_{t,q}(n,\lambda)}
+ =\gamma_1+O\left(\frac N{\ls^2}\right)+O\left(\frac1{n^{q}}\right),
+ \qquad -C\frac N\ls\le\gamma_1\le-c\frac N\ls
+\]
+for large $n$, where $c,C>0$ depend only on $t,q$. In particular
+$D_{t,q}(n,\lambda)\sim\mathcal G_{t,q}(n,\lambda)$ if and only if
+$\ls/n^t\to\infty$. This never happens when $q\le2t$.
+\end{corollary}
+
+\subsection{Designs containing or avoiding given blocks}
+The method does not use the symmetry of the problem. Here is one
+consequence.
+
+\begin{theorem}\label[theorem]{thm:avoid}
+For fixed $1\le t<q$ there is $c>0$ with the following property. Fix
+$\alpha\in(0,1)$. Let $n$ be large, let $\lambda$ satisfy \eqref{eq:divisible}
+and $\ls\ge n^\alpha$, and let $\cF_0,\cO$ be disjoint families of
+$q$-subsets of $[n]$ such that every $t$-set lies in at most $c\ls$
+members of each. Then there is a simple $t$-$(n,q,\lambda)$ design that
+contains $\cF_0$ and is disjoint from $\cO$. The number of these designs
+is given with relative error $O(n^{-P})$, for any fixed $P$, by
+\cref{thm:count} applied as in \eqref{eq:avoidparams}.
+\end{theorem}
+
+The last statement is not an explicit formula. The probabilities of the blocks
+are defined there by the solution of a system of equations.
+
+\Cref{sec:general} states a more general theorem. It gives the
+probability that independent random colours on the blocks produce
+prescribed degrees at all $t$-sets. The colour probabilities may vary
+from block to block and the number of colours may grow slowly with $n$. In that
+theorem one is given probabilities for which the prescribed degrees are
+exactly the expected degrees. Whether they exist is a separate question.
+\Cref{prop:realize} answers it for two colours when the degrees are
+nearly proportional to those of the host. We have no general criterion.
+Another consequence is the number of ordered partitions of all
+$q$-sets into designs of given indices (\cref{cor:partitions}).
+
+\subsection{What is not covered}\label{ss:limits}
+The index must be at least a fixed power of $n$. Steiner systems, which have
+$\lambda=1$, and all designs of bounded index are out of reach of our
+method: the events ``the degree of $a$ is $\lambda$'' are then not governed by a
+Gaussian. Each value of $\alpha>0$ is allowed, but the number of
+corrections needed grows like $t/\alpha$, and nothing is claimed for
+$\lambda=n^{o(1)}$. We give no explicit bound for how large $n$ must be.
+\Cref{sec:numerics} compares \eqref{eq:triples} with exact numbers for
+$n\le12$, where the agreement is only moderate.
+
+\subsection{Earlier work}\label{ss:earlier}
+\emph{Large block size.} Kuperberg, Lovett and
+Peled~\cite[Theorem~1.4]{KLP} proved that
+$D_{t,q}(n,\lambda)=(1+\delta)\,\mathcal G_{t,q}(n,\lambda)$ when the number
+of blocks $\lambda M/d$ and the number $M-\lambda M/d$ of blocks left out
+are both at least $(cn/t)^{ct}$, for an absolute
+constant $c$ that is not specified. The error $\delta$ is at most
+$(cn/t)^{ct}$ divided by the smaller of these two numbers. So
+the Gaussian factor is theirs, and their theorem is uniform in $t$ and $q$,
+which ours is not. Since there are at most $n^q$ blocks, for fixed $t$ and
+$q$ and large $n$ their hypothesis forces $q\ge ct$. \Cref{cor:threshold}
+shows that some such restriction is necessary for a formula without
+corrections, and \cref{thm:main} gives the count for the
+remaining fixed pairs $(t,q)$, among them triple systems. Lovett, Rao and
+Vardy~\cite{LRV} extended the method to partitions of all $q$-sets into
+designs, for $q>12t$ and large $n$.
+
+\emph{Small index.} Keevash~\cite{Keevash} showed that the number of
+Steiner triple systems is $(n/e^2+o(n))^{n^2/6}$, which Wilson had
+conjectured, and gave estimates of this logarithmic type for more general designs.
+His later paper~\cite{KeevashII} has approximate counts for many other
+structures. For $\lambda=1$ much more
+precise results were announced recently by Kurz in three preprints, of which we
+have read only the public summaries: an asymptotic
+formula for the number of Steiner triple systems~\cite{KurzSTS}, a
+formula for triangle decompositions of nearly complete
+graphs~\cite{KurzHost}, and a maximum-entropy count of designs in dense
+hosts, on a logarithmic scale~\cite{KurzMax}. These results concern
+index one and do not overlap with ours, which require $\lambda\ge n^\alpha$.
+
+\emph{Degrees of points.} For $t=1$ the objects are regular hypergraphs.
+For graphs, $(t,q)=(1,2)$, McKay and Wormald~\cite{MW} found the asymptotic
+formula for dense degree sequences by the saddle-point method, and
+Liebenau and Wormald~\cite{LW} closed the gap between sparse and dense
+degrees. Isaev and McKay~\cite{IM} obtain arbitrary precision for
+factors of dense expanding graphs with average degree any power of $n$. This
+contains the case $(1,2)$ of \cref{thm:main}. They also
+point out that in this range the integral away from the dominant
+regions cannot be estimated by the integral of the absolute value,
+and they give a method for this situation. We meet the same
+difficulty for larger $t$ and treat it differently. Greenhill, Isaev,
+Makai and McKay~\cite{GIMM} count uniform hypergraphs with given
+degrees when the number of edges is sufficiently large. Kam\v{c}ev, Liebenau and
+Wormald~\cite{KLW} treat regular $q$-uniform hypergraphs, $q\ge3$, with at most a small constant
+proportion of all $q$-sets. The theorem of~\cite{KLP} also applies to regular hypergraphs, and
+Isaev, Makai and McKay~\cite{IMM} count regular multipartite hypergraphs.
+These results have $t=1$. For $t\ge2$
+each variable of the Fourier integral is attached to a $t$-set, two
+variables interact with a strength that depends on the size of their
+intersection, and the number $N$ of variables is much
+larger than the size of the ground set.
+
+\emph{Fixed point set.} When $n$ and $q$ are fixed and the number of
+blocks tends to infinity, with repetitions allowed, Montgomery~\cite{Montgomery}
+gives the asymptotic number of incidence matrices of balanced incomplete block
+designs.
+
+\subsection{Method}\label{ss:method}
+Choose each $q$-set independently with probability $p$. All designs of
+index $\lambda$ are then equally likely, with probability $e^{-MH(p)}$
+each, so it suffices to find the probability that every $t$-set has
+degree $\lambda$. This is an integral over a torus of dimension $N$. The integrand
+has absolute value one exactly at the points of a finite group $\Gamma$, which we find
+from a basis of the integer functions on $t$-sets due to
+Bier~\cite{Bier}, related to the diagonal form of Wilson~\cite{Wilson}. The
+integrand is the same near each of these points.
+
+Near $0$ it is a Gaussian times $\exp(\text{cubic}+\text{quartic}+\cdots)$.
+The corrections can be as large as $\pm n^{t-\alpha}$, so the exponential may
+not be expanded. Instead we look for a polynomial change
+of variables that turns the integrand, Jacobian included, into an exact Gaussian times a constant, up to
+$O(n^{-P-1})$. The change is found order by order, and the constant is
+$\exp(\sum\gamma_j)$. The point is to bound it in a dimension that is a
+power of $n$. All estimates are made on sums of absolute values along
+the rows and columns of the matrices involved, and these sums are bounded up to arbitrarily small powers of $n$ (\cref{lem:inverse} and \cref{ss:controlled}).
+
+Since the constant $\exp(\sum\gamma_j)$ can be exponentially small, a bound for the
+absolute value of the original integrand away from $\Gamma$ is
+useless. We extend the change of variables to a deformation of the
+whole torus that respects the periods. Then at each point we
+compare the deformed integrand with its value at the point
+obtained by setting the large coordinates to $0$. The loss on
+the large coordinates beats all errors, which are localized near the same
+coordinates (\cref{sec:outside}).
+
+\Cref{sec:general} states the general theorem and derives
+\cref{thm:main}. \Cref{sec:lattice,sec:stability} deal with the incidence
+matrix, \cref{sec:expansion} with the change of variables, and
+\cref{sec:contour,sec:outside} with the integral. In \cref{sec:realizing}
+we construct the probabilities needed for unequal degrees. The corrections
+are computed in \cref{sec:corrections}.

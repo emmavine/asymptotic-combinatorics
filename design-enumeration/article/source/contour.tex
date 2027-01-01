@@ -1,0 +1,91 @@
+\section{A deformation of the whole torus}\label{sec:contour}
+
+\subsection{Fourier inversion}
+We integrate over the torus $\bT_S$, the product over $a\in\cA$ and $1\le j\le m$ of the
+circles $\R/2\pi s_j\Z$, with Lebesgue measure. For points of this torus, and also for
+the torus with the $m$ coordinates of a single block, let $\norm\cdot_S$ be the Euclidean norm of
+the representative with coordinates in $(-\pi s_j,\pi s_j]$. Let
+$\Gamma_S=\{(s_j\zeta_{aj}):(\zeta_{aj})_a\in\Gamma\text{ for each }j\}$. It has $K^m$ elements. Put
+\[
+ I(\theta)=\prod_{B\in\cE}\varphi_B(\theta_B).
+\]
+Each factor is an entire function of $\theta\in\C^D$. In the product, the centring terms combine to
+$\exp(-\ii\sum_{a,j}k_{aj}\theta_{aj}/s_j)$ by \eqref{eq:margins}. As the $k_{aj}$ are integers, $I$ has the periods of
+$\bT_S$. It is also invariant under translation by $\Gamma_S$: for $\zeta\in\Gamma$ we have
+$\zeta_B=0$ in $\bT$ for all $B$, and for the generators \eqref{eq:generators} of $\Gamma$ the
+centring term is $\exp(-\ii\theta\sum_{a\supset S}k_{aj})=1$ by \eqref{eq:arith}.
+
+Fourier inversion for integer vectors and the substitution $\theta=S\theta'$
+show that the probability in \cref{thm:general} is
+\begin{equation}\label{eq:inversion}
+ \frac1{(2\pi)^D\det S}\int_{\bT_S}I(\theta)\,d\theta .
+\end{equation}
+Here $S$ acts on $\R^D$. Let
+\[
+ Z=\int_{\R^D}e^{-\frac g2y^\tp H_*y}\,dy=\frac{(2\pi)^{D/2}}{\sqrt{\det(gH_*)}}
+  =\frac{(2\pi)^{D/2}\det S}{\sqrt{\det\cQ}} .
+\]
+\Cref{thm:general} is therefore equivalent to
+\begin{equation}\label{eq:target}
+ \int_{\bT_S}I(\theta)\,d\theta=K^me^{C_*}Z\,\bigl(1+O(n^{-P})\bigr).
+\end{equation}
+
+\subsection{The deformation}
+Choose for each $j$ a smooth odd function $\chi_j:\R/2\pi s_j\Z\to\R$ that is the
+identity on $[-br,br]$, vanishes outside $[-2br,2br]$, and satisfies
+$\abs{\chi_j}\le2br$ and $\abs{\chi_j'}\le C$. We let $\chi$ act coordinatewise on the variables
+$(\theta_B)_{B\in\cE}$. Let
+\begin{equation}\label{eq:retraction}
+ A^+=(A^\tp A)^{-1}A^\tp,\qquad W(\theta)=A^+\chi(A\theta)\in\R^D,\qquad
+ Y(\theta)=\theta+\Delta(W(\theta))\qquad(\theta\in\bT_S).
+\end{equation}
+The matrices $A,A^+$ act in each colour separately.
+
+\begin{lemma}\label[lemma]{lem:retraction}
+The row sums of absolute values in $A^+$ are $O(1)$ and its column sums are $O(1/d)$. The map $W$ is invariant
+under $\Gamma_S$, $\norm{W}_\infty\le Cr$, and the line sums of $\partial W$
+are $O(1)$. If $\theta=\zeta+y$ with $\zeta\in\Gamma_S$ and $\norm y_\infty\le r$, then
+$W(\theta)=y$ and $\partial W(\theta)=I$.
+\end{lemma}
+\begin{proof}
+By \cref{cor:plain} with $\rho=v_B=1$ the line sums of $(A^\tp A)^{-1}$ are $O(1/d)$, and
+$A^\tp$ has row sums at most $d$ and column sums $b$. This proves the first
+claim, and the bounds for $W$ and $\partial W=A^+\diag(\chi')A$ follow. The invariance holds
+because $A\zeta=0$ for $\zeta\in\Gamma_S$. In the last statement the entries of
+$A\theta=Ay$ are at most $br$ in absolute value, so
+$\chi(A\theta)=Ay$, $\chi'=1$, and $A^+A=I$.
+\end{proof}
+
+The maps $\theta+s\Delta(W(\theta))$, $0\le s\le1$, form a smooth homotopy from $\bT_S$ to
+$Y(\bT_S)$ in the quotient of $\C^D$ by the real periods. The form
+$I(z)\,dz_1\wedge\dots\wedge dz_D$ is holomorphic of top degree, hence closed,
+and it is well defined on this quotient. Stokes' theorem on
+$\bT_S\times[0,1]$ gives
+\begin{equation}\label{eq:stokes}
+ \int_{\bT_S}I(\theta)\,d\theta=\int_{\bT_S}\cJ(\theta)\,d\theta,\qquad
+ \cJ(\theta)=I(Y(\theta))\det\partial Y(\theta).
+\end{equation}
+No injectivity of $Y$ is needed. The function $\cJ$ is invariant under $\Gamma_S$. By
+\cref{lem:Delta,lem:retraction} the line sums of $\partial Y-I$ are
+$\pL r$, hence at most $1/2$ for large $n$.
+
+\subsection{The main contribution}
+Let $Q_\zeta$ be the set of points $\zeta+y$ with $\norm y_\infty\le r$, for $\zeta\in\Gamma_S$. Distinct
+elements of $\Gamma_S$ differ by at least $2\pi/h$ in some coordinate, so these
+$K^m$ boxes are disjoint for large $n$. On $Q_\zeta$ we have $\cJ(\theta)=I(y+\Delta(y))\det(I+\partial\Delta(y))$, and
+\cref{prop:analytic} gives
+\begin{equation}\label{eq:central}
+ \cJ(\zeta+y)=\exp\Bigl(-\frac g2y^\tp H_*y+C_*+O(n^{-P-1})\Bigr)
+ \qquad(\norm y_\infty\le r).
+\end{equation}
+Under the Gaussian law with density proportional to $e^{-\frac g2y^\tp H_*y}$ each coordinate has
+variance at most $CL^2/g$, by \cref{lem:hstar}. So the mass outside
+$\norm y_\infty\le r$ is at most $2D\exp(-cgr^2/L^2)=2D\exp(-cg^{1/2}/L^2)$,
+which is $O(n^{-P-1})$ by \eqref{eq:absorb}. Therefore
+\begin{equation}\label{eq:boxes}
+ \int_{Q_\zeta}\cJ(\theta)\,d\theta=e^{C_*}Z\bigl(1+O(n^{-P-1})\bigr)
+ \qquad(\zeta\in\Gamma_S).
+\end{equation}
+It remains to bound the integral of $\abs\cJ$ outside the boxes by
+$O(n^{-P-1})K^me^{C_*}Z$. The factor $e^{C_*}$ may be as small as about
+$\exp(-n^{t-\alpha})$, so a bound relative to $e^{C_*}$ is essential.

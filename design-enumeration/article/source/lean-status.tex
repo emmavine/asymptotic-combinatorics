@@ -1,0 +1,60 @@
+% The only place where the state of the formal verification is described.
+\newcommand{\leanabstract}{The count for fixed $t<q$ and the formula for triple systems have been verified in Lean~4, the other counts have not.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+We used Lean 4.36.0 and Mathlib v4.36.0. The code is in the folder \path{design-enumeration/lean} at
+\url{https://github.com/emmavine/asymptotic-combinatorics}. All names below are in the namespace \texttt{DesignCount}.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Declaration & Scope \\
+\midrule
+\Cref{thm:main}, \eqref{eq:main} & \texttt{main} & The number, for every $P>0$ and $J>(P+t)/\alpha$ \\
+\Cref{thm:main}, size of $\gamma_j$ & \texttt{correction\_bound} & Each $j\ge1$ \\
+\Cref{thm:triples} & \texttt{triple\_all} & As stated \\
+Consequence & \texttt{coarse\_all} & $\log D_{t,q}=\log\mathcal G_{t,q}+O(N/\ls^{1-\delta})$, $\delta>0$ fixed \\
+Consequence & \texttt{existence\_all} & Designs exist for these $\lambda$ and large $n$ \\
+\Cref{lem:det} & \texttt{det\_gram} & As stated \\
+\Cref{lem:pi}, value of $\gamma_1$ & \texttt{first\_correction} & $n\ge12$, $0<\lambda<n-2$ \\
+\Cref{lem:gammatwo} & \texttt{second\_correction} & $n\ge12$, $0<\lambda<n-2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+A design is a set of subsets of \texttt{Fin n}, all of size $q$, and its number is the number of these sets. The matrix $\Pi$ is
+defined as $A(A^\tp A)^{-1}A^\tp$, the vector $\xi$ has the Gaussian law of Mathlib with covariance $\Pi/v$, and $\gamma_j$ is the real
+part of the coefficient of $z^{2j}$ in the formal logarithm \eqref{eq:recipe}. That this coefficient is real is proved here but not stated
+separately in Lean. Each error term is stated with a constant $C$ and a threshold $n_0$ that do not depend on $\lambda$. Neither is
+given explicitly. The proofs use only the standard axioms of Lean.
+
+\emph{What is not formalized.} \Cref{thm:general}, with several colours, an incomplete host and probabilities that vary with the block, is not
+formalized. Nor are its consequences \cref{thm:count,cor:partitions,thm:avoid}, and \cref{prop:realize}. The formal proof
+treats the complete host and two colours with constant probabilities. \Cref{cor:threshold} is not formalized either: the two-sided bound for
+$\gamma_1$ is missing, and only the weaker estimate for the logarithm in the table is proved. The numbers in \cref{sec:numerics}
+were computed by ordinary programs.
+
+\emph{Differences between the two proofs.} The formal proof has the same main steps, namely the basis of Bier, Fourier inversion, a change of variables that
+removes the corrections, a deformation of the torus, and a comparison localized on the large coordinates. It differs from the text in the following points.
+\begin{itemize}
+\item In \cref{sec:expansion} the formal proof does not use controlled polynomials. It repeats one analytic step for holomorphic functions that
+are bounded in the norm $\norm\cdot_\infty$. The constant reached after a fixed number of steps is a
+holomorphic function of $z$ on a disc whose radius does not depend on $n$, and Cauchy's estimate gives the size of the $\gamma_j$.
+\item The sum over $i,k$ in $\cL$ is bounded as follows. Let $s$ be a vector of independent uniform signs. Then
+$\Sigma=\E s(\Sigma s)^\tp$, so $\sum_{i,k}\Sigma_{ik}Q(e_i,e_k)=\E Q(s,\Sigma s)$ for every bilinear form $Q$. If $\abs{Q(x,y)}\le\norm x_\infty\norm y_\infty$ for all
+$x,y$, this is at most the largest line sum of $\Sigma$, whatever the dimension.
+\item The Taylor coefficients of the constant are identified with the $\gamma_j$ by a deformation of $\R^N$ for fixed $n$ and $z\to0$, in place of the
+formal identity \eqref{eq:invariance}.
+\item The bound for the inverse matrix comes from an exact triangular system for the sums of a vector over the $t$-sets that contain a given set. It
+replaces \cref{lem:inverse}.
+\item In the stability estimate the compactness argument is replaced by an identity that writes a multiple of each coordinate as
+an integer combination of block sums, averaged over the permutations of $[n]$.
+\item The cutoff is applied to the coordinates $\theta_a$ and not to the sums $\theta_B$. The deformation formula \eqref{eq:stokes} is proved by
+changes of variables of the real torus and analytic continuation, without differential forms.
+\item Outside the boxes both integrands in the comparison have the same displacement, so that \cref{lem:local} is not needed.
+\item The second correction is computed from a recurrence for the moments, obtained by integration by parts, and from direct estimates of the sums over
+blocks. \Cref{lem:diagram} is not formalized.
+\end{itemize}
+}
+% Where the programs are. The folder must be public before the paper is published.
+\newcommand{\programsplace}{the folder \path{design-enumeration/verification} of the
+repository \url{https://github.com/emmavine/asymptotic-combinatorics}}

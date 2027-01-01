@@ -1,0 +1,143 @@
+\section{Stability on the torus and the inverse matrix}\label{sec:stability}
+
+The constants $c,C>0$ in this section depend only on $t$ and $q$ and may
+change from line to line. We always take $n\ge2q$. For $\theta\in\bT$ let
+$\norm\theta_\bT$ be the distance from $\theta$ to $0$, and for a vector let
+$\norm y_\bT^2$ be the sum of the squares of these distances over the
+coordinates. Two inequalities are used repeatedly. The first is
+$\norm{y+y'}_\bT^2\le2\norm y_\bT^2+2\norm{y'}_\bT^2$. The second is
+\begin{equation}\label{eq:cauchy}
+ \sum_{B\in\cF}\norm{y_B}_\bT^2\le b\sum_{a}\#\{B\in\cF:B\supset a\}\,\norm{y_a}_\bT^2
+ \qquad(\cF\subset\cB),
+\end{equation}
+which follows from the Cauchy--Schwarz inequality in each block.
+
+\begin{proposition}\label[proposition]{prop:stability}
+There are $c_*,c>0$ depending only on $t,q$ such that, under
+\eqref{eq:host},
+\begin{equation}\label{eq:stability}
+ \sum_{B\in\cE}\norm{y_B}_\bT^2\ge c\,d\min_{\zeta\in\Gamma}\norm{y-\zeta}_\bT^2
+ \qquad(y\in\bT^\cA).
+\end{equation}
+Consequently $cd\,I\preceq A^\tp A\preceq bd\,I$.
+\end{proposition}
+\begin{proof}
+\emph{The complete host.} Let first $\cE=\cB$ and let $E$ be the left side.
+
+\emph{Step 1: rounding.} For a ground set of $2q$ points the left side of \eqref{eq:stability} is a
+continuous function whose zeros are the finitely many elements of the
+kernel, and near each zero it is a positive definite quadratic form, by
+\cref{lem:kernel}. By compactness, \eqref{eq:stability} holds on $2q$
+points with a positive constant. Let $u_a$ be a multiple of $2\pi/h$ closest to
+$y_a$. By the last part of \cref{lem:kernel}, $\norm{y-u}_\bT$ restricted to the
+$t$-sets in a $2q$-set $U$ is at most the distance to the kernel for $U$.
+Average over all $U$. A $t$-set lies in $U$ with probability
+$\binom{2q}t/N$ and a block with probability $\binom{2q}q/M$. Thus
+\begin{equation}\label{eq:rounding}
+ \norm{y-u}_\bT^2\le C\frac NM E=\frac{Cb}{d}E .
+\end{equation}
+By \eqref{eq:cauchy} for $y-u$ we get
+$\sum_B\norm{u_B}_\bT^2\le CE$. Call $B$ \emph{violated} if $u_B\ne0$ in $\bT$. As
+$u_B$ is a multiple of $2\pi/h$, at most $CE$ blocks are violated.
+
+\emph{Step 2: repair.} Fix a set $U$ of $2q$ points. A set
+$S\subset[n]\setminus U$ with $s=\abs S\le t$ is \emph{good} if $U\cup S$ contains no
+violated block. Subsets of good sets are good. We construct
+$\zeta\in\Gamma$ such that
+\begin{equation}\label{eq:repair}
+ \zeta_a=u_a\quad\text{whenever }a\setminus U\text{ is good}.
+\end{equation}
+Start with $\zeta=0$ and treat the good sets by increasing size. Let $S$
+be good of size $s$ and suppose that \eqref{eq:repair} holds when $a\setminus U$ is one of the sets already treated, in particular a proper subset
+of $S$. For $B'\subset U$ with $\abs{B'}=q-s$, the block $S\cup B'$
+satisfies $u_{S\cup B'}=0=\zeta_{S\cup B'}$. The $t$-sets in $S\cup B'$ on which $u$ and $\zeta$ may
+differ are those containing $S$. So the function
+$\rho(a')=u_{S\cup a'}-\zeta_{S\cup a'}$ on the $(t-s)$-subsets $a'$ of $U$ has sum
+zero over the $(t-s)$-subsets of each $(q-s)$-subset of $U$. By
+\cref{lem:kernel}, for the parameters $(t-s,q-s)$ on the $2q$ points of $U$,
+\[
+ \rho=\sum_R\theta_R[R]_{t-s},\qquad
+ \binom{q-s-\abs R}{t-s-\abs R}\theta_R=0,\qquad R\subset U,\ \abs R\le t-s.
+\]
+Add $\sum_R\theta_R[S\cup R]_t$ to $\zeta$. By \cref{lem:kernel} for $(t,q)$, and since
+$\abs{S\cup R}=s+\abs R$, the new $\zeta$ is in $\Gamma$. It agrees with $u$ on
+the $t$-sets $S\cup a'$. Only coordinates $a$ with $a\setminus U\supset S$ have
+changed, so no earlier agreement is lost.
+
+\emph{Step 3: counting.} Choose $U$ and $a\in\cA$ uniformly and independently. Given
+the size of $U\cup a$, which is at most $2q+t$, the set $U\cup a$ is uniform. Hence it
+contains a violated block with probability at most
+$\binom{2q+t}{q}CE/M$. If it does not, then $a\setminus U$ is good. So for some $U$ the
+element $\zeta$ differs from $u$ in at most $CNE/M=CbE/d$ coordinates, and
+$\norm{u-\zeta}_\bT^2\le CE/d$. With \eqref{eq:rounding} this proves
+\eqref{eq:stability} for $\cE=\cB$, with some constant $c_0$ in place of $c$.
+
+\emph{General hosts.} Under \eqref{eq:host} let $\zeta\in\Gamma$ be closest
+to $y$. Passing from $\cB$ to $\cE$ removes
+$\sum_{B\notin\cE}\norm{(y-\zeta)_B}_\bT^2\le bc_*d\norm{y-\zeta}_\bT^2$ from
+the left side, by \eqref{eq:cauchy}. Take $c_*=c_0/(2b)$ and $c=c_0/2$.
+
+For small real $y$ the closest element of $\Gamma$ is $0$, which gives the
+lower bound for $A^\tp A$. The upper bound is the Cauchy--Schwarz inequality in
+each block.
+\end{proof}
+
+By \eqref{eq:stability} the kernel of $A$ on $\bT^\cA$ is $\Gamma$ for each host as in
+\eqref{eq:host}.
+
+\subsection{An inverse with bounded line sums}
+For a matrix, the \emph{line sums} are the sums of the absolute values of
+the entries in each row and in each column. A bound for all line sums
+bounds the norms on $\ell^1$, $\ell^2$ and $\ell^\infty$.
+
+\begin{lemma}\label[lemma]{lem:inverse}
+Let $1\le m\le\Lambda$ and let $W=(W_{aj,a'j'})$ be a real symmetric matrix with
+rows and columns indexed by $\cA\times\{1,\dots,m\}$ such that
+\begin{equation}\label{eq:decay}
+ W\succeq\Lambda^{-1}I,\qquad
+ \abs{W_{aj,a'j'}}\le\Lambda\,n^{-\abs{a'\setminus a}} .
+\end{equation}
+Then the line sums of $W$ and $W^{-1}$ are at most $C\Lambda^C$.
+\end{lemma}
+\begin{proof}
+For given $a$ there are $O(n^l)$ sets $a'\in\cA$ with $\abs{a'\setminus a}=l$, which gives the claim
+for $W$. Let $W\mathbf u=\mathbf f$ with $\abs{\mathbf f_{aj}}\le1$ for all $a,j$. For a set $T\subset[n]$ of size $s\le t$ let $I_T$ be the set of pairs
+$(a,j)$ with $a\supset T$. We show by induction on $s$ that
+\begin{equation}\label{eq:star}
+ \norm{\mathbf u|_{I_T}}_2\le C\Lambda^Cn^{(t-s)/2}.
+\end{equation}
+For $s=0$ this is the spectral bound, since
+$\norm{\mathbf f}_2\le(mN)^{1/2}$. Let $s\ge1$. The indices $(a',j')$ not in $I_T$ are
+divided according to $R=a'\cap T\subsetneq T$. Let $I_{T,R}$ be the set of indices with a given
+$R$. The equations in the rows $I_T$ are
+\[
+ W_{I_T,I_T}\,\mathbf u|_{I_T}=\mathbf f|_{I_T}
+   -\sum_{R\subsetneq T}W_{I_T,I_{T,R}}\,\mathbf u|_{I_{T,R}} .
+\]
+The row sums of absolute values in the block $W_{I_T,I_{T,R}}$ are at most $C\Lambda^C$. Fix a
+column $(a',j')$ in it. If $a\supset T$ and $\abs{a\setminus a'}=l$, then
+$a\setminus a'\supset T\setminus R$, so $l\ge s-\abs R$ and there are $O(n^{l-s+\abs R})$
+choices for $a$. Hence the column sums are at most $C\Lambda^Cn^{-(s-\abs R)}$. The
+$\ell^2$ norm of the block is at most the square root of the product of the
+two bounds, $C\Lambda^Cn^{-(s-\abs R)/2}$. By induction
+\[
+ \norm{\mathbf u|_{I_{T,R}}}_2\le\norm{\mathbf u|_{I_R}}_2\le C\Lambda^Cn^{(t-\abs R)/2}.
+\]
+So every term on the right of the system has norm at most $C\Lambda^Cn^{(t-s)/2}$. The
+principal block $W_{I_T,I_T}$ is at least $\Lambda^{-1}I$, and
+\eqref{eq:star} follows.
+
+For $s=t$, \eqref{eq:star} bounds every $\abs{\mathbf u_{aj}}$ by $C\Lambda^C$. This
+bounds the row sums of $W^{-1}$, and $W^{-1}$ is symmetric.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:plain}
+Under \eqref{eq:host} let $0<\rho\le1$ and let $(v_B)_{B\in\cE}$ satisfy $e^{-1}\rho\le v_B\le e\rho$.
+For $n\ge n_0(t,q)$ the line sums of $(A^\tp\diag(v_B)A)^{-1}$ are at most $C/(\rho d)$.
+\end{corollary}
+\begin{proof}
+The matrix $W=A^\tp\diag(v_B)A/(\rho d)$ is at least $ce^{-1}I$ by
+\cref{prop:stability}. Its entry at $(a,a')$ is at most $e/d$ times the number
+of blocks containing $a\cup a'$. This number is at most $n^{q-t-l}$ for $l=\abs{a'\setminus a}\le q-t$ and zero for
+larger $l$, and $d\ge cn^{q-t}$. Apply \cref{lem:inverse} with $m=1$.
+\end{proof}

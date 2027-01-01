@@ -1,0 +1,63 @@
+name: Check design enumeration
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths: ["design-enumeration/lean/**", ".github/workflows/design-enumeration.yml"]
+  pull_request:
+    paths: ["design-enumeration/lean/**", ".github/workflows/design-enumeration.yml"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Installs Lean in the version of `lean-toolchain` and downloads the compiled files of Mathlib.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          lake-package-directory: "design-enumeration/lean"
+      - name: Build, statements and axioms
+        working-directory: design-enumeration/lean
+        run: bash check.sh
+
+  # The optional replay covers the 54 proof modules and Solution.
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          lake-package-directory: "design-enumeration/lean"
+      - name: Build
+        working-directory: design-enumeration/lean
+        run: lake build DesignCount Solution
+      - name: Second check by the kernel
+        working-directory: design-enumeration/lean
+        run: bash scripts/kernel_check.sh

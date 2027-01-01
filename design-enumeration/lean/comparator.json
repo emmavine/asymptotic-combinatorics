@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SimpleDesigns.number_of_designs",
+    "SimpleDesigns.size_of_corrections",
+    "SimpleDesigns.number_of_triple_systems",
+    "SimpleDesigns.log_number_of_designs",
+    "SimpleDesigns.designs_exist"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

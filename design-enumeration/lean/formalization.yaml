@@ -1,0 +1,112 @@
+version: "v0.4"
+
+project:
+  name: "The number of simple designs of polynomial index"
+  description: >-
+    For fixed t < q, the number of simple t-(n,q,lambda) designs on n labelled
+    points with relative error O(n^-P), for any fixed P, when lambda and
+    binom(n-t,q-t) - lambda are at least a fixed positive power of n and the
+    divisibility conditions hold. An explicit formula for triple systems.
+  authors: ["Emma Vine"]
+  responsible_maintainers: ["Emma Vine"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A16", "05B05", "05B07", "60F05"]
+
+sources:
+  - title: "The number of simple designs of polynomial index"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25878211"
+    type: "original-proof"
+    relationship: "formalizes"
+    location: "Theorems 1.1 and 1.2 of ../article/design-enumeration.pdf"
+    note: "The formal proof has the same main steps, with the differences listed in the article."
+  - title: "Probabilistic existence of regular combinatorial structures"
+    authors: ["Greg Kuperberg", "Shachar Lovett", "Ron Peled"]
+    id: "doi:10.1007/s00039-017-0416-9"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem 1.4"
+    note: "The Gaussian factor, for large block size."
+  - title: "Remarks on recent formulas of Wilson and Frankl"
+    authors: ["T. Bier"]
+    id: "doi:10.1006/eujc.1993.1001"
+    type: "paper"
+    relationship: "background"
+    note: "The basis of the integer functions on t-sets, proved again here."
+
+status:
+  scope: >-
+    The five theorems of Challenge.lean, for simple designs with fixed t < q on
+    labelled points. Constants and thresholds are existential and uniform in
+    lambda. The general theorem of the article with several colours and incomplete
+    hosts, prescribed degrees, partitions into designs, designs containing or
+    avoiding given blocks, and the corollary which says when the Gaussian factor
+    suffices are outside the scope. Bounded index is not covered by the article.
+    The five deliberate statement placeholders in Challenge.lean are excluded
+    from the proof statistics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SimpleDesigns.number_of_designs"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SimpleDesigns.size_of_corrections"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SimpleDesigns.number_of_triple_systems"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SimpleDesigns.log_number_of_designs"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SimpleDesigns.designs_exist"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Astra 6.3"]
+      framework: "Claude Code (for Claude), Codex (for Astra)"
+      tool_setup: "Astra 6.3, used through Codex, developed the results and the proofs of the article. Claude Opus 5.6 (Anthropic), used through Claude Code, wrote the Lean code, including the steps in which the formal proof differs."
+  notes: >-
+    The author directed the project. The explicit Gaussian moments in
+    DesignCount/Wick/Quartic.lean and two theorems of DesignCount/Wick/Sums.lean
+    were written by a program and are checked by Lean. The file NOTICE gives the
+    provenance of one reused proof.
+
+fidelity:
+  divergences: >-
+    Points are indexed by Fin n and a design is a finite set of blocks. The
+    estimates O(...) of the article are stated with a constant C and a threshold
+    for n that do not depend on lambda. The correction of order j is defined as the
+    real part of the coefficient of the formal logarithm. The article shows that
+    this coefficient is real. The formal proof replaces controlled polynomials by
+    an iteration in the sup norm, and differs in the other points listed in the
+    article.
+
+review:
+  status: "agent-reviewed"
+  notes: "No human expert has reviewed the proofs. A separate AI session audited the definitions, the quantifiers, examples and the axioms. Another AI session reviewed the article."
