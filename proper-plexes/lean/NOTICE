@@ -1,0 +1,19 @@
+Proper plexes in Latin squares and Steiner triple systems
+=========================================================
+
+Copyright 2027 Emma Vine
+
+The ProperPlex library and both Lean entry points were written for this
+work. They are distributed under the Apache License, Version 2.0.
+
+The build configuration, source scanner and verification scripts adapt
+tools used in the author's earlier work on one-factorizations under a
+one-sided spectral gap. The scripts have been adapted to check the
+incidence predicates, the entropy bounds and the statements proved here.
+
+Mathlib is an external dependency, licensed under Apache 2.0. Its
+sources and compiled files are not included. The dependency versions
+are recorded in lean-toolchain and lake-manifest.json.
+
+The companion paper contains the mathematical references. This notice
+and the license in this directory apply to the code and its documentation.

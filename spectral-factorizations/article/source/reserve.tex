@@ -1,0 +1,139 @@
+\section{Completing the colour classes}\label{sec:reserve}
+
+\begin{proof}[Proof of \cref{prop:far}]
+Let $a_0=1/100000$ and let $s_0$ be an existence threshold obtained
+from \cref{prop:near} with $R=\ceil{d^{a_0}}$. Hence for
+$s\ge s_0$ it suffices to have expansion $s^{1-a_0}/2$ for
+existence at degree $s$. Take
+\[
+ b=\min\{1/20000,a_0/8,c_0/1200\},\qquad x=d^b,\quad v=d^{-c_0}
+\]
+with $c_0$ from \cref{lem:partial}. Take $d$ large enough for that
+lemma and for $x\ge\max(10^5,s_0,\tau)$. Then $x^{20000}\le d$,
+$v\le x^{-1200}$ and $x^8\le d^{a_0}$.
+
+Fix a reserve $R$ by \cref{lem:reserve}. Write $s$ for its degree,
+$a=s/x^4$ and $D=d-s$. We have
+\[
+ d/(2x^2)\le s\le d/x^2,\qquad s\ge x^{16000},\qquad D\ge d/2.
+\]
+Use \cref{lem:partial} in $H=G\setminus R$ and fix one resulting
+family $(M_i)$. Let $E_i$ be the set missed by $M_i$.
+
+\smallgap\textit{Enlarging the uncovered sets.}
+Set
+\[
+  p=x^{-500},\qquad \epsilon=ps/x^8 .
+\]
+For each $i$, partition the vertices into the edges of $M_i$ and
+the singletons in $E_i$. Select blocks independently, also across
+colours, with probability $p$. Let $Z_i$ be their union. We may
+impose the following three conditions at once.
+\begin{enumerate}
+\item The double cover of $R[Z_i]$ has expansion at least $pa/64$.
+\item Each vertex has between $ps-\epsilon$ and $ps+\epsilon$
+neighbours in $Z_i$ along $R$, for each $i$.
+\item Each edge of $R$ lies in at most $2p^2d$ of the $R[Z_i]$.
+\end{enumerate}
+For the first apply \cref{lem:vertices} on $\dbl R$ with both
+copies of a vertex using the same decision. Use $B=4$, maximum
+degree bound $2s$, $q=p$ and $\ell=x^{510}$, so
+$\ell^{30}\le s$ and $128s\le\ell p a$. For the second,
+\eqref{eq:osc} applies as $16\tau s\le\epsilon^2$.
+For the third, the ends of an edge of $R$ are in different blocks
+of each colour. Their joint inclusion probability is $p^2$.
+The sum over colours has mean at most $p^2d$ and sum of squared
+oscillations at most $2D$. Use $4\tau d\le(p^2d)^2$. A block
+meets at most $2s$ edge tests. The total of $3D+1$ families fits
+\cref{lem:lll}.
+
+Delete the edges of $M_i$ meeting $Z_i$, leaving $J_i$.
+The uncovered set is $T_i=Z_i\cup E_i$, of even size. We have
+\begin{equation}\label{eq:holes}
+ |d_{R[T_i]}(y)-ps|\le2\epsilon\quad (y\in T_i),\qquad
+ \bd(\dbl{R[T_i]})\ge pa/128 .
+\end{equation}
+Indeed, every vertex has at most $vd\le\epsilon$ neighbours in
+$E_i$ by \cref{lem:partial}. To see the expansion, put $h=pa/128$.
+In the double cover the old vertices over $Z_i$ expand by $2h$.
+Each new vertex has at least $ps-\epsilon\ge h$ old neighbours,
+and each old one has at most $vd\le h$ new neighbours.
+Orient a cut so that one side has at most half the old vertices.
+If it has $k$ old and $j$ new vertices, the old boundary gives at
+least $2hk$ edges. The new vertices on this side give at least
+$hj-hk$ further edges to old vertices across the cut. This proves
+\eqref{eq:holes}.
+
+Any edge of $R$ lies in at most $2p^2d+2vd\le4p^2d$ of the
+graphs $R[T_i]$, using the first condition of \cref{lem:partial}
+at its two ends. Counting at a vertex $y$ gives
+\begin{equation}\label{eq:multiplicity}
+  (ps/2)\,|\{i:y\in T_i\}|\le4p^2d\,s,\qquad
+  |\{i:y\in T_i\}|\le8pd ,
+\end{equation}
+since \eqref{eq:holes} gives minimum degree at least $ps/2$.
+
+\smallgap\textit{Allocating reserve edges.}
+Fix all the sets $T_i$. Give each edge of $R$ at most one colour.
+Independently for each
+edge, give probability $t=1/(4p^2d)$ to each colour $i$ for which
+both ends are in $T_i$, leaving it free with the remaining probability.
+The multiplicity bound makes this a probability distribution.
+Write $B_i$ for the graph on $T_i$ assigned colour $i$.
+Put
+\[
+  Q=tps=\frac{x^{500}s}{4d},\quad
+  h=Q/x^5,\quad \delta=Q/x^8,\quad \eta=Q/x^7 .
+\]
+Then $x^{497}\le Q\le x^{500}$. For a fixed colour, the means of
+the degrees are within $2t\epsilon$ of $Q$. Apply \eqref{eq:thin}
+with $\theta=t$ and $b'=pa/128$. Indeed $tpa=Q/x^4$,
+$96\tau\le tpa/128$ and $48\tau Q\le\delta^2$.
+The $2D$ families of tests fit \cref{lem:lll}, even though the
+different colours use common coordinates. We obtain disjoint $B_i$
+with degrees in $[Q-\eta,Q+\eta]$ and double cover expansion at
+least $h$, since $2t\epsilon+\delta\le\eta$ and $tpa/256\ge h$.
+
+Each $T_i$ is even. For each nonempty one use \eqref{eq:splitcond}
+with parameters $Q,h,\eta$ in place of $Q,a,\epsilon$ and
+$\ell=x^{10}$. The inequalities follow from the bounds on $Q$.
+This gives a balanced cut of expansion at least $h/128$, with
+degrees within $3\eta/2$ of $Q/2$. Apply \cref{lem:flow} with
+$z=\beta=1/2$ and constant demand $\floor{Q/4}$. The side sums agree
+and $1+3\eta/4\le h/256$. The resulting regular bipartite graph
+has positive degree, so it contains a perfect matching $F_i$.
+Use the empty matching if $T_i$ is empty.
+
+\smallgap\textit{Completion and multiplicity.}
+The first $D$ colour classes are now the disjoint perfect matchings
+$J_i\cup F_i$. The leftover graph $H'$ is $s$-regular.
+By \eqref{eq:multiplicity} it has lost at most $8pd$ edges
+of $R$ per vertex. Hence
+\[
+  \bd(H')\ge a-8pd\ge s/(2x^4)\ge s^{1-a_0}/2 ,
+\]
+using $s^2\ge d$ and $x^8\le d^{a_0}$. Since $s\ge s_0$,
+existence at degree $s$ supplies the last $s$ colours.
+
+Encode the partial colouring on $G\setminus R$ by its colours and
+a blank symbol. The completed colouring on this domain, with the
+last $s$ colours read as blanks, agrees with it outside
+$H'\setminus R$. As $H'$ and $R$ are both $s$-regular,
+\[
+ |H'\setminus R|=|R\setminus H'|\le 8pM .
+\]
+By \cref{lem:hamming,lem:partial},
+\[
+ e^{(nD/2)(\log D-2-v)}
+ \le \Col(G)\exp\{M(1/(d+1)+16p\log(d+1))\}.
+\]
+After taking logarithms and dividing by $M$, the deficit
+$(\log d-2)-M^{-1}\log\Col(G)$ is at most the sum of
+\[
+ \frac{s}{d}(\log d-2),\quad
+ \frac Dd\log(d/D),\quad
+ \frac Dd v,\quad \frac1{d+1},\quad 16p\log(d+1).
+\]
+Each is at most $1/x$, since $s/d\le x^{-2}$,
+$D\log(d/D)\le s$ and $\tau\le x$. This proves \cref{prop:far}.
+\end{proof}

@@ -1,0 +1,127 @@
+\section{Counting and adjusting parts}\label{sec:tools}
+
+We identify a graph with its edge set when taking intersections,
+unions or differences. Write $d_J(x)$ for its degree at $x$ and
+$J[S]$ for its induced subgraph on $S$. A partition into indexed
+parts may have empty parts.
+
+\begin{lemma}\label[lemma]{lem:count}
+Suppose $\cF$ is a family of partitions of $G$ into $k\ge1$
+spanning bipartite regular graphs, with fixed respective degrees
+$r_1,\ldots,r_k$ of sum $d\ge1$. Then
+\[
+  |\cF|\exp\{M(\log d-\log k-2)\}\le \Col(G).
+\]
+For every $d$-regular $G$ with $d\ge1$ and $\Col(G)>0$ we also have
+\[
+ M^{-1}\log\Col(G)\le\log d-2+2(1+\log d)^2/d.
+\]
+\end{lemma}
+
+\begin{proof}
+A positive-degree regular bipartite graph on $n$ vertices has equal
+parts. At degree $j$, the van der Waerden permanent bound
+of Egorychev and Falikman (see \cite{Gurvits}) gives at least $(j/e)^{n/2}$ perfect matchings, by
+dividing the bipartite adjacency matrix by $j$ and using
+$m!\ge(m/e)^m$. Successive removal therefore gives at least
+$\exp\{(n/2)(r\log r-2r)\}$ ordered factorizations at degree $r$,
+also true for $r=0$ with $0\log0=0$. Allocate consecutive colour
+intervals of lengths $r_i$. The final colouring recovers each part
+as the union of its colours. The lower bound follows from
+$\sum r_i\log r_i\ge d\log(d/k)$.
+
+In a $j$-regular graph with $j\ge1$ the number of perfect matchings is at
+most $(j!)^{n/(2j)}$ \cite[Theorem~1.1]{AF}. Indeed, an ordered pair
+gives doubled edges and alternating even cycles. Order the vertices
+and orient each cycle by following the first matching at its smallest
+vertex. This encodes the pair in a permutation supported by the
+adjacency matrix, so the Br\'egman bound applies. Successive removal
+bounds $M^{-1}\log\Col(G)$ by
+$d^{-1}\sum_{j=1}^d\log(j!)/j$. Integrating $\log x$ gives
+$\log(j!)\le j\log j-j+1+\log j$. Use this estimate again at $d$ and
+$\sum_{j=1}^d 1/j\le1+\log d$ to obtain the stated error.
+\end{proof}
+
+\begin{lemma}[Covering words]\label[lemma]{lem:hamming}
+Over an alphabet of size at most $d+1$, at most
+\[
+ \exp\{m/(d+1)+2s\log(d+1)\}
+\]
+words of length $m$ differ from a fixed word in at most $s$ positions.
+\end{lemma}
+\begin{proof}
+Give each differing letter weight $(d+1)^{-2}$ and each agreement
+weight one. The total product weight is at most
+$(1+1/(d+1))^m$, and each word in the ball contributes at least
+$(d+1)^{-2s}$.
+\end{proof}
+
+\begin{lemma}[Prescribed degrees]\label[lemma]{lem:flow}
+Let $J$ be bipartite on $A\cup B$, with parts $A,B$ and
+$\bd(J)\ge b\ge0$. Suppose $0\le\beta\le z\le1-\beta$. If
+integers $g(x)$ have equal sums on the two parts and
+$|g(x)-z d_J(x)|\le\beta b$ for all $x$, some subgraph of $J$
+has degrees $g$.
+\end{lemma}
+\begin{proof}
+For at most one vertex the assertion follows from equality of sums.
+Otherwise singleton cuts give $0\le g(x)\le d_J(x)$.
+For $X\subseteq A$, $Y\subseteq B$ write $p=e_J(X,B\setminus Y)$
+and $q=e_J(A\setminus X,Y)$. The signed error in
+$g(X)-g(Y)$, with $g(S)=\sum_{x\in S}g(x)$, is opposite to that on
+the complement. Its absolute value is at most
+$\beta|\cut_J(X\cup Y)|=\beta(p+q)$. Hence
+\[
+ g(X)-g(Y)\le z(p-q)+\beta(p+q)\le p.
+\]
+These are the cut inequalities for the network with source capacities
+$g$ on $A$, unit capacities from $A$ to $B$ along $J$, and sink
+capacities $g$ on $B$. Integral max-flow min-cut gives the result.
+\end{proof}
+
+\begin{lemma}[Integer transfers]\label[lemma]{lem:transfer}
+Let $(C_i)_{i\in I}$ partition an edge set, with $I$ finite,
+$C_i\subseteq E_i$ and maximum degree of each $C_i$ at most $D$.
+Let $m\ge0$, $K\ge2$ and let $q_i$ be integers with
+$\sum_i q_i=\sum_i|C_i|$ and $3|q_i-|C_i||\le m$.
+For distinct indices write $i\to j$ if
+\begin{equation}\label{eq:room}
+ |C_i\cap E_j|> m+(8m/K)D.
+\end{equation}
+Suppose some permutation $\sigma$ of $I$ has the property that for
+each $i\ne j$ either $i\to j$ or $i\to\sigma i\to j$. There is a
+partition $(Q_i)$ of the same edges with $Q_i\subseteq E_i$,
+$|Q_i|=q_i$ and
+\[
+ |C_i\triangle Q_i|\le m,\qquad
+ d_{C_i\triangle Q_i}(x)\le K\quad\text{for all }i,x .
+\]
+\end{lemma}
+
+\begin{proof}
+Start at $Q_i=C_i$. Put $U_i=C_i\triangle Q_i$ and
+$\delta_i=q_i-|Q_i|$. Preserve the degree bounds and the invariant
+\[
+ |U_i|+|\delta_i|+2|\delta_{\sigma^{-1}i}|\le m .
+\]
+A move along $i\to j$ uses an edge of $C_i\cap E_j$ still in $Q_i$.
+Avoid vertices of degree at least $K/2$ in $U_i$ or $U_j$.
+Provided $|U_k|\le m$ for all $k$, there are at most $8m/K$ such
+vertices, meeting at most $(8m/K)D$ edges of $C_i$. At most $m$
+edges of $C_i$ have left $Q_i$, so \eqref{eq:room} supplies the
+edge. Moving it to $Q_j$ preserves the degree bound since
+$K/2+1\le K$.
+
+If the quotas are unmet, choose $\delta_i<0<\delta_j$.
+Send one unit from $i$ to $j$, using two successive moves through
+$\sigma i$ if necessary. In the latter case the intermediate part
+has room for two changes by the term $2|\delta_i|$ in its invariant.
+In particular, after the first move its disagreement is still at most
+$m$, and the second move uses an edge originally in $C_{\sigma i}$.
+The two endpoint discrepancies each decrease in absolute value by
+one. The change in $|U_k|$ is at most
+$\ind_{k=i}+\ind_{k=j}+2\ind_{k=\sigma i}$, which proves the invariant
+after the transfer. The sum of absolute discrepancies decreases by two
+until all quotas hold. This argument also allows signed input quotas,
+a convenience when they are defined by a correction.
+\end{proof}

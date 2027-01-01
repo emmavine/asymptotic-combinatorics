@@ -1,0 +1,116 @@
+\section{A regular reserve away from the bipartite case}\label{sec:double}
+
+We now turn to \cref{prop:far}. The ingredients are a regular
+subgraph reserved for completing partial colour classes, a count of
+partial colourings and a bound on how many of them can give the same
+factorization. We construct the reserve before choosing any colours.
+
+For a graph $J$ on $U$ its bipartite double cover $\dbl J$ has
+vertices $(x,i)\in U\times\{0,1\}$. An edge $xy$ lifts to
+$(x,0)(y,1)$ and $(y,0)(x,1)$. Expansion of $\dbl J$ passes to
+$J$ by lifting both sides of any cut. Also, choosing one copy per
+vertex gives an induced graph isomorphic to the cut of $J$ between
+vertices making different choices. Removing at most $q$ incident
+edges per vertex decreases expansion by at most $q$, both in $J$
+and in its double cover, by counting from a smaller side.
+
+\newpage
+\begin{lemma}\label[lemma]{lem:double}
+Suppose $0<u\le1$, $\bd(G)\ge ud/2$ and every cut leaves more
+than $uM$ internal edges. Then $\bd(\dbl G)\ge u^2d/8$.
+\end{lemma}
+\begin{proof}
+A small side of a cut in $\dbl G$ has slices $X,Y$ of total size
+$m\le n$. Write $I=X\cap Y$, $W=X\cup Y$, $q=|I|+n-|W|$ and
+let $B$ be the size of its boundary. We have
+\[
+ |\cut_G I|+|\cut_G W|\le B,\qquad
+ 2|G\setminus\cut_G X|\le B+2dq.
+\]
+The first inequality holds per edge by comparing the difference
+of the endpoint multiplicities $\ind_X+\ind_Y$ with the two
+differences across the lifted edges. For the second, away from
+$I\cup(V\setminus W)$ both ends have multiplicity one, and an edge
+internal to the cut of $X$ contributes both lifts to the boundary.
+At most $dq$ edges have an exceptional end.
+
+If $|W|\le n/2$, the first inequality gives $B\ge udm/2$.
+Otherwise $|I|\le n/2$ gives $B\ge udq/2$. Now
+$und\le B+2dq$, so $u^2dm\le uB+4B\le5B$.
+\end{proof}
+
+We give two consequences of the sampling lemmas. In the first,
+suppose the double cover of a graph of even order has expansion
+at least $a$ and its degrees are in $[Q-\epsilon,Q+\epsilon]$.
+Assume
+\begin{equation}\label{eq:splitcond}
+\begin{gathered}
+  8\le a\le Q/2,\quad 0<\epsilon\le Q/2,\quad
+  2Q\le d,\quad 16\tau Q\le\epsilon^2,\\
+ \ell\ge\max(1000,\tau),\qquad \ell^{30}\le Q,\qquad
+  256Q\le\ell a .
+\end{gathered}
+\end{equation}
+There is a bisection whose cut has expansion at least $a/128$
+and crossing degrees within $\epsilon$ of half the original degrees.
+Moreover the two sums of original degrees differ by at most
+$2\epsilon$.
+
+To see this, order vertices by degree, pair consecutive vertices
+and independently put one random member of each pair on each side.
+The sum of degree differences within pairs is at most the degree
+range, proving the last assertion for every outcome. Choose copy
+zero on the first side and copy one on the second. Use
+\cref{lem:vertices} on the double cover with $D=2Q$, $B=4$,
+$p=q=1/2$ and $h=a/128$. For every copy also test the number
+of its selected neighbours to error $\epsilon$, using
+\eqref{eq:osc} with sum of squares at most $8Q$. Each coordinate
+meets at most $4d$ such tests. Project the selected copies to obtain
+the desired bisection.
+
+For the second observation, start with a graph of maximum degree
+at most $d$ whose double cover has expansion at least $b'>0$.
+Retain edges independently at rate $0<\theta\le1$, with every
+expected degree at most $2Q$. If
+\begin{equation}\label{eq:thin}
+ 96\tau\le\theta b',\qquad 0<\delta\le2Q,\qquad
+ 48\tau Q\le\delta^2,
+\end{equation}
+two families of tests give expansion at least $\theta b'/2$ in
+the new double cover and degree errors at most $\delta$ from
+the means. Indeed, apply \cref{lem:bonds} to the two lifts with
+their common decision and use \eqref{eq:rare} with
+$\xi=\delta/(2Q)$ on stars.
+
+\begin{lemma}\label[lemma]{lem:reserve}
+Suppose $x\ge10^5$, $x^{20000}\le d$ and $\tau\le x$.
+Assume the hypotheses of \cref{lem:double} for $u=1/x$. Put
+\[
+  Q=d/x^2,\qquad z=x^{-4},\qquad s=\floor{Q-zQ/2}.
+\]
+There is a spanning $s$-regular subgraph $R$ with
+$\bd(\dbl R)\ge s/x^4$.
+\end{lemma}
+\begin{proof}
+Put $a=Q/x^3$ and $\epsilon=Q/x^{10}$. Sample the edges of $G$
+at rate $x^{-2}$. By \cref{lem:double} and \eqref{eq:thin} with
+$b'=d/(8x^2)$ and $\delta=\epsilon$, we may obtain a graph $S$
+with degrees in $[Q-\epsilon,Q+\epsilon]$ and double cover
+expansion at least $Q/(16x^2)\ge a$. Here $Q\ge x^{19998}$, so
+\eqref{eq:thin} and \eqref{eq:splitcond} with $\ell=x^{10}$ hold.
+
+Take the bisection above with cut $J$. Its side sums of degrees
+differ by at most $2\epsilon$, so its internal edge counts differ
+by at most $\epsilon$. Delete this excess from the larger count,
+leaving a graph $S'$ with equal side sums and the same cut.
+We seek to remove a subgraph of $J$ with degrees
+$g(y)=d_{S'}(y)-s$. These demands have equal side sums and
+\[
+ |g(y)-z d_J(y)|\le 2\epsilon+1+3z\epsilon/2
+ \le 5\epsilon\le za/128 .
+\]
+Here the one accounts for the floor in $s$. Apply \cref{lem:flow}
+with $\beta=z$. The remaining graph $R$ is $s$-regular. At most
+$Q+\epsilon-s\le a/2$ edges per vertex have been lost from $S$,
+so the expansion in its double cover is at least $a/2\ge s/x^4$.
+\end{proof}

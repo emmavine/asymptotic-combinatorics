@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectralFactors.eigen_existence",
+    "SpectralFactors.eigen_counting",
+    "SpectralFactors.boundary_existence",
+    "SpectralFactors.boundary_counting",
+    "SpectralFactors.existence",
+    "SpectralFactors.counting"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

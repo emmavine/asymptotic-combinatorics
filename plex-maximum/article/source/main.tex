@@ -1,0 +1,48 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Maximizing the number of plexes in a Latin square},pdfauthor={Emma Vine},
+  pdfsubject={Latin squares and asymptotic enumeration},
+  pdfkeywords={Latin square, plex, duplex, transversal, finite group, permanent}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title{Maximizing the number of plexes in a Latin square}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 05B15, 05A16. Secondary 05D05, 15A15, 20D60}
+\keywords{Latin square, plex, duplex, stability, permanent, finite group}
+\begin{abstract}
+Which Latin squares have the most duplexes? We prove that, for all
+sufficiently large orders, every maximizer is an abelian group table
+up to independent permutations of the rows, columns and symbols.
+The same conclusion holds for every fixed positive even degree $r$
+in place of two. For fixed odd $r$ it holds at odd orders and at multiples
+of four, with a condition on the sum of the elements of the group.
+At orders twice an odd number the maximum for odd $r$ is asymptotic
+to half the usual upper bound. We characterize the squares attaining
+the full bound asymptotically by their distance in cells from
+admissible tables. For fixed odd $r$ we obtain a relative asymptotic for group tables
+satisfying the sum condition in the abelianization. We also bound
+the number of duplexes in a construction of Luria.
+\leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{formula}
+\input{groups}
+\input{rigidity}
+\input{distance}
+\input{maximum}
+\input{rare}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}

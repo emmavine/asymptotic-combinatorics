@@ -1,0 +1,95 @@
+\section{Balancing the cells}\label{sec:closing}
+
+Fix a successful word of \cref{lem:words}. Inside a cell, $J_i$
+is bipartite between the old sides $A,B$. Before applying
+\cref{lem:flow} we need equality of demand sums on these two sides.
+For a function $g$ put
+\[
+ \Delta_S(g)=\sum_{x\in S\cap A}g(x)-\sum_{x\in S\cap B}g(x),
+ \qquad
+ \delta_{iv}=\Delta_{S_{i,+,v}}(g_i).
+\]
+Since $J_i$ has no edges leaving any of its four cells, the signed
+sum of $d_{J_i}$ on a cell is zero. Thus
+\begin{equation}\label{eq:delta}
+ |\delta_{iv}|\le4R^{-60}nP,\qquad
+ \Delta_{S_{i,-,v}}(g_i)=-\delta_{iv},\qquad
+ \sum_{i,v}\delta_{iv}=0 .
+\end{equation}
+For the second identity sum on $b_i=v$. The constant $r$ contributes
+$\kappa r$ by \eqref{eq:class}, and $d_{U_i}$ contributes $\kappa r$ by
+\cref{lem:assign}, as each edge has one end of each sign. The
+contribution of $d_{D_i}$ is zero. This argument works after any
+eligible reassignment of $D$. For the last identity sum first over
+$i$. At each vertex,
+\[
+ \sum_i g_i = Lr-d_F-d_D=d_J-r_0+d_Z .
+\]
+On $b_0=+$ the signed sums of these three terms are $0,-\kappa r_0,\kappa r_0$,
+respectively, by the choice of $Z$.
+
+Only edges of $E_*$ from \eqref{eq:bridge} will change labels.
+They are oriented here from $A$ to $B$, hence from sign $+$ to sign
+$-$ of $b_0$. Index positions by $(i,v)$ and let
+\[
+ E_{iv}=\{xy\in E_*: b_i(x)=b_i(y)=v\},\qquad
+ C_{iv}=E_{iv}\cap P_i .
+\]
+The $C_{iv}$ partition $E_*$. For an eligible repartition $W_{iv}$
+write $D'_i$ for the updated $D_i$. Each edge assigned to $(i,v)$
+contributes one to the signed degree sum on $S_{i,+,v}$, through its
+end in $A$. Consequently
+\[
+ \Delta_{S_{i,+,v}}(r-d_{U_i}-d_{D'_i})
+    =\delta_{iv}+|C_{iv}|-|W_{iv}|.
+\]
+We seek quotas $|C_{iv}|+\delta_{iv}$, whose sum is correct by
+\eqref{eq:delta}.
+
+Apply \cref{lem:transfer} with
+\[
+ m=R^{-52}nP,\qquad K=R^{-32}P,\qquad D_{\max}=R^4P .
+\]
+We have $3|\delta_{iv}|\le m$. For different rows the intersections
+in \eqref{eq:room} have size at least $R^{-8}nP$ by
+\cref{lem:words}, and $R^{-52}+8R^{-16}<R^{-8}$.
+Cyclically shifting the row while keeping the sign supplies the
+two-step route between the two signs of the same row. The new
+demands $\widehat g_i=r-d_{U_i}-d_{D'_i}$ are balanced on all
+cells by the second identity in \eqref{eq:delta}. Only two positions
+per row changed, so
+\begin{equation}\label{eq:finalflow}
+ |D_i\setminus D'_i|\le2m,\qquad
+ |\widehat g_i(x)-z d_{J_i}(x)|\le(4R^{-60}+2R^{-32})P
+ \le uR^{-30}P .
+\end{equation}
+
+For comparison, here are the three uses of \cref{lem:transfer}.
+In each row, divide both sides of \eqref{eq:room} by the scale
+in the second column. The third column bounds the cost on the
+right and the fourth gives the supply on each required arc.
+\[
+\begin{array}{lccc}
+ \toprule
+ \text{Edges adjusted} & \text{Scale} & \text{Cost at most} & \text{Supply at least}\\
+ \midrule
+ \text{Part zero} & M_C & R^{-116}+8R^{-14} & u/2\\
+ \text{Internal edges} & N/L & R^{-82}+8R^{-18} & R^{-8}\\
+ E_* & nP & R^{-52}+8R^{-16} & R^{-8}\\
+ \bottomrule
+\end{array}
+\]
+
+As $u\le z\le1-u$, we may apply \cref{lem:flow} with $\beta=u$
+to $J_i$ on each cell by \cref{lem:words}. The four resulting
+subgraphs form $K_i\subseteq J_i$ with degrees $\widehat g_i$.
+The parts $Q_i=U_i\cup D'_i\cup K_i$ are disjoint, $r$-regular
+and bipartite across their respective bisections. The leftover
+$Q_0$ is $r_0$-regular and contained in $Z\cup J$, hence bipartite
+across the initial bisection. This proves existence by
+\cref{lem:count}. We also have
+\begin{equation}\label{eq:distance}
+ \sum_{i=1}^L |P_i\setminus Q_i|
+ \le 2Lm+|Q_0|=2R^{-52}nd+nr_0/2\le6uM ,
+\end{equation}
+since the discarded edges of $J_i$ lie in $Q_0$ and are disjoint.

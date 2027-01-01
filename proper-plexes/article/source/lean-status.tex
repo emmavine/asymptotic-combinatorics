@@ -1,0 +1,79 @@
+\newcommand{\leanabstract}{The existence, counting and sharpness statements have been verified in Lean~4.}
+
+\newcommand{\leansection}{%
+\newpage
+\section*{Formal verification}
+We used Lean 4.36.0 and Mathlib v4.36.0. All names below are in \texttt{ProperPlex}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Declaration & Scope \\
+\midrule
+\Cref{thm:one} & \texttt{dense\_plexes} & Individual plexes \\
+\Cref{cor:pula} & \texttt{proper\_plexes} & Two complementary proper plexes \\
+\Cref{thm:partition} & \texttt{ordered\_partitions} & Ordered partitions \\
+\Cref{cor:flow} & \texttt{zero\_sum\_flows} & Zero-sum $3$-flows \\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal definitions require bijections in each row and column of a
+square, and exactly one triple per pair of distinct points in a Steiner
+triple system. The counts are of subsets or of colourings, with parts
+labelled even for equal degrees. The thresholds are uniform in the object
+and the degrees. The flow count distinguishes all assignments to the blocks.
+
+The statements \texttt{dense\_rate} and \texttt{ordered\_rate} give
+both bounds in \eqref{eq:rate}. For Latin squares, \texttt{cyclic\_no\_odd}
+excludes odd degrees in the cyclic square of even order, which gives
+\texttt{latin\_obstruction}. For a Steiner triple system,
+\texttt{steiner\_obstruction} proves $3|S|=kn$ and hence $3\mid kn$
+for every $k$-plex $S$.
+
+\emph{Choosing the probabilities.}
+Both proofs adapt the probabilities to the phases of low energy.
+The formal proof makes the correction on a finite grid. Here is the
+observation behind \texttt{Transfer.finite\_transfer}.
+In a finite abelian group $D$ consider nested sets $B_0,B_1,\ldots$
+containing zero with $B_i-B_j\subseteq B_{i+j}$. Since $0\in B_0$,
+each $B_j$ is symmetric and $B_i+B_j\subseteq B_{i+j}$. Let $u\in D$ and
+assume that each character $\chi$ with $\chi(u)\ne1$ has
+$\Real\chi(t)\le0$ for some $t\in B_1$.
+If $L$ is a positive integer with $|D|<2^L$, then $u\in B_{8L^2}$.
+
+Indeed, some $i<4L$ has $|B_{i+1}|\le5|B_i|/4$, since $(5/4)^4>2$.
+Put $A=B_i$ and $f(\chi)=\sum_{x\in A}\chi(x)$. Both $A$ and $A+t$
+are contained in $B_{i+1}$. Thus for $\chi(u)\ne1$ the corresponding
+$t$ gives
+\[
+ |f(\chi)|\le |1-\chi(t)|\,|f(\chi)|
+ \le |A\mathbin{\triangle}(A+t)|\le |A|/2 .
+\]
+By orthogonality $\sum_\chi |f(\chi)|^{2L}\Real\chi(-u)$ is $|D|$
+times the number of ways to write $u$ as a difference of two
+sums of $L$ elements of $A$, with order and repetitions allowed.
+The trivial character contributes $|A|^{2L}$, and the characters
+with $\chi(u)\ne1$ contribute in absolute value at most
+$|D|(|A|/2)^{2L}<|A|^{2L}$. All other terms are nonnegative.
+Hence $u\in B_{2Li}\subseteq B_{8L^2}$. The formal proof applies this
+argument to simultaneous shifts of the phase evaluations that preserve
+all star sums.
+
+\emph{Counting on a grid.}
+For the final inversion the formal proof uses phases on the grid
+$\frac{2\pi}{M}\Z$ modulo $2\pi$, where $M=3n^{100}$. Since $M>\rho$,
+congruence of the degrees to their targets already implies equality.
+This gives a finite sum with no discretisation error.
+
+In the central box, the formal proof weights grid points by the
+modulus of the integrand and normalises these weights to sum to one.
+For the cubic phase $F$ it studies $T(t)=\E e^{\ii t F}$.
+Summation by parts using small translations on the grid gives
+$T'(t)+a tT(t)=o(1)$ uniformly for $0\le t\le1$, with $a$ real, bounded and
+independent of $t$. Since $T(0)=1$, multiplication by $e^{a t^2/2}$ bounds
+$\Real T(1)$ away from zero. The quadratic perturbation from shifting
+the box has second moment $o(1)$. Separate estimates control the
+contribution outside the boxes.
+
+The proofs use only the standard axioms of Lean. The lattice transference
+theorem and the Gaussian estimates above are outside the formalization.
+}

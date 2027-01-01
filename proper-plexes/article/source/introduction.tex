@@ -1,0 +1,304 @@
+\section{Introduction}
+
+\subsection{The question and the main result}
+
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with
+$n$ symbols so that each symbol occurs once in each row and once in
+each column. A \emph{$k$-plex} is a set of cells that meets each row,
+each column and each symbol exactly $k$ times. A $1$-plex is a
+transversal. The whole square is an $n$-plex, and a $k$-plex with
+$0<k<n$ is called \emph{proper}. The complement of a $k$-plex is an
+$(n-k)$-plex.
+
+Egan and Wanless~\cite[after Theorem~4.3]{EWpart} asked whether
+every Latin square of order $n>2$ contains a proper plex.
+Pula~\cite[Section~3]{Pula} asked the equivalent question of whether
+the square can be partitioned into proper plexes. Indeed, one such
+plex and its complement suffice. At order $2$ there is no transversal.
+
+A \emph{Steiner triple system} of order $n$ is a set of $n$ points
+with a family of $3$-element subsets, called blocks, such that any two
+points lie in exactly one block. Such systems exist exactly when
+$n\equiv1$ or $3\pmod6$. Each point lies in $r=(n-1)/2$ blocks. By
+analogy, a \emph{$k$-plex} of the system is a set of blocks containing each
+point exactly $k$ times. It is also called a $k$-parallel class.
+
+\begin{theorem}\label[theorem]{thm:one}
+For every $\alpha\in(0,\frac12)$ there is $n_0(\alpha)$ such that the
+following holds for $n\ge n_0(\alpha)$.
+\begin{enumerate}
+\item[(a)] If $n$ is odd, every Latin square of order $n$ has a
+$k$-plex for every integer $k$ with $\alpha n\le k\le(1-\alpha)n$.
+\item[(b)] If $n$ is even, every Latin square of order $n$ has a
+$k$-plex for every even $k$ with $\alpha n\le k\le(1-\alpha)n$.
+\item[(c)] Every Steiner triple system of order $n$ has a $k$-plex for
+every integer $k$ with $\alpha r\le k\le(1-\alpha)r$ and $3\mid kn$.
+\end{enumerate}
+The number of these $k$-plexes is
+$\exp\big((\Ent(\kappa,1-\kappa)+o(1))N\big)$. Here $N$ is the number
+of cells or blocks, $\kappa=k/n$ or $k/r$ respectively, and
+$\Ent(x_1,\dots,x_m)=-\sum_i x_i\log x_i$. The $o(1)$ tends to $0$ as
+$n\to\infty$, for fixed $\alpha$, uniformly in $k$ and in the square or
+the system.
+\end{theorem}
+
+In (c) the condition $3\mid kn$ says that $3\mid k$ if
+$n\equiv1\pmod6$. It is void if $n\equiv3\pmod6$.
+
+In this range the list of degrees guaranteed at each order is sharp. A $k$-plex of a Steiner triple
+system has $kn/3$ blocks, so $3\mid kn$ is needed in every system. For even $n$
+and odd $k$, the addition table of $\Z_n$ has no $k$-plex. Indeed, sum
+the expression (row) $+$ (column) $-$ (symbol) over the cells of a
+$k$-plex. Each term is $0$ in $\Z_n$, and the total is
+$k\,n(n-1)/2\not\equiv0\pmod n$. This obstruction is classical, see
+Wanless~\cite[Theorem~7]{Wanless}.
+
+\newpage
+\begin{corollary}\label[corollary]{cor:pula}
+Every sufficiently large Latin square can be partitioned into two
+proper plexes.
+\end{corollary}
+
+\begin{proof}
+Take $\alpha=1/4$ and $k=2\lfloor n/4\rfloor$. For $n\ge8$ this even
+integer lies between $n/4$ and $3n/4$. Apply \cref{thm:one} and take the
+complement of the resulting plex.
+\end{proof}
+
+Rodney's conjecture asks for a $2$-plex, or duplex, in every Latin
+square of order at least two. The stronger conjecture that there are
+$\lfloor n/2\rfloor$ disjoint duplexes would give a $k$-plex for every
+even $k\le n$, by taking unions. For the attribution to Rodney see
+Egan and Wanless~\cite[Conjectures~1.1 and~1.2]{EWpart} and
+Halasz~\cite[Conjecture~1.4]{Halasz}.
+Wanless~\cite[Conjectures~2 and~3]{Wanless} formulated the disjoint
+version and verified it up to order $8$. Egan and
+Wanless~\cite[Theorem~4.3]{EWpart} reached order $9$.
+\Cref{thm:one} gives every even degree in the stated interval for
+$n\ge n_0(\alpha)$. The case $k=2$ remains open.
+
+\Cref{thm:one} is a special case of a result on partitions. Let us call
+an integer $k$ \emph{admissible} if one of the following holds.
+\begin{itemize}
+\item We consider Latin squares of odd order.
+\item We consider Latin squares of even order, and $k$ is even.
+\item We consider Steiner triple systems of order $n$, and $3\mid kn$.
+\end{itemize}
+
+\begin{theorem}\label[theorem]{thm:partition}
+For every $\alpha>0$ and $m\ge2$ there is $n_0(\alpha,m)$ such that
+the following holds for every Latin square of order
+$n\ge n_0(\alpha,m)$, with $\rho=n$, and every Steiner triple system of
+order $n\ge n_0(\alpha,m)$, with $\rho=(n-1)/2$. Let
+$k_1,\dots,k_m\ge\alpha\rho$ be admissible integers with
+$k_1+\dots+k_m=\rho$ and
+\begin{equation}\label{eq:largepart}
+\max_i k_i\ge\Big(\frac13+\alpha\Big)\rho .
+\end{equation}
+Then the cells (or blocks) can be partitioned into a $k_1$-plex, a
+$k_2$-plex, \dots, and a $k_m$-plex. The number of such ordered
+partitions is
+$\exp\big((\Ent(\frac{k_1}\rho,\dots,\frac{k_m}\rho)+o(1))N\big)$, where
+$N$ is the number of cells or blocks and the $o(1)$ is uniform for
+fixed $\alpha,m$.
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:one} from \cref{thm:partition}]
+Let $\alpha'=\min(\alpha,\frac17)$. Apply \cref{thm:partition} with
+$m=2$, with $\alpha'$ for $\alpha$, and with parts $k$ and $\rho-k$.
+The number $\rho$ is admissible for Latin squares by parity, and for
+Steiner triple systems since $\rho n$ is three times the block count.
+So $\rho-k$ is admissible when $k$ is. The larger part is at least
+$\frac\rho2\ge(\frac13+\alpha')\rho$. An ordered partition into a
+$k$-plex and a $(\rho-k)$-plex is the same thing as a $k$-plex.
+\end{proof}
+
+For instance, every large Latin square of odd order splits into an
+$\frac{n-1}2$-plex and an $\frac{n+1}2$-plex. The condition
+\eqref{eq:largepart} comes from our method. We know no example showing that it is
+needed.
+
+\subsection{Zero-sum flows}
+
+A \emph{zero-sum $3$-flow} on a Steiner triple system assigns a
+weight in $\{-2,-1,1,2\}$ to each block so that the weights on the
+blocks through each point sum to zero. Akbari, Khosrovshahi and
+Mofidi~\cite{AKM} conjectured that every system of order greater
+than $7$ has such a flow. We take the statement and attribution from
+\cite{ABDM} and \cite[Conjecture~1.3, preprint]{AMPW}, as we have
+not consulted~\cite{AKM} directly. Akbari, Burgess, Danziger and
+Mendelsohn~\cite{ABDM} constructed a system with such a flow at each
+order $n>7$ with $n\equiv1$ or $3\pmod6$. Here is a consequence of \cref{thm:one}(c) for arbitrary systems.
+
+\begin{corollary}\label[corollary]{cor:flow}
+Every Steiner triple system of sufficiently large order has a
+zero-sum $3$-flow. If there are $b$ blocks, the number of such
+flows is $\exp((\log 4+o(1))b)$, uniformly in the system.
+\end{corollary}
+
+\begin{proof}
+Put $s=3\lfloor(r+3)/6\rfloor$ and $a=2r-3s$. Then $|2s-r|\le3$
+and $|2a-r|\le9$. Both $sn$ and $an$ are multiples of $3$, since
+$3\mid s$ and $rn=3b$. For $r\ge18$ both degrees lie in $[r/4,3r/4]$.
+
+Choose an $a$-plex $P$ and an $s$-plex $Q$, allowing any intersection.
+Give block $e$ the weight
+\[
+  \bOne_P(e)+3\bOne_Q(e)-2 .
+\]
+The sum at each point is $a+3s-2r=0$. The four pairs of indicators
+give the four distinct weights $-2,-1,1,2$, so the flow determines
+the ordered pair $(P,Q)$, even if $a=s$. Both $a/r$ and $s/r$ tend to
+$1/2$. By \cref{thm:one}(c) and continuity of entropy, each choice
+can be made in $\exp((\log 2+o(1))b)$ ways. Multiplying gives the
+lower bound. There are only $4^b$ assignments of weights.
+\end{proof}
+
+\subsection{Examples}
+
+\begin{example}
+Consider the addition table of $\Z_n$. For $j\in\Z_n$ let $T_j$ be the
+set of cells $(x,x+j)$. It meets each row and each column once, and
+the symbol in $(x,x+j)$ is $2x+j$. If $n$ is odd, $T_j$ is a
+transversal, and the union of $k$ of these sets is a $k$-plex. If $n$ is
+even, $T_j$ contains each symbol of the parity of $j$ twice and no
+other symbol. So $T_0\cup T_1$ is a $2$-plex, and unions of such pairs
+give $k$-plexes for all even $k$. Here is $T_0\cup T_1$ for $n=4$.
+\[
+\begin{array}{cccc}
+\boxed{0}&\boxed{1}&2&3\\
+1&\boxed{2}&\boxed{3}&0\\
+2&3&\boxed{0}&\boxed{1}\\
+\boxed{3}&0&1&\boxed{2}
+\end{array}
+\]
+\end{example}
+
+\begin{example}
+For $n=7$ we have $r=3$, and $3\mid 7k$ leaves only $k=0$ and $k=3$. The
+Fano plane has no proper plex. For $n=13$ we have $r=6$, and the only
+proper value is $k=3$. The translates modulo $13$ of $\{0,1,4\}$ and of $\{0,2,7\}$
+form a Steiner triple system, because the differences
+$\pm1,\pm3,\pm4,\pm2,\pm5,\pm6$ are all distinct. The $13$
+translates of either block form a $3$-plex.
+\end{example}
+
+\subsection{What was known}
+
+\emph{Almost all squares.} Bowtell and
+Montgomery~\cite[Theorem~1.1]{BM} proved that almost every Latin square
+has a decomposition into transversals. Such a square has a
+$k$-plex for every $0\le k\le n$. Hou and Zhang~\cite[Corollaries~1.2 and~1.4]{HZ}
+counted these decompositions. They proved the analogous results for
+almost all Steiner triple systems of order $n\equiv3\pmod6$. Resolvability
+of these systems was also proved by Bao, Chen and
+Fan~\cite[Corollary~1]{BCF}.
+
+Here is how the count for a typical object follows. Write $\rho=n$ or
+$r$ as appropriate. By~\cite{HZ} the logarithm of the number of
+resolutions is $N(\log\rho-3+o(1))$. Group $k$ classes together.
+For a fixed $k$-plex the multiplicity of this construction is at most
+the product of the numbers of resolutions of the plex and its complement.
+Each side of degree $b\in\{k,\rho-k\}$ has codegrees at most one,
+so the entropy bound of Dai, Divoux and Kelly~\cite[Theorem~1.3]{DDK}
+bounds its log count, when positive, by
+$(bN/\rho)(\log b-3+o(1))$. Subtracting both estimates gives the lower
+bound in \cref{thm:one}. The upper bound follows by counting subsets of
+size $kN/\rho$. Our result applies to \emph{every} sufficiently large
+square and to both admissible residue classes of orders for Steiner triple systems.
+
+\emph{Group tables.} The table of a finite group of order $n$ has a
+$k$-plex for every even $k\le n$. This follows from
+Wanless~\cite[Theorems~4 and~7]{Wanless} and the Hall--Paige theorem
+(see Eberhard, Manners and Mrazovi\'c~\cite{EMM}).
+Kline~\cite[Theorem~1]{Kline} counts simple difference matrices.
+For three rows a normalised column $(x,y^{-1},1)$ records the three
+quotients $xy,x,y^{-1}$, so a set of such columns of index $k$
+corresponds to a $k$-plex. For sufficiently large groups and $0<k<n$,
+the count is positive precisely when $k$ is even or the Sylow
+$2$-subgroups are trivial or noncyclic. In those cases Kline determines
+its logarithm with error $o(n\min(k,n-k))$, uniformly in $k$.
+
+\emph{All squares, weaker conclusions.} Alon, Haxell, Milojevi\'c and
+Verstra\"ete~\cite[Theorem~1.3]{AHMV} proved that a $\rho$-regular
+$3$-uniform hypergraph has, for each $1\le k\le\rho$, a spanning
+subhypergraph with all degrees in $\{k,k+1,k+2\}$. This applies to
+all Latin squares and all Steiner triple systems and does not guarantee
+equal degrees. Halasz~\cite[Theorems~4.3(b) and~4.19]{Halasz} finds in Latin
+squares sets that meet every row and column exactly $k$ times and
+every symbol at most $k+1$ times, for fixed $k$ and large $n$, or
+at most $4k$ times, for every $k\le n$.
+
+\emph{Restrictions.} Egan and Wanless~\cite{EW} constructed for every
+even $n>2$ a Latin square with no $k$-plex for odd
+$k<\lfloor n/4\rfloor$. Bryant and Horsley~\cite{BH} constructed
+Steiner triple systems without a $1$-plex for infinitely many orders
+$n\equiv3\pmod6$. The existence of a system of order at least $7$
+without a $3$-plex was listed as open by Colbourn et
+al.~\cite[Section~2.7]{STS19}.
+
+\subsection{Idea of the proof}\label{sec:idea}
+
+Give each cell a random colour, independently, so that each letter
+(row, column or symbol) expects the right number of cells of each colour.
+We must show that all these numbers are correct with positive
+probability. Kuperberg, Lovett and Peled~\cite{KLP} used this strategy for
+designs and other regular structures with a large symmetry group. An
+arbitrary Latin square need not have a transitive group of symmetries.
+This is the main difficulty.
+
+For simplicity take two colours, and let $p_e$ be the probability that
+the cell $e$ is chosen for the $k$-plex. By Fourier inversion, the
+probability is an average over all phases
+$\theta=(\theta_v)$, one phase for each letter $v$, of
+\[
+ \prod_e\big(1-p_e+p_e e^{\ii\theta_e}\big)\,
+ e^{-\ii k\sum_v\theta_v},\qquad \theta_e=\sum_{v\in e}\theta_v .
+\]
+The product is small unless almost all $\theta_e$ are close to
+$2\pi\Z$. One such region is around $\theta=0$, and it gives a positive
+contribution. But there can be others. In the table of $\Z_n$, put
+$\theta=\frac{2\pi x}n$ on row $x$, $\frac{2\pi y}n$ on column $y$
+and $-\frac{2\pi z}n$ on symbol $z$. Then $\theta_e\in2\pi\Z$ for all $e$. The
+product is $1$, and the last factor is
+$e^{-\ii k\pi(n-1)}$. It equals $1$ if $k$ is admissible, and $-1$ otherwise.
+In a square that is only close to such a table, there are regions
+where the $\theta_e$ are small but not zero, and the phase must be
+controlled exactly.
+
+We do this by adapting the probabilities $p_e$ to the square. The
+starting point is Pula's integral weight. For any cell $f$ there is an
+integer-valued function on the cells, supported near $f$, whose sums around
+all letters are equal to $2$. We arrange for the evaluations of $p$ on certain
+phase vectors to agree, up to a small error, with the evaluations
+of an integral weight, with a correction for the remainder of $k$
+modulo $2$ (modulo $3$ in a Steiner triple system).
+The individual coordinates of the weight can be large.
+We need only $O(\log n)$ directions to represent the phases of
+energy $E_X\le T=(\log n)^4$, up to a small displacement and the
+natural symmetries of the integral. The larger region
+$E_X\le K_0n\log n$ breaks into at most $e^{O(\log^2 n)}$ classes.
+The extra classes are handled by upper bounds.
+
+For odd $k$ in a square of odd order, and for $3\nmid k$ in a Steiner
+triple system, an arithmetic lemma (\cref{sec:arith}) gives the missing
+divisibility for approximate solutions. A transference theorem of
+H{\aa}stad~\cite{Hastad} then gives a small correction to $p$.
+Once the phases are right, all main contributions have a positive real part.
+
+\subsection{Limits}
+
+The number $n_0$ is not computed. The theorems say nothing when
+$k=o(n)$. In particular they do not address Rodney's conjecture
+($k=2$ for Latin squares) or $k=3$ for Steiner triple systems. For
+even $n$ and odd $k$ the answer depends on the square, and we give no
+criterion.
+
+\subsection{Plan}
+
+\Cref{sec:setup} sets up a common language for the two structures.
+\Cref{sec:arith} proves the arithmetic lemma. \Cref{sec:prob} chooses
+the probabilities. \Cref{sec:gauss,sec:classes} contain the analysis, and
+\cref{sec:end} completes the proof of \cref{thm:partition}. There is one
+proof for both structures, except in \cref{sec:arith}, where they need
+different arguments.

@@ -1,0 +1,104 @@
+\section{Introduction}
+
+A one-factorization of a graph is a partition of its edges into perfect
+matchings. We count the factors in order. Thus $\Col(G)$ is the number
+of proper edge colourings of a $d$-regular graph with the colours
+$1,\ldots,d$. Throughout, graphs are finite, simple and undirected.
+Write $n$ for the number of vertices, $M=nd/2$ for the number of edges,
+and
+\[
+ d=\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n
+\]
+for the adjacency eigenvalues, repeated with multiplicity. Logarithms
+are natural. All assertions about even order assume $n>0$.
+
+\begin{theorem}[Existence]\label{thm:exist}
+There are absolute constants $a>0$ and $d_0$ such that every
+$d$-regular graph $G$ of even order with $d\ge d_0$ and
+\begin{equation}\label{eq:spectral}
+ \lambda_2\le (1-d^{-a})d
+\end{equation}
+has a one-factorization.
+\end{theorem}
+
+\begin{theorem}[Counting]\label{thm:count}
+There are absolute constants $a,c,K>0$ and $d_0$ such that under
+\eqref{eq:spectral}, for every $d$-regular graph $G$ of even order
+with $d\ge d_0$, we have $\Col(G)>0$ and
+\begin{equation}\label{eq:count}
+ \left|\frac{\log\Col(G)}M-(\log d-2)\right|\le Kd^{-c}.
+\end{equation}
+\end{theorem}
+
+There is no lower bound on $\lambda_n$. For instance, start with
+$K_{d,d}$, remove two disjoint edges and join their endpoints within
+each side. The change to the adjacency matrix has operator norm at
+most two, by its absolute row and column sums. Hence $\lambda_2\le2$
+and $\lambda_n\le-d+2$. For $d\ge3$ the graph contains a triangle.
+This example lies close to the bipartite case even though the usual
+bipartite factorization argument no longer applies.
+
+The conclusions follow from an edge expansion condition. For a graph
+$J$ on $U$ write $\cut_J S$ for the set of edges with exactly one end
+in $S$. We write $\bd(J)\ge b$ if
+\[
+ |\cut_J S|\ge b\min\{|S|,|U\setminus S|\}\qquad(S\subseteq U).
+\]
+The support $U$ will always be specified, including isolated vertices.
+The condition is automatic when $|U|\le1$.
+
+\begin{theorem}[Edge expansion]\label{thm:edge}
+Both \cref{thm:exist,thm:count} hold with \eqref{eq:spectral}
+replaced by
+\begin{equation}\label{eq:edge}
+ \bd(G)\ge \tfrac12 d^{1-a}.
+\end{equation}
+\end{theorem}
+
+Indeed, for $0<|S|\le n/2$ the vector $f=\ind_S-|S|\ind_V/n$ is
+orthogonal to the constants. Its Laplacian energy satisfies
+\[
+ |\cut_G S|\ge(d-\lambda_2)\|f\|^2
+       =(d-\lambda_2)|S|(1-|S|/n).
+\]
+Thus \eqref{eq:spectral} implies \eqref{eq:edge}.
+The use of edge expansion matters. Li, Li, Methuku and Tang
+\cite[Theorem~1.8]{LLMT} give regular vertex expanders of even order
+whose chromatic index is $d+1$.
+
+\subsection{The counting question}
+For papers listed with an arXiv identifier, theorem numbers refer
+to the preprints.
+Put $\Lambda=\max_{j\ge2}|\lambda_j|$. Ferber and Jain
+\cite[Theorems~1.1 and~1.6]{FJ} proved existence for
+$\Lambda\le d^{1-\eps}$ for each fixed $\eps>0$ and large $d$.
+For $\Lambda\le d^{0.9}$ they obtained a counting lower bound of
+exponential base $(1-o(1))d/(2e^2)$ with exponent $M$.
+In the third item of \cite[Section~7]{FJ} they asked for the base
+$d/e^2$ in the pseudorandom setting, including degrees below the
+polylogarithmic range. \Cref{thm:count} gives this base with an error
+of order $d^{-c}$ in its logarithm, uniformly as $d\to\infty$.
+For unordered factors one divides by $d!$, at a cost of
+$O((\log d)/n)$ per edge. A multiplicative asymptotic for the count,
+and estimates for fixed $d$ as $n$ grows, are separate questions.
+
+For existence, Ferber, Frederickson, Mao, Yepremyan and Zhu
+\cite[Theorem~1.3 and Corollary~1.4]{FFMYZ} already allow
+$\Lambda\le d/12$. They obtain a decomposition into at most
+$\log_2 d+36$ regular bipartite spanning graphs. We use more parts
+and allow a one-sided gap of relative size $d^{-a}$. The question in
+\cite[Section~7]{FJ} concerning a constant additive gap remains open
+here.
+
+For $d\ge(1/2+n^{-1/C})n$ with a suitable absolute $C$, Ferber, Jain
+and Sudakov \cite[Theorem~1.2]{FJS} obtained the lower bound with the correct
+exponential base and a power error, without a pseudorandomness
+hypothesis. The matching upper bound follows from \cref{lem:count}.
+We use their idea of setting aside a regular graph before counting
+partial factorizations. A much sharper estimate, with relative error
+$o(1)$ in the number itself, is stated for $d\ge c_0n$ and
+$\Lambda\le dn^{-\delta}$ with fixed positive $c_0,\delta$
+in the abstract of \cite{dense}. The hypergraph resolution theorem of Hou and Zhang
+\cite[Theorem~2.3]{HZ} also gives an exponential estimate under
+structural assumptions which for graphs require linear degree.
+Here $n$ can be arbitrarily large compared with $d$.

@@ -1,0 +1,37 @@
+\newcommand{\leanabstract}{The theorems, propositions and corollaries have been verified in Lean 4.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+
+\begingroup\emergencystretch=2em
+The formalization uses Lean 4.36.0 with Mathlib 4.36.0.
+The file \texttt{Challenge.lean} states the results in the namespace
+\texttt{LatinBlocks}. The file \texttt{Solution.lean} proves them.
+Each axis has a reference colour \texttt{none}. The three uniform
+distributions on colourings are multiplied, and events of the
+complete table can be arbitrary subsets. The parameter
+\texttt{scale} is $n^{1/160}$, so $h$ and $H$ are its fourth and
+seventh powers.
+
+\Cref{thm:latin} is \texttt{latin\_bound}, with \texttt{degenerate}
+for an axis with one class. For \cref{thm:equal,cor:balance} see
+\texttt{latin\_balanced}, \texttt{number\_eq}, \texttt{simple\_bound}
+and \texttt{balanced}. The proof of \cref{thm:local} uses the original
+Fourier cube and scales the covariance blocks before integration.
+See \texttt{positive\_definite} for $V$ and \texttt{lattice\_local}
+for the support, central probabilities and the tail~\eqref{eq:tail}
+for every fixed $\rho>0$. For the central estimate take $\rho=1$.
+The combination of \texttt{comparison} and \texttt{variation} gives
+\cref{thm:overlap}. The latter constructs an event attaining the
+distance. See \texttt{mean\_free} and \texttt{covariance\_delta}
+for \cref{prop:moments}, \texttt{families} and \texttt{orthogonal}
+for \cref{cor:mols}, and \texttt{obstruction} for the two lattices
+in the example. The four encodings use independent partitions of
+the three roles. For \cref{thm:moduli} see \texttt{residue\_boxes}
+and \texttt{joint\_threshold}. The profile and lower bound in
+\cref{prop:profile} are in \texttt{residue\_profile}.\par\endgroup
+
+The formal results concern the discrete counting model. They exclude
+the discussion of earlier weak convergence results,
+including~\eqref{eq:prior}, and the observation about using a single
+set in the three roles of a Steiner triple system.
+}

@@ -1,0 +1,45 @@
+name = "spectralFactorizations"
+version = "1.0.0"
+description = "One-factorizations under a one-sided spectral gap"
+keywords = ["math", "combinatorics", "edge colouring", "one-factorization", "spectral gap", "expansion"]
+license = "Apache-2.0"
+defaultTargets = ["SpectralFactors", "Solution"]
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Probability and permanent bounds.
+[[lean_lib]]
+name = "ArcMarginals"
+globs = ["ArcMarginals.+"]
+
+# Regular bipartite graphs and the upper bound on the permanent.
+[[lean_lib]]
+name = "Decomp"
+globs = ["Decomp.+"]
+
+# The proofs.
+[[lean_lib]]
+name = "SpectralFactors"
+globs = ["SpectralFactors.+"]
+
+# Statements and proofs are compared in separate environments.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

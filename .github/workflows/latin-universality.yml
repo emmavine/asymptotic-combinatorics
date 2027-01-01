@@ -1,0 +1,67 @@
+name: Check latin universality
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths: ["latin-universality/lean/**", ".github/workflows/latin-universality.yml"]
+  pull_request:
+    paths: ["latin-universality/lean/**", ".github/workflows/latin-universality.yml"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Installs Lean in the version of `lean-toolchain` and downloads the compiled files of Mathlib.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          lake-package-directory: "latin-universality/lean"
+      - name: Build, statements and axioms
+        working-directory: latin-universality/lean
+        run: bash check.sh
+
+  # The optional replay divides the 217 proof modules and Solution into three groups.
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          lake-package-directory: "latin-universality/lean"
+      - name: Build
+        working-directory: latin-universality/lean
+        run: lake build BlockLaws Solution
+      - name: Second check by the kernel, part ${{ matrix.part }} of 3
+        working-directory: latin-universality/lean
+        run: bash scripts/kernel_check.sh --part ${{ matrix.part }}/3

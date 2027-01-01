@@ -1,0 +1,22 @@
+\newcommand{\leanabstract}{The existence and counting theorems have been verified in Lean~4.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+The formalization uses Lean 4.36.0 and Mathlib v4.36.0. In the
+namespace \texttt{SpectralFactors}, \texttt{eigen\_existence} and
+\texttt{eigen\_counting} prove \cref{thm:exist,thm:count}.
+The hypothesis reads the second entry of the decreasing list of real
+adjacency eigenvalues, with multiplicity. It implies the Rayleigh
+inequality on the orthogonal complement of the constants, which is
+the hypothesis of \texttt{existence} and \texttt{counting}.
+The two statements of \cref{thm:edge} are
+\texttt{boundary\_existence} and \texttt{boundary\_counting}.
+
+Edges are two-element sets. A factorization assigns a perfect matching
+to each of $d$ labels and uses each edge exactly once. The count is
+positive and satisfies the absolute error bound in \eqref{eq:count}.
+The degree threshold precedes the choice of the vertex type and the
+graph. The public statements quantify the constants existentially.
+The example in the introduction, the conversion to unnumbered factors
+and the historical comparisons are outside these six statements.
+The proofs use only the standard axioms of Lean.
+}

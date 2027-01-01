@@ -1,0 +1,106 @@
+\section{Concentration of the conditional covariance}\label{sec:gram}
+
+\begin{lemma}\label[lemma]{lem:gram}
+For a constant $C_0\ge1$ let $\cE$ be the event
+\begin{equation}\label{eq:good}
+ \max_z\norm{U_z}_1\le C_0\sqrt n\,H,\qquad
+ \max_{\ell,\ell'}\abs{\wh B_{\ell\ell'}-B_{\ell\ell'}}
+        \le C_0 H^3/\sqrt n .
+\end{equation}
+One can choose $C_0$ so that $\Prob(\cE^c)\le\exp(-4H^2)$
+both before and after conditioning on the first two margins.
+\end{lemma}
+
+\begin{proof}
+Work first with independent colours. We can make each individual
+exceptional probability at most $2\exp(-12H^2)$ in applications of
+\eqref{eq:bd} by increasing the constant at that step. We detail the
+losses from combining these bounds.
+
+For fixed $z$ and $\sigma\in\{-1,1\}^{Dij}$ the variable
+$\ip{\sigma}{U_z}$ has mean zero. Changing one row colour costs at
+most $4\Lambda$ by the line bound, since the change of a centred
+colour vector and each centred vector have $\ell^1$ norm at most
+two. The same holds for columns. Apply \eqref{eq:bd} at $C\sqrt n H$
+and take a union over $z$ and all $2^{Dij}$ signs. Maximizing over the
+signs gives the first bound of \eqref{eq:good}.
+
+Fix $\ell=(d,\alpha,\beta)$ and
+$\ell'=(d',\alpha',\beta')$. Before conditioning,
+$\E\wh B_{\ell\ell'}=B_{\ell\ell'}$ since in the expansion only
+terms using the same row and the same column have nonzero expectation.
+Write
+\begin{align*}
+ n^2\wh B_{\ell\ell'}&=\sum_{y,y'} K_{yy'}\eta_{y\beta}\eta_{y'\beta'},\\
+ K_{yy'}&=\sum_{z,x,x'}A_{xyz,d} A_{x'y'z,d'}
+                         \xi_{x\alpha}\xi_{x'\alpha'} .
+\end{align*}
+
+\emph{The diagonal.}
+In the sum with $y=y'$ changing one colour of either axis costs
+$O(n)$. For instance, with $x$ fixed in the first position, the
+absolute weight is bounded by
+\[
+ \sum_{y,z}\abs{A_{xyz,d}}\sum_{x'}\abs{A_{x'yz,d'}}\le n\Lambda^2.
+\]
+The bound with $y$ fixed follows by summing both row indices at each
+$z$. Thus the diagonal differs from its mean by at most
+$Cn^{3/2}H$ outside the stated exception.
+
+\emph{Coefficients off the diagonal.}
+For each $y\ne y'$ changing one row colour in $K_{yy'}$ costs
+$O(1)$. Fixing $x$ now leaves absolute weight at most
+$\sum_z\abs{A_{xyz,d}}\Lambda\le\Lambda^2$, and the second position
+has the same bound. Consequently we may fix the row colours with
+\[
+  \max_{y\ne y'}\abs{K_{yy'}-\E K_{yy'}}\le C\sqrt n\,H
+\]
+after a union over at most $n^2$ exceptions.
+Individual means can be of order $n$. We use instead
+\begin{equation}\label{eq:rowmean}
+  \sum_{y'}\abs{\E K_{yy'}}\le
+  \sum_{z,x}\abs{A_{xyz,d}}\sum_{y'}\abs{A_{xy'z,d'}}
+  \le n\Lambda^2 ,
+\end{equation}
+since only $x=x'$ contributes to the expectation.
+
+\emph{A cut of the columns.}
+For a fixed set $S$ of columns consider the sum with $y\in S$
+and $y'\notin S$. For each $y\in S$ expose the colours outside $S$.
+In
+\[
+  F_y=\sum_{y'\notin S} K_{yy'}\eta_{y'\beta'}
+\]
+the mean part of the coefficients contributes at most $n\Lambda^2$
+by \eqref{eq:rowmean}. The remaining sum has mean zero and differences
+at most $C\sqrt n H$. By \eqref{eq:bd} and a union over $y$,
+we have $\max_{y\in S}\abs{F_y}\le C n H^2$ except on at most
+$n$ exceptional events. Fix these outside colours. The cut sum
+$\sum_{y\in S}\eta_{y\beta}F_y$ now has mean zero and is bounded in
+absolute value by $t=Cn^{3/2}H^3$ outside one more exception.
+
+Choose $S$ with independent fair bits. Given all colours, the
+expected cut sum is one quarter of the entire off-diagonal sum.
+Every cut sum has absolute value at most $C n^3$ by the line
+bounds. If the absolute off-diagonal sum exceeds $8t$, the
+conditional probability that the absolute cut sum exceeds $t$
+is at least $t/(Cn^3)$. Averaging therefore costs only a polynomial
+factor. The off-diagonal sum has mean zero before conditioning.
+Combining the two parts and dividing by $n^2$ proves the second
+bound of \eqref{eq:good}.
+
+The losses from the cuts and coordinate pairs are polynomial in $n$.
+The logarithms of the sign count and the conditioning factors are
+$O(h^2+h\log n)=o(H^2)$. This proves the claimed probability.
+\end{proof}
+
+On $\cE$ and the first two exact margins we obtain
+\begin{equation}\label{eq:relative}
+ (1-\tau)V_*\preceq\wh V\preceq(1+\tau)V_*,
+ \qquad \tau=C h^6H^3/\sqrt n .
+\end{equation}
+Indeed $\norm{\wh B-B}_{\op}\le C h^2H^3/\sqrt n$ by the dimension
+of $B$. Divide by the lower bound in \eqref{eq:condition} for $B$,
+then tensor the resulting inequalities with $C_r$ and add the margin
+block. Comparing the forms before tensoring saves the cost of
+inverting the third colour covariance.

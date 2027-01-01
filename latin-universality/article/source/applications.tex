@@ -1,0 +1,125 @@
+\section{Consequences for Latin squares and designs}\label{sec:applications}
+
+\subsection{Simple arrays and perfect balance}
+A simple orthogonal array with three columns, strength two and
+index $s$ is a set of triples in which each ordered pair in any two
+positions occurs exactly $s$ times. Equivalently, its incidence
+array takes values zero and one and has line sum $s$. In the
+terminology of Cavenagh, H\"am\"al\"ainen, Lefevre and
+Stones~\cite{Multi} this gives a simple $s$-Latin square.
+
+\begin{corollary}\label[corollary]{cor:balance}
+Fix $s\ge1$. For common class sizes satisfying \eqref{eq:size},
+the complete tables of any two such arrays have laws at distance
+$O_s(\eps_n)$.
+With $q$ equal classes on each axis, $2\le q\le h$, $q\mid n$ and
+$q^3\mid sn^2$, we have
+\begin{equation}\label{eq:simple}
+ \Prob(T\equiv sn^2/q^3)
+   =\bigl(1+O_s(\eps_n)\bigr)
+     \frac{q^{3q(q-1)^2/2}}{(n\sqrt{2\pi s})^{(q-1)^3}}.
+\end{equation}
+The number of triples of partitions is given by the same multiplier
+as in \cref{thm:equal}.
+\end{corollary}
+
+\begin{proof}
+The mark $1$ occurs $sn^2$ times. We may take $D=1$, $\Lambda=s$,
+$\delta=1$. Then $\Gamma=\Z$ and $G=s$, which proves the first
+claim by \cref{thm:overlap}. At the centre, each entry has mean
+$sn^2/q^3$. The divisibility condition makes the centre integral,
+and the table constant at this value has the correct margins.
+
+For positive proportions $p$ the matrix determinant lemma gives
+\[
+ \det C_p=\left(\prod_{\alpha\ne0}p_\alpha\right)
+                \left(1-\sum_{\alpha\ne0}p_\alpha\right)
+          =\prod_\alpha p_\alpha .
+\]
+This extends to zero proportions by continuity. For equal classes
+$\det C_p=q^{-q}$. Taking the determinant in
+\eqref{eq:parameters} now gives
+\[
+  \det V=s^{(q-1)^3}q^{-3q(q-1)^2}.
+\]
+Apply \eqref{eq:local} at $R=0$ to get \eqref{eq:simple}.
+There are $n!/((n/q)!)^q$ equiprobable partitions on each axis.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:latin,thm:equal}]
+Take $A_{xyz}=\ind_{\{L(x,y)=z\}}$, which has $s=1$.
+If there is just one class on an axis, the two tables agree
+deterministically. Otherwise \cref{cor:balance} applies.
+By \cref{prop:moments} the exact covariance in this case is
+$(n/(n-1))^2V$. Using it at the centre inserts the factor
+$(1-1/n)^{(q-1)^3}$ in \eqref{eq:simple}. This changes the answer by
+a relative $O(q^3/n)=o(\eps_n)$, proving \eqref{eq:equal}.
+For $q=2$ the arithmetic conditions are equivalent to $4\mid n$.
+\end{proof}
+
+\subsection{Several squares}
+For a family of $D$ Latin squares $L_1,\ldots,L_D$ write
+\[
+ g_{de}=\frac1{n^2}\#\{(x,y):L_d(x,y)=L_e(x,y)\}.
+\]
+All the squares in one family use the same random row, column and
+symbol classes. Call a cell private to $L_d$ if its symbol in
+$L_d$ differs from its symbol in every other square at that cell.
+
+\begin{corollary}\label[corollary]{cor:mols}
+Fix $D$ and $\delta>0$. Suppose two families have the same matrix
+$(g_{de})$ and each square in each family has at least $\delta n^2$
+private cells. For common class sizes satisfying \eqref{eq:size},
+the joint laws of their $D$ complete tables are within $O_{D,\delta}(\eps_n)$ in total
+variation. For two families of $D$ mutually orthogonal Latin squares
+the bound holds with a constant depending only on $D$.
+\end{corollary}
+
+\begin{proof}
+Take $A_{xyz,d}=\ind_{\{L_d(x,y)=z\}}$. The line sum is the
+all-ones vector, the absolute line sum is $D$ and $G=(g_{de})$.
+Private cells give frequent marks equal to each coordinate vector.
+Thus \cref{thm:overlap} applies with $\Gamma=\Z^D$.
+Two orthogonal squares realize every ordered pair of symbols once.
+They agree in exactly $n$ cells, so each square in such a family
+has at least $n^2-(D-1)n$ private cells. Take $\delta=1/2$ for
+large $n$.
+\end{proof}
+
+\subsection{Other encodings}
+Choose three columns in a strength-two orthogonal array of index one.
+All three projections onto pairs are bijective, so these columns
+encode a Latin square. We treat one such choice at a time.
+
+\begin{itemize}
+\item In a Steiner triple system use all six orders of each triple
+and include $(x,x,x)$ for each point $x$. Two entries in prescribed
+positions determine the third, by the pair property for distinct
+points and by the diagonal for equal points.
+\item In a one-factorization of $K_{n+1}$ label the perfect matchings
+by $n$ symbols and remove a vertex $\infty$. Enter the label of $xy$
+at $(x,y)$ for $x\ne y$, and that of $x\infty$ at $(x,x)$. The
+square is symmetric and every row is a permutation.
+\item In a Latin hypercube fix all but two arguments. Every line in
+the resulting section is a permutation, so the section is a Latin
+square. A fixed number of such sections can be used in
+\cref{cor:mols} under its hypotheses.
+\end{itemize}
+The row and column partitions are independent even when indexed by
+the same points. For Steiner systems the symbol partition is a third
+independent partition of those points. For comparison, if one set $S$
+is used in all three roles, the diagonal contributes $\abs S$ and
+every other contribution comes in multiples of six. Thus the count is
+fixed modulo six.
+
+\subsection{Equal covariances on different lattices}
+On $\Z/n\Z$, $n\ge4$, let the mark be a function of $x+y+z$.
+On four chosen residues take the values $(3,1,1,1)$ for one array
+and $(2,2,2,0)$ for the other. Set all other values to zero. Every
+line runs through all residues, so both arrays have $\lambda=6$
+and $G=12$. Each nonzero value occurs at least $n^2$ times.
+The lattices are $\Z$ and $2\Z$. For common class sizes satisfying
+\eqref{eq:size}, \cref{thm:overlap} gives distance
+$1-2^{-ijk}(1+O(\eps_n))$. Under this size condition the distance
+tends to $1/2$ for two classes per axis and to one as $ijk\to\infty$,
+despite identical means and covariances.

@@ -1,0 +1,386 @@
+\section{Contribution of each class}\label{sec:classes}
+
+\subsection{Classes and minimisers}\label{sec:min}
+
+Let $K_0$ be a large constant and
+\[
+ \Theta=\{\theta\in(\T^V)^d:E_X(\theta)\le K_0n\ell\}.
+\]
+By \eqref{eq:Omega}, $|\cI|\le e^{-\Omega}\le e^{-cK_0n\ell}$ outside $\Theta$.
+By \cref{lem:quotient}(i) the total mass of $\mu$ is at most
+$(2\pi)^{d|V|}$. Since $Z\ge e^{-Cn\ell}$, where $C$ does not depend on $K_0$, we
+can fix $K_0$ such that
+\begin{equation}\label{eq:outside}
+ \int_{\Theta^c}|\cI|\,d\mu\le\int_{\Theta^c}e^{-\Omega}\,d\mu
+ \le e^{-n\ell}Z .
+\end{equation}
+
+Energies in $\Theta$ are at most $K_0n\ell+d\pi^2|X|^2\leq2K_0n\ell$. So closeness is an
+equivalence relation on $\Theta$. By \cref{lem:packing}(ii), applied to
+each component, there are at most $e^{C\ell^2}$ classes. Each class is
+$\Gamma^d$-invariant.
+
+Fix a class $\cC$ and $\theta_*\in\cC$. For the class of $0$ take
+$\theta_*=0$. For $\theta,\theta'\in(\T^V)^d$ let
+\[
+ \operatorname{dist}_\Gamma(\theta,\theta')^2=\min_{\gamma\in\Gamma^d}
+ \sum_v\norm{\theta_v-\theta'_v-\gamma_v}^2 .
+\]
+Let $c_2>0$ be a small constant, and let $u$ be a point of
+$\{\theta:\operatorname{dist}_\Gamma(\theta,\theta_*)^2\le c_2n\}$ where $\Omega$ is
+minimal. For the class of $0$ take $u=0$. We have
+$\Omega(u)\le\Omega(\theta_*)\le Cn\ell$, so $E_X(u)\le Cn\ell$ by \eqref{eq:Omega}, and
+$E(u-\theta_*)\le Cn\ell$. If $c_2$ is small, the means of each component of $u-\theta_*$ have
+modulus at least $\frac12$. So $u$ is close to $\theta_*$, and
+$\operatorname{dist}_\Gamma(u,\theta_*)^2\le C\ell$ by \cref{lem:closefar}. In the same way,
+\begin{equation}\label{eq:C3}
+ \operatorname{dist}_\Gamma(\theta,u)^2\le C_3\ell\qquad(\theta\in\cC).
+\end{equation}
+For $v\in V$ and $t\in\T^d$ let $t\bOne_v$ be the vector equal to $t$ at $v$ and
+$0$ elsewhere. The point $u+t\bOne_v$ is still in the domain of the minimisation. Hence
+\begin{equation}\label{eq:min}
+ \Omega(u+t\bOne_v)\ge\Omega(u)\quad(v\in V,\ t\in\T^d),\qquad
+ \nabla\Omega(u)=0 .
+\end{equation}
+For every cell $e$ let $\delta_e\in(-\pi,\pi]^d$ represent $u_e$.
+On $R(X)$ the function $\omega_e$ and all its derivatives vanish. The second
+part of \eqref{eq:min} says that
+\begin{equation}\label{eq:critical}
+ \sum_{e\ni v,\,e\notin R(X)}\nabla\omega_e(\delta_e)=0\qquad(v\in V).
+\end{equation}
+
+Let $\cB_u=\{u+\xi:\xi\in\cH^d,\norm\xi_\infty\le s\}$ with $s$ as in
+\eqref{eq:s}. The projection of $\cB_u$ to $(\T^V)^d/\Gamma^d$ is injective. Indeed, if two
+points have the same image, the difference of the corresponding $\xi$ is a small real
+vector that is a gauge modulo $2\pi$, so it is a real gauge, and it lies in $\cH^d$, so it is
+$0$. We also write $\cB_u$ for the image and for its full preimage. Thus
+$\int_{\cB_u}h\,d\mu=\int_{\xi\in\cH^d,\norm\xi_\infty\le s}h(u+\xi)\,d\xi$
+for invariant $h$.
+
+\begin{lemma}\label[lemma]{lem:box}
+If $\xi\in(\R^V)^d$ and $e\notin R(X)$, then
+\[
+ \omega_e(\delta_e+\xi_e)\ge\omega_e(\delta_e)+
+ \ip{\nabla\omega_e(\delta_e)}{\xi_e}+\tfrac12\bv_e(\xi_e,\xi_e)
+ -C\big(|\delta_e|^2|\xi_e|^2+|\xi_e|^4\big).
+\]
+If $\norm\xi_\infty\le s$, then
+$\Omega(u+\xi)\ge\Omega(u)+\frac12Q(\xi)-C\sum_e|\xi_e|^4-Cs^2E_X(u)$. Moreover
+\[
+ \int_{\cB_u}e^{-\Omega}\,d\mu\le CZe^{-\Omega(u)/2}.
+\]
+\end{lemma}
+\begin{proof}
+Since $\omega_e$ is even with bounded derivatives up to order $4$, we have
+$|\nabla^2\omega_e(\delta)-\bv_e|\le C|\delta|^2$ and
+$|\nabla^3\omega_e(\delta)|\le C|\delta|$. The first claim follows
+from Taylor's formula and
+$|\delta||\xi|^3\le|\delta|^2|\xi|^2+|\xi|^4$. Summing over $e$, the
+linear terms give $\sum_v\ip{\xi_v}{\sum_{e\ni v}\nabla\omega_e(\delta_e)}=0$
+by \eqref{eq:critical}. This proves the second claim, as $|\xi_e|\le3s$. Since
+$s^2\to0$ and $E_X(u)\le C\Omega(u)$, the last term is at most
+$\frac12\Omega(u)$. The third claim follows from \cref{lem:gauss}(e).
+\end{proof}
+
+\subsection{Upper bounds}
+
+Let $\eps_2>0$ be a small constant, to be chosen later, and let
+\[
+ Y=\Big\{v\in V:\sum_{e\ni v,\,e\notin R(X)}|\delta_e|^2\ge\eps_2n\Big\}.
+\]
+We call these letters \emph{heavy}. Since $E_X(u)\le Cn\ell$, we have $|Y|\le C\ell$.
+
+\begin{proposition}\label[proposition]{prop:upper}
+The following estimates hold uniformly over the classes.
+\begin{enumerate}
+\item[(i)] If $Y=\varnothing$, then
+$\int_{\cC\setminus\cB_u}e^{-\Omega}\,d\mu\le e^{-c\ell^4}Z$.
+\item[(ii)] If $Y\ne\varnothing$, then
+$\int_{\cC}e^{-\Omega}\,d\mu\le e^{-cn}Z$.
+\end{enumerate}
+\end{proposition}
+
+We first pass to integrals over all of $(\T^V)^d$. Every element of $(\T^V)^d$
+is $u+\xi$ for a unique $\xi$ with $\xi_v\in(-\pi,\pi]^d$ for all $v$. Let
+\[
+ \cD=\big\{u+\xi:\xi_v\in(-\pi,\pi]^d,\ \norm\xi^2\le C_4\ell\big\},
+ \qquad C_4=3C_3 .
+\]
+By \eqref{eq:C3}, the hypothesis of \cref{lem:quotient}(ii) holds for $\cC$ and
+$\cD$. Indeed, if $\gamma^*$ attains the minimum in $\operatorname{dist}_\Gamma(\theta,u)$ and
+$\norm{\gamma^i_v}\le\frac1n$, then
+$\sum_v\norm{\theta_v-u_v-\gamma^*_v-\gamma_v}^2\le2C_3\ell+\frac{6d}n\le C_4\ell$.
+The same holds with $\cC\setminus\cB_u$ in place of $\cC$. If
+$u+\xi\in\cD\setminus\cB_u$, then $\norm\xi_\infty>s':=\frac s{10}$. Otherwise
+the projection of $\xi$ to $\cH^d$ would have norm $\norm\cdot_\infty$ at most
+$3s'$, as in the proof of \cref{lem:quotient}(iii), and $u+\xi$ would belong to $\cB_u$. Therefore
+\begin{align}
+ \int_{\cC\setminus\cB_u}e^{-\Omega}\,d\mu&\le n^C\int_{\norm\xi^2\le
+ C_4\ell,\ \norm\xi_\infty>s'}e^{-\Omega(u+\xi)}\,d\xi,\label{eq:toD1}\\
+ \int_{\cC}e^{-\Omega}\,d\mu&\le n^C\int_{\norm\xi^2\le
+ C_4\ell}e^{-\Omega(u+\xi)}\,d\xi.\label{eq:toD2}
+\end{align}
+Here and below all $\xi_v$ are restricted to $(-\pi,\pi]^d$.
+
+Let $\sO$ be the set of cells $e\notin R(X)$ without heavy letters, and
+let $V^\circ=V\setminus Y$. For $\xi\in(\R^{V^\circ})^d$ let
+\[
+ \Omo(\xi)=\sum_{e\in\sO}\omega_e(\delta_e+\xi_e).
+\]
+If $Y=\varnothing$ then $\Omo(\xi)=\Omega(u+\xi)$.
+
+\begin{lemma}\label[lemma]{lem:outsidebox}
+With $\xi_v\in(-\pi,\pi]^d$ throughout, for sufficiently small $\eps_2>0$ we have
+\[
+ \int_{\xi\in(\R^{V^\circ})^d,\ \norm\xi^2\le C_4\ell,\ \norm\xi_\infty>s'}
+ e^{-\Omo(\xi)}\,d\xi\le e^{-c\ell^4}
+ \int_{\xi\in(\R^{V^\circ})^d,\ \norm\xi_\infty\le s'}e^{-\Omo(\xi)}\,d\xi .
+\]
+\end{lemma}
+\begin{proof}
+Fix a constant $t_1\in(0,1)$ such that
+$\nabla^2\omega_e(t)\ge\frac12\bv_e$ for all $e\notin R(X)$ and $|t|\le5t_1$. The constant $\eps_2$ will be
+small in terms of $t_1$. Let $\xi$ be in the domain of the first integral, and
+\[
+ \Vbig=\{v:|\xi_v|>t_1\},\qquad\Vmid=\{v:s'<|\xi_v|\le t_1\},\qquad
+ V'=\Vbig\cup\Vmid\ne\varnothing .
+\]
+Since $\norm\xi^2\le C_4\ell$ and $ns'^2=\ell^4/100$, we have
+$|\Vbig|\le C\ell$ and $|\Vmid|\le Cn\ell^{-3}$, where $C$ may depend on
+$t_1$. Let $\widehat\xi$ be any vector with $\widehat\xi_v=\xi_v$ for
+$v\notin V'$ and $|\widehat\xi_v|\le n^{-1/2}$ for $v\in V'$. We claim that
+\begin{equation}\label{eq:gain}
+ \Omo(\xi)\ge\Omo(\widehat\xi)+c\,\ell^4|V'| .
+\end{equation}
+
+\emph{Large coordinates.} Let $\xi^1$ be equal to $\widehat\xi$ on
+$\Vbig$ and to $\xi$ elsewhere. Let $v\in\Vbig$. For $e\ni v$ we have
+$\norm{\xi_v}^2\le3(\norm{\delta_e+\xi_e}^2+|\delta_e|^2+|\xi_e-\xi_v|^2)$,
+and $\norm{\xi_v}=|\xi_v|>t_1$. The star of $v$ contains at least $\rho-|X|-|Y|$ cells
+of $\sO$. By \cref{lem:quad}(iii), and since $v$ is not heavy,
+\[
+ \sum_{e\ni v,\,e\in\sO}\norm{\delta_e+\xi_e}^2\ge
+ \tfrac13(\rho-|X|-|Y|)t_1^2-\eps_2n-2C_4\ell\ge\frac{nt_1^2}{20}
+\]
+if $\eps_2\le t_1^2/40$. On the other hand
+\[
+ \sum_{e\ni v,\,e\in\sO}\norm{\delta_e+\xi^1_e}^2\le
+ 3\Big(\eps_2n+\rho n^{-1}+2\norm{\xi^1}^2\Big)\le4\eps_2n .
+\]
+Only cells containing a letter of $\Vbig$ change, and each of them has
+at most three such letters. So by \eqref{eq:minorant}
+\[
+ \Omo(\xi)-\Omo(\xi^1)\ge|\Vbig|\Big(\frac c3\cdot\frac{nt_1^2}{20}
+ -4C\eps_2n\Big)\ge c'n|\Vbig| ,
+\]
+for $\eps_2$ small.
+
+\emph{Medium coordinates.} Let $\xi^0$ be equal to $0$ on $\Vmid$ and to
+$\xi^1$ elsewhere. Then $\norm{\xi^0}_\infty\le s'$. For $y\in(\R^{V^\circ})^d$ supported on $\Vmid$ with
+$\norm y_\infty\le t_1$, consider $h(y)=\Omo(\xi^0+y)$. The second
+derivative of $h$ at such a point $y$ in the direction of a vector $y'$ supported on
+$\Vmid$ is $\sum_{e\in\sO}\nabla^2\omega_e(\delta_e+\xi^0_e+y_e)(y'_e,y'_e)$. If
+$|\delta_e|\le t_1$, the term is at least $c|y'_e|^2$. For $v\in V^\circ$ the star of $v$ contains at most
+$\eps_2n/t_1^2$ cells of $\sO$ with $|\delta_e|>t_1$. Their terms are at
+least $-C|y'_e|^2$. At most $|X|+|Y|$ cells of this star lie outside
+$\sO$. These stars suffice since $y'$ is supported on $\Vmid\subset V^\circ$. By \cref{lem:quad}(ii) the second
+derivative is at least
+\[
+ c\,(q-2|\Vmid|)\norm{y'}^2-C\Big(\frac{\eps_2n}{t_1^2}+|X|+|Y|\Big)
+ \norm{y'}^2\ge c'n\norm{y'}^2
+\]
+for $\eps_2$ small. It is clearly at most $Cn\norm{y'}^2$.
+
+Next, let $v\in\Vmid$. By \eqref{eq:critical}, and since at most $|Y|$
+cells contain $v$ and a heavy letter,
+$|\sum_{e\ni v,e\in\sO}\nabla\omega_e(\delta_e)|\le C|Y|\le C\ell$. As
+$\xi^0_v=0$, \cref{lem:quad}(iii) gives $\sum_{e\ni v}|\xi^0_e|\le(2\rho)^{1/2}\norm{\xi^0}\le
+C\sqrt{n\ell}$. So the gradient of $h$ at $0$ has size at most
+$C\sqrt{n\ell}$ at each $v\in\Vmid$. Taylor's formula gives
+\[
+ \sum_{v\in\Vmid}\big(c'n|y_v|^2-C\sqrt{n\ell}\,|y_v|\big)\le h(y)-h(0)\le
+ \sum_{v\in\Vmid}\big(Cn|y_v|^2+C\sqrt{n\ell}\,|y_v|\big)
+\]
+with new constants. If $|y_v|>s'$ for all $v\in\Vmid$, the left side is at
+least $c\ell^4|\Vmid|$, because $ns'^2=\ell^4/100$ and
+$\sqrt{n\ell}\,s'=\ell^{5/2}/10$. If $|y_v|\le n^{-1/2}$, the right side is at
+most $C\sqrt\ell\,|\Vmid|$. We apply this to the restrictions of $\xi$ and of
+$\widehat\xi$ to $\Vmid$, and obtain
+$\Omo(\xi^1)-\Omo(\widehat\xi)\ge c\ell^4|\Vmid|$. This proves \eqref{eq:gain}.
+
+\emph{Integration.} Note that $\norm{\widehat\xi}_\infty\le s'$. Fix the set $V'$ and average \eqref{eq:gain} over
+all choices of $(\widehat\xi_v)_{v\in V'}$. The volume of these choices is
+$(cn^{-d/2})^{|V'|}$, and the volume of the $(\xi_v)_{v\in V'}$ is at most
+$(2\pi)^{d|V'|}$. So the part of the first integral with this set $V'$ is at most
+\[
+ \big(Cn^{d/2}e^{-c\ell^4}\big)^{|V'|}
+ \int_{\norm{\widehat\xi}_\infty\le s'}e^{-\Omo(\widehat\xi)}\,d\widehat\xi .
+\]
+There are at most $(3n)^j$ sets $V'$ of size $j$. Summing over $j\ge1$ gives
+the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:upper}]
+(i) If $Y=\varnothing$, combine \eqref{eq:toD1}, \cref{lem:outsidebox} and
+\cref{lem:quotient}(iii) with $r=s'$ and $h(\xi)=e^{-\Omega(u+\xi)}$. The
+integral is at most $n^Ce^{-c\ell^4}\int_{\cB_u}e^{-\Omega}\,d\mu$. Now use
+\cref{lem:box}.
+
+(ii) Let $v\in Y$ and $\norm\xi^2\le C_4\ell$. By \cref{lem:quad}(iii),
+\eqref{eq:min} and \eqref{eq:minorant},
+\begin{align*}
+ \sum_{e\ni v}\omega_e(\delta_e+\xi_e)
+ &\ge\sum_{e\ni v}\omega_e(\delta_e+\xi_v)-C\sum_{e\ni v}|\xi_e-\xi_v|\\
+ &\ge\sum_{e\ni v}\omega_e(\delta_e)-C\sqrt{n\ell}\ge c\,\eps_2n-C\sqrt{n\ell}.
+\end{align*}
+So the cells that contain a heavy letter contribute at least $cn$ to
+$\Omega(u+\xi)$, and
+$\Omega(u+\xi)\ge cn+\Omo(\xi^\circ)$, where $\xi^\circ$ is the restriction of $\xi$ to $V^\circ$. The
+coordinates $\xi_v$, $v\in Y$, lie in a set of volume $(2\pi)^{d|Y|}=e^{O(\ell)}$. By
+\eqref{eq:toD2} and \cref{lem:outsidebox},
+\begin{equation}\label{eq:heavy}
+ \int_{\cC}e^{-\Omega}\,d\mu\le e^{-cn}
+ \int_{\xi\in(\R^{V^\circ})^d,\ \norm\xi_\infty\le s'}e^{-\Omo(\xi)}\,d\xi .
+\end{equation}
+Let $Q^\circ(\xi)=\sum_{e\in\sO}\bv_e(\xi_e,\xi_e)$. By the first claim of
+\cref{lem:box}, for $\norm\xi_\infty\le s'$,
+\[
+ \Omo(\xi)\ge\tfrac12Q^\circ(\xi)-\sum_{v\in V^\circ}|\xi_v|\,C|Y|
+ -Cs^2E_X(u)-Cn^2s^4\ge\tfrac12Q^\circ(\xi)-n^{0.6}.
+\]
+Here we used the bound $C|Y|$ on the gradient, proved above, and
+$n\cdot s\cdot\ell=\ell^3n^{1/2}$. Extend $\xi$ to $V$ by arbitrary values
+$|\xi_v|\le\frac1n$ for $v\in Y$. At most $\rho|Y|$ cells contain a heavy
+letter, so $Q(\xi)\le Q^\circ(\xi)+C|Y|ns^2\le Q^\circ(\xi)+C\ell^5$. Hence the integral in
+\eqref{eq:heavy} is at most
+\[
+ e^{n^{0.6}+C\ell^5}(Cn)^{d|Y|}\int_{\xi\in(\R^V)^d,\ \norm\xi_\infty\le s'}
+ e^{-Q(\xi)/2}\,d\xi\le e^{2n^{0.6}}Z ,
+\]
+by \cref{lem:quotient}(iii). This proves (ii).
+\end{proof}
+
+\subsection{Classes of low energy}
+
+\begin{proposition}\label[proposition]{prop:low}
+There is a complex number $\mathcal J$, depending on $n$, $\cS$ and
+$p^1,\dots,p^m$ but not on the class, with $\Real\mathcal J\ge cZ$, such
+that
+\[
+ \int_{\cB_u}\cI\,d\mu=e^{-\Omega(u)}\big(\mathcal J+o(Z)\big)
+\]
+uniformly over all classes with $E_X(u)\le T$.
+\end{proposition}
+\begin{proof}
+Let $E_X(u)\le T$. By \cref{prop:prob}(b) applied to the components
+$u^i$, we have $|\delta_e|\le C\ell^{-6}$ for all $e\notin R(X)$. For
+$|t|\le t_0$, with $t_0$ small, put
+\[
+ L_e(t)=\log\hp_e(t)-\ii\ip{p_e}t,\qquad p_e=(p^1_e,\dots,p^d_e).
+\]
+This is the logarithm of the characteristic function of a centred
+random vector with covariance matrix $\bv_e$. So
+\begin{equation}\label{eq:Le}
+ L_e(t)=-\tfrac12\bv_e(t,t)-\tfrac\ii6\tau_e(t,t,t)+\eta_e(t,t,t,t)
+ +O(|t|^5),
+\end{equation}
+where $\tau_e$ and $24\eta_e$ are the cumulants of order $3$ and $4$, which are
+bounded real symmetric forms. By \cref{lem:minorant}, $\Real L_e=-\omega_e$
+near $0$.
+
+Let $\xi\in\cH^d$ with $\norm\xi_\infty\le s$. All sums below are over
+$e\notin R(X)$. By \cref{prop:prob}(c),(d) for $p^i$,
+$\sum_e\ip{p_e}{\xi_e}=\sum_{i\le d}k_i\sum_v\xi^i_v$. By
+\cref{prop:prob}(e),
+$\sum_e\ip{p_e}{\delta_e}\equiv\sum_{i\le d}k_i\sum_vu^i_v+O(n^{-10})$. So
+the phase in \eqref{eq:fourier} cancels, and
+\begin{equation}\label{eq:Iu}
+ \cI(u+\xi)=e^{\ii\,O(n^{-10})}\exp\sum_eL_e(\delta_e+\xi_e).
+\end{equation}
+Since $L_e(0)=0$, $\nabla L_e(0)=0$ and $\nabla^3L_e$ is Lipschitz, Taylor's formula for
+$L_e(\delta+\cdot)-L_e(\cdot)$ gives
+\[
+ L_e(\delta+\xi)=L_e(\xi)+L_e(\delta)+\ip{\nabla L_e(\delta)}\xi
+ +\tfrac12\big(\nabla^2L_e(\delta)-\nabla^2L_e(0)\big)(\xi,\xi)
+ +O(|\delta||\xi|^3).
+\]
+We sum over $e$ and use $\sum|\delta_e|^2\le T=\ell^4$ and
+$|\xi_e|\le3s=3\ell^2n^{-1/2}$.
+\begin{itemize}
+\item By \eqref{eq:Le}, $\Imag L_e(\delta)=O(|\delta|^3)$. So
+$\sum L_e(\delta_e)=-\Omega(u)+O(\ell^{-6}T)=-\Omega(u)+o(1)$.
+\item By \eqref{eq:critical} the real part of
+$\sum\ip{\nabla L_e(\delta_e)}{\xi_e}$ is $0$. The imaginary part is
+$O(\sum|\delta_e|^2|\xi_e|)=O(Ts)=o(1)$.
+\item $\nabla^2L_e(\delta)-\nabla^2L_e(0)=-\ii\tau_e(\delta,\cdot,\cdot)
++O(|\delta|^2)$, and $\sum|\delta_e|^2|\xi_e|^2=O(Ts^2)=o(1)$.
+\item $\sum|\delta_e||\xi_e|^3\le\sqrt T(n^2(3s)^6)^{1/2}
+=O(\ell^8n^{-1/2})=o(1)$.
+\end{itemize}
+Therefore
+\begin{equation}\label{eq:expansion}
+ \sum L_e(\delta_e+\xi_e)=-\Omega(u)+\sum L_e(\xi_e)-\tfrac\ii2P_2(\xi)+o(1),
+ \qquad P_2(\xi)=\sum\tau_e(\delta_e,\xi_e,\xi_e).
+\end{equation}
+
+\emph{The mean of $P_2$ is $o(1)$.} We have
+$\E P_2=\sum\tau_e(\delta_e,\sigma_{ee})$, where $\tau_e(t,\sigma_{ee})$ is the
+contraction $\sum_{a,b}(\sigma_{ee})_{ab}\tau_e(t,\epsilon_a,\epsilon_b)$. The cells
+$e\notin G$ are at most $n\ell^{31}$, and $|\sigma_{ee}|\le\frac Cn$. By the
+Cauchy--Schwarz inequality their part is at most
+$\frac Cn(n\ell^{31}T)^{1/2}=o(1)$. Let $\tau_0$ be the
+tensor $\tau_e$ for $p_e=(\kappa_1,\dots,\kappa_d)$, and let
+$\chi_0(t)=\varsigma_n\tau_0(t,\bv_0^{-1})$. This is a linear form on $\R^d$,
+independent of $e$, with $|\chi_0|\le\frac Cn$. By \eqref{eq:prange} and
+\cref{lem:typical},
+\[
+ \tau_e(t,\sigma_{ee})=\chi_0(t)+O\Big(\frac\zeta n|t|\Big)\qquad(e\in G).
+\]
+The error contributes at most
+$\frac{C\zeta}n\sum|\delta_e|\le\frac{C\zeta}n\cdot n\sqrt T=C\ell^{-1}$. So
+\[
+ \E P_2=\chi_0\Big(\sum_{e\in G}\delta_e\Big)+o(1).
+\]
+To bound this sum, add \eqref{eq:critical} over all $v$. Each cell is counted
+three times, so $\sum\nabla\omega_e(\delta_e)=0$. Since $\omega_e$ is even,
+$\nabla\omega_e(\delta)=\bv_e\delta+O(|\delta|^3)$. Hence
+\[
+ \bv_0\sum_{e\in G}\delta_e
+ =\sum_{e\in G}(\bv_0-\bv_e)\delta_e-\sum_{e\notin G}\bv_e\delta_e+O(1)
+ =O\big(\zeta n\sqrt T+(n\ell^{31}T)^{1/2}+1\big).
+\]
+We multiply by $|\chi_0|\,|\bv_0^{-1}|=O(\frac1n)$ and get
+$\E P_2=O(\zeta\sqrt T)+o(1)=O(\ell^{-1})+o(1)=o(1)$.
+
+\emph{Integration.} By \cref{lem:gauss}(b), $\Var P_2\le\frac CnT\le\ell^5/n$. By
+\cref{lem:gauss}(d), $|P_2|=o(1)$ outside an event $\mathcal X$ of
+probability at most $e^{-n^{0.1}}$. Let
+\[
+ \mathcal J=\int_{\xi\in\cH^d,\ \norm\xi_\infty\le s}
+ \exp\Big(\sum L_e(\xi_e)\Big)d\xi .
+\]
+If $\norm\xi_\infty\le s$, then $|\exp\sum L_e(\xi_e)|=e^{-\Omega(\xi)}\le
+e^{-Q(\xi)/2+C\sum|\xi_e|^4}$, by \cref{lem:box} for the class of $0$. By
+\cref{lem:gauss}(e), the $L^1$ norm of this function on the box is at most $CZ$. So
+the points outside $\mathcal X$ contribute the claimed value up to an error
+$o(Z)e^{-\Omega(u)}$. For $\xi\in\mathcal X$ in the box,
+\cref{lem:box} gives
+$|\cI(u+\xi)|\le e^{-\Omega(u+\xi)}\le e^{-\Omega(u)-Q(\xi)/2+C\ell^8}$, and
+the same bound holds for $e^{-\Omega(u)}|\exp\sum L_e(\xi_e)|$. The contribution of
+$\mathcal X$ is at most $e^{-\Omega(u)}Ze^{C\ell^8-n^{0.1}}$. This proves the
+formula.
+
+\emph{The real part of $\mathcal J$.} By \eqref{eq:Le}, on the box
+\[
+ \sum L_e(\xi_e)=-\tfrac12Q(\xi)-\tfrac\ii6P_3(\xi)+P_4(\xi)+O(n^2s^5),
+\]
+with $P_3$ and $P_4$ as in \cref{lem:gauss}, and $n^2s^5=o(1)$. By
+\cref{lem:gauss}(c),(d), $P_4=\E P_4+o(1)$ outside an event of probability
+$e^{-n^{0.1}}$, on which the integrand is at most
+$e^{-Q/2+C\ell^8}$. With \cref{lem:gauss}(a),(e),(f) we get
+\[
+ \mathcal J=Ze^{\E P_4}\big(\E e^{-\ii P_3/6}+o(1)\big)
+ =Ze^{\E P_4}\big(e^{-\Var(P_3)/72}+o(1)\big).
+\]
+Since $\E P_4$ and $\Var P_3$ are bounded, $\Real\mathcal J\ge cZ$.
+\end{proof}

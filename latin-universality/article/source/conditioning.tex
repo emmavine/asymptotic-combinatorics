@@ -1,0 +1,103 @@
+\section{Conditioning on the first two partitions}\label{sec:conditioning}
+
+We now prove \cref{thm:local}. Constants denoted by $c,C$ may change
+at each occurrence. Until the tail estimate they depend only on
+$D,\Lambda,\delta$. We work throughout at sufficiently large $n$.
+
+\subsection{Integer coordinates}
+There are only finitely many possible marks since their $\ell^1$
+norms are at most $\Lambda$. Hence there are only finitely many
+possible lattices in \eqref{eq:lattice}. For each, choose a matrix
+$S$ whose columns are an integer basis of $\Gamma$. Replacing
+$A_{xyz}$ by $S^{-1}A_{xyz}$ keeps the marks integral and the
+absolute line sums bounded by a constant. The frequent marks now
+generate $\Z^D$. In particular each coordinate vector is an integer
+linear combination of them with bounded sum of absolute coefficients.
+This bound is uniform by the same finiteness argument.
+
+Under this change $G$ becomes $S^{-1}G S^{-\tp}$ and each free block
+is transformed by $S^{-1}$. Thus $R$ is unchanged and $\sqrt{\det V}$
+is multiplied by $\abs{\det S}^{-a}=d_\Gamma^{-a}$. Since all table
+entries belong to $\Gamma$, this accounts for support and for the
+numerator in \eqref{eq:local}. For the rest of the proof of that
+formula we take $\Gamma=\Z^D$ and use $\Lambda$ for a bound in these
+coordinates.
+
+The frequent marks give $G\succeq c I$, by summing their outer
+products with weights at least $\delta$ and using finiteness.
+Summing squared norms on lines gives $G\preceq C I$. For a vector
+$w$ indexed by the nonzero colours, Cauchy--Schwarz gives
+\[
+  w^\tp C_p w\ge p_0\sum_{\alpha\ne0}p_\alpha w_\alpha^2
+  \ge h^{-2}\norm w_2^2,\qquad C_p\preceq I .
+\]
+In particular, writing $B=G\otimes C_p\otimes C_q$, we have
+\begin{equation}\label{eq:condition}
+ c h^{-4} I\preceq B\preceq C I,\qquad
+ c h^{-6} I\preceq V\preceq C I .
+\end{equation}
+
+\subsection{Independent colours}
+Initially colour all letters independently with the probabilities
+$p,q,r$ on the respective axes. Conditioning on each vector of class
+sizes gives the required uniform law. On an axis with $i+1$ colours
+and size vector $s=np$ the conditioning event has probability at least
+$(n+1)^{-(i+1)}$. Indeed $s$ is a mode of the multinomial law.
+From any other size vector $v$ move one letter from an excess colour
+$\alpha$ to a deficient colour $\beta$. The probability ratio of the
+new vector to the old one is
+\[
+ \frac{v_\alpha p_\beta}{(v_\beta+1)p_\alpha}\ge1 .
+\]
+Iteration reaches $s$, and there are at most $(n+1)^{i+1}$ vectors.
+Thus conditioning on any of the three margins costs a factor at most
+$\exp(O(h\log n))$ in an upper bound on a probability or a
+nonnegative expectation.
+
+We use the following elementary concentration estimate. If the
+inputs to $F$ are independent and changing input $j$ changes its
+value by at most $c_j$, then
+\begin{equation}\label{eq:bd}
+ \Prob(\abs{F-\E F}\ge t)\le
+   2\exp\left(-\frac{t^2}{2\sum_j c_j^2}\right)
+   \qquad(t>0)
+\end{equation}
+when $\sum_j c_j^2>0$. Expose the inputs in turn. Each increment of
+the conditional mean is centred, given the past, and has absolute
+value at most $c_j$. Convexity bounds its conditional exponential
+moment at $s$ by $\cosh(sc_j)\le\exp(s^2 c_j^2/2)$. Multiply the
+bounds, use Markov's inequality and optimize in $s$ for each sign.
+
+\subsection{The coefficient of a symbol}
+Define a vector $U_z$ with $Dij$ coordinates for each letter $z$
+of the last axis by
+\[
+ U_{z,d\alpha\beta}=\sum_{x,y} A_{xyz,d}\xi_{x\alpha}\eta_{y\beta}.
+\]
+On the first two exact margins we have
+\begin{equation}\label{eq:centred}
+ \sum_z U_z=0,\qquad
+ U_{z,d\alpha\beta}=
+   \sum_{x,y} A_{xyz,d}\ind_{\{X_x=\alpha,Y_y=\beta\}}
+       -n\lambda_d p_\alpha q_\beta .
+\end{equation}
+For the first identity sum the marks over $z$ first. For the second,
+expand both centred factors and sum over a letter in each term with
+a missing indicator.
+
+Keep the final colours independent and put
+\[
+ W=\frac1n\sum_z U_z\otimes\zeta_z,\qquad
+ M=\frac1{\sqrt n}\sum_z\zeta_z,\qquad
+ \wh B=\frac1{n^2}\sum_z U_z U_z^\tp .
+\]
+On $M=0$, \eqref{eq:centred} gives $W=(\fT-\mu)/n$.
+Conditionally on the first two partitions the joint vector $(W,M)$
+has mean zero and covariance
+\begin{equation}\label{eq:block}
+ \wh V=(\wh B\otimes C_r)\oplus C_r .
+\end{equation}
+The cross term vanishes by $\sum_z U_z=0$.
+We shall compare $\wh V$ to $V_*=V\oplus C_r$ and invert jointly
+in all $m=b+k$ coordinates. The two estimates needed for that
+comparison are proved next.

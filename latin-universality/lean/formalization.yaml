@@ -1,0 +1,310 @@
+version: "v0.4"
+
+project:
+  name: "Universality of block counts in Latin squares"
+  description: >-
+    Relative local probabilities and total variation estimates for
+    block counts under independent random partitions, with applications
+    to Latin squares, balance, lattice obstructions and congruences.
+  authors: ["Emma Vine"]
+  responsible_maintainers: ["Emma Vine"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05B15", "60F05", "05A16", "60C05", "62K15"]
+
+sources:
+  - title: "Universality of block counts in Latin squares"
+    authors: ["Emma Vine"]
+    type: "original-proof"
+    relationship: "formalizes"
+    location: "Theorems 1.1, 1.2, 2.1, 2.2 and 10.1, Propositions 2.3 and 10.2, and Section 3 of ../article/latin-universality.pdf"
+    note: "The table has labelled classes and the three random partitions are independent."
+  - title: "A central limit theorem for general orthogonal array based space-filling designs"
+    authors: ["X. He", "P. Z. G. Qian"]
+    type: "paper"
+    id: "doi:10.1214/14-AOS1231"
+    relationship: "background"
+    location: "Corollary 3.6"
+    note: "Related weak convergence for continuous test functions."
+  - title: "Probabilistic existence of regular combinatorial structures"
+    authors: ["G. Kuperberg", "S. Lovett", "R. Peled"]
+    type: "paper"
+    id: "doi:10.1007/s00039-017-0416-9"
+    relationship: "background"
+    location: "Theorem 4.1"
+    note: "A local limit theorem with deterministic coefficients."
+  - title: "A strengthened asymptotic uniform distribution property"
+    authors: ["M. J. G. Weber"]
+    type: "paper"
+    id: "doi:10.37190/0208-4147.00147"
+    relationship: "background"
+    location: "Section 4"
+    note: "Precedents for periodic Gaussian estimates for independent sums."
+
+status:
+  scope: >-
+    The 35 statements include the local law in the lattice of the frequent
+    entries, the overlap for two lattices, exact means and covariances,
+    the uniform bound in total variation, balanced tables and their counts,
+    synchronized families, four Latin encodings, the parity obstruction,
+    a scalar Fourier profile and joint uniformity of free residues.
+    The number of classes can grow in the local and comparison estimates.
+    The congruence criteria use fixed dimensions. The general growth
+    range q^3 = o(n), a common colouring in the three roles and the
+    discussion of prior weak convergence results are outside this scope.
+    The separate statements in Challenge.lean are excluded from proof
+    statistics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LatinBlocks.latin_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.equal_blocks"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.degenerate"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.positive_definite"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.lattice_local"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.comparison"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.same_lattice"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.variation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.mean_free"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.covariance_delta"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.simple_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.balanced"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.latin_balanced"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.halves"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.enumeration"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.number_eq"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.det_axis"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.assignments_card"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.triples_card"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.balanced_card"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.simple_exists"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.witnesses"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.families"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.orthogonal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.encodings"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.orthogonal_array"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.steiner"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.one_factorization"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.plane_section"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.residue_boxes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.joint_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.residue_profile"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.residue_transition"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinBlocks.residue_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original arguments for
+        Latin squares. It was also used to
+        develop the proof by conditioning, extend the results to vector
+        arrays and different lattices, write the manuscript and Lean proofs,
+        and check references. Claude Opus 5.6 was used for a last literature
+        search, a last check of the formal statements and small edits.
+  notes: >-
+    The author directed the project. Separate sessions reviewed the
+    arguments and audited the formal statements.
+
+fidelity:
+  divergences: >-
+    The proofs use the original Fourier cube and scale the covariance
+    blocks. Total variation is expressed using arbitrary predicates and
+    an event attaining the maximum. Some cases have separate statements,
+    including an axis with only one colour and positive definiteness in
+    physical coordinates. The enumeration counts triples of labelled
+    colourings. Equation (1.2) and the aside on a single shared subset
+    for Steiner triple systems are outside the formalization.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    No human expert has reviewed the proofs. An independent AI audit
+    compared the formal definitions and statements with the mathematical
+    results and checked examples, dependencies and private proof terms.
+    A separate AI reviewer examined the manuscript. The reports and
+    exploratory tests are separate from the proof library.

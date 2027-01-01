@@ -1,0 +1,50 @@
+\section{The maximum}\label{sec:maximum}
+
+In an abelian group of order $n$ only the elements of order dividing
+two contribute to the sum of all elements. They form a vector space
+over the field of order two. Its elements sum to zero unless its
+dimension is one. When $n\equiv2\pmod4$, every abelian group of order
+$n$ has just one involution. At odd orders the cyclic group has none,
+and when $4\mid n$ the group
+$\mathbb Z/(n/2)\mathbb Z\times\mathbb Z/2\mathbb Z$ has three.
+This gives an admissible table precisely when $r$ is even or
+$n\not\equiv2\pmod4$.
+
+In these cases \cref{thm:group} gives a table with
+$(1+o(1))D_r(n)$ plexes. The matching upper bound follows from
+\cref{prop:powers} and $|\A_\eps|\le(1+16\eps)n$, by letting
+$\eps$ tend to zero after $n$ tends to infinity. By
+\cref{thm:stability}(b), any sequence of maximizers of increasing
+orders in this range is within $o(n)$ cells of admissible tables.
+The strict loss in~\eqref{eq:cost} makes the distance zero eventually.
+This proves the classification, including \cref{thm:duplex}.
+
+Suppose now that $r$ is odd and $n=2q$ with $q$ odd.
+By \cref{thm:stability}(a), $M_r(n)/D_r(n)\le1/2+o(1)$.
+For the lower bound we use the deterministic turn-squares
+of~\cite[Section~8]{Maximum}. See also~\cite{MMW} for this family.
+On $G=\mathbb Z/q\mathbb Z\times\mathbb Z/2\mathbb Z$, put $h=(0,1)$
+and fix $S\subseteq\mathbb Z/q\mathbb Z$ of size $s$. Define
+\[
+ L_S((x,i),(y,j))=(x+y,i+j)+\ind_{\{y-x\in S\}}h .
+\]
+This square is Latin, since with either input known the output first
+determines the missing residue and then the missing bit. The switch
+is made $2s$ times in every row, column and symbol. For the last
+assertion use $y-x=z-2x$ at first output $z$ and the oddness of $q$.
+
+For $4s<n$, the $n$ character triples $(\chi,\chi,\ov\chi)$ thus
+satisfy~\eqref{eq:stationary}, with value $1$ for $\chi(h)=1$ and
+$1-4s/n$ for $\chi(h)=-1$. They represent distinct classes, half
+of each sign. Their factors $Z$ are $\chi(h)$ since the elements
+of $G$ sum to $h$. For $s=o(n)$ these classes all occur for each
+fixed small $\eps$ and large $n$. At most $16\eps n$ others occur.
+Taking powers in~\eqref{eq:powers} and then letting $\eps$ decrease
+gives, for either parity of $r$,
+\begin{equation}\label{eq:turn}
+ \frac{K_r(L_S)}{D_r(n)}
+      =\frac{1+(-1)^r(1-4s/n)^{rn}}2+o(1).
+\end{equation}
+Taking $s$ tending to infinity with $s=o(n)$ proves the desired
+lower bound and completes the proof of \cref{thm:maximum}.
+We leave the exact maximizers in this last case open.

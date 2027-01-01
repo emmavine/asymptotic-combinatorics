@@ -1,0 +1,237 @@
+version: "v0.4"
+
+project:
+  name: "Maximizing the number of plexes in a Latin square"
+  description: >-
+    The asymptotic maximum for every fixed positive index, classification
+    of exact maximizers at orders admitting a balanced table for the
+    index, stability, group counts and an example with few duplexes.
+  authors: ["Emma Vine"]
+  responsible_maintainers: ["Emma Vine"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05A16", "05D05", "15A15", "20D60"]
+
+sources:
+  - title: "Maximizing the number of plexes in a Latin square"
+    authors: ["Emma Vine"]
+    type: "original-proof"
+    relationship: "formalizes"
+    location: "Theorems 1.1 to 1.4 and 7.1, Proposition 2.1 and related results in ../article/plex-maximum.pdf"
+    note: "The duplex classification follows by specialization to index two."
+  - title: "Counting plexes in Latin squares"
+    authors: ["Emma Vine"]
+    type: "paper"
+    id: "doi:10.5281/zenodo.25805644"
+    relationship: "background"
+    location: "Sections 2 to 4"
+    note: "Simple lifts, random pivots and localization over a group."
+  - title: "The maximum number of transversals in a Latin square"
+    authors: ["Emma Vine"]
+    type: "paper"
+    id: "doi:10.5281/zenodo.25791231"
+    relationship: "background"
+    location: "Sections 2 to 8"
+    note: "Geometry of stationary directions, reconstruction, rigidity and binary examples."
+  - title: "The maximum permanent of a polystochastic array"
+    authors: ["Emma Vine"]
+    type: "paper"
+    id: "doi:10.5281/zenodo.25791623"
+    relationship: "background"
+    location: "Proposition 2.1 and Lemma 2.2"
+    note: "Stationary sum for a permanent and two prescribed entries."
+  - title: "Latin Squares with Few Transversals"
+    authors: ["Z. Luria"]
+    type: "paper"
+    id: "arXiv:2609.08624"
+    relationship: "background"
+    location: "Sections 2 and 3"
+    note: "The square with a shifted block and its congruence, adapted here to duplexes."
+
+status:
+  scope: >-
+    Twenty-two theorems about sets of cells with fixed degrees. The
+    formal statements include the additive formula using the real part
+    of the powers, both branches of the asymptotic maximum, stability,
+    the cost of edits, the relative group estimate, its obstruction,
+    a deterministic two-layer construction and the finite bound for
+    duplexes in Luria's square. They do not rank the abelian groups,
+    classify maximizers at twice an odd order for odd degree, or give
+    thresholds uniform in a growing degree. The existence of a duplex
+    in every square remains outside these results. The separate exercise
+    statements in Challenge.lean are excluded from the proof statistics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PlexExtrema.group_estimate"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.group_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.edit_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.edit_cost"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.strict_loss"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.half_stability"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.forward_stability"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.reverse_stability"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.stability_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.binary_approximation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.admissible_maximizers"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.maximum_all_orders"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.maximum_limit"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.rare_duplexes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.group_existence"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.even_admissible"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.odd_admissible"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.available"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.unavailable"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.weighted_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PlexExtrema.power_formula"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original arguments.
+        It was also used to complete the
+        proofs, develop the weighted estimate, write the paper and the
+        Lean formalization, and check references. Claude Opus 5.6 was used for a last
+        literature search, a last check of the formal statements and small edits.
+  notes: >-
+    The author directed the project. Independent sessions reviewed the
+    mathematics and audited the formal statements.
+
+fidelity:
+  divergences: >-
+    The proof counts sets of rn cells with each degree at most r, which
+    forces equality. The functions have Euclidean norm one. The power
+    formula uses the real part at a sufficiently small cutoff and a
+    separate bound for a small or negative main term. For groups, Lean
+    uses a uniform error tending to zero per character. The identity of
+    reality for the complex sum, the cutoff 3/4 in the special case and
+    sharper intermediate error terms in Section 3 are outside the claims.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    No human expert has reviewed the proofs. An independent AI audit
+    examined the formal objects, quantifiers, examples, private proof
+    terms and dependencies. A separate AI reviewer read the PDF.
+    The review reports and auxiliary audit programs are separate from
+    the proof library.

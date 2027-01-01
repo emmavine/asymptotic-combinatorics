@@ -1,0 +1,158 @@
+\section{The critical modulus}\label{sec:congruences}
+
+Return to a single Latin square. We now fix $i,j,k\ge1$ and
+$\eta>0$. Every class has proportion at least $\eta$. For each of
+the $b=ijk$ free counts choose a modulus $\ell_d\ge2$.
+Write $P=\max_d\ell_d$ and $M=\prod_d\ell_d$.
+For a vector $a$ of residues let
+\[
+  p(a)=\Prob\bigl(\fT_d\equiv a_d\pmod{\ell_d}
+                   \text{ for all }d\bigr).
+\]
+
+\begin{theorem}\label[theorem]{thm:moduli}
+There is a constant $C=C(i,j,k,\eta)$ such that for all large $n$
+and $CP\le n$,
+\begin{equation}\label{eq:boxes}
+ \max_a\abs{M p(a)-1}\le C(P/n+\eps_n).
+\end{equation}
+Along any sequence of orders tending to infinity, with the squares,
+sizes and moduli allowed to vary,
+\[
+ \max_a\abs{M p(a)-1}\longrightarrow0
+ \quad\Longleftrightarrow\quad P=o(n).
+\]
+\end{theorem}
+
+Only free counts are used, since the margins impose congruences
+on the entire table. For one block we also give the profile at the
+transition. The use of a periodic Gaussian in estimates of residues
+has precedents for sums of independent variables, for example
+Weber~\cite[Section~4]{Weber} for Bernoulli sums.
+
+\begin{proposition}\label[proposition]{prop:profile}
+Let $Y$ count the cells in a block determined by independent uniform
+subsets of rows, columns and symbols of proportions
+$p_1,p_2,p_3\in[\eta,1-\eta]$. Put
+\[
+ \mu=n^2p_1p_2p_3,\qquad v=\prod_{d=1}^3p_d(1-p_d),\qquad
+ v_n=\left(\frac n{n-1}\right)^2v .
+\]
+For every integer $\ell\ge2$ and residue $a$,
+\begin{equation}\label{eq:theta}
+\begin{split}
+ \ell\Prob(Y\equiv a\!\!\pmod\ell)
+ &=\sum_{j\in\Z}\exp\left(-\frac{2\pi^2 v_n n^2 j^2}{\ell^2}\right)
+              \cos\left(\frac{2\pi j(\mu-a)}{\ell}\right)\\
+ &\quad{}+O_\eta\bigl((1+(\ell/n)^2)\eps_n\bigr).
+\end{split}
+\end{equation}
+The error is uniform. In particular it tends to zero for
+$\ell=O(n)$. For all $\ell\ge2$ we also have
+\begin{equation}\label{eq:peak}
+ \ell\Prob(Y\equiv\lfloor\mu\rfloor\!\!\pmod\ell)
+ \ge 1+\exp(-2\pi^2 n^2/\ell^2)-O_\eta(\eps_n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use two classes on each axis. By \cref{thm:local} the central
+masses are within relative $O(\eps_n)$ of
+$g_W(y-\mu)=W^{-1/2}\exp(-\pi(y-\mu)^2/W)$,
+where $W=2\pi v n^2$. The central region is
+$2\pi(y-\mu)^2/W\le H^2$ and the remaining probability is
+$O(e^{-cH^2})$.
+
+For $A=W/\ell^2$ and $z=(\mu-a)/\ell$, Poisson summation gives
+\[
+ \ell\sum_{s\in\Z}g_W(a+\ell s-\mu)
+   =\sum_{j\in\Z}e^{-\pi A j^2}\cos(2\pi jz)=:\Theta(A,z).
+\]
+All series here converge absolutely. The terms with $j\ne0$
+are bounded in absolute value by $1/(\pi A j^2)$, so
+$\abs{\Theta(A,z)-1}\le C/A$.
+Outside the central region $g_W\le 2e^{-H^2/4}g_{2W}$ on the
+same arguments. Write $p_a=\Prob(Y\equiv a\pmod\ell)$.
+Summing the central errors and the two tails gives
+\begin{equation}\label{eq:periodize}
+ -C\eps_n\Theta(A,0)
+ \le \ell p_a-\Theta(A,z)
+ \le C\eps_n\Theta(A,0)+C\ell e^{-cH^2},
+\end{equation}
+using $\Theta(2A,0)\le\Theta(A,0)$ in the lower bound.
+Since $v\ge\eta^6$, $\Theta(A,0)=O_\eta(1+(\ell/n)^2)$.
+The last term in \eqref{eq:periodize} is absorbed in the error
+of \eqref{eq:theta} by $\ell\le n(1+(\ell/n)^2)$.
+
+To replace $v$ by $v_n$ set $r_0=(n/(n-1))^2$. For $u\ge0$,
+\[
+ 0\le e^{-u}-e^{-r_0u}\le (r_0-1)u e^{-u}
+        \le 2(r_0-1)e^{-u/2}.
+\]
+Thus the change is at most $O(n^{-1})\Theta(A/2,0)$, as required.
+
+For $a=\lfloor\mu\rfloor$, pair $s$ and $-s$ in the Gaussian sum.
+Their arithmetic mean dominates their geometric mean
+$e^{-\pi(a-\mu)^2/W}g_W(\ell s)$. Hence
+$\Theta(A,z)\ge(1-\pi/W)\Theta(A,0)$.
+By \eqref{eq:periodize},
+\[
+ \ell p_a\ge (1-O_\eta(\eps_n))\Theta(A,0)
+       \ge(1-O_\eta(\eps_n))(1+e^{-2\pi^2 n^2/\ell^2}),
+\]
+where the last step uses $v\le1$ and the terms $j=0,1$.
+This proves \eqref{eq:peak}, including moduli much larger than $n$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:moduli}]
+For necessity, summing over the other residues shows that the
+relative error for any one coordinate is at most the maximum
+joint relative error. Each chosen class on its axis is a uniform
+subset of its prescribed size, since every permutation of the
+letters preserves the law and acts transitively on subsets of that
+size. The three subsets are independent. Apply \eqref{eq:peak} to
+a coordinate attaining $P$, which may change with the order.
+If $P\ge c n$ along a subsequence, its error stays bounded away
+from zero.
+
+We prove sufficiency with the estimate \eqref{eq:boxes}. Let
+$f(y)=\Prob(\fT=y)$ on $\Z^b$ and let $g(y)$ be the leading term
+in \eqref{eq:local}. Fix the residues $a$. For each $y\in\Z^b$
+choose $x=x(y)$ with $x_d\equiv a_d\pmod{\ell_d}$ and
+$0\le y_d-x_d<\ell_d$ for all $d$. Every point in the specified residue
+class has $M$ preimages. Thus
+\begin{equation}\label{eq:round}
+  M p(a)-1=\sum_{y\in\Z^b}\bigl(f(x(y))-f(y)\bigr).
+\end{equation}
+
+The eigenvalues of $V$ are bounded above and away from zero in
+terms of $\eta$. Put $B=C_1P/n$ and take $C_1$ sufficiently large
+that $\abs{R(x)-R(y)}\le B$. Assume $B\le1/4$. For each $y$ put
+$z=\lfloor(y+\mu)/2\rfloor$ coordinatewise and write
+$X=R(x)^2$, $Y=R(y)^2$, $Z=R(z)^2$. By the triangle inequality in
+the norm defining $R$,
+\[
+ \abs{X-Y}\le B(Y+2),\qquad Z\le Y/2+2.
+\]
+Indeed $\abs{X-Y}\le B(2\sqrt Y+B)$, and
+$R(z)\le R(y)/2+O(1/n)$. If $R(y)\le H/2$, all three points
+lie in the central region. Furthermore
+\[
+  (Y+2)\max(e^{-X/2},e^{-Y/2})\le C_2 e^{-Z/2}
+\]
+by $X\ge3Y/4-1/2$. Consequently
+\begin{align*}
+ \abs{f(x)-f(y)}
+ &\le C\eps_n(g(x)+g(y))+\tfrac12\abs{X-Y}\max(g(x),g(y))\\
+ &\le C(\eps_n+B)g(z)\le C'(\eps_n+B)f(z).
+\end{align*}
+The contraction $y\mapsto z$ has at most $2^b$ preimages at each
+point. This bounds the sum over $R(y)\le H/2$ in
+\eqref{eq:round} by $O(\eps_n+B)$ in absolute value.
+
+If $R(y)>H/2$, then $R(x)>H/3$ for all large $n$. The contribution
+of these terms is at most $C(M+1)e^{-cH^2}$ by \eqref{eq:tail}.
+Since $M\le n^b$ and $b$ is fixed, this is $o(\eps_n)$.
+Increasing $C$ in \eqref{eq:boxes} absorbs both the constants
+and the restriction on $B$.
+\end{proof}

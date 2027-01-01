@@ -1,0 +1,359 @@
+\section{The arithmetic lemma}\label{sec:arith}
+
+Given real numbers $\delta=(\delta_e)_{e\in\cS}$, put
+\[
+ \Psi_f(\delta)=\sum_e\Phi_f(e)\delta_e\qquad(f\in\cS).
+\]
+Let $\theta$ be a phase and suppose $\delta_e\equiv\theta_e\pmod{2\pi}$ for all $e$.
+Since $\Phi_f$ is integer-valued, \eqref{eq:weight} gives
+\begin{equation}\label{eq:wsum}
+ \Psi_f(\delta)\equiv w\sum_v\theta_v\pmod{2\pi}\qquad\text{for every
+ cell }f.
+\end{equation}
+So $\Psi_f(\delta)$ determines $\sum_v\theta_v$ up to a multiple of
+$2\pi/w$. The next lemma removes this ambiguity when $\delta$ is
+close to a real solution $e\mapsto b_e=\sum_{v\in e}b_v$.
+
+\begin{lemma}\label[lemma]{lem:arith}
+There is an absolute constant $C$ such that the following holds for
+integers $K\ge1$ and $n\ge CK^C$. Let $\theta\in\T^V$, let
+$\delta_e\equiv\theta_e\pmod{2\pi}$ be real numbers, and let $b\in\R^V$ satisfy
+$\sum_e|\delta_e-b_e|\le K$. Then there is a number $\Psi^*$ with
+$\Psi_f(\delta)=\Psi^*$ for all but at most $8nK$ cells $f$. If
+moreover $\cS$ is a Latin square of odd order, or a Steiner triple
+system of order $n\equiv3\pmod6$, then
+\begin{equation}\label{eq:arith}
+ \sum_{v\in V}\theta_v\equiv\frac{\Psi^*}w\pmod{2\pi}.
+\end{equation}
+\end{lemma}
+
+The last statement fails in the other cases. For the table of $\Z_n$ with
+$n$ even, take the phase of \cref{sec:idea}. For a
+Steiner triple system of order $n\equiv1\pmod6$ take
+$\theta_v=2\pi/3$ for all $v$. In both cases we can choose
+$\delta=0$ and $b=0$, so $\Psi^*=0$, but $\sum_v\theta_v\not\equiv0$.
+
+\subsection{Reduction}
+
+Throughout this section $n\geq CK^C$ with $C$ large. Let
+$\delta'_e=\delta_e-b_e$. By \eqref{eq:weight},
+$\Psi_f((b_e)_e)=w\sum_vb_v$ for every $f$. By \cref{lem:weight},
+$\sum_f|\Psi_f(\delta')|\le4n\sum_e|\delta'_e|\le4nK$. So
+$|\Psi_f(\delta')|<\frac12$ for all but at most $8nK$ cells $f$. For these cells
+the numbers $\Psi_f(\delta)$ differ by less than $1$, and they are congruent
+modulo $2\pi$ by \eqref{eq:wsum}. Hence they are equal. This defines
+$\Psi^*$, and $|\Psi^*-w\sum_vb_v|<\frac12$. By \eqref{eq:wsum},
+\[
+ j_f=\frac{\Psi^*-\Psi_f(\delta)}{2\pi}
+\]
+is an integer for every cell $f$. If $j_f\ne0$ then
+$|\Psi_f(\delta')|\ge2\pi-\frac12$, so
+$2\pi|j_f|\le|\Psi_f(\delta')|+\frac12\le1.1\,|\Psi_f(\delta')|$. Summing over $f$ we get
+\begin{equation}\label{eq:jsum}
+ \sum_f|j_f|\le nK .
+\end{equation}
+Let $\Delta=\sum_e\delta_e$ and $\Delta_v=\sum_{e\ni v}\delta_e$. By
+\cref{lem:weight}, $\sum_{f\ni v}\Psi_f(\delta)=w\Delta$ for every
+letter $v$. So the sums of $j$ over all stars are equal to the same
+integer
+\begin{equation}\label{eq:J}
+ J=\sum_{f\ni v}j_f=\frac{\rho\Psi^*-w\Delta}{2\pi}.
+\end{equation}
+Put $a_v=(\Delta_v-\frac13\Psi^*)/q$ and
+$\varphi=\theta-a\in\T^V$. By the definition of $\Phi_e$,
+$\Psi_e(\delta)=\sum_{v\in e}\Delta_v-q\delta_e$. Therefore
+\begin{equation}\label{eq:phi}
+ \varphi_e\equiv\delta_e-a_e=\frac{\Psi^*-\Psi_e(\delta)}q
+ =\frac{2\pi j_e}q\pmod{2\pi}.
+\end{equation}
+For a letter $v$ let $|j|_v=\sum_{e\ni v}|j_e|$.
+
+\subsection{Latin squares of odd order}
+
+Here $q=\rho=n$ and $w=2$.
+
+\emph{It suffices to show that $J$ is even.} Choose real numbers
+$\widehat\theta_v\equiv\theta_v\pmod{2\pi}$ and let
+$\widehat\sigma=\sum_v\widehat\theta_v$. Then $\Delta=n\widehat\sigma-2\pi N$ for some integer
+$N$, and \eqref{eq:J} gives
+\[
+ n\cdot\frac{2\widehat\sigma-\Psi^*}{2\pi}=2N-J .
+\]
+By \eqref{eq:wsum}, $(2\widehat\sigma-\Psi^*)/2\pi$ is an integer.
+If $J$ is even it is even, because $n$ is odd. Then
+$\widehat\sigma\equiv\Psi^*/2\pmod{2\pi}$, as claimed.
+
+\emph{Labels.} Let $v\in V_1$. Then $\Delta_v\equiv
+n\theta_v+\sum_{v'\in V_2\cup V_3}\theta_{v'}$, so $n\varphi_v\equiv n\theta_v-\Delta_v+\frac13\Psi^*$ does
+not depend on $v\in V_1$. The same holds for the other types. So there are
+constants $\beta_1,\beta_2,\beta_3\in\T$ and $\psi_v\in\Z_n$ such that
+$\varphi_v=\beta_i+\frac{2\pi}n\psi_v$ for $v\in V_i$. By
+\eqref{eq:phi}, $\beta_1+\beta_2+\beta_3$ is a multiple of
+$\frac{2\pi}n$. Changing $\beta_3$ and all $\psi_v$, $v\in V_3$, we may
+assume $\beta_1+\beta_2+\beta_3=0$. Then
+\begin{equation}\label{eq:labels}
+ \psi_{v_1}+\psi_{v_2}+\psi_{v_3}\equiv j_e\pmod n
+ \qquad\text{for every cell }e=\{v_1,v_2,v_3\}.
+\end{equation}
+Let $K_1=100K$. Call $v$ \emph{good} if $|j|_v\le K_1$. By
+\eqref{eq:jsum} at most $\frac n{100}$ letters of each type are not
+good.
+
+\emph{Counting functions.} For $t\in\Z_n$ let $\mu_i(t)$ be the number of
+$v\in V_i$ with $\psi_v=t$. Since $\sum_t(\mu_i(t)-1)=0$, there is
+a function $F_i:\Z_n\to\Z$ with
+\[
+ F_i(t+1)-F_i(t)=\mu_i(t)-1 .
+\]
+We call $F_i$ a counting function of the multiset
+$\{\psi_v:v\in V_i\}$. It is unique up to a constant. Suppose we move
+one element of a multiset from $p$ to $p+j$, where $j\in\Z$, in $|j|$ unit
+steps. The new counting function is the old one minus $h$, up to a
+constant, where $h(t)$ is the signed number of steps between $t-1$ and
+$t$. Clearly $\sum_th(t)=j$ and $\sum_t|h(t)|=|j|$.
+
+Let $v\in V_i$, and let $i'<i''$ be the two other types. By
+\eqref{eq:labels} the multiset $\{\psi_{v''}:v''\in V_{i''}\}$ is
+obtained from $\{-\psi_v-\psi_{v'}:v'\in V_{i'}\}$ by moving the element
+of each cell $e\ni v$ by $j_e$. The function
+$t\mapsto-F_{i'}(1-\psi_v-t)$ is a counting function of the
+latter multiset, since its increment at $t$ is
+$\mu_{i'}(-\psi_v-t)-1$. Hence there are an integer $c_v$ and a function $h_v:\Z_n\to\Z$ with
+\begin{equation}\label{eq:counting}
+ F_{i''}(t)+F_{i'}(1-\psi_v-t)=c_v-h_v(t),\qquad
+ \sum_th_v(t)=J,\qquad\sum_t|h_v(t)|\le|j|_v .
+\end{equation}
+Let $A_i=\sum_tF_i(t)$. Summing \eqref{eq:counting} over $t$ we get
+$nc_v=A_{i'}+A_{i''}+J$. So $c_v$ depends only on the type $i$ of $v$, and
+we write it $c_i$. Adding the three relations,
+$n(c_1+c_2+c_3)=2(A_1+A_2+A_3)+3J$. Since $n$ is odd,
+\begin{equation}\label{eq:parity}
+ c_1+c_2+c_3\equiv J\pmod2 .
+\end{equation}
+
+\emph{Case A.} Suppose $\mu_i(t)\le\frac n{5K_1}$ for all $i$ and $t$. Choose good letters
+$v_i\in V_i$, $i=1,2,3$, uniformly and independently. They need not
+form a cell. Since $2$ is invertible in $\Z_n$ we can define
+\begin{align*}
+ t_1&=\tfrac12(1+\psi_{v_1}-\psi_{v_2}-\psi_{v_3}),&
+ t_2&=\tfrac12(1-\psi_{v_1}+\psi_{v_2}-\psi_{v_3}),\\
+ t_3&=\tfrac12(1-\psi_{v_1}-\psi_{v_2}+\psi_{v_3}).
+\end{align*}
+Then $t_2+t_3=1-\psi_{v_1}$, $t_1+t_3=1-\psi_{v_2}$ and
+$t_1+t_2=1-\psi_{v_3}$. Fix $v_1$ and $v_2$. The function $h_{v_1}$ is nonzero at
+at most $K_1$ points, and $t_3$ takes a given value for only one
+value of $\psi_{v_3}$. So
+\[
+ \Prob(h_{v_1}(t_3)\ne0)\le K_1\cdot\frac{n/(5K_1)}{0.99\,n}<\frac14 .
+\]
+In the same way, $\Prob(h_{v_2}(t_3)\ne0)<\frac14$, and
+$\Prob(h_{v_3}(t_2)\ne0)<\frac14$ by fixing $v_1$ and $v_3$. So for some
+choice all three values vanish. Then \eqref{eq:counting} gives
+\[
+ F_3(t_3)+F_2(t_2)=c_1,\qquad F_3(t_3)+F_1(t_1)=c_2,\qquad
+ F_2(t_2)+F_1(t_1)=c_3 .
+\]
+The sum $c_1+c_2+c_3$ is even, and $J$ is even by \eqref{eq:parity}.
+
+\emph{Case B.} Suppose $\mu_i(t)>\frac n{5K_1}$ for some $i$ and $t$. Let $\{i,i',i''\}=\{1,2,3\}$ and let $v\in V_i$
+be good. By \eqref{eq:labels} the multisets $\{\psi_{v''}\}_{v''\in V_{i''}}$
+and $\{-\psi_v-\psi_{v'}\}_{v'\in V_{i'}}$ differ by moving at most
+$K_1$ elements. So
+\begin{equation}\label{eq:reflect}
+ \sum_t|\mu_{i''}(t)-\mu_{i'}(-\psi_v-t)|\le2K_1 .
+\end{equation}
+In particular, for each $i$ there is a label $x_i$ with
+$\mu_i(x_i)\ge\frac n{5K_1}-2K_1\ge\frac n{6K_1}$. Let $v,\bar v\in V_i$ be
+good and $d=\psi_v-\psi_{\bar v}$. Apply \eqref{eq:reflect} to $v$ at $t$ and to
+$\bar v$ at $t+d$. Since $-\psi_{\bar v}-(t+d)=-\psi_v-t$, we get
+\[
+ \sum_t|\mu_{i''}(t)-\mu_{i''}(t+d)|\le4K_1 .
+\]
+Let $D_i\subset\Z_n$ be the subgroup generated by all such differences
+$d$, for the type $i$. Let $Y_a$ be the set of points that can be reached from $x_{i''}$ in
+at most $a$ steps of the form $\pm d$. For $a\le12K_1$ and $t\in Y_a$,
+\[
+ \mu_{i''}(t)\ge\frac n{6K_1}-48K_1^2\ge\frac n{12K_1},
+\]
+so $|Y_a|\le12K_1$. The sets $Y_0\subset Y_1\subset\dots\subset Y_{12K_1}$ therefore
+cannot be strictly increasing. So $Y_a=Y_{a+1}$ for some $a<12K_1$, which means
+that $Y_a=x_{i''}+D_i$. Hence $|D_i|\le12K_1$. Let
+$N=|D_1||D_2||D_3|$. This number is \emph{odd}, because each
+$|D_i|$ divides $n$, and $N\le(12K_1)^3$. By construction $N\psi$ is constant on the
+good letters of each type.
+
+Multiply \eqref{eq:labels} by $N$. The labels $N\psi_v$ and the integers
+$Nj_e$ satisfy the same relation, the star sums of $Nj$ are $NJ$, and
+$\sum_e|Nj_e|\le nK'$ with $K'=NK$. At most $0.03n^2$
+cells contain a letter that is not good, and at most $nK$ cells have
+$j_e\ne0$. So some cell has three good letters and $j_e=0$. This shows that the
+constant values of $N\psi$ on the good letters of the three types have
+sum $0$. Subtracting them we obtain $\psi'_v\in\Z_n$ such that
+\[
+ \psi'_{v_1}+\psi'_{v_2}+\psi'_{v_3}\equiv Nj_e\pmod n\quad(e\in\cS),
+ \qquad\psi'_v=0\ \text{ if }v\text{ is good}.
+\]
+Let $\widehat\psi_v\in(-\frac n2,\frac n2)$ be the integer representing
+$\psi'_v$.
+\begin{itemize}
+\item We have $|\widehat\psi_v|<\frac n8$ for every $v$. Otherwise the cells
+$e\ni v$ whose two other letters are good, at least $0.98n$ in
+number, satisfy $|Nj_e|\ge|\widehat\psi_v|\ge\frac n8$. This contradicts
+$\sum|Nj_e|\le nK'$.
+\item So $|\widehat\psi_e|<\frac{3n}8$ for every cell $e$. Since
+$\widehat\psi_e\equiv Nj_e\pmod n$, we have $\widehat\psi_e=Nj_e$ in
+$\Z$ unless $|Nj_e|\ge\frac{5n}8$. This happens for at most $2K'$
+cells.
+\item Choose a good letter $v_i$ of each type in none of these cells.
+Let $\Sigma_i=\sum_{v\in V_i}\widehat\psi_v$. Since $\widehat\psi_{v_i}=0$, summing
+$\widehat\psi_e=Nj_e$ over the stars of $v_1,v_2,v_3$ gives
+$NJ=\Sigma_2+\Sigma_3=\Sigma_1+\Sigma_3=\Sigma_1+\Sigma_2$.
+\end{itemize}
+Hence $\Sigma_1=\Sigma_2=\Sigma_3$ and $NJ=2\Sigma_1$ is even. Since
+$N$ is odd, $J$ is even. This proves \cref{lem:arith} for Latin
+squares.
+
+\subsection{Steiner triple systems of order \texorpdfstring{$n\equiv3\pmod6$}{n = 3 mod 6}}
+
+Here $\rho=\frac{n-1}2$, $q=\frac{n-3}2$ and $w=3$. By \eqref{eq:J},
+$3\Delta=\rho\Psi^*-2\pi J$. Since $\rho-\frac n3=\frac q3$,
+\[
+ \sum_va_v=\frac{3\Delta-\frac n3\Psi^*}q=\frac{\Psi^*}3-\frac{2\pi J}q .
+\]
+So \eqref{eq:arith} is equivalent to
+\begin{equation}\label{eq:goal}
+ \sum_v\varphi_v\equiv\frac{2\pi J}q\pmod{2\pi}.
+\end{equation}
+
+\emph{Step 1. At most three clusters.} Let $z_v=e^{\ii\varphi_v}$ and
+$S=\sum_vz_v$. For a block $e=\{v,v',v''\}$ we have
+$z_{v'}+z_{v''}=\overline{z_v}(\overline{z_{v'}}+\overline{z_{v''}})e^{\ii\varphi_e}$.
+We sum over the blocks containing $v$, use \eqref{eq:phi} and
+multiply by $z_v^2$. This gives
+\[
+ |\Pi(z_v)|\le\frac{4\pi|j|_v}q,\qquad
+ \Pi(z)=z^3-Sz^2+\overline Sz-1 .
+\]
+Call $v$ \emph{good} if $|j|_v\le300K$. By \eqref{eq:jsum},
+$\sum_v|j|_v\le3nK$, so at most $\frac n{100}$ letters are not good. For a good letter,
+the product of the distances from $z_v$ to the three roots of $\Pi$ is at most
+$CK/n$. So $z_v$ is within $n^{-1/4}$ of a root. This gives a partition
+of the good letters into at most three sets, and in each of them the angles
+$\varphi_v$ lie in a set of diameter at most $4n^{-1/4}$ in $\T$. If two sets
+have distance at most $100$ times the current bound on the diameters, we merge
+them and multiply the bound by $102$. This happens at most twice. We obtain
+\emph{clusters} $\cU_i$, $i\in I$, with $1\le|I|\le3$, and a number $\varpi$ with
+\[
+ 4n^{-1/4}\le\varpi\le n^{-1/5},
+\]
+such that each cluster has angular diameter at most $\varpi$ and two
+different clusters have distance greater than $100\varpi$. Let
+$\beta_i$ be the angle of some element of $\cU_i$. For $x,y\in\T$ and
+$\eps>0$ write $x\approx_\eps y$ if $\norm{x-y}\le\eps$.
+
+Call a block $e$ \emph{calm} if $\frac{2\pi|j_e|}q\le\varpi$. By
+\eqref{eq:jsum} at most $n^{1/3}$ blocks are not calm.
+
+\emph{Step 2. Relations between clusters.} The largest cluster has at least $0.33n$
+elements. The intervals $[0.28n,0.30n)$, $[0.25n,0.27n)$ and
+$[0.22n,0.24n)$ are disjoint, and at most two clusters have their size
+in one of them. So there is $\tau\in\{0.30n,0.27n,0.24n\}$ such that no cluster size lies in
+$[\tau-0.02n,\tau)$. Call the cluster $\cU_l$ \emph{big} if
+$|\cU_l|\ge\tau$. Let $\cK\neq\varnothing$ be the set of indices of big clusters.
+
+Let $i\in I$ and $l\in\cK$. Fix $v\in\cU_i$. For all but at most
+$\frac n{90}$ letters $v'\in\cU_l$, the block $\{v,v',v''\}$ exists, is calm, and
+$v''$ is good. If $v''\in\cU_k$, then
+$\beta_i+\beta_l+\beta_k\approx_{4\varpi}0$. Two such indices $k$ would have
+their $\beta_k$ within $8\varpi$, so they are equal. Hence $k=k(i,l)$ depends only on $i$ and $l$. The map $v'\mapsto v''$ is
+injective, so $|\cU_k|\ge\tau-0.02n$. By the choice of $\tau$, the cluster $\cU_k$ is
+big. Now apply the same to $(i,k)$. We find
+$\beta_{k(i,k)}\approx_{8\varpi}\beta_l$, so $k(i,k)=l$. Thus
+$l\mapsto k(i,l)$ is an involution of $\cK$ for every $i$. Summing
+$\beta_i+\beta_l+\beta_{k(i,l)}\approx_{4\varpi}0$ over $l\in\cK$,
+\begin{equation}\label{eq:clusters}
+ |\cK|\beta_i+2\sum_{l\in\cK}\beta_l\approx_{4|\cK|\varpi}0
+ \qquad(i\in I).
+\end{equation}
+Let $I=\{1,\dots,|I|\}$, numbered so that $\cU_1$ is the largest cluster. We show that there is
+a set $\cR\subset\T$ of $|I|$ angles such that each cluster
+lies within $21\varpi$ of an element of $\cR$, different clusters
+correspond to different elements, and every cluster is big.
+\begin{itemize}
+\item \emph{$|\cK|=1$.} Then $\beta_i\approx_{4\varpi}-2\beta_1$ for
+all $i$, so there is only one cluster. Since $3\beta_1\approx_{4\varpi}0$, we can take
+$\cR=\{\alpha\}$ with $3\alpha=0$.
+\item \emph{$|\cK|=2$.} Let $\cK=\{1,l\}$. By \eqref{eq:clusters},
+$2\beta_i\approx_{16\varpi}2\beta_1$ for all $i$, so $\beta_i$ is
+within $8\varpi$ of $\beta_1$ or of $\beta_1+\pi$. Clusters are more than
+$100\varpi$ apart, so there are only two, and
+$\beta_l\approx_{8\varpi}\beta_1+\pi$. Now \eqref{eq:clusters} with
+$i=1$ gives $6\beta_1\approx_{24\varpi}0$, and $\beta_1$ is within
+$4\varpi$ of a multiple $x$ of $\frac\pi3$. One of $x$ and $x+\pi$ is a multiple of
+$\frac{2\pi}3$. Call it $\alpha$, and take $\cR=\{\alpha,\alpha+\pi\}$, with
+$3\alpha=0$.
+\item \emph{$|\cK|=3$.} By \eqref{eq:clusters},
+$3\beta_i\approx_{24\varpi}3\beta_1$, so $\beta_i$ is within $8\varpi$
+of $\beta_1+\frac{2\pi}3\Z$. Since clusters are far apart, all three
+classes occur. So $\sum_l\beta_l\approx_{16\varpi}3\beta_1$, and
+\eqref{eq:clusters} gives $9\beta_1\approx_{44\varpi}0$. Hence
+$\beta_1$ is within $5\varpi$ of a multiple of $\frac{2\pi}9$. We
+take $\cR=\{\frac{2\pi}9t,\frac{2\pi}9(t+3),\frac{2\pi}9(t+6)\}$ with
+$t\in\{0,1,2\}$.
+\end{itemize}
+In each case one checks that $-\alpha'-\alpha''\in\cR$ for all
+$\alpha',\alpha''\in\cR$. Now let $v$ be any letter. Since
+$|\cU_1|\ge0.33n$, there is a calm block $\{v,v',v''\}$ with
+$v'\in\cU_1$ and $v''$ good. So $\varphi_v$ is within $43\varpi$ of
+$-\alpha'-\alpha''$ for some $\alpha',\alpha''\in\cR$. We conclude
+that for \emph{every} letter $v$,
+\[
+ \varphi_v\equiv\varphi^0_v+\xi_v\pmod{2\pi},\qquad \varphi^0_v\in\cR,\quad
+ \xi_v\in\R,\quad|\xi_v|\le50\varpi,
+\]
+and $\varphi^0_v$ and $\xi_v$ are unique. The elements of a cluster have as $\varphi^0$ the
+corresponding element of $\cR$. So for each $\alpha'\in\cR$ the set
+$V^{\alpha'}=\{v:\varphi^0_v=\alpha'\}$ has more than $0.2n$ elements.
+
+\emph{Step 3. Most relations are exact.} By \eqref{eq:phi},
+$\varphi^0_e+\xi_e\equiv\frac{2\pi j_e}q$, and $|\xi_e|\le150\varpi$. In
+all cases $\varphi^0_e$ is $0$, $\pi$ or $\pm\frac{2\pi}3$. If $\varphi_e^0\ne0$, or if
+$\xi_e\ne\frac{2\pi j_e}q$ as real numbers, then
+$\frac{2\pi|j_e|}q\ge\frac12$. By \eqref{eq:jsum} there are at most $4\pi nK/q\le30K$
+such blocks. We call the letters of these
+blocks \emph{touched}. There are at most $90K$ touched letters, so each $V^{\alpha'}$ contains an
+untouched letter. Let $v$ be untouched. The map $v'\mapsto v''$, where
+$\{v,v',v''\}$ is a block, is an involution of $V\setminus\{v\}$
+without fixed points, and $\varphi^0_{v''}=-\varphi^0_v-\varphi^0_{v'}$.
+
+\begin{itemize}
+\item \emph{The sets $\cR=\frac{2\pi}9\{1,4,7\}$ and
+$\cR=\frac{2\pi}9\{2,5,8\}$ do not occur.} In the first case write
+$V^1,V^4,V^7$ for the three sets. An untouched $v\in V^1$ exchanges
+the labels $1$ and $7$, because $-1-1\equiv7\pmod9$. So
+$|V^1|-1=|V^7|$. Similarly, $v\in V^4$ exchanges $4$ and $1$, so
+$|V^4|-1=|V^1|$, and $v\in V^7$ exchanges $7$ and $4$, so
+$|V^7|-1=|V^4|$. The sum of the three equations is $-3=0$, a contradiction. The second case is
+the same with opposite signs.
+\item \emph{$\cR=\{\alpha\}$ with $3\alpha=0$.} Then
+$\sum_v\varphi^0_v=n\alpha=0$, because $3\mid n$.
+\item \emph{$\cR=\{\alpha,\alpha+\pi\}$ with $3\alpha=0$.} An untouched $v\in V^\alpha$ gives an
+involution of $V^{\alpha+\pi}$ without fixed points. So $|V^{\alpha+\pi}|$
+is even and $\sum_v\varphi^0_v=n\alpha+\pi|V^{\alpha+\pi}|=0$.
+\item \emph{$\cR=\{0,\frac{2\pi}3,\frac{4\pi}3\}$.} An untouched
+$v\in V^0$ gives $|V^{2\pi/3}|=|V^{4\pi/3}|$. An untouched $v\in V^{2\pi/3}$
+gives $|V^0|=|V^{4\pi/3}|$. So the three sets have size $\frac n3$, and
+$\sum_v\varphi^0_v=\frac n3\cdot2\pi=0$ in $\T$.
+\end{itemize}
+Thus $\sum_v\varphi^0_v=0$ in all cases.
+
+\emph{Step 4. Conclusion.} Let $\Xi=\sum_v\xi_v$. If $v$ is untouched,
+then $\xi_e=\frac{2\pi j_e}q$ for all $e\ni v$, and
+\[
+ q\xi_v+\Xi=\sum_{e\ni v}\xi_e=\frac{2\pi J}q .
+\]
+Only $O(nK)$ blocks contain a touched letter or have $j_e\ne0$. So there is a block
+$f$ with three untouched letters and $j_f=0$, hence $\xi_f=0$. Adding the
+relation for the three letters $v\in f$ we get $3\Xi=3\cdot\frac{2\pi J}q$. So
+$\sum_v\varphi_v\equiv\sum_v\varphi^0_v+\Xi\equiv\frac{2\pi J}q$, which
+is \eqref{eq:goal}. This completes the proof of \cref{lem:arith}.\qed

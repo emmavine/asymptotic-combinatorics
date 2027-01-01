@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ProperPlex.dense_plexes",
+    "ProperPlex.proper_plexes",
+    "ProperPlex.ordered_partitions",
+    "ProperPlex.dense_rate",
+    "ProperPlex.ordered_rate",
+    "ProperPlex.cyclic_no_odd",
+    "ProperPlex.latin_obstruction",
+    "ProperPlex.steiner_obstruction",
+    "ProperPlex.ordered_existence",
+    "ProperPlex.dense_existence",
+    "ProperPlex.odd_split",
+    "ProperPlex.zero_sum_flows"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

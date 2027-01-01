@@ -1,0 +1,77 @@
+\section{Inversion and tails}\label{sec:inversion}
+
+We finish the proof of \cref{thm:local} in integer coordinates.
+Keep the first two margins exact and the symbol colours independent.
+For $R=R(u)\le H$ use the tilt $w=V_*^{-1}v_*$ of
+\eqref{eq:tilt}. Set
+\[
+ \D=[-\pi n,\pi n]^b\times[-\pi\sqrt n,\pi\sqrt n]^k .
+\]
+Then
+\begin{equation}\label{eq:invert}
+\begin{split}
+ \Prob(\fT=u,M=0,\cE)
+ &=\frac{1}{(2\pi)^m n^b n^{k/2}}\\
+ &\quad{}\times\int_{\D}
+ e^{-R^2-\ii s^\tp v_*}\,
+ \E_{X,Y}\bigl[\ind_{\cE}\Phi(w+\ii s)\bigr]\,ds .
+\end{split}
+\end{equation}
+Indeed, for each outcome integrate the last $k$ frequencies first.
+The entries of $\sqrt n M$ are integer discrepancies in class sizes,
+so this integral kills every outcome with a wrong margin.
+When $M=0$, the first $b$ discrepancies $n(W-v)$ equal $\fT-u$
+and are integral. The remaining integrals test their vanishing.
+On the target $w^\tp(W,M)=R^2$, cancelling the real prefactor.
+This order of inversion permits nonintegral centred coefficients.
+
+By \eqref{eq:condition}, $\{s:Q(s)\le H^2\}$ lies in $\D$.
+On this ellipsoid the integrand in \eqref{eq:invert} is
+\[
+ e^{-R^2/2-Q(s)/2}(1+O(\eps_n))
+\]
+by \eqref{eq:tilt} and \cref{lem:gram}. The integral of
+$e^{-Q(s)/2}$ over $\R^m$ is
+$I=(2\pi)^{m/2}/\sqrt{\det V_*}\ge e^{-Cm}$.
+The Gaussian integral omitted outside the ellipsoid is at most
+$2^{m/2}\exp(-H^2/4)I$, by retaining half the exponent to integrate.
+The integral of the original integrand there has modulus at most
+$C\operatorname{vol}(\D)\exp(-R^2/2-cH^2)$ by \cref{lem:outer}.
+Both errors are negligible relative to $\eps_n e^{-R^2/2}I$, since
+\begin{equation}\label{eq:volume}
+ m\log n=O(h^3\log n)=o(H^2).
+\end{equation}
+Thus the joint probability is
+\[
+ \frac{e^{-R^2/2}(1+O(\eps_n))}
+      {(2\pi)^{m/2}n^b n^{k/2}\sqrt{\det V_*}} .
+\]
+This is at least $\exp(-H^2/2-O(m\log n))$. Restoring
+$\cE^c$ costs at most $\exp(-4H^2)$ in absolute probability.
+
+It remains to divide by the probability of the last margin.
+For clarity we give the same inversion argument in dimension $k$.
+On $s^\tp C_r s\le H^2$ the symbol characteristic function has
+the expansion of \cref{lem:expansion} with $w=0$ and zero block
+frequencies. One can fix any pair in $\cE$ here, since the margin
+function is independent of that pair and \cref{lem:gram} gives
+positive probability to $\cE$. Outside this ellipsoid the
+small-block-frequency part of \cref{lem:outer} gives $Ce^{-cH^2}$.
+Integrating on $[-\pi\sqrt n,\pi\sqrt n]^k$ yields
+\[
+ \Prob(M=0)=\frac{1+O(\eps_n)}
+                  {(2\pi n)^{k/2}\sqrt{\det C_r}} .
+\]
+Since $\det V_*=\det V\det C_r$, the quotient proves
+\eqref{eq:local}.
+
+For \eqref{eq:tail} it suffices to take $0<\rho\le1$. For a target
+with $R>\rho H$ put $w=(\rho H/R)V_*^{-1}v_*$.
+Then $Q(w)=\rho^2H^2$ and on $\{\fT=u,M=0\}$ the exponent
+$w^\tp(W,M)=\rho HR$ exceeds $\rho^2H^2$. The real case of
+\cref{lem:expansion} bounds the probability of this target and the
+correct margin on $\cE$ by $2\exp(-\rho^2H^2/2)$. There are at most
+$(1+2\Lambda n^2)^b$ possible integer targets by \eqref{eq:lines}.
+Sum the bound, restore $\cE^c$ and condition on the last margin.
+The cost has logarithm $o(H^2)$ by \eqref{eq:volume}, proving the
+tail assertion. This completes the proof of \cref{thm:local}.

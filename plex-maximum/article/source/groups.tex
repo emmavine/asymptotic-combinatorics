@@ -1,0 +1,57 @@
+\section{Group tables}\label{sec:groups}
+
+\begin{proof}[Proof of \cref{thm:group}]
+Summing the equality $\bar x+\bar y=\ov{xy}$ on an $r$-plex gives
+$2rs_G=rs_G$, which proves the obstruction.
+
+Assume $rs_G=0$. The error $o(n)$ in the unnormalized stationary
+sum need not be $o(q)$. To retain relative precision we use the
+full-size localization in~\cite[Section~4]{Plexes}. Here are the
+inputs and the dependence on parity in that argument.
+
+Let $T$ be any of the arrays $T_t$ on the $N$ copies. It is
+polystochastic, supported on the blocks of $G$ and at least $T_0/2$
+there. For each of the $q$ characters $\chi$ of $G^{\ab}$ use the
+triple
+\[
+ u_\chi=(\chi(\bar x),\chi(\bar y),\ov{\chi(\bar z)})
+\]
+on the corresponding copies. It has product one on every supported
+triple, so it is stationary of value one. Distinct characters give
+orthogonal functions in each part. By~\cite[Lemma~4.2]{Plexes} these
+triples form a maximal separated family at the small cutoff of that
+lemma. This assertion uses $2T-T_0\ge0$ and the group law, with no
+condition on the parity of $r$.
+
+By~\cite[Lemma~4.1]{Plexes}, $P(T)/B_N$ is the sum of the local
+terms of this family up to $O(e^{-\gamma N})$ for an absolute
+$\gamma>0$. The term at the constant triple is
+$e^{-\kappa(T)/2}+O(N^{-1})$. To see why every term is equal to
+this one, recall that each term pairs the projection of the $N$th
+power of the trilinear form near the specified direction with the
+monomial using all $3N$ coordinates once. The pairing is unitary
+invariant, and the projection truncates the degree in the orthogonal
+complement in each part. The diagonal unitary multiplying by $u_\chi$
+sends the constant direction to that character direction, hence
+intertwines the projections. It fixes the trilinear form by the
+support condition. Its multiplier on the monomial is
+\[
+ \left(\prod_{g\in G}\chi(\bar g)\right)^r=\chi(rs_G)=1 .
+\]
+This is the only step in the calculation of~\cite[Section~4]{Plexes}
+where evenness of $r$ was used. We have proved
+\[
+ \frac{P(T)}{qB_N}=e^{-\kappa(T)/2}
+         +O(N^{-1})+O(e^{-\gamma N}/q).
+\]
+Average over pivots and use~\eqref{eq:collision} and the extraction
+in \cref{sec:formula} with normalizer $q$. Since $q\ge1$ throughout,
+this proves the required uniform asymptotic.
+\end{proof}
+
+Relabelling the three parts independently gives a bijection of
+plexes. For every admissible $P$, the group in~\eqref{eq:admissible}
+is abelian, so $q=n$. In particular
+\begin{equation}\label{eq:attain}
+                K_r(P)=(1+o(1))D_r(n).
+\end{equation}

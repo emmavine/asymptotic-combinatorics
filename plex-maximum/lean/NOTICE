@@ -1,0 +1,94 @@
+Maximizing the number of plexes in a Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Origin of the code
+==================
+
+PlexMaximum contains 58 modules for this article. Its Half, Rigidity,
+Maximum and Binary proofs adapt the corresponding constructions of
+PerfectCovers, including the proof by a finite supremum. The other
+modules also build on the libraries below.
+
+Challenge.lean extracts definitions and statements. Solution.lean
+imports the proofs and exports the statements in a common namespace.
+The build and checking tools adapt those of the author's project on
+proper plexes.
+
+The 664 supporting modules come from the following works by Emma Vine
+under the Apache License, Version 2.0.
+
+Counting plexes in Latin squares
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 56 modules of LatinPlexes.
+
+The maximum permanent of a polystochastic array
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 160 modules of ArrayPermanents.
+
+Counting partial transversals in Latin squares and matchings in
+Steiner triple systems
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 185 modules of NearTransversals. The copies of
+Assembly, Deformation, Sectors and Statement include editorial changes
+to comments. ArrayPermanents.Coefficients.Words adapts
+NearTransversals.OrderedWords to an arbitrary number of parts.
+
+The maximum number of transversals in a Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 167 modules of PerfectCovers.
+PerfectCovers.Full.Cost adapts parts of NearTransversals.RowLaw and
+NearTransversals.RowProcess. PerfectCovers.Full.Endpoint adapts parts
+of NearTransversals.Extraction and NearTransversals.Localization.
+
+Seven modules of ArrayPermanents.Extrema explicitly adapt code from
+PerfectCovers. The source modules for each adaptation are listed here.
+
+    Catalogue     PerfectCovers.Rounding.Translate
+                  PerfectCovers.Rounding.Closure
+                  PerfectCovers.Rounding.Algebra
+    Convolution   PerfectCovers.Rigidity.Peaks
+    Faithful      PerfectCovers.Rounding.Faithful
+                  PerfectCovers.Rounding.Nearby
+    Overlap       PerfectCovers.LocalLaw.Overlap
+    Projection    PerfectCovers.LocalLaw.Projection
+    Rays          PerfectCovers.Rounding.Rays
+                  PerfectCovers.Rounding.Operations
+    Stationary    PerfectCovers.LocalLaw.Factorization
+
+In addition, ArrayPermanents.Extrema.Damping gives a weighted version
+of an estimate in PerfectCovers.Rigidity.Factors. The Decode module
+uses the finite Fourier decoding in PerfectCovers.Labels. The comparison
+with integral arrays uses the Latin maximum theorem in PerfectCovers.Main.
+
+Large matchings in Steiner systems of codimension one
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+The package includes 96 modules of SteinerMatchings.
+SteinerMatchings.Slices.Polarization develops a rectangular version of
+the Gram square in NearTransversals.Polarization.
+
+Earlier attributions
+====================
+
+The following earlier projects by Emma Vine use the Apache License,
+Version 2.0, in the same repository.
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+Prescribing the marginals of a random Latin square
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+NearTransversals.Statement adapts IsLatin and the three line
+conditions of Tristochastic from latin-marginals, Marginals.Statement.
+
+NearTransversals.Statement adapts IsSteiner from abelian-resolutions,
+Resolutions.Statement. In NearTransversals.SingleOrder the lemmas
+block_eq, two_deg and card_blocks adapt Resolutions.UpperSteiner
+from that project, with points indexed by Fin n.
+
+Mathlib is a dependency installed separately. See the accompanying
+article for mathematical credits.

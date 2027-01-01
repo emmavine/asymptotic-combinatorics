@@ -1,0 +1,331 @@
+\section{Choice of the probabilities}\label{sec:prob}
+
+Fix $\alpha\in(0,\frac13)$. For an integer $k$ we write
+$\kappa=k/\rho$. The aim of this section is the following statement.
+Recall the parameters \eqref{eq:parameters}.
+
+\begin{proposition}\label[proposition]{prop:prob}
+Let $n\ge n_0(\alpha)$. There are a set $X\subset V$ and a set
+$G\subset\cS$ of cells without letters in $X$, depending only on $\cS$,
+with the following properties.
+\begin{enumerate}
+\item[(a)] $|X|\le\ell^{30}$ and $|\cS\setminus G|\le n\ell^{31}$, and every
+letter $v\notin X$ lies in at most $\zeta n$ cells that have no letter in $X$ and
+are not in $G$.
+\item[(b)] If $E_X(\theta)\le T$, then $\norm{\theta_e}\le\ell^{-6}$ for
+all $e\notin R(X)$.
+\end{enumerate}
+Moreover, for every admissible $k$ with $\alpha\le\kappa\le\frac23-\alpha$
+there is a function $p:\cS\to[0,1]$ satisfying the following conditions.
+\begin{enumerate}
+\item[(c)] $\sum_{e\ni v}p_e=k$ for every letter $v$.
+\item[(d)] $p_e=0$ for $e\in R(X)$, $\frac\kappa2-C\zeta\le
+p_e\le\frac{3\kappa}2+C\zeta$ for $e\notin R(X)$, and
+$|p_e-\kappa|\le C\zeta$ for $e\in G$.
+\item[(e)] If $E_X(\theta)\le T$, and $\delta_e\in(-\pi,\pi]$
+represents $\theta_e$, then
+\[
+ \sum_{e\notin R(X)}p_e\delta_e\equiv
+ k\sum_v\theta_v+O(n^{-10})\pmod{2\pi}.
+\]
+\end{enumerate}
+\end{proposition}
+
+Property (e) gives the correct phase in the regions of low energy. If the $p_e$ were
+integers it would follow at once from (c), without the error term. The
+idea is to choose $p$ such that, on all relevant $\delta$, it behaves
+like an integral weight.
+
+\subsection{Low-energy directions}\label{sec:directions}
+
+We construct $X$ together with a finite family $\Lambda$ of phases. Write
+$D=|\Lambda|$. At each time the following holds.
+\begin{enumerate}
+\item[(I1)] No sum $\sum_{\lambda\in\Lambda}c_\lambda\lambda$ with
+$c\in\{-1,0,1\}^\Lambda\setminus\{0\}$ is close to $0$.
+\item[(I2)] For $\lambda\in\Lambda$ and $e\notin R(X)$ we have
+$\norm{\lambda_e}\le\ell^{-8}$. We denote by $\delta_e(\lambda)$ the real number congruent
+to $\lambda_e$ modulo $2\pi$ with $|\delta_e(\lambda)|\le\ell^{-8}$.
+\item[(I3)] $|X|\le\ell^{30}$, and $E(\lambda)\le\ell^{61}$ for
+$\lambda\in\Lambda$.
+\end{enumerate}
+These properties imply $D\le2\ell$. Indeed, let
+$D'=\min(D,\lceil\log_2(2n+1)\rceil)$ and take $D'$ elements of
+$\Lambda$. By \eqref{eq:energysum} their $2^{D'}$ partial sums have energy at
+most $D'^2\ell^{61}\le c_0n$. The difference of two of them is not close
+to $0$, so it is far from $0$ by \cref{lem:closefar}. By
+\cref{lem:packing}(i), $2^{D'}\le2n$. So $D'=D\le\log_2(2n)\le2\ell$.
+
+We start with $X=\varnothing$ and $\Lambda=\varnothing$, and use two kinds of steps.
+
+\emph{Step (A).} Suppose there is a phase $\theta$ with $E_X(\theta)\le T$ that is
+close to no sum $\sum c_\lambda\lambda$ with
+$c\in\{-1,0,1\}^\Lambda$. Then we add $\theta$ to $\Lambda$, and we add to $X$
+the letters of all cells $e\notin R(X)$ with
+$\norm{\theta_e}>\ell^{-8}$. There are at most $T\ell^{16}$ such cells, so we add
+at most $3\ell^{20}$ letters. Clearly (I1) and (I2) still hold. By
+\eqref{eq:EX}, $E(\theta)\le T+\pi^2|X|^2\le\ell^{61}$, with the old set $X$.
+
+If step (A) is impossible and $D=0$, we stop.
+
+\emph{Step (B).} Suppose that step (A) is not possible and $D\ge1$. For
+$x\in\R^\Lambda$ and $e\notin R(X)$ let
+$\delta_e(x)=\sum_\lambda x_\lambda\delta_e(\lambda)$, and let
+\[
+ \norm x_X=\min_{b\in\R^V}\sum_{e\notin R(X)}|\delta_e(x)-b_e|
+ +n^{-20}\max_\lambda|x_\lambda| .
+\]
+This is a norm on $\R^\Lambda$, and it can only decrease when $X$ grows.
+Choose $x^1,\dots,x^D$ in its unit ball with
+$\Delta_X:=|\det(x^1,\dots,x^D)|$ maximal. If $x=\sum_ic_ix^i$, then
+\begin{equation}\label{eq:auerbach}
+ |c_i|\le\norm x_X\qquad(1\le i\le D),
+\end{equation}
+since replacing $x^i$ by $x/\norm x_X$ multiplies the determinant by
+$c_i/\norm x_X$. Let $b^i\in\R^V$ attain the minimum for
+$x^i$. For a cell $f$ without letters in $X$ put
+\[
+ \Psi_f(x)=\sum_{e\notin R(X)}\Phi_f(e)\delta_e(x),\qquad
+ \load(f)=\sum_{e\notin R(X)}|\Phi_f(e)|\sum_{i=1}^D|\delta_e(x^i)-b^i_e| .
+\]
+If $f$ and $f'$ are two such cells, then $\Phi_f-\Phi_{f'}$ vanishes on $R(X)$ and its sums over
+all stars are $0$. So for $x=\sum_ic_ix^i$ we may subtract
+$\sum_ic_ib^i_e$ from $\delta_e(x)$, and \eqref{eq:auerbach} gives
+\begin{equation}\label{eq:loadbound}
+ |\Psi_f(x)-\Psi_{f'}(x)|\le\norm x_X\,(\load(f)+\load(f')).
+\end{equation}
+By \cref{lem:weight}, $\sum_f\load(f)\le4nD$. Let $B$ be the set of
+cells $f$ without letters in $X$ and with $\load(f)>\ell^{-20}$. Then
+$|B|\le8n\ell^{21}$. Let $X'$ consist of $X$ and of all letters outside $X$ that
+lie in more than $\zeta n$ cells of $B$. Then
+\begin{equation}\label{eq:added}
+ |X'\setminus X|\le\frac{3|B|}{\zeta n}\le24\,\ell^{24}.
+\end{equation}
+We call the step \emph{stable} if $\norm x_{X'}\ge\frac1{2D}\norm x_X$ for
+all $x\in\R^\Lambda$. Replace $X$ by $X'$ in all cases. If the step was
+stable and step (A) is impossible for this new set, stop. Otherwise continue.
+
+\emph{Termination.} There are at most $2\ell$ steps (A). Consider the steps (B) between two of
+them, so that $\Lambda$ is fixed. A stable step is followed
+by a step (A), or is the last one. Suppose a step is not stable. Then there is $y$ with
+$\norm y_{X'}\le1$ and $\norm y_X>2D$. Writing $y=\sum c_ix^i$ we have
+$\norm y_X\le\sum|c_i|$, so $|c_i|>2$ for some $i$. Replacing $x^i$ by $y$
+shows that $\Delta_{X'}\ge2\Delta_X$. On the other hand
+\[
+ n^{-20}\max|x_\lambda|\le\norm x_X\le n^3\max|x_\lambda|
+\]
+implies $n^{-3D}\le\Delta_X\le D^Dn^{20D}$, and $\Delta_X$ does not
+decrease when $X$ grows. So there are at most $C\ell^2$ unstable steps
+for each $\Lambda$, and at most $C\ell^3$ steps (B) in total. Hence we always
+have $|X|\le2\ell\cdot3\ell^{20}+C\ell^3\cdot24\ell^{24}\le\ell^{30}$. This
+confirms (I3), and the procedure stops.
+
+\emph{Result.} If $\Lambda=\varnothing$ at the end, then
+$X=\varnothing$, and we put $G=\cS$. Otherwise we rename the sets of the last step
+(B). Let $X^-$ be the set $X$ before this step and $B^-$ the set $B$
+used in it. From now on $X$ is the final set, called $X'$ above. Let $G$ be the
+set of cells without letters in $X$ that are not in $B^-$. Then (a) holds,
+since $|\cS\setminus G|\le|X|\rho+8n\ell^{21}\le n\ell^{31}$, and a letter outside $X$
+lies in at most $\zeta n$ cells of $B^-$. For $f,f'\in G$, \eqref{eq:loadbound} for
+$X^-$ and stability give
+\begin{equation}\label{eq:G}
+ |\Psi_f(x)-\Psi_{f'}(x)|\le2\ell^{-20}\norm x_{X^-}
+ \le4D\ell^{-20}\norm x_X\qquad(x\in\R^\Lambda).
+\end{equation}
+Here it does not matter whether $\Psi_f$ is defined with $X^-$ or with $X$, because
+$\Phi_f$ vanishes on $R(X)$.
+
+\emph{Proof of (b).} Let $E_X(\theta)\le T$. Step (A) is not
+possible with the final set $X$. So there are $c\in\{-1,0,1\}^\Lambda$,
+a gauge $\gamma$ and real numbers $\xi_v\in(-\pi,\pi]$ such that
+\begin{equation}\label{eq:decomposition}
+ \theta=\gamma+\sum_\lambda c_\lambda\lambda+\xi\ \text{ in }\T^V,
+ \qquad \sum_v\xi_v^2\le\frac{C_1}nE\Big(\theta-\sum_\lambda c_\lambda\lambda\Big)
+ \le\frac{\ell^{64}}n .
+\end{equation}
+For $e\notin R(X)$ the real number $\delta_e(c)+\xi_e$ is congruent to
+$\theta_e$, and its absolute value is at most
+$D\ell^{-8}+3\ell^{32}n^{-1/2}\le\ell^{-6}$. This proves (b), and we also see that
+$\delta_e=\delta_e(c)+\xi_e$ in (e).
+
+\subsection{The case \texorpdfstring{$\Lambda=\varnothing$}{of an empty family}}
+In this case $X=\varnothing$ and $G=\cS$. We take $p_e=\kappa$ for all $e$. Properties (c) and (d)
+are clear. In (e) we have $\delta_e=\xi_e$, and
+$\sum_ep_e\xi_e=\kappa\rho\sum_v\xi_v=k\sum_v(\theta_v-\gamma_v)$ in
+$\T$. By \eqref{eq:gaugesum} this is $k\sum_v\theta_v$.
+
+From now on $\Lambda\ne\varnothing$.
+
+\subsection{Divisibility}
+For each $\lambda\in\Lambda$ choose a real number
+$\sigma(\lambda)\equiv\sum_v\lambda_v\pmod{2\pi}$, and extend $\sigma$
+to a linear form on $\R^\Lambda$. Fix a cell $f_*\in G$. Let
+$x\in\Z^\Lambda$. The numbers $\delta_e(x)$ represent the phase
+$\sum x_\lambda\lambda$ on the cells $e\notin R(X)$, and $\Phi_{f_*}$
+vanishes on $R(X)$. So \eqref{eq:wsum} gives
+$\Psi_{f_*}(x)\equiv w\sigma(x)\pmod{2\pi}$. Hence the linear form
+\[
+ u(x)=\frac{\Psi_{f_*}(x)-w\sigma(x)}{2\pi}
+\]
+takes integer values on $\Z^\Lambda$.
+
+\begin{lemma}\label[lemma]{lem:divisible}
+Suppose that $w\nmid k$ for some admissible $k$. If $x\in\Z^\Lambda$ and
+$\norm x_X<K_*$, then $u(x)\in w\Z$.
+\end{lemma}
+\begin{proof}
+The hypothesis means that $\cS$ is a Latin square of odd order, or a
+Steiner triple system with $3\mid n$, that is, $n\equiv3\pmod6$. Let
+$\theta=\sum x_\lambda\lambda$. There is $b\in\R^V$ with
+$\sum_{e\notin R(X)}|\delta_e(x)-b_e|<K_*$. For $e\in R(X)$
+choose $\delta_e\equiv\theta_e$ with $|\delta_e-b_e|\le\pi$, and for
+the other cells let $\delta_e=\delta_e(x)$. Then
+$\sum_e|\delta_e-b_e|\le K_*+\pi|X|^2\le K$ for some integer
+$K\le\ell^{61}$, and \cref{lem:arith} applies. By \eqref{eq:G}, the
+values $\Psi_f(x)$, $f\in G$, differ by at most
+$4D\ell^{-20}K_*<1$. They are congruent modulo $2\pi$ by \eqref{eq:wsum}, so they
+are equal. By (a), $G$ contains more than $8nK$ cells, so the common value is
+the number $\Psi^*$ of \cref{lem:arith}. We obtain
+$\sigma(x)\equiv\Psi_{f_*}(x)/w\pmod{2\pi}$, which means that
+$u(x)\in w\Z$.
+\end{proof}
+
+We now use a theorem of H{\aa}stad~\cite[Section~3, main theorem]{Hastad}. Let
+$L$ be a lattice in a Euclidean space of dimension $D$ and $L^*$
+its dual lattice. For every point $z$ there is a nonzero $y\in L^*$ such
+that
+\begin{equation}\label{eq:hastad}
+ \frac{\operatorname{dist}(\ip yz,\Z)}{|y|}\ge\frac1{6D^2+1}
+ \operatorname{dist}(z,L).
+\end{equation}
+
+\newpage
+\begin{lemma}\label[lemma]{lem:transfer}
+Let $u_0$ be a linear form on $\R^\Lambda$ such that
+$\norm x_X\ge K_*$ whenever $x\in\Z^\Lambda$ and $u_0(x)\notin\Z$. Then
+there is a linear form $u_1$ on $\R^\Lambda$ such that $u_1-u_0$ is integer-valued on
+$\Z^\Lambda$ and
+\[
+ |u_1(x)|\le\frac{D(6D^2+1)}{2K_*}\norm x_X\qquad(x\in\R^\Lambda).
+\]
+\end{lemma}
+\begin{proof}
+Let $x^1,\dots,x^D$ be a basis satisfying \eqref{eq:auerbach} for the final set $X$. For
+$x=\sum c_ix^i$ put $|x|=(D^{-1}\sum c_i^2)^{1/2}$. This is a
+Euclidean norm. By \eqref{eq:auerbach}, $|x|\le\norm x_X$. Also
+$\norm x_X\le\sum|c_i|\le D|x|$. Let $L$ be the lattice of linear forms that
+are integer-valued on $\Z^\Lambda$, in the dual Euclidean space. Its dual lattice is
+$\Z^\Lambda$ with the norm $|\cdot|$. If $u_0\in L$, take $u_1=0$. Otherwise
+\eqref{eq:hastad} with $z=u_0$ gives a nonzero $y\in\Z^\Lambda$ with $u_0(y)\notin\Z$ and
+\[
+ \operatorname{dist}(u_0,L)\le\frac{6D^2+1}{2|y|}
+ \le\frac{D(6D^2+1)}{2\norm y_X}\le\frac{D(6D^2+1)}{2K_*} .
+\]
+Let $u_1$ be the difference of $u_0$ and a nearest point of $L$. Then
+$|u_1(x)|\le\operatorname{dist}(u_0,L)\,|x|$, and $|x|\le\norm x_X$.
+\end{proof}
+
+Let now $k$ be admissible with $\alpha\le\kappa\le\frac23-\alpha$. Write $k=wk_0+k'$ with
+integers $k_0$ and $0\le k'<w$. If $k'\ne0$, then \cref{lem:divisible} shows that
+the form $u_0=-\frac{k'}wu$ satisfies the hypothesis of
+\cref{lem:transfer}. If $k'=0$ then $u_0=0$ and we take $u_1=0$. In both cases the linear form
+$U=2\pi u_1$ satisfies
+\begin{equation}\label{eq:U}
+ U(x)\equiv-2\pi\frac{k'}wu(x)\pmod{2\pi}\quad(x\in\Z^\Lambda),\qquad
+ |U(x)|\le\frac\zeta2\norm x_X\quad(x\in\R^\Lambda),
+\end{equation}
+because $D\le2\ell$ and $K_*=\ell^{10}$.
+
+\subsection{Rounding}\label{sec:rounding}
+Let $\nu$ be the uniform probability measure on $G$ and
+\[
+ p^\nu_e=\frac kw\sum_{f\in G}\nu(f)\Phi_f(e)
+ =\frac kw\Big(\sum_{v\in e}\nu(v)-q\,\nu(e)\Big),\qquad
+ \nu(v)=\sum_{f\ni v}\nu(f).
+\]
+By \eqref{eq:weight}, $\sum_{e\ni v}p^\nu_e=k$ for every $v$. If
+$v\in X$ then $\nu(v)=0$. If $v\notin X$, then $v$ lies in at most $|X|$
+cells with a letter in $X$ and, by (a), at most $\zeta n$ other cells outside $G$. So
+\[
+ \nu(v)=\frac{\rho+O(\zeta n)}{|G|}=\frac3{|V|}(1+O(\zeta)),\qquad
+ \nu(e)=\frac3{\rho|V|}(1+O(\zeta))\quad(e\in G).
+\]
+Note that $\frac kw\cdot\frac3{|V|}=\frac\kappa2+O(\frac1n)$ and
+$\frac kw\cdot\frac{3q}{\rho|V|}=\frac\kappa2+O(\frac1n)$ in both
+structures. Hence, if $e$ has exactly $j$ letters outside $X$,
+\begin{equation}\label{eq:pnu}
+ p^\nu_e=\kappa+O(\zeta)\ \text{ if }e\in G,\qquad
+ p^\nu_e=\frac{j\kappa}2+O(\zeta)\ \text{ if }e\notin G,\qquad
+ p^\nu_e=0\ \text{ if }e\in R(X).
+\end{equation}
+
+Consider the set of $y=(y_f)_{f\in G}$ with $y_f\ge0$,
+$\sum_fy_f=\frac kw$ and
+$\sum_fy_f\Psi_f(\lambda)=\frac kw\sum_f\nu(f)\Psi_f(\lambda)$ for all
+$\lambda\in\Lambda$. It is a compact polytope and contains $\frac kw\nu$. Let $y$ be one of
+its vertices. Then $y$ has at most $D+1$ nonzero coordinates. Let $\lfloor
+y_f\rfloor$ and $\{y_f\}$ be the integer and fractional parts. Since
+$\sum y_f=k_0+\frac{k'}w$, we have $\sum_f\{y_f\}=h+\frac{k'}w$ for some
+integer $h\ge0$. The integral weight
+\[
+ g=\sum_{f\in G}\lfloor y_f\rfloor\Phi_f+h\,\Phi_{f_*}
+\]
+vanishes on $R(X)$, and all its star sums are $wk_0=k-k'$. For
+$x\in\R^\Lambda$ define
+\[
+ F(x)=\sum_{e\notin R(X)}\Big(g_e+\frac{k'}w\Phi_{f_*}(e)-p^\nu_e\Big)
+ \delta_e(x)
+ =\sum_{f\in G}\{y_f\}\big(\Psi_{f_*}(x)-\Psi_f(x)\big).
+\]
+By \eqref{eq:G},
+$|F(x)|\le(D+1)4D\ell^{-20}\norm x_X\le\frac\zeta2\norm x_X$.
+
+\subsection{Smoothing}
+Let $\cW$ be the set of $W:\cS\to[-1,1]$ that vanish on $R(X)$ and
+whose sums over all stars are $0$. In this subsection sums containing
+$\delta_e(x)$ run only over $e\notin R(X)$. By duality between the $\ell^1$ and
+$\ell^\infty$ norms,
+\[
+ \min_{b\in\R^V}\sum_{e\notin R(X)}|\delta_e(x)-b_e|
+ =\max_{W\in\cW}\sum_eW_e\delta_e(x).
+\]
+Hence $\zeta\norm\cdot_X$ is the support function of the compact convex
+set of linear forms
+\[
+ x\mapsto\zeta\sum_eW_e\delta_e(x)+\zeta n^{-20}\sum_\lambda
+ y_\lambda x_\lambda,\qquad W\in\cW,\ \sum_\lambda|y_\lambda|\le1 .
+\]
+A linear form that is bounded by a support function belongs to the convex set. We apply this
+to $F+U$, which is at most $\zeta\norm\cdot_X$. So there is $W\in\cW$ with
+\[
+ \zeta\sum_eW_e\delta_e(x)=F(x)+U(x)+O(n^{-20}\max|x_\lambda|)
+ \qquad(x\in\R^\Lambda).
+\]
+We define $p=p^\nu+\zeta W$. Then (c) is clear, and (d) follows from
+\eqref{eq:pnu}, because a cell outside $R(X)$ has $j\ge1$. In particular $0\le
+p_e\le1$, as $\alpha\le\kappa\le\frac23-\alpha$.
+
+\emph{Proof of (e).} Let $x\in\{-1,0,1\}^\Lambda$. All sums are over
+$e\notin R(X)$, and congruences are modulo $2\pi$. By the
+definitions of $W$ and $F$,
+\[
+ \sum p_e\delta_e(x)=\sum g_e\delta_e(x)+\frac{k'}w\Psi_{f_*}(x)+U(x)
+ +O(n^{-20}).
+\]
+Since $g$ is integral, vanishes on $R(X)$ and has star sums $k-k'$, the first
+sum is congruent to $(k-k')\sigma(x)$. By the definition of $u$, the second term equals
+$k'\sigma(x)+2\pi\frac{k'}wu(x)$. By \eqref{eq:U} the last part is
+cancelled by $U(x)$. So
+\begin{equation}\label{eq:phase}
+ \sum_{e\notin R(X)}p_e\delta_e(x)\equiv k\sigma(x)+O(n^{-20}).
+\end{equation}
+Let $E_X(\theta)\le T$ and use \eqref{eq:decomposition}. We have seen that
+$\delta_e=\delta_e(c)+\xi_e$. By (c) and (d),
+$\sum_{e\notin R(X)}p_e\xi_e=k\sum_v\xi_v$. With \eqref{eq:phase} for $x=c$ and
+\eqref{eq:gaugesum},
+\[
+ \sum_{e\notin R(X)}p_e\delta_e\equiv
+ k\sum_v\Big(\sum_\lambda c_\lambda\lambda_v+\xi_v\Big)+O(n^{-20})
+ \equiv k\sum_v\theta_v+O(n^{-20}).
+\]
+This completes the proof of \cref{prop:prob}.\qed

@@ -1,0 +1,168 @@
+\section{Counting partial colourings}\label{sec:partial}
+
+The following estimate is independent of expansion. Its two local
+bounds serve different purposes. Each vertex needs few new colours,
+and even for a fixed colour each neighbourhood must meet few vertices
+missing that colour.
+
+\begin{lemma}\label[lemma]{lem:partial}
+Let $G$ be $d$-regular and $H\subseteq G$ spanning and $D$-regular
+with $d/2\le D\le d$. Set $c_0=1/400$ and $v=d^{-c_0}$.
+For large $d$ there are at least
+\[
+  \exp\{(nD/2)(\log D-2-v)\}
+\]
+ordered families $(M_i)_{i=1}^D$ of pairwise edge-disjoint matchings
+in $H$ such that
+\begin{enumerate}
+\item each vertex is missed by at most $vd$ matchings,
+\item for every vertex $y$ and every $i$, at most $vd$ vertices of
+$N_G(y)$ are missed by $M_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $m=nD/2$. There are $3m$ cells, one for each edge of $H$
+and one for each vertex-colour pair. A block for an edge $xy$
+and colour $i$ consists of the edge cell, $(x,i)$ and $(y,i)$.
+Every cell is in $D$ blocks, and two distinct cells share at most
+one block. Disjoint blocks encode a partial colouring injectively.
+We choose them in small rounds, insisting on no collision within a
+round. We will count the outputs by a weighted recursion to account
+for different orders of selection.
+
+\smallgap\textit{Tests.}
+A singleton test is a list of cells, each viewed as a term of
+size one. Use the incident edges in $H$ at each vertex, the colours
+at each vertex, and the cells $(x,i)$ for $x\in N_G(y)$ at each
+fixed $y,i$. Repeat the first two kinds $d$ times apiece. Every
+cell now occurs in exactly $2d$ singleton tests. Add a pair test
+centred at each cell, whose terms are the blocks through that cell
+with the centre deleted. Each test has between $d/2$ and $d$
+terms of a common size $j\in\{1,2\}$, disjoint within the test.
+A cell occurs in at most $5d$ tests altogether, since its possible
+pair-test centres lie in blocks through it.
+
+\smallgap\textit{The maintained estimates.}
+Put $\alpha=d^{-1/200}\le10^{-4}$ and $h=\alpha^{60}$.
+Start at $z=1$ and replace $z$ by $z'=z e^{-h}$ in each round,
+stopping at the first $z\le2\alpha$. Thus $z\ge\alpha$ throughout.
+A state is a set $P$ of disjoint blocks. A cell is live if untouched
+by $P$, and a term or block is live when all its cells are live.
+With $\delta=\alpha^{16}/z^{12}\le\alpha^4$, require in each test
+of $s$ terms that the live count $F$ satisfy
+\begin{equation}\label{eq:inv}
+  |F-s z^j|\le\delta z^j d .
+\end{equation}
+This holds initially. The pair test at a live cell gives its live
+degree within $2\delta Dz^2$ of $Dz^2$. We maintain the test even
+for a dead centre. Write $U=m-|P|$ and let $N$ be the number of
+live blocks. Summing the singleton tests over the $3U$ live cells,
+then summing the live degrees, gives
+\begin{equation}\label{eq:live}
+ U\le (1+2\delta)zm,\qquad
+ N\ge (1-2\delta)Dz^2U .
+\end{equation}
+
+\smallgap\textit{One round.}
+Independently mark each live block with probability $1-e^{-r}$,
+where $r=h/(Dz^2)\le2\alpha^{258}$. All other marks are zero.
+For estimating probabilities kill every cell hit by a mark, even if
+two marks collide. For a live term of size $j$, the number $k$
+of live blocks meeting it differs from the sum of its live degrees
+by at most one. Hence $|rk-jh|\le4h\delta+r$. Its survival
+probability $e^{-rk}$ differs from $e^{-jh}$ by at most
+$4h\delta+r$. For each test require that the new live count be
+within $\alpha^{80}d$ of its mean. This gives \eqref{eq:inv}
+for $z'$, since the new error is bounded by
+\[
+ \delta z^j d+(4h\delta+r)(1+\delta)z^j d+\alpha^{80}d
+ \le (1+9h)\delta z^j d
+ \le \frac{\alpha^{16}}{(z')^{12}}(z')^j d .
+\]
+Here $r\le\alpha^{80}\le h\delta z^j$, and the ratio of successive
+error allowances is $e^{(12-j)h}$.
+
+\smallgap\textit{Concentration and collisions.}
+A count depends on at most $2d^2$ marks, with oscillation at most
+three per mark. We need to use the small marking probability.
+For a function $f$ of one Bernoulli variable of mean $p$, let
+$u=t(f(1)-f(0))$. For $|u|\le1$,
+\[
+ \E e^{t(f-\E f)}=e^{-pu}(1+p(e^u-1))\le e^{p u^2}.
+\]
+Averaging in that variable preserves the oscillation bounds in
+other variables. Conditioning one variable at a time therefore
+bounds the centred exponential moment of the new count by
+$\exp(36\alpha^{258}d^2t^2)$ for $|t|\le1/3$. Taking
+$t=\pm\alpha^{24}$ gives failure probability at most
+$2\exp(-3\alpha^{104}d/4)$, since $d=\alpha^{-200}$.
+
+Also forbid each ordered pair of intersecting distinct blocks to
+be marked together, of probability at most $4\alpha^{516}$.
+A mark occurs in at most $6d$ such pairs and at most $15d$ tests.
+Use the asymmetric local lemma directly with common weight
+$y=8\alpha^{516}$. The charge per coordinate is at most
+$w=200\alpha^{316}$. As in \cref{lem:lll}, the product over
+neighbours of a failure on $b$ marks is at least $e^{-2wb}$.
+For collisions this exceeds $1/2$. For the other failures
+\[
+  2wb\le800\alpha^{116}d\le\alpha^{104}d/4,\qquad
+  2\exp(-\alpha^{104}d/2)\le y
+\]
+for large $d$. Thus a successful round has probability at least
+$\exp(-2wmD)\ge\exp(-400\alpha^{116}m)$.
+
+Write $\mathcal S$ for the sets of marked live blocks in successful
+outcomes of positive probability. Each $S\in\mathcal S$ has
+probability $e^{-rN}(e^r-1)^{|S|}$. In particular, by \eqref{eq:live},
+\begin{equation}\label{eq:round}
+ \sum_{S\in\mathcal S}(r e^r)^{|S|}
+ \ge\exp\{(1-2\delta)h U-400\alpha^{116}m\}.
+\end{equation}
+
+\smallgap\textit{Counting the outputs.}
+Let $\mathcal Q$ consist of disjoint block families $Q$ leaving
+at most $3\alpha d$ cells live in each singleton test, with
+$m-|Q|\le3\alpha m$. Put
+\[
+ Z(P,z)=\sum_{\substack{Q\in\mathcal Q\\P\subseteq Q}}
+              (Dz^2)^{-|Q\setminus P|}.
+\]
+We prove backwards through the rounds that
+\begin{equation}\label{eq:back}
+ Z(P,z)\ge\exp(-(2+20\alpha)mz)
+\end{equation}
+for every state satisfying \eqref{eq:inv}. At the stopping value,
+$P\in\mathcal Q$ by \eqref{eq:inv} and \eqref{eq:live}, giving a term of one.
+For the step, sum $(re^r)^{|S|}Z(P\cup S,z')$ over $S\in\mathcal S$.
+Fix $Q\supseteq P$ in $\mathcal Q$ and put $q=|Q\setminus P|$.
+A contribution requires $S\subseteq Q\setminus P$. For $s=|S|$,
+divide this contribution by the weight of $Q$ in $Z(P,z)$. The ratio is
+\[
+ (re^r)^s(Dz^2)^q(D(z')^2)^{-(q-s)}
+       =(he^r)^s e^{2h(q-s)} .
+\]
+Summing even over all subsets of $Q\setminus P$ gives a factor
+\[
+  \sum_{s=0}^q \binom qs(he^r)^s e^{2h(q-s)}
+   =(he^r+e^{2h})^q \le e^{3hU},
+\]
+since $r\le2h$, $1+h\le e^h$ and $q\le U$. The induction hypothesis and
+\eqref{eq:round} lower bound the same sum. The cost in the exponent
+is at most
+\[
+ (2+2\delta)h U+400\alpha^{116}m
+ \le (2+20\alpha)m(z-z'),
+\]
+by \eqref{eq:live}, $2\delta\le\alpha$,
+$400\alpha^{116}\le\alpha h z$ and $1-e^{-h}\ge h(1-h)$.
+This proves \eqref{eq:back} without counting different selection
+orders as different colourings.
+
+Finally $Z(\varnothing,1)\le|\mathcal Q|D^{-(1-3\alpha)m}$.
+Thus $\log|\mathcal Q|\ge m(\log D-2-20\alpha-3\alpha\log D)$.
+For large $d$, both $20\alpha+3\alpha\log D$ and $3\alpha$ are
+at most $v$. The singleton tests on the vertex-colour cells give
+the two required bounds.
+\end{proof}

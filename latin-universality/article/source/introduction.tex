@@ -1,0 +1,131 @@
+\section{Introduction}
+
+How much can one learn about a Latin square from a table of block
+counts? For instance, split the rows in half, do the same for the
+columns and the symbols, and count the cells in each of the eight
+blocks. The count in any one block determines the other seven.
+When $4\mid n$ we will show that every Latin square of order $n$
+has
+\[
+  (1+o(1))\,\frac{8}{n\sqrt{2\pi}}\binom{n}{n/2}^{\!3}
+\]
+choices of three halves that give exactly $n^2/8$ cells in every
+block. We give a formula for a growing number of classes, and
+an absolute bound on how much the probability of any event defined
+by the table can vary with the square.
+
+Let $L$ be a Latin square of order $n$, so that each row and each
+column is a permutation of the symbols. Choose independently three
+uniform partitions into labelled classes of prescribed sizes, one
+each on the rows, columns and symbols. For classes $A,B,C$ in that
+order, record
+\[
+  T_L(A,B,C)=\#\{(x,y)\in A\times B:L(x,y)\in C\}.
+\]
+The observation is the table of counts with its class labels.
+The partitions themselves are forgotten. We write
+$\TV(P,Q)=\sup_E\abs{P(E)-Q(E)}$.
+
+\begin{theorem}\label[theorem]{thm:latin}
+Suppose every class on each of the three axes has size at least
+$n^{39/40}$. For any two Latin squares $L,L'$ of order $n$, using
+the same lists of class sizes,
+\[
+  \TV(\law(T_L),\law(T_{L'}))=O(n^{-21/160}).
+\]
+The constant is absolute. The numbers and sizes of the classes
+may differ between axes.
+\end{theorem}
+
+\begin{theorem}\label[theorem]{thm:equal}
+Take $2\le q\le n^{1/40}$ with $q\mid n$ and $q^3\mid n^2$.
+Use $q$ classes of equal size on each axis. Uniformly in $L$ and $q$,
+\begin{equation}\label{eq:equal}
+ \Prob\bigl(T_L\equiv n^2/q^3\bigr)
+ =
+ \bigl(1+O(n^{-21/160})\bigr)
+ q^{3q(q-1)^2/2}
+ \left(\frac{n-1}{n^2\sqrt{2\pi}}\right)^{\!(q-1)^3}.
+\end{equation}
+The number of triples of partitions giving this table is the
+probability times $\bigl(n!/((n/q)!)^q\bigr)^3$.
+\end{theorem}
+
+Here $\equiv$ with no modulus means equality in every entry.
+Thus even for a prescribed square every sufficiently large admissible
+order allows perfect balance in this range. We do not know whether
+\cref{thm:latin} holds for equal classes throughout $q^3=o(n)$.
+
+\subsection{Which object is fixed?}
+The counts form an amalgamated Latin square. Their two-dimensional
+margins are prescribed. For example, summing over $C$ gives
+$\abs A\abs B$. Hilton's reconstruction theorem says that every
+nonnegative integer table with these margins can be realized by
+\emph{some} Latin square. We use the formulation in Courtiel and
+Vaughan~\cite[Theorem~4]{CV}, see also Hilton~\cite{Hilton}.
+For the original attribution to Hilton's 1980 paper~\cite{Hilton80}
+we follow Hilton and Wojciechowski~\cite{HW}.
+In the central region specified below we prove realizability for
+\emph{every} square, with a relative estimate for the number of choices.
+
+A different enumeration fixes the partitions and counts the Latin
+squares having a prescribed table. Traverso Gianini~\cite{TG}
+announces a logarithmic asymptotic for this problem for bounded
+numbers of classes and entries of order $n^2$. We have seen only an
+indexed abstract of that work. Dividing such a count by the total
+number of squares gives the average of our probability over all
+squares, by independent relabelling of the three axes.
+
+\subsection{Earlier limit theorems}
+The $n^2$ triples $(x,y,L(x,y))$ form an orthogonal array with
+three columns and strength two. The randomization by independent
+permutations of levels is classical in sampling
+theory~\cite{Owen}. Loh~\cite{Loh96} proved a central limit theorem
+in this setting under moment conditions, as described in his later
+paper~\cite{Loh08}. He and Qian~\cite[Corollary~3.6]{HQ} give a
+multivariate theorem for continuous functions of randomized
+orthogonal arrays without coincidence defect, with index fixed or
+$o(n)$. Here the index is one.
+
+In particular, at fixed dimension the weak Gaussian limit of the
+block counts for convergent proportions follows by approximation.
+Here are details for a Latin square. Use intervals for the classes
+and add independent uniform jitter within each occupied mesh cube
+of side $1/n$ after permuting the levels. Aligned block indicators
+are unchanged. For $g\in L^2([0,1]^3)$ let $g_n$ be its cube averages
+and $P$ the projection obtained by centring in each variable.
+For $n\ge2$ the variance of $n^{-1}$ times the sum of $g$ on the
+$n^2$ points is
+\begin{equation}\label{eq:prior}
+ \norm{g-g_n}_2^2+\left(\frac n{n-1}\right)^2\norm{P g_n}_2^2
+ \le 4\norm g_2^2 .
+\end{equation}
+The first term is conditional variance from the jitter. For the
+second, expand the mesh function in products of coordinate indicators
+and use the covariance calculation in \cref{prop:moments} with
+singleton classes and an empty reference class. Density of continuous
+functions and convergence
+in $L^2$ of the moving boxes give the assertion for centred sums.
+Weak convergence alone leaves open both the probability of a single
+table and the distance in \cref{thm:latin}.
+
+\subsection{Method}
+Kuperberg, Lovett and Peled~\cite[Theorem~4.1]{KLP} prove a
+high-dimensional lattice local limit theorem for sums of independent
+Bernoulli variables with prescribed vector coefficients, under
+transitivity and bounded integral basis hypotheses. Our coefficients
+are themselves random. We first expose the row and column classes.
+Given these, we can sample the symbols independently if we impose
+their final class sizes by Fourier inversion. A real tilt gives
+relative accuracy at each central table. The main difficulty is to
+control the remaining frequencies. We resample a small set of rows
+so that many column--symbol pairs see a single changed row. The
+column colours then force cancellation on average.
+
+\Cref{sec:arrays} states the general result for integer vectors.
+We give its consequences for balance, several squares and arithmetic
+obstructions in \cref{sec:applications}. The proof of the local
+estimate occupies \cref{sec:conditioning,sec:gram,sec:central,sec:outside,sec:inversion}.
+We compare the laws on two lattices in \cref{sec:overlap} and
+determine the scale for joint uniformity of residues in
+\cref{sec:congruences}.

@@ -1,0 +1,49 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Proper plexes in Latin squares and Steiner triple systems},pdfauthor={Emma Vine},
+  pdfsubject={Latin squares and combinatorial designs},
+  pdfkeywords={Latin square, plex, Steiner triple system, zero-sum flow, local limit theorem}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title[Proper plexes in Latin squares and Steiner triple systems]%
+{Proper plexes in Latin squares\\and Steiner triple systems}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 05B15, 05B07. Secondary 05A16, 05C65, 60F05}
+\keywords{Latin square, plex, Steiner triple system, zero-sum flow, local limit theorem}
+\begin{abstract}
+A $k$-plex meets each row, column and symbol of a Latin square
+exactly $k$ times. Egan and Wanless asked whether every Latin square of order $n>2$ has one for some $0<k<n$.
+Pula asked an equivalent question about partitions. We answer both
+for all large $n$. Fix $0<\alpha<1/2$. Every sufficiently
+large Latin square has a $k$-plex for every $k\in[\alpha n,(1-\alpha)n]$
+if $n$ is odd and for every even $k$ in this interval if $n$ is even.
+In every sufficiently large Steiner triple system, with $r=(n-1)/2$,
+a set of blocks covering each point $k$ times exists for
+$k\in[\alpha r,(1-\alpha)r]$ precisely when $3\mid kn$. We count
+these sets up to a factor $e^{o(n^2)}$ and prove a partition theorem
+for prescribed degrees. We also obtain a zero-sum $3$-flow in every
+sufficiently large Steiner triple system. \leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{setup}
+\input{arithmetic}
+\input{probabilities}
+\input{gaussian}
+\input{classes}
+\input{conclusion}
+\input{questions}
+\leansection
+\input{disclosure}
+\newpage
+\input{references}
+\end{document}

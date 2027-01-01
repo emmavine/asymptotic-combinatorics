@@ -1,0 +1,119 @@
+\section{Biases and weights}\label{sec:weights}
+
+We next choose all $L$ ordinary rows. They serve two purposes.
+Each row must accommodate degree $r$ at every vertex after we
+move some of $J$ to part zero. We also want most edges of $H$
+to have many nearly equally likely labels when $|F^*|$ is small.
+
+Mark the heavy vertices anew in each of $X,Y$ that is large,
+using its own size as in \cref{sec:rowtests}. Write $U$ for their
+union, of size at most $4R^{900}$. Put $s=1-u$ and
+\[
+ t_{xy}=s(\ind_U(x)-\ind_U(y))\quad (xy\in F),
+ \qquad T_x=\sum_{y\sim_F x} t_{xy}.
+\]
+Define the sign probabilities by
+\begin{equation}\label{eq:bias}
+ d(2p_x-1)=s h_x+T_x/(1-c).
+\end{equation}
+Antisymmetry gives $\sum_{x\in C}T_x=0$ on each of $C=A,B$.
+The two side sums of $h_x$ are equal, proving \eqref{eq:mean}.
+By \eqref{eq:zeroZ}, writing $g_x=d_F(x)$, we have
+\[
+ |g_x-(1-c)f_x|\le2R^{-102}d,\qquad
+ |T_x|\le s g_x .
+\]
+Thus $|T_x|/(1-c)\le s f_x+4R^{-102}d$. If $x\in U$ then
+$0\le s g_x-T_x\le |U|$ by simplicity. In particular
+\begin{align}
+ &u/4\le p_x\le1-u/4,\qquad 1-p_x\le u+2f_x/d,\label{eq:margin}\\
+ &|p_x-(1-u/2)|\le3R^{-102}\qquad (x\in U).\label{eq:heavybias}
+\end{align}
+
+Write $p_x(+)=p_x$, $p_x(-)=1-p_x$. Extend $t_{xy}$ to $H$
+by $t_{xy}=s$ in either order. For row $i$ and an eligible edge
+$xy\in F\cup H$ with signs $v=b_i(x)$, $w=b_i(y)$ put
+\begin{equation}\label{eq:weight}
+ W_i(xy)=\frac{1+v t_{xy}}{2p_x(v)p_y(w)} ,
+\end{equation}
+and give ineligible edges weight zero. This is symmetric since
+$v=w$ on eligible edges of $H$, while on eligible edges of $F$
+both $v$ and $t_{xy}$ change sign on reversal. Positive weights
+lie in $[u/2,16R^2]$. With ideal signs and $v$ fixed, the mean is
+$(1+v t_{xy})/(2p_x(v))$. Averaging also over $v$ gives one.
+For an edge of $H$ its weight restricted to two negative signs
+has ideal mean $u/2$. For an internal edge from a heavy vertex $x$
+to a light one, the fixed-sign mean is within $12R^{-101}$ of
+one by \eqref{eq:heavybias}. The term $T_x$ in \eqref{eq:bias}
+is what permits this last estimate.
+
+For a set of edges $C$ write $W_i(C)=\sum_{e\in C}W_i(e)$ and
+$W_i(C,x)$ for the sum on its edges through $x$. Put $z=1-2c$.
+We now list the conditions imposed on the rows.
+
+\begin{lemma}\label[lemma]{lem:matrix}
+There are bisections $b_1,\ldots,b_L$ such that the following hold.
+\begin{enumerate}
+\item For every $e\in F\cup H$, $S_e=\sum_i W_i(e)$ differs from
+$L$ by at most $\epsilon L$. For $e\in H$ the sum restricted to
+two negative signs differs from $uL/2$ by at most $\epsilon L$.
+\item For every $i,x$,
+\begin{equation}\label{eq:load}
+ \left| W_i(F,x)+W_i(D,x)+zW_i(J,x)-(1-c)d\right|\le R^{-100}d .
+\end{equation}
+\item In a large side $C\in\{X,Y\}$ of size $N$ we have
+$|W_i(C)-N|\le R^{-100}N$. For distinct $i,j$ at least
+$R^{-5}N$ edges are eligible in both. If both sides are small,
+every pair of edges, one in each side, has a common eligible row.
+\item For $i\ne j$ and $v,w\in\{\pm1\}$, at least $R^{-6}nd$
+edges of $E_*$ have sign $v$ at both ends in row $i$ and sign $w$
+at both ends in row $j$.
+\item On each cell
+\[
+ S_{i,\sigma,v}=\{x:b_0(x)=\sigma,\ b_i(x)=v\}
+\]
+the induced graph of $H$ has expansion at least $d/R^{10}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the experiments of \cref{sec:bisections}, with the targets in
+\eqref{eq:bias}. The first condition is the fixed-edge estimate of
+\cref{sec:rowtests}. For the second, put $j_x=d_J(x)$ and
+\[
+ e_x=h_x-j_x+zj_x-(1-c)h_x=-2c(j_x-h_x/2).
+\]
+We have $|e_x|\le\rho d$. Fix sign $v$ at $x$. The ideal mean of
+the weighted sum in \eqref{eq:load}, multiplied by $2p_x(v)$,
+is
+\[
+ g_x+vT_x+(1+vs)((1-c)h_x+e_x).
+\]
+Subtracting $2p_x(v)(1-c)d$ leaves
+$g_x-(1-c)f_x+(1+vs)e_x$ by \eqref{eq:bias}. Its absolute value
+is at most $4R^{-102}d$. Dividing by $2p_x(v)\ge u/2$ and adding
+three star errors of size $\epsilon d$ proves \eqref{eq:load}.
+
+The large-side weight bound follows from \eqref{eq:heavy} and
+the fixed-sign mean estimate after \eqref{eq:weight}. For double
+eligibility in rows $i,j$, each two-sign pattern at a vertex has
+ideal probability at least $u^2/16$. An internal edge needs opposite
+patterns. The ideal probability is at least $u^4/256$, also a
+lower bound with one pattern fixed. Apply \eqref{eq:heavy} again.
+For the fourth condition prescribe the same pattern at both ends
+of an edge of $E_*$. Its ideal probability is at least $u^4/256$.
+Use \eqref{eq:bridge} and the error $\epsilon nd$.
+
+When both sides are small there are at most $R^{8000}$ special
+pairs. In one row, for either edge, a specified ordering of
+opposite signs has true probability at least $u^2/16-6\eta\ge
+u^2/32$. The two edges use disjoint blocks. Thus a pair succeeds
+with probability at least $u^4/1024$ per row. By independence of
+rows and \eqref{eq:osc}, requiring at least one success has the
+rank-one bound. Here we group the responses by row for concentration,
+so $2\tau L\le (R^{-130}L)^2$. For \cref{lem:lll} we keep the
+original support of at most $4L$ coordinates.
+Finally apply the second vertex restriction described after
+\eqref{eq:bridge}. The incidence bounds of \cref{sec:rowtests}
+and \cref{lem:lll} allow us to fix the rows simultaneously.
+\end{proof}

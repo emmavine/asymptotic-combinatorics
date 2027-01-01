@@ -1,0 +1,16 @@
+Universality of block counts in Latin squares
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+BlockLaws contains 217 proof modules for this article. The parity
+example uses the same cyclic construction as other proofs in this
+library. The definitions and statements in Challenge.lean and
+Solution.lean are extracted from BlockLaws. Solution.lean also proves
+positive definiteness after a change of lattice basis and gives direct
+formulations of the four Latin encodings.
+
+The build configuration, declaration comparison, source scan, axiom
+inspection and optional kernel replay adapt tools from the author's
+projects on proper plexes and on maximizing the number of plexes.
+
+Mathlib is a dependency installed separately. Mathematical references
+are listed in the article.

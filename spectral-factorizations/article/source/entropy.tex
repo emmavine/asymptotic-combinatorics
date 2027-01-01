@@ -1,0 +1,41 @@
+\section{Counting near a bipartite graph}\label{sec:entropy}
+
+Suppose now that some cut misses at most $uM$ edges. Then
+$|F^*|\le uM$ by maximality. We show that the words in
+\cref{lem:words} give enough distinct partitions to compensate for
+the factor $(L+1)^{-M}$ in \cref{lem:count}.
+
+Write $\ell=\log(d+1)$. By \eqref{eq:margin},
+\[
+ \sum_x (1-p_x)\le un+4|F^*|/d\le3un,\qquad
+ -\log p_x\le 2(1-p_x)\ell .
+\]
+For the latter bound, use $\log(1/p_x)\le 1/p_x-1$ if $p_x\ge1/2$
+and $1/p_x\le4R\le d+1$ otherwise. On an edge $xy\in H$ assigned
+two positive signs, $\log W_i(xy)\le-\log p_x-\log p_y$ by
+\eqref{eq:weight}. The sum of these costs is at most
+$2d\ell\sum_x(1-p_x)\le12uM\ell$. For the at most $2uM$ edges
+with two negative signs we use $\log W_i(xy)\le\log(16R^2)\le\ell$.
+By \eqref{eq:law}, the logarithm of the probability of any
+successful word of positive probability is at most
+\[
+  -|H|\log L+u|H|+14uM\ell
+  \le -M\log L+16uM\ell .
+\]
+The total success probability is at least
+$\exp(-2\gamma|H|)\ge\exp(-2uM\ell)$. Hence the number of such
+words is at least $\exp(M\log L-18uM\ell)$.
+
+Read any resulting partition $(Q_i)_{i=0}^L$ as a word on $H$,
+using its part labels. By \eqref{eq:distance} all initial words
+giving this partition lie within distance $6uM$ of it.
+\Cref{lem:hamming} bounds their number by $\exp(13uM\ell)$.
+Thus there are at least $\exp(M\log L-31uM\ell)$ distinct
+partitions with the degrees in \eqref{eq:parts}. Applying
+\cref{lem:count} and using $\log(L+1)-\log L\le 1/L\le u$, we
+obtain
+\[
+ M^{-1}\log\Col(G)\ge\log d-2-32u\log(d+1).
+\]
+This completes the proof of \cref{prop:near}.
+

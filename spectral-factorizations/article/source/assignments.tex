@@ -1,0 +1,98 @@
+\section{Assigning edges to rows}\label{sec:assign}
+
+Fix the rows from \cref{lem:matrix}. For each edge $e$ under
+consideration, independently give it label
+$i$ with probability
+\[
+  \pi_i(e)=W_i(e)/S_e .
+\]
+This label is eligible with probability one.
+By \cref{lem:matrix} and the weight bounds, positive probabilities
+lie between $u/(4L)$ and $32R^2/L$, and
+\begin{equation}\label{eq:law}
+ \left|\pi_i(e)-W_i(e)/L\right|\le R^{-100}/L,\qquad
+ \pi_i(e)\le (1+u)W_i(e)/L .
+\end{equation}
+On a fixed subset of at most $N$ edges, $N\ge R^{4000}$, the number
+receiving label $i$ is within $2R^{-100}N/L$ of the total weight
+divided by $L$, by the independent tests after \eqref{eq:zeroZ}
+and $R^{-420}=R^{-100}/L$. On an eligible subset of size at least
+$R^{-6}N$ this guarantees at least $R^{-8}N/L$ edges with that
+label, using the lower bound on $\pi_i$ and the sampling error
+$R^{-100}N/L$. On a star use $N=d$, so the maximum degree in each
+label is at most $R^4P$. We use these tests on stars, entire sides
+and intersections of eligibility sets for two rows. For fixed
+rows a coordinate meets at most two stars and a bounded number
+of other tests, so all $O(L^2)$ choices fit \cref{lem:lll}.
+
+\begin{lemma}\label[lemma]{lem:assign}
+There is a partition of $F$ into eligible parts $U_i$ with
+\[
+ |X\cap U_i|-|Y\cap U_i|=\kappa r,\qquad
+ |d_{U_i}(x)-W_i(F,x)/L|\le 2R^{-60}P .
+\]
+\end{lemma}
+\begin{proof}
+On a large side of size $N$, we may prescribe any integer quotas
+of sum $N$ within $R^{-100}N/L$ of $N/L$. Indeed, take a successful
+assignment as above. Its sizes differ from the quotas by at most
+$4R^{-100}N/L$ by \cref{lem:matrix}. For every $i\ne j$ at least
+$R^{-8}N/L$ edges of label $i$ are eligible for $j$. Thus we have
+direct transfers in \cref{lem:transfer} with
+\[
+ m=R^{-82}N/L,\qquad K=R^{-60}P,\qquad D_{\max}=R^4P ,
+\]
+since $R^{-82}+8R^{-18}<R^{-8}$. This gives the stated degree
+accuracy. On a small side the degree bound is automatic for any
+eligible assignment, since its size is below $R^{4000}$ and
+$W_i(e)/L\le1$. A vertex meets edges from only one side.
+
+If $Y$ is large, distribute its quotas as evenly as possible, using
+the floor and ceiling of $|Y|/L$. Add $\kappa r$ to each to obtain the
+quotas on $X$. By \eqref{eq:resid} the errors are at most one on
+both sides. If only $X$ is large, put each edge of $Y$ in any
+eligible row, available since $S_e>0$. Again add $\kappa r$ to these
+sizes. Here $\kappa\ge1$ and $|X|\ge Lr\ge d/2$, so the error is at
+most $|Y|<R^{4000}\le R^{-100}|X|/L$. If both are small, $\kappa=0$
+and $|X|=|Y|$. Match the two edge sets by any bijection and use
+a common eligible row for each pair by \cref{lem:matrix}.
+\end{proof}
+
+Fix these $U_i$. Now sample labels only on $H$, keeping the full
+set of successful words for counting. Write $P_i$ for the edges of
+label $i$, $D_i=D\cap P_i$, $J_i=J\cap P_i$ and put
+\[
+ g_i(x)=r-d_{U_i}(x)-d_{D_i}(x) .
+\]
+Our aim is to realize these demands inside the cells of
+\cref{lem:matrix}, after adjusting the assignment on $E_*$.
+
+\begin{lemma}\label[lemma]{lem:words}
+With probability at least $\exp(-2\gamma|H|)$ the labels are eligible
+and the following conditions hold.
+\begin{enumerate}
+\item Each $P_i$ has maximum degree at most $R^4P$, and
+$|g_i(x)-z d_{J_i}(x)|\le4R^{-60}P$ for all $i,x$.
+\item On $S_{i,\sigma,v}$ the induced graph of $J_i$ has expansion
+at least $R^{-30}P$.
+\item For $i\ne j$ and signs $v,w$, at least $R^{-8}nP$ edges of
+$E_*\cap P_i$ have both ends of sign $v$ in row $i$ and of sign
+$w$ in row $j$.
+\item At most $2u|H|$ edges have two negative signs in their
+assigned row.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Test all stars of $H,D,J$. The first condition follows from
+\eqref{eq:load}, \cref{lem:assign} and the two degree errors for
+$D,J$, since $r=(1-c)P$. The third follows from the fourth part of
+\cref{lem:matrix}, with $N=nd$. For the second, on each cell all
+edges of $H$ belong to $J$ and are eligible for row $i$. Use
+\cref{lem:bonds} on its induced graph, with $p=u/(4L)$ and
+$a=d/R^{10}$. Then $pa\ge96\tau$ and $pa/2\ge R^{-30}P$.
+For the fourth condition the probability per edge is at most
+$(u/2+\epsilon)/(1-\epsilon)\le u$ by the first part of
+\cref{lem:matrix}. Use the size test with $N=|H|\ge nd/4$.
+There are $4L$ expansion families and the other tests satisfy the
+incidence bounds above. Apply \cref{lem:lll} to the $|H|$ coordinates.
+\end{proof}

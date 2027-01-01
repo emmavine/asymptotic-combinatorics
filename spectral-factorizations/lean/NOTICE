@@ -1,0 +1,53 @@
+One-factorizations under a one-sided spectral gap
+================================================
+
+Copyright 2027 Emma Vine
+
+The files under SpectralFactors/ and the two entry points were written for
+this work. The build files and verification scripts adapt those used in the
+author's exact-hamilton-decompositions project. The source scanner uses the
+same approach as the author's local Lean import-closure checker.
+
+Reused sources
+==============
+
+The following sources are copied without changes from
+exact-hamilton-decompositions/lean in the author's collection
+
+    https://github.com/emmavine/asymptotic-combinatorics
+
+under the Apache License, Version 2.0.
+
+* ArcMarginals/ contains the 28 required files from arc-marginals/lean.
+  This includes the 22 third-party files identified below.
+* Decomp/Count/Bregman.lean is the adaptation of
+  circular-schedules/lean/GrayCodes/Bregman.lean used in that project.
+* Decomp/Finish/Konig.lean is the proof for regular bipartite graphs
+  used in that project.
+
+Third-party code: ArcMarginals/VdW/ (22 Lean files)
+==================================================
+
+This folder is derived from
+
+    formalization-beyond-bethe
+    https://github.com/nimaanari/formalization-beyond-bethe
+    commit 325cda6
+    Copyright (c) 2026 Nima Anari
+    Licensed under the Apache License, Version 2.0
+    (copy in ArcMarginals/VdW/LICENSE-Apache-2.0.txt)
+
+The files have been MODIFIED. They were ported from Lean/Mathlib v4.30.0 to v4.36.0, and the module paths were
+renamed from BeyondBethe.* to ArcMarginals.VdW.*. They were then converted to the Lean module system (`module`,
+`public import`, `@[expose] public section`), with one added import in two files. Each file says so in its header, and
+changes to the code are marked with a comment "PORT:". One theorem of the original that is not needed was left out
+(see ArcMarginals/VdW/SourceBetheLower.lean). The namespace BeyondBethe of the original is kept.
+
+Only the files needed for Gurvits's Bethe lower bound on the permanent were taken.
+
+Mathlib (v4.36.0) is used as a dependency.
+
+Mathematical credits
+====================
+
+See README.md and the associated paper.

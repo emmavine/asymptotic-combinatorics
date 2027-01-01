@@ -1,0 +1,121 @@
+\section{A square with few duplexes}\label{sec:rare}
+
+Luria~\cite[Sections~2 and~3]{Luria} constructs Latin squares with few
+transversals. We use his square and his congruence on the shifted
+block. For a duplex the congruence allows an intermediate count in
+that block. We handle it by changing the weights of all three
+diagonal blocks together.
+
+\begin{theorem}\label[theorem]{thm:rare}
+Let $q\ge1$ be odd and $n=3q$. The Latin square $L$ on
+$\mathbb Z/q\mathbb Z\times\mathbb Z/3\mathbb Z$ defined by
+\[
+ L((a,x),(b,y))=(a+b+\ind_{\{x=y=0\}},x+y)
+\]
+satisfies
+\[
+ 0<K_2(L)\le A_2(n)\exp\left(-n\log(9/8)+41\sqrt n\log2\right).
+\]
+\end{theorem}
+
+For one input and the output, the other input is determined by
+solving for its second coordinate first. This proves the Latin
+property. For each of $c=1,2$ the cells $a=b$, $y=x+c$ form a
+transversal, since the symbols are $(2a,2x+c)$. Their union is a
+duplex.
+
+\subsection{The profile of a duplex}
+
+Let $T$ be a duplex and put $H=\#\{e\in T:x=y\}$ and
+$F=\#\{e\in T:x=y=0\}$. Summing first coordinates in the square
+gives $q\mid F$, since twice the sum of all first coordinates on
+any part is zero modulo $q$. The four lines through the origin in
+$(\mathbb Z/3\mathbb Z)^2$ give the identity
+\[
+ \ind_{\{x=y\}}+\ind_{\{x=0\}}+\ind_{\{y=0\}}+\ind_{\{x+y=0\}}
+           =1+3\ind_{\{x=y=0\}} .
+\]
+Each of the last three terms on the left sums to $2q$ over $T$.
+Thus $H=3F$. In particular $H=0$ or $H\ge n$.
+
+Give each cell weight $f=\alpha$ if $x=y$ and $\beta$ otherwise.
+We use two choices,
+\[
+ (\alpha,\beta)=(1/2,5/4)\quad\text{for }H=0,\qquad
+ (\alpha,\beta)=(3/2,3/4)\quad\text{for }H\ge n .
+\]
+For each choice the sum on a row is $n$. In the indicated case
+the product over the duplex is at least $(9/8)^n$, since
+$(5/4)^2>9/8$ and $(3/2)(3/4)=9/8$.
+
+\subsection{A weighted count}
+
+Put $m=2n$. Take two copies of each letter and write $b(i)$ for the
+letter underlying a copy. Define $w(i,j,k)$ to be $f(b(i),b(j))$
+when $L(b(i),b(j))=b(k)$, and zero otherwise. The simple lifts of
+duplexes correspond to a set $\mathcal P$ of pairs of permutations
+$p=(\sigma,\tau)$ on $m$ letters. At row $i$ the two values give
+the column and the symbol. By the multiplicity calculation in
+\cref{sec:formula}, $|\mathcal P|=2^{3n}K_2(L)$.
+For \emph{each} system of weights we claim
+\begin{equation}\label{eq:budget}
+ \sum_{p\in\mathcal P}\prod_{i=1}^m w(i,\sigma(i),\tau(i))
+        \le B,\qquad
+ B=\prod_{s=1}^m \left(2m(s/m)^2+12\right).
+\end{equation}
+
+Independently give the rows uniform priorities $s_i\in\{1,\ldots,m\}$.
+For fixed $p$ let
+\[
+ R_i=\sum_{j,k:\,s_j,s_k\le s_i} w(i,\sigma(j),\tau(k)).
+\]
+This is positive since it includes the choice made at $i$.
+For fixed priorities,
+\begin{equation}\label{eq:priority}
+ \sum_{p\in\mathcal P}\prod_i \frac{w(i,\sigma(i),\tau(i))}{R_i}
+       \le1 .
+\end{equation}
+Indeed process the rows in decreasing order of priority, breaking
+ties arbitrarily. After each prefix of choices, all choices for
+the next row $i$ admitting a completion use columns and symbols
+absent from the prefix. Their total weight is at most $R_i$ for
+every completion, since their owners have priorities at most $s_i$.
+Replacing $R_i$ by this smaller common total only increases the
+products. The resulting fractions at each step sum to one, proving
+the bound.
+
+For a fixed $p$, condition on $s_i=s$. For distinct $i,j,k$ the
+summand indexed by $j,k$ survives with probability $(s/m)^2$.
+The sum of all weights at $i$ is $4n=2m$. Terms with $j=i$ or
+$k=i$ have total weight at most four for each equality, since
+fixing a column or symbol leaves two possible copies of the other
+letter. Terms with $j=k$ also have total weight at most four.
+Indeed a positive term requires
+\[
+ L(b(i),b(\sigma(j)))=b(\tau(j))=L(b(j),b(\sigma(j))),
+\]
+so $b(i)=b(j)$. Thus $\E[R_i\mid s_i=s]\le2m(s/m)^2+12$.
+Concavity of the logarithm gives $\E\log\prod_i R_i\le\log B$.
+Convexity of the exponential then gives
+$\E[(\prod_i R_i)^{-1}]\ge1/B$. Averaging~\eqref{eq:priority}
+proves~\eqref{eq:budget}.
+
+\subsection{The error term}
+
+Summing the two bounds~\eqref{eq:budget} covers every lift with
+weight at least $(9/8)^n$. Hence
+\[
+ K_2(L)2^{3n}(9/8)^n\le2B,\qquad
+ B=(m!)^2(2/m)^m\prod_{i=1}^m(1+6m/i^2).
+\]
+Put $a=\lceil\sqrt{6m}\rceil$. For $u\ge0$,
+$1+u^2\le(1+u^2/(1+2u))^4$, by expanding through the quadratic
+term and using $4(1+2u)+6u^2\ge(1+2u)^2$. Apply this with $u=a/i$.
+The product of corrections is at most the fourth power of
+\[
+ \prod_{i=1}^m\frac{(i+a)^2}{i(i+2a)}
+       =\binom{2a}a\frac{\binom{m+a}a}{\binom{m+2a}a}
+       \le 4^a .
+\]
+Now $(m!)^2(2/m)^m/2^{3n}=A_2(n)$ and
+$1+8a\le41\sqrt n$. This proves \cref{thm:rare}.

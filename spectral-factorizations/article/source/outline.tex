@@ -1,0 +1,70 @@
+\section{How the two counting arguments fit together}\label{sec:plan}
+
+We first prove existence for every graph satisfying \eqref{eq:edge}.
+The construction partitions the graph into spanning regular bipartite
+subgraphs. When a cut contains almost all the edges, we can count
+enough such partitions by keeping track of the choices on that cut.
+For the remaining graphs a different count is more efficient. We
+construct many partial colourings, use a reserve to complete their
+colour classes and then apply the existence result to the leftover
+regular graph. The order of these arguments prevents a circular use of
+the counting estimate.
+
+Throughout, $G$ is $d$-regular of even order. For the first
+construction we use an integer $R$ and write $u=1/R$.
+We work in the range
+\begin{equation}\label{eq:scale}
+ R\ge 10^6,\qquad d\ge R^{40000},\qquad 100\log(d+1)\le R .
+\end{equation}
+The large exponents serve to separate the errors in three integer
+adjustments. No attempt is made to optimize them.
+
+\begin{proposition}\label[proposition]{prop:near}
+Let \eqref{eq:scale} hold and suppose $\bd(G)\ge ud/2$.
+Then $G$ has a one-factorization. If some cut leaves at most $uM$
+edges outside it, then also
+\[
+  M^{-1}\log\Col(G)\ge \log d-2-100u\log(d+1).
+\]
+\end{proposition}
+
+To see the difficulty
+in \cref{prop:near}, start with a maximum cut. Its two sides need
+not have equal sizes, and the degrees within a side can vary from zero
+to $d/2$. An ordinary random bisection can supply many bipartite
+pieces, but a fixed factor loss in the number of choices per edge
+would spoil the term $-2$. We bias the bisections at individual
+vertices, assigning most crossing edges a weight close to one in most
+admissible pieces. A second adjustment of the bias at high-degree
+vertices controls fluctuations even when the internal edges are
+concentrated in a few stars. Equalities of sizes and degrees are
+restored by moving edges between pieces and then taking subgraphs
+with prescribed degrees.
+
+Taking $R=\ceil{d^{1/100000}}$ proves the existence part of
+\cref{thm:edge} from \cref{prop:near}. The next proposition uses
+only that existence result.
+
+\begin{proposition}\label[proposition]{prop:far}
+There is an absolute $b>0$ such that for all large $d$, if
+$\bd(G)\ge d^{1-b}/2$ and every cut leaves more than $d^{-b}M$
+edges outside it, then
+\[
+  M^{-1}\log\Col(G)\ge\log d-2-5d^{-b}.
+\]
+\end{proposition}
+
+This time the bipartite double cover expands. It supplies a regular
+reserve that still expands after two kinds of sampling. Some edges of
+each partial matching are released so that the uncovered vertices
+admit many edges of the reserve. Each reserve edge receives at most
+one proposed colour. We can then find a perfect matching for each
+uncovered set separately.
+
+All degree thresholds in the proof are independent of $n$. In
+particular, we cannot pay a factor $n$ in a union bound for a local
+failure. \Cref{sec:sampling} gives a common way of certifying the
+simultaneous sampling conditions. \Cref{sec:bisections,sec:weights,sec:assign,sec:closing,sec:entropy}
+prove \cref{prop:near}, and
+\cref{sec:double,sec:partial,sec:reserve} prove \cref{prop:far}.
+We combine the estimates in \cref{sec:end}.

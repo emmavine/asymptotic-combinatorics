@@ -1,0 +1,54 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Universality of block counts in Latin squares},pdfauthor={Emma Vine},
+  pdfsubject={Local probabilities for block counts under independent random partitions},
+  pdfkeywords={Latin square, orthogonal array, local limit theorem, lattice, total variation}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title{Universality of block counts in Latin squares}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 05B15, 60F05. Secondary 05A16, 60C05, 62K15}
+\keywords{Latin square, block count, orthogonal array, local limit theorem, total variation, random partition}
+\begin{abstract}
+Partition the rows, columns and symbols of a fixed Latin square of
+order $n$ independently and uniformly into labelled classes of given
+sizes. Count the cells in each triple of classes.
+For any two Latin squares the laws of the entire table are within
+$O(n^{-21/160})$ in total variation if all class proportions are at
+least $n^{-1/40}$. We count triples of partitions giving equal counts
+in all blocks. The proof gives a relative local limit theorem in growing
+dimension for integer vector arrays with constant line sums and bounded
+absolute line sums, provided the frequent entries generate a full-rank
+lattice containing all entries. For equal line sums and Gram matrices,
+lattice indices determine the leading term of the overlap.
+Applications include mutually orthogonal Latin squares.
+For fixed numbers of classes with proportions bounded away from zero,
+the free counts are asymptotically uniform in joint relative error
+modulo prescribed integers exactly when the largest modulus is $o(n)$.
+\leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{arrays}
+\input{applications}
+\input{conditioning}
+\input{gram}
+\input{central}
+\input{outside}
+\input{inversion}
+\input{overlap}
+\input{congruences}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}

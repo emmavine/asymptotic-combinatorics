@@ -1,0 +1,160 @@
+\section{Frequencies outside the ellipsoid}\label{sec:outside}
+
+Let $t\in[-\pi,\pi]^b$, $y'\in[-\pi,\pi]^k$ and
+$s=(nt,\sqrt n\,y')$. We use $\E_{X,Y}$ for the average over the
+first two \emph{exact} partitions. The following estimate is pointwise
+in frequency. This is important because the rows used to obtain
+cancellation may depend on $t$.
+
+\begin{lemma}\label[lemma]{lem:outer}
+If $Q(s)>H^2$ and $Q(w)\le H^2$, then
+\begin{equation}\label{eq:outer}
+ \E_{X,Y}\bigl[\ind_{\cE}\abs{\Phi(w+\ii s)}\bigr]
+       \le C\exp(Q(w)/2-cH^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $\cE$ divide by $\Phi(w)$ to obtain a characteristic function
+under the tilted law. Relative to the reference colour, the phases
+at symbol $z$ are
+\[
+ \theta_{z\gamma}=y'_\gamma+
+   \sum_{d,\alpha,\beta}t_{d\alpha\beta\gamma}U_{z,d\alpha\beta},
+ \qquad \theta_{z0}=0
+\]
+where the displayed formula with $t$ is for $\gamma\ne0$.
+For any probability vector $\pi$,
+\begin{equation}\label{eq:circle}
+ \abs{\sum_\gamma\pi_\gamma e^{\ii\theta_\gamma}}^2
+ =1-\sum_{\gamma,\gamma'}\pi_\gamma\pi_{\gamma'}
+        (1-\cos(\theta_\gamma-\theta_{\gamma'})).
+\end{equation}
+Keeping the two ordered pairs between zero and one fixed
+$\gamma\ne0$ bounds the product of the moduli by
+\begin{equation}\label{eq:one-colour}
+ \exp\left(-\frac1{4h^2}\sum_z(1-\cos\theta_{z\gamma})\right).
+\end{equation}
+
+\emph{Small block frequencies.}
+Suppose $U=\norm t_\infty\le 1/(4C_0\sqrt n H)$.
+On $\cE$, $\abs{\theta_{z\gamma}-y'_\gamma}\le1/4$.
+If $\abs{y'_\gamma}\ge1$ for some $\gamma$, the distance of each
+such phase to $2\pi\Z$ is at least $3/4$, so
+\eqref{eq:one-colour} gives $\exp(-cn/h^2)$.
+Otherwise all phase differences have absolute value at most $5/2$.
+Use $1-\cos x\ge c x^2$ in this interval and
+$\pi_{z\gamma}\ge r_\gamma/2$ in \eqref{eq:circle}, retaining all
+pairs. The sum of the variances of the phases under the original
+symbol laws is $s^\tp\wh V s$. Thus the product of the moduli is at
+most $\exp(-c s^\tp\wh V s)\le\exp(-c' H^2)$ by \eqref{eq:relative}.
+
+\emph{Choice of a mark.}
+Suppose now that $U>1/(4C_0\sqrt n H)$ and choose an entry
+$(d_*,\alpha_*,\beta_*,\gamma_*)$ attaining $U$.
+Write $F_{\alpha\beta}=(t_{d\alpha\beta\gamma_*})_{d=1}^D$,
+extended by zero when either label is zero. There is a frequent
+mark $v_0$ with
+\begin{equation}\label{eq:mark}
+ \dist(\ip{v_0}{F_{\alpha_*\beta_*}},2\pi\Z)\ge cU .
+\end{equation}
+Indeed, write the $d_*$th unit vector as the bounded integer
+combination of frequent marks from \cref{sec:conditioning}. Use
+subadditivity of distance modulo $2\pi$ and
+$\abs{t_{d_*\alpha_*\beta_*\gamma_*}}\le\pi$.
+
+For arbitrary colourings on the first two axes define
+\[
+ \theta_z=c_*+\sum_{x,y}\ip{A_{xyz}}{F_{X_x Y_y}},\qquad
+ P(X,Y)=\sum_z(1-\cos\theta_z),
+\]
+where
+$c_*=y'_{\gamma_*}-n\sum_{\alpha,\beta}p_\alpha q_\beta
+                         \ip{\lambda}{F_{\alpha\beta}}$.
+By \eqref{eq:centred}, $\theta_z=\theta_{z\gamma_*}$ on the exact
+margins. We estimate the lower tail of $P$ under independent
+colourings, with no restriction to $\cE$.
+
+\emph{Isolating rows.}
+Set $\ell=\lfloor h^{13}\rfloor$. Choose a set $S$ of $\ell$ rows
+so that at least $c\ell n$ occurrences of $v_0$ in these rows are
+isolated. Here $(x,y,z)$ is isolated if $A_{x'yz}=0$ for every
+$x'\in S\setminus\{x\}$. To see that such a set exists, choose it
+uniformly. Each occurrence has probability $\ell/n$ of inclusion.
+Given inclusion, the probability of a conflict is at most
+$\Lambda(\ell-1)/(n-1)$, since each nonzero mark has norm at least one.
+The expected number of isolated occurrences is at least
+$\delta \ell n/2$ for large $n$.
+
+Replace the colours on $S$ by independent copies, giving $X'$ and
+phases $\theta'_z$. For any $t_0>0$, Cauchy--Schwarz after conditioning
+on $Y$ and the rows outside $S$ gives
+\begin{align}
+ \Prob(P(X,Y)\le t_0)^2
+ &\le\Prob(P(X,Y)\le t_0,\ P(X',Y)\le t_0)\notag\\
+ &\le\Prob\left(\sum_z(1-\cos(\theta_z-\theta'_z))\le4t_0\right).
+ \label{eq:resample}
+\end{align}
+The second bound follows by squaring the triangle inequality for
+the three points $e^{\ii\theta_z},1,e^{\ii\theta'_z}$.
+Only the rows of $S$ enter the phase differences.
+
+Call a row $x\in S$ active when $(X_x,X'_x)=(\alpha_*,0)$.
+Let $N_z$ count isolated occurrences of $v_0$ in active rows
+with last letter $z$. Each pair of row colours is independent of
+the other pairs and has probability at least $h^{-2}$ of being
+active. The expectation of $\sum_zN_z$ is at least $c \ell n/h^2$
+and changing one pair costs at most $\Lambda n$.
+By \eqref{eq:bd},
+\[
+  \sum_z N_z\ge c' \ell n/h^2
+  \quad\text{except with probability at most }2e^{-c \ell/h^4}.
+\]
+
+\emph{Exposing the columns.}
+Fix the row pairs satisfying this bound and write
+$\Delta_z=\theta_z-\theta'_z$. For a given $z$ the contributions
+to $\Delta_z$ from different columns are independent. In each of
+the $N_z$ isolated columns, the contributions for labels $\beta_*$
+and zero differ by $\ip{v_0}{F_{\alpha_*\beta_*}}$. The characteristic
+factor therefore has modulus at most $\exp(-cU^2/h^2)$ by
+\eqref{eq:circle} and \eqref{eq:mark}, using
+$1-\cos x\ge c\,\dist(x,2\pi\Z)^2$.
+Since $N_z\le\Lambda \ell$, putting $M_0=\min(1,\ell U^2)$ gives
+\[
+ \E_Y(1-\cos\Delta_z)
+ \ge 1-\exp(-c N_z U^2/h^2)
+ \ge c'\frac{N_z M_0}{\ell h^2}.
+\]
+For the last inequality use $1-e^{-x}\ge c\min(1,x)$ for $x\ge0$.
+Summing gives a lower bound $cn M_0/h^4$ on the mean.
+
+Changing one column colour affects at most $\Lambda \ell$ symbols.
+For each, the phase difference before and after the change has
+absolute value at most $2\Lambda \ell U$, by summing first over the
+columns in each selected row. Its change is at most $4\Lambda U$
+by summing over rows at the changed column and fixed symbol.
+The bound
+\[
+  \abs{\cos x-\cos y}\le
+  \min\bigl(2,\abs{x-y}\max(\abs x,\abs y)\bigr)
+\]
+therefore bounds the change for each affected symbol by
+$C\min(1,\ell U^2)=CM_0$. The total change is at most $C\ell M_0$. By \eqref{eq:bd}, a drop below half its mean has
+probability at most $2\exp(-cn/(\ell^2 h^8))$.
+
+\emph{Combining the bounds.}
+Take $t_0=c_1 nM_0/h^4$ with $c_1$ sufficiently small in
+\eqref{eq:resample}. Taking the square root only changes the constants
+in the exponential bounds. The exponents just obtained and the
+exponent from \eqref{eq:one-colour} when $P>t_0$ satisfy
+\begin{align*}
+ \ell/h^4&\ge c h^9,\qquad n/(\ell^2 h^8)\ge h^6,\\
+ nM_0/h^6&\ge c\min\{n/h^6,\ell/(H^2h^6)\}\ge c' H^2 .
+\end{align*}
+Here we used $n=h^{40}$ and the lower bound on $U$.
+The cost of conditioning on the two margins is $\exp(o(H^2))$.
+We may then restrict to $\cE$ in the nonnegative majorant
+\eqref{eq:one-colour}. Multiplying by
+$\Phi(w)\le 2\exp(Q(w)/2)$ on this event proves \eqref{eq:outer}.
+\end{proof}

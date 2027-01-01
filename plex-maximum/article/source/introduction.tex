@@ -1,0 +1,142 @@
+\section{Introduction}
+
+A duplex in a Latin square is a set of cells meeting every row,
+column and symbol twice. The addition tables of all large abelian
+groups are asymptotically extremal for the number of duplexes
+\cite[Theorem~1.1]{Plexes}. Could a different Latin square improve
+on every such table, even by one duplex?
+
+\begin{theorem}\label[theorem]{thm:duplex}
+For all sufficiently large $n$, every Latin square of order $n$
+with the maximum number of duplexes is an abelian group table
+up to independent relabellings of its three parts.
+\end{theorem}
+
+Thus, for instance, at sufficiently large prime orders the cyclic
+square is the unique maximizer up to these relabellings. When there
+are several abelian groups of order $n$, the exact comparison between
+them remains open. At the other end of the range the conjecture
+of Rodney, recorded by Wanless~\cite{Wanless,Survey}, asks whether
+every square of order at least two has a duplex. In \cref{sec:rare}
+we use Luria's construction~\cite{Luria} of squares with few
+transversals to give large squares with a positive but exponentially
+small number of duplexes relative to the natural counting scale.
+
+\subsection{The maximum at fixed degree}
+Fix a positive integer $r$. An \emph{$r$-plex} is a set of cells
+using every row, column and symbol exactly $r$ times. We count each
+set once, with no ordering of its cells. Write $K_r(L)$ for the count
+in a square $L$ of order $n$ and $M_r(n)=\max_L K_r(L)$. Put
+\begin{equation}\label{eq:scale}
+ N=rn,\qquad A_r(n)=\frac{(N!)^2}{n^N(r!)^{3n}},\qquad
+ c_r=\exp\left(-\frac{1+(r-1)^3}{2r}\right),\qquad
+ D_r(n)=n c_r A_r(n).
+\end{equation}
+All errors are uniform in the indicated squares and groups as
+$n\to\infty$ with $r$ fixed.
+
+Call a square $P$ \emph{admissible} for $r$ if there is an abelian
+group $G$ and bijections $a,b,c$ from the three parts to $G$ with
+\begin{equation}\label{eq:admissible}
+ c(P(i,j))=a(i)+b(j),\qquad r\sum_{g\in G}g=0.
+\end{equation}
+The second condition is necessary for an $r$-plex of this table,
+by summation. The sum of the elements of a finite abelian group is
+killed by two, by pairing each element with its inverse. Hence for
+even $r$ every abelian table qualifies. For odd $r$ the sum must
+vanish. Let $d(L,P)$ be the number of cells where $L$ and $P$ differ.
+
+\newpage
+\begin{theorem}\label[theorem]{thm:maximum}
+For every fixed $r\ge1$,
+\[
+ \frac{M_r(n)}{D_r(n)}=
+ \begin{cases}
+  1/2+o(1)& r\text{ odd and } n\equiv2\pmod4,\\
+  1+o(1)&\text{otherwise}.
+ \end{cases}
+\]
+In the second case, for all sufficiently large $n$, every maximizer
+is admissible for $r$.
+\end{theorem}
+
+\begin{theorem}\label[theorem]{thm:stability}
+Fix $r\ge1$.
+\begin{enumerate}
+\item[(a)] For each $\delta>0$ there is $C=C(r,\delta)$ such that,
+for all sufficiently large $n$, every $L$ with
+$K_r(L)\ge(1/2+\delta)D_r(n)$ satisfies $d(L,P)\le Cn$ for some
+admissible $P$.
+\item[(b)] Along any sequence of Latin squares of orders tending to
+infinity, $K_r(L)/D_r(n)\to1$ if and only if, from some point on,
+there are admissible squares $P$ with $d(L,P)=o(n)$.
+\end{enumerate}
+\end{theorem}
+
+The scale in part~(b) is linear in the order, although a square has
+$n^2$ cells. We prove a uniform estimate for the loss close to $P$.
+For admissible $P$, $d=d(L,P)$ and $n$ sufficiently large,
+\begin{equation}\label{eq:cost}
+ K_r(L)=K_r(P)\left(1-r\frac dn
+                 +O_r\left(\frac{d^2}{n^2}\right)\right).
+\end{equation}
+In particular the loss is strict when $0<d\le\eta_r n$ for a small
+constant $\eta_r>0$. This is where asymptotic stability gives an
+exact conclusion about the maximizers.
+
+\subsection{Multiplication tables}
+Let $G$ now be any finite group of order $n$, let $L_G$ be its
+multiplication table and write $\bar g$ for the image of $g$ in
+the abelianization $G^{\ab}$, written additively. Put
+$q=|G^{\ab}|$ and $s_G=\sum_{g\in G}\bar g$. The sum includes each
+coset with its multiplicity.
+
+\begin{theorem}\label[theorem]{thm:group}
+If $rs_G\ne0$, then $K_r(L_G)=0$. If $rs_G=0$, then
+\[
+ K_r(L_G)=(1+o(1))\,q c_r A_r(n).
+\]
+The relative error is uniform, including for bounded $q$.
+\end{theorem}
+
+\subsection{Earlier results}
+Kline~\cite[Theorems~1 and~14]{Kline} determines the maximum and the
+admissible group counts on the logarithmic scale, also for varying
+indices. For three rows, normalize each column of a simple difference
+matrix by a common right translation to $(a,b,1)$. The row, column
+and symbol $ab^{-1},b,a$ form a cell of $L_G$. Distinct normalized
+columns give distinct cells, and the prescribed quotient counts
+are precisely the plex conditions. In particular Kline's result
+already gives existence under $rs_G=0$ at large order.
+
+For $r=1$, \cref{thm:maximum,thm:stability} are the transversal
+results of~\cite[Theorems~1.1--1.3]{Maximum}. The group asymptotic
+then follows from Eberhard, Manners and Mrazovi\'c~\cite{EMM}.
+For even $r$ the relative estimate in \cref{thm:group} and the value
+of the maximum to relative error $o(1)$ were proved
+in~\cite[Theorems~1.1 and~1.2]{Plexes}. We recover the upper bound
+from that work for every fixed $r$. Our questions concern the
+identity of the exact maximizers, the distance of a near maximizer
+from a table, and the exceptional branch for odd $r\ge3$.
+The odd-degree extension of the group asymptotic uses the same
+character calculation as the even case.
+
+\subsection{The proof}
+Replace each row, column and symbol by $r$ copies. A perfect
+matching of the resulting triples projects to a multiset of
+cells. To count sets we use the perturbations that detect repeated
+cells in~\cite{Plexes}. Every high stationary direction on the copies
+is constant on each fibre after normalization. The contribution
+of a direction on the original square is consequently raised to
+the $r$th power. This gives an additive formula that remains useful
+when the terms cancel.
+
+Close to the upper bound, almost every direction has modulus close
+to one, and the reconstruction in~\cite{Maximum} applies directly.
+Above one half, the phases matter. At degree one the stationary
+sum has a local description as the probability of one value of
+a sum of independent variables. At degree $r$ one obtains the
+$r$-fold convolution. An atom of mass greater than one half
+forces the same most likely value in every copy of each factor.
+The factor $r$ survives in the resulting balance equation. This
+recovers precisely the condition in~\eqref{eq:admissible}.

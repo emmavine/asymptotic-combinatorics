@@ -1,0 +1,106 @@
+\section{How many cells can change?}\label{sec:distance}
+
+\subsection{One and two prescribed cells}
+
+Write $K_r(L;x_1,\ldots,x_j)$ for the number of $r$-plexes
+containing distinct positions $x_1,\ldots,x_j$.
+For $j=1,2$ we have, uniformly,
+\begin{equation}\label{eq:fixed}
+ K_r(L;x_1,\ldots,x_j)=O_r(D_r(n)/n^j).
+\end{equation}
+To see this for $j=2$, return to the flat array $T_0$ of
+\cref{sec:formula}. Above each prescribed position we can choose
+a triple in $r^3$ ways. For any two choices the sum of weights of
+perfect matchings containing both is
+$O(r^{-2}NB_N/N^2)$ by~\cite[Lemma~2.2]{Permanents}. The sum is
+zero for incompatible choices. Each plex in question has $(r!)^{3n}$
+lifts of weight $r^{-N}$, and $r^NB_N/(r!)^{3n}=A_r(n)$.
+This proves the claim. Summing over the other position counts
+every plex through a given position $N-1$ times, giving $j=1$.
+
+\subsection{The cost of a change}
+
+Consider two squares $L,P$ and the set of $d$ positions where they
+differ. For $X=L,P$, let $H_X,U_X,V_X$ be the sums of
+$\ind_{\{m>0\}},m,m(m-1)$, respectively, over the $r$-plexes of
+$X$, where $m$ counts the changed positions used by a plex.
+The plexes avoiding all changes are the same in both squares.
+Therefore
+\[
+ K_r(L)-K_r(P)=H_L-H_P,\qquad 0\le U_X-H_X\le V_X .
+\]
+By~\eqref{eq:fixed}, $U_X=O_r((d/n)D_r(n))$ and
+$V_X=O_r((d/n)^2D_r(n))$. In particular
+\begin{equation}\label{eq:edits}
+ |K_r(L)-K_r(P)|=O_r((d/n)D_r(n)).
+\end{equation}
+
+Suppose now that $P$ is admissible. Its translations act transitively
+on the positions, so $U_P=(rd/n)K_r(P)$ by counting incidences.
+For any $r$-plex of $L$, the defects $a(i)+b(j)-c(L(i,j))$ sum to
+zero by~\eqref{eq:admissible}. A defect is nonzero precisely at a
+changed position, so $m=1$ is impossible. Hence $H_L\le V_L$ and
+\[
+ 0\le K_r(L)-(1-rd/n)K_r(P)\le V_L+V_P .
+\]
+Since $K_r(P)\sim D_r(n)$ by \cref{thm:group}, this proves the
+estimate~\eqref{eq:cost}, including the strict loss asserted there.
+
+\subsection{Approaching the full bound}
+
+Suppose $K_r(L)/D_r(n)\to1$. Fix a sufficiently small $\kappa>0$
+and take $0<\eps\le\kappa/10^4$ small enough for \cref{prop:powers}.
+Since $|W(u)|^r\le\lambda^n$, for large $n$ we have
+\[
+ \sum_{\A_\eps(L)}\lambda^n\ge(1-\kappa/50)n .
+\]
+There are at most $(1+16\eps)n$ terms, and each with
+$n(1-\lambda)>\kappa$ is at most $1-\kappa/2$. Consequently at
+least $0.9n$ classes satisfy $n(1-\lambda)\le\kappa$.
+
+For clarity we recall how the reconstruction
+of~\cite[Section~4]{Maximum} uses just this last conclusion.
+Write $(f_i,g_i,\ov{h_i})$ for the phases of the $J\ge0.9n$
+retained triples, using phase one at a zero.
+Their column vectors satisfy
+$\sum_i|g_i(y)-g_i(z)|^2\ge J$ for $y\ne z$, by the overlap estimate
+at threshold $\kappa/n$ and~\eqref{eq:moduli}. Indeed their unnormalized
+pairwise inner products on columns are at most $36\kappa$ in modulus.
+Thus $\sum_z|\sum_i\ov{g_i(y)}g_i(z)|^2\le nJ+36\kappa J^2$,
+of which the term $z=y$ uses $J^2$.
+
+Let $U_x(y)=L(x,y)$ and choose a row $x_0$ minimizing
+$E_x=\sum_{i,y}|h_i(U_x(y))-f_i(x)g_i(y)|^2$.
+The phase estimate in~\cite[Section~4]{Maximum} gives
+$\sum_x E_x\le120\kappa Jn$. With $R_x=U_{x_0}^{-1}U_x$ and
+$d_x=16(E_x+E_{x_0})/J$, comparison of the two ways of multiplying
+by $\ov{f_i(x_0)}f_i(x)$ and $\ov{f_i(x_0)}f_i(z)$ gives
+\[
+ \#\{y:R_xR_zy\ne R_zR_xy\}\le d_x+d_z,\qquad
+                   \sum_xd_x\le3840\kappa n .
+\]
+Indeed the error in using the first multiplier has squared sum at most
+$2(E_x+E_{x_0})$. The two paths give four errors and separation costs
+at least $J$ at each disagreement.
+
+The rows with $d_x\le1/4$ number at least $3n/4$, and their
+permutations commute by integrality. The group they generate acts
+transitively, since the images of any two columns under these rows
+intersect. Hence it is regular. Let $b(x,y)$ count the rows $z$
+witnessing disagreement at $y$, and take a column $y_0$ minimizing
+$\sum_x b(x,y_0)$. For every $x$ use the group element $T_x$
+taking $y_0$ to $R_x y_0$. These run through the group once.
+If $R_xy\ne T_xy$, then $b(x,y)+b(x,y_0)\ge n/2$. Indeed the images
+of $y$ and $y_0$ under the commuting rows that also commute with
+$R_x$ at the respective columns must be disjoint, since a common
+image would force equality. Summation gives
+\[
+ P(x,y)=U_{x_0}(T_xy),\qquad
+ d(L,P)\le\frac4n\sum_{x,y} b(x,y)\le30720\kappa n .
+\]
+This square is an abelian table up to relabelling. Taking $\kappa$
+arbitrarily small shows that the distance to a closest such table
+is $o(n)$. By~\eqref{eq:edits} that table has a plex for all
+sufficiently large $n$, hence is admissible. The reverse implication
+follows from~\eqref{eq:edits} and \cref{thm:group}. This proves
+\cref{thm:stability}(b).

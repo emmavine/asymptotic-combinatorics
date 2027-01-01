@@ -1,0 +1,184 @@
+\section{Above one half}\label{sec:half}
+
+We prove \cref{thm:stability}(a). Suppose that
+$K_r(L)\ge(1/2+\delta)D_r(n)$. Fix $d>0$ with $16d\le\delta$ and
+$d\le1/100$, put $J=1/d$ and take $0<\eps\le d/100$ small enough for
+\cref{prop:powers} and the geometric estimates. Let
+$\mathcal B=\{u\in\A_\eps(L):n(1-\lambda)\le J\}$. For large $n$,
+\begin{equation}\label{eq:massinput}
+ \begin{split}
+ |\A_\eps(L)|&\le(1+d)n,\\
+ \operatorname{Re}\sum_{\A_\eps(L)}W(u)^r&\ge(1/2+15d)n,\\
+ \sum_{\A_\eps(L)\setminus\mathcal B}|W(u)|^r&\le 2dn .
+ \end{split}
+\end{equation}
+The last bound uses $|W(u)|^r\le e^{-rn(1-\lambda)}$ and $e^{-J}\le d$.
+In particular $|\mathcal B|\ge(1/2+13d)n$ and
+$2|\mathcal B|>|\A_\eps(L)|$.
+
+\subsection{The labels and their local law}
+
+Here we use the following reconstruction from~\cite[Section~5,
+Lemmas~5.1 and~5.2]{Maximum}. Its inputs are the size bounds on
+$\mathcal B,\A_\eps$ above and the cutoff defining $\mathcal B$.
+In that proof the count of transversals enters only to supply
+these bounds. For example, write $t_b$ for the triple of phases of
+$b\in\mathcal B$ and call a triple $w$ flat if every $|w_v|=1$.
+A flat triple has bounded cost if
+$n(1-\operatorname{Re}\Lambda(w))=O(1)$. For such $w$, rounding
+$wt_b$ to the nearby stationary class gives an injection of
+$\mathcal B$ into $\A_\eps$. Indeed, a collision would put two
+distinct members of $\mathcal B$ at distance $O(n^{-1/2})$ in each
+probability $L^2$ norm up to phases. The strict inequality $2|\mathcal B|>|\A_\eps|$ forces
+the image to meet $\mathcal B$. Thus $w$ lies within $O(n^{-1/2})$
+in each part of a quotient $t_c\ov{t_b}$ up to phases. This is the
+majority step in the construction of the group.
+
+There are an abelian group $G$ of order $Q$ and labels $a_v\in G$
+on the letters such that the following hold for a constant $C$.
+The character group $\widehat G$ indexes a subfamily
+$\{u_\chi\}$ of $\A_\eps$ containing $\mathcal B$. We have
+\begin{align}
+ & Q\le n+C,\qquad
+   |\{a_v:v\text{ in part }i\}|\ge n-C\quad(1\le i\le3),\label{eq:labels}\\
+ & |\{e:\Delta_e\ne0\}|\le Cn,\qquad
+         \Delta_e=\sum_{v\in e}a_v,\notag\\
+ & \min_{|\gamma|=1}\sum_{v\text{ in part }i}
+       |(u_\chi)_v-\gamma\chi(a_v)|^2\le C
+       \quad(\chi\in\widehat G,\ 1\le i\le3).\notag
+\end{align}
+Write $a_*=\sum_v a_v$. For $0<\theta\le1/100$, let $E$ consist of
+the letters incident with more than $\theta n$ nonzero defects.
+Then $|E|\le3C/\theta$. Form a sum $Y$ of independent increments
+in $G$.
+\begin{itemize}
+\item For every $v\in E$ choose one cell uniformly from the $n$
+cells through $v$ and add its defect.
+\item For each cell disjoint from $E$, add its defect with probability
+$1/n$ and zero otherwise.
+\end{itemize}
+The choices for intersecting stars are independent. The local estimate
+of~\cite[Lemma~6.1]{Maximum} applies by~\eqref{eq:labels} and
+$\lambda(u_\chi)\ge3/4$. It gives, uniformly in $\chi$,
+\[
+ W(u_\chi)=\ov{\chi(a_*)}\,\E\chi(Y)+O_C(\theta)+O_{C,|E|}(n^{-1/2}).
+\]
+The independence of the first implied constant from $|E|$ permits
+us to choose $\theta$ first and then take $n$ large, making the
+total error at most $d/r$.
+
+\subsection{Keeping the factor \texorpdfstring{$r$}{r}}
+
+Both sides being compared are in the closed unit disk, where
+$|z^r-w^r|\le r|z-w|$. Let $Y_1,\ldots,Y_r$ be independent copies
+of $Y$. By character orthogonality,
+\begin{align*}
+ Q\Prob(Y_1+\cdots+Y_r=ra_*)
+   &=\sum_{\chi\in\widehat G}\ov{\chi(ra_*)}\,(\E\chi(Y))^r\\
+   &\ge\operatorname{Re}\sum_{\chi\in\widehat G}W(u_\chi)^r-dQ\\
+   &\ge(1/2+11d)n .
+\end{align*}
+Here~\eqref{eq:massinput} bounds the cost of dropping the directions
+outside the subfamily, and $Q\le(1+d)n$ for large $n$. Thus
+\begin{equation}\label{eq:major}
+              \Prob(Y_1+\cdots+Y_r=ra_*)\ge1/2+d .
+\end{equation}
+
+We recall a useful elementary observation from~\cite[Section~7]{Maximum}.
+If the sum of independent variables has probability at least $1/2+d$
+at $x$, each variable has a unique majority value of probability at
+least $1/2+d$, and their majority values sum to $x$. To see this,
+split the sum as $V+W$. Choose $a$ with $t=\Prob(W=x-a)\ge1/2+d$
+by averaging. If $p=\Prob(V=a)$ then
+\[
+ 1/2+d\le pt+(1-p)(1-t)=1/2+(2t-1)(p-1/2),
+\]
+since all other values of $V$ require a different value of $W$.
+This gives $p\ge1/2+d$. Induct on the number of summands.
+
+Apply the observation first to the $r$ copies and then to the
+increments of a single copy. All copies have the same majority.
+The trials on cells avoiding $E$ have majority zero. If $\mu_v$ is
+the majority defect in the star of $v\in E$ and zero elsewhere, then
+\begin{equation}\label{eq:balance}
+ \Prob\left(Y=\sum_v\mu_v\right)\ge1/2+d,\qquad
+             r\sum_v(a_v-\mu_v)=0 .
+\end{equation}
+In particular the majority need not be $a_*$. Cancelling $r$ in
+the group would lose the even-degree case.
+
+\subsection{No missing labels}
+
+Put $b_v=a_v-\mu_v$ and $D_e=\sum_{v\in e}b_v$. At an exceptional
+letter at most $(1/2-d)n+|E|$ incident cells have $D_e\ne0$.
+Indeed a cell meeting no other exceptional letter has
+$D_e=\Delta_e-\mu_v$. At all other letters the bound is $n/100+|E|$.
+These estimates imply injectivity in each part. Suppose that two
+letters in one part have the same new label. Index both stars by
+the letters of the next part. In the third part retain one
+nonexceptional representative of each label available there.
+By~\eqref{eq:labels} this discards $O(1)$ letters. In each star,
+fewer than $n/2$ cells have a nonzero new defect or a discarded
+third letter. At a common remaining index the third labels agree
+and hence the third letters agree. This contradicts the Latin property.
+
+We explain why the missing-label estimate of~\cite[Sections~7.2
+and~7.3]{Maximum} applies to the atom in~\eqref{eq:balance}, whose
+location may have changed. If $Q>n$, choose a missing new label
+$m_i$ in each part. Mark a cell $e$ in part $i$ if
+$D_e=b_{e_i}-m_i$. This tests whether the other two labels sum to
+$-m_i$, so there are between $2n-Q$ and $n$ marks of each type.
+Discard marks on cells with two exceptional letters and on multiply
+marked cells meeting $E$. There are only $O(1)$ of these. For two
+specified marks and defect $g$ the three labels in the corresponding
+order are $g+m_i,g+m_j,-g-m_i-m_j$, so fixing one exceptional letter
+determines the cell.
+
+Let $U_g,V_g$ count the remaining marks of defect $g$ on cells
+avoiding and meeting $E$, respectively, divided by $n$. Every
+mark has nonzero defect. For a fixed type and defect the letter
+in that part is prescribed. The two star bounds therefore give
+\[
+ 2.97\le\sum_g(U_g+V_g)\le3,\qquad
+          U_g\le0.03,\qquad U_g+V_g\le1.5
+\]
+for large $n$. With $w_g=0.33U_g+V_g/2$, the independent increments
+give
+\[
+ |\E\chi(Y)|\le e^{-X_\chi},\qquad
+ X_\chi=\sum_g w_g(1-\operatorname{Re}\chi(g)).
+\]
+Indeed, for $m$ unit complex numbers $z_j$, Cauchy--Schwarz gives
+\[
+ \left|1+\frac1n\sum_{j=1}^m(z_j-1)\right|
+ \le\exp\left(-\frac{1-m/n}{n}\sum_{j=1}^m
+                                      (1-\operatorname{Re}z_j)\right).
+\]
+In each exceptional star translate by $-\mu_v$, leaving at most
+$n/2$ nonzero increments. Each retained exceptional mark then occurs
+alone on its cell. An ordinary trial has $m=1$ and can carry at
+most three marks, so $0.33$ per mark suffices.
+
+Put $R=\sum_g w_g$ and $V_0=\sum_g V_g$. Then
+\[
+ 0.98+0.17V_0\le R\le1.5,\qquad
+           \sum_g w_g^2\le0.01R+3V_0/8 ,
+\]
+using $0.33U_g\le0.01$ and $w_g\le3/4$. For a uniform character,
+orthogonality and $w_0=0$ give $\E X_\chi=R$ and
+$\E X_\chi^2\le R^2+\sum_g w_g^2$. The elementary inequality
+$e^{-x}\le1-11x/16+3x^2/20$ for $x\ge0$
+\cite[Section~7.3]{Maximum} gives, for every $y\in G$,
+\begin{align*}
+ \Prob(Y=y)&\le\E_\chi|\E\chi(Y)|\\
+ &\le1-11R/16+3(R^2+0.01R+3V_0/8)/20\le1/2 .
+\end{align*}
+For the last inequality use $R^2\le2.48R-1.47$, the lower bound on
+$R$ and $0\le V_0\le3$. This contradicts~\eqref{eq:balance}.
+
+Thus $Q=n$. In particular the $b_v$ form three bijections onto $G$.
+Writing $S=\sum_{g\in G}g$ we have $3rS=0$ by~\eqref{eq:balance}
+and $2S=0$ by inversion. Hence $rS=0$. Define $P$ by
+$-b_{P(x,y)}=b_x+b_y$. This table is admissible and agrees with $L$
+away from the $O(n)$ original defects and the cells through $E$.
+This proves part~(a) of \cref{thm:stability}.

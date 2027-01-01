@@ -1,0 +1,55 @@
+name = "plexMaximum"
+version = "1.0.0"
+description = "Maximizing the number of plexes in a Latin square"
+keywords = ["math","combinatorics","Latin square","plex","permanent","finite group","stability"]
+license = "Apache-2.0"
+defaultTargets = ["NearTransversals","PerfectCovers","SteinerMatchings","ArrayPermanents","LatinPlexes","PlexMaximum","Solution"]
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The proofs.
+[[lean_lib]]
+name = "NearTransversals"
+globs = ["NearTransversals.+"]
+
+[[lean_lib]]
+name = "PerfectCovers"
+globs = ["PerfectCovers.+"]
+
+[[lean_lib]]
+name = "SteinerMatchings"
+globs = ["SteinerMatchings.+"]
+
+[[lean_lib]]
+name = "ArrayPermanents"
+globs = ["ArrayPermanents.+"]
+
+[[lean_lib]]
+name = "LatinPlexes"
+globs = ["LatinPlexes.+"]
+
+[[lean_lib]]
+name = "PlexMaximum"
+globs = ["PlexMaximum.+"]
+
+# Statements and proofs are compared in separate environments.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

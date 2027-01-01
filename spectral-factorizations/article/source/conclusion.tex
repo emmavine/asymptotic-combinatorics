@@ -1,0 +1,26 @@
+\section{Uniform thresholds}\label{sec:end}
+
+\begin{proof}[Proof of \cref{thm:edge}]
+For existence take $a_0=1/100000$. For every fixed $0<a\le a_0$,
+the integer $R=\ceil{d^a}$ lies between $d^a$ and $d^{2a}$ for
+large $d$. It satisfies \eqref{eq:scale}, since $80000a\le1$ and
+$100\log(d+1)\le d^{a/2}$. The expansion in \eqref{eq:edge}
+implies $\bd(G)\ge d/(2R)$. Hence \cref{prop:near} proves existence,
+in particular for $a=a_0$ as used in \cref{prop:far}.
+
+For counting use $b$ from \cref{prop:far} and take
+$a=\min(a_0,b/2)$. If some cut leaves at most $d^{-b}M$ internal
+edges, then $d^{-b}\le1/R$ and \cref{prop:near} gives lower error
+at most $100\log(d+1)/R\le d^{-a/2}$. Otherwise \cref{prop:far}
+applies, with lower error at most $5d^{-b}$. The upper error from
+\cref{lem:count} is at most $32d^{-1/2}$ for large $d$. This proves
+\eqref{eq:count}, for example with $c=\min(a/2,b)$ and $K=38$.
+In particular the proof gives
+\[
+ b=1/800000,\qquad a=1/1600000,\qquad c=1/3200000.
+\]
+All the thresholds depend only on absolute constants.
+\end{proof}
+
+The centred-indicator calculation in the introduction now proves
+\cref{thm:exist,thm:count}.

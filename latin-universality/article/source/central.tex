@@ -1,0 +1,65 @@
+\section{Expansion about a central target}\label{sec:central}
+
+Write $Q(s)=s^\tp V_*s$ on $\R^m$. In this section the first
+two partitions are fixed on $\cE$ and $\E_Z$ denotes expectation over
+the independent symbol colours. Define
+\[
+  \Phi(\theta)=\E_Z\exp\bigl(\theta^\tp(W,M)\bigr),\qquad \theta\in\C^m .
+\]
+
+\begin{lemma}\label[lemma]{lem:expansion}
+For real $w,s$ with $Q(w),Q(s)\le H^2$ we have, uniformly,
+\[
+ \Phi(w+\ii s)=
+ \exp\bigl((w+\ii s)^\tp V_*(w+\ii s)/2\bigr)
+      \bigl(1+O(\eps_n)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\theta=w+\ii s$ and let $L_z$ denote the contribution of
+symbol $z$ to $\theta^\tp(W,M)$. The $L_z$ are independent and
+centred. From \eqref{eq:condition}, $\norm\theta_2\le C h^3H$.
+Using \eqref{eq:good}, $\norm{\zeta_z}_1\le2$ and
+\eqref{eq:relative} we obtain
+\[
+ \max_z\abs{L_z}\le C h^3H^2/\sqrt n=:u_0,\qquad
+ \sum_z\E_Z\abs{L_z}^2
+       =\theta^*\wh V\theta\le 3H^2.
+\]
+Here $u_0=o(1)$. Write $a_z=\E_Z L_z^2/2$.
+The exponential series gives
+\[
+ \abs{e^{-a_z}\E_Z e^{L_z}-1}\le
+ C\bigl(u_0\E_Z\abs{L_z}^2+\abs{a_z}^2\bigr)
+ \le C u_0\E_Z\abs{L_z}^2 .
+\]
+In fact the terms of degree at least three in $\E_Z e^{L_z}$ have
+the first bound, and $\abs{a_z}\le u_0^2/2$.
+Using $\abs{\prod_z(1+d_z)-1}\le\exp(\sum_z\abs{d_z})-1$ now yields
+\[
+ \Phi(\theta)=\exp(\theta^\tp\wh V\theta/2)
+                     \bigl(1+O(u_0H^2)\bigr).
+\]
+By \eqref{eq:relative}, for $D_0=\wh V-V_*$ the operator norm of
+$V_*^{-1/2}D_0V_*^{-1/2}$ is at most $\tau$. Hence
+$\abs{\theta^\tp D_0\theta}\le\tau(Q(w)+Q(s))$.
+The two errors together are
+\[
+ O\left(\frac{h^3H^4+h^6H^5}{\sqrt n}\right)=O(\eps_n).
+ \qedhere
+\]
+\end{proof}
+
+For the target $u$ with $R=R(u)\le H$ put $v_*=(v,0)$ and
+$w=V_*^{-1}v_*$. Then $Q(w)=R^2$. The choice of tilt cancels the
+linear term, giving for $Q(s)\le H^2$
+\begin{equation}\label{eq:tilt}
+ e^{-R^2-\ii s^\tp v_*}\Phi(w+\ii s)
+     =e^{-R^2/2-Q(s)/2}\bigl(1+O(\eps_n)\bigr).
+\end{equation}
+For $Q(w)\le H^2$ the tilt by $\exp(w^\tp(W,M))$ preserves
+independence of the $Z_z$. Each tilted probability $\pi_{z\gamma}$
+lies between $r_\gamma/2$ and $2r_\gamma$, since the real exponent
+from a single symbol has absolute value at most $u_0$.
+In particular $\Phi(w)\le 2\exp(Q(w)/2)$ by \cref{lem:expansion}.

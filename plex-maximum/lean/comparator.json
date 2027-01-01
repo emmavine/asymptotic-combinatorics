@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlexExtrema.group_estimate",
+    "PlexExtrema.group_obstruction",
+    "PlexExtrema.sharp",
+    "PlexExtrema.edit_bound",
+    "PlexExtrema.edit_cost",
+    "PlexExtrema.strict_loss",
+    "PlexExtrema.half_stability",
+    "PlexExtrema.forward_stability",
+    "PlexExtrema.reverse_stability",
+    "PlexExtrema.stability_iff",
+    "PlexExtrema.binary_approximation",
+    "PlexExtrema.admissible_maximizers",
+    "PlexExtrema.maximum_all_orders",
+    "PlexExtrema.maximum_limit",
+    "PlexExtrema.rare_duplexes",
+    "PlexExtrema.group_existence",
+    "PlexExtrema.even_admissible",
+    "PlexExtrema.odd_admissible",
+    "PlexExtrema.available",
+    "PlexExtrema.unavailable",
+    "PlexExtrema.weighted_bound",
+    "PlexExtrema.power_formula"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

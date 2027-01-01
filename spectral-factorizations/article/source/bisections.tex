@@ -1,0 +1,191 @@
+\section{Bisections and the first part}\label{sec:bisections}
+
+We start the proof of \cref{prop:near}, assuming \eqref{eq:scale}
+and $\bd(G)\ge ud/2$. Fix a maximum cut with sides $A,B$ of sizes
+$n/2+\kappa,n/2-\kappa$, where $\kappa\ge0$. Write $H$ for its crossing edges,
+$F^*=G\setminus H$, $h_x=d_H(x)$ and $f_x=d-h_x$. Switching the
+vertices of any set changes the cut by the number of internal edges
+on its boundary minus the number of crossing ones. Hence
+\begin{equation}\label{eq:max}
+ \bd(H)\ge ud/4,\qquad h_x\ge d/2,\qquad
+ |F^*[A]|-|F^*[B]|=\kappa d .
+\end{equation}
+The last identity follows by summing degrees. In particular both
+sides have at least $d/2$ vertices.
+
+We shall construct regular bipartite parts indexed by $0,1,\ldots,L$.
+The parameters and degrees are
+\begin{equation}\label{eq:parts}
+ L=R^{320},\quad P=d/L,\quad r=\floor{(1-u)P},\quad
+ r_0=d-Lr,\quad c=r_0/d .
+\end{equation}
+Part zero has degree $r_0$ and all other parts have degree
+$r=(1-c)P$. We have $u\le c\le2u$. We call indices $1,\ldots,L$
+ordinary. Part zero will receive some internal edges now and its
+remaining edges at the end of the construction.
+
+\subsection{Rows of signs}
+Represent a bisection by signs $b(x)\in\{+1,-1\}$, with $+1$
+meaning that $x$ keeps its side in $(A,B)$. Write $A_b^v$ and
+$B_b^v$ for the sets of sign $v$ within $A$ and $B$. The new first
+side is $A_b^+\cup B_b^-$. In any bisection of this form,
+\begin{equation}\label{eq:class}
+ |A_b^v|-|B_b^v|=\kappa\qquad (v=\pm1).
+\end{equation}
+An edge crosses this bisection precisely when its signs agree on
+$H$, or disagree on $F^*$. We call it eligible in this row.
+
+For target probabilities $p_x\in[u/4,1-u/4]$ of keeping the side,
+assume
+\begin{equation}\label{eq:mean}
+ \sum_{x\in A}p_x+\sum_{x\in B}(1-p_x)=n/2 .
+\end{equation}
+We use the following distribution on bisections. Set
+\[
+  B_0=R^{480},\qquad \eta=R^{-150},\qquad
+  \epsilon=R^{-128},\qquad \rho=R^{-122}.
+\]
+Partition each side into blocks of size between $B_0$ and $2B_0$.
+This is possible by merging a short last block with its predecessor.
+Let $q_x=p_x$ on $A$ and $q_x=1-p_x$ on $B$. Round the sums of
+$q_x$ in each block to integers within one, preserving their total
+by rounding up the required number of terms. Fix the quotas and the
+rule for filling each block before sampling. The rule uses only the
+responses in that block.
+
+In a block of size $m$, give $x$ independent responses first, second
+or free with probabilities $q_x-\eta,1-q_x-\eta,2\eta$. Fill the
+free places to meet the rounded quota of first sides. If impossible,
+use a fixed set of the required size. For each of the two forced
+counts, the gap from its mean to its capacity is at least $\eta m/2$.
+Use \eqref{eq:osc} for each count with
+$t=\eta^2m/8\ge1/\eta$, since $\eta^3m\ge8$. The fallback has
+probability at most $2\eta$. Consequently each sign probability differs from
+its target by at most $3\eta$. For two distinct vertices in a block,
+requiring both responses to be forced gives a lower bound, and
+excluding both contrary responses gives an upper bound, allowing for
+the fallback in each. The joint probability differs from the target
+product by at most $6\eta$, also valid for different blocks by
+independence. Use independent copies for different rows. Each
+block in each row is one coordinate.
+
+\subsection{Estimates for rows}\label{sec:rowtests}
+We record the details that permit simultaneous choices. An ideal
+mean below uses independent target signs at the indicated vertices
+and rows. For a star with centre $x$, a fixed sign at $x$ is a
+parameter in the summands. We test every possible value of that
+parameter before looking at the actual sign.
+
+Consider functions with values in $[0,R^4]$ of the signs at one or
+two vertices in one or two distinct rows. Their true and ideal means
+differ by at most $192\eta R^4$, by summing over at most sixteen
+patterns. For a sum of at most $N$ terms with at most $F$ terms
+per coordinate, the sum of squared oscillations is at most
+$4R^8 FN$. Thus an error of $\epsilon N$ from the ideal mean is
+available if
+\begin{equation}\label{eq:range}
+  R^{300}F\le N,\qquad F\le d^3 .
+\end{equation}
+Indeed, use \eqref{eq:osc} with $t=\tau+4N/D_*^{10}$ and error
+$R^{-130}N$. Dividing the left side of \eqref{eq:osc} by
+$R^{-260}N^2$ gives a ratio at most
+\[
+ 8R^{268}\tau F/N+32R^{268}F/D_*^{10}
+ \le 8R^{-31}+32R^{268}/d^7<1 .
+\]
+This holds however large $N$ is. Add the error of the means.
+This covers sums on
+neighbours at scale $N=d$ with $F=4B_0$, vertex counts at scale
+$n$, sums on edges at scale $nd$ with $F=4B_0d$, and a fixed edge
+summed over the $L$ ordinary rows with $F=1$ for one term per row.
+
+A graph of $N\ge R^{4000}$ internal edges on one side will be
+called large. For sums on such a graph we need accuracy at scale
+$N$. Mark as heavy all vertices of degree at least $N/R^{900}$
+in this graph. There are at most $2R^{900}$ of them. On the edges
+between light vertices use \eqref{eq:range} with
+$F=4B_0\min(d,N/R^{900})$. For each heavy vertex $x$, test its
+star to light neighbours with each possible sign pattern at the
+centre fixed. Use $F=4B_0$ and scale the error by its full degree,
+which is at least $R^{3100}$. These scales sum to at most $2N$.
+The edges between heavy vertices have total weight at most
+$4R^{1804}\le\epsilon N$. In particular, if the ideal means on
+light edges and on stars with fixed centres all lie in $[l,h]$
+within $[0,R^4]$, the total lies in
+\begin{equation}\label{eq:heavy}
+ [(l-4\epsilon)N,(h+4\epsilon)N] .
+\end{equation}
+
+All row tests below fit the budget of \cref{lem:lll}. To detail the
+incidences, for a fixed choice of rows and function a block occurs
+in at most $4B_0d$ star tests or fixed-edge tests, since one of its
+vertices must meet the star or edge. There are at most $1+8R^{900}$
+tests in \eqref{eq:heavy} per function and side. The choices of row
+indices number at most $(L+1)^2$, and the extra functions used below
+involve at most four signs. Even allowing $10^4$ functions per choice
+and $R^{8000}$ special pairs of edges, there are fewer than $D_*^{10}$
+rank-one tests per coordinate. We add the two families from
+\cref{lem:vertices} for each required induced graph separately.
+
+\subsection{The initial row}
+Choose a row $b_0$ with target $p_x=1/2$. Let $J$ consist of the
+edges of $H$ with equal signs in this row, and put $D=H\setminus J$.
+For $C=A,B$ write $M_C=|F^*[C]|$ and let $T_C$ be the eligible
+edges of $F^*[C]$. We can require
+\begin{align}
+ |d_J(x)-h_x/2|&\le\rho d,\qquad
+ |d_{T_C}(x)-d_{F^*[C]}(x)/2|\le\rho d,\label{eq:zerodeg}\\
+ \big||T_C|-M_C/2\big|&\le\rho M_C
+       \qquad(M_C\ge R^{4000}).\label{eq:zerosize}
+\end{align}
+Indeed, every relevant indicator has ideal mean $1/2$, even with a
+fixed sign at the centre. Also $|A_{b_0}^+|\ge n/5$ by the vertex
+count. Thus the set
+\begin{equation}\label{eq:bridge}
+  E_* = H[A_{b_0}^+,B_{b_0}^-]\subseteq D
+  \qquad\text{satisfies}\qquad |E_*|\ge nd/25 ,
+\end{equation}
+where we use $H[X,Y]$ for edges between disjoint sets.
+For both signs require $H$ induced on that sign class to have
+expansion at least $d/R^6$. Apply \cref{lem:vertices} with
+$D$ there equal to $d$, $\ell=R^{481}$, lower probability $u/8$,
+upper probability one and input expansion $d/R^2$ from
+\eqref{eq:max}. The same parameters take input expansion $d/R^6$
+to $d/R^{10}$ when we restrict again using an ordinary row.
+In each case singleton cuts supply the minimum degree bound on a
+support of size at least two. A smaller support requires no test.
+
+\subsection{The internal edges of part zero}
+Set $q_B=\floor{cM_B}$ if $M_B\ge R^{4000}$ and $q_B=0$
+otherwise. Put $q_A=q_B+\kappa r_0$. A small side has quota zero, since
+$M_A< R^{4000}$ forces $\kappa=0$. On a large side
+$|q_C-cM_C|\le\rho M_C$. This follows by cancellation of
+$c(M_A-M_B)=\kappa r_0$ when both are large, and by $M_A\ge d$
+if only $A$ is large.
+
+Select $Z_C\subseteq T_C$ of size $q_C$ so that
+\begin{equation}\label{eq:zeroZ}
+  |d_{Z_C}(x)-c d_{F^*[C]}(x)|\le 2R^{-102}d .
+\end{equation}
+For a small side the empty set works. For a large side sample each
+edge of $T_C$ independently at rate $2c$. Require the size and
+degrees to be within $\rho M_C$ and $\rho d$ of their means.
+Here and in subsequent independent assignments we use
+\eqref{eq:osc} at scale $N\ge R^{4000}$, with at most $N$ indicators,
+each on a separate coordinate. Even error $R^{-420}N$ suffices for
+$t=\tau+N/D_*^{10}$. A degree test uses scale $d$ and each edge
+meets two stars. These tests therefore fit \cref{lem:lll}.
+By \eqref{eq:zerodeg} and \eqref{eq:zerosize}, the size is within $3\rho M_C$
+of $q_C$ and the degrees within $2\rho d$ of the targets.
+Both the selected and unselected parts of $T_C$ have size at least
+$uM_C/2$. Apply \cref{lem:transfer} to these two parts, both allowed
+on all of $T_C$, with
+\[
+ m=R^{-116}M_C,\qquad K=R^{-102}d,\qquad D_{\max}=d .
+\]
+Indeed $9\rho\le R^{-116}$ and $R^{-116}+8R^{-14}<u/2$.
+This proves \eqref{eq:zeroZ}. Put
+\begin{equation}\label{eq:resid}
+ Z=Z_A\cup Z_B,\quad F=F^*\setminus Z,\quad
+ X=F[A],\quad Y=F[B],\qquad |X|-|Y|=\kappa Lr .
+\end{equation}

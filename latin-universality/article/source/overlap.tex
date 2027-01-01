@@ -1,0 +1,48 @@
+\section{Comparing two lattices}\label{sec:overlap}
+
+\begin{proof}[Proof of \cref{thm:overlap}]
+Work in the original coordinates. The two tables have the same
+reconstruction map from their free coordinates. Hence the overlap
+of the full laws equals
+\begin{equation}\label{eq:minima}
+ \sum_u\min(P_1(u),P_2(u)),\qquad
+ P_d(u)=\Prob(\fT_d=u).
+\end{equation}
+Indeed, for two probability masses the set on which the first
+dominates the second attains the variation distance. The sum in
+\eqref{eq:minima} can be restricted to $K^a$. Both arrays have
+the same $V,\mu,R$.
+
+Put $j_d=[\Gamma_d:K]$ for $d=1,2$ and let
+$\cB=\{u\in K^a:R(u)\le H/2\}$. Each $j_d$ is bounded, and we
+can choose bounded representatives of $\Gamma_d/K$ containing
+zero, since only finitely many pairs of lattices occur.
+Choose a representative in each block to make a vector $y$.
+Then $\norm y_2\le C\sqrt a$. The original coordinates also
+satisfy \eqref{eq:condition}, so
+\begin{equation}\label{eq:shifts}
+ \abs{R(u+y)-R(u)}\le \norm{V^{-1/2}y}_2/n
+       \le C h^3\sqrt a/n\le C h^{9/2}/n .
+\end{equation}
+For $u\in\cB$ the translate has radius at most $H$, and the
+two squared radii differ by $O(h^{25/4}/n)=o(\eps_n)$.
+By \cref{thm:local},
+\[
+  P_d(u+y)=(1+O(\eps_n))P_d(u).
+\]
+The $j_d^a$ translates of $\cB$ are disjoint and cover every
+point of $\Gamma_d^a$ of radius at most $H/3$, by subtracting
+its representative and using \eqref{eq:shifts}. Summing and
+applying \eqref{eq:tail} at $\rho=1/3$ gives
+\[
+  \sum_{u\in\cB}P_d(u)=j_d^{-a}(1+O(\eps_n)).
+\]
+
+Choose $d$ with $j_d=J$. Since
+$d_{\Gamma_d}j_d=[\Z^D:K]$, this $d$ gives the smaller of the two
+leading terms in \eqref{eq:local}, allowing equality.
+Thus on $\cB$ the minimum in \eqref{eq:minima} is
+$(1+O(\eps_n))P_d(u)$. The rest of the sum is $O(e^{-cH^2})$
+by the tail at $\rho=1/2$. This is $o(\eps_n J^{-a})$ since
+$a=O(h^3)$ and $J$ is bounded.
+\end{proof}

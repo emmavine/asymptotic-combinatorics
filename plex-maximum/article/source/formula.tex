@@ -1,0 +1,195 @@
+\section{A sum of powers}\label{sec:formula}
+
+Give each of the $n^2$ triples $(x,y,L(x,y))$ probability $1/n^2$.
+The three letters are pairwise independent and uniform. We also use
+such laws on three parts of a common size $m$. Let
+\[
+  \Lambda(u)=\E u_1(x)u_2(y)u_3(z),\qquad
+  \ip fg=\E\ov f g .
+\]
+Each of the three functions in a unit triple $u$ has $L^2$ norm one
+in the uniform probability measure. By Cauchy--Schwarz,
+$|\Lambda(u)|\le1$. Write $u_v$ for the value at a letter $v$ and
+$e$ for the random triple. We call $u$ \emph{stationary} of value
+$\lambda>0$ if
+\begin{equation}\label{eq:stationary}
+ \E\left[\prod_{w\in e\setminus\{v\}}u_w\,\middle|\,v\in e\right]
+       =\lambda\ov{u_v}\qquad\text{for every letter }v .
+\end{equation}
+Then $\Lambda(u)=\lambda$. Identify triples that differ by three
+constant phases of product one. On the resulting classes put
+\[
+  Z(u)=\prod_v\ov{u_v},\qquad W(u)=\lambda^m Z(u).
+\]
+The product defining $Z$ is over all $3m$ letters. In particular
+$|W(u)|\le\lambda^m$ by the arithmetic-geometric mean inequality.
+
+Let $\A_\eps(L)$ contain one representative of every stationary class
+of the square with $\lambda\ge1-\eps$.
+
+\begin{proposition}\label[proposition]{prop:powers}
+For fixed $r\ge1$ and any sufficiently small fixed $\eps>0$,
+uniformly over Latin squares of order $n$,
+\begin{equation}\label{eq:powers}
+  \frac{K_r(L)}{D_r(n)}
+      = S_r(L)+o(1),\qquad
+  S_r(L)=\frac1n\operatorname{Re}\sum_{u\in\A_\eps(L)}W(u)^r .
+\end{equation}
+\end{proposition}
+
+The error is additive. In particular we allow cancellation throughout
+the proof. Conjugation permutes the classes and conjugates the weights,
+so their sum of powers is real.
+
+\subsection{The permanent input}
+
+An array $T$ of order $m$ with nonnegative entries and all line
+sums one gives a law as above by assigning probability $T(e)/m^2$
+to each triple. Its permanent $P(T)$ is the sum of products of
+weights over sets of $m$ triples using every letter once. Write
+\[
+ B_m=\frac{(m!)^2}{m^m},\qquad
+ \kappa(T)=m^{-2}\sum_e T(e)^2 .
+\]
+We use the following parts of~\cite[Proposition~2.1]{Permanents}.
+One can choose a family $\mathcal F$ of at most $2m$ stationary
+triples, of value at least $3/4$, with distinct members of absolute
+inner product at most $1/4$ in each part, such that
+\begin{equation}\label{eq:array}
+ \frac{P(T)}{m B_m}=
+ \frac{e^{-\kappa(T)/2}}m\operatorname{Re}
+       \sum_{v\in\mathcal F}\lambda(v)^m Z(v)+o(1)
+\end{equation}
+uniformly in $T$. For fixed $J$, every triple of functions of modulus
+one with $m(1-|\Lambda|)\le J$ is within $O(\sqrt{J/m})$ in each part,
+up to constant phases, of a member with $m(1-\lambda)\le J$.
+
+We also use the geometry of~\cite[Lemma~2.2]{Maximum}, valid for every
+law with uniform independent pairs. In each part of a stationary
+triple of value at least $1-\eps$,
+\begin{equation}\label{eq:moduli}
+ |u_v|\le 1/\lambda,\qquad
+ \sum_{v\text{ in the part}}\big||u_v|^2-1\big|\le 8m(1-\lambda).
+\end{equation}
+Distinct classes have absolute inner products at most $12\eps$ in
+each part, and there are at most $(1+16\eps)m$ such classes.
+
+\subsection{The copies}
+
+Replace each letter by $r$ copies. A block consists of the $r^3$
+triples above one cell of $L$. As in~\cite[Section~3]{Plexes}, choose
+three pivots $a,b,c\in[r]$ in each block. With $v_a(i)=1-r\ind_{\{i=a\}}$,
+give the block the entries
+\[
+ T_t(x_i,y_j,z_\ell)=
+ \frac{1+t v_a(i)v_b(j)v_c(\ell)}r,\qquad |t|<1/(2r^3),
+\]
+and give every triple outside the blocks weight zero.
+The pivots can vary between blocks. The identities
+$\sum_i v_a(i)=0$ and $\sum_i v_a(i)^2=r(r-1)$ give unit line sums and
+\begin{equation}\label{eq:collision}
+ \kappa(T_t)=1/r+2\alpha t^2,\qquad \alpha=(r-1)^3/(2r).
+\end{equation}
+
+Average each function on its fibres and write $u_i=\bar u_i+u_i^\perp$
+for the orthogonal decomposition so obtained. The form of $T_t$ on
+$u$ is the form of $L$ on the three averages plus the perturbation
+on the three perpendicular parts. Indeed every mixed term vanishes
+on summing in the copy indices. The perturbation is bounded in
+absolute value by
+\[
+ \theta\prod_i\norm{u_i^\perp}_2,\qquad
+ \theta=|t|(r-1)^3<1/2,
+\]
+by entrywise domination by $\theta T_0$ and Cauchy--Schwarz.
+If $s=\max_i\norm{u_i^\perp}_2>0$, test~\eqref{eq:stationary} in a
+part attaining this maximum against $u_i^\perp$. This gives
+$\lambda s^2\le\theta s^3$. Since $s\le1$, we conclude that every
+stationary triple of value at least $3/4$ is constant on the fibres.
+Conversely, pulling back a stationary triple of $L$ preserves the
+equations and the value. The new weight is exactly
+$\lambda^{rn}Z(u)^r=W(u)^r$.
+
+\subsection{Which directions occur}
+
+We claim that, uniformly in the square, the pivots and $t$,
+\begin{equation}\label{eq:pivots}
+ \frac{P(T_t)}{n B_N}=e^{-1/(2r)-\alpha t^2}S_r(L)+o(1).
+\end{equation}
+The covering assertion in~\eqref{eq:array} is important here.
+A separated family need not be specified by a fixed cutoff.
+
+Fix $J>0$. Consider a lifted stationary triple with $N(1-\lambda)\le J$.
+Replace each entry by its phase, using $1$ at zero, to obtain $f$.
+By~\eqref{eq:moduli} the mean absolute change in each part is
+$O(J/N)$. Since all entries are bounded, telescoping the three
+factors gives $N(1-|\Lambda(f)|)=O(J)$. The mean squared change is
+also $O(J/N)$. Apply the covering assertion of~\cite[Proposition~2.1(3)]{Permanents}
+with threshold $CJ$ for a sufficiently large absolute constant $C$.
+It gives a member of $\mathcal F$ of value at least $1-CJ/N$ at distance $O(\sqrt{J/N})$ from the lift in
+each part, up to phases. Its absolute inner products with the lift
+tend to one. The separation of distinct stationary classes forces
+equality of classes. Conversely every member with $N(1-\lambda)\le J$
+comes from $\A_\eps(L)$ for large $n$. The omitted terms on either
+side, after division by $n$, have total modulus $O_r(e^{-J})$ by
+the size bounds. Apply~\eqref{eq:array} with $m=N$, let $n$ tend to
+infinity and then let $J$ tend to infinity. This proves~\eqref{eq:pivots}.
+
+\subsection{Removing repetitions}
+
+We detail the extraction from~\cite[Proposition~3.1]{Plexes} because
+its leading factor now depends on $L$ and may tend to zero.
+Choose the pivots independently and uniformly in each block and
+independently between blocks. Let $D$ run over the diagonals on
+the copies, that is, the sets of $N$ supported triples using each
+letter once. Write $m_e(D)$ for the number projecting onto the cell
+$e$. For $m$ triples in one block the $m$ copy indices in each part
+are distinct. On any $j$ of them the mean of the product of the
+$j$ pivot values $v_a$ is $1-j$, since the pivot hits one of the
+indices with probability $j/r$. Thus, with a weight $w>0$ independent
+of $D$,
+\begin{align}
+ H_n(t)&=\frac{\E P(T_t)}{n B_N}
+   = w\sum_D\prod_e p_{m_e(D)}(t),\qquad w=\frac1{n r^N B_N},
+       \label{eq:extract}\\
+ p_m(t)&=\sum_{j=0}^m\binom mj(1-j)^3t^j .\notag
+\end{align}
+For $0<t<1/(2r^3)$ we have $0<p_m(t)\le1$ by the entrywise
+positivity within the blocks and the signs of the coefficients.
+In particular $p_0=p_1=1$, $p_2=1-t^2$. No factor decreases on
+replacing $t$ by $-t$. For $m\ge3$ the cubic term alone gives
+$p_m(-t)-p_m(t)\ge16t^3\ge16t^3p_m(t)$.
+
+Along any sequence of squares, pass to a subsequence on which the
+bounded numbers $S_r(L)$ tend to $s$. By~\eqref{eq:pivots},
+$H_n(t)\to s\exp(-1/(2r)-\alpha t^2)$, so $s\ge0$. At each fixed
+positive $t$ as above the contribution in~\eqref{eq:extract} of
+diagonals using a block at least three times is at most
+$(H_n(-t)-H_n(t))/(16t^3)=o(1)$. Put
+\[
+ F_n(z)=w\sum_{D:\,\max_e m_e(D)\le2}z^{|\{e:m_e(D)=2\}|}.
+\]
+It follows that $F_n(1-t^2)\to s\exp(-1/(2r)-\alpha t^2)$.
+The coefficients are nonnegative and sum to at most $H_n(0)=O(1)$.
+A diagonal subsequence argument gives coefficientwise convergence
+on a further subsequence, hence convergence on compact subsets of
+$|z|<1$ by a geometric tail bound. The identity theorem forces
+the limit to be $s\exp(-1/(2r)-\alpha(1-z))$. Every subsequence
+therefore gives the same limit $s c_r$ at zero whenever $S_r(L)\to s$.
+
+To project injectively, choose, for every letter, a bijection from
+its $r$ occurrences in the plex to the $r$ copies. These $3n$
+choices are independent. Hence
+\[
+ F_n(0)=w(r!)^{3n}K_r(L)=\frac{K_r(L)}{nA_r(n)} .
+\]
+This proves~\cref{prop:powers}, since a sequence violating uniformity
+would still have a subsequence on which $S_r(L)$ converges.
+
+\begin{remark}\label{rmk:factor}
+The extraction also works with a different positive normalizer $b$
+in place of $n$ if $\E P(T_t)/(bB_N)$ has a bounded leading factor
+independent of $t$ multiplying $e^{-1/(2r)-\alpha t^2}$, with additive
+error $o(1)$ for each fixed $t$. The conclusion then concerns
+$K_r(L)/(b c_r A_r(n))$. We will use this with $b$ as small as one.
+\end{remark}

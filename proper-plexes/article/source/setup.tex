@@ -1,0 +1,273 @@
+\section{Common setting}\label{sec:setup}
+
+\subsection{Letters and cells}\label{sec:common}
+
+Let $\cS$ be a Latin square or a Steiner triple system of order $n$. In
+both cases we have a set $V$ of \emph{letters}, and we regard $\cS$ as a
+set of $3$-element subsets of $V$, called \emph{cells}.
+\begin{itemize}
+\item For a Latin square, $V=V_1\cup V_2\cup V_3$, where $V_1$ is the set
+of rows, $V_2$ the set of columns and $V_3$ the set of symbols. These
+sets have size $n$ and are taken to be disjoint. A cell is
+$\{v_1,v_2,v_3\}$, where $v_3$ is the symbol in row $v_1$ and column
+$v_2$. We call $1,2,3$ the \emph{types}.
+\item For a Steiner triple system, $V$ is the set of $n$ points and the cells
+are the blocks.
+\end{itemize}
+The \emph{star} of a letter $v$ is the set of cells containing $v$. A
+$k$-plex is a set of cells that contains exactly $k$ cells of each
+star. We use the following numbers.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+&$|V|$&$\rho$&$q$&$w$&$|\cS|$\\
+\midrule
+Latin square&$3n$&$n$&$n$&$2$&$n^2$\\
+Steiner triple system&$n$&$\frac{n-1}2$&$\frac{n-3}2$&$3$&
+$\frac{n(n-1)}6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each star has $\rho$ cells, so $|\cS|=\rho|V|/3$. Two distinct letters
+lie in at most one common cell. The numbers $q$ and $w$ appear in the
+next lemma. For Latin squares the function $\Phi_f$ is due to
+Pula~\cite[Theorem~3]{Pula}.
+
+\begin{lemma}\label[lemma]{lem:weight}
+For cells $e,f$ let $\Phi_f(e)=|e\cap f|$ if $e\ne f$, and
+$\Phi_f(f)=3-q$. Then $\Phi_f(e)=\Phi_e(f)$, and for all cells $f$ and letters $v$
+\begin{equation}\label{eq:weight}
+ \sum_{e\ni v}\Phi_f(e)=w .
+\end{equation}
+Moreover $\sum_f|\Phi_f(e)|\le4n$ for every cell $e$, if $n\ge9$.
+\end{lemma}
+\begin{proof}
+The symmetry is clear. Let $v\notin f$. In a Latin square, $v$
+lies in exactly one common cell with each of the two letters of $f$ of the
+other types. In a Steiner triple system it lies in exactly one
+common block with each of the three points of $f$. So the sum is $w$. If $v\in f$,
+each of the $\rho-1$ cells $e\ne f$ containing $v$ satisfies
+$|e\cap f|=1$. The sum is $\rho-1+3-q$, which is $2$ for Latin squares
+and $3$ for Steiner triple systems. Finally, $3(\rho-1)$ cells $f\neq e$ meet
+$e$, each in one letter, so the last sum is $3(\rho-1)+(q-3)\le4n$.
+\end{proof}
+
+\subsection{Phases, energy and gauges}
+
+Let $\T=\R/2\pi\Z$, and for $x\in\T$ or $x\in\R$ let $\norm x$ be the
+distance from $x$ to $2\pi\Z$. A \emph{phase} is an element
+$\theta=(\theta_v)_{v\in V}$ of $\T^V$. For a phase, or for a real
+vector indexed by $V$, and for a cell $e$, we write
+\[
+ \theta_e=\sum_{v\in e}\theta_v .
+\]
+The \emph{energy} of $\theta$ is $E(\theta)=\sum_{e\in\cS}\norm{\theta_e}^2$.
+By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:energysum}
+ E(\theta^1+\dots+\theta^j)\le j\sum_{i=1}^jE(\theta^i).
+\end{equation}
+
+A \emph{gauge} is a phase $\gamma$ of the following form. For a Latin
+square, $\gamma$ is constant on each type, and the three constants have
+sum $0$. For a Steiner triple system, $\gamma$ is constant and
+$3\gamma=0$. The gauges form a group $\Gamma$, and $\gamma_e=0$ for all
+$\gamma\in\Gamma$ and $e\in\cS$. If $k$ is admissible, then
+\begin{equation}\label{eq:gaugesum}
+ k\sum_{v\in V}\gamma_v=0\qquad(\gamma\in\Gamma).
+\end{equation}
+Indeed, the sum is already $0$ for Latin squares. For Steiner triple systems
+the left side is $\frac{kn}3\cdot3\gamma=0$, because $3\mid kn$.
+
+Let $M(\theta)$ denote any of the \emph{means} of $\theta$. For a Steiner triple
+system there is one mean,
+$M(\theta)=\frac1n\sum_{v\in V}e^{\ii\theta_v}$. For a Latin square
+there are three, $M_i(\theta)=\frac1n\sum_{v\in V_i}e^{\ii\theta_v}$.
+We use the inequalities $\frac2\pi\norm x\le|e^{\ii x}-1|\le\norm x$.
+
+\begin{lemma}[Close or far]\label[lemma]{lem:closefar}
+There are absolute constants $\eps_0>0$, $C_1$ and $n_1$ such that the
+following holds for $n\ge n_1$. If $E(\theta)\le\eps_0n^2$, then exactly
+one of the following is true.
+\begin{itemize}
+\item \emph{$\theta$ is close to $0$:} there is a gauge $\gamma$ with
+$\sum_{v}\norm{\theta_v-\gamma_v}^2\le C_1E(\theta)/n$.
+\item \emph{$\theta$ is far from $0$:} every mean satisfies
+$|M(\theta)|^2\le C_1(E(\theta)+1)/n^2$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+If $\theta$ is close to $0$, then for some gauge $\gamma$ the average of
+$\norm{\theta_v-\gamma_v}^2$ over any type is at most $C_1\eps_0$. So
+all $|M(\theta)|$ are close to $1$ when $\eps_0$ is small, and
+$\theta$ is not far from $0$. It remains to show that one of the
+alternatives holds. Put $z_v=e^{\ii\theta_v}$.
+
+\emph{Latin squares.} Write $M_i=M_i(\theta)$ and
+$\eps=E(\theta)/n^2$. For a column $v$, the
+number $z_vM_3-\overline{M_1}$ is the average, over the cells
+$e=\{v_1,v,v_3\}$ in the star of $v$, of
+$z_vz_{v_3}-\overline{z_{v_1}}=\overline{z_{v_1}}(e^{\ii\theta_e}-1)$. Hence
+\begin{equation}\label{eq:colavg}
+ \sum_{v\in V_2}|z_vM_3-\overline{M_1}|^2\le\frac1nE(\theta)=\eps n.
+\end{equation}
+The left side equals
+$n(|M_3|^2+|M_1|^2-2\Real(M_1M_2M_3))\ge n|M_3|^2(1-|M_2|^2)$. By symmetry,
+$|M_i|^2(1-|M_j|^2)\le\eps$ whenever $i\ne j$. If $|M_i|^2<\frac12$
+for all $i$, then $|M_i|^2\le2\eps$ for all $i$, and $\theta$ is far
+from $0$. Otherwise some $|M_i|^2\ge\frac12$. Then
+$1-|M_j|^2\le2\eps$ for the two other types $j$, so $|M_j|^2\ge\frac12$, and then
+$1-|M_i|^2\le2\eps$ as well. Let $\beta_i$ be the argument of $M_i$. Then
+\[
+ \sum_{v\in V_i}|z_v-e^{\ii\beta_i}|^2=2n(1-|M_i|)\le4\eps n .
+\]
+The mean over $v\in V_2$ of $z_vM_3-\overline{M_1}$ is
+$M_2M_3-\overline{M_1}$. So \eqref{eq:colavg} gives
+$|M_2M_3-\overline{M_1}|^2\le\eps$, and hence
+$\norm{\beta_1+\beta_2+\beta_3}\le C\sqrt\eps$. The gauge equal to
+$\beta_1$, $\beta_2$ and $-\beta_1-\beta_2$ on the three types then shows that
+$\theta$ is close to $0$.
+
+\emph{Steiner triple systems.} Write $M=M(\theta)$. Let $v\in V$. For a
+block $e=\{v,v',v''\}$ we have
+$z_vz_{v'}-\overline{z_{v''}}=\overline{z_{v''}}(e^{\ii\theta_e}-1)$.
+Summing over all $v'\neq v$ we get
+\[
+ \big|z_v(nM-z_v)-(n\overline M-\overline{z_v})\big|
+ \le2\sum_{e\ni v}\norm{\theta_e}.
+\]
+So $n|z_vM-\overline M|\le2+2\sum_{e\ni v}\norm{\theta_e}$, and
+\begin{equation}\label{eq:pointavg}
+ \sum_v|z_vM-\overline M|^2\le\frac8{n}+\frac{8\rho}{n^2}\cdot3E(\theta)
+ \le\frac{12(E(\theta)+1)}n .
+\end{equation}
+Let $\eps=12(E(\theta)+1)/n^2$. The left side of \eqref{eq:pointavg}
+is $n(2|M|^2-2\Real M^3)$, and
+\[
+ 2|M|^2-2\Real M^3\ge2|M|^2(1-|M|)\ge|M|^2(1-|M|^2).
+\]
+Hence $|M|^2(1-|M|^2)\le\eps$. If $|M|^2\le\frac12$, then
+$|M|^2\le2\eps$ and $\theta$ is far from $0$. Otherwise
+$1-|M|^2\le2\eps$. Let $\beta$ be the argument of $M$. As before
+$\sum_v|z_v-e^{\ii\beta}|^2\le4\eps n$. Averaging
+$z_vM-\overline M$ over $v$ and using \eqref{eq:pointavg}, we get
+$|M^2-\overline M|^2\le\eps$, so $\norm{3\beta}\le C\sqrt\eps$. Thus there is a gauge
+$\gamma$ with
+\begin{equation}\label{eq:plusone}
+ \sum_v\norm{\theta_v-\gamma}^2\le C\eps n\le\frac{C'(E(\theta)+1)}n .
+\end{equation}
+We must remove the term $1$. Let
+$\xi_v\in(-\pi,\pi]$ represent $\theta_v-\gamma$. Suppose first that
+$|\xi_v|\le1$ for all $v$. Then $|\xi_e|\le3<\pi$ and
+\[
+ E(\theta)=\sum_e\xi_e^2=\rho\sum_v\xi_v^2+\sum_{v\ne v'}\xi_v\xi_{v'}
+ =q\sum_v\xi_v^2+\Big(\sum_v\xi_v\Big)^2\ge q\sum_v\xi_v^2 ,
+\]
+so $\theta$ is close to $0$. Suppose now that $|\xi_v|>1$ for some
+$v$. By \eqref{eq:plusone}, at most $n/16$ points $v'$ have
+$|\xi_{v'}|>\frac14$, if $\eps_0$ is small and $n$ is large. So at least
+$\rho-\frac n{16}\ge\frac\rho2$ blocks $e\ni v$ have two other points with
+$|\xi_{v'}|\le\frac14$. They satisfy $\frac12\le|\xi_e|\le\pi+\frac12$ and
+$\norm{\theta_e}\ge\frac12$. Hence $E(\theta)\ge\frac\rho8\ge1$ for large $n$, and
+the term $1$ in \eqref{eq:plusone} is absorbed.
+\end{proof}
+
+We say that $\theta,\theta'$ are \emph{close} if $\theta-\theta'$ is
+close to $0$, and \emph{far} if it is far from $0$. There is an
+absolute constant $\eps_1>0$ such that closeness is an equivalence
+relation on $\{E(\theta)\le\eps_1n^2\}$. Indeed, if $\theta-\theta'$ and
+$\theta'-\theta''$ are close to $0$, then $\theta-\theta''$ has all
+its means close to $1$ in modulus. So it is not far from $0$, and by
+\cref{lem:closefar} it is close to $0$.
+
+\begin{lemma}[Packing]\label[lemma]{lem:packing}
+Let $\theta^1,\dots,\theta^N$ be pairwise far, with $E(\theta^i)\le E_0$ for all $i$.
+\begin{enumerate}
+\item[(i)] There is an absolute constant $c_0>0$ such that $E_0\le c_0n$ implies
+$N\le2n$ for large $n$.
+\item[(ii)] For every $K\ge1$ there is $C_K$ such that $E_0\le Kn\log n$ implies
+$N\le\exp(C_K\log^2n)$ for large $n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a Latin square let $V_0=V_1$ be the set of rows. For a Steiner
+triple system let $V_0=V$. The unit vectors
+$u_i=n^{-1/2}(e^{\ii\theta^i_v})_{v\in V_0}$ in $\C^n$ satisfy
+$|\ip{u_i}{u_j}|^2=|M(\theta^i-\theta^j)|^2\le\tau$ for $i\ne j$, with
+$\tau=C_1(4E_0+1)/n^2$, by \eqref{eq:energysum}. We use the inequality
+$\rank G\ge(\tr G)^2/\sum_{i,j}|G_{ij}|^2$ for positive semidefinite matrices $G$.
+
+(i) Suppose $N\ge2n+1$, and keep $2n+1$ of the vectors. Their Gram
+matrix has rank at most $n$ and at least $(2n+1)/(1+(2n+1)\tau)$. If
+$c_0$ is small and $n$ is large then $(2n+1)\tau<1$, and we have a contradiction.
+
+(ii) Here $\tau\le\tau_1:=C\log n/n$ with $C$ depending on $K$. Let
+$j=\lceil C'\log n\rceil$ with $C'$ chosen below. Suppose
+$N\ge\tau_1^{-j}$, and keep $\lceil\tau_1^{-j}\rceil$ of the vectors.
+Consider the matrix with entries $\ip{u_i}{u_{i'}}^j$. It is the Gram
+matrix of the symmetric tensors $u_i^{\otimes j}$, so its rank is at
+most $\binom{n+j-1}j\le(e(n+j)/j)^j$. Its diagonal entries are $1$ and
+the others have squared modulus at most $\tau_1^j$. So its rank is at
+least $\tau_1^{-j}/(1+2)$. This gives
+$\frac13\le(e(n+j)\tau_1/j)^j\le(2eC\log n/j)^j$. For $C'=4eC$ the
+right side is at most $2^{-j}<\frac13$, a contradiction. Hence
+$N<\tau_1^{-j}\le n^j$.
+\end{proof}
+
+\subsection{Reserved letters}
+
+For a set $X\subset V$ let $R(X)$ be the set of cells whose three
+letters all lie in $X$. Since two letters determine at most one
+cell, $|R(X)|\le|X|^2$ and each letter lies in at most $|X|$ cells of
+$R(X)$. Put
+\begin{equation}\label{eq:EX}
+ E_X(\theta)=\sum_{e\notin R(X)}\norm{\theta_e}^2,\qquad
+ E_X(\theta)\le E(\theta)\le E_X(\theta)+\pi^2|X|^2 .
+\end{equation}
+If a cell $f$ contains no letter of $X$, then $\Phi_f=0$ on $R(X)$.
+
+\subsection{A quadratic identity}
+
+For $\xi\in\R^V$ put $\norm\xi^2=\sum_v\xi_v^2$. Let $\cH\subset\R^V$ be
+the following subspace. For Latin squares, $\cH$ is the set of $\xi$ whose sums over
+the rows, over the columns and over the symbols are equal. For Steiner triple
+systems, $\cH=\R^V$. For
+Latin squares, the orthogonal complement of $\cH$ is the space of
+\emph{real gauges}, that is, vectors that are constant on each type
+with three constants of sum $0$. For Steiner triple systems the only real gauge
+is $0$.
+
+\begin{lemma}\label[lemma]{lem:quad}
+\begin{enumerate}
+\item[(i)] If $\xi\in\cH$ then $\sum_e\xi_e^2=q\norm\xi^2+
+a(\sum_v\xi_v)^2$, with $a=\frac23$ for Latin squares and $a=1$ for
+Steiner triple systems.
+\item[(ii)] If $\xi\in\R^V$ is supported on a set $V'\subset V$ then
+$\sum_e\xi_e^2\ge(q-2|V'|)\norm\xi^2$.
+\item[(iii)] For all $\xi\in\R^V$ we have $\sum_e\xi_e^2\le3\rho\norm\xi^2$,
+$\sum_{e\in R(X)}\xi_e^2\le3|X|\,\norm\xi^2$, and
+$\sum_{e\ni v}(\xi_e-\xi_v)^2\le2\norm\xi^2$ for each letter $v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Expanding the squares, $\sum_e\xi_e^2=\rho\norm\xi^2+\sum\xi_v\xi_{v'}$, where
+the last sum is over ordered pairs of distinct letters in a common cell. For
+Steiner triple systems it is $(\sum\xi_v)^2-\norm\xi^2$. For Latin squares it is
+$2(A_1A_2+A_1A_3+A_2A_3)$, with $A_i=\sum_{v\in V_i}\xi_v$. On $\cH$ it
+is $6A_1^2=\frac23(\sum_v\xi_v)^2$. In general it is at least
+$-2(A_1^2+A_2^2+A_3^2)\ge-2|V'|\norm\xi^2$. This proves (i) and
+(ii). For (iii), use $\xi_e^2\le3\sum_{v\in e}\xi_v^2$ and count the
+cells containing a letter. In the last sum use
+$(\xi_e-\xi_v)^2\le2\sum_{v'\in e\setminus\{v\}}\xi_{v'}^2$, and the fact that each
+$v'\neq v$ is in at most one cell with $v$.
+\end{proof}
+
+\subsection{Conventions}\label{sec:conv}
+
+From now on $\ell=\log n$. The letters $C,c>0$ denote constants that
+may change from line to line. They are absolute in \cref{sec:arith}, and
+depend only on $\alpha$ and $m$ afterwards. The order $n$ is always assumed large
+in terms of these parameters, and all $O(\cdot)$ and $o(\cdot)$ are uniform in
+$\cS$ and in $k_1,\dots,k_m$. We use the parameters
+\begin{equation}\label{eq:parameters}
+ T=\ell^4,\qquad\zeta=\ell^{-3},\qquad K_*=\ell^{10} .
+\end{equation}

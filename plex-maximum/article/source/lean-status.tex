@@ -1,0 +1,38 @@
+\newcommand{\leanabstract}{The theorems and the formula for the sum of powers have been verified in Lean 4.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+
+The accompanying development uses Lean 4.36.0 and Mathlib 4.36.0.
+The statements in \texttt{Challenge.lean} and the proofs imported by
+\texttt{Solution.lean} use the namespace \texttt{PlexExtrema}.
+The objects counted are sets of $rn$ cells with all degrees at most
+$r$, which forces equality. The index is fixed before the error
+tolerance and the order threshold.
+
+\begingroup\emergencystretch=2em
+For \cref{thm:maximum} see
+\texttt{maximum\_all\_orders} and \texttt{admissible\_maximizers}.
+The latter and \texttt{even\_admissible} give \cref{thm:duplex} at
+$r=2$. The results on stability and the cost of edits are
+\texttt{half\_stability}, \texttt{stability\_iff},
+\texttt{edit\_cost} and \texttt{strict\_loss}.
+The two parts of \cref{thm:group} are
+\texttt{group\_obstruction} and \texttt{group\_estimate}.
+In \texttt{binary\_approximation} the estimate~\eqref{eq:turn} holds
+to any fixed accuracy for sufficiently small $4s/n$ and large $n$.
+The bound~\eqref{eq:budget} and \cref{thm:rare} are
+\texttt{weighted\_bound} and \texttt{rare\_duplexes}.\par\endgroup
+
+In \texttt{power\_formula} the functions have Euclidean norm one
+and are multiplied by $\sqrt n$ in the product of coordinates.
+The result controls the real part for every choice of representatives.
+The formal proof identifies the classes on copies at a sufficiently
+small cutoff by separation and projection to the flat array. It
+also works for polystochastic arrays supported on the blocks and
+dominating $T_0/2$. For the extraction it treats a small or negative
+real part by an upper bound and uses a relative estimate for the
+remaining case. For groups it uses uniform errors tending to zero
+per character. The identity that the sum is real, the cutoff $3/4$
+for the special perturbations and the sharper intermediate errors
+in \cref{sec:groups} are outside the formal claims.
+}

@@ -1,0 +1,385 @@
+\section{The integral and its Gaussian model}\label{sec:gauss}
+
+\subsection{Random colouring}\label{sec:colouring}
+
+Let $k_1,\dots,k_m$ be as in \cref{thm:partition}. We may assume that
+$\alpha<\frac13$, since the statement for a smaller $\alpha$ is stronger. We order the $k_i$ so that
+$k_m$ is the largest, and write $\kappa_i=k_i/\rho$. By \eqref{eq:largepart},
+$\sum_{i<m}\kappa_i\le\frac23-\alpha$. So we can apply \cref{prop:prob} to each
+$k_i$ with $i<m$. This gives functions $p^1,\dots,p^{m-1}$, with the
+\emph{same} sets $X$ and $G$. Let
+\[
+ p^m=1-\sum_{i<m}p^i .
+\]
+All star sums of $p^m$ are $\rho-\sum_{i<m}k_i=k_m$. If $e\in R(X)$, then
+$p^m_e=1$. If $e\notin R(X)$, then
+$\sum_{i<m}p^i_e\le\frac32(\frac23-\alpha)+C\zeta\leq1-\alpha$. So with
+$c=c(\alpha,m)>0$ we have
+\begin{equation}\label{eq:prange}
+ c\le p^i_e\le1-c\quad(e\notin R(X)),\qquad
+ p^i_e=\kappa_i+O(\zeta)\quad(e\in G)\qquad(1\le i\le m).
+\end{equation}
+
+Give each cell $e$ a random colour, equal to $i$ with
+probability $p^i_e$, independently. Let $\mathsf P$ be the
+probability that for each $i$ the cells of colour $i$ form a
+$k_i$-plex. It is enough to require this for $i<m$, because every star
+has $\rho$ cells. Let $d=m-1$. We now consider vectors
+$\theta=(\theta^1,\dots,\theta^d)$ of phases, that is, elements of the group
+$(\T^V)^d$. For such $\theta$ we write
+$\theta_v=(\theta^1_v,\dots,\theta^d_v)\in\T^d$ and
+$\theta_e=\sum_{v\in e}\theta_v\in\T^d$. By Fourier inversion,
+\begin{equation}\label{eq:fourier}
+ \mathsf P=(2\pi)^{-d|V|}\int_{(\T^V)^d}\cI(\theta)\,d\theta,\qquad
+ \cI(\theta)=\prod_{e}\hp_e(\theta_e)\cdot
+ e^{-\ii\sum_{i\le d}k_i\sum_v\theta^i_v},
+\end{equation}
+where $\hp_e(t)=p^m_e+\sum_{i\le d}p^i_ee^{\ii t_i}$ for $t\in\T^d$. If
+$e\in R(X)$ then $\hp_e=1$. The group $\Gamma^d$ of gauges acts
+on $(\T^V)^d$ by translations. By \eqref{eq:gaugesum}, $\cI$ is invariant.
+
+For vectors we put $\norm{t}^2=\sum_i\norm{t_i}^2$ for $t\in\T^d$,
+$E(\theta)=\sum_iE(\theta^i)$ and $E_X(\theta)=\sum_iE_X(\theta^i)$. We say that
+$\theta$ and $\theta'$ are close if $\theta^i$ and $\theta'^i$ are close for each
+$i$. For real vectors, $|\cdot|$ is the Euclidean norm in $\R^d$, and
+$\norm\xi^2=\sum_v|\xi_v|^2$, $\norm\xi_\infty=\max_v|\xi_v|$ for
+$\xi\in(\R^V)^d$.
+
+\subsection{A smooth minorant}
+
+Let $e\notin R(X)$. With $t_m=0$ we have
+$1-|\hp_e(t)|^2=h_e(t)$, where
+\[
+ h_e(t)=2\sum_{1\le i<j\le m}p^i_ep^j_e(1-\cos(t_i-t_j))\in[0,1].
+\]
+Let $\chi:\R\to[0,1]$ be a smooth function equal to $1$ on
+$(-\infty,\frac14]$ and to $0$ on $[\frac12,\infty)$. Put
+\[
+ b(h)=\begin{cases}
+  \chi(h)(-\log(1-h)-h)&0\le h<\tfrac12,\\
+  0&\tfrac12\le h\le1.
+ \end{cases}
+\]
+Thus $b$ is smooth even at the cutoff and we need no logarithm at $h=1$.
+Define
+\[
+ \omega_e=\tfrac12(h_e+b(h_e))\ (e\notin R(X)),\qquad
+ \omega_e=0\ (e\in R(X)),
+\]
+and $\Omega(\theta)=\sum_e\omega_e(\theta_e)$. Let $\bv_e$ be the symmetric matrix
+$\diag(p^i_e)_{i\le d}-(p^i_ep^j_e)_{i,j\le d}$, which is $0$ if $e\in R(X)$.
+
+\begin{lemma}\label[lemma]{lem:minorant}
+Let $e\notin R(X)$. The function $\omega_e$ on $\T^d$ is even and has derivatives up to
+order $4$ bounded by $C$. Moreover
+\begin{equation}\label{eq:minorant}
+ c\norm t^2\le\omega_e(t)\le C\norm t^2,\qquad
+ |\hp_e(t)|\le e^{-\omega_e(t)},
+\end{equation}
+with equality in the last inequality if $|t|\le t_0$, for a constant $t_0>0$. The Hessian
+matrix of $\omega_e$ at $0$ is $\bv_e$, and $\bv_e\ge c\,\mathrm{Id}$.
+Consequently
+\begin{equation}\label{eq:Omega}
+ |\cI(\theta)|\le e^{-\Omega(\theta)},\qquad
+ cE_X(\theta)\le\Omega(\theta)\le CE_X(\theta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Evenness, regularity and the formula for $h_e$ are clear. For
+$0\le h_e<1$ the inequality $-\log(1-h_e)\ge h_e$ gives
+$\frac12h_e\le\omega_e\le-\frac12\log(1-h_e)$, with equality on the right
+if $h_e\le\frac14$. If $h_e=1$, then $\omega_e=\frac12$ and
+$|\hp_e|=0$, so the bounds $\omega_e\ge h_e/2$ and
+$|\hp_e|\le e^{-\omega_e}$ still hold. Also
+$\frac12h_e(t)\ge p^m_e\sum_{i\le d}p^i_e(1-\cos t_i)\ge c\norm t^2$. The upper bound
+$\omega_e\leq C\norm t^2$ follows from regularity, as $\omega_e$ is even and vanishes at $0$.
+Near $0$, $\omega_e(t)=\frac12h_e(t)+O(|t|^4)$ and
+$h_e(t)=\sum_{i<j}p^i_ep^j_e(t_i-t_j)^2+O(|t|^4)$. The quadratic form
+here is $\sum_{i\le d}p^i_et_i^2-(\sum_{i\le d}p^i_et_i)^2$, the
+variance of $t_i$ under $p_e$. It is at least
+$p^m_e\sum_{i\le d}p^i_et_i^2$.
+\end{proof}
+
+\subsection{Quotient by the gauges}
+
+Let $\cH^d=\cH\otimes\R^d$ be the space of $\xi\in(\R^V)^d$ with all $\xi^i\in\cH$.
+Let $\mu$ be the Haar measure on the quotient group $(\T^V)^d/\Gamma^d$,
+normalised so that the projection from $\cH^d$ (with Lebesgue
+measure) to the quotient preserves measure locally. This is possible because $\cH$ is a
+complement of the space of real gauges.
+
+\begin{lemma}\label[lemma]{lem:quotient}
+\begin{enumerate}
+\item[(i)] There is $c_n\ge1$ such that
+$\int_{(\T^V)^d}h\,d\theta=c_n\int h\,d\mu$ for every integrable $\Gamma^d$-invariant
+function $h$.
+\item[(ii)] Let $\cC,\cD\subset(\T^V)^d$ be measurable and $\cC$ be $\Gamma^d$-invariant. Suppose
+that for each $\theta\in\cC$ there is $\gamma^*\in\Gamma^d$ such that
+$\theta-\gamma^*-\gamma\in\cD$ for all $\gamma\in\Gamma^d$ with
+$\norm{\gamma^i_v}\le\frac1n$ for all $i,v$. Then for every invariant $h\ge0$
+\[
+ \int_{\cC}h\,d\mu\le n^C\int_{\cC\cap\cD}h\,d\theta .
+\]
+\item[(iii)] Let $0<r\le1$ and let $h\ge0$ be a function on $(\R^V)^d$ that is invariant under
+translation by real gauges. Then
+\[
+ \int_{\xi\in(\R^V)^d,\ \norm\xi_\infty\le r}h(\xi)\,d\xi
+ \le n^C\int_{\xi\in\cH^d,\ \norm\xi_\infty\le10r}h(\xi)\,d\xi .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) It is enough to treat $d=1$. The formula holds for some $c_n$ by invariance. For Steiner
+triple systems $c_n=|\Gamma|=3$. For Latin squares fix a row and a
+column and let $\T^{V}_0$ be the set of phases that vanish at these two
+letters. Each $\theta$ is uniquely the sum of a gauge and an element of
+$\T^V_0$. So $\int_{\T^V}h=(2\pi)^2\int_{\T^V_0}h$. The projection
+from $\T^V_0$ to the quotient is locally, in terms of $\cH$, the
+orthogonal projection of a coordinate subspace onto $\cH$, because $\cH$ is the
+orthogonal complement of the real gauges. It does not increase
+volume. So $\int h\,d\mu\le\int_{\T^V_0}h$ for $h\ge0$, and
+$c_n\ge(2\pi)^2$.
+
+(ii) We have $\int_{(\T^V)^d}h\,d\theta=\int\int h(\theta+\gamma)\,
+d\gamma\,d\mu(\theta)$, where $d\gamma$ is the Haar measure of total mass
+$c_n$ on $\Gamma^d$. The gauges with $\norm{\gamma^i_v}\le\frac1n$
+have mass at least $c_n\cdot cn^{-2d}\ge cn^{-2d}$. Apply this to
+$h\bOne_{\cC\cap\cD}$.
+
+(iii) Write $\xi=\xi'+\gamma$ with $\xi'\in\cH^d$ and $\gamma$ a real
+gauge. For Latin squares, the values of $\gamma$ on the three types are the
+averages of $\xi$ on these types minus the mean of the three averages. So
+$\norm\gamma_\infty\le2r$ and $\norm{\xi'}_\infty\le3r$. The possible $\gamma$ lie in a ball of radius
+$2r\sqrt{3n}$ in dimension $2d$, whose volume is at most $n^C$. For Steiner triple systems
+$\gamma=0$.
+\end{proof}
+
+\subsection{The quadratic form}
+
+Let
+\[
+ Q(\xi)=\sum_{e}\bv_e(\xi_e,\xi_e)\qquad(\xi\in(\R^V)^d).
+\]
+It is invariant under real gauges. By \cref{lem:quad}(i),(iii) and
+\cref{lem:minorant},
+\begin{equation}\label{eq:Qbounds}
+ cn\norm\xi^2\le Q(\xi)\ (\xi\in\cH^d),\qquad Q(\xi)\le Cn\norm\xi^2\
+ (\xi\in(\R^V)^d).
+\end{equation}
+For the lower bound note that
+$\sum_{e\notin R(X)}|\xi_e|^2\ge(q-3|X|)\norm\xi^2$ on $\cH^d$. Let
+\[
+ Z=\int_{\cH^d}e^{-Q(\xi)/2}\,d\xi,\qquad e^{-Cn\ell}\le Z\le1 .
+\]
+From now on $\Prob$ and $\E$ refer to a random $\xi\in\cH^d$ with density
+$e^{-Q/2}/Z$, unless stated otherwise. For $e,f\notin R(X)$ let
+$\sigma_{ef}=\E\,\xi_e\xi_f^\top\in\R^{d\times d}$. Let $\sigma=(\sigma_{ef})$ be the
+corresponding operator on $(\R^d)^{\cS\setminus R(X)}$. We fix the box size
+\begin{equation}\label{eq:s}
+ s=\ell^2n^{-1/2}.
+\end{equation}
+
+We use two standard facts about a standard Gaussian vector $x$ in $\R^N$ and a
+polynomial $P$ of degree at most $j$ in $x$, where $j\ge1$.
+Hypercontractivity gives
+\begin{equation}\label{eq:hyper}
+ \big(\E|P|^r\big)^{1/r}\le(r-1)^{j/2}\big(\E P^2\big)^{1/2}
+ \qquad(r\ge2).
+\end{equation}
+It follows from~\cite[Theorem~11.23 and Proposition~11.37]{ODonnell}, by writing $P$ as the
+image of a polynomial under the noise operator with parameter $(r-1)^{-1/2}$. Applying this to $P-\E P$ and using Markov's inequality gives
+\begin{equation}\label{eq:tail}
+ \Prob\big(|P-\E P|>t\,(\Var P)^{1/2}\big)\le Ce^{-ct^{2/j}}\qquad(t\geq0),
+\end{equation}
+with $C,c$ depending on $j$. Indeed, if $\Var P>0$ and $t\ge2$,
+take $r=1+(t/2)^{2/j}$ to get $2^{-r}$. Increase $C$ for $0\le t<2$.
+If $\Var P=0$ the event has probability zero for every $t$.
+The second fact is the Poincar\'e inequality
+\begin{equation}\label{eq:poincare}
+ \Var P\le\E|\nabla P|^2 .
+\end{equation}
+It follows from the decomposition $P=\sum_iP_i$ into eigenfunctions of
+the operator $\cL=\sum_a(\partial_a^2-x_a\partial_a)$. Here $\cL P_i=-iP_i$, the $P_i$ are orthogonal, and
+\begin{equation}\label{eq:parts}
+ \E\,\ip{\nabla P}{\nabla h}=-\E\,(\cL P)h
+\end{equation}
+for polynomials $P$ and for smooth $h$ whose derivatives have at most polynomial
+growth. So $\E|\nabla P|^2=\sum_ii\,\E P_i^2\ge\sum_{i\ge1}\E P_i^2$.
+
+We apply this to $\xi$, written as a linear image of a standard Gaussian vector $x$
+in $\R^{\dim\cH^d}$. Write $\xi_e=A_ex$ with a matrix $A_e$ for $e\notin R(X)$. Then
+$A_eA_f^\top =\sigma_{ef}$, and for vectors $u_e\in\R^d$
+\begin{equation}\label{eq:gradnorm}
+ \Big|\sum_eA_e^\top u_e\Big|^2=\sum_{e,f}\ip{u_e}{\sigma_{ef}u_f}
+ \le\norm\sigma_{\op}\sum_e|u_e|^2 .
+\end{equation}
+
+\newpage
+\begin{lemma}\label[lemma]{lem:gauss}
+Sums are over $e\notin R(X)$. For each such $e$ let
+$b_e$, $\tau_e$ and $\eta_e$ be symmetric multilinear forms on $\R^d$ of degree $2$,
+$3$ and $4$ with $|\tau_e|,|\eta_e|\le C$.
+\begin{enumerate}
+\item[(a)] $\E|\xi_v|^2\le\frac Cn$, $|\sigma_{ef}|\le\frac Cn$,
+$\norm\sigma_{\op}\le C$, $\tr(\sigma^2)\le Cn$ and
+$\Prob(\norm\xi_\infty>s)\le e^{-c\ell^4}$.
+\item[(b)] $P_2=\sum_eb_e(\xi_e,\xi_e)$ satisfies
+$\Var P_2\le\frac Cn\sum_e|b_e|^2$.
+\item[(c)] $P_4=\sum_e\eta_e(\xi_e,\xi_e,\xi_e,\xi_e)$ satisfies
+$|\E P_4|\le C$ and $\Var P_4\le\frac Cn$.
+\item[(d)] If a polynomial $P$ of degree at most $4$ in $\xi$ has
+$\Var P\le\ell^5/n$, then
+$\Prob(|P-\E P|>n^{-1/8})\le e^{-n^{0.1}}$.
+\item[(e)] For every constant $C'$ there is a constant $C''$ such that
+\[
+ \int_{\xi\in\cH^d,\ \norm\xi_\infty\le s}
+ e^{-Q(\xi)/2+C'\sum_e|\xi_e|^4}d\xi\le C''Z.
+\]
+\item[(f)] $P_3=\sum_e\tau_e(\xi_e,\xi_e,\xi_e)$ satisfies
+$\Var P_3\le C$ and
+\[
+ \E e^{-\ii P_3/6}=e^{-\Var(P_3)/72}+O(n^{-1/2}).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:Qbounds} the covariance matrix of $\xi$ is at most
+$\frac1{cn}\mathrm{Id}$. This gives the first two bounds. The operator $\sigma$ is
+the image of this covariance matrix under $\xi\mapsto(\xi_e)_e$, whose squared norm
+is at most $3\rho$. So $\norm\sigma_{\op}\le C$. The rank of $\sigma$ is at
+most $3dn$, so $\tr(\sigma^2)\le Cn$. The last bound is the Gaussian tail and a union
+bound over $v$, since $ns^2=\ell^4$.
+
+(b) Here $\nabla P_2=2\sum_eA_e^\top b_e(\xi_e,\cdot)$. By
+\eqref{eq:gradnorm}, $\E|\nabla P_2|^2\le C\sum_e|b_e|^2\,\E|\xi_e|^2$. Use
+\eqref{eq:poincare} and (a).
+
+(c) We have $\E|\xi_e|^4\le Cn^{-2}$, so $|\E P_4|\le C$. As in (b),
+$\E|\nabla P_4|^2\le C\sum_e\E|\xi_e|^6\le Cn^2n^{-3}$.
+
+(d) If $\Var P=0$ the probability is zero. Otherwise apply \eqref{eq:tail} with $j=4$ and
+$t=n^{-1/8}(\Var P)^{-1/2}\ge n^{3/8}\ell^{-5/2}$. Then
+$t^{1/2}\ge n^{0.15}$.
+
+(e) If $\norm\xi_\infty\le s$, then
+$\sum_e|\xi_e|^4\le n^2(3s)^4=81\ell^8$. By (c) and (d), applied to
+$\sum_e|\xi_e|^4$, this sum is at most $C$ outside an event of
+probability $e^{-n^{0.1}}$. So the integral is at most
+$Z(e^{C}+e^{C\ell^8-n^{0.1}})$.
+
+(f) As in (b), $\E|\nabla P_3|^2\le C\sum_e\E|\xi_e|^4\le C$. So
+$\Var P_3\le C$. We split $P_3=H_1+H_3$, where
+\[
+ H_1=\sum_e\ip{l_e}{\xi_e},\qquad \ip{l_e}{t}=3\sum_{a,b\le d}(\sigma_{ee})_{ab}\,
+ \tau_e(\epsilon_a,\epsilon_b,t),
+\]
+and $(\epsilon_a)$ is the standard basis of $\R^d$. The Laplacian of
+$\tau_e(\xi_e,\xi_e,\xi_e)$ in $x$ is $2\ip{l_e}{\xi_e}$. Hence
+$\cL P_3=2H_1-3P_3$, $\cL H_1=-H_1$, and so
+$\cL H_3=-3H_3$. Let $\phi(y)=\E e^{\ii yP_3}$. By \eqref{eq:parts},
+\begin{align*}
+ \phi'(y)&=\ii\,\E(H_1+H_3)e^{\ii yP_3}
+ =\ii\,\E\ip{\nabla(H_1+\tfrac13H_3)}{\nabla e^{\ii yP_3}}
+ =-y\,\E\big[\mathcal G e^{\ii yP_3}\big],\\
+ \mathcal G&=\ip{\nabla H_1+\tfrac13\nabla H_3}{\nabla H_1+\nabla H_3}.
+\end{align*}
+The same computation with $P_3$ in place of $e^{\ii yP_3}$ gives
+$\E\mathcal G=\E P_3^2=\Var P_3$. Here $\E P_3=0$, since $P_3$ is odd. So
+$\phi'(y)=-y\Var(P_3)\phi(y)+O(|y|(\Var\mathcal G)^{1/2})$. Since
+$\phi(0)=1$, integrating this linear equation we get
+\[
+ \big|\phi(y)-e^{-y^2\Var(P_3)/2}\big|\le\tfrac{y^2}2(\Var\mathcal G)^{1/2}.
+\]
+With $y=-\frac16$, it remains to show that
+$\Var\mathcal G\le\frac Cn$. We have
+\[
+ \mathcal G=|\nabla H_1|^2+\tfrac43\ip{\nabla H_1}{\nabla H_3}+\tfrac13|\nabla H_3|^2 .
+\]
+Here $\nabla H_1=\sum_eA_e^\top l_e$ is constant, and $|l_e|\le\frac Cn$. Also
+$\nabla H_3=3\sum_eA_e^\top y_e$, where $y_e\in\R^d$ is defined by
+\[
+ \ip{y_e}{t}=\tau_e(\xi_e,\xi_e,t)-\tfrac13\ip{l_e}t .
+\]
+Note that $\E y_e=0$.
+
+\emph{The second term.} We have
+$\ip{\nabla H_1}{\nabla H_3}=3\sum_f\ip{(\sigma l)_f}{y_f}$. Up to a constant this
+is a form as in (b), with $|b_f|\le C|(\sigma l)_f|$. Its variance is
+at most $\frac Cn\norm{\sigma l}^2\le\frac Cn\sum_e|l_e|^2\le\frac Cn$.
+
+\emph{The third term.} We have $|\nabla H_3|^2=9\ip y{\sigma y}$ with $y=(y_e)$. By the
+chain rule,
+\[
+ \nabla\ip y{\sigma y}=4\sum_eA_e^\top r_e,\qquad
+ \ip{r_e}{t}=\tau_e(\xi_e,(\sigma y)_e,t).
+\]
+By \eqref{eq:gradnorm}, the Cauchy--Schwarz inequality and \eqref{eq:hyper} with
+$r=4$,
+\[
+ \E|\nabla\ip y{\sigma y}|^2\le C\sum_e\E|\xi_e|^2|(\sigma y)_e|^2
+ \le\frac Cn\sum_e\E|(\sigma y)_e|^2=\frac Cn\,\E\norm{\sigma y}^2 .
+\]
+Let $\cK_y$ be the covariance operator of $y$. If $(u_e)$ is a unit vector, then $\sum_e\ip{u_e}{y_e}$ is, up to
+a constant, a form as in (b) with $|b_e|\le C|u_e|$, so its variance is at most
+$\frac Cn$. Hence $\norm{\cK_y}_{\op}\le\frac Cn$, and
+$\E\norm{\sigma y}^2=\tr(\sigma\cK_y\sigma)\le\frac Cn\tr(\sigma^2)\le C$.
+By \eqref{eq:poincare}, $\Var\ip y{\sigma y}\le\frac Cn$. This proves
+$\Var\mathcal G\le\frac Cn$.
+\end{proof}
+
+\subsection{The variance on a typical cell}
+
+Let $\bv_0=\diag(\kappa_i)_{i\le d}-(\kappa_i\kappa_j)_{i,j\le d}$. By
+\eqref{eq:prange}, $\bv_0\geq c\,\mathrm{Id}$ and $\bv_e=\bv_0+O(\zeta)$ for $e\in G$.
+
+\begin{lemma}\label[lemma]{lem:typical}
+Let $\varsigma_n=\frac1n(3-\frac2n)$ for Latin squares and
+$\varsigma_n=\frac1q(3-\frac9{q+n})$ for Steiner triple systems. Then for every
+$f\in G$
+\[
+ \sigma_{ff}=\varsigma_n\bv_0^{-1}+O\Big(\frac\zeta n\Big).
+\]
+\end{lemma}
+\begin{proof}
+Let $\cQ$ and $\cQ_0$ be the symmetric operators on $\cH^d$ such that
+$\ip\xi{\cQ\xi}=Q(\xi)$ and
+$\ip\xi{\cQ_0\xi}=\sum_{e\in\cS}\bv_0(\xi_e,\xi_e)$. By \cref{lem:quad}(i),
+$\cQ_0$ is the tensor product of $q\,\mathrm{Id}+a\bOne\bOne^\top$ on $\cH$ and
+$\bv_0$ on $\R^d$. The vector $\bOne\in\R^V$ lies in $\cH$, and so does the indicator vector
+$\bOne_f$ of $f$. A direct computation gives
+\[
+ (q\,\mathrm{Id}+a\bOne\bOne^\top)^{-1}\bOne_f=
+ \begin{cases}
+ \frac1n(\bOne_f-\frac2{3n}\bOne)&\text{for Latin squares},\\[2pt]
+ \frac1q(\bOne_f-\frac3{q+n}\bOne)&\text{for Steiner triple systems},
+ \end{cases}
+\]
+and the scalar product of this vector with $\bOne_f$ is $\varsigma_n$. Let $u,u'\in\R^d$ be
+unit vectors, $y=\cQ_0^{-1}(\bOne_f\otimes u)$ and
+$z=\cQ^{-1}(\bOne_f\otimes u')$. Then
+\[
+ \ip u{\sigma_{ff}u'}=\ip{\bOne_f\otimes u}{z},\qquad
+ \varsigma_n\ip u{\bv_0^{-1}u'}=\ip{y}{\bOne_f\otimes u'},
+\]
+and the difference is
+\[
+ \ip{\cQ_0y}z-\ip y{\cQ z}=\sum_{e\in\cS}(\bv_0-\bv_e)(y_e,z_e).
+\]
+By \eqref{eq:Qbounds}, $\norm y,\norm z\le\frac Cn$. By the formula above,
+$|y_v|\le Cn^{-2}$ for $v\notin f$. We split the sum into three parts.
+\begin{itemize}
+\item \emph{Cells $e\in G$.} The part is at most
+$C\zeta(\sum_e|y_e|^2)^{1/2}(\sum_e|z_e|^2)^{1/2}\le C\zeta
+n\norm y\norm z\le\frac{C\zeta}n$.
+\item \emph{Cells $e\notin G$ without letters in $X$.} Each letter lies in
+at most $\zeta n$ of them. So the sums of $|y_e|^2$ and $|z_e|^2$
+over these cells are at most $3\zeta n\norm y^2$ and $3\zeta n\norm z^2$, and
+the bound is the same.
+\item \emph{Cells with a letter in $X$.} Since $f\cap X=\varnothing$, we have
+$|y_v|\le Cn^{-2}$ for $v\in X$. A letter outside $X$ lies in at most
+$|X|$ of these cells. So the sum of $|y_e|^2$ over these cells is at most
+$C(|X|\,n\cdot n^{-4}+|X|\,\norm y^2)\le C|X|n^{-2}$. Also
+$\sum_e|z_e|^2\le Cn\norm z^2\le\frac Cn$. The part is at most
+$C|X|^{1/2}n^{-3/2}\le\frac\zeta n$.\qedhere
+\end{itemize}
+\end{proof}

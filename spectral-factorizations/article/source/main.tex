@@ -1,0 +1,50 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={One-factorizations under a one-sided spectral gap},pdfauthor={Emma Vine},
+  pdfsubject={Graph factorization and edge colouring},
+  pdfkeywords={One-factorization, spectral gap, expander, perfect matching, edge colouring}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title[One-factorizations and a one-sided gap]{One-factorizations under a one-sided spectral gap}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 05C70, 05C15. Secondary 05C50, 05C30, 05C80}
+\keywords{One-factorization, spectral gap, edge expansion, perfect matching, edge colouring}
+\begin{abstract}
+Let $G$ be a simple $d$-regular graph of even order $n$.
+We prove that for some absolute $a>0$, if $d$ is sufficiently large
+and the second largest adjacency eigenvalue is at most $d-d^{1-a}$,
+then $G$ has a one-factorization. The least eigenvalue is unrestricted.
+For numbered factors the logarithm of the number of factorizations,
+divided by $nd/2$, is $\log d-2+O(d^{-c})$ for an absolute $c>0$,
+uniformly in $n$ and $G$. This gives the exponential base sought by
+Ferber and Jain even when $d$ grows arbitrarily slowly with $n$.
+The same conclusions hold under an edge expansion condition.
+\leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{outline}
+\input{tools}
+\input{sampling}
+\input{bisections}
+\input{weights}
+\input{assignments}
+\input{closing}
+\input{entropy}
+\input{double}
+\input{partial}
+\input{reserve}
+\input{conclusion}
+\leansection
+\input{disclosure}
+\input{references}
+\end{document}

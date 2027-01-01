@@ -1,0 +1,139 @@
+version: "v0.4"
+
+project:
+  name: "One-factorizations under a one-sided spectral gap"
+  description: >-
+    A large-degree regular simple graph of positive even order has a one-factorization
+    under an upper bound on the second largest adjacency eigenvalue, with no restriction
+    on the least eigenvalue. The logarithm of the number of ordered one-factorizations
+    per edge is log d - 2 with a power error. The degree threshold is independent of
+    the order. The proof also gives both conclusions from edge expansion.
+  authors: ["Emma Vine"]
+  responsible_maintainers: ["Emma Vine"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C15", "05C50", "05C30", "05C80"]
+
+sources:
+  - title: "One-factorizations under a one-sided spectral gap"
+    authors: ["Emma Vine"]
+    type: "original-proof"
+    relationship: "formalizes"
+    location: "Theorems 1.1, 1.2 and 1.3 in ../article/spectral-factorizations.pdf"
+    note: "The two Rayleigh formulations used in the proof are also included."
+  - title: "1-factorizations of pseudorandom graphs"
+    authors: ["Asaf Ferber", "Vishesh Jain"]
+    id: "arXiv:1803.10361"
+    type: "paper"
+    relationship: "background"
+    location: "Theorems 1.1 and 1.6 and Section 7"
+    note: "Counting question for pseudorandom graphs."
+  - title: "Regular bipartite decompositions of pseudorandom graphs"
+    authors: ["Asaf Ferber", "Bryce Frederickson", "Dingjia Mao", "Liana Yepremyan", "Yizhe Zhu"]
+    id: "arXiv:2410.12981"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem 1.3 and Corollary 1.4"
+    note: "Existence under an absolute bound on the nonprincipal eigenvalues."
+  - title: "Number of 1-factorizations of regular high-degree graphs"
+    authors: ["Asaf Ferber", "Vishesh Jain", "Benny Sudakov"]
+    id: "arXiv:1803.10360"
+    type: "paper"
+    relationship: "background"
+    note: "Precedent for setting aside a regular graph before counting."
+
+related_formalizations:
+  - id: "https://github.com/nimaanari/formalization-beyond-bethe"
+    relationship: "builds-on"
+    note: >-
+      The 22 files in ArcMarginals/VdW derive from Nima Anari's work at revision 325cda6.
+      They were ported and modified for the author's earlier library. See NOTICE.
+  - id: "https://github.com/emmavine/asymptotic-combinatorics"
+    relationship: "builds-on"
+    note: "28 ArcMarginals files and two Decomp files from the exact-hamilton-decompositions project."
+
+status:
+  scope: >-
+    The six theorems below prove existence and counting under three hypotheses, respectively
+    the ordered signed second adjacency eigenvalue, edge expansion, and the Rayleigh inequality.
+    The number counts indexed factors. The error concerns the logarithm per edge. Constants
+    and degree thresholds are existential. No fixed-degree limit or relative estimate of
+    the count itself is included. The six deliberate placeholders in Challenge.lean are
+    excluded from the proof statistics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SpectralFactors.eigen_existence"
+      file: "SpectralFactors/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralFactors.eigen_counting"
+      file: "SpectralFactors/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralFactors.boundary_existence"
+      file: "SpectralFactors/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralFactors.boundary_counting"
+      file: "SpectralFactors/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralFactors.existence"
+      file: "SpectralFactors/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralFactors.counting"
+      file: "SpectralFactors/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: >-
+        Astra 6.3, used through Codex, developed the original arguments. It was
+        also used to develop the sampling, transfer and
+        counting arguments and to prepare the manuscript, formal proofs and checks.
+        Claude Opus 5.6 was used for a last literature search, a last check of the formal
+        statements and small edits.
+  notes: >-
+    The author directed the project. Separate sessions of Astra 6.3
+    reviewed the arguments and manuscript and audited the formal statements. The reused
+    libraries have their own provenance in NOTICE.
+
+fidelity:
+  divergences: >-
+    Edges are two-element sets. A factorization is indexed by Fin d and uses each edge
+    exactly once. The second eigenvalue is entry 1 of the decreasing list with multiplicities.
+    The formal proof uses the Rayleigh inequality as an intermediate step.
+    The six statements omit the conversion to unnumbered factors, the introductory example,
+    the historical comparisons and the particular numerical choices of constants.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    No human expert has reviewed the proofs. A separate AI reviewer checked the six
+    formal statements, their hypotheses and quantifiers, witnesses on both branches,
+    agreement with perfect matchings in Mathlib and the axioms of the imported proofs.
+    The auxiliary audit tests are separate from the public declarations.

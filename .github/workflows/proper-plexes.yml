@@ -1,0 +1,67 @@
+name: Check proper plexes
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths: ["proper-plexes/lean/**", ".github/workflows/proper-plexes.yml"]
+  pull_request:
+    paths: ["proper-plexes/lean/**", ".github/workflows/proper-plexes.yml"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Installs Lean in the version of `lean-toolchain` and downloads the compiled files of Mathlib.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          lake-package-directory: "proper-plexes/lean"
+      - name: Build, statements and axioms
+        working-directory: proper-plexes/lean
+        run: bash check.sh
+
+  # The optional replay divides the 256 proof modules into four groups.
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          lake-package-directory: "proper-plexes/lean"
+      - name: Build
+        working-directory: proper-plexes/lean
+        run: lake build ProperPlex
+      - name: Second check by the kernel, part ${{ matrix.part }} of 4
+        working-directory: proper-plexes/lean
+        run: bash scripts/kernel_check.sh --part ${{ matrix.part }}/4
