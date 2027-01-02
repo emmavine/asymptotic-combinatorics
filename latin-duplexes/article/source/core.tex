@@ -1,0 +1,414 @@
+\section{The core}\label{sec:core}
+
+\subsection{Statement}
+Recall $g_0=10^{-4}$, $t_0=10^{-30}$, $\xi=10^{-6}$, and $\omega$ from \cref{sec:constants}.
+
+\begin{definition}\label[definition]{def:core}
+Let $0<\sigma<1$. A \emph{core} with loss $\sigma$ consists of the following data.
+\begin{enumerate}
+\item[(i)] A balanced set $Z\subseteq V$ with $\card Z\le n^{1-\sigma}$. The letters outside $Z$ are called \emph{principal}.
+\item[(ii)] A set of principal letters, called \emph{hot}. The other letters are \emph{cold}.
+\item[(iii)] A set $H$ of cells with principal letters, each containing a hot letter. At
+least $0.30n^2$ cells of $H$ have three hot letters. Each principal letter lies in at most
+$n^{1-\sigma}$ cells outside $H$ that contain a hot letter.
+\item[(iv)] A function $\rho^*\colon E\to[0,7]$ such that $(H,V\setminus Z,\rho^*)$ is $g_0$-dense, where the bound in
+(ii) of \cref{def:dense} is even $g_0n/20$.
+\end{enumerate}
+A \emph{mask} is a pair $(A,R)$ with $A\subseteq V$, $R\subseteq E$, $\card A\le n^{0.40}$,
+$\card R\le n^{1.40}$, such that each principal letter outside $A$ lies in at most $10^{-8}n$ cells of $R$.
+The set $D=H\setminus(R\cup E(A))$ is the corresponding \emph{masked domain}.
+\end{definition}
+
+A masked domain is $g_0$-dense with active letters $V\setminus(Z\cup A)$, since a star loses at most
+$\card A+10^{-8}n$ further cells, of weight at most $7$. Outside $D$ there are at most
+$3n^{2-\sigma}+n^{1.41}$ cells with a hot letter. Hence $D$ has defect at most $n^{-c}$ for a constant $c>0$, and all results of
+\cref{sec:dense} apply to $D$ with $\delta=n^{-c}$.
+
+For a centre we need a density on $H$. We call $\rho\colon E\to[0,\infty)$ an \emph{admissible density} if it
+vanishes outside $H$, has star sum $n$ at each principal letter, and satisfies
+\begin{equation}\label{eq:density}
+ \rho\le6.06,\quad \Big(\frac1{n^2}\sum_E(\rho_e-1)^2\Big)^{1/2}\le0.505,\quad
+ \Big|\sum_E(\rho_e-1)\cross_x(e)\Big|\le\Big(1-\frac{g_0}3\Big)n\abs x^2
+\end{equation}
+for all $x\in\R^V$ that vanish on $Z$.
+
+\begin{theorem}\label[theorem]{thm:core}
+For large $n$, every Latin square of order $n$ has a core of one of the following kinds, together with a
+set $F_c$ of cells of $H$ with three hot letters. In all three cases
+\begin{equation}\label{eq:extend}
+\begin{minipage}{0.84\textwidth}
+every phase that is exact on a masked domain $D$ agrees, on the active letters
+of $D$ and up to a gauge, with a phase that is exact on $H$.
+\end{minipage}
+\end{equation}
+
+\noindent\textup{\textbf{(M) One moment.}} Here $\sigma=0.004$ and all principal letters are hot. There are $h\colon E\to\R$, a number
+$0<t\le n^{1+\omega/100}$ and a phase $\psi$ with the following properties.
+The function $h$ vanishes outside $H$, all its star sums are $0$, $\norm h_1=1$ and $\norm h_\infty\le n^{-1.58}$. The function $th$ is a small lift
+of $\psi$ on $H$. Moreover:
+\begin{enumerate}
+\item[(M1)] For each masked domain $D$ the function $\wh h=\pi_D(h|_D)$ satisfies
+$\norm{\wh h-h}_{1,D}+\norm h_{1,H\setminus D}\le n^{-0.18}$.
+\item[(M2)] If $z$ is a small lift of a phase on a masked domain $D$ and $\norm z_1\le n^{1+\xi/2}$, then
+$\pi_Dz=kt\wh h$ with $k\in\Z$ and $\abs kt\le C\norm z_1$.
+\item[(M3)] $\card{\Gamma_H}\le Ct\,n^{-0.55-\xi}$.
+\item[(M4)] $\card{F_c}\ge n^{2-3\omega}$. For $f\in F_c$ and every real $c$ with
+$\abs c\le n^{-3\omega}$ there is an admissible density $\rho$ with $\rho\ge n^{-3\omega}$ on $H$ and
+$\sum_E\rho_eh_e=-\frac12n^2h_f+c$.
+\end{enumerate}
+
+\noindent\textup{\textbf{(F) Free.}} Here $\sigma=\omega/20$, all principal letters are hot and $F_c=H$. Moreover:
+\begin{enumerate}
+\item[(F1)] If $z$ is a small lift of a phase on a masked domain $D$ and $\norm z_1\le n^{1+\omega/300}$, then $\pi_Dz=0$.
+\item[(F2)] There is an admissible density $\rho$ with $\rho\ge t_0/8$ on $H$.
+\end{enumerate}
+
+\noindent\textup{\textbf{(R) Reserve.}} Here $\sigma=\omega/20$, $F_c$ is the set of all cells of $H$ with three hot letters, and \textup{(F1)}, \textup{(F2)} hold.
+Moreover there is a phase $\theta^\circ$, exact on $H$, and there are at least $\frac12n^{1.86}$ cells $e$ with three cold principal letters and
+$0<\tn{\theta^\circ(e)}\le n^{-0.56}$.
+\end{theorem}
+
+The rest of this section proves the theorem. The phase $\theta^\circ$ in case (R) is a substitute for an almost exact
+phase. It is exact on the core and has small non-zero values on many cells outside. This will allow us to
+realize many elements of the group dual to $\Gamma_H$ in \cref{sec:initial}.
+
+\subsection{Collecting almost exact phases}
+We collect phases greedily and delete the cells on which
+they are not small. The parameter $a$ below governs the cut-off $n^{-a}$.
+
+\begin{lemma}\label[lemma]{lem:collect}
+Let $(a,\tau,\epsilon)$ be $(0.60,\xi,0.005)$ or $(0.52,\omega/200,\omega/10)$.
+Let $D_0$ be a set of cells with letters in $W$, where $W$ contains at least $0.95n$ letters of each type and $V\setminus W$ is balanced. Let
+$D_0$ have defect at most $n^{-c}$ for some hot letters, with a fixed $c>0$. Then there are a balanced set $X\subseteq W$ and a set $R\subseteq D_0$ such that
+\[
+  \card R\le n^{1.01+a},\qquad\card X\le n^{a+0.02},\qquad \deg_R(v)\le n^{1-\epsilon}\quad(v\in W\setminus X),
+\]
+and phases $\phi_1,\dots,\phi_\ell$, $\ell<4\log n$, with lifts $\delta_i$ on
+$D=D_0\setminus(R\cup E(X))$, such that
+\begin{enumerate}
+\item[(i)] $\norm{\delta_i}_\infty\le n^{-a}$ and $\cost_D(\phi_i)\le n^{1+\tau}$,
+\item[(ii)] no $\phi_i$ is near a combination of $\phi_1,\dots,\phi_{i-1}$ with coefficients in $\{0,\pm1\}$,
+\item[(iii)] if $\card A\le n^{0.40}$ and $\card{R'}\le n^{1.40}$, then each phase of cost at most
+$n^{1+\tau}$ on $D\setminus(R'\cup E(A))$ is near a combination of $\phi_1,\dots,\phi_\ell$ with coefficients in $\{0,\pm1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Start with $R=X=\emptyset$ and the empty list. If (iii) fails for the current data, with a phase $\theta$ and with $A$, $R'$, add
+$\theta$ to the list. Add to $R$ the set $R'$ and the at most $n^{1+\tau+a}$ cells of
+$D\setminus(R'\cup E(A))$ with $\tn{\theta(e)}>n^{-a}$. Add to $X$ the letters of $A\cap W$ and all letters of $W$ with more than
+$n^{1-\epsilon}$ cells in $R$. Then make $X$ balanced. If $q$ new letters have been added, this needs at most $3q$ letters in total. Properties (i) and (ii)
+hold at each time, since $D$ only becomes smaller.
+
+Suppose that at most $4\log n+1$ phases have been added. Then
+$\card R\le(4\log n+1)(n^{1.40}+n^{1+\tau+a})\le n^{1.01+a}$. In each step the new letters are in $A$ or have just exceeded the bound on the
+degree, and the letters that exceeded it before are already in $X$. So
+\[
+ \card X\le3\Big((4\log n+1)n^{0.40}+\frac{3\card R}{n^{1-\epsilon}}\Big)\le n^{a+0.02},
+\]
+where for $a=0.60$ we used $\tau+0.005<0.01$ and the sharper bound $\card R\le n^{1+\tau+a}(\log n)^2$. The domain $D$ has defect at most $n^{-c'}$ with a fixed $c'>0$. The $2^\ell$ combinations with coefficients in
+$\{0,1\}$ are pairwise not near. Indeed, if $j$ is the last index at which two of them differ, then up to sign their difference is
+$\phi_j$ minus a combination of earlier phases with coefficients in $\{0,\pm1\}$, and we use (ii). They have cost at most $\ell n^{2-a}$ on
+$D$. By \cref{lem:walk} $2^\ell\le Cn$. Since $4\log2>1$, this gives $\ell<4\log n$. The procedure stops before the
+assumed bound is reached, and (iii) holds at the end.
+\end{proof}
+
+In the situation of the lemma, we write $\delta_c=\sum c_i\delta_i$ for the lift of the combination with
+coefficients $c_i$. We suppose that $(D,W\setminus X,\rho)$ is $g_0$-dense with the bound $g_0n/20$ in (ii) of \cref{def:dense}. \emph{Masked domains} of $D$ are defined as in
+\cref{def:core}. They are $g_0$-dense.
+
+\begin{lemma}\label[lemma]{lem:oneline}
+In this situation the functions $\pi_D\delta_1,\dots,\pi_D\delta_\ell$ span a space of dimension at most one.
+If this dimension is zero, then
+\begin{enumerate}
+\item[(i)] $\pi_{D'}z=0$ for each small lift $z$ of a phase on a masked domain $D'$ with $\norm z_1\le n^{1+\tau}$,
+\item[(ii)] each phase exact on a masked domain $D'$ agrees on its active letters, up to a gauge, with a
+phase that is exact on $D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $\pi_D\delta_i$ and $\pi_D\delta_j$ are linearly independent. Consider the phases
+$x\phi_i+y\phi_j$ with integers $0\le x,y\le n^{a-0.01}$. Their lifts $x\delta_i+y\delta_j$ and the differences of these
+are small, with non-zero image under $\pi_D$. By (a) in \cref{sec:dense} no two
+are near. Their cost is at most $n^{2-0.005}$. This contradicts \cref{lem:walk}, since $2(a-0.01)>1$.
+
+Let $z$ be a small lift of $\theta$ on a masked domain $D'$ and $\norm z_1\le n^{1+\tau}$. By
+\cref{lem:collect}(iii) $\theta$ is near a combination with a lift $\delta_c$. So
+\begin{equation}\label{eq:capture}
+   \pi_{D'}z=\pi_{D'}\delta_c=\pi_{D'}\pi_D\delta_c .
+\end{equation}
+For the second equality note that $\delta_c-\pi_D\delta_c$ is additive. This proves (i). For (ii) let $\theta$ be exact on
+$D'$, so $z=0$. Let $\phi$ be the near combination and $b=\pot_D\delta_c$. Since
+$\pi_D\delta_c=0$, the phase $\phi-b$ is exact on $D$. By \cref{lem:nocarry} there are a gauge $\gau$ and $b'$ with
+$-\delta_c=b'(\cdot)$ on $D'$ and $\theta-\phi-\gau\equiv b'$. Then $b+b'$ is additive and vanishes on $D'$. So it agrees on the active
+letters of $D'$ with a real gauge, and $\theta$ agrees there with $\phi-b$ up to a gauge.
+\end{proof}
+
+\subsection{The critical direction}\label{sec:direction}
+Apply \cref{lem:collect} to $D_0=E$, $W=V$, with all letters hot and
+$(a,\tau,\epsilon)=(0.60,\xi,0.005)$. Let $H_1$ be the resulting domain and $Z_1$ the set $X$. Then $\card{Z_1}\le n^{0.62}$, and every
+letter outside $Z_1$ lies in at most $n^{0.995}+\card{Z_1}\le n^{0.9955}$ cells outside $H_1$. In particular
+$(H_1,V\setminus Z_1,1)$ is $\frac12$-dense, with room to spare. Put $\cT=n^{1+\xi}$.
+
+If all $\pi_{H_1}\delta_i$ vanish, we obtain case (F) with $H=H_1$. Indeed \cref{lem:oneline} gives (F1) and \eqref{eq:extend}. The density
+is given by the next remark.
+
+\begin{remark}\label[remark]{rem:one}
+Let $H$ be a set of cells with letters in $V\setminus Z$, where $Z$ is balanced and $\card Z\le\vartheta n$, and let each letter outside $Z$ lie in at most $\vartheta n$
+cells outside $H$, with $\vartheta\le10^{-15}$. Solve $\sum_{e\in H,e\ni v}b(e)=n-\deg_H(v)$ by
+\cref{lem:inverse}. Both type sums agree since $Z$ is balanced. Then $\rho=\bOne_H(1+b(\cdot))$ has the right star
+sums, and $\abs{b(e)}\le C\vartheta$. It is an admissible density, by \eqref{eq:hs}. This is a special case of \cref{lem:correct} below.
+\end{remark}
+
+Otherwise the $\pi_{H_1}\delta_i$ span a line. Let $\cS$ be the set of all non-zero vectors $\pi_{H_1}\delta_c$, where $c\in\{0,\pm1\}^\ell$ and the
+combination $\sum c_i\phi_i$ is near some phase of cost at most $\cT$ on $H_1$. This finite set is not empty, since it contains
+every non-zero $\pi_{H_1}\delta_i$. Choose $th\in\cS$ of smallest norm $t=\norm{th}_1$, where $\norm h_1=1$.
+Correct the corresponding combination by potentials, so that we obtain a phase $\psi$ with lift $th$ on $H_1$. Extend $h$ by
+$0$ to $E$.
+
+\begin{lemma}\label[lemma]{lem:direction}
+We have $t\le C\cT$ and $\norm h_\infty\le C\ell n^{-0.60}/\cT\le n^{-1.58}$. Moreover \textup{(M1)}, \textup{(M2)}, \textup{(M3)} and \eqref{eq:extend} hold
+for $H=H_1$.
+\end{lemma}
+
+\begin{proof}
+The first bound is \cref{lem:projcost}. In particular $t\norm h_\infty\le Cn^{-0.59}$ once the second bound
+is proved.
+
+If $t>\cT/2$, the second bound follows from $\norm{th}_\infty\le C\ell n^{-0.60}$, which holds for all vectors of
+$\cS$ by \eqref{eq:pot}. Let $t\le\cT/2$. We claim $\norm{jth}_\infty\le C\ell n^{-0.60}$ for all integers $1\le j\le\cT/t$, with
+the constant of $\cS$. It holds for $j=1$. If it holds for $j$ and $j+1\le\cT/t$, then $(j+1)th$ is a small lift of $(j+1)\psi$, of
+norm at most $\cT$. By \eqref{eq:capture} without a mask it equals $\pi_{H_1}\delta_c$ for some $c\in\{0,\pm1\}^\ell$, and the
+claim follows for $j+1$. For $j=\lfloor\cT/t\rfloor\ge\cT/(2t)$ we get the second bound.
+
+(M1). Let $y$ be the star sums of $h|_D$. Since $h$ has star sums $0$, they are minus those of $h$ on
+$H_1\setminus D$. So $\norm y_1\le3\norm h_{1,H_1\setminus D}$ and $\norm{\wh h-h}_{1,D}\le C\norm h_{1,H_1\setminus D}$ by
+\cref{lem:inverse}. Finally $\norm h_{1,H_1\setminus D}\le2n^{1.40}\norm h_\infty\le2n^{1.40}\cdot C\ell n^{-1.60}$.
+
+(M2). By \eqref{eq:capture} $\pi_Dz=\pi_D\pi_{H_1}\delta_c$ for a combination $\phi$. Since we are on a line, $\pi_{H_1}\delta_c=sh$ with $s\in\R$. So
+$\pi_Dz=s\wh h$. Since $\norm{\wh h}_1\ge\frac12$ by (M1), $\abs s\le2\norm{\pi_Dz}_1\le C\norm z_1$. Let $k$ be an integer nearest to $s/t$. The function
+$(s-kt)h$ is a lift on $H_1$ of the corrected $\phi$ minus $k\psi$. It is small, because $\abs{s-kt}\le\frac t2$, and its norm is at most
+$\min(\frac t2,\abs s)\le\cT$. By \eqref{eq:capture} it equals some $\pi_{H_1}\delta_{c'}$, where the combination with coefficients $c'$ is near a phase of cost at most $\cT$. If it
+were not zero, it would belong to $\cS$ and have norm less than $t$. So $s=kt$.
+
+(M3). Let $k=\lfloor n^{0.55}\cT/t\rfloor\ge1$. Consider the phases $j\psi+\chi$ with $0\le j\le k$ and $\chi\in\Gamma_{H_1}$. They have
+lifts $jth$, which are small together with their differences, of maximum at most $n^{-0.04}$. If two of them are near, then $(j-j')th=\pi_{H_1}((j-j')th)=0$, so $j=j'$, and
+then the two elements of $\Gamma_{H_1}$ agree by (c) in \cref{sec:dense}. \Cref{lem:walk} gives
+$k\card{\Gamma_{H_1}}\le Cn$.
+
+Finally let $\theta$ be exact on $D$. In (M2) with $z=0$ we get $s=0$, that is $\pi_{H_1}\delta_c=0$ for a combination near $\theta$. The proof of
+\cref{lem:oneline}(ii) applies.
+\end{proof}
+
+If $t>n^{1+\omega/100}$, then (M2) with $\norm z_1\le n^{1+\omega/300}$ gives $\abs kt\le Cn^{1+\omega/300}<t$, so $k=0$. We are again in case (F) with
+$H=H_1$. Both cases found so far have losses at most $n^{1-0.004}\le n^{1-\omega/20}$. From now on
+\[
+   t\le n^{1+\omega/100} .
+\]
+
+\subsection{A density with small variance}\label{sec:variance}
+In case (M) the density must have the first moment $-\frac12n^2h_f$ against $h$. Its
+variance must be close to $\frac14$ at most, and its spectral gap must remain positive. The
+following construction uses the signs of $h$ only.
+
+Let $P=\{e\in H_1:h_e\le0\}$. Replacing $(h,\psi)$ by $(-h,-\psi)$ if necessary we may assume that
+$p:=\card P/n^2\ge\frac12-10^{-7}$. In this subsection $\E$ refers to a uniform cell of $E$. For $w\colon E\to\R$ put
+\[
+  m_v(w)=\frac1n\sum_{e\ni v}w_e,\qquad (Sw)(e)=\sum_{v\in e}m_v(w) .
+\]
+By the pair property $m_v(Sw)=m_v(w)+2\E w$. Hence $S^2w=Sw+6\E w$. The operator $S$ is symmetric, and on the functions of mean zero it is an orthogonal
+projection. So
+\begin{equation}\label{eq:projection}
+   \E uSu\le\E u^2\qquad\text{if }\E u=0 .
+\end{equation}
+
+Let $w\ne0$ maximize $\E wSw/\E w^2$ among the functions that vanish outside $P$, and let $M$ be the maximum. Since $\E wSw=\frac1n\sum_vm_v(w)^2$ does
+not decrease if $w$ is replaced by $\abs w$, we may take $w\ge0$, and we normalize $\E w=1$. Then $Sw=Mw$ on $P$. Testing with $\bOne_P$ and using Cauchy--Schwarz for each type
+gives $M\ge3p\ge1.4999$.
+
+\begin{lemma}\label[lemma]{lem:perron}
+The function $\rho^0=\frac12(Sw-w)$ has star sums $n$ at all letters. Moreover
+\begin{enumerate}
+\item[(i)] $m_v(w)\le4.001$, $w\le8.01$, $\E w^2\le2.7$,
+\item[(ii)] $\frac17Sw\le\rho^0\le6.01$,
+\item[(iii)] $\E(\rho^0-1)^2\le\frac14+10^{-6}$,
+\item[(iv)] $\sum_E\rho^0_eh_e=-\frac12\sum_Ew_eh_e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $m_v(\rho^0)=\frac12(m_v(w)+2-m_v(w))=1$. Since $Mw\le Sw$ everywhere, applying $m_v$ gives $Mm_v\le m_v+2$, so
+$m_v\le\frac2{M-1}\le4.001$ and $w\le\frac1M Sw\le8.01$. On $P$ we have
+$\rho^0=\frac12(1-\frac1M)Sw\ge\frac17Sw$, elsewhere $\rho^0=\frac12Sw$. This gives (ii). Put
+$\mathsf w=\E w^2$. From $\E(Sw)^2=\E wS^2w=M\mathsf w+6$ we get
+\[
+  \E(\rho^0-1)^2=\tfrac14\big(\E(Sw)^2-2\E wSw+\mathsf w\big)-1=\tfrac14\big(2-(M-1)\mathsf w\big) .
+\]
+Since $1=(\E w)^2\le p\mathsf w$, we have $(M-1)\mathsf w\ge\frac{3p-1}p$, and the variance is at most $\frac14(\frac1p-1)$. This proves (iii). As the
+variance is not negative, $y:=(M-1)\mathsf w\le2$.
+
+Apply \eqref{eq:projection} to $u=\bOne_P-pw$. We have $\E\bOne_PS\bOne_P\ge3p^2$ and $\E\bOne_PSw=M$. So
+\[
+  3p^2-2pM+p^2M\mathsf w\le p-2p+p^2\mathsf w,\qquad\text{that is}\qquad 3p+1+py\le2M=2+\frac{2y}{\mathsf w} .
+\]
+Hence $\mathsf w\le\frac{2y}{3p-1+py}$. The right side increases with $y$, and for $y=2$ it is $\frac4{5p-1}\le2.7$. Finally
+(iv) holds since $\sum_E(Sw)h=0$ for a function $h$ with star sums $0$.
+\end{proof}
+
+We call $\rho\colon E\to[0,6.01]$ a \emph{profile} if all its star sums are $n$ and
+$\E(\rho-1)^2\le\frac14+10^{-6}$. The functions $\rho^0$ and $1$ and their convex combinations are profiles.
+
+\begin{lemma}\label[lemma]{lem:gap}
+If $\rho$ is a profile, then $\abs{\sum_E(\rho_e-1)\cross_x(e)}\le(1-g_0)n\abs x^2$ for all $x\in\R^V$.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are a sign $\epsilon$ and $M>1-g_0$ such that the maximum of $\epsilon\sum_E(\rho_e-1)\cross_x(e)$ on the sphere $\abs x^2=3n$ is $3Mn^2$. At
+a maximum point $x$,
+\begin{equation}\label{eq:eigen}
+   \epsilon\sum_{e\ni v}(\rho_e-1)(x(e)-x_v)=Mn\,x_v\qquad(v\in V) .
+\end{equation}
+Let $X_i$ be the value of $x$ at the letter of type $i$ of a uniform cell. Sum \eqref{eq:eigen} over the letters of type $i$. The left side becomes $0$ because the star sums of
+$\rho-1$ are $0$. So $\E X_i=0$. The variables $X_1,X_2,X_3$ are pairwise independent by the pair property. Put
+$U_i=\E X_i^2$, so $U_1+U_2+U_3=3$. By Cauchy--Schwarz in \eqref{eq:eigen}
+\[
+  Mn\abs{x_v}\le\Big(\sum_{e\ni v}(\rho_e-1)^2\Big)^{1/2}\Big(\sum_{e\ni v}(x(e)-x_v)^2\Big)^{1/2}
+  \le(5.01n)^{1/2}(6n)^{1/2},
+\]
+since $\sum_{e\ni v}\rho_e^2\le6.01n$. So $\abs{x_v}\le6$.
+
+Put $Y=2\epsilon(\rho-1)$. As $\E Y(X_1X_2+X_1X_3+X_2X_3)=\epsilon\E(\rho-1)\cross_x=3M$,
+\[
+  \cR:=\sum_{i<j}\E(X_iX_j-Y)^2=\sum_{i<j}U_iU_j-6M+12\,\E(\rho-1)^2 .
+\]
+Also $\sum_{i<j}U_iU_j=3-\frac12\sum_i(U_i-1)^2$. Hence
+$\cR+\frac12\sum_i(U_i-1)^2\le6g_0+12\cdot10^{-6}\le6.2\cdot10^{-4}$. In particular $0.96\le U_i\le1.04$.
+
+Now use the identity
+$X_1X_2(X_1-X_2)=X_1(X_1X_2-X_2X_3)-X_2(X_1X_2-X_1X_3)$.
+Multiply it by $X_1-X_2$ and take expectations. On the left we get $-2U_1U_2$. On the right each difference of
+two products has $L^2$ norm at most $\sqrt{2\cR}$, and $\abs{X_1-X_2}\le12$. So
+\[
+  1.84\le2U_1U_2\le12\big(\sqrt{U_1}+\sqrt{U_2}\big)\sqrt{2\cR}\le12\cdot2.04\cdot0.0353<0.87,
+\]
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:correct}
+Let $p^0$ be a profile, let $Z$ be balanced with $\card Z\le\vartheta n$, and let $H$ be a set of cells with letters in $V\setminus Z$ such that
+$\sum_{e\ni v,\,e\notin H}p^0_e\le\vartheta n$ for $v\notin Z$, where $\vartheta\le10^{-15}$. Then there is $b\in\R^V$ with $\abs{b(e)}\le10^9\vartheta$ such that
+$\rho=\bOne_H\,p^0(1+b(\cdot))$ is an admissible density. The same is true for any $\rho\ge0$ vanishing outside $H$, with star sums $n$ at the letters outside $Z$, and with
+$\abs{\rho-p^0}\le10^{-5}$ on $H$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:gap} $(H,V\setminus Z,p^0)$ is $g_0$-dense. Apply \cref{lem:inverse} with $w=p^0$ to the numbers
+$y_v=\sum_{e\ni v,e\notin H}p^0_e=n-\sum_{e\in H,e\ni v}p^0_e$. Their sums over the types agree since $Z$ is balanced. This gives $b$ with $\abs{b_v}\le6\cdot10^7\vartheta$, and the star
+sums of $\rho$ are right. Also $\rho\ge0$ and $\abs{\rho-p^0}\le10^{-5}$ on $H$. Under this assumption $\rho\le6.06$. Outside $H$ we have $\rho=0$, and the sum of $p^0$ there is at most
+$2\vartheta n^2$, since a cell with a letter in $V_1\cap Z$ is counted in the star of this letter. So
+$\E(\rho-p^0)^2\le10^{-10}+6.01\cdot2\vartheta\le2\cdot10^{-10}$. The remaining claims in \eqref{eq:density} follow from
+$(\frac14+10^{-6})^{1/2}+2\cdot10^{-5}\le0.505$ and from \eqref{eq:hs} and \cref{lem:gap}, since $2\cdot2\cdot10^{-5}\le\frac23g_0$.
+\end{proof}
+
+Call a letter \emph{provisionally hot} if $m_v(w)\ge t_0$. Since $w$ vanishes outside $P\subseteq H_1$, these letters are
+not in $Z_1$. The $w$-mass of the cells containing a letter with $m_v(w)<t_0$ is at most $3t_0n^2$. By Cauchy--Schwarz the number of cells of $P$ with three provisionally hot letters is at least
+\begin{equation}\label{eq:manyhot}
+   \frac{(1-3t_0)^2n^2}{\E w^2}\ge0.34\,n^2 .
+\end{equation}
+Let $H^+$ be the set of cells of $H_1$ that contain a provisionally hot letter. By \cref{lem:perron}
+\begin{equation}\label{eq:warm}
+  \rho^0\ge\tfrac17t_0\ \text{ on }H^+,\qquad \rho^0\le\tfrac32t_0\ \text{ on cells without a provisionally hot letter.}
+\end{equation}
+Therefore $(H^+,V\setminus Z_1,\rho^0)$ is $g_0$-dense, with a bound smaller than $g_0n/50$ in (ii) of \cref{def:dense}.
+
+\subsection{Prescribing the moment}\label{sec:moment}
+Let $\Delta_h=\inf_{b\in\R^V}\sum_{e\in H^+}\abs{h_e-b(e)}$. \emph{In this subsection we assume $\Delta_h\ge n^{-\omega}$} and obtain case (M) with $H=H_1$, $Z=Z_1$, $\rho^*=1$ and all principal letters
+hot. By \cref{lem:direction} only (M4) remains.
+
+Put $A_f=-n^2h_f\ge0$ for $f\in P$, $\delta=n^{-2\omega}$ and $A_0=\E w_eA_e$. By \cref{lem:perron}, $0\le A_0\le8.01\norm h_1\le9$ and $\sum_E\rho^0h=\frac12A_0$. Let
+\[
+   F_c=\{f\in P:A_f\le A_0+\delta\} .
+\]
+By Markov's inequality for the probability $w_e/n^2$, the $w$-mass of $F_c$ is at least $n^2\frac{\delta}{A_0+\delta}\ge\frac{\delta n^2}{10}$. Since $w\le8.01$ we have
+$\card{F_c}\ge\delta n^2/81\ge n^{2-3\omega}$.
+
+Let $f\in F_c$ and $\abs c\le n^{-3\omega}$. Put $v=\min(A_f/A_0,1-\delta)$, or $v=0$ if $A_0=0$. Then $0\le v\le1-\delta$ and $\abs{vA_0-A_f}\le10\delta$. The profile $q=(1-v)+v\rho^0$
+satisfies $q\ge\delta$ on $E$, $q\ge\frac17t_0$ on $H^+$, and $\sum_Eqh=\frac12vA_0$. Each star loses at most $n^{0.9955}$ cells of $H_1$, so \cref{lem:correct} applies with
+$\vartheta=7n^{-0.0045}$. It gives an admissible density $\rho_1=\bOne_{H}q(1+b(\cdot))$ with $\abs{b(e)}\le10^9\vartheta$. Its moment differs from that of $q$ by at most
+$C\vartheta\norm h_1\le\delta$.
+
+By duality between the norms $\norm\cdot_1$ and $\norm\cdot_\infty$ there is a function $y$ supported on $H^+$ with
+$\abs y\le1$, with all star sums $0$, and with $\sum y_eh_e=\Delta_h$. Put $\rho=\rho_1+sy$, where $s$ is chosen so that
+$\sum\rho h=\frac12A_f+c$. Then
+\[
+  \abs s\le\frac{5\delta+\delta+n^{-3\omega}}{\Delta_h}\le7n^{-\omega} .
+\]
+So $\rho\ge\frac18t_0$ on $H^+$ and $\rho\ge\frac\delta2\ge n^{-3\omega}$ elsewhere on $H$. The star sums are unchanged, and $\rho$ is admissible by the last statement of \cref{lem:correct}. This
+proves (M4).
+
+\subsection{Rounding the phase}\label{sec:rounding}
+\emph{From now on we assume $\Delta_h<n^{-\omega}$.} So on $H^+$ the function $h$ is nearly additive. We use this to replace $\psi$ by a phase of finite order.
+The provisionally hot letters are now called hot. By \eqref{eq:manyhot} and $\card{E\setminus H_1}\le n^{1.63}$ the domain $H^+$ has defect at most $n^{-0.3}$.
+
+\begin{lemma}\label[lemma]{lem:rounding}
+There are an integer $j>n^{0.57}$, a phase $\theta^\circ$ with $j\theta^\circ=0$, and a lift $w^\circ$ of $\theta^\circ$ on $H_1$ such that $\norm{w^\circ}_\infty\le n^{-0.56}$,
+$\pi_{H_1}w^\circ=th$, and $\theta^\circ(e)\ne0$ for at most $n^{2-0.87\omega}$ cells of $H^+$.
+\end{lemma}
+
+\begin{proof}
+Let $b=\pot_{H^+}(th)$ and $u=th-b(\cdot)$ on all cells. The phase $\phi=\psi-b$ has the lift $u$ on $H_1$. On $H^+$ we
+have $u=\pi_{H^+}(t(h-a))$ for every additive $a$. So $\norm u_{1,H^+}\le Ct\Delta_h\le n^{1-0.98\omega}$. Moreover
+$\norm u_{\infty,H_1}\le Ct\norm h_\infty\le n^{-0.58}$, and $\pi_{H_1}u=\pi_{H_1}(th)=th\ne0$.
+
+Let $N=\lfloor n^{1+\omega/10}\rfloor$. The phases $i\phi$ with $0\le i\le N$ have cost at most $N\norm u_{1,H^+}\le n^{2-0.88\omega}$ on $H^+$. There are more than $Cn$ of
+them. By \cref{lem:walk} two are near, so for some $1\le j\le N$ the phase $j\phi$ is near $0$. If $j\le n^{0.57}$ then $ju$ would be a small lift of $j\phi$ on $H_1$, and (a) in
+\cref{sec:dense} would give $jth=0$. So $j>n^{0.57}$. By the remark after \cref{lem:dichotomy} there is a gauge $\gau$ with
+$\sum_v\tn{j\phi_v-\gau_v}^2\le Cn^{1-0.88\omega}$.
+
+Let $\epsilon_v\in(-\frac12,\frac12]$ represent $j\phi_v-\gau_v$. Choose a gauge $\gau'$ with $j\gau'=\gau$, by dividing representatives of the
+constants of two types by $j$. Put $\theta^\circ_v=\phi_v-\gau'_v-\epsilon_v/j$ and $w^\circ=u-\frac1j\epsilon(\cdot)$. Then $j\theta^\circ=0$, $w^\circ$ is a lift of
+$\theta^\circ$ on $H_1$, $\norm{w^\circ}_\infty\le n^{-0.58}+\frac3{2j}\le n^{-0.56}$, and $\pi_{H_1}w^\circ=\pi_{H_1}u=th$.
+
+Let $e\in H^+$ with $\theta^\circ(e)\ne0$. Then $w^\circ_e\ne0$. The number $jw^\circ_e=ju_e-\epsilon(e)$ is an integer and is not $0$. Hence $j\abs{u_e}\ge\frac14$ or $\abs{\epsilon_v}\ge\frac14$ for
+some $v\in e$. In both cases $1\le4j\abs{u_e}+16\sum_{v\in e}\epsilon_v^2$. Summing over $H^+$ we get at most
+$4N\norm u_{1,H^+}+16n\sum_v\epsilon_v^2\le n^{2-0.87\omega}$ such cells.
+\end{proof}
+
+\subsection{The second collection}
+Let $I$ be the set of cells of $H_1$ without hot letters and with $\theta^\circ(e)\ne0$. We distinguish two cases.
+\begin{itemize}
+\item If $\card I\le n^{2-0.7\omega}$, put $H_2=H_1$, declare all letters outside $Z_1$ hot, and put $\rho^*=1$ and $s=0.69\omega$.
+\item If $\card I>n^{2-0.7\omega}$, put $H_2=H^+$, keep the hot letters, and put $\rho^*=\rho^0$ and $s=0.87\omega$.
+\end{itemize}
+In both cases the set $B$ of cells of $H_2$ with $\theta^\circ(e)\ne0$ has at most $n^{2-s}$ elements, by \cref{lem:rounding}. Let $X_1$ be a balanced set of letters outside $Z_1$ that contains all letters with more than $n^{1-\omega/10}$
+cells in $B$. We can choose it with $\card{X_1}\le9n^{1-s+\omega/10}$. Put
+\[
+   D_0=H_2\setminus(B\cup E(X_1)),\qquad W=V\setminus(Z_1\cup X_1) .
+\]
+It has defect at most $n^{-\omega/2}$. Apply \cref{lem:collect} to $D_0$ with $(a,\tau,\epsilon)=(0.52,\omega/200,\omega/10)$. Let $R_2$ and $X_2$ be the sets $R$ and $X$ obtained. Put
+\[
+   H=D_0\setminus(R_2\cup E(X_2)),\qquad Z=Z_1\cup X_1\cup X_2 .
+\]
+The final hot letters are the hot letters outside $Z$.
+
+We check \cref{def:core} with $\sigma=\omega/20$. We have $\card Z\le n^{0.62}+9n^{1-0.59\omega}+n^{0.54}\le n^{1-\omega/20}$, and $Z$ is balanced. A principal letter lies in at most
+\[
+  n^{0.9955}+n^{1-\omega/10}+\card{X_1\cup X_2}+n^{1-\omega/10}\le n^{1-\omega/20}
+\]
+cells that contain a hot letter and are not in $H$. Each cell of $H$ contains a hot letter, by the definition of $H_2$. By \eqref{eq:manyhot} and the bound on the defect at least $0.30n^2$ cells of $H$ have three hot letters.
+The triple $(H,V\setminus Z,\rho^*)$ is $g_0$-dense with the bound $g_0n/20$. In the second case the cells lost in a star are those just counted, of weight at most $6.01$, and
+cells without hot letters, whose total weight is at most $\frac32t_0n$ by \eqref{eq:warm}.
+
+The phase $\theta^\circ$ is exact on $H$. We claim that $\pi_H\delta_i=0$ for all lifts of the new list. Otherwise consider the phases
+$x\phi_i+y\theta^\circ$ with $0\le x\le n^{0.51}$ and $0\le y\le n^{0.55}$. On $H$ they have the lifts $x\delta_i$, and differences of these are small. If two of them are near, then
+$(x-x')\pi_H\delta_i=0$, so $x=x'$. Then $(y-y')\theta^\circ$ is near $0$. It has the small lift $(y-y')w^\circ$ on $H_1$. So
+$(y-y')th=0$ by (a) in \cref{sec:dense}, applied to $H_1$, and $y=y'$. But there are $n^{1.06}$ phases of cost at most $n^{2-0.005}$ on $H$, contrary to \cref{lem:walk}.
+
+Now \cref{lem:oneline} gives (F1) and \eqref{eq:extend}. An admissible density $\rho\ge\frac18t_0$ on $H$ is obtained from \cref{lem:correct} with $p^0=\rho^*$. In the
+second case $\vartheta=2t_0$ and $\rho^0\ge\frac17t_0$ on $H\subseteq H^+$. Here it is important that the correction in
+\cref{lem:correct} is relative. In the first case we have obtained case (F), with $F_c=H$.
+
+In the second case we have case (R). The cells of $I$ without letters in $X_1\cup X_2$ have three cold principal letters. Their number is at least
+$n^{2-0.7\omega}-n\card{X_1\cup X_2}\ge n^{2-0.7\omega}-n^{2-0.76\omega}\ge\frac12n^{1.86}$. On them $0<\tn{\theta^\circ(e)}\le n^{-0.56}$ by \cref{lem:rounding}. This completes the proof of
+\cref{thm:core}.\qed

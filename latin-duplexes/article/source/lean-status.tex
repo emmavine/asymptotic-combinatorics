@@ -1,0 +1,49 @@
+% The only place where the state of the formal verification is described.
+\newcommand{\leanabstract}{The theorem has been verified in Lean~4.}
+\newcommand{\leansection}{%
+\section*{Formal verification}
+We used Lean 4.36.0 and Mathlib v4.36.0. The code is in the folder \path{latin-duplexes/lean} at
+\url{https://github.com/emmavine/asymptotic-combinatorics}. The names below are in the namespace \texttt{LatinDuplexes}.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Declaration & Scope \\
+\midrule
+\Cref{thm:main} & \texttt{large\_latin\_square} & Squares with entries indexed by \texttt{Fin n} \\
+\Cref{thm:main} & \texttt{large\_latin\_table} & Rows, columns, symbols in any three finite sets of equal size \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first formal statement reads as follows. There is a natural number $n_0$ such that for every $n\ge n_0$ and every function
+$L\colon[n]\times[n]\to[n]$ that is injective in each row and in each column, there is a finite set of pairs $(i,j)$ that contains exactly two
+pairs in each row, exactly two in each column, and exactly two with $L(i,j)=s$ for each $s\in[n]$. The threshold does not depend on
+$L$. Its existence is proved and no value is given. There are no further hypotheses, and the proof uses only the standard axioms of Lean, namely propositional
+extensionality, choice and the soundness of quotients. The duplex of \cref{fig:example} is checked in the same files.
+
+\emph{What is not formalized.} Only \cref{thm:main} is claimed in the form printed here. The formal proof has the same main steps, but most
+lemmas are stated there in another form, often with other constants, and we do not give a correspondence for each of them. In particular \cref{thm:matchings} is not
+formalized as an asymptotic formula with the exponential $\cD(B_0)$, see below. The remarks in the introduction, among them that the table of $\Z_6$ has no transversal, are not formalized.
+
+\emph{What is reused.} The library written for this article has $206$ modules. It imports $117$ modules from the formalizations of four earlier articles of the
+author, which are in the same repository. They concern the contour deformation and the expansion into words, from~\cite{Vine}, bounds for these words from the folder \path{latin-maximum}, the
+localization of a coefficient from \path{steiner-matchings}, and elementary facts on incidences, phases and characters from \path{proper-plexes}. Three of the $206$ modules adapt proofs from these libraries and from \path{latin-splittings}, among them the proof of \cref{lem:sumset}.
+
+\emph{Differences between the two proofs.}
+\begin{itemize}
+\item All probabilities in \cref{sec:dense,sec:selection,sec:patch} are replaced by finite sums and cardinalities. The exclusion of centres is a union of finitely many sets with
+explicit bounds.
+\item In \cref{sec:closing} there is no procedure. The formal proof considers the states that satisfy an invariant, with a bounded integer rank that counts
+layers, phases, reductions and rounds, and takes a state of maximal rank in each layer. The bounds \eqref{eq:budget} are part of the invariant. The sets $R_i$ are cumulative there.
+\item In case (R) a role cell is called poor with the threshold $n^{0.40}$ instead of $n^{0.38}$. In case (M) the constant in $\abs{k_j}t\le Ct_j$ is replaced by a small
+power of $n$.
+\item In \cref{sec:copies} the two laws $\mu$ and $\mu_{\mathbf t}$ are compared directly. For each law, the normalized sum over the perfect matchings is shown to be close
+to $e^{-\sigma_\mu/2}\,\cD'\sum_u\lambda(u)^m$, where $\cD'$ is the sum of the coefficients of the formal series
+$\cD_t$ for $B_0$. The formal proof only shows that $\abs{\cD'}$ is bounded below. The exponential of the traces does not appear, and the sign of $\cD'$ follows from the fact
+that $\cP(\mu)\ge0$.
+\item The hypotheses \textup{(H1)}--\textup{(H3)} are stated for a single $m$ with explicit error bounds, and not for sequences.
+\item In \cref{sec:stationary} the localization uses the integral estimate of the earlier formalization, with two different radii, in place of \cref{lem:contour}.
+\item The pairs in \cref{sec:words} are never enumerated. The form $\cL_h$ is a linear form on polynomials and \eqref{eq:wick} is its recursion. The
+limits over $l$ and $h$ at the end are taken by dominated convergence for series indexed by $\mathbb N^2$.
+\end{itemize}
+}

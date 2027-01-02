@@ -1,0 +1,219 @@
+\section{Stationary points and localization}\label{sec:stationary}
+
+In this section and the next, and in \appref{}, we prove \cref{thm:matchings}. We use the notation of \cref{sec:analytic} and assume (H1). The number $g$ is fixed, $m$ is large, and $C,c>0$ denote
+constants depending only on $g$. All estimates are uniform in $\mu$. For a unit function $u$ put $a=\abs u$, $b_i=\ip a1_i$, which is the mean of $a$ on $\Omega_i$, and $t_i=(1-b_i^2)^{1/2}$. So
+$\mathsf T(u)^2=t_1^2+t_2^2+t_3^2$. We write $\phi=u/\abs u$ with the convention $\phi_x=1$ where $u_x=0$.
+
+\subsection{Two bounds for the trilinear form}
+
+\begin{lemma}\label[lemma]{lem:forms}
+Let $u$ be unit and $\mathsf T=\mathsf T(u)$.
+\begin{enumerate}
+\item[(i)] $\abs{\Lambda(u)}\,b_1b_2b_3\le1-\frac1{12}\mathsf T^2$.
+\item[(ii)] If $\mathsf T\le g/50$ then $\abs{\Lambda(u)}\le\Lambda(a)\le1-\frac g4\mathsf T^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $a=b_i+a'$ on $\Omega_i$. Then $a'$ has mean $0$ and norm $t_i$ on $\Omega_i$. Expand $\Lambda(a)$. Terms with one factor $a'$ vanish. For $i\ne j$
+\[
+   \E_\mu a'_ia'_j=\frac1{m^2}\sum_{x\in\Omega_i,y\in\Omega_j}(d(x,y)-1)a'_xa'_y,
+\]
+where $a'_i$ denotes the value of $a'$ at the element of $e$ in $\Omega_i$. By (H1) this is at most $0.51t_it_j$ in modulus, and $\abs{\E_\mu a'_1a'_2a'_3}\le\frac52t_1t_2t_3$.
+
+(i) If some $b_i=0$ the claim holds since $\mathsf T^2\le3$. Otherwise let $\sigma_i=t_i/b_i$, so that $b_i^2=(1+\sigma_i^2)^{-1}$. Then
+\[
+   \Lambda(a)\,b_1b_2b_3\le\frac{1+0.51\sum_{i<j}\sigma_i\sigma_j+2.5\,\sigma_1\sigma_2\sigma_3}{\prod_i(1+\sigma_i^2)} .
+\]
+Let $p_1=\sum\sigma_i^2$, $p_2=\sum_{i<j}\sigma_i^2\sigma_j^2$, $p_3=\sigma_1^2\sigma_2^2\sigma_3^2$. The denominator minus the numerator is at least $0.49p_1+p_2+p_3-2.5\sqrt{p_3}$. Since $p_1\ge3p_3^{1/3}$ and $p_2\ge3p_3^{2/3}$, we have
+$0.25p_1+0.75p_2\ge2\sqrt{0.75\cdot2.25}\sqrt{p_3}\ge2.59\sqrt{p_3}$. So the difference is at least
+$0.24p_1+0.25p_2+p_3\ge\frac1{12}(p_1+2p_2+3p_3)$, and this is $\frac1{12}\mathsf T^2\prod_i(1+\sigma_i^2)$.
+
+(ii) We have $b_1b_2b_3\le e^{-\mathsf T^2/2}\le1-\frac12\mathsf T^2+\frac18\mathsf T^4$. The sum of the three terms $\E_\mu a'_ia'_j$ is $\frac1{2m}(a')^tB_0a'\le\frac12(1-g)\mathsf T^2$. Each is multiplied by some $b_k\in[1-t_k^2,1]$. This changes the sum by at most $\mathsf T^4$. The last term is at most $2.5t_1t_2t_3\le\frac12\mathsf T^3$. So $\Lambda(a)\le1-\frac g2\mathsf T^2+\frac12\mathsf T^3+2\mathsf T^4$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:near}
+Let $u$ be unit with $\mathsf T(u)\le g/50$ and $\Lambda(u)=\lambda\in\R$, $\lambda\ge1-\zeta$. Then $\tau:=1-\lambda\ge0$,
+\[
+   \mathsf T(u)^2\le\frac4g\tau,\qquad\frac1m\sum_x(a_x-1)^2\le\frac8g\tau,\qquad\E_\mu\abs{1-\phi[e]}^2\le C\tau .
+\]
+\end{lemma}
+
+\begin{proof}
+The first two claims follow from \cref{lem:forms}(ii) and $\sum_i\frac1m\sum_{\Omega_i}(a_x-1)^2=2\sum(1-b_i)\le2\mathsf T^2$. Moreover
+$\E_\mu a[e](1-\Real\phi[e])=\Lambda(a)-\lambda\le\tau$. On the triples with $a_x\ge\frac12$ for all $x\in e$ we have $a[e]\ge\frac18$. The other triples have probability at most
+$\frac4m\sum_x(a_x-1)^2$. So $\E_\mu(1-\Real\phi[e])\le C\tau$.
+\end{proof}
+
+\subsection{Rigidity}
+Let $u$ be as in \cref{lem:near}, and let $w$ be another unit function. On each part we write
+\[
+   w=z_i(c_iu+v_i),\qquad\abs{z_i}=1,\ c_i\ge0,\ \ip{v_i}u_i=0 .
+\]
+Then $c_i=\abs{\ip wu_i}$, $c_i^2+\norm{v_i}^2=1$ and $\varrho(u,w)^2=\sum_i\norm{v_i}^2$, where $\norm{v_i}$ is the norm on $\Omega_i$. Let $\mathsf l(u)\ge0$ be the supremum of $\abs{\Lambda(u_i\to v)}$, where $i\in\{1,2,3\}$, $v$ is a function on $\Omega_i$ with $\norm v=1$, $\ip vu_i=0$, and $u_i\to v$ means that the restriction of $u$ to $\Omega_i$ is replaced by $v$.
+
+\begin{lemma}\label[lemma]{lem:rigid}
+There is $r_g>0$ such that in this situation, for large $m$ and $\varrho=\varrho(u,w)\le r_g$,
+\[
+   \abs{\Lambda(w)}\le\lambda-\frac g4\varrho^2+2\,\mathsf l(u)\varrho .
+\]
+Moreover $\mathsf l(u)\le4\sqrt\zeta$ if $\mathsf T(u)\le g/100$, and $\mathsf l(u)=0$ if $u$ is stationary.
+\end{lemma}
+
+\begin{proof}
+We may assume $z_i=1$. Expand $\Lambda(w)$ in $c_iu+v_i$. The term without $v$ is $\lambda c_1c_2c_3\le\lambda(1-\frac12\varrho^2+\frac18\varrho^4)$. The terms with one $v_i$ are at most $\mathsf l(u)\sum\norm{v_i}\le2\,\mathsf l(u)\varrho$. The term with all $v_i$ is at most $\frac52\norm{v_1}\norm{v_2}\norm{v_3}\le\frac12\varrho^3$.
+
+Consider a term with $v_i,v_j$ and $c_ku$. Put $y=\ov\phi v$ on $\Omega_i\cup\Omega_j$, that is $v=\phi y$. Since $u=a\phi$ on $\Omega_k$,
+\[
+  \E_\mu v_iv_ju_k=\E_\mu y_iy_j+\E_\mu(\phi[e]a_k-1)y_iy_j .
+\]
+By Cauchy--Schwarz and \cref{lem:near} the second term is at most
+\[
+  \big(\E_\mu\abs{\phi[e]a_k-1}^2\big)^{1/2}d_*^{1/2}\norm{v_i}\norm{v_j}\le C(m^\eta\zeta)^{1/2}\varrho^2 .
+\] The first term is
+$\frac1{m^2}\sum(d-1)y_xy_{x'}$ plus the product of the means of $y$ on the two parts. The mean of $y$ on $\Omega_i$ is $\ip{v_i}{\phi}_i=\ip{v_i}{(1-a)\phi}_i$, which is at most $C\sqrt\zeta\norm{v_i}$. Finally replace $c_k$ by $1$ at the cost of $C\varrho^4$. The sum of the three main terms is then $\frac1{2m}y^tB_0y$, of modulus at most $\frac12(1-g)\varrho^2$. Here it is essential to take the modulus after the summation. Altogether
+\[
+   \abs{\Lambda(w)}\le\lambda-\frac\lambda2\varrho^2+\frac{1-g}2\varrho^2+2\,\mathsf l(u)\varrho+\frac12\varrho^3+C\varrho^4+o(1)\varrho^2 .
+\]
+As $\lambda\ge1-\zeta$, the first claim follows for small $r_g$.
+
+Let $\mathsf T(u)\le g/100$ and $v$ as in the definition of $\mathsf l(u)$. For small real $s>0$ let $w$ be $u$ with the restriction to $\Omega_i$ replaced by $(\cos s)u+(\sin s)\omega v$, where $\abs\omega=1$. For $s=\sqrt\zeta$ we have $\mathsf T(w)\le\mathsf T(u)+s\le g/50$, since $\ip{\abs u}{\abs w}_i\ge\abs{\ip uw_i}=\cos s$. So \cref{lem:forms} gives $\abs{\Lambda(w)}\le1$, and a suitable $\omega$ yields
+$\lambda\cos s+\abs{\Lambda(u_i\to v)}\sin s\le1$. Hence $\abs{\Lambda(u_i\to v)}\le(\tau+\frac{s^2}2)/\sin s\le4\sqrt\zeta$.
+
+If $u$ is stationary, then $\Lambda(u_i\to v)=\frac1m\sum_{x\in\Omega_i}v_x\lambda\ov{u_x}=0$ by \eqref{eq:stationary}.
+\end{proof}
+
+Let $\cS$ be a set of representatives of the classes of stationary points $u$ with $\mathsf T(u)\le g/100$ and $\lambda(u)\ge1-\zeta$. The constant function $1$ belongs to $\cS$. The central points in $\cS$ are those with $m(1-\lambda)\le30\log m$.
+
+\begin{lemma}\label[lemma]{lem:classes}
+Let $c_g=r_g/2$ in \textup{(H2)}. For large $m$ the following holds.
+\begin{enumerate}
+\item[(i)] If $u$ is unit, $\mathsf T(u)\le g/100$ and $\abs{\Lambda(u)}\ge1-\zeta$, then there is $u_*\in\cS$ with $\varrho(u,u_*)^2\le\frac4g\zeta$.
+\item[(ii)] Different elements of $\cS$ have distance larger than $r_g$.
+\item[(iii)] Under \textup{(H2)}, $\card\cS\le m^3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) After multiplication by a constant on $\Omega_1$ we have $\Lambda(u)=\lambda\ge1-\zeta$. Let $w$ maximize $\abs\Lambda$ on the compact set of unit functions with $\varrho(u,w)\le r_g$. We may take $r_g\le g/200$. By \cref{lem:rigid} and $\abs{\Lambda(w)}\ge\lambda$ we get $\varrho(u,w)\le\frac8g\mathsf l(u)\le\frac{32}g\sqrt\zeta<r_g$. So $w$ is a local maximum of $\abs\Lambda$ among unit functions. Multiply $w$ by a constant on $\Omega_1$ so that $\lambda_*=\Lambda(w)>0$. For $v$ on $\Omega_i$ with $\norm v=1$ and $\ip vw_i=0$, replace $w$ on $\Omega_i$ by $(\cos s)w+(\sin s)\omega v$. As $s\to0$, the local maximality implies $\Lambda(w_i\to v)=0$. So the function $x\mapsto\E_\mu[\prod_{y\in e\setminus x}w_y\mid x\in e]$ on $\Omega_i$ is a multiple of $\ov w$, and the factor is $\lambda_*$. Thus $w$ is stationary.
+
+Since $\mathsf T(w)\le\mathsf T(u)+\varrho(u,w)\le g/50$ and $\lambda_*\ge1-\zeta$, \cref{lem:near} gives $\mathsf T(w)^2\le\frac4g\zeta$. So $w$ is equivalent to an element of $\cS$. Now apply \cref{lem:rigid} with $w$ in the role of $u$. As $\mathsf l(w)=0$ and $\lambda_*\le1$, we get $1-\zeta\le\abs{\Lambda(u)}\le1-\frac g4\varrho(u,w)^2$.
+
+(ii) Let $u,w\in\cS$ with $\varrho=\varrho(u,w)\le r_g$. Apply \cref{lem:rigid} in both directions. We get $\lambda(w)\le\lambda(u)-\frac g4\varrho^2$ and the same with $u,w$ exchanged. So $\varrho=0$, and $w=z_iu$ on $\Omega_i$. Then $\lambda(w)=z_1z_2z_3\lambda(u)$. Both values are positive, so $z_1z_2z_3=1$ and $u=w$.
+
+(iii) Let $u\in\cS$ and $\phi=u/\abs u$. Then $\varrho(u,\phi)=\mathsf T(u)\le C\sqrt\zeta$, and $\E_\mu\abs{1-\phi[e]}^2\le C\zeta\le\zeta^{1/2}$ by \cref{lem:near}. For different $u$ these functions have distance at least $r_g-C\sqrt\zeta\ge c_g$. Apply (H2).
+\end{proof}
+
+\subsection{Bounds at a stationary point}
+Let $u\in\cS$, $\tau=1-\lambda$, and let $B$ be the complex symmetric matrix on $\Omega$ with $B_{xy}=0$ for $x,y$ in the same part and
+\begin{equation}\label{eq:bmatrix}
+   B_{xy}=\frac1m\Big(d(x,y)\,\E_\mu\big[\phi[e]\,a_{k}\,\big|\,x,y\in e\big]-\lambda a_xa_y\Big)\qquad(x\in\Omega_i,\ y\in\Omega_j,\ i\ne j),
+\end{equation}
+where $a_k$ is the value of $a$ at the third element of $e$. The first term is $0$ if $d(x,y)=0$.
+
+\begin{lemma}\label[lemma]{lem:drops}
+For large $m$
+\begin{enumerate}
+\item[(i)] $a_x\le2$ for all $x$, and $\sum_x\abs{a_x^2-1}\le Cd_*m\tau$,
+\item[(ii)] $\sum_{y\in\Omega_j}B_{xy}a_y=0$ for every $x\in\Omega$ and every $j$,
+\item[(iii)] $\norm{B-B_0}_\HS\le C(d_*\tau)^{1/2}$, $\norm B_\op\le1-\frac g2$, $\norm B_\HS\le C$,
+\item[(iv)] $\abs{B_{xy}}\le Cm^{-1+\eta}$ and $\sum_y\abs{B_{xy}}^2\le Cm^{-1+2\eta}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Put $w=a-1$. Let $x\in\Omega_i$, and let $w_j,w_k$ be the values of $w$ at the other two elements of a triple containing $x$. The conditional law of each of these elements has density at most $d_*$. So by \cref{lem:near} the conditional second moments of $w_j,w_k$ are at most $Cd_*\tau\le Cm^\eta\zeta$. By \eqref{eq:stationary}
+\begin{equation}\label{eq:kx}
+    \varpi_x:=\E_\mu[(1+w_j)(1+w_k)\mid x\in e]-\lambda a_x\ge0 .
+\end{equation}
+So $\lambda a_x\le1+o(1)$ and $a_x\le2$. Rewrite \eqref{eq:kx} as $w_x=(B_0w)_x+h_x$ with
+\[
+   h_x=\ip w1_j+\ip w1_k+\tau a_x+\E_\mu[w_jw_k\mid x\in e]-\varpi_x .
+\]
+We claim $\frac1m\sum_x\abs{h_x}\le C\tau$. From $\norm a_i=1$ we get $\ip w1_i=-\frac12\norm w_i^2$, which is $O(\tau)$. The mean of $\abs{w_jw_k}$ is $O(\tau)$. Since $\varpi_x\ge0$, its mean is $\E_\mu(1+w_j)(1+w_k)-\lambda b_i\le1+C\tau-(1-\tau)(1-C\tau)=O(\tau)$.
+
+Now $w-h=B_0(w-h)+B_0h$. Each value of $B_0h$ is at most $\frac{2d_*}m\sum_x\abs{h_x}\le Cd_*\tau$. Since $\norm{(I-B_0)^{-1}}_\op\le\frac1g$, the quadratic mean of $w-h$ is at most $Cd_*\tau$. So $\frac1m\sum_x\abs{w_x}\le Cd_*\tau$. Finally $\abs{a_x^2-1}\le3\abs{w_x}$.
+
+(ii) We have
+\[
+   \frac1m\sum_{y\in\Omega_j}d(x,y)\,\E_\mu[\phi[e]a_k\mid x,y]\,a_y=\E_\mu[\phi[e]a_ja_k\mid x]=\phi_x\E_\mu\Big[\prod_{y\in e\setminus x}u_y\,\Big|\,x\Big]=\phi_x\lambda\ov{u_x}=\lambda a_x .
+\] On the other hand $\frac1m\sum_{y\in\Omega_j}\lambda a_xa_y^2=\lambda a_x$.
+
+(iii) The entries of $m(B-B_0)$ are $d(x,y)\E_\mu[\phi[e]a_k-1\mid x,y]-(\lambda a_xa_y-1)$. By Jensen's inequality the quadratic mean of the first term over $\Omega_i\times\Omega_j$ is at most $(d_*\E_\mu\abs{\phi[e]a_k-1}^2)^{1/2}$. Both parts are $O((d_*\tau)^{1/2})$ by \cref{lem:near}. This is $o(1)$. Use (H1).
+
+(iv) By (i) $\abs{B_{xy}}\le\frac1m(2d_*+4)$.
+\end{proof}
+
+With \cref{lem:near} this also proves \eqref{eq:simplefacts}.
+
+\subsection{The coefficient as an integral pairing}\label{sec:pairing}
+For $z\in\C^\Omega$ let $\norm z$ be the Euclidean norm, and $\norm{z_i}$ the Euclidean norm of the restriction to $\Omega_i$. If $u$ is a unit function, $z=u/\sqrt m$ has $\norm{z_i}=1$. Put
+\[
+   \cF(z)=m^{3/2}\Lambda(z)=m^{3/2}\sum_e\mu(e)z[e],\qquad \cH(z)=\prod_{x\in\Omega}(\sqrt m\,z_x) .
+\]
+So $\cF(u/\sqrt m)=\Lambda(u)$. For polynomials $G,P$ on $\C^\Omega$ that are homogeneous of degree $m$ in the variables of each part, define
+\begin{equation}\label{eq:pairing}
+   [G,P]=\frac1{(m!)^3}\sum_\alpha\alpha!\,G_\alpha\ov{P_\alpha}=\frac1{\pi^{3m}(m!)^3}\int_{\C^\Omega}G(z)\ov{P(z)}e^{-\norm z^2}dz .
+\end{equation}
+Here $G_\alpha$ are the coefficients of the monomials. The equality follows by integration in each complex variable. The pairing is invariant under unitary maps of each $\C^{\Omega_i}$. In $\cF^m$ the coefficient of $\prod_xz_x$ is $m^{3m/2}m!\,\cP(\mu)$, since each perfect matching arises in $m!$ orders. Hence
+\begin{equation}\label{eq:coefficient}
+   [\cF^m,\cH]=\frac{m^{3m}}{(m!)^2}\,\cP(\mu) .
+\end{equation}
+We have to show that $[\cF^m,\cH]=(1+o(1))e^{-\sigma_\mu/2}\cD(B_0)\sum\lambda(u)^m$.
+
+Let $u\in\cS$. For $z\in\C^\Omega$ let $z_\parallel$ be the function that on each $\Omega_i$ is the orthogonal projection of $z$ to the line spanned by $u$, and $z_\perp=z-z_\parallel$. Put
+\[
+   \alpha=\zeta^{1/2}=m^{-1/800},\qquad n_*=\lfloor\alpha m\rfloor .
+\]
+For a polynomial $P$ let $\Pi_uP$ be the part of $P$ of degree at most $n_*$ in $z_\perp$, for all three parts together. That is, expand $P(z_\parallel+sz_\perp)$ in powers of $s$, keep the powers up to $n_*$, and put $s=1$. Parts of different degree in $z_\perp$ are orthogonal for the pairing, because of the unitary maps $z_\parallel+z_\perp\mapsto z_\parallel+e^{\ii t}z_\perp$. So $[\Pi_uG,P]=[G,\Pi_uP]$.
+
+\begin{lemma}\label[lemma]{lem:localization}
+Under \textup{(H1)} and \textup{(H2)},
+$\displaystyle[\cF^m,\cH]=\sum_{u\in\cS}[\Pi_u\cF^m,\cH]+O(e^{-\sqrt m})$.
+\end{lemma}
+
+\begin{proof}
+Put $P=\cH-\sum_{u\in\cS}\Pi_u\cH$. We have to bound $[\cF^m,P]$. By the inequality between arithmetic and geometric means
+\begin{equation}\label{eq:amgm}
+  \abs{\cH(z)}\le\prod_i\Big(\frac1m\sum_{x\in\Omega_i}\sqrt m\,\abs{z_x}\Big)^m\le\prod_i\norm{z_i}^m .
+\end{equation}
+Let $q_l^u(z)$ be the coefficient of $s^l$ in $\cH(z_\parallel+sz_\perp)$. By Cauchy's formula $\abs{q_l^u(z)}\le r^{-l}\max_{\abs s=r}\abs{\cH(z_\parallel+sz_\perp)}$ for every $r>0$. We use this three times.
+
+\emph{Claim.} For each $z$ with $\norm{z_i}=1$ for $i=1,2,3$ there is $\theta\in[0,1]$ such that
+\begin{equation}\label{eq:claim}
+   \theta\abs{\cF(z)}\le1-\zeta,\qquad\abs{P(z)}\le m^5\theta^m .
+\end{equation}
+With $r=1$ we get $\abs{q^u_l(z)}\le1$, and so always $\abs{P(z)}\le1+m^3(n_*+1)\le m^5$. Let $v=\sqrt m\,z$, a unit function.
+
+If $\mathsf T(v)\le g/100$ and $\abs{\cF(z)}<1-\zeta$ take $\theta=1$.
+
+Let $\mathsf T(v)\le g/100$ and $\abs{\cF(z)}\ge1-\zeta$. Let $u_*\in\cS$ be the point given by \cref{lem:classes}(i) for $v$. For $u=u_*$ we have $\norm{z_\perp}^2=\varrho(v,u_*)^2\le\frac4g\zeta$. For $\abs s=2$, \eqref{eq:amgm} gives $\abs{\cH(z_\parallel+sz_\perp)}\le\prod(1+3\norm{z_{\perp,i}}^2)^{m/2}\le e^{6m\zeta/g}$. So
+\[
+  \abs{\cH(z)-\Pi_{u_*}\cH(z)}\le\sum_{l>n_*}2^{-l}e^{6m\zeta/g}\le e^{-\alpha m/2},
+\]
+since $\zeta=\alpha^2$. For $u\in\cS$, $u\ne u_*$, \cref{lem:classes}(ii) gives $\norm{z_\perp}=\varrho(v,u)\ge\frac12r_g$. For $\abs s=\frac12$ we have $\abs{\cH(z_\parallel+sz_\perp)}\le\prod(1-\frac34\norm{z_{\perp,i}}^2)^{m/2}\le e^{-cm}$. So $\abs{\Pi_u\cH(z)}\le(n_*+1)2^{n_*}e^{-cm}\le e^{-cm/2}$. The sum over $u$ gives $\abs{P(z)}\le2e^{-\alpha m/2}\le(1-\zeta)^m$. Since $\abs{\cF(z)}\le1$ by \cref{lem:forms}, we can take $\theta=1-\zeta$.
+
+Finally let $\mathsf T(v)>g/100$. Let $r\in(0,1)$ be a constant depending on $g$, to be chosen. For $u\in\cS$ the mean of $\sqrt m\abs{z_\parallel}$ over $\Omega_i$ is at most $\abs{\ip vu_i}\le\ip{\abs v}{\abs u}_i\le b_i(v)+C\sqrt\zeta$. So for $\abs s=r$ the first inequality in \eqref{eq:amgm} gives $\abs{\cH(z_\parallel+sz_\perp)}\le\prod_i(b_i(v)+2r)^m$, and
+\[
+  \abs{P(z)}\le m^5r^{-n_*}\prod_i(b_i(v)+2r)^m\le m^5\Big((1+r)\prod_i(b_i(v)+2r)\Big)^m ,
+\]
+because $r^{-n_*/m}\to1$. Take for $\theta$ the minimum of $1$ and $(1+r)\prod_i(b_i(v)+2r)$. This is at most $b_1b_2b_3+Cr$ with an absolute constant. By \cref{lem:forms}(i) and $\abs{\cF(z)}\le\frac52$
+\[
+   \theta\abs{\cF(z)}\le1-\frac{g^2}{12\cdot10^4}+\frac52Cr .
+\]
+For small $r$ this is less than $1-\zeta$. The claim is proved.
+
+We pass to arbitrary $z\in\C^\Omega$ by homogeneity. If all $z_i\ne0$, apply the claim to the normalized vectors. Since $\norm{z_1}\norm{z_2}\norm{z_3}\le(\norm z/\sqrt3)^3$, the polynomials
+\[
+   \widetilde\cF=3\sqrt3\,\cF,\qquad\widetilde P=(3\sqrt3)^mP
+\]
+have the following property. For each $z$ there is $b\in[0,1]$, namely $b=\theta^{1/3}$, or $b=0$ if some $z_i=0$, with
+\begin{equation}\label{eq:sphere}
+   \abs{\widetilde P(z)}\le m^5(b\norm z)^{3m},\qquad b^3\abs{\widetilde\cF(z)}\le\Big(\Big(1-\frac\zeta3\Big)\norm z\Big)^3 .
+\end{equation}
+\Cref{lem:contour} in \appref{} shows that \eqref{eq:sphere} implies
+\begin{equation}\label{eq:contourbound}
+  \frac1{\pi^{3m}(3m)!}\Big|\int_{\C^\Omega}\widetilde\cF(z)^m\,\ov{\widetilde P(z)}\,e^{-\norm z^2}dz\Big|\le m^5\Big(1-\frac\zeta{12}\Big)^{3m} .
+\end{equation}
+The left side is $(3\sqrt3)^{2m}\frac{(m!)^3}{(3m)!}\abs{[\cF^m,P]}$, and $(3m)!\le27^m(m!)^3$. So $\abs{[\cF^m,P]}\le m^5e^{-\zeta m/4}\le e^{-\sqrt m}$.
+\end{proof}

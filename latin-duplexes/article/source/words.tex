@@ -1,0 +1,289 @@
+\section{Expansion at a stationary point}\label{sec:words}
+
+It remains to evaluate the terms of \cref{lem:localization}. Let $\tau=1-\lambda(u)$.
+
+\begin{proposition}\label[proposition]{prop:sector}
+Assume \textup{(H1)}. For $u\in\cS$ and large $m$
+\begin{equation}\label{eq:sectorbound}
+   \abs{[\Pi_u\cF^m,\cH]}\le C\lambda(u)^m\exp\big(m^{-1/4000}m\tau\big) .
+\end{equation}
+Under \textup{(H3)}, uniformly over the central $u\in\cS$,
+\begin{equation}\label{eq:sectorvalue}
+   [\Pi_u\cF^m,\cH]=\lambda(u)^m\big(e^{-\sigma_\mu/2}\cD(B_0)+o(1)\big) .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:matchings} from \cref{prop:sector}]
+If $u\in\cS$ is not central, then $m\tau>30\log m$. The bound \eqref{eq:sectorbound} is at most $Ce^{-m\tau/2}\le Cm^{-15}$. By \cref{lem:classes} these $u$ contribute $o(1)$ in total. Hence
+\[
+  [\cF^m,\cH]=\big(e^{-\sigma_\mu/2}\cD(B_0)+o(1)\big)\sum_{u\text{ central}}\lambda(u)^m+o(1) .
+\]
+The sum is at least $1$ because of $u=1$. By \eqref{eq:sigma} and the bounds for $\cD(B_0)$ the first factor is bounded below by a positive constant. So both errors can be absorbed into a factor $1+o(1)$. With \eqref{eq:coefficient} this is \eqref{eq:matchings}.
+\end{proof}
+
+The rest of this section proves \cref{prop:sector}. We fix $u\in\cS$ and use $a,\phi,B$ from \cref{lem:drops}.
+
+\subsection{Words}\label{sec:wordsum}
+Substitute $z_x\mapsto\phi_xz_x$ in both arguments of the pairing. The axis $u/\sqrt m$ becomes $a/\sqrt m$, the triple $e$ gets the factor $\phi[e]$, and $\cH$ is multiplied by $\prod\phi_x$. Let
+\[
+  Z_x=\sqrt m\,z_x,\qquad L_i=\frac1m\sum_{x\in\Omega_i}a_xZ_x,\qquad Z_x^\perp=Z_x-a_xL_i\quad(x\in\Omega_i) .
+\]
+The forms $L_i$ are the coordinates along the axis, and $\sum_{x\in\Omega_i}a_xZ_x^\perp=0$ because $\sum_{x\in\Omega_i}a_x^2=m$. We expand $\cF=\sum_e\mu(e)\phi[e]\prod_{x\in e}(a_xL_i+Z_x^\perp)$. The term without $Z^\perp$ is $\lambda L_1L_2L_3$. In the terms with one factor $Z_x^\perp$ the coefficient of $Z_x^\perp$ is $\frac1m\E_\mu[\phi[e]a_ja_k\mid x]=\frac1m\lambda a_x$ times $L_jL_k$, and the sum over $x\in\Omega_i$ vanishes. In the terms with two factors we may subtract $\frac1{m^2}\lambda a_xa_y$ from the coefficient, for the same reason. Hence
+\begin{equation}\label{eq:lines}
+  \cF=\lambda L_1L_2L_3+\frac1{2m}\sum_{x,y\in\Omega}B_{xy}Z_x^\perp Z_y^\perp L_{k(x,y)}+\sum_e\mu(e)\phi[e]\prod_{x\in e}Z_x^\perp ,
+\end{equation}
+where $k(x,y)$ is the part that contains neither $x$ nor $y$.
+
+In $\cF^m$ choose $j$ factors of the last kind and $h$ of the second. The operator $\Pi_u$ keeps exactly the terms with $3j+2h\le n_*$. We need the pairing of a product with $\cH$. Let $\cM$ be the linear form on the polynomials in $V_1,V_2,V_3$, of degree at most $m$ in each variable, with
+\[
+   \cM(V_1^{q_1}V_2^{q_2}V_3^{q_3})=\prod_i\frac{m^{q_i}}{m(m-1)\cdots(m-q_i+1)} .
+\]
+For $x\in\Omega_i$ and $k\ge0$ put
+\[
+   P_0=a_x,\qquad P_k=a_x^{k-1}(a_x^2-kV_i)\quad(k\ge1) .
+\]
+
+\begin{lemma}\label[lemma]{lem:word}
+Let $k_x\ge0$ be integers and $l_i=\sum_{x\in\Omega_i}k_x\le m$. Then
+\[
+   \Big[\prod_xZ_x^{\perp\,k_x}\prod_iL_i^{m-l_i},\ \cH\Big]=(-1)^{l_1+l_2+l_3}\cM\Big(\prod_xP_{k_x}\Big) .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to consider one part $\Omega_i$, with the pairing normalized by $\frac1{m!}$. The pairing of a product of $m$ forms $Z_{x_1}\cdots Z_{x_m}$ with $\prod_xZ_x$ is $m^m/m!$ if the $x_j$ are distinct, and $0$ otherwise. Expand each $Z_x^\perp=Z_x-a_xL_i$. Suppose that we keep $q$ of the forms $Z_x$. We get $0$ unless they belong to distinct $x$. Then the other $m-q$ factors $L_i$ must supply the missing elements, in $(m-q)!$ orders. This gives
+\[
+   \frac{m^m}{m!}\cdot\frac{(m-q)!}{m^{m-q}}\prod_{x\text{ not kept}}a_x=\frac{m^q}{m(m-1)\cdots(m-q+1)}\prod_{x\text{ not kept}}a_x .
+\]
+For a given $x$ with $k_x\ge1$ either no occurrence is kept, which gives $(-a_x)^{k_x}a_x$, or one of the $k_x$ occurrences, which gives $k_x(-a_x)^{k_x-1}$ and one power of $V_i$. The sum is $(-1)^{k_x}P_{k_x}$.
+\end{proof}
+
+Let $\Phi=\prod_x\ov{\phi_x}$, and $(m)_r=m(m-1)\cdots(m-r+1)$. For a sequence $\mathbf f=(f_1,\dots,f_j)$ of triples let $k_x=k_x(\mathbf f)$ be the number of indices $i$ with $x\in f_i$. We obtain
+\begin{equation}\label{eq:expansion}
+  [\Pi_u\cF^m,\cH]=\Phi\sum_{3j+2h\le n_*}\frac{(-1)^j(m)_{j+h}}{j!\,m^h}\lambda^{m-j-h}\sum_{\mathbf f}\Big(\prod_{i=1}^j\mu(f_i)\phi[f_i]\Big)\cM(\cW_h(\mathbf f)),
+\end{equation}
+with
+\[
+   \cW_h(\mathbf f)=\frac1{h!}\sum_{(x_1,y_1),\dots,(x_h,y_h)}\prod_{r=1}^h\tfrac12B_{x_ry_r}\prod_xP_{k_x+k'_x} ,
+\]
+where $k'_x$ is the number of occurrences of $x$ among the $x_r,y_r$.
+
+\subsection{Resummation of the pairs}
+The number of pairs $h$ may be a small power of $m$ below $m$, and absolute values do not suffice. We sum over the pairs algebraically. Let $X_x$, $x\in\Omega$, be formal variables, and for a formal series $\cR$ in them let
+\[
+   \cL_h(\cR)=\frac1{h!}\Big(\frac12\sum_{x,y}B_{xy}\partial_x\partial_y\Big)^h\cR\,\Big|_{X=0},\qquad\cL(\cR)=\sum_{h\ge0}t^h\cL_h(\cR) .
+\]
+Only the terms of degree $2h$ of $\cR$ contribute to $\cL_h$. By definition
+\begin{equation}\label{eq:wasl}
+  \cW_h(\mathbf f)=\cL_h\Big(\prod_x\sum_{l\ge0}P_{k_x+l}\frac{X_x^l}{l!}\Big)=\cL_h\Big(\prod_xe^{a_xX_x}\big(P_{k_x}-V_{i(x)}a_x^{k_x}X_x\big)\Big),
+\end{equation}
+where $i(x)$ is the part of $x$. The second equality is a direct computation with power series.
+
+\begin{lemma}\label[lemma]{lem:gauss}
+\begin{enumerate}
+\item[(i)] If $b\in\C^\Omega$ satisfies $Bb=0$, then $\cL(e^{\sum b_xX_x}\cR)=\cL(\cR)$. The entries of $b$ may also be multiplied by a scalar in any commutative ring of coefficients.
+\item[(ii)] Let $H=\sum_{q\ge1}(-1)^{q-1}t^qB^q$ and
+\[
+   \cD_t=\exp\Big(\sum_{q\ge2}\frac{(-1)^q}{2q}t^q\tr(B^q)\Big) .
+\]
+Then $\cL(e^{-\frac12\sum X_x^2}\cR)=\cD_t\cdot\cL^H(\cR)$, where $\cL^H(\cR)=\exp(\frac12\sum H_{xy}\partial_x\partial_y)\cR|_{X=0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At each degree in $t$ only finitely many terms occur, so we may assume that $\cR$ is a polynomial. The commutator of $\frac12\sum B_{yz}\partial_y\partial_z$ with $X_x$ is $\sum_yB_{xy}\partial_y$. This gives the rule
+\begin{equation}\label{eq:wick}
+  \cL(X_x\cR)=t\sum_yB_{xy}\cL(\partial_y\cR) .
+\end{equation}
+So $\cL(\sum_xb_xX_x\cR)=0$ if $Bb=0$, which proves (i).
+
+For (ii) put $\cK(\cR)=\cL(e^{-\frac12\sum X^2}\cR)$. By \eqref{eq:wick} $\cK(X_x\cR)=t\sum_yB_{xy}(\cK(\partial_y\cR)-\cK(X_y\cR))$. Solving for the vector $(\cK(X_x\cR))_x$ we get $\cK(X_x\cR)=\sum_yH_{xy}\cK(\partial_y\cR)$, since $H=tB(1+tB)^{-1}$. The form $\cL^H$ satisfies the same rule. By induction on the degree $\cK(\cR)=\cK(1)\cL^H(\cR)$. It remains to compute $\cK(1)$. Since $\partial_t\cL(\cR)=\frac12\cL(\sum B_{xy}\partial_x\partial_y\cR)$,
+\[
+   \partial_t\cK(1)=\tfrac12\sum_{x,y}B_{xy}\cK(X_xX_y)-\tfrac12\tr(B)\cK(1)=\tfrac12\tr(BH)\cK(1),
+\]
+because $\tr B=0$. As $\tr(BH)=\sum_{q\ge2}(-1)^{q}t^{q-1}\tr(B^q)$ and $\cK(1)=1$ at $t=0$, we get $\cK(1)=\cD_t$.
+\end{proof}
+
+By \cref{lem:drops}(ii) the restriction of $a$ to each part, extended by $0$, is in the kernel of $B$. So in \eqref{eq:wasl} we may multiply by $\prod_xe^{(V_{i(x)}-1)a_xX_x}$. Also $\prod_xe^{(1-a_x^2)/2}=1$, since $\sum_xa_x^2=3m$. With \cref{lem:gauss}(ii) we obtain
+\begin{equation}\label{eq:resummed}
+  \cW_h(\mathbf f)=[t^h]\ \cD_t\,\cL^H\Big(\prod_xS_x\Big),\quad
+  S_x=e^{(1-a_x^2)/2}\,e^{V_{i(x)}a_xX_x+\frac12X_x^2}\big(P_{k_x}-V_{i(x)}a_x^{k_x}X_x\big) .
+\end{equation}
+
+The factor $e^{\frac12X^2}$ changes the quadratic term of $S_x$ in an essential way. For $k_x=0$ and $V=1$, $a=1$ we have $e^{X+\frac12X^2}(1-X)=1+O(X^3)$. There is neither a linear nor a quadratic term. This makes the sum over the absent elements $x$ harmless.
+
+We need to know the degrees in $V$. In $S_x$ the coefficient of $X_x^l$ has degree at most $l$ in $V_{i(x)}$ if $k_x=0$, and at most $l+1$ otherwise. In $\cL^H$ each pair uses at least one power of $t$. So each term on the right side of \eqref{eq:resummed} has total degree at most $3j+2h\le n_*$ in $V_1,V_2,V_3$, and we can apply $\cM$ term by term.
+
+\subsection{Weighted norms}
+We use the following constants:
+\[
+   r=1+\frac g8,\qquad J=1+j,\qquad\epsilon_J=\Big(\frac Jm\Big)^{1/2},\qquad\delta_V=\zeta^{1/8} .
+\]
+So $J\le2n_*$ for $n_*\ge1$, $\epsilon_J\le2\zeta^{1/4}$ and $D_x:=\abs{a_x^2-1}$ satisfies $D_x\le3$ and $\sum_xD_x\le Cm^{\eta}m\tau$ by \cref{lem:drops}.
+
+\begin{lemma}\label[lemma]{lem:moments}
+Write $V_i=1+y_i$ and $M_l=\cM(y_i^l)$. Then $0\le M_l\le(4\sqrt{l/m})^l$ for $1\le l\le n_*$. If $b\le j$ and $l+b\le n_*$, then
+$M_{l+b}\le\delta_V^l(4\epsilon_J)^b$.
+\end{lemma}
+
+\begin{proof}
+For a polynomial $P$ of degree less than $m$ in $V=V_i$ we have $m\cM((V-1)P)=\cM(V^2P')$, as one checks on powers of $V$. With $P=(V-1)^{l-1}$ this gives $M_0=1$, $M_1=0$ and
+\[
+   M_l=\frac{l-1}{m-l+1}(M_{l-2}+2M_{l-1})\qquad(2\le l\le m) .
+\]
+Fix $l$ and put $\epsilon=4\sqrt{l/m}\le1$. By induction $0\le M_{l'}\le\epsilon^{l'}$ for $l'\le l$, because $\frac{l'-1}{m-l'+1}\le\frac{2l}m=\frac{\epsilon^2}8$ and $\frac18(1+2\epsilon)\le1$.
+
+For the second statement, $(4\sqrt{(l+b)/m})^{l}\le(4\sqrt\alpha)^l$, and for $b\ge1$ we have $(l+b)^{b/2}\le b^{b/2}e^{l/2}$. So $M_{l+b}\le(4e^{1/2}\sqrt\alpha)^l(4\sqrt{b/m})^b$. Use $\sqrt\alpha=\zeta^{1/4}$.
+\end{proof}
+
+In $S_x$ with $k_x=1$ the constant term is $e^{(1-a_x^2)/2}(a_x^2-1-y_i)$. We mark the variable $y_i$ in this place only, and call it $y'_i$. In each part there are at most $j$ such $x$, so the degree in $y'_i$ is at most $j$. Give $y_i$ the weight $\delta_V$ and $y'_i$ the weight $4\epsilon_J$. For a polynomial in these variables let $\abs{\cdot}_w$ be the sum of the moduli of its coefficients multiplied by the weights. This norm is submultiplicative. By \cref{lem:moments} $\abs{\cM(P)}\le\abs P_w$ for all terms under consideration.
+
+For $0\le\xi\le\frac1{10}$ let $A_x(\xi)=\sum_{l\ge0}\abs{[X_x^l]S_x}_w\,\xi^l$.
+
+\begin{lemma}\label[lemma]{lem:letters}
+There is an absolute constant $C_2$ such that
+\begin{align*}
+   A_x(\xi)&\le1+C_2(D_x\xi+\delta_V\xi^2+\xi^3) &&\text{if }k_x=0,\\
+   A_x(\xi)&\le C_2(D_x+\epsilon_J+\xi) &&\text{if }k_x=1,\\
+   A_x(\xi)&\le C_2^{k_x} &&\text{if }k_x\ge2 .
+\end{align*}
+If $k_x\ge1$ then $A_x(\xi)-A_x(0)\le C_2^{k_x}\xi$.
+\end{lemma}
+
+\begin{proof}
+Since $a_x\le2$, the exponential series have bounded norms for $\xi\le1$. Write $a=a_x$, $V=V_{i(x)}$. For $k_x=0$ the constant term $ae^{(1-a^2)/2}$ is at most $1$. Up to the factor $e^{(1-a^2)/2}$ the coefficients of $X_x$ and $X_x^2$ are
+\[
+   V(a^2-1),\qquad\tfrac a2\big(V^2(a^2-1)+1-V^2\big) .
+\]
+Their norms are at most $C D_x$ and $C(D_x+\delta_V)$. The linear coefficient has no error $\delta_V$ without the factor $D_x$. This is important below. For $k_x=1$ consider the constant term. For $k_x\ge2$ use $\abs{P_{k}}_w\le2^{k-1}(4+2k)$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:wordbound}
+For $3j+2h\le n_*$ and every $\mathbf f$
+\[
+   \abs{\cM(\cW_h(\mathbf f))}\le C\,r^{-h}\,e^{CJ+m^{-1/2000}m\tau}\prod_{x:\,k_x=1}(D_x+m^{\eta}\epsilon_J) .
+\]
+\end{lemma}
+
+\begin{proof}
+For $q\ge2$ \cref{lem:drops} gives
+\[
+  \abs{(B^q)_{xy}}\le Cm^{-1+2\eta}\Big(1-\frac g2\Big)^{q-2},\qquad\abs{\tr(B^q)}\le C\Big(1-\frac g2\Big)^{q-2},
+\]
+by using the norm of a row, of a column, and the operator norm for the other factors. Also $\abs{B_{xy}}\le Cm^{-1+\eta}$. Since $r(1-\frac g2)<1$, the sum of the moduli of the coefficients of $H_{xy}$, with weight $r$ for $t$, is at most $C_3m^{-1+2\eta}$, and the same sum for $\cD_t$ is at most $C$.
+
+Apply $\cL^H$ to a monomial in $X$ of degree $2p$. The result is the sum over the perfect matchings of its $2p$ factors of the products of the entries of $H$. There are at most $(2p)^p$ matchings. So the weighted norm of the result is at most
+\[
+   \big(2pC_3m^{-1+2\eta}\big)^p=4^{-p}\xi_p^{2p},\qquad\xi_p=m^{\eta}\Big(\frac{8C_3p}m\Big)^{1/2} .
+\]
+Sum over the monomials of degree $2p$ in $\prod S_x$. The part of degree $2p$ contributes at most $4^{-p}\prod_xA_x(\xi_p)$. Here $p\le h\le n_*$, so $\xi_p\le Cm^\eta\sqrt\alpha\le\frac1{10}$. It follows that
+\begin{equation}\label{eq:psum}
+   \abs{\cM(\cW_h(\mathbf f))}\le C\,r^{-h}\sum_{p=0}^h4^{-p}\prod_xA_x(\xi_p) .
+\end{equation}
+By \cref{lem:letters} the product over the $x$ with $k_x=0$ is at most the exponential of
+\[
+   C_2\big(\xi_p\sum_xD_x+3m\delta_V\xi_p^2+3m\xi_p^3\big)\le C\big(m^{2\eta}\sqrt\alpha\,m\tau+m^{2\eta}\delta_Vp+m^{3\eta}\sqrt\alpha\,p\big)\le m^{-1/2000}m\tau+\frac p8,
+\]
+since $\sqrt\alpha=m^{-1/1600}$ and $\delta_V=m^{-1/3200}$. For the $x$ with $k_x=1$, at most $3j$ in number, replacing $D_x+\epsilon_J+\xi_p$ by $D_x+m^\eta\epsilon_J$ costs a factor at most
+$(1+C\sqrt{p/J})^{3j}\le e^{C\sqrt{pJ}}\le e^{p/8+CJ}$. The remaining $x$ give at most $C_2^{3j}$. The sum over $p$ converges.
+\end{proof}
+
+\subsection{Summation over the triples}
+Two equal triples $f_i=f_{i'}$ in $\mathbf f$ form an \emph{isolated pair} if no other triple of $\mathbf f$ contains an element of $f_i$. The elements of an isolated pair have $k_x=2$. They do not give small factors in \cref{lem:wordbound}. All other triples give a gain.
+
+\begin{lemma}\label[lemma]{lem:free}
+Let $R_0=m^{1/4000}$ and $1\le b\le J\le2n_*$. Then
+\[
+   \sum_{\mathbf f}\prod_{i=1}^b\mu(f_i)\prod_{x:k_x=1}(D_x+m^\eta\epsilon_J)\le\big(Cm^{4\eta}R_0^{-1/6}\big)^b\,\epsilon_J^{2b}\,\exp\big(3m^{\eta}R_0\epsilon_Jm\tau\big),
+\]
+where the sum is over the sequences $\mathbf f=(f_1,\dots,f_b)$ without isolated pairs.
+\end{lemma}
+
+\begin{proof}
+Write $\epsilon=\epsilon_J$. We have $R_0\epsilon\le2m^{1/4000-1/1600}\le1$. We first replace $D_x+m^\eta\epsilon$ by $m^\eta(D_x+\epsilon)$. This accounts for a factor $m^{3\eta b}$. Put
+\[
+   D'_x=\frac{D_x}{1+m^\eta R_0\tau/\epsilon},\qquad W_x=\epsilon+D'_x,\qquad U_x=\epsilon+R_0D'_x .
+\]
+Replacing $D_x+\epsilon$ by $W_x$ costs at most $(1+m^\eta R_0\tau/\epsilon)^{3b}\le\exp(3m^\eta R_0\epsilon m\tau)$, as $b\le J=m\epsilon^2$. By the bound for $\sum D_x$ we have $\sum_xD'_x\le Cm\epsilon/R_0$, so $\sum_xU_x\le Cm\epsilon$.
+
+Consider the triples in some order. At the $i$-th step let $\cB$ be the set of elements that occur in the previous triples, so $\card{\cB}\le3J$. Put
+\[
+  p_x=\frac{U_x}\epsilon+\frac{\bOne_{\{x\in\cB\}}}{\epsilon^2},\qquad Q_i=1+\sum_{x\in f_i}p_x+\sum_{x\ne y\in f_i}p_xp_y .
+\]
+Since $\sum_xp_x\le Cm$, the bounds for the marginals of $\mu$ give $\sum_{f_i}\mu(f_i)Q_i\le Cm^\eta$ for all previous triples. Summing over the last triple first, we get
+\begin{equation}\label{eq:qsum}
+    \sum_{\mathbf f}\prod_i\mu(f_i)Q_i\le(Cm^\eta)^b .
+\end{equation}
+
+Fix $\mathbf f$ and an order. For a triple $f_i$ let $\mathsf u$ be the number of its elements in $\cB$ and $\mathsf v$ the number of its elements with $k_x=1$. Put
+\[
+  \mathsf p_i=2\min(\mathsf u,2)+\min(\mathsf v,2-\min(\mathsf u,2)),\qquad\mathsf b_i=\bOne_{\{\mathsf v=3\}} .
+\]
+Then
+\begin{equation}\label{eq:pay}
+   \epsilon^{-\mathsf p_i}R_0^{\mathsf b_i}\prod_{x\in f_i,\,k_x=1}W_x\le CQ_i .
+\end{equation}
+Indeed $\epsilon^{-2}\le p_x$ for $x\in\cB$, and $\epsilon^{-1}W_x\le p_x$. At most two elements are used in this way. Each other element with $k_x=1$ has $W_x\le C$. If $\mathsf v=3$ use in addition
+\[
+   R_0W_xW_y=R_0\epsilon^2+R_0\epsilon(D'_x+D'_y)+R_0D'_xD'_y\le C(U_x+U_y),
+\]
+which holds because $R_0\epsilon\le1$ and $D'_x\le3$, and $W_z\le U_z$ for the third element.
+
+Now take a uniformly random order of the $b$ triples. We claim
+\begin{equation}\label{eq:orders}
+   \E\,\mathsf p_i\ge2,\qquad\E(\mathsf p_i+\mathsf b_i)\ge2+\tfrac16 .
+\end{equation}
+An element with $k_x\ge2$ is in $\cB$ with probability $1-\frac1{k_x}\ge\frac12$.
+\begin{itemize}
+\item If $\mathsf v=3$, then $\mathsf p_i=2$ and $\mathsf b_i=1$.
+\item If $\mathsf v=2$, then $\mathsf p_i=2+\mathsf u$ and $\E\mathsf u\ge\frac12$.
+\item If $\mathsf v=1$, then $\mathsf p_i\ge1+\frac32\mathsf u$ and $\E\mathsf u\ge1$.
+\item Let $\mathsf v=0$. Then $\mathsf p_i=2\min(\mathsf u,2)\ge\frac43\mathsf u$. If some element has $k_x\ge3$ then $\E\mathsf u\ge\frac23+1=\frac53$, and $\E\mathsf p_i\ge\frac{20}9$. If all three elements have $k_x=2$, each of them occurs in exactly one other triple. These are not all the same triple, since there is no isolated pair. So there are at least two other triples involved, and $\mathsf u=3$ has probability at most $\frac13$. As $\E\mathsf u=\frac32$, we get $\E\mathsf p_i=2\E\mathsf u-2\Prob(\mathsf u=3)\ge3-\frac23$.
+\end{itemize}
+Since $R_0\epsilon\le1$, Jensen's inequality and \eqref{eq:orders} give
+\[
+  \E\Big[\epsilon^{-\sum\mathsf p_i}R_0^{\sum\mathsf b_i}\Big]\ge(\epsilon R_0)^{-\E\sum\mathsf p_i}R_0^{\E\sum(\mathsf p_i+\mathsf b_i)}\ge(\epsilon R_0)^{-2b}R_0^{2b+b/6}=\epsilon^{-2b}R_0^{b/6} .
+\]
+The product of the $W_x$ over the $x$ with $k_x=1$ does not depend on the order. Multiply \eqref{eq:pay} over $i$, take the expectation over the order, and sum over $\mathbf f$ with \eqref{eq:qsum}. We get
+$\sum_{\mathbf f}\prod\mu(f_i)\prod_{k_x=1}W_x\le\epsilon^{2b}R_0^{-b/6}(Cm^\eta)^b$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:sectorbound}]
+Let $\mathbf f$ have $j=2l+b$ triples, among them $l$ isolated pairs. The positions of the pairs can be chosen in $\frac{j!}{2^ll!\,b!}$ ways. The sum of $\mu(f)^2$ over all $f$ is $\sigma_\mu/m^2$. The remaining $b$ triples have no isolated pair, and their elements have $k_x=1$ in $\mathbf f$ if and only if this is so among these $b$ triples. We drop the condition that the pairs are disjoint from everything else, which only increases the sum of non-negative terms. We use \cref{lem:wordbound,lem:free}, $(m)_{j+h}\le m^{j+h}$ and
+\[
+   \frac1{j!}\cdot\frac{j!}{2^ll!\,b!}\,m^j\Big(\frac{\sigma_\mu}{m^2}\Big)^l\epsilon_J^{2b}=\frac{\sigma_\mu^l}{2^ll!}\cdot\frac{J^b}{b!},\qquad\frac{J^b}{b!}\le e^J .
+\]
+Also $\lambda^{-j-h}\le(1-\zeta)^{-j-h}\le e^jr^{h/2}$. So the terms in \eqref{eq:expansion} with given $l,b,h$ have a sum of moduli at most
+\begin{equation}\label{eq:terms}
+   C\lambda^m\exp\big(m^{-1/4000}m\tau\big)\,\frac{C^l}{l!}\,\big(Cm^{4\eta}R_0^{-1/6}\big)^b\,r^{-h/2} .
+\end{equation}
+Here we used $m^{-1/2000}+3m^\eta R_0\epsilon_J\le m^{-1/4000}$, which follows from $R_0\epsilon_J\le2m^{1/4000-1/1600}$. Since $m^{4\eta}R_0^{-1/6}=m^{4\eta-1/24000}\to0$, the sum over $l,b,h$ converges, and \eqref{eq:sectorbound} follows.
+\end{proof}
+
+\subsection{The main term}
+\begin{proof}[Proof of \eqref{eq:sectorvalue}]
+Let $u$ be central, so $m\tau\le30\log m$. The exponential in \eqref{eq:terms} is $1+o(1)$. After division by $\lambda^m$ the terms with $b\ge1$ contribute $o(1)$, and the terms with large $l$ or $h$ are uniformly small. So we fix $l$ and $h$, and consider the words $\mathbf f$ that consist of $l$ isolated pairs. Then $j=2l$ and $k_x\in\{0,2\}$.
+
+\emph{The value of a word.} Consider the contribution of the parts of degree $2p$ with $1\le p\le h$ in the proof of \cref{lem:wordbound}. Only terms with a positive power of some $X_x$ occur. So we can replace $\prod A_x(\xi_p)$ by $\prod A_x(\xi_p)-\prod A_x(0)$. By \cref{lem:letters} the elements with $k_x=0$ have $A_x(0)\le1$, and their product changes by at most
+$\exp(C(m^{2\eta}\sqrt\alpha\,m\tau+m^{2\eta}\delta_Vh+m^{3\eta}\sqrt\alpha\,h))-1=o(1)$. The $3l$ elements with $k_x=2$ change by $O(\xi_p)$. So these contributions are $o(1)$. What remains is $p=0$. Since the product of all $e^{(1-a_x^2)/2}$ is $1$,
+\[
+   \cM(\cW_h(\mathbf f))=[t^h]\cD_t\cdot\cM\Big(\prod_{k_x=0}a_x\prod_{k_x=2}a_x(a_x^2-2V_{i(x)})\Big)+o(1) .
+\]
+By (H3) we have $a_x=1+o(1)$ for all $x$ and $\prod_xa_x=1+o(1)$. The form $\cM$ acts on a polynomial of degree at most $3l$, and $M_q=o(1)$ for every fixed $q\ge1$. So we may put $V_i=1$, and the second factor is $(-1)^{3l}\prod_xa_x+o(1)$.
+
+Each coefficient $[t^h]\cD_t$ is a polynomial in the traces $\tr(B^q)$, $2\le q\le h$. By \cref{lem:drops}(iii)
+\[
+   \abs{\tr(B^q)-\tr(B_0^q)}\le q\norm{B-B_0}_\HS\max(\norm B_\HS,\norm{B_0}_\HS)=o(1) .
+\]
+So we can replace $B$ by $B_0$ in $\cD_t$, for fixed $h$.
+
+\emph{The sum over the words.} By (H3) $u[e]=1+o(1)$ on the support of $\mu$ and $a_x=1+o(1)$. So $\phi[e]=1+o(1)$, and $\Phi\prod_xa_x=\prod_x\ov{u_x}=1+o(1)$. We have $(m)_{j+h}/m^{j+h}\to1$ and $\lambda^{-j-h}\to1$. We need the sum of $\prod\mu(f_i)$ over the words. The pairs can be arranged in $\frac{(2l)!}{2^ll!}$ ways, and without the condition of disjointness the sum of the products of $\mu(f)^2$ is $(\sigma_\mu/m^2)^l$. For given $x\in\Omega_i$ and $j\ne i$
+\[
+   \sum_{f\ni x}\mu(f)^2\le\sum_{y\in\Omega_j}\Big(\frac{d(x,y)}{m^2}\Big)^2\le m^{-3+2\eta} .
+\]
+So the words in which two of the pairs have a common element contribute at most $C_lm^{-2(l-1)}\cdot m^{-3+2\eta}=o(m^{-2l})$. Together with the factors $m^{j}/j!$ and $(-1)^j=1$ in \eqref{eq:expansion}, the terms with given $l$ and $h$ have the sum
+\[
+   \lambda^m\Big(\frac{m^{2l}}{(2l)!}\cdot\frac{(2l)!}{2^ll!}\Big(\frac{\sigma_\mu}{m^2}\Big)^l(-1)^{3l}[t^h]\cD_t(B_0)+o(1)\Big)=\lambda^m\Big(\frac{(-\sigma_\mu/2)^l}{l!}[t^h]\cD_t(B_0)+o(1)\Big) .
+\]
+Sum over $l$ and $h$. The tails are uniformly small, also for the series on the right side. Since $\sum_h[t^h]\cD_t(B_0)=\cD(B_0)$, we obtain \eqref{eq:sectorvalue}. This completes the proof of \cref{prop:sector} and of \cref{thm:matchings}.
+\end{proof}

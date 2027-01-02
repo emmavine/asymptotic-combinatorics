@@ -1,0 +1,104 @@
+\section{Deformation of the Gaussian integral}\label{sec:contour}
+
+We prove the estimate \eqref{eq:contourbound}. If one puts absolute values in the integral, one loses an exponential factor, because $\widetilde\cF$ and $\widetilde P$ are large at different places.
+We therefore move the conjugate variables. The polynomial $\widetilde P$ is then evaluated at a point $w$ near which $\widetilde\cF$ has almost the same value as at $z$. The argument is from~\cite{Vine}. Here the gain $\zeta$ depends on $m$, and we have to follow the dependence of all parameters.
+
+\begin{lemma}\label[lemma]{lem:contour}
+Let $\mu$ satisfy \textup{(H1)}, let $m$ be large, and let $\widetilde P$ be a polynomial, homogeneous of degree $3m$, such that for each $z\in\C^\Omega$ there is $b\in[0,1]$ with \eqref{eq:sphere}. Then \eqref{eq:contourbound} holds.
+\end{lemma}
+
+\begin{proof}
+Let $N=3m=\card\Omega$. Put $\delta=\zeta/3$.
+
+\emph{A matrix for the cubic form.} For $y\in\C^\Omega$ consider the matrix $M(y)$ on $\C^\Omega$ with the three blocks
+\[
+  \Omega_2\times\Omega_3,\qquad\Omega_3\times\Omega_1,\qquad\Omega_1\times\Omega_2,
+\]
+where the entry at $(x_2,x_3)$ of the first block is $d_*^{-1/2}m^{3/2}\sum_{x_1\in\Omega_1}\mu(x_1,x_2,x_3)y_{x_1}$, and the other blocks are defined cyclically. Let $M_x=M(e_x)$ for the coordinate vectors $e_x$. We claim
+\begin{equation}\label{eq:slices}
+   \sum_xM_xM_x^*\le I,\qquad\sum_xM_x^*M_x\le I,\qquad\norm{M(y)}_\HS\le\norm y .
+\end{equation}
+Each of these is the same estimate for the three ways to split the indices of $\mu$. For example, for $f$ on $\Omega_2$ Cauchy--Schwarz gives
+\[
+ m^3\sum_{x_1,x_3}\Big|\sum_{x_2}\mu(x_1,x_2,x_3)f_{x_2}\Big|^2\le m^3\sum_{x_1,x_3}\frac{d(x_1,x_3)}{m^2}\sum_{x_2}\mu(x_1,x_2,x_3)\abs{f_{x_2}}^2\le d_*\norm f^2 .
+\]
+If $\norm y,\norm{y'}\le r$ then, changing one factor at a time,
+\begin{equation}\label{eq:lipschitz}
+   \abs{\widetilde\cF(y)-\widetilde\cF(y')}\le D_0\norm{M(y-y')}_\op r^2,\qquad D_0=9\sqrt3\,d_*^{1/2}\le m^\eta .
+\end{equation}
+
+\emph{The deformation.} Let $a>0$ and $0<s<1$ be parameters to be chosen below. For $z\in\C^\Omega$ put
+\[
+  \varphi(y)=\tfrac14\tr\big((M(y)^*M(y))^2\big),\quad x=\arg\min_y\Big(\tfrac12\norm{z-y}^2+a\varphi(y)\Big),\quad p=z-x,\quad w=p+s^2z .
+\]
+We regard $\C^\Omega$ as a real space with the scalar product $\Real\ip\cdot\cdot$. With $K=M(y)$ and $K'=M(y')$ the second derivative of $\varphi$ at $y$ in the direction $y'$ is
+\[
+  \tfrac12\norm{K^*K'+K'^*K}_\HS^2+\norm{K'K^*}_\HS^2\le2\norm{K^*K'}_\HS^2+\norm{K'K^*}_\HS^2 .
+\]
+It is not negative. So the minimum is unique. Sum over the directions $e_x$ and $\ii e_x$. By \eqref{eq:slices} $\sum_x\norm{K^*M_x}_\HS^2=\tr(KK^*\sum_xM_xM_x^*)\le\norm K_\HS^2$, and similarly for the other term. So the real Hessian of $\varphi$ has trace at most $6\norm y^2$. The equation $x+a\nabla\varphi(x)=z$ shows that $x$ depends smoothly on $z$. With $H=a\nabla^2\varphi(x)\ge0$ the real derivative of $p$ is
+\[
+   Dp=I-(I+H)^{-1},\qquad0\le Dp\le I,\qquad Dp\le H .
+\]
+By Euler's identity $\Real\ip xp=a\Real\ip x{\nabla\varphi(x)}=4a\varphi(x)\ge0$. Therefore
+\begin{equation}\label{eq:prox}
+  \norm x,\norm p\le\norm z,\qquad a\norm{M(x)}_\op^4\le4a\varphi(x)\le\norm z^2,\qquad\Real\ip wz\ge\norm p^2+s^2\norm z^2 .
+\end{equation}
+
+\emph{Change of contour.} We claim
+\begin{equation}\label{eq:newcontour}
+  \int\widetilde\cF(z)^m\,\ov{\widetilde P(z)}\,e^{-\norm z^2}dz=\int\widetilde\cF(z)^m\,\ov{\widetilde P(w)}\,e^{-\sum_xz_x\ov{w_x}}\det(\partial_{\bar z}\ov w)\,dz .
+\end{equation}
+For $0\le t\le1$ let $W=(1-t)\bar z+t\ov w$, $\mathsf A=\partial_{\bar z}W$, and let $\mathsf J_x$ be the determinant of $\mathsf A$ with the column $x$ replaced by $\partial_tW$. For an entire function $\mathsf U(z,W)$,
+\[
+   \partial_t\big(\mathsf U(z,W)\det\mathsf A\big)=\sum_x\partial_{\bar z_x}\big(\mathsf U(z,W)\mathsf J_x\big) .
+\]
+Indeed the terms with derivatives of $\mathsf U$ agree by Cramer's rule, $\mathsf A\mathsf J=(\det\mathsf A)\partial_tW$. When the determinants are differentiated, the terms with second derivatives of $W$ and derivatives in two different columns cancel in pairs. Apply this to
+$\mathsf U(z,W)=\widetilde\cF(z)^m\,\ov{\widetilde P(\ov W)}\,\exp(-\sum_xz_xW_x)$. By \eqref{eq:prox} and $\norm z^2\ge s^2\norm z^2$ the exponential is at most $e^{-s^2\norm z^2}$ in modulus. For fixed $m$ the other factors and their derivatives have at most polynomial growth. For the second derivatives of $x$ note that $(I+H)^{-1}$ has norm at most $1$ and that the third derivatives of $\varphi$ are linear. So the integral of the right side is $0$, which proves \eqref{eq:newcontour}.
+
+The complex linear part of $Dp$ is the average of $Dp$ and its conjugate by multiplication by $\ii$. It is a positive semidefinite Hermitian map $\mathsf C$, with complex trace at most half of the real trace of $Dp$, that is, at most $3a\norm x^2$. As $\partial_{\bar z}\ov w=s^2I+\ov{\mathsf C}$, the inequality $1+t\le e^t$ for the eigenvalues gives
+\begin{equation}\label{eq:jacobian}
+   \abs{\det(\partial_{\bar z}\ov w)}\le s^{2N}\exp\Big(\frac{3a}{s^2}\norm z^2\Big) .
+\end{equation}
+
+\emph{Parameters.} Put
+\[
+   \rho=\frac\delta{100},\qquad h=\frac{\delta^2}{20000},\qquad s=\frac{h^3}{2D_0},\qquad a=\frac{\rho s^6}3,\qquad R=\sqrt N+\norm p+s\norm z .
+\]
+Then $\norm w\le R$ and $\norm{w-p}=s^2\norm z\le sR$. We claim $\norm{M(x)}_\op\le s^4R$. By \eqref{eq:prox}
+\[
+   \norm{M(x)}_\op^4\le\frac{\norm z^2}a\le\frac{R^2}{as^2},
+\]
+so it is enough that $as^{18}N\ge1$, that is $N\ge3\rho^{-1}s^{-24}$. Here $s^{-1}\le C\delta^{-6}m^{\eta}$. So the right side is at most $C\delta^{-145}m^{24\eta}\le Cm^{145/400+24\eta}\le m^{0.37}$, and the claim holds for large $m$.
+
+Apply \eqref{eq:lipschitz} first to $z$ and $p$, whose norms are at most $R/s$, then to $p$ and $w$. Since $z-p=x$,
+\begin{equation}\label{eq:transport}
+   \abs{\widetilde\cF(z)-\widetilde\cF(w)}\le D_0\big(s^4R\cdot s^{-2}R^2+sR\cdot R^2\big)\le2D_0sR^3=(hR)^3 .
+\end{equation}
+
+\emph{The estimate.} Let $b$ be the number in \eqref{eq:sphere} for the point $w$. Then
+\[
+  \abs{\widetilde\cF(z)}^m\abs{\widetilde P(w)}\le m^5\big(b^3\abs{\widetilde\cF(z)}\big)^m\norm w^{N}
+  \le m^5\big(((1-\delta)\norm w)^3+(hR)^3\big)^m\norm w^N .
+\]
+This is at most $m^5\big(((1-\delta)\norm w+hR)\norm w\big)^N$. Since $\norm w^2-\norm p^2\le2R\cdot sR\le2hR^2$, we obtain the bound
+\[
+   m^5\big((1-\delta)\norm p^2+3hR^2\big)^N .
+\]
+By \eqref{eq:prox}, \eqref{eq:jacobian} and $3a/s^2=\rho s^4\le\rho s^2$, the exponential times the determinant is at most
+\[
+   s^{2N}e^{-\norm p^2-\rho s^2\norm z^2}\,e^{-(1-2\rho)s^2\norm z^2} .
+\]
+Let $\norm p=\sqrt N\,\mathsf a$ and $s\norm z=\sqrt N\,\mathsf b$. We have $\mathsf a^2e^{1-\mathsf a^2}\le1$ and
+\[
+  (1+\mathsf a+\mathsf b)^2e^{1-\mathsf a^2-\rho\mathsf b^2}\le3e(1+\mathsf a^2+\mathsf b^2)e^{-\mathsf a^2-\rho\mathsf b^2}\le3e\Big(1+\frac1{e\rho}\Big)\le\frac{9e}\rho .
+\]
+So
+\[
+  \big((1-\delta)\mathsf a^2+3h(1+\mathsf a+\mathsf b)^2\big)e^{1-\mathsf a^2-\rho\mathsf b^2}\le1-\delta+\frac{27eh}\rho\le1-\frac\delta2 ,
+\]
+because $27eh/\rho=2700e\,\delta/20000<\delta/2$. Hence the absolute value of the integral in \eqref{eq:newcontour} is at most
+\[
+   m^5\Big(\frac Ne\Big)^N\Big(1-\frac\delta2\Big)^N\int s^{2N}e^{-(1-2\rho)s^2\norm z^2}dz=m^5\Big(\frac Ne\Big)^N\Big(1-\frac\delta2\Big)^N\frac{\pi^N}{(1-2\rho)^N} .
+\]
+Since $(N/e)^N\le N!$ and $(1-\frac\delta2)\le(1-\frac\delta4)(1-2\rho)$, this proves \eqref{eq:contourbound}.
+\end{proof}

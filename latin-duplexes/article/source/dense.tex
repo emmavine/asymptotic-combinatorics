@@ -1,0 +1,258 @@
+\section{Tools for dense sets of cells}\label{sec:dense}
+
+In this section $D$ is a set of cells from which a few stars and
+cells may be missing. We show that star sums can be corrected on $D$,
+and that approximate phases on $D$ are rigid.
+
+\subsection{Correcting star sums}
+For $x\in\R^V$ and a cell $e$ put
+\[
+  \cross_x(e)=x(e)^2-\sum_{v\in e}x_v^2=2\sum_{\{v,w\}\subset e}x_vx_w .
+\]
+
+\begin{definition}\label[definition]{def:dense}
+Let $0<g\le1$, let $W\subseteq V$ contain at least $\frac9{10}n$ letters of each type, let $D$ be
+a set of cells with all letters in $W$, and let $\rho\colon E\to[0,7]$. We say that
+$(D,W,\rho)$ is \emph{$g$-dense}, and that the letters of $W$ are \emph{active}, if
+\begin{enumerate}
+\item[(i)] $\sum_{e\ni v}\rho_e=n$ for $v\in W$,
+\item[(ii)] $\sum_{e\ni v,\,e\notin D}\rho_e\le gn/10$ for $v\in W$,
+\item[(iii)] $\abs{\sum_{e\in E}(\rho_e-1)\cross_x(e)}\le(1-g)\,n\abs x^2$
+for every $x\in\R^V$ supported on $W$.
+\end{enumerate}
+\end{definition}
+
+Every active letter of a $g$-dense triple lies in at least $0.12n$ cells of $D$, since $\rho\le7$ and
+$\sum_{e\in D,e\ni v}\rho_e\ge0.9n$. For $\rho=1$ condition (iii) holds with
+$g=1$. We shall often use the bound
+\begin{equation}\label{eq:hs}
+ \Big|\sum_{e}\zeta_e\cross_x(e)\Big|\le2\Big(\sum_e\zeta_e^2\Big)^{1/2}\abs x^2 ,
+\end{equation}
+which follows from Cauchy--Schwarz for each pair of types and the pair property.
+
+Let $U_W$ be the space of $y\in\R^V$ that vanish outside $W$ and have the
+same sum over each type. Star sums of functions on $D$ lie in $U_W$. A \emph{real gauge} is a family $(b_v)$ that is constant
+on each type, with the three constants summing to $0$.
+
+\begin{lemma}\label[lemma]{lem:inverse}
+Let $(D,W,\rho)$ be $g$-dense and let $w\colon D\to\R$ satisfy
+$\rho/7\le w\le7$. For each $y\in U_W$ there is a unique $b\in U_W$ such that
+$\sum_{e\in D,\,e\ni v}w_e\,b(e)=y_v$ for all $v\in W$. It depends linearly on $y$, and
+\[
+ \norm b_\infty\le\frac{6000}{gn}\norm y_\infty,\qquad
+ \norm b_1\le\frac{6000}{gn}\norm y_1 .
+\]
+If $b\in\R^V$ vanishes outside $W$ and $b(e)=0$ on $D$, then $b$ agrees on $W$ with a
+real gauge.
+\end{lemma}
+
+\begin{proof}
+Let $b\in U_W$ have common type sum $t$. By the pair property
+$\sum_{e\in E}\cross_b(e)=6t^2\ge0$. Hence by (i) and (iii)
+\[
+ \sum_{e\in E}\rho_e\,b(e)^2=n\abs b^2+\sum_e(\rho_e-1)\cross_b(e)+\sum_e\cross_b(e)\ge gn\abs b^2 .
+\]
+By (ii), $\sum_{e\notin D}\rho_e b(e)^2\le3\sum_vb_v^2\cdot\frac{gn}{10}$.
+So $\sum_{D}w_eb(e)^2\ge\frac17\cdot0.7gn\abs b^2=\frac{gn}{10}\abs b^2$. The symmetric
+map $\mathsf T b=(\sum_{e\in D,e\ni v}w_eb(e))_{v}$ sends $U_W$ to itself. It is
+therefore positive definite there, and $b=\mathsf T^{-1}y$ exists and is unique.
+
+The diagonal coefficient of $\mathsf T$ at $v$ is $\sum_{e\in D,e\ni v}w_e\ge\frac{0.9n}7\ge\frac n8$.
+The others are at most $7$. From $\abs b\le\frac{10}{gn}\abs y$ and
+Cauchy--Schwarz,
+\[
+ \tfrac n8\abs{b_v}\le\abs{y_v}+7\sqrt{3n}\,\abs b\le\Big(1+\frac{210}g\Big)\norm y_\infty ,
+\]
+which gives $\abs{b_v}\le\frac{1700}{gn}\norm y_\infty$. For the second bound let $\norm x_\infty\le1$, with $x$ supported on $W$, and let
+$x'$ be its orthogonal projection to $U_W$. The orthogonal complement of $U_W$ among the vectors supported on $W$
+consists of the gauges restricted to $W$. So $x'$ is $x$ plus a constant $c_i$ on
+type $i$, where $c_i=(t-t_i)/n_i$, $n_i=\card{W\cap V_i}$, $t_i$ is the sum of $x$ over type $i$
+and $t$ is an average of the $t_i$. Thus $\abs{c_i}\le2n/(0.9n)$ and
+$\norm{x'}_\infty\le3.3$. Since $\mathsf T^{-1}$ is symmetric,
+$\ip bx=\ip{b}{x'}=\ip y{\mathsf T^{-1}x'}\le\norm y_1\cdot\frac{1700\cdot3.3}{gn}$.
+
+For the last claim, add a real gauge on $W$ to $b$ so that the result $b'$ lies in
+$U_W$. Then $b'(e)=0$ on $D$, so $\abs{b'}^2\frac{gn}{10}\le0$ and $b'=0$.
+\end{proof}
+
+We use the lemma mostly with $w=1$. For a real function $z$ on $D$, or on a larger set, let
+$\pot_Dz$ be the solution $b$ for the star sums of $z|_D$, and put
+\[
+   \pi_Dz=z-(\pot_Dz)(\cdot)\quad\text{on }D .
+\]
+This is the orthogonal projection to the functions on $D$ with star sums zero. It annihilates additive functions. With
+constants depending on $g$,
+\begin{equation}\label{eq:pot}
+\begin{gathered}
+ \norm{\pot_Dz}_\infty\le C\norm z_\infty,\qquad
+ \norm{\pot_Dz}_1\le\frac Cn\norm z_1,\\
+ \norm{\pi_Dz}_\infty\le C\norm z_\infty,\qquad
+ \norm{\pi_Dz}_1\le C\norm z_1 .
+\end{gathered}
+\end{equation}
+In the last bound we used that $\sum_{e}\abs{b(e)}\le n\norm b_1$.
+
+\subsection{Phases}
+A \emph{phase} is a family $\theta=(\theta_v)_{v\in V}$ in $\T$. A \emph{gauge} is
+a phase that is constant on each type, with constants of sum $0$. Gauges vanish on
+all cells. Two phases $\theta,\theta'$ are \emph{near} if there is a gauge $\gau$ with
+\[
+  \sum_{v\in V}\tn{\theta_v-\theta'_v-\gau_v}^2<\frac{3n}{10^4} .
+\]
+Nearness does not refer to any set of cells. We write
+$\cost_D(\theta)=\sum_{e\in D}\tn{\theta(e)}$. A \emph{lift} of $\theta$ on
+$D$ is a real function $z$ on $D$ with $z_e\equiv\theta(e)$ modulo $1$. It is
+\emph{small} if $\norm z_\infty\le\frac1{100}$. The phase is \emph{exact} on $D$ if $\theta(e)=0$ for all
+$e\in D$. If only the letters of some set matter, we extend a phase by $0$ to the others.
+
+Let $W_h\subseteq V$ be a set of \emph{hot} letters. We say that $D$ has \emph{defect at most $\delta$}, for the given hot letters, if
+\begin{itemize}
+\item at least $0.30n^2$ cells of $E$ have three hot letters, and
+\item at most $\delta n^2$ cells outside $D$ contain a hot letter.
+\end{itemize}
+
+\begin{lemma}\label[lemma]{lem:dichotomy}
+There is an absolute constant $C_1$ with the following property. Let $0<\delta\le1$, let $D$ have defect at most
+$\delta$ and let $\cost_D(\theta)\le\delta n^2$. Put $m_i=\frac1n\sum_{v\in V_i}\ee(\theta_v)$.
+Then either $\abs{m_i}^2\le C_1\delta$ for $i=1,2,3$, or there is a gauge $\gau$ with
+$\sum_v\tn{\theta_v-\gau_v}^2\le C_1\delta n$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\delta$ is smaller than an absolute constant, since otherwise the second
+alternative is trivial. Let $\{i,j,k\}=\{1,2,3\}$ and let $v\in V_i$ be hot.
+The star of $v$ gives a bijection between $V_j$ and $V_k$. Therefore
+\[
+  \abs{m_j-\ee(-\theta_v)\ov{m_k}}\le\epsilon_v:=\frac1n\sum_{e\ni v}\abs{\ee(\theta(e))-1}\le2 .
+\]
+Summed over the hot letters of one type, the $\epsilon_v$ give at most
+$(2\pi+2)\delta n$. So $\sum\epsilon_v^2\le18\delta n$. Let $h_in$ be the number of
+hot letters of type $i$. Then $h_ih_j\ge0.30$ for $i\ne j$. Hence all $h_i\ge0.30$, and at least
+two of them are at least $0.547$. In particular $(\abs{m_j}-\abs{m_k})^2\le60\delta$.
+
+Suppose $\max\abs{m_i}^2>C_1\delta$ with $C_1$ large. All three moduli are then at least half of the maximum. For
+$v\in V_i$ hot, $\ee(\theta_v)$ differs from a fixed unit number $\omega_i$ by at most
+$2\epsilon_v/\abs{m_j}$. Thus
+\begin{equation}\label{eq:hotdev}
+ \sum_{v\in V_i\text{ hot}}\abs{\ee(\theta_v)-\omega_i}^2\le\frac{72\,\delta n}{\abs{m_j}^2} .
+\end{equation}
+The right side is at most $10^{-4}n$ if $C_1$ is large. For a type with $h_i\ge0.547$ this gives
+$\abs{m_i}\ge0.547-0.453-0.01\ge0.08$. So all $\abs{m_i}\ge0.05$, and the left side of \eqref{eq:hotdev} is at most $C\delta n$
+for every type.
+
+On the cells of $D$ with three hot letters, at least $0.29n^2$ in number, compare $\ee(\theta(e))$ with $1$ and with
+$\omega_1\omega_2\omega_3$. On average this gives $\abs{\omega_1\omega_2\omega_3-1}^2\le C\delta$.
+We may change $\omega_3$ so that the product is $1$. Finally let $v$ be any letter, of type $i$. At least
+$(h_j+h_k-1)n\ge(2\sqrt{0.30}-1)n\ge0.095n$ cells of its star have two other hot letters
+$y,z$, and for these
+\[
+ \abs{\ee(\theta_v)-\omega_i}\le\abs{\ee(\theta(e))-1}+\abs{\ee(\theta_y)-\omega_j}+\abs{\ee(\theta_z)-\omega_k} .
+\]
+Square and sum over these cells and over $v$. All cells used contain a hot letter, so
+the sum of the squares of the first terms is at most $C\delta n^2$. This gives $\sum_v\abs{\ee(\theta_v)-\omega_i}^2\le C\delta n$,
+where $i$ is the type of $v$.
+\end{proof}
+
+If $\theta$ is near $0$ then $\abs{m_i}\ge\frac12$ for all $i$. So for small $\delta$ a phase of cost at most $\delta n^2$ that is near $0$
+satisfies the second alternative. In this sense nearness improves itself.
+
+\begin{lemma}\label[lemma]{lem:walk}
+For every integer $J\ge1$ there are constants $c_J,C_J>0$ such that the following holds. Let
+$D$ have defect at most $\delta$, where $\delta^Jn\le c_J$. If
+$\theta^1,\dots,\theta^N$ are phases with $\cost_D(\theta^a)\le\delta n^2$, no two of which are
+near, then $N\le C_Jn$.
+\end{lemma}
+
+\begin{proof}
+Choose a column $y_0$ and rows $s_1,t_1,\dots,s_J,t_J$ independently and uniformly.
+Given $y_{j-1}$, go to the symbol of the cell in row $s_j$ and column $y_{j-1}$, and then to the
+column $y_j$ in which row $t_j$ has this symbol. For fixed rows each step is a bijection of the columns. So
+each of the $2J$ cells used is uniform in $E$. Let $\cA$ be the event that all
+rows $s_j,t_j$ are hot. By the proof of \cref{lem:dichotomy} at least $0.30n$ rows are hot, so
+$\Prob(\cA)\ge p_J:=0.09^J$.
+
+Put
+\[
+  Z_a=\ee\Big(\theta^a_{y_0}+\sum_{j}(\theta^a_{s_j}-\theta^a_{t_j})\Big).
+\]
+If all $2J$ cells had phase sum $0$, then $Z_a=\ee(\theta^a_{y_J})$. In general
+the difference is at most the sum of $\abs{\ee(\theta^a(e))-1}$ over the $2J$ cells. On $\cA$ all these cells
+contain a hot letter. Therefore
+\[
+ \E\bOne_{\cA}\abs{Z_a-\ee(\theta^a_{y_J})}\le2J(2\pi+2)\delta\le20J\delta .
+\]
+For small $c_J$ we get $\E\bOne_{\cA}\Real Z_a\ov{\ee(\theta^a_{y_J})}\ge\frac12p_J$.
+
+Let $y$ be a uniform column, independent of everything else, and consider
+$\Sigma=\E\abs{\sum_aZ_a\ov{\ee(\theta^a_y)}}^2$. Keeping only the event $\cA\cap\{y=y_J\}$ and using
+Cauchy--Schwarz we find $\Sigma\ge\frac1n(\frac12Np_J)^2$. On the other hand expand the square. Let $m_i^{ab}$ be the numbers $m_i$ of \cref{lem:dichotomy} for the phase $\theta^a-\theta^b$. By independence the term of
+a pair $(a,b)$ is $\abs{m_2^{ab}}^2\abs{m_1^{ab}}^{2J}$, where type $1$ consists of the rows and type $2$ of
+the columns. For $a\ne b$ the phase $\theta^a-\theta^b$ costs at most
+$2\delta n^2$ and is not near $0$. So \cref{lem:dichotomy} gives $\abs{m_1^{ab}}^2\le2C_1\delta$ if $\delta$ is small enough. Hence
+\[
+  \frac{p_J^2N^2}{4n}\le N+N^2(2C_1\delta)^J .
+\]
+If $c_J$ is small, the last term is at most half of the left side, and $N\le8p_J^{-2}n$.
+\end{proof}
+
+We shall use \cref{lem:walk} with $\delta=n^{-c}$ for a fixed $c>0$ and $J>1/c$. Then the
+conclusion is $N\le Cn$.
+
+\subsection{Small lifts determine the phase}
+Let $(D,W,\rho)$ be $g$-dense. A set of cells $\Xi\supseteq D$ is called an \emph{extension} of $D$ by a set $Z'$ of letters if $Z'\cap W=\emptyset$,
+all letters of cells of $\Xi$ lie in $W\cup Z'$, and each $v\in Z'$ lies in a cell of $\Xi$
+whose two other letters are in $W$.
+
+\begin{lemma}\label[lemma]{lem:nocarry}
+Let $\Xi$ be an extension of $D$ by $Z'$, possibly with $\Xi=D$ and $Z'=\emptyset$. Let $z,z'$ be small lifts
+on $\Xi$ of two phases $\theta,\theta'$ that are near, with gauge $\gau$. Then there is $b\in\R^{W\cup Z'}$ with
+$z-z'=b(\cdot)$ on $\Xi$, $b_v\equiv\theta_v-\theta'_v-\gau_v$ modulo $1$ and $\abs{b_v}\le\frac14$.
+\end{lemma}
+
+\begin{proof}
+Let $b_v\in(-\frac12,\frac12]$ represent $\theta_v-\theta'_v-\gau_v$. For $e\in \Xi$ the number
+$N_e=z_e-z'_e-b(e)$ is an integer. We must show $N_e=0$. Call $v\in W$ \emph{rough} if $\abs{b_v}>\frac18$. There are at most
+$64\cdot3n/10^4<0.02n$ rough letters. Each $v\in W$ lies in at least $0.12n$ cells of $D$, so one of them, $e$, has no rough letter except possibly $v$. Then
+$\abs{N_e}\le0.02+\frac12+\frac14<1$. So $N_e=0$ and $\abs{b_v}\le0.27$. It follows that
+$\abs{N_e}\le0.02+0.81<1$ for every $e\in D$, and $N_e=0$ on $D$.
+
+Now $b_v=z_e-z'_e-\sum_{y\in e\setminus v}b_y$ for all $e\in D$ containing $v\in W$. Average over these cells. By
+Cauchy--Schwarz and the pair property
+\[
+ \abs{b_v}\le0.02+\Big(\frac{2\cdot3n/10^4}{0.12n}\Big)^{1/2}\le0.10 .
+\]
+If $v\in Z'$, take a cell $e\in \Xi$ with its two other letters in $W$. Then $\abs{N_e}\le0.02+0.5+0.2<1$, so
+$N_e=0$ and $\abs{b_v}\le0.22$. For every $e\in \Xi$ we obtain $\abs{N_e}\le0.02+0.66<1$.
+\end{proof}
+
+This has several consequences, which we use all the time. Let $\Xi$ be an extension of $D$ as above.
+
+\begin{enumerate}
+\item[(a)] \emph{If a phase near $0$ has a small lift $z$ on $\Xi$, then $z$ is additive on $\Xi$.}
+In particular $\pi_Dz=0$. More generally, small lifts on $D$ of two near phases have the same image under $\pi_D$.
+\item[(b)] \emph{A phase that is exact on $\Xi$ and near $0$ is a gauge on $W\cup Z'$.} Indeed $b(e)=0$ on
+$\Xi$. By \cref{lem:inverse} $b$ is a real gauge on $W$. After subtraction of the gauge, the
+cells that define the extension show that $b$ also vanishes on $Z'$.
+\item[(c)] Let $\Gamma_\Xi$ be the group of phases on $W\cup Z'$ that are exact on $\Xi$, modulo
+gauges. Distinct classes are not near by (b). If $D$ has defect at most $n^{-c}$ for some hot letters,
+then $\card{\Gamma_\Xi}\le Cn$ by \cref{lem:walk}. We represent each class by its unique member
+that vanishes at two fixed letters of $W$ of types $1$ and $2$. So $\Gamma_\Xi$ is a finite group of phases.
+\item[(d)] If $z$ is a lift of $\theta$ on $D$ and $b=\pot_Dz$, then the phase $\theta-b$, in which $b$ is reduced modulo $1$, has the lift
+$\pi_Dz$. We say that we \emph{correct} $\theta$ by potentials. If $\pi_Dz=0$ the corrected phase is exact on $D$.
+\end{enumerate}
+
+\begin{lemma}\label[lemma]{lem:projcost}
+Let $(D,W,\rho)$ be $g$-dense and let $z$ be a small lift on $D$ of a phase near $\psi$. Then
+$\norm{\pi_Dz}_1\le C\cost_D(\psi)$, where $C$ depends on $g$.
+\end{lemma}
+
+\begin{proof}
+Let $b_v\in(-\frac12,\frac12]$ represent the difference of $\psi$ and the given phase, after a gauge, so that
+$z_e+b(e)\equiv\psi(e)$ and $\sum_vb_v^2<3n/10^4$. At most $225\cdot3n/10^4<0.07n$ letters have
+$\abs{b_v}>\frac1{15}$. Let $v\in W$ with $\abs{b_v}>\frac15$. At least
+$0.05n$ cells of $D$ at $v$ have two other letters with $\abs{b_y}\le\frac1{15}$. On such a cell $\abs{z_e+b(e)}$ lies between
+$0.05$ and $0.65$, so $\tn{\psi(e)}\ge0.05$. Hence the number of such letters $v$ is at most $C\cost_D(\psi)/n$. On the cells
+containing one of them $\abs{z_e+b(e)}\le2$, which contributes at most $C\cost_D(\psi)$ to
+$\norm{z+b(\cdot)}_{1,D}$. On the other cells $\abs{z_e+b(e)}\le0.01+0.6$, and therefore
+$\abs{z_e+b(e)}\le2\tn{\psi(e)}$. Since $\pi_Dz=\pi_D(z+b(\cdot))$, \eqref{eq:pot} gives the claim.
+\end{proof}

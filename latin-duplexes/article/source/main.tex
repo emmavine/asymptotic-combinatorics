@@ -1,0 +1,55 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Every large Latin square has a duplex: on a conjecture of Rodney},pdfauthor={Emma Vine},
+  pdfsubject={Latin squares},
+  pdfkeywords={Latin square, duplex, plex, transversal, Rodney's conjecture}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\input{notation}
+\input{lean-status}
+\begin{document}
+\title{Every large Latin square has a duplex: on a conjecture of Rodney}
+\author{Emma Vine}
+\email{emma.vine000@gmail.com}
+\date{January 2, 2027}
+\subjclass[2020]{Primary 05B15. Secondary 05C65, 05C70, 05D40}
+\keywords{Latin square, duplex, plex, transversal, Rodney's conjecture}
+\begin{abstract}
+A duplex in a Latin square is a set of cells that meets each row, each
+column and each symbol exactly twice. A conjecture attributed to Rodney
+says that every Latin square of order at least two has a duplex. We prove this for
+all sufficiently large orders. Nothing is assumed about the square,
+and the threshold is not explicit. The starting point is an integer
+weight on the cells, due to Pula, whose sum over each row, column and symbol is $2$.
+It has one large negative entry. We replace it by a small set of
+chosen cells together with a nonnegative real weight on other cells. The sums
+remain the same. The replacement also has to respect, up to a tiny error, every assignment of angles
+to the rows, columns and symbols in which the
+three angles of each cell almost add up to a multiple of a full turn. Finally we take two
+copies of each row, column and symbol, or fewer if the chosen cells already meet it. An asymptotic
+formula for weighted perfect matchings of the copies yields the remaining cells of the duplex. \leanabstract
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{conventions}
+\input{dense}
+\input{core}
+\input{selection}
+\input{closing}
+\input{signatures}
+\input{patch}
+\input{weights}
+\input{copies}
+\input{stationary}
+\input{words}
+\leansection
+\input{disclosure}
+\appendix
+\input{contour}
+\input{references}
+\end{document}

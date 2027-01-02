@@ -1,0 +1,101 @@
+\section{Conventions and the order of the constants}\label{sec:conventions}
+
+\subsection{Cells and letters}
+Fix a Latin square of order $n$. Its rows, columns and symbols are called
+\emph{letters}. They form three disjoint sets $V_1,V_2,V_3$ of size $n$, the \emph{types}, and
+$V=V_1\cup V_2\cup V_3$. A \emph{cell} is the set of its row, its column
+and its symbol. The set of all $n^2$ cells is denoted by $E$. Two letters of
+different types lie in exactly one common cell. We refer to this property as the \emph{pair property}.
+
+The \emph{star} of a letter $v$ is the set of the $n$ cells containing $v$. For
+$A\subseteq V$ let $E(A)$ be the set of cells that contain a letter of
+$A$. For a set $R$ of cells, $\deg_R(v)$ is the number of cells of $R$
+containing $v$. For a family $(b_v)_{v\in V}$ in an abelian group put
+$b(e)=\sum_{v\in e}b_v$. A real function of this form on a set of cells is
+called \emph{additive}. If $z$ is a real function on a set $D$ of
+cells,
+\[
+  \norm z_1=\norm z_{1,D}=\sum_{e\in D}\abs{z_e},\qquad \norm z_\infty=\max_{e\in D}\abs{z_e}.
+\]
+We use similar notation for functions on letters, and $\abs x$ for the Euclidean norm of $x\in\R^V$.
+The \emph{star sums} of $z$ are the numbers $\sum_{e\in D,\,e\ni v}z_e$.
+A set of letters is \emph{balanced} if it has the same number of letters of each type.
+
+We write $\T=\R/\Z$, $\tn t$ for the distance of $t\in\T$ to $0$, and
+$\ee(t)=e^{2\pi\ii t}$. We have $4\tn t\le\abs{\ee(t)-1}\le2\pi\tn t$. All
+logarithms are natural.
+
+\subsection{Order of the choices}\label{sec:constants}
+The proof uses a chain of small exponents. They are fixed once and for
+all, in the following order.
+
+\smallskip
+\noindent\emph{1. Absolute constants.}
+\[
+ g_0=10^{-4},\qquad t_0=10^{-30},\qquad \xi=10^{-6},\qquad\eta=10^{-7}.
+\]
+
+\noindent\emph{2. The chain.} Given $\sigma\in(0,1)$ and $\Delta\le\min(10^{-8},\sigma/10^5)$ put
+\begin{equation}\label{eq:chain}
+\begin{gathered}
+ s_0=\frac{\Delta}{10^6},\quad \beta=\frac{s_0}{10^6},\quad
+ \gamma=\frac{\beta}{10^5},\quad \kappa=\frac{\gamma}{10^4},\quad
+ \upsilon=\frac{\kappa}{100},\\
+ k_0=\Big\lceil\frac2\kappa\Big\rceil,\qquad
+ \iota=\frac{\upsilon}{100}\,4^{-\lceil5/\kappa\rceil}.
+\end{gathered}
+\end{equation}
+Unless stated otherwise $\Delta=\min(10^{-8},\sigma/10^5)$.
+
+\noindent\emph{3. Three sets of values.}
+\begin{itemize}
+\item The \emph{first set} is the chain for $\sigma=0.004$. With its value of $\iota$ put $\omega=\iota/100$.
+\item The \emph{second set} is the chain for $\sigma=\omega/20$. With its value of $\iota$ put $\alpha_0=\iota/20$.
+\item The \emph{third set} is the chain for $\sigma=\omega/20$ and $\Delta=\alpha_0/1000$.
+\end{itemize}
+The first set is used in case (M) of \cref{thm:core}, the other two in cases (F) and (R). In \cref{sec:selection} we decide which set is in
+force. From then on $\sigma,\Delta,\dots,\iota$ refer to this set. The
+numbers $\omega$ and $\alpha_0$ never change.
+
+\noindent\emph{4. Layers.} In each set let $s_i=\min(s_0+i\beta,\,0.34)$ for $i\ge0$. The number of different
+values is a constant.
+
+\smallskip
+All these numbers are constants, chosen before $n$. We always assume that $n$ is
+sufficiently large in terms of them, uniformly in the square. The letter $C$
+denotes positive constants that depend only on the numbers above and
+may change from line to line, as do the constants implied by $O(\cdot)$. Since each power of $\log n$ is at most
+$n^{\epsilon}$ for every fixed $\epsilon>0$ and large $n$, such powers
+and constants are absorbed whenever there is a strict gain in the exponent. Powers of $n$ that stand for cardinalities or lengths
+are rounded to integers, without a change of notation. Rounding changes them by a factor between $\frac12$ and $2$, which is absorbed in the same way.
+The letter $C$ is used only for constants. The symbol $\Xi$ is reserved for the set of cells on which the final weight will live, introduced in \cref{sec:states}, and for its
+predecessors. \Cref{tab:exponents} collects the exponents and their roles.
+
+\begin{table}[t]
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Size & Role \\
+\midrule
+$\sigma$ & $0.004$ or $\omega/20$ & $n^{1-\sigma}$ bounds the cells lost per star in the core, and $\card Z$ \\
+$\omega$ & $\iota/100$, first set & critical scale $n^{1+\omega/100}$, rounding of phases \\
+$\alpha_0$ & $\iota/20$, second set & rare options in the free case \\
+$\Delta$ & $\le\sigma/10^5$ & degree at most $n^{1-\Delta}$ in cells removed in layer $0$ \\
+$s_i$ & $s_0+i\beta$ & layer $i$ removes about $n^{1+s_i}$ cells \\
+$\beta$ & $s_0/10^6$ & step between layers, degree $n^{1-\beta}$ in later layers \\
+$\gamma$ & $\beta/10^5$ & phases up to size $n^{1+\gamma}$ are controlled \\
+$\kappa$ & $\gamma/10^4$ & gain per reduction of the centres, $G=n^\kappa$ \\
+$\upsilon$ & $\kappa/100$ & $\card F\ge n^{2-\upsilon/2}$, loss in the norm of the section \\
+$\iota$ & $\ll\upsilon$ & initial number of centres $\ge n^{2-\iota}$ \\
+$\ell$ & $<4\log n$ & length of a list of phases \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The exponents, and the length $\ell$. In each set $\sigma\gg\Delta\gg s_0\gg\beta\gg\gamma\gg\kappa\gg\upsilon\gg\iota$.
+The numbers $s_i$ increase from $s_0$ to $0.34$.}\label{tab:exponents}
+\end{table}
+
+In all three sets $23\kappa<\eta$ and $\gamma\le10^{-25}$. In the second and third sets
+$\gamma<\omega/10^{6}$. In the first set $3\omega<\kappa/100$. In the second set $2\alpha_0<\iota$. In all sets $4^{k_0+2}\iota\le\upsilon/100$. In the third set
+$|X_0|\le n^{2\Delta}$ will hold for a set $X_0$ of letters, and $2\Delta\le\alpha_0/500$. There is no circularity, because the first set does not depend on $\omega$,
+and the second does not depend on $\alpha_0$.

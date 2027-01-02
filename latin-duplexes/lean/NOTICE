@@ -1,0 +1,47 @@
+Every large Latin square has a duplex: on a conjecture of Rodney
+Copyright Emma Vine. Apache License 2.0 (file LICENSE).
+
+Duplex contains 206 modules written for this article.
+
+Four other directories are partial copies of libraries of the same
+repository, which have the same author and license.
+
+* NearTransversals contains 84 modules of the directory near-transversals,
+  which belongs to the article "Counting partial transversals in Latin
+  squares and matchings in Steiner triple systems".
+* PerfectCovers contains 6 modules of the directory latin-maximum, which
+  belongs to the article "The maximum number of transversals in a Latin
+  square". PerfectCovers.Full.Cost adapts parts of NearTransversals.RowLaw
+  and NearTransversals.RowProcess. PerfectCovers.Full.Endpoint adapts parts
+  of NearTransversals.Extraction and NearTransversals.Localization.
+* SteinerMatchings contains 5 modules of the directory steiner-matchings,
+  which belongs to the article "Large matchings in Steiner systems of
+  codimension one".
+* ProperPlex contains 22 modules of the directory proper-plexes, which
+  belongs to the article "Proper plexes in Latin squares and Steiner triple
+  systems".
+
+Of these 117 files, 88 are unchanged. In the others, declarations that
+are not used here have been deleted, and the import lines have been changed
+accordingly. The title of ProperPlex/Phases/Base.lean has
+been adapted. No remaining statement or proof has been modified.
+
+Three modules of Duplex adapt other proofs.
+
+* Duplex.Gains.Rows adapts PerfectCovers.Full.Gain and
+  PerfectCovers.Full.Remainder.
+* Duplex.Transfer.Approximate adapts three proofs of
+  Splitting.RealTransfer in the directory latin-splittings, which adapts
+  ProperPlex.Choice.Transfer.
+* Duplex.Words.Sector adapts the lemma pairing_degree of NearTransversals.
+
+NearTransversals.Statement adapts IsLatin and the three line conditions of
+Tristochastic from latin-marginals, Marginals.Statement, and IsSteiner from
+abelian-resolutions, Resolutions.Statement.
+
+The build configuration, declaration comparison, source scan, axiom
+inspection and optional kernel replay adapt tools from the author's project
+on splitting Latin squares into plexes of prescribed sizes.
+
+Mathlib is a dependency installed separately. Mathematical references
+are listed in the article.

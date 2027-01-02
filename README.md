@@ -5,6 +5,7 @@ or a part of it, has a Lean 4 formalization that can be checked independently.
 
 | Result | Article | Lean proof | Status |
 |---|---|---|---|
+| Every Latin square of sufficiently large order has a duplex, a set of cells that meets each row, each column and each symbol exactly twice: a conjecture attributed to Rodney, for large orders. The threshold is not explicit | [latin-duplexes/article](latin-duplexes/article), [doi:10.5281/zenodo.25885516](https://doi.org/10.5281/zenodo.25885516) | [latin-duplexes/lean](latin-duplexes/lean) | Written proof complete, the theorem is checked by the Lean kernel, without any hypothesis. |
 | Every matching of the hypercube `Q_n` is contained in a Hamilton cycle, for all sufficiently large `n` (asymptotic form of a question of Ruskey and Savage, 1993) | [ruskey-savage/article](ruskey-savage/article), [doi:10.5281/zenodo.25547202](https://doi.org/10.5281/zenodo.25547202) | [ruskey-savage/lean](ruskey-savage/lean) | Written proof complete, theorem checked by the Lean kernel. |
 | The number `H_n` of cyclic binary Gray codes of length `n` satisfies `H_n^(1/2^n) = n/e + O(log n)`; count of the codes with a prescribed number of changes in each coordinate | [gray-codes/article](gray-codes/article), [doi:10.5281/zenodo.25601876](https://doi.org/10.5281/zenodo.25601876) | [gray-codes/lean](gray-codes/lean) | Written proofs complete. The first theorem is checked by the Lean kernel, the second one is not. |
 | Sharper form of the previous count: `H_n^(1/2^n) = n/e + O(n^(-1/10))`, so that the additive error tends to zero | [gray-second-order/article](gray-second-order/article), [doi:10.5281/zenodo.25606591](https://doi.org/10.5281/zenodo.25606591) | [gray-second-order/lean](gray-second-order/lean) | Written proof complete, theorem checked by the Lean kernel, without any hypothesis. |
@@ -146,6 +147,8 @@ bash check.sh        # compiles everything, checks the statement and prints the 
   [doi:10.5281/zenodo.25872232](https://doi.org/10.5281/zenodo.25872232).
 - Emma Vine, *The number of simple designs of polynomial index*, preprint, Zenodo, 2027,
   [doi:10.5281/zenodo.25878211](https://doi.org/10.5281/zenodo.25878211).
+- Emma Vine, *Every large Latin square has a duplex: on a conjecture of Rodney*, preprint, Zenodo, 2027,
+  [doi:10.5281/zenodo.25885516](https://doi.org/10.5281/zenodo.25885516).
 - Emma Vine, *Exact Hamilton decompositions of odd graphs, middle levels graphs and generalized Johnson graphs*, preprint, Zenodo, 2026,
   [doi:10.5281/zenodo.25769140](https://doi.org/10.5281/zenodo.25769140).
 - Emma Vine, *Prescribing the arc marginals of a random Hamilton cycle*, preprint, Zenodo, 2026,
@@ -207,3 +210,4 @@ one also copies of parts of the libraries of the other two; each `NOTICE` gives 
 `latin-plexes/lean` contains copies of parts of the libraries of `near-transversals` and `latin-maximum`; `positive-permanents/lean` contains copies of parts of the library of `polystochastic-permanents` and of the libraries on which it depends.
 `proper-plexes/lean`, `latin-universality/lean`, `plex-maximum/lean` and `spectral-factorizations/lean` contain copies of parts of earlier libraries of this repository, listed in their NOTICE files.
 `latin-splittings/lean` contains a copy of part of the library of `proper-plexes`, and adaptations of some of its modules, described in its NOTICE file.
+`latin-duplexes/lean` contains copies of parts of the libraries of `near-transversals`, `latin-maximum`, `steiner-matchings` and `proper-plexes`, described in its NOTICE file.

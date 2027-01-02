@@ -1,0 +1,220 @@
+\section{Introduction}
+
+\subsection{The question and the result}
+
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with
+$n$ symbols so that each symbol occurs once in each row and once in each
+column. A \emph{transversal} is a set of $n$ cells that meets each row,
+each column and each symbol once. Some squares have no transversal. The
+addition table of $\Z_n$ has none when $n$ is even. What happens if each
+row, column and symbol is to be met twice instead of once?
+
+A \emph{duplex}, or $2$-plex, is a set of $2n$ distinct cells that meets
+each row, each column and each symbol exactly twice. A conjecture
+attributed to Rodney says that every Latin square of order at least two
+has a duplex. We prove it for large orders.
+
+\begin{theorem}\label[theorem]{thm:main}
+There is an integer $n_0$ such that every Latin square of order
+$n\ge n_0$ has a duplex.
+\end{theorem}
+
+\Cref{fig:example} shows a duplex in the addition table of $\Z_6$, which has
+no transversal. Since the square is arbitrary in \cref{thm:main}, no
+algebraic structure, randomness or quasirandomness is available.
+
+\begin{figure}[ht]
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{|cccccc|}
+\hline
+\boxed{0}&\boxed{1}&2&3&4&5\\
+\boxed{1}&\boxed{2}&3&4&5&0\\
+2&3&\boxed{4}&\boxed{5}&0&1\\
+3&4&\boxed{5}&\boxed{0}&1&2\\
+4&5&0&1&\boxed{2}&\boxed{3}\\
+5&0&1&2&\boxed{3}&\boxed{4}\\
+\hline
+\end{array}
+\qquad\qquad
+\begin{array}{|rrrrrr|}
+\hline
+-3&1&1&1&1&1\\
+1&0&0&0&0&1\\
+1&0&0&0&1&0\\
+1&0&0&1&0&0\\
+1&0&1&0&0&0\\
+1&1&0&0&0&0\\
+\hline
+\end{array}
+\]
+\caption{Left: the addition table of $\Z_6$ and a duplex, in boxes. Each
+row, column and symbol occurs twice among the boxed cells. Right: the
+integer weight \eqref{eq:centre} centred at the first cell. It also has
+sum $2$ on every row, column and symbol, but one entry is
+negative.}\label{fig:example}
+\end{figure}
+
+\subsection{History}
+
+Wanless~\cite{Wanless} states the conjecture as Rodney's and refers to
+the \emph{CRC Handbook of Combinatorial Designs} of 1996. According to
+Egan and Wanless~\cite{EWpart}, Dougherty reported in 1996 a communication
+of Rodney from 1994, and attributed to him also the stronger statement
+that there are $\lfloor n/2\rfloor$ disjoint duplexes. See also Halasz~\cite[Section~1.4]{Halasz}. We have not consulted
+the Handbook or Dougherty's paper, and we rely on these three sources
+for the attribution.
+
+In 2002 Wanless formulated the stronger statement as two conjectures. Every
+square of even order should split into duplexes, and every square of odd
+order into duplexes and one transversal~\cite[Conjectures~2 and~3]{Wanless}. He
+verified them up to order $8$, and proved the first for the multiplication tables of groups with a
+non-trivial cyclic Sylow $2$-subgroup~\cite[Theorem~7]{Wanless}. Egan and Wanless~\cite{EWpart} verified the strong form at order
+$9$. Cavenagh and Wanless~\cite{CW} recently studied partitions of
+symmetric squares into symmetric duplexes.
+
+For arbitrary squares, relaxations were known. Pula proved that every
+Latin square has an integer weight with all sums equal
+to $2$~\cite[Theorem~3]{Pula}. Halasz~\cite[Theorem~4.3]{Halasz} showed that for fixed $k$ and
+large $n$ there is always a set of cells that contains exactly $k$ cells of each row and
+column and each symbol at most $k+1$ times. In a more general hypergraph setting, Alon, Haxell,
+Milojevi\'c and Verstra\"ete~\cite{AHMV} obtain all degrees in
+$\{k,k+1,k+2\}$.
+
+There has been great progress on transversals. Montgomery~\cite{M} proved that every
+Latin square of large order $n$ has $n-1$ cells in different rows and
+columns and with different symbols. His survey~\cite{Msurvey} describes the
+history of this problem. Almost
+every Latin square splits into transversals, by Bowtell and
+Montgomery~\cite{BM}. We know of no way to deduce \cref{thm:main}
+from these results. One would need a second set of cells that compensates the
+missing ones exactly. We are not aware of an earlier proof that
+every large Latin square has a duplex.
+
+\subsection{What is not proved}
+Our argument gives no explicit $n_0$. The exponents in the proof are so small that an
+explicit value would be enormous and useless for computation. We say nothing about the orders below $n_0$. We
+do not find two disjoint duplexes, and the conjectures on partitions
+into duplexes remain open, also for large orders.
+
+\subsection{Why two and not one}\label{sec:parity}
+We call rows, columns and symbols \emph{letters}, and we regard a cell as
+the set of its three letters. Suppose each letter $v$ is given an element
+$\theta_v$ of $\T=\R/\Z$ such that the three values of each cell have
+sum $0$. If $S$ is a set of cells meeting each letter exactly $k$ times,
+then
+\[
+   k\sum_v\theta_v=\sum_{e\in S}\sum_{v\in e}\theta_v=0 .
+\]
+In the addition table of $\Z_n$ we may take
+$x/n$, $y/n$ and $-z/n$ for the row $x$, the column $y$ and the symbol
+$z$. The sum of all letters is then $\frac{n-1}2$ modulo $1$. If $n$ is even
+this is $\frac12$, so $k$ must be even. This is the classical obstruction to
+transversals.
+
+For $k=2$ no such obstruction exists in any square. Fix a cell $f$, the
+\emph{centre}, and put
+\begin{equation}\label{eq:centre}
+   \Phi_f(e)=\card{e\cap f}-n\bOne_{\{e=f\}} .
+\end{equation}
+For every letter $v$ we have $\sum_{e\ni v}\Phi_f(e)=2$. Indeed, each of the two
+letters of $f$ that differ in type from $v$ lies in exactly one cell with $v$. This gives
+$2$ if $v\notin f$. If $v\in f$, the letter $v$ itself contributes $n$ more, and the centre
+compensates it. This is the weight of Pula~\cite[Theorem~3]{Pula}. It
+yields $2\sum_v\theta_v=0$ whenever all cells have sum $0$. There is no integer
+weight with sums $1$ when $n$ is even and the square is
+$\Z_n$. This weight, and the use of two copies of each letter at the very end, are the points where our
+proof distinguishes $2$ from $1$.
+
+\subsection{Idea of the proof}\label{sec:idea}
+Suppose that we have a real weight $q\ge0$ on the cells with sum $2$
+at each letter, spread evenly enough. Replace each letter by two
+copies, and each cell by the eight triples of copies above it, with
+equal shares of its weight. We look for a perfect matching of the
+copies, that is, for $m=2n$ disjoint triples that cover everything. Projected
+to the square it meets each letter twice. It is a duplex if no cell is
+used twice.
+
+Let $\cP$ be the sum, over the perfect matchings, of the products of
+the weights. An analysis by a complex Gaussian integral gives an asymptotic value of the form
+\[
+  \cP=(1+o(1))\,c\sum_{u}\lambda(u)^{m}\,\prod_x\ov{u_x},
+\]
+with an explicit $c>0$. The sum is over functions $u$ on the copies that are nearly unimodular
+and for which the product over almost every triple is nearly $1$. We call
+them \emph{stationary points}. The constant function gives a
+positive term. The others come from \emph{phases} $\theta$, which assign
+an element of $\T$ to each letter so that the sums over the
+cells are close to $0$. They could cancel the main term. They do not if the
+product over all copies is close to $1$. This means
+\begin{equation}\label{eq:wish}
+   2\sum_v\theta_v\approx\sum_e q_e\,\theta(e) ,
+\end{equation}
+where $\theta(e)$ is the small real number that represents the sum of $\theta$
+over $e$. By \eqref{eq:centre} we have $2\sum_v\theta_v=\sum_e\Phi_f(e)\theta(e)$ modulo $1$.
+So \eqref{eq:wish} says that $q$ should give the same value as $\Phi_f$ to
+every relevant phase. There are three obstacles.
+
+\emph{Almost exact phases.} A square may have phases whose sums over the cells
+are tiny but not all $0$. The smallest
+possible total size of these sums is the critical scale. In \cref{sec:core}
+we show that after deleting few rows, columns, symbols and cells,
+at most one direction of such phases remains. In this direction the
+weight must have a prescribed first moment. We achieve it by an
+eigenvector argument that keeps the variance of the weight at most
+about $\frac14$. This is needed to keep the analysis uniform.
+
+\emph{Expensive letters.} The deletions isolate a small set $Z$ of letters. All
+cells at such a letter have been deleted, but the letter must still be covered twice. We keep the cells
+that connect $Z$ to the centres under consideration, with their natural weights. Near these cells new small phases
+may appear. \Cref{sec:selection,sec:closing} choose many centres $f$
+for which the values of $\Phi_f$ on these cells can be imitated by a positive weight with controlled density. If this
+fails for most centres, some phase loses a power of $n$ in size when we
+restrict to a popular set of centres, and this can happen only a bounded
+number of times.
+
+\emph{The patch.} Some cells and letters are deleted
+on the way. At a deleted cell the weight is $0$, but $\Phi_f$ may be $1$. We
+therefore choose an actual set $T$ of deleted cells, at most $n^{0.45}$ in
+number, which gives to all remaining phases nearly the same value as $\Phi_f$ gives on
+the deleted cells. \Cref{sec:signatures,sec:patch} do this. Each letter
+receives a \emph{signature} in a compact abelian group that records all phases at once. Three independent directions of
+phases make the signatures of the deleted cells fall into few
+boxes. Within a box one cell can replace another. The few exceptional
+cells are replaced by sums of several cells, found by a random walk in the group.
+
+After this, \cref{sec:weights} corrects the weight so that
+\eqref{eq:wish} holds up to $n^{-20}$ for a list of phases that
+represents all others. \Cref{sec:copies} passes to copies. There we also exclude repeated cells. We multiply the
+eight shares of each cell by $1\pm\frac14$, with the sign given by the product of three signs on the copies.
+This does not change the two-letter marginals, and it does not change
+the stationary points near the top. By the asymptotic formula, $\cP$ loses less than $4\%$ of its value. If every matching used some
+cell twice, the average of $\cP$ over the signs would lose at least one sixteenth, which is more than $6\%$.
+\Cref{sec:stationary,sec:words} and \appref{} prove the asymptotic
+formula. They can be read independently of the rest. The general method, a
+contour deformation followed by an expansion into words, is taken
+from~\cite{Vine}. That paper treats the uniform weight. Here the two-letter marginals are not uniform,
+and the phases have to be controlled up to a power of $n$.
+
+\Cref{tab:plan} lists the objects in the order of their construction.
+
+\begin{table}[b]
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Section & Object constructed & Main statement \\
+\midrule
+\ref{sec:dense} & tools for dense sets of cells & \cref{lem:inverse,lem:dichotomy,lem:walk,lem:nocarry,lem:projcost} \\
+\ref{sec:core} & core $H$, direction $h$, densities $\rho$ & \cref{thm:core} \\
+\ref{sec:selection} & centres $F$, domain $\Xi$, weights near $Z$ & \cref{prop:plane} \\
+\ref{sec:closing} & list of phases, final domain & \cref{prop:closing} \\
+\ref{sec:signatures} & signatures, boxes & \cref{lem:boxes} \\
+\ref{sec:patch} & patch $T$ & \cref{prop:patch} \\
+\ref{sec:weights} & real weight $q$ & \cref{prop:weights} \\
+\ref{sec:copies} & law on copies, end of the proof & \cref{thm:matchings} \\
+\ref{sec:stationary}, \ref{sec:words}, \ref{sec:contour} & proof of \cref{thm:matchings} & \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Plan of the proof.}\label{tab:plan}
+\end{table}

@@ -1,0 +1,99 @@
+version: "v0.4"
+
+project:
+  name: "Every large Latin square has a duplex: on a conjecture of Rodney"
+  description: >-
+    There is an n_0 such that every Latin square of order n >= n_0 has a duplex,
+    that is, a set of cells that meets each row, each column and each symbol
+    exactly twice. This proves, for all sufficiently large orders, a conjecture
+    attributed to Rodney.
+  authors: ["Emma Vine"]
+  responsible_maintainers: ["Emma Vine"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05C65", "05C70", "05D40"]
+
+sources:
+  - title: "Every large Latin square has a duplex: on a conjecture of Rodney"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25885516"
+    type: "original-proof"
+    relationship: "formalizes"
+    location: "Theorem 1.1 of ../article/latin-duplexes.pdf"
+    note: "The formal proof has the same main steps. It is not a line by line translation."
+  - title: "A generalisation of transversals for Latin squares"
+    authors: ["Ian M. Wanless"]
+    id: "doi:10.37236/1629"
+    type: "paper"
+    relationship: "background"
+    note: "States the conjecture as Rodney's, and the stronger conjectures on partitions into duplexes."
+  - title: "A generalization of plexes of Latin squares"
+    authors: ["Kyle Pula"]
+    id: "doi:10.1016/j.disc.2011.01.007"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem 3 of arXiv:1008.0176"
+    note: "The integer weight with all sums equal to two."
+  - title: "Counting partial transversals in Latin squares and matchings in Steiner triple systems"
+    authors: ["Emma Vine"]
+    id: "doi:10.5281/zenodo.25770847"
+    type: "paper"
+    relationship: "background"
+    note: "Contour deformation and expansion into words. Parts of its formalization are reused here."
+
+status:
+  scope: >-
+    The two theorems of Challenge.lean. The first is the theorem of the article
+    for squares indexed by Fin n. The second is the same statement for rows,
+    columns and symbols in any three finite types of the same cardinality. The
+    threshold is existential and no value is given. Small orders, two disjoint
+    duplexes, partitions of a square into duplexes and the number of duplexes
+    are outside the scope. The two deliberate statement placeholders in
+    Challenge.lean are excluded from the proof statistics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LatinDuplexes.large_latin_square"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "LatinDuplexes.large_latin_table"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3", "Claude Opus 5.6"]
+      framework: "Codex (for Astra), Claude Code (for Claude)"
+      tool_setup: "Astra 6.3, used through Codex, developed the proof and its shorter version. Claude Opus 5.6 (Anthropic), used through Claude Code, reviewed it and wrote the Lean code."
+  notes: >-
+    The author directed the project. The reused modules of NearTransversals,
+    PerfectCovers, SteinerMatchings and ProperPlex come from earlier projects of
+    the same repository, whose metadata describe the tools used there. The file
+    NOTICE gives the details.
+
+fidelity:
+  divergences: >-
+    Rows, columns and symbols are indexed by Fin n. A square is Latin if no
+    symbol is repeated in a row or in a column, which is equivalent to the usual
+    definition since the sets are finite. A duplex is a finite set of cells with
+    exactly two cells in each row, in each column and on each symbol. The
+    expression "sufficiently large" is a threshold that does not depend on the
+    square. The formal proof does not follow all the intermediate constants of
+    the article.
+
+review:
+  status: "agent-reviewed"
+  notes: "No human expert has reviewed the proof. Separate AI sessions reviewed the mathematical proof. Another AI session audited the formal statement, small examples, the axioms and the compiled declarations."

@@ -1,0 +1,364 @@
+\section{The patch}\label{sec:patch}
+
+We recall the objects that we use. The final state of \cref{prop:closing} consists of the centres $F$, the removed cells $R=\bigcup R_i$ and the removed letters $X=\bigcup X_i$, divided according to the layer $i\le I$ of their removal, with the bounds \eqref{eq:budget}. The domain is $\Xi=D\cup S$, and $\Xi_{i-1}\supseteq\Xi$ is the domain at the end of layer $i-1$. The signature $\sg(v)\in\cG$ of a letter and its load $c_v$ were introduced in \cref{def:signature}. Signatures are divided into boxes of level $i$, and $\cB(r)$ is a small neighbourhood of $0$. By \cref{lem:boxes} the cells of $\Xi_{i-1}$ occupy few boxes of level $i$.
+
+\subsection{Statement}
+For a centre $f\in F$ let $\Fix_f$ be the set of cells outside $\Xi$ that contain a letter of $f$. Since $f\in \Xi$, such a cell $e$ has
+$\card{e\cap f}=1$. So $\Phi_f=1$ on $\Fix_f$ and $\Phi_f=0$ at the other cells outside $\Xi$. Each cell of $\Fix_f$ is in $R$ or contains a
+letter of $X$, by the definition of $\Xi$. Each letter of $X$ lies in exactly two cells of $\Fix_f$.
+
+\begin{proposition}\label[proposition]{prop:patch}
+For all but $n^{2-3\upsilon/4}$ centres $f\in F$ there is a set $T$ of cells outside $\Xi$, the \emph{patch}, such that
+\begin{enumerate}
+\item[(i)] $\card T\le n^{0.45}$, $\deg_T(v)\le2$ for all $v\in V$, and $\deg_T(v)=2$ for $v\in X$,
+\item[(ii)] at most $n^{s-\beta/10}$ letters $v\notin X$ have $\deg_T(v)=2$,
+\item[(iii)] $\sum c_v\le n^{-\beta/30}$, where the sum is over the letters $v\notin X$ with $\deg_T(v)>0$,
+\item[(iv)] $\sum_{e\in T}\sg(e)-\sum_{e\in\Fix_f}\sg(e)\in\cB(n^{-1-\beta/30})$.
+\end{enumerate}
+\end{proposition}
+
+By \eqref{eq:permitted} $\card F\ge n^{2-\upsilon/2}$, so most centres have a patch. The set $\Fix_f$ itself satisfies (iv) and covers $X$ twice, but a letter outside $X$ may lie in many of its cells. We have to replace its cells by others with nearly the same signatures. \Cref{tab:terms} lists the terms that will be defined on the way, and \cref{fig:exchange} shows the basic exchange.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+level of a removed cell & the first layer in which the cell or one of its letters was removed \\
+candidate of level $i$ & a cell of level $i$ that was in the domain before layer $i$ (no condition if $i=0$) \\
+mark & a letter of $X$, or an \emph{artificial} mark, which lies in many removed cells \\
+token of $f$ & a cell through a letter of $f$ and a letter of $X_0$ \\
+free cell of $f$ & a cell of $\Fix_f$ without marks \\
+place at a mark $v$ & one of the two cells through $v$ and a letter of $f$; \emph{real} if it is not in $\Xi$, \emph{empty} otherwise \\
+partner of a place & the other place at the same mark \\
+exceptional, normal & few, respectively many, cells of the same mark and level have a signature in the same box \\
+demand of $f$ & a free cell or an exceptional place; it has to be replaced \\
+collection, value & the cells that may replace a demand, and the change of the signatures that they cause \\
+support & the place that a cell of a collection replaces when it is used \\
+pivot, scarce & a pivot of a cell lies in many cells of the same box; a scarce cell has no pivot, and its box does not contain many disjoint cells \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Terms used in \cref{sec:patch}. The numbers in the definitions are given in the text.}\label{tab:terms}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,every node/.style={font=\small},
+   mk/.style={circle,fill=black,inner sep=1.6pt},lt/.style={circle,draw,inner sep=1.4pt}]
+ \begin{scope}
+  \node at (2.6,2.1) {Places of $f$};
+  \node[mk,label=above:$v$] (v) at (1,1.4) {};
+  \node[lt,label=below:$x$] (x) at (0.2,0) {};
+  \node[lt,label=below:$y$] (y) at (1.8,0) {};
+  \draw[dashed,thick] (v)--node[left]{$e$}(x);
+  \draw[thick] (v)--node[right]{$g$}(y);
+  \node[mk,label=above:$v'$] (w) at (4.2,1.4) {};
+  \node[lt,label=below:$x$] (x2) at (3.4,0) {};
+  \node[lt,label=below:$y$] (y2) at (5,0) {};
+  \draw[thick] (w)--node[left]{$h'$}(x2);
+  \draw[thick] (w)--node[right]{$g'$}(y2);
+ \end{scope}
+ \draw[->,thick] (6,0.7)--(7.2,0.7);
+ \begin{scope}[xshift=8cm]
+  \node at (2.6,2.1) {Cells of the patch};
+  \node[mk,label=above:$v$] (v) at (1,1.4) {};
+  \node[lt] (x) at (0.2,0) {};
+  \node[lt] (y) at (1.8,0) {};
+  \draw[thick] (v)--node[left]{$g_1$}(x);
+  \draw[thick] (v)--node[right]{$g_2$}(y);
+  \node[mk,label=above:$v'$] (w) at (4.2,1.4) {};
+  \node[lt] (x2) at (3.4,0) {};
+  \node[lt] (y2) at (5,0) {};
+  \draw[thick] (w)--node[left]{$h_1$}(x2);
+  \draw[dashed,thick] (w)--node[right]{$e'$}(y2);
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: two marks $v,v'$ of the same type and their places. Each line is a cell, whose third letter is not drawn. The place $e$ is exceptional, the others are normal.
+Right: the demand $e$ is removed and its partner $g$ is used twice, by cells $g_1,g_2$ with signatures close to $\sg(g)$. At $v'$ the place $g'$ is replaced by a cell $e'$ with
+$\sg(e')-\sg(g')$ close to $\sg(e)-\sg(g)$, and $h_1$ has a signature close to $\sg(h')$. Both marks still have degree $2$, and the sum of all signatures has hardly changed. Here $e'$ is a cell of the collection of $e$, and $g'$ is its support.}\label{fig:exchange}
+\end{figure}
+
+In this section we call a set of centres \emph{negligible} if it has at most $n^{2-4\upsilon/5}$
+elements. The sets that we exclude below are negligible with room to spare, and there are only boundedly many of them.
+
+\subsection{Marks, places and demands}
+For a cell $e\in R\cup E(X)$ let the \emph{level} $\lev(e)$ be the least $i$ such that $e\in R_i$ or $e$ contains a letter of $X_i$. A \emph{candidate} of level $i$ is a cell with $\lev(e)=i$ which, if $i\ge1$, belongs to $\Xi_{i-1}$. Candidates are outside $\Xi$.
+
+\begin{lemma}\label[lemma]{lem:candidates}
+Every cell of $\Fix_f$, $f\in F$, is a candidate of its level.
+\end{lemma}
+
+\begin{proof}
+Let $e\in\Fix_f$ have level $i\ge1$. At the end of layer $i-1$ the cell $e$ was not in $R$ and contained no letter of $X$. At that time $f$ was a centre. So $e$ was in $D$ or in $S$.
+\end{proof}
+
+The letters of
+\[
+  \cJ=X\cup\{v\notin X:\deg_{R_i}(v)\ge n^{0.50+s_i+2\beta}\text{ for some }i\le I\}
+\]
+are called \emph{marks}. The marks outside $X$ are called \emph{artificial}. By \eqref{eq:budget}
+\begin{equation}\label{eq:marks}
+  \card\cJ\le n^{0.35}+\sum_i\frac{3\card{R_i}}{n^{0.50+s_i+2\beta}}\le n^{0.50-1.8\beta} .
+\end{equation}
+
+We often count centres in the following way. At most $3n$ centres contain a letter of a given cell. If $e,e'$ are given cells, at most $9$ centres $f$ contain letters $x\in e$ and $x'\in e'$ with $x\ne x'$, because $x$ and $x'$ have different types and determine $f$. For two distinct cells of $\Fix_f$ with a common letter $u\notin f$, the letters in which they meet $f$ are different by the pair property.
+
+\smallskip\noindent\textbf{(E1)} Exclude the centres that contain a mark, and those that share a letter with a cell containing two marks. There are at most $n\card\cJ+3n\card\cJ^2\le n^{2-3\beta}$ of them.
+
+\smallskip
+For the other centres every cell of $\Fix_f$ contains at most one mark. We divide $\Fix_f$ into three parts.
+\begin{itemize}
+\item The \emph{tokens} are the cells with a letter in $X_0$. They are treated in \cref{sec:initial}.
+\item The \emph{free} cells are those without marks.
+\item The others contain exactly one mark $v\in\cJ\setminus X_0$. For such a mark $v$ consider the two letters $x\in f$ whose type is not that of $v$, and the cells through $v$ and $x$. They are two different cells. We speak of the two \emph{places} at $v$. A place is \emph{real} if the cell is not in $\Xi$, and \emph{empty} otherwise. If $v\in X$ both places are real.
+\end{itemize}
+Real places and free cells belong to $R$ or contain a letter of $X\setminus X_0$. By a \emph{place} we also mean the cell, if it is real.
+
+\smallskip\noindent\textbf{(E2)} Exclude the centres with more than $n^{s_i+2\beta}$ cells of $\Fix_f$ of some level $i$ that contain no letter of $X_0$. The number of such candidates is at most $\card{R_i}$ for $i=0$ and $\card{R_i}+n\card{X_i}$ for $i\ge1$. So the sum over $f$ of the number of these cells is at most $6n^{2+s_i+1.02\beta}$, and at most $n^{2-0.9\beta}$ centres are excluded.
+
+\subsection{Exceptional places}
+For a mark $v\in\cJ\setminus X_0$ and a level $i$ let $\cR(v,i)$ be the set of the candidates of level $i$ whose only mark is $v$. Put
+\[
+     N_i=n^{s_i+20\beta} .
+\]
+A cell of $\cR(v,i)$ is \emph{exceptional} if the box of level $i$ of its signature contains the signatures of fewer than $N_i$ cells of $\cR(v,i)$. Otherwise it is \emph{normal}. If $i\ge1$, then
+\cref{lem:boxes}(a) for artificial $v$, and (b) for $v\in X$, show that
+$\cR(v,i)$ has at most $n^{1-3s_{i-1}+300\beta}N_i$ exceptional cells.
+
+\smallskip\noindent\textbf{(E3)} Exclude the centres that have, at some mark $v\in\cJ\setminus X_0$, two real places $e,e'$ with $e$ exceptional of level $i$ and $\lev(e')\le i$. Let $i\ge1$. There are at most $n^{1+s_i+1.1\beta}$ possible cells $e'$, as in (E2). The cell $e'$ determines $v$. Then there are at most $n^{1-3s_{i-1}+300\beta}N_i$ possible $e$, and $9$ centres for each pair. Since $2s_i-3s_{i-1}\le-s_0+2\beta$, we exclude at most $n^{2-s_0+330\beta}$ centres. For $i=0$ both cells are in $R_0$ and have the common letter $v\notin X_0$. So by \eqref{eq:budget} there are at most
+$9\cdot3\card{R_0}n^{1-\Delta}\le n^{2+2s_0-\Delta}$ centres.
+
+\smallskip
+So for each remaining centre the following holds. If a real place $e$ at $v$ is exceptional of level $i$, then its \emph{partner}, the other place at $v$, is empty or normal, and if it is real its level is larger than $i$. Indeed, if the partner were also exceptional we could exchange the roles.
+
+The idea is now to remove the exceptional place $e$ and to double its partner. This changes the sum of the signatures by the difference of the two signatures. We compensate this by similar differences at other marks. There a place is replaced by a cell $e'$ of the same mark. We now describe the cells that can be used. These collections must be fixed independently of the centre, so that we can exclude centres with few exceptions.
+
+\begin{definition}\label[definition]{def:collections}
+Let $0\le i\le I$. The \emph{free collection} $\cA(i)$ is the set of candidates of level $i$ without marks. The \emph{value} of such a cell is $\val(e)=\sg(e)$.
+
+Let moreover $y\in V$, and let $\tau$ be a type different from that of $y$. The collection $\cA(y,\tau,i)$ is the set of all $e$ such that $e$ is an exceptional cell of $\cR(v,i)$ for some mark $v\in\cJ\setminus X_0$ of type $\tau$, $y\notin e$, and the cell $g$ through $v$ and $y$ has one of the following properties. Either $g\in \Xi$, and we say that the \emph{support} of $e$ is empty. Or $g$ is a normal cell of $\cR(v,i')$ for some $i'>i$, and then $g$ is the support of $e$. The value is $\val(e)=\sg(e)$ if the support is empty and $\val(e)=\sg(e)-\sg(g)$ otherwise.
+\end{definition}
+
+For a remaining centre $f$, a \emph{demand} is a free cell of $\Fix_f$ or an exceptional real place. By \cref{lem:candidates} a free cell of level $i$ belongs to $\cA(i)$. An exceptional place $e$ at $v$ of level $i$ belongs to $\cA(y,\tau,i)$, where $\tau$ is the type of $v$ and $y\in f$ is the letter that defines its partner. The support is then the partner. This is \emph{the collection of the demand}.
+
+If $i\ge1$, the values of each collection lie in at most $2n^{1-3s_{i-1}+300\beta}$ boxes of level $i$. For $\cA(i)$ and for empty supports, this is \cref{lem:boxes}(a). In the second case note that the support can be empty only if $v$ is artificial, since otherwise $g\in E(X)$. If the support $g$ is not empty, then $g\in \Xi_{i'-1}\subseteq \Xi_{i-1}$, and we use \cref{lem:boxes}(c).
+
+\subsection{Abundant boxes, pivots and scarce cells}\label{sec:scarce}
+Fix a collection $\cA$ of level $i$ and a box of level $i$. We speak of the cells \emph{in} the box if their values are in it. The box is \emph{abundant} if it contains $N_i$ pairwise disjoint cells of $\cA$. Suppose it is not. Take a maximal family of pairwise disjoint cells in the box. Its at most $3N_i$ letters meet every cell in the box. We call this set of letters the \emph{cover}. A letter $u\in e$ is a \emph{pivot} of the cell $e$ if at least $10N_i$ cells in the box contain $u$. If a cell in the box has a pivot we choose one. Otherwise we call the cell \emph{scarce}.
+\begin{itemize}
+\item Pivots are in the cover. Otherwise each of the $10N_i$ cells at $u$ contains a letter of the cover different from $u$, and by the pair property there are at most $3N_i$ such cells. So a box has at most $3N_i$ pivots.
+\item A box contains at most $3N_i\cdot10N_i=30N_i^2$ scarce cells.
+\item \emph{The pivot of a cell $e\in\cA(y,\tau,i)$ is not a mark.} The only mark of $e$ is the letter $v$ of type $\tau$. If $v$ were the pivot, there would be $10N_i$ exceptional cells $e'$ of $\cR(v,i)$ with values in the box. They all have the same support, determined by $v$ and $y$. So their signatures lie in a translate of the box, hence in at most $4$ boxes. Each of these contains fewer than $N_i$ cells of $\cR(v,i)$, a contradiction.
+\item \emph{For a remaining centre $f$, the pivot of a demand is not in $f$.} A demand $e$ has exactly one letter $x$ in $f$. If $x$ were the pivot, the $10N_i$ cells at $x$ in the box would all be in $\Fix_f$, without a letter of $X_0$, and of level $i$. This contradicts (E2).
+\end{itemize}
+
+\smallskip\noindent\textbf{(E4)} Exclude the centres with a scarce demand of level $i\ge1$. For $i\ge1$ a collection has at most
+\[
+   2n^{1-3s_{i-1}+300\beta}\cdot30N_i^2\le n^{1-s_0/2}
+\]
+scarce cells. For the free collection at most $3n\cdot n^{1-s_0/2}$ centres are excluded. For the collections $\cA(y,\tau,i)$ a centre is determined by $y$ and the letter $x\in e$, where $e$ is the scarce cell. So we exclude at most $3n\cdot2\cdot3n^{1-s_0/2}$ centres.
+
+\smallskip
+In layer $0$ we do not have \cref{lem:boxes}, and scarce cells cannot be excluded. We replace such a cell by several others. Put
+\[
+     K=n^{2s_0} .
+\]
+In a collection of level $0$ the cells are in $R_0$ and contain no letter of $X_0$. Therefore each letter lies in at most $n^{1-\Delta}$ of them. Call two elements of $\cG$ \emph{neighbours} if they have the same finite part and if for each $j$ their distance on the $j$-th circle is at most $1/N_{0j}$. Neighbours are $r_0$-close. The neighbours of a given element lie in at most $9$ boxes of level $0$. So at most $270N_0^2\le K^2$ scarce cells of the collection have a value that is a neighbour of a given element.
+
+\begin{lemma}\label[lemma]{lem:sums}
+Let $\cA$ be a collection of level $0$. Call a scarce cell $e$ of $\cA$ \emph{defective} if there is a set $U$ of at most $K^{27}$ letters such that $\val(e)$ is not a neighbour of any sum $\sum_{e'\in Y}\val(e')$, where $Y$ is a set of at most $K^{18}$ pairwise disjoint scarce cells of $\cA$ that contain no letter of $U$. Then $\cA$ has fewer than $\lceil n/K^2\rceil$ defective cells.
+\end{lemma}
+
+\begin{proof}
+Suppose there is a set $\cD$ of $N=\lceil n/K^2\rceil$ defective cells. For each $e\in\cD$ fix a set $U_e$ as in the definition. Let $q=\lceil K^7\rceil$ and $r=3(q-1)$. Choose $e_1,\dots,e_r$ independently and uniformly from $\cD$, and put $\Sigma_t=\sum_{j\le3t}\val(e_j)$ for $0\le t<q$. Consider the $qN$ points $\Sigma_t+\val(e)$, $0\le t<q$, $e\in\cD$. The number $M_0$ of boxes of level $0$ is at most $nK$ by \eqref{eq:allboxes}. By Cauchy--Schwarz at least $(qN)^2/M_0$ ordered pairs of points lie in the same box. Two points in the same box are neighbours. So at most $qNK^2$ of these pairs have the same $t$.
+
+Let $t<t'$ and choose $e,e'\in\cD$ uniformly and independently of the other choices. Suppose that $\Sigma_t+\val(e)$ and $\Sigma_{t'}+\val(e')$ are in the same box. Then $\val(e)$ is a neighbour of the sum of the values of $e'$ and of the $e_j$ with $3t<j\le3t'$. These are at most $r+1\le K^{18}$ cells. As $e$ is defective, one of them contains a letter of $U_e$, or two of them have a common letter. For a given cell and given $e$, the first event has probability at most $K^{27}n^{1-\Delta}/N$. For two given cells the second has probability at most $3n^{1-\Delta}/N$. Such an event involves at most two of the cells. There are at least three indices $j$ with $3t<j\le3t'$, so one $e_j$ with such an index is not involved. Given all the other choices, $\val(e_j)$ must be a neighbour of a determined element, which has probability at most $K^2/N$. So the probability that the two points are in the same box is at most
+\[
+   \frac{K^2n^{1-\Delta}}{N^2}\Big((r+1)K^{27}+3(r+1)^2\Big) .
+\]
+We multiply by the number $q^2N^2$ of ordered pairs with $t\ne t'$, take expectations, and divide by $(qN)^2/M_0$. This gives
+\[
+  1\le\frac{M_0K^2}{qN}+\frac{M_0K^2n^{1-\Delta}}{N^2}\cdot CK^{34}\le\frac1{K^2}+CK^{41}n^{-\Delta} .
+\]
+Since $K^{41}=n^{82s_0}$ and $s_0=\Delta/10^6$, this is a contradiction for large $n$.
+\end{proof}
+
+\noindent\textbf{(E5)} Exclude the centres that have a defective demand of level $0$. As in (E4) their number is at most $Cn\cdot n/K^2$.
+
+\subsection{Further exclusions}
+\noindent\textbf{(E6)} Exclude the centres for which two different cells $e,e'$ of $\Fix_f$, where $e$ contains a mark, have a common letter $u\notin\cJ\cup f$. There are at most $3(\card R+n\card X)$ choices for $(e',u)$, then at most $\card\cJ$ for $e$, and $9$ centres. So at most $n^{1.9}$ centres are excluded.
+
+\smallskip\noindent\textbf{(E7)} Exclude the centres with more than $n^{s-\beta/2}$ artificial marks that have two real places. Such places contain only one mark and are in $R$. By \eqref{eq:budget} there are at most $3\card Rn^{1-\beta}$ pairs of cells of $R$ with a common letter outside $X$. So the sum over $f$ of the number of these marks is at most $n^{2+s-0.9\beta}$, and at most $n^{2-0.4\beta}$ centres are excluded.
+
+\smallskip\noindent\textbf{(E8)} A letter is a \emph{double pivot} of $f$ if it is the pivot of two demands. \emph{Exclude the centres with more than $n^{s_0/2}$ double pivots.} A letter $u\notin f$ lies in at most two cells of $\Fix_f$. By (E6) a double pivot $u$ is the pivot of two free demands. Let $d_i(u)$ be the number of cells in $\cA(i)$ with pivot $u$. Since $u$ is not a mark and these cells are in $R_i$, $d_i(u)<n^{0.50+s_i+2\beta}$. For $i\ge1$ there are at most $n^{1-3s_{i-1}+300\beta}\cdot3N_i$ pivots. So
+\[
+  \sum_ud_i(u)^2\le3n^{1-3s_{i-1}+320\beta+s_i}\,n^{1+2s_i+4\beta}\le n^{2+330\beta} .
+\]
+For $i=0$ the sum is at most $3\card{R_0}n^{1-\Delta}\le n^{2-\Delta/2}$. By Cauchy--Schwarz over the bounded number of levels, $\sum_u(\sum_id_i(u))^2\le Cn^{2+330\beta}$. Hence at most $Cn^{2+330\beta-s_0/2}$ centres are excluded.
+
+\smallskip\noindent\textbf{(E9)} Exclude the centres for which the sum of $c_v$, over all letters $v\notin X$ that lie in some cell of $\Fix_f$, exceeds $n^{-\beta/2}$. A letter $v\notin X$ lies in at most $\deg_R(v)+\card X$ cells of $R\cup E(X)$. So the sum of these quantities over $f$ is at most
+\[
+  3n\sum_vc_v(n^{1-\beta}+n^{0.35})\le n^{2-\beta+2\upsilon},
+\]
+and at most $n^{2-\beta/3}$ centres are excluded.
+
+\subsection{Tokens}\label{sec:initial}
+The tokens of $f$ are the cells through a letter $v\in X_0$ and a letter $x\in f$ of another type. They need a separate treatment, since $X_0$ was not bounded well enough to avoid two exceptions at one letter. On the other hand
+\[
+     \card{X_0}\le n^{2\Delta}
+\]
+is very small, and the other letters of these cells can mostly be assumed to be principal.
+
+\begin{proposition}\label[proposition]{prop:tokens}
+For all but a negligible set of centres $f$ there is a set $\cK_f$ of at most $3$ tokens, no two of which have a common letter outside $X_0$, with the following property. Let $U$ be a set of at most $n^{0.35}$ letters that contains no letter of $X_0$ and no letter of a cell of $\cK_f$. Then there is a set $T_0\supseteq\cK_f$ of cells outside $\Xi$ such that
+\begin{enumerate}
+\item[(i)] $\deg_{T_0}(v)=2$ for $v\in X_0$ and $\deg_{T_0}(v)\le1$ for $v\notin X_0$, and $\card{T_0}\le n^{0.44+3\Delta}$,
+\item[(ii)] no letter of $U$ lies in a cell of $T_0\setminus\cK_f$,
+\item[(iii)] every letter $v\notin X_0$ of a cell of $T_0$ is not a mark, and $c_v\le n^{-0.46}$,
+\item[(iv)] $\sum_{T_0}\sg(e)-\sum_e\sg(e)\in\cB(n^{-1-2\Delta})$, where the last sum is over the tokens of $f$.
+\end{enumerate}
+\end{proposition}
+
+We first define the cells that may replace tokens. Call a letter \emph{good} if it is principal, is not a mark, and satisfies $c_v\le n^{-0.46}$. By \eqref{eq:marks} and \cref{lem:loads} at most $n^{0.51}$ principal letters are not good. A \emph{role cell} at $v\in X_0$ is a cell through $v$ whose two other letters are good. So $v$ is its only letter in $X$, and it is not in $\Xi$.
+
+Exclude the centres that contain a letter which is not good, and the centres with a token that is not a role cell. There are at most $n\cdot n^{0.51}$ of the first kind and at most $3n\card{X_0}\cdot2(\card Z+n^{0.51})\le n^{2+3\Delta-\sigma}$ of the second. Exclude also the centres for which tokens through two different letters of $f$ have a common letter outside $X_0$. There are at most $9\cdot2n\card{X_0}^2$ of them. All these sets are negligible, since $\Delta\le\sigma/10^5$. For the other centres, two tokens have a common letter outside $X_0$ only if they contain the same letter of $f$, and then this is the only one.
+
+For a cell $e$ with principal letters in $e\setminus X_0$ define its \emph{charge} $\ch(e)\in\wh\Gamma_H$ by $\ch(e)(\chi)=\sum_{v\in e\setminus X_0}\chi_v$. The next lemma says that charges control signatures. In case (M) let $\wh\psi=\psi-\pot_D(th)$ for the final domain $D$. This phase has the lift $t\wh h$ on $D$.
+
+\begin{lemma}\label[lemma]{lem:charges}
+Let $\cP$ and $\cP'$ be finite sets of cells whose letters outside $X_0$ are principal and not in $X$. Suppose that each $v\in X_0$ has the same degree in both, and that $\sum_\cP\ch(e)=\sum_{\cP'}\ch(e)$. Then the finite parts of $\sum_\cP\sg(e)$ and $\sum_{\cP'}\sg(e)$ agree. In cases \textup{(F)} and \textup{(R)} the two sums agree. In case \textup{(M)} the difference of their $j$-th angles is
+\[
+    k_j\Big(\sum_{e\in\cP}\wh\psi(e\setminus X_0)-\sum_{e\in\cP'}\wh\psi(e\setminus X_0)\Big)
+\]
+with integers $k_j$ depending only on $j$, where $\abs{k_j}t\le Ct_j$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be a phase on $V\setminus(Z\cup X)$ that is exact on $D$. By \eqref{eq:extend} there are $\chi'\in\Gamma_H$ and a gauge $\gau$ with $\chi=\chi'+\gau$ there. For each cell $e$ of $\cP\cup\cP'$, the sum of $\gau$ over $e\setminus X_0$ is $-\gau_v$ if $e\cap X_0=\{v\}$, and it is $0$ if $e\cap X_0=\emptyset$. If $e$ contains several letters of $X_0$ it is minus the sum over these. So these terms give the same sum for $\cP$ and $\cP'$, because the degrees at $X_0$ agree. The same is true of the $\chi'$-terms by the assumption on the charges. Hence $\sum_{\cP}\chi(e\setminus X_0)=\sum_{\cP'}\chi(e\setminus X_0)$.
+
+Apply this to $\chi\in\Gamma_\Xi$, which is exact on $D\subseteq \Xi$. This is the claim on the finite parts. In cases (F) and (R) $w_j|_D=0$ by \cref{lem:plane}, so $\theta_j$ is exact on $D$. In case (M) let $z'$ be an optimal representative of $w_j$. Then $w_j|_D=\pi_Dz'$ has norm at most $Ct_j$. By (M2) $w_j|_D=k_jt\wh h$ with $k_j\in\Z$ and $\abs{k_j}t\le Ct_j$. So $\theta_j-k_j\wh\psi$ is exact on $D$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:tokens} in cases \textup{(M)} and \textup{(F$''$)}]
+Here $\cK_f=\emptyset$, and we replace each token separately.
+
+In case (M) divide $\T$ into $\lceil n^{1+4\Delta}/t\rceil$ equal arcs. Put two role cells at $v$ in the same class if they have the same charge and if the sums of $\wh\psi$ over their two good letters lie in the same arc. By (M3) and $t\le n^{1+\omega/100}$ the number of classes at $v$ is at most
+\[
+   Ct\,n^{-0.55-\xi}\Big(1+\frac{n^{1+4\Delta}}t\Big)\le C\big(n^{0.45+\omega/100-\xi}+n^{0.45+4\Delta-\xi}\big)\le n^{0.46} .
+\]
+So at most $n^{0.86}$ role cells at $v$ lie in classes with at most $n^{0.40}$ elements. Exclude the at most $3n\card{X_0}n^{0.86}$ centres that have such a token.
+
+In case (F$''$) let the classes at $v$ be given by the charge. By the definition of this case, and since the third set is in force, at most $n^{1-\alpha_0}$ options at $v$ are rare. Consider a charge that occurs for more than $n^{0.40}$ options but for at most $\frac12n^{0.40}$ role cells at $v$. More than half of its options contain a principal letter that is not good. There are at most $2n^{0.51}$ options at $v$ with such letters, so all these charges together occur for at most $2n^{0.51}$ role cells. Exclude the centres with a token that is a rare option or has such a charge. Their number is at most $3n\card{X_0}\cdot2n^{1-\alpha_0}\le n^{2+3\Delta-\alpha_0}$, which is negligible because $\Delta=\alpha_0/1000$.
+
+For the remaining centres, the class of every token has more than $\frac12n^{0.40}$ elements. Replace the tokens one after the other by role cells at the same letter of $X_0$ and in the same class. Avoid all letters of $U$ and all letters outside $X_0$ that have been used. These are at most $n^{0.35}+4\card{X_0}$ letters, and each excludes at most one role cell at $v$. Let $T_0$ be the set of the new cells. Then (i)--(iii) hold, with $\card{T_0}=2\card{X_0}$. By \cref{lem:charges} the sums of the signatures agree in case (F$''$). In case (M) the sums of $\wh\psi$ for a token and its replacement differ by at most $tn^{-1-4\Delta}$. So the $j$-th angles of the sums differ by at most $\abs{k_j}\cdot2\card{X_0}\,tn^{-1-4\Delta}\le Ct_jn^{-1-2.9\Delta}$, because $\card{X_0}\le n^{1.1\Delta}$ by \eqref{eq:budget}. This is (iv).
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:tokens} in case \textup{(R)}]
+Again $\cK_f=\emptyset$. A token will be replaced by a role cell and a segment of a chain of cold cells. Recall the phase $\theta^\circ$ of \cref{thm:core}. On at least $\frac14n^{1.86}$ cells $e$ with three cold principal letters, $\theta^\circ(e)$ has a representative of the same fixed sign and of modulus in $(0,n^{-0.56}]$. Choose greedily $\lfloor n^{0.36}\rfloor$ \emph{chains}, each a sequence $e_1,\dots,e_k$ of $k=\lfloor n^{0.44}\rfloor$ such cells, where all cells of all chains are pairwise disjoint and all their letters are good. This is possible, since at each time at most $(n^{0.51}+3n^{0.80})n$ cells are forbidden. For a chain let $z_j=\ch(e_1)+\dots+\ch(e_j)\in\wh\Gamma_H$, $0\le j\le k$. These elements are pairwise different. Indeed $\theta^\circ$ is exact on $H$, and if we evaluate $z_j$ at the element of $\Gamma_H$ given by $\theta^\circ$ we get $\theta^\circ(e_1)+\dots+\theta^\circ(e_j)$, because gauges vanish on cells. This is strictly monotone in $j$, before reduction modulo $1$, and its variation is at most $kn^{-0.56}<1$.
+
+From the role cells we remove those with a letter in one of the chains. Exclude the centres with a letter in a chain, and those with a token that is no longer a role cell. These are at most $Cn\card{X_0}n^{0.80}$ centres.
+
+Fix $v\in X_0$ and a chain. Call a role cell $e$ at $v$ \emph{poor} for the chain if at most $n^{0.38}$ role cells $e'$ at $v$ satisfy $\ch(e)-\ch(e')=z_j-z_i$ for some $0\le i\le j\le k$. Let $a\in\wh\Gamma_H$. Among the role cells at $v$ with charges in $\{a+z_0,\dots,a+z_k\}$ consider the poor ones, and let $e$ be one with charge $a+z_j$ where $j$ is maximal. All the others have charges $a+z_i$ with $i\le j$. So there are at most $n^{0.38}$ of them. Sum over $a$. Each role cell is counted $k+1$ times. By (c) in \cref{sec:dense} there are at most $\card{\Gamma_H}n^{0.38}/(k+1)\le Cn^{0.94}$ poor cells. Hence at most $2Cn^{0.94}$ role cells at $v$ are poor for more than half of the chains. Exclude the at most $n\card{X_0}\cdot Cn^{0.94}$ centres with such a token.
+
+Replace the tokens one after the other. For a token $e$ at $v$ choose a chain that has not been used, has no letter in $U$, and for which $e$ is not poor. This is possible, since $\frac12n^{0.36}-1>n^{0.35}+2\card{X_0}$. Then choose a role cell $e'$ at $v$ with $\ch(e)-\ch(e')=z_j-z_i$ that contains no letter of $U$ and no letter outside $X_0$ used before. Each such letter excludes at most one of the more than $n^{0.38}$ possible cells. Put $e'$ and the segment $e_{i+1},\dots,e_j$ of the chain into $T_0$. The charges have the same sum, so \cref{lem:charges} gives (iv) with difference $0$. The chains have no letter in common with each other or with role cells. The cells of the chains are not in $\Xi$. Indeed every cell of $H$ contains a hot letter, every cell of $S$ contains a letter of a centre, which is hot, and the chains contain only cold letters. Finally $\card{T_0}\le2\card{X_0}(1+n^{0.44})$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:tokens} in case \textup{(F$'$)}]
+This case has many rare options at $v_*\in X_0$, and all centres were chosen to have two rare tokens. We will replace groups of tokens together. Put $\Theta=n^{0.40}$, rounded down. Call a role cell at $v$ \emph{rare} if at most $\Theta$ role cells at $v$ have its charge. Role cells are options, so a role cell that is a rare option is rare in this sense.
+
+Let $\mathsf M$ be a finite multiset of letters in $X_0$ and $z\in\wh\Gamma_H$. We call $(\mathsf M,z)$ \emph{flexible} if for every set $U$ of letters with $U\cap X_0=\emptyset$ and $\card U+4\card{\mathsf M}\le\Theta$ one can choose a role cell at each $v\in\mathsf M$, with multiplicity, such that these cells contain no letter of $U$, no two of them have a common letter outside $X_0$, and the sum of their charges is $z$.
+\begin{enumerate}
+\item[(a)] If $(\mathsf M,z)$ and $(\mathsf M',z')$ are flexible, so is $(\mathsf M+\mathsf M',z+z')$. Choose the cells for $\mathsf M$ first, and add their letters outside $X_0$ to $U$.
+\item[(b)] If $e$ is a role cell at $v$ that is not rare, then $(\{v\},\ch(e))$ is flexible, because each letter of $U$ excludes at most one of the more than $\Theta$ cells.
+\item[(c)] If $(\mathsf M,z-\ch(e))$ is flexible for more than $\Theta$ role cells $e$ at $v$, then $(\mathsf M+v,z)$ is flexible. Choose such an $e$ without a letter in $U$, and then the cells for $\mathsf M$.
+\item[(d)] Let $v,v'\in X_0$, possibly equal. Suppose there are more than $2\Theta^2$ pairs $(e,e')$ of rare role cells at $v$ and $v'$ without a common letter outside $X_0$ and with $\ch(e)+\ch(e')=z$. Then $(\{v,v'\},z)$ is flexible. Indeed for a letter $u\in U$ at most one $e$ contains $u$, and then the charge of $e'$ is determined, so there are at most $\Theta$ possible $e'$. Thus $u$ excludes at most $2\Theta$ pairs, and $\card U\le\Theta-8$.
+\end{enumerate}
+
+Consider centres $f$ that have not been excluded so far, with two letters $x\ne y$, letters $v_0,v'\in X_0$, and a sequence $v_1,\dots,v_q$ of distinct elements of $X_0\setminus\{v_0\}$. Suppose that $v_0,\dots,v_q$ have types different from that of $x$, and $v'$ has a type different from that of $y$. Let $e_a$ be the token through $v_a$ and $x$, and $e'$ the token through $v'$ and $y$. Suppose that $e_0$ and $e'$ are rare. They have no common letter outside $X_0$. Put $z_a=\ch(e')+\ch(e_0)+\dots+\ch(e_a)$ and $\mathsf M_a=\{v',v_0,\dots,v_a\}$. \emph{For given types of $x,y$ and given $v_0,v',v_1,\dots,v_q$, there are at most $(q+2)\card{\Gamma_H}\Theta^2$ centres of this kind such that some $(\mathsf M_a,z_a)$ is not flexible.} Let $a$ be the first such index. If $a=0$, then by (d) there are at most $2\Theta^2$ possible pairs $(e_0,e')$ for each value of $z_0$, and such a pair determines $x$, $y$ and $f$. If $a\ge1$, fix $z_a$. Since $(\mathsf M_{a-1},z_a-\ch(e_a))$ is flexible and $(\mathsf M_a,z_a)$ is not, (c) leaves at most $\Theta$ possibilities for $e_a$. The cell $e_a$ determines $x$ and therefore $e_0,\dots,e_q$. Then $\ch(e')$ is determined, and at most $\Theta$ cells $e'$ are possible, since $e'$ is rare. Again $f$ is determined.
+
+Fix an order of $X_0$. Exclude the centres for which this happens for some choice of the types, of $v_0,v'$ and of a sequence $v_1,\dots,v_q$ that consists, in the fixed order, of all elements of $X_0\setminus\{v_0\}$ of type different from that of $x$, possibly with one omitted. By (c) in \cref{sec:dense} we exclude at most
+\[
+   6\card{X_0}^2(\card{X_0}+1)(\card{X_0}+2)\cdot Cn\,\Theta^2\le n^{1.8+9\Delta}
+\]
+centres. This is negligible.
+
+Let $f$ be a remaining centre. Call a letter $x\in f$ \emph{active} if some token through $x$ is rare. By the choice of $F_0$ in \cref{sec:initialcentres}, the two tokens at $v_*$ are rare, and they contain different letters of $f$. So at least two letters of $f$ are active. Let $\pi$ be a cyclic permutation without fixed points of the two or three active letters. For each active $x$ choose a rare token $g_x$ through $x$. Assign $g_{\pi(x)}$ to $x$ instead of $g_x$. We treat the tokens through $x$ other than $g_x$, together with $g_{\pi(x)}$.
+\begin{itemize}
+\item If some token $e_0$ through $x$, other than $g_x$, is rare, apply the preceding result to $x$, $y=\pi(x)$, $e_0$ and $e'=g_{\pi(x)}$, where the sequence consists of the letters of the remaining tokens through $x$. So all these tokens together form a flexible pair, consisting of their letters in $X_0$ and the sum of their charges.
+\item Otherwise put $g_{\pi(x)}$ into $\cK_f$. The other tokens through $x$ are not rare. By (b) and (a) they form a flexible pair.
+\end{itemize}
+The tokens through a letter of $f$ that is not active are not rare. By (a) all tokens of $f$ outside $\cK_f$ form a flexible pair $(\mathsf M,z)$. The at most three elements of $\cK_f$ contain different letters of $f$, so they have no common letter outside $X_0$.
+
+Given $U$, add to it the letters outside $X_0$ of the cells in $\cK_f$. Since $n^{0.35}+6+8\card{X_0}\le\Theta$, the flexibility of $(\mathsf M,z)$ gives role cells that contain no letter of $U$. Let $T_0$ consist of these cells and $\cK_f$. Then (i)--(iii) hold with $\card{T_0}=2\card{X_0}$. By \cref{lem:charges} the sums of the signatures in (iv) agree.
+\end{proof}
+
+\subsection{Realization}
+We now prove \cref{prop:patch}. Fix a centre $f$ that has not been excluded, neither in (E1)--(E9) nor in \cref{prop:tokens}.
+
+\emph{Tasks.} There is one task for each demand, and there are two tasks for each normal real place at a mark $v\in\cJ\setminus X_0$, which we call the two \emph{copies} of the place. To each task we assign a number $\varsigma$ and at most one \emph{own} letter.
+\begin{itemize}
+\item For a demand $e$ of level $i$ that is not scarce, $\varsigma=s_i$. If the box of $\val(e)$ in its collection is abundant, there is no own letter. Otherwise $e$ has a pivot, and this is the own letter.
+\item For a scarce demand, which must have level $0$, $\varsigma=50s_0$, and there is no own letter.
+\item For a copy of a normal place of level $i$ at $v$, $\varsigma=s_i$ and $v$ is the own letter.
+\end{itemize}
+By (E2) there are at most $3n^{s_i+2\beta}$ tasks of level $i$.
+
+We treat the tasks in the order of increasing $\varsigma$. For each task we choose a set of cells, as follows. Cells chosen for a demand belong to its collection.
+\begin{itemize}
+\item For a demand that is not scarce we choose one cell in the same box of its collection.
+\item For a scarce demand we choose at most $K^{18}$ pairwise disjoint cells of its collection such that the sum of their values is a neighbour of the value of the demand.
+\item For a copy of a normal place $g$ of level $i$ at $v$, we choose a cell of $\cR(v,i)$ whose signature lies in the same box as $\sg(g)$.
+\end{itemize}
+In a task with number $\varsigma$ the following letters are \emph{forbidden}, except for the own letter of the task:
+\begin{enumerate}
+\item[(f1)] the letters of the cells in $\cK_f$, and the double pivots,
+\item[(f2)] the pivots of all demands of levels $i$ with $s_i\le\varsigma+5\beta$,
+\item[(f3)] the artificial marks that have a real place of a level $i$ with $s_i\le\varsigma+5\beta$,
+\item[(f4)] the letters with $c_v>n^{-\varsigma-6\beta}$,
+\item[(f5)] the letters of the cells chosen in earlier tasks, except the own letters of those tasks.
+\end{enumerate}
+
+\emph{The choices are possible.} By (E2), (E8) and \cref{lem:loads} the letters in (f1)--(f4) are at most
+$9+n^{s_0/2}+Cn^{\varsigma+7\beta}+6n^{\upsilon+\varsigma+6\beta}\le n^{\varsigma+8\beta}$ in number. The tasks with numbers at most $\varsigma$ choose at most
+\begin{equation}\label{eq:cells}
+     n^{\varsigma+3\beta}
+\end{equation}
+cells. This is clear if $\varsigma<50s_0$, and otherwise the scarce demands contribute at most $n^{s_0+2\beta}K^{18}=n^{37s_0+2\beta}$ cells. So at most $n^{\varsigma+9\beta}$ letters are forbidden. An abundant box contains $N_i=n^{s_i+20\beta}$ pairwise disjoint cells, and each forbidden letter excludes at most one. For a demand with pivot $u$ there are $10N_i$ cells containing $u$ in the box. By the pair property each forbidden letter other than $u$ excludes at most one. The same argument applies to the at least $N_i$ cells for a normal place at $v$. For a scarce demand at most $n^{50s_0+9\beta}\le K^{27}$ letters are forbidden, and the demand is not defective.
+
+\emph{Separation.} Let $e$ and $e'$ be cells chosen in different tasks. In the later task the letters of the earlier cell are forbidden, except for the two own letters. Hence
+\begin{equation}\label{eq:separate}
+  \text{each letter of }e\cap e'\text{ is the own letter of at least one of the two tasks.}
+\end{equation}
+In particular $e\cap e'$ has at most two elements, so $e\ne e'$.
+
+\emph{Arrivals.} Let $e'$ be a cell chosen for a demand that is a place. It belongs to some $\cA(y,\tau,i)$ with $y\in f$, and it contains a mark $v'$ of type $\tau$. Its support is the place at $v'$ defined by $y$. This is an empty place of $f$, or a normal real place $g$ of $f$. We say that $e'$ \emph{arrives} at $v'$, at this place. Own letters of demands are not marks. So by \eqref{eq:separate} at most one cell arrives at each mark.
+
+Let $g$ be a normal real place at $v$. Put $\arr(g)=1$ if a cell arrives at this place, and $0$ otherwise. Keep $m(g)$ of the cells chosen for the two copies of $g$, where
+\[
+   m(g)=\begin{cases}2-\arr(g)&\text{if the partner of }g\text{ is an exceptional real place},\\1-\arr(g)&\text{otherwise.}\end{cases}
+\]
+Let $T_1$ be the set of all cells chosen for demands and of the cells kept for normal places.
+
+\emph{Signatures.} The chosen cells for a task of level $i$ give the prescribed value up to an element of $\cB(r_i)$. For a scarce demand this is the error of the whole sum. The signature of a cell in a collection is its value plus the signature of its support, if this is not empty. Modulo errors we obtain
+\[
+  \sum_{e\in T_1}\sg(e)=\sum_{\text{demands }e}\val(e)+\sum_g(\arr(g)+m(g))\,\sg(g) ,
+\]
+where $g$ ranges over the normal real places. Consider a mark $v\in\cJ\setminus X_0$. If one of its places is an exceptional real place $e$ and the other is a normal real place $g$, then $v$ contributes $\val(e)+2\sg(g)=\sg(e)+\sg(g)$. If the other place is empty, it contributes $\val(e)=\sg(e)$. If $v$ has no exceptional place, it contributes the sum of the signatures of its real places. Free demands contribute their signatures. So the sum is the sum of $\sg(e)$ over the cells of $\Fix_f$ that are not tokens. The total error is in $\cB(r)$ with
+\begin{equation}\label{eq:sigerror}
+   r=\sum_i3n^{s_i+2\beta}r_i\le n^{-1-90\beta} .
+\end{equation}
+
+\emph{The tokens.} Let $U$ be the set of all letters in cells of $T_1$. No cell of $T_1$ contains a letter of $X_0$. By \eqref{eq:cells} $\card U\le3(n^{s+3\beta}+n^{38s_0})\le n^{0.35}$. The letters of the cells in $\cK_f$ were forbidden. They cannot be own letters. Indeed, let $u\notin X_0$ be a letter of a token. It is not a mark by \cref{prop:tokens}(iii). If $u$ were the pivot of a demand, then $u\notin f$ by \cref{sec:scarce}, and $u$ would lie in two cells of $\Fix_f$ of which one contains a mark, contrary to (E6). So \cref{prop:tokens} applies to $U$. Let $T_0$ be the resulting set and put $T=T_0\cup T_1$. The cells of $T_0$ and $T_1$ have no common letters.
+
+\emph{Verification.} All cells of $T$ are outside $\Xi$. The size of $T$ is at most $n^{s+3\beta}+n^{38s_0}+n^{0.44+3\Delta}\le n^{0.45}$. Property (iv) follows from \eqref{eq:sigerror} and \cref{prop:tokens}(iv).
+
+Consider the degrees. For letters of cells in $T_0$ use \cref{prop:tokens}(i). Let $v$ be a letter of a cell of $T_1$ that is not a mark. By \eqref{eq:separate} it lies in at most one cell in whose task it is not the own letter. It is the own letter of at most two tasks, which are demands with pivot $v$. If there are two, $v$ is a double pivot, and it is always forbidden otherwise. So $\deg_T(v)\le2$. If $v$ is not a double pivot and $\deg_T(v)=2$, then $v$ is the pivot of a demand of some level $i$ and was chosen in another task, with a number $\varsigma$ such that $s_i>\varsigma+5\beta$ by (f2). Thus $\varsigma<s-5\beta$.
+
+Let $v\in\cJ\setminus X_0$. The cells of $T_1$ containing $v$ are those arriving at $v$ and those kept for the normal places at $v$. If both places at $v$ are real, then either both are normal, or one is exceptional and the other is normal. In both cases the definition of $m$ gives exactly two cells. So $\deg_T(v)=2$ for $v\in X\setminus X_0$. If $v$ is artificial and has at most one real place, then it has at most one kept cell and at most one arriving cell. So $\deg_T(v)\le2$. If the degree is $2$ then a cell arrives at the empty place of $v$ and the other place is real, of some level $i$. By (f3) the number of the task of the arriving cell satisfies $s_i>\varsigma+5\beta$. Again $\varsigma<s-5\beta$.
+
+By \eqref{eq:cells} the tasks with $\varsigma<s-5\beta$ choose at most $n^{s-2\beta}$ cells. Together with (E7) and (E8) the number of letters $v\notin X$ of degree $2$ is at most
+$n^{s_0/2}+6n^{s-2\beta}+n^{s-\beta/2}\le n^{s-\beta/10}$. This proves (i) and (ii).
+
+For (iii) consider first the own letters. They are pivots of demands or marks with a real place, so they lie in cells of $\Fix_f$. By (E9) their total load is at most $n^{-\beta/2}$. By (f4) a letter that is not the own letter in a task with number $\varsigma$ has load at most $n^{-\varsigma-6\beta}$. By \eqref{eq:cells} these letters contribute at most $Cn^{-3\beta}$, where for the scarce demands we use $37s_0+2\beta<50s_0$. The cells of $T_0$ contribute at most $3n^{0.44+3\Delta-0.46}$. This proves (iii) and \cref{prop:patch}.\qed

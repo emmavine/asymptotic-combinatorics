@@ -1,0 +1,136 @@
+\section{A weight that agrees with all small phases}\label{sec:weights}
+
+We recall what has been constructed. The domain $\Xi=D\cup S$ consists of the masked core $D$ and of the cells $S$ outside the core that contain a letter of a centre. In particular $S$ contains cells at the letters of $Z'$. On it there is a list of phases $\phi_1,\dots,\phi_\ell$ with small lifts $\delta_i$, which represents all small phases by \cref{prop:closing}(ii), even after the removal of a few more letters. The map $\cQ_\Xi$ chooses representatives modulo additive functions. The functions in $\cV_\Xi$ come from phases of total size at most $n^{1+\gamma}$, and $w_1,\dots,w_d$ is the basis of \cref{lem:basis}. The patch $T$ lies outside $\Xi$. We now construct a real weight $q$ on $\Xi$ which together with $T$ replaces the integer weight $\Phi_f$ of \eqref{eq:centre}.
+
+\subsection{Statement}\label{sec:setupweights}
+By \cref{prop:closing,prop:patch} we can fix a centre $f\in F$ that fits $\cV_\Xi$ and has a patch $T$. In case (M) we require in addition
+\begin{equation}\label{eq:goodh}
+    n^2\abs{\wh h_f-h_f}\le n^{-0.05} ,
+\end{equation}
+where $\wh h=\pi_D(h|_D)$ for the final $D$. By (M1) this fails for at most $n^{2+0.05-0.18}$ centres. Put
+\[
+   \mathsf r_v=2-\deg_T(v),\quad A=\{v\notin X:\mathsf r_v=0\},\quad A_1=\{v\notin X:\mathsf r_v\le1\},\quad \Xi'=\Xi\setminus E(A).
+\]
+Let $D'=D\cap \Xi'$ and $S'=S\cap \Xi'$. We have $\mathsf r_v=0$ for $v\in X$, and
+\[
+   \card A\le n^{s-\beta/10},\qquad\card{A_1}\le3n^{0.45},\qquad\sum_{v\in V_i}\mathsf r_v=2n-\card T\quad(i=1,2,3).
+\]
+For $1\le i\le\ell$ let $\zeta_i=\cQ_\Xi\delta_i$, and let $\phi'_i$ be the phase $\phi_i$ corrected by the corresponding potentials, so that $\zeta_i$ is a lift of $\phi'_i$ on $\Xi$. We have $\phi_i'=0$ on $X$. By
+\eqref{eq:section} and \eqref{eq:list}
+\begin{equation}\label{eq:corrected}
+   \norm{\zeta_i}_\infty\le Cn^{-s_0/5},\qquad\tn{\phi'_i(v)-\phi_i(v)}\le Cn^{-s_0/5}\quad(v\notin X) .
+\end{equation}
+
+\begin{proposition}\label[proposition]{prop:weights}
+There are an admissible density $\rho$ and a function $q\colon E\to[0,\infty)$ that vanishes outside $\Xi'$, such that
+\begin{enumerate}
+\item[(i)] $\sum_{e\ni v}q_e=\mathsf r_v$ for every $v\in V$,
+\item[(ii)] $n^{-1-9\kappa}\le q_e\le n^{-1+22\kappa}$ for $e\in \Xi'$,
+\item[(iii)] $\displaystyle\Big|q_e-\frac{2\rho_e}n\prod_{v\in e}\frac{\mathsf r_v}2\Big|\le n^{-1-\gamma/2}$ for $e\in D'$,
+\item[(iv)] $\displaystyle\Big\lVert\sum_{e\in \Xi'}q_e\zeta_i(e)-\sum_v\mathsf r_v\phi'_i(v)\Big\rVert\le n^{-20}$ for $1\le i\le\ell$, where $\lVert\cdot\rVert$ is the distance to $0$ in $\T$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Correct star sums}
+We first construct weights $p^0$ on $\Xi$ that agree with $\Phi_f$ on $\cV_\Xi$. On $S$ let $p^0=w$ be the weight of \cref{def:fits}, with the number $\vartheta$. Let $\rho$ be the following admissible density. In case (M) take the density given by (M4) for
+$c=\frac12\vartheta\norm{\wh h}_1$. This is allowed because $\abs\vartheta\norm{\wh h}_1\le2n^{-\kappa}\le n^{-3\omega}$ for the first set. In the other cases take the density of (F2). Put $p^0=2\rho/n$ on $D$.
+
+\begin{lemma}\label[lemma]{lem:firstmoment}
+For $z\in\cV_\Xi$ we have
+$\displaystyle\Big|\sum_{e\in \Xi}(p^0_e-\Phi_f(e))z_e\Big|\le n^{-0.04}\,\frac{\norm z_{1,\Xi}}n$.
+\end{lemma}
+
+\begin{proof}
+On $S$ we have $\Phi_f(e)=\card{e\cap f}$. By \eqref{eq:fits} the sum over $S$ is $-\vartheta\,\mathsf b(z)$. In cases (F) and (R) $z=0$ on $D$ and $\mathsf b(z)=0$. In case (M) $z=c\wh h$ on $D$ with $c\in\R$, and $\mathsf b(z)=c\norm{\wh h}_1/n$. The star sums of $\wh h$ on $D$ vanish, so
+$\sum_D\Phi_fz=-nz_f=-nc\wh h_f$. By the choice of $\rho$ and (M1)
+\[
+  \sum_Dp^0z=\frac{2c}n\sum_D\rho\wh h=\frac{2c}n\Big(\sum_H\rho h+O(n^{-0.18})\Big)=\frac cn\big(-n^2h_f+\vartheta\norm{\wh h}_1+O(n^{-0.18})\big) .
+\]
+In the sum over $\Xi$ the terms with $\vartheta$ cancel. What remains is $\frac cn(n^2(\wh h_f-h_f)+O(n^{-0.18}))$. Use \eqref{eq:goodh} and $\abs c\le2\norm z_{1,D}$, which follows from $\norm{\wh h}_1\ge\frac12$.
+\end{proof}
+
+By \cref{def:fits} and \cref{lem:sizes}
+\begin{equation}\label{eq:wsize}
+     n^{-1-8\kappa}\le w_e\le n^{-1+21\kappa}\qquad(e\in S) .
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:degrees}
+There is a function $p^1$ on $\Xi'$ with star sums $\mathsf r_v$ at all letters $v$ and with
+\begin{equation}\label{eq:pone}
+  n^{-1-8\kappa}\tfrac14\le p^1\le n^{-1+22\kappa}\ \text{on }\Xi',\qquad p^1_e=\frac{2\rho_e}n\prod_{v\in e}\frac{\mathsf r_v}2+O(n^{-1-\beta+\upsilon})\ \text{on }D' .
+\end{equation}
+Extend $p^1$ by $0$. For $z\in\cV_\Xi$
+\begin{equation}\label{eq:test}
+    \Big|\sum_{e\in \Xi}(p^1_e-\Phi_f(e))z_e\Big|\le n^{-1-\beta/40}\,\qn z\Xi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $S_0\cap \Xi'$ put $p^1=w$. Let $v\in Z'\setminus A$. By \cref{lem:sizes} the weight of $S_0\cap \Xi'$ at $v$ is at most $n^{-\sigma+21\kappa}$. The weight of $S_v\cap \Xi'$ under $w$ is at least $2-\card An^{-1+21\kappa}\ge2-n^{-0.6}$. Multiply $w$ on $S_v\cap \Xi'$ by the factor for which the star sum at $v$ becomes $\mathsf r_v\in\{1,2\}$. This factor is $\frac12\mathsf r_v+O(n^{-\sigma+21\kappa}+n^{-0.6})$. The cells of $S_v$ contain no other letter of $Z'$. So the corrections for different $v$ do not interfere.
+
+On $D'$ put $\bar p_e=\frac{2\rho_e}n\prod_{v\in e}\frac{\mathsf r_v}2$. Let $x$ be a principal letter not in $X\cup A$. The cells of $S'$ at $x$ have weight at most $2n^{1-\sigma}n^{-1+21\kappa}$. In $\sum_{e\ni x}\rho_e=n$ the cells that are in $R$, or contain a letter of $X$, or contain a letter of $A_1$ different from $x$, contribute at most $7(n^{1-\beta}+n^{0.35}+3n^{0.45})$. So the star sum at $x$ is $\mathsf r_x+O(n^{-\beta})$ so far. Let $y_x$ be the difference to $\mathsf r_x$. At the letters of $Z'\setminus A$, $A$ and $X$ there is no difference. Since $\sum_{v\in V_i}\mathsf r_v$ does not depend on $i$, the sums of $y$ over the types agree. The set $D'$ is a masked domain, with the letters of $X\cup A$ removed. By \cref{lem:inverse} with $w=1$ we can correct the star sums on $D'$ by a change of $O(n^{-1-\beta})$ at each cell. This gives $p^1$. The lower bound on $D'$ holds because $\rho\ge n^{-3\omega}$ in case (M), where $3\omega<\kappa$ and $3\omega<\beta/2$, and $\rho\ge t_0/8$ in the other cases.
+
+Consider \eqref{eq:test}. By \cref{lem:firstmoment} and \eqref{eq:section} replacing $\Phi_f$ by $p^0$ changes the sum by at most $n^{-1-0.04+\upsilon}\qn z\Xi$. At the cells of $\Xi$ without a letter in $A_1$ we have $\abs{p^1-p^0}\le n^{-1-\beta+\upsilon}$, since $\sigma>43\kappa+\beta$. This contributes at most $n^{-1-\beta+2\upsilon}\qn z\Xi$. At the cells with a letter in $A_1$ we have $\abs{p^1-p^0}\le2n^{-1+22\kappa}$. Write $z=\sum a_jw_j$ with the basis of \cref{lem:basis}. By \eqref{eq:basis}
+\[
+  \sum_{e\in \Xi\cap E(A_1)}\abs{z_e}\le\sum_{v\in A_1}\sum_j\abs{a_j}\sum_{e\in \Xi,e\ni v}\abs{w_j(e)}\le3\qn z\Xi\sum_{v\in A_1}c_v\le3n^{-\beta/30}\qn z\Xi .
+\]
+The last step is \cref{prop:patch}(iii). Since $22\kappa<\beta/200$, \eqref{eq:test} follows.
+\end{proof}
+
+\subsection{A test for the congruences}
+Put
+\[
+    \tau_i=\sum_v\mathsf r_v\phi'_i(v)-\sum_{e\in \Xi'}p^1_e\zeta_i(e)\in\T\qquad(1\le i\le\ell) .
+\]
+We want to change $p^1$ slightly so that all $\tau_i$ become nearly $0$. This is possible only if $\sum x_i\tau_i$ is small whenever the function $\sum x_i\zeta_i$ with $x\in\Z^\ell$ is nearly additive. This is where the patch and the integer weight $\Phi_f$ are used.
+
+\begin{lemma}\label[lemma]{lem:test}
+Let $x\in\Z^\ell$ with $\qn{\sum_ix_i\zeta_i}{\Xi'}<\frac14n^{1+\gamma}$. Then $\tn{\sum_ix_i\tau_i}\le\frac18$.
+\end{lemma}
+
+\begin{proof}
+Let $z=\sum x_i\zeta_i=\cQ_\Xi z_x$. By \cref{lem:resist} $\qn z\Xi<\frac12n^{1+\gamma}$, so $z\in\cL_\Xi\cap\cV_\Xi$ and $z=\sum_jd_jw_j$ with $d_j\in\Z$. The phase $\varphi=\sum x_i\phi'_i$ has the lift $z$ on $\Xi$ and vanishes on $X$. Since $\mathsf r_v=2-\deg_T(v)$ and $\Phi_f$ has all star sums $2$,
+\[
+  \sum_v\mathsf r_v\varphi_v=\sum_{e\in E}\Phi_f(e)\varphi(e)-\sum_{e\in T}\varphi(e) .
+\]
+This is the only place where we use that the values of $\Phi_f$ are integers. We have $\Phi_f=\bOne_{\Fix_f}$ outside $\Xi$. Therefore
+\[
+  -\sum_ix_i\tau_i\equiv\sum_{e\in \Xi}(p^1_e-\Phi_f(e))z_e+\sum_{e\in T}\varphi(e)-\sum_{e\in\Fix_f}\varphi(e) .
+\]
+By \eqref{eq:test} the first sum is at most $n^{\gamma-\beta/40}$ in modulus. The phase $\varphi-\sum_jd_j\theta_j$ has the lift $0$ on $\Xi$. So it is exact, and at the letters outside $X$ it equals $\chi+\gau$ with $\chi\in\Gamma_\Xi$ and a gauge $\gau$. It is $0$ on $X$. For a finite set $\cP$ of cells we obtain
+\[
+   \sum_{e\in\cP}\varphi(e)=\Psi\Big(\sum_{e\in\cP}\sg(e)\Big)+\sum_{v\notin X}\deg_\cP(v)\gau_v,\qquad\Psi(g,y)=g(\chi)+\sum_jd_jy_j .
+\]
+Since gauges vanish on cells, the last sum equals $-\sum_{v\in X}\deg_\cP(v)\gau_v$. It is the same for $T$ and $\Fix_f$, because both have degree $2$ at each letter of $X$. So by \cref{prop:patch}(iv) and \eqref{eq:basis}
+\[
+  \Big\lVert\sum_{e\in T}\varphi(e)-\sum_{e\in\Fix_f}\varphi(e)\Big\rVert\le\sum_j\abs{d_j}t_jn^{-1-\beta/30}\le3n^{1+\gamma}n^{-1-\beta/30} .
+\]
+Both bounds tend to $0$ since $\gamma=\beta/10^5$.
+\end{proof}
+
+\subsection{Transfer to real weights}
+\begin{lemma}\label[lemma]{lem:sumset}
+Let $\mathsf G$ be a finite abelian group with $\card{\mathsf G}<2^k$, let $Y=-Y\ni0$ be a subset, and let $v\in\mathsf G$. Suppose that for each character $\chi$ with $\Real\chi(v)<0$ there is $y\in Y$ with $\Real\chi(y)\le0$. Then $v$ is a sum of at most $8k^2$ elements of $Y$.
+\end{lemma}
+
+\begin{proof}
+Let $Y_i$ be the set of sums of $i$ elements of $Y$. Since $(\frac54)^4>2$, there is $i<4k$ with $\card{Y_{i+1}}\le\frac54\card{Y_i}$. Put $P=Y_i$. For $y\in Y$ the sets $P$ and $P+y$ are both in $Y_{i+1}$, so their symmetric difference has at most $\frac12\card P$ elements. If $\Real\chi(y)\le0$ then $\abs{1-\chi(y)}\ge1$, and
+\[
+   \Big|\sum_{p\in P}\chi(p)\Big|\le\Big|(1-\chi(y))\sum_{p\in P}\chi(p)\Big|\le\tfrac12\card P .
+\]
+Consider $\sum_\chi\abs{\sum_{p\in P}\chi(p)}^{2k}\Real\chi(v)$. The trivial character contributes $\card P^{2k}$. The negative terms contribute in total more than $-2^k(\frac12\card P)^{2k}\ge-\card P^{2k}$. So the sum is positive. By orthogonality $v$ or $-v$, and by symmetry $v$, is a sum of $k$ elements of $P$ minus a sum of $k$ elements of $P$. These are at most $2ki\le8k^2$ elements of $Y$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:weights}]
+If $\ell=0$ take $q=p^1$. Otherwise let $U=n^{21}$, $M=n^{22}$ and $\mathsf G=(\Z/M\Z)^\ell$. Let $Y$ be the set of all $y\in\mathsf G$ such that there is $g\colon \Xi'\to\R$ with star sums $0$, $\norm g_\infty\le2n^{-1-\gamma}$ and
+\[
+   \Big\lVert\frac{y_i}M-\sum_{e\in \Xi'}g_e\zeta_i(e)\Big\rVert\le\frac1U\qquad(1\le i\le\ell) .
+\]
+Then $Y=-Y\ni0$. Let $v\in\mathsf G$ be such that $v_i/M$ is nearest to $\tau_i$. We check the assumption of \cref{lem:sumset}. A character of $\mathsf G$ has the form $\chi(y)=\ee(\frac1M\sum x_iy_i)$ with integers $\abs{x_i}\le M/2$.
+\begin{itemize}
+\item Suppose $\abs{x_i}\ge U$ for some $i$. Let $y_i$ be an integer nearest to $M/(2x_i)$, and let the other coordinates of $y$ be $0$. Then $\abs{y_i/M}\le\frac1{2U}+\frac1{2M}\le\frac1U$, so $y\in Y$ with $g=0$. Moreover $\abs{\frac{x_iy_i}M-\frac12}\le\frac{\abs{x_i}}{2M}\le\frac14$, so $\Real\chi(y)\le0$.
+\item Suppose all $\abs{x_i}<U$ and $r:=\qn{\sum x_i\zeta_i}{\Xi'}\ge\frac14n^{1+\gamma}$. By duality of norms, $r$ is the maximum of $\sum_eg_e\sum_ix_i\zeta_i(e)$ over the functions $g$ on $\Xi'$ with star sums $0$ and $\norm g_\infty\le1$. So there is such a $g$ with $\norm g_\infty\le\frac1{2r}\le2n^{-1-\gamma}$ for which this sum is $\frac12$. Let $y_i$ be an integer nearest to $M\sum_eg_e\zeta_i(e)$. Then $y\in Y$, and the phase of $\chi(y)$ differs from $\frac12$ by at most $\frac{\ell U}{2M}\le\frac14$. So $\Real\chi(y)\le0$.
+\item In the remaining case \cref{lem:test} gives $\tn{\sum x_i\tau_i}\le\frac18$. So $\tn{\frac1M\sum x_iv_i}\le\frac18+\frac{\ell U}{2M}\le\frac14$ and $\Real\chi(v)\ge0$.
+\end{itemize}
+Therefore $v$ is a sum of at most $8k^2$ elements of $Y$, where $k\le2+\ell\log_2M\le C(\log n)^2$. Let $q$ be $p^1$ plus the sum of the corresponding functions $g$. The star sums have not changed. The total change at a cell is at most $16k^2n^{-1-\gamma}\le n^{-1-\gamma+\upsilon}$. Together with \eqref{eq:pone} this gives (i)--(iii), because $9\kappa<\gamma/2$. The sums in (iv) differ from $0$ by at most $\frac{8k^2}U+\frac1{2M}\le n^{-20}$.
+\end{proof}

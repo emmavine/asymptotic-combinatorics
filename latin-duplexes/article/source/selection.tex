@@ -1,0 +1,194 @@
+\section{Centres, and a selection in a plane}\label{sec:selection}
+
+\subsection{Initial centres}\label{sec:initialcentres}
+Fix a core from \cref{thm:core}. We choose the set of values of the exponents and a set $F_0\subseteq F_c$ of initial
+centres.
+
+In case (M) the first set is in force and $F_0=F_c$. Then $\card{F_0}\ge n^{2-3\omega}\ge n^{2-\iota}$. In case (R) the second set is in
+force, and again $F_0=F_c$, so $\card{F_0}\ge0.3n^2$.
+
+In case (F) we look at the stars. An \emph{option} at a letter $v$ is a cell $e\ni v$ whose two other letters are
+principal. Two options $e,e'$ at $v$ have the same \emph{charge} if $\chi(e\setminus v)=\chi(e'\setminus v)$ for every $\chi\in\Gamma_H$, where
+$\chi(e\setminus v)$ is the sum of $\chi$ over the two other letters. An option at $v$ is \emph{rare} if at most $n^{0.40}$ options at $v$ have its
+charge.
+\begin{itemize}
+\item \emph{Case} (F$'$). If some letter has at least $n^{1-\alpha_0}$ rare options, let $v_*$ be such a letter. The second set is in force. Let $F_0$ be
+the set of cells $f\in H$ with $v_*\notin f$ such that for each of the two letters $x\in f$ whose type is not that of $v_*$, the cell through $v_*$ and $x$ is a rare
+option at $v_*$. The rare options give at least $n^{1-\alpha_0}$ possible letters $x$ of each of the two types. Each pair of them determines a cell. At most
+$3n^{2-\sigma}+3n$ of these cells are not in $H$ or contain $v_*$. So $\card{F_0}\ge\frac12n^{2-2\alpha_0}\ge n^{2-\iota}$.
+\item \emph{Case} (F$''$). Otherwise the third set is in force and $F_0=F_c=H$.
+\end{itemize}
+In all cases $\card{F_0}\ge n^{2-\iota}$.
+
+\subsection{States and domains}\label{sec:states}
+We shall remove cells, letters and centres in several steps. A \emph{state} consists of sets
+$F\subseteq F_0$, $R\subseteq E$, $X\subseteq V$. It determines
+\begin{align*}
+ D&=H\setminus(R\cup E(X)),\qquad Z'=Z\setminus X,\\
+ S&=\{e\in E\setminus(H\cup R\cup E(X)):\ e\text{ contains a letter of some }f\in F\},\qquad \Xi=D\cup S .
+\end{align*}
+The elements of $F$ are the \emph{centres}, and $\Xi$ is the \emph{domain}. Both $D$ and $\Xi$ become smaller when $F$ becomes smaller or $R,X$ larger. For $v\in Z'$ let
+$S_v$ be the set of cells of $S$ in which $v$ is the only letter of $Z'$. Let
+$S_0=S\setminus\bigcup_vS_v$. Put
+\[
+  p_e=\E_{f\in F}\card{e\cap f}=\frac1{\card F}\sum_{x\in e}\deg_F(x),\qquad
+  \bar p_v=\sum_{e\in S_v}p_e .
+\]
+We call a state \emph{permitted} if
+\begin{equation}\label{eq:permitted}
+\begin{gathered}
+ \card F\ge n^{2-\upsilon/2},\quad \card X\le n^{0.35},\quad\card R\le n^{1.35},\quad
+ \deg_R(v)\le n^{1-\beta}\ (v\notin X),\\
+ F\cap R=\emptyset,\quad F\cap E(X)=\emptyset,\quad
+ \deg_F(x)=0\ \text{or}\ \deg_F(x)\ge n^{1-\upsilon}\ (x\in V).
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:sizes}
+In a permitted state the following holds.
+\begin{enumerate}
+\item[(i)] $p_e\le3n^{-1+\upsilon/2}$ for $e\in E$, and $p_e\ge n^{-1-\upsilon}$ for $e\in S$.
+\item[(ii)] $2-n^{-\beta+\upsilon}\le\bar p_v\le2$ and $\card{S_v}\ge n^{1-\upsilon}$ for $v\in Z'$.
+\item[(iii)] $\deg_S(x)\le n^{1-\sigma}$ for principal letters $x$, and $\deg_{S_0}(v)\le\card Z\le n^{1-\sigma}$ for $v\in Z'$.
+\item[(iv)] $D$ is a masked domain of the core, $\Xi$ is an extension of $D$ by $Z'$, and $\Xi$ has defect at most $n^{-\sigma/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We have $\deg_F\le n$, and a cell of $S$ contains a letter $x$ with $\deg_F(x)>0$. Use $n^{2-\upsilon/2}\le\card F\le n^2$.
+
+(ii) Let $v\in Z'$. The letters of a centre are principal, so $v\notin f$ and $\sum_{e\ni v}p_e=2$ as for \eqref{eq:centre}. A cell $e\ni v$ with $p_e>0$ is not in $H$ and contains a letter of a centre. If it is not
+in $S_v$ then it is in $R$, or it contains a letter of $X$ or another letter of $Z$. There are at most $n^{1-\beta}+n^{0.35}+n^{1-\sigma}$ such cells. Multiply by
+the upper bound for $p_e$. The second claim follows from $\bar p_v\ge1$ and (i).
+
+(iii) Letters of centres are hot. By (iii) of \cref{def:core} the star of a principal letter has at most $n^{1-\sigma}$ cells outside $H$ with a hot
+letter. A cell of $S_0$ containing $v\in Z'$ contains another letter of $Z'$.
+
+(iv) The bounds in \eqref{eq:permitted} are stronger than those for a mask. Each $v\in Z'$ has $S_v\ne\emptyset$, and the other letters of a cell of $S_v$ are principal and not in
+$X$. Outside $D$ there are at most $3n^{2-\sigma}+n^{1.35}+n^{1.35}$ cells with a hot letter.
+\end{proof}
+
+\subsection{The selection}
+We are looking for centres $f$ whose function $\card{e\cap f}$ on $S$ can be replaced by a weight that
+is comparable to $p_e$, without changing its value on a given space $\cV$ of functions on $\Xi$.
+In this section $G=n^\kappa$, and
+\[
+    Q=G^{20},\qquad l=G^{-7},\qquad d=G^{-4} .
+\]
+Let $\cV$ be a real space of functions on $\Xi$ of dimension at most $2$, with
+\begin{equation}\label{eq:meanzero}
+   \sum_{e\in S_v}p_ez_e=0\qquad(z\in\cV,\ v\in Z') .
+\end{equation}
+Suppose there is a function $k$ on $D$ such that $z|_D=c(z)k$ for each $z\in\cV$. Put $\mathsf b(z)=c(z)\norm k_{1}/n$. This is a linear
+form on $\cV$, with $\abs{\mathsf b(z)}=\norm z_{1,D}/n$.
+
+\begin{definition}\label[definition]{def:fits}
+A centre $f\in F$ \emph{fits} $\cV$ if there are $w\colon S\to\R$ and $\vartheta\in\R$ with $\abs\vartheta\le G^{-1}$ such that
+\begin{equation}\label{eq:fits}
+   \sum_{e\in S}\card{e\cap f}z_e=\sum_{e\in S}w_ez_e+\vartheta\,\mathsf b(z)\qquad(z\in\cV),
+\end{equation}
+and
+\begin{gather*}
+ lp_e\le w_e\le(Q+l)p_e\quad(e\in S_0),\\
+ \sum_{e\in S_v}w_e=2,\qquad \frac{2lp_e}{\bar p_v}\le w_e\le\frac{2(Q+l)p_e}{\bar p_v}\quad(v\in Z',\ e\in S_v).
+\end{gather*}
+\end{definition}
+
+\begin{proposition}\label[proposition]{prop:plane}
+In a permitted state let $\cV$ be as above. Then at least half of the centres fit $\cV$, or there are a set $F'\subseteq F$ with $\card{F'}\ge\card F^3/(10^5n^4)$, a function $z\in\cV$ and numbers
+$m_v\le0$ $(v\in Z')$ such that
+\begin{gather*}
+ n\le\norm z_{1,\Xi}\le2n,\qquad \norm z_{1,D}\le7nG^{-3},\qquad \sum_{v\in Z'}\abs{m_v}\le5G^2,\\
+ \sum_{e\in S_0}\card{e\cap f}\abs{z_e}+\sum_{v\in Z'}\sum_{e\in S_v}\card{e\cap f}\abs{z_e-m_v}\le69G^{-4}\qquad(f\in F').
+\end{gather*}
+\end{proposition}
+
+In the second case the function $z$ is nearly equal to $0$ on $D$ and nearly additive on the cells touched by the centres in $F'$. So its
+distance to the additive functions drops when $F$ is replaced by $F'$. The
+size of $F'$ is a power of $n$ below that of $F$. What matters is that this loss does not depend on $G$.
+
+\emph{Idea of the proof.} Suppose that $f$ does not fit. By a separation argument there is $z\in\cV$ for which the left side of \eqref{eq:fits} is smaller than the right side for all admissible weights. This can happen only if $z$ is nearly $0$ on the cells of $S_0$ that share a letter with $f$, and nearly constant on those of each $S_v$. But $z$ depends on $f$, and we need one $z$ for many centres. Here we use that $\dim\cV\le2$. Up to scaling $z$ lies on one of four segments, and the condition on $z$ says that it lies in the intersection of three intervals, one for each letter $x$ of $f$. The interval of $x$ depends on $x$ only. If the intersection is not empty, it contains the left end point of one of the three intervals. So the point can be chosen as a function of a single letter of $f$. Then we replace the two other intervals by the intervals of two fixed letters, chosen at random, which works for many $f$ at the same time. In the intersection of these two fixed intervals a convexity argument moves $z$ to an end point, and there are only two end points.
+
+\begin{proof}
+If $\cV=0$ each centre fits, with $w_e=p_e$ on $S_0$ and $w_e=2p_e/\bar p_v$ on $S_v$. Let $\cV\ne0$.
+
+\smallskip\emph{Step 1. Truncated minima.}
+Let $\nu_v=p/\bar p_v$, a probability on $S_v$. For $z\in\cV$ let $m_v(z)$ be the minimum of $\sum_{S_v}\nu'_ez_e$ over the probabilities $\nu'$ on
+$S_v$ with $\nu'\le Q\nu_v$. The function $m_v$ is concave, and $m_v\le0$ by \eqref{eq:meanzero}. We claim
+\begin{equation}\label{eq:excess}
+   \E_{\nu_v}(m_v(z)-z)_+\le\frac{-m_v(z)}{Q-1} .
+\end{equation}
+Let $A=\{e\in S_v:z_e<m_v(z)\}$ and $a=\nu_v(A)>0$. Then $a<\frac1Q$, since otherwise $\nu_v$ conditioned on $A$ would contradict the definition of $m_v$. So $1+(Q-1)(\bOne_A-a)$ takes values in $[0,Q]$ and
+has mean $1$ with respect to $\nu_v$. It gives $m_v(z)\le(Q-1)\E_{\nu_v}z\bOne_A$. Therefore $\E_{\nu_v}(m_v-z)\bOne_A=am_v-\E_{\nu_v}z\bOne_A\le-m_v/(Q-1)$.
+
+Put $t_\pm=\max(\pm t,0)$ and
+\[
+   \cK(z)=Q\sum_{e\in S_0}p_e(z_e)_--2\sum_{v\in Z'}m_v(z) .
+\]
+This is a convex function with values in $[0,\infty)$.
+
+\smallskip\emph{Step 2. Loads at letters.} Let $x$ be a letter outside $X\cup Z'$. Consider the following list of numbers, depending on $z$. It contains $z_e$ for each $e\in S_0$ with $x\in e$. For each $v\in Z'$ whose type is not that of $x$, it contains
+$a_{v,x}-m_v(z)$, where $a_{v,x}=z_e$ if the cell $e$ through $v$ and $x$ is in $S_v$, and $a_{v,x}=0$ otherwise. Let $g_x(z)$ be the sum of the positive parts and $d_x(z)$ the sum of the negative parts
+of these numbers. For a centre $f$ put $B_f(z)=\sum_{e\in S}\card{e\cap f}z_e$. Exactly two letters of $f$ have a type different from that of $v$. Hence
+\begin{equation}\label{eq:balance}
+   \sum_{x\in f}(g_x-d_x)=B_f-2\sum_vm_v .
+\end{equation}
+The absent cells, with $a_{v,x}=0$, contribute nothing to $d_x$ since $m_v\le0$. So \eqref{eq:excess} and $\bar p_v\le2$ give
+\begin{equation}\label{eq:lossmean}
+  \E_{f\in F}\sum_{x\in f}d_x\le\sum_{S_0}p_e(z_e)_-+\sum_v\bar p_v\E_{\nu_v}(m_v-z)_+\le\frac{\cK(z)}{Q-1} .
+\end{equation}
+
+\smallskip\emph{Step 3. Segments.} Choose a basis of $\cV$ in the unit ball of the norm $\norm\cdot_{1,\Xi}/n$ with maximal absolute determinant. By replacing a basis vector we see that every vector $z$ with $\norm z_1\le n$ has coordinates
+of modulus at most $1$. So each non-zero $z\in\cV$ is a positive multiple of a point on one of at most four segments $z(s)=a+sb$, $-1\le s\le1$, where $\pm a$ and $b$ are the basis vectors. In dimension one the segments are points. On them
+$n\le\norm{z(s)}_1\le2n$.
+
+By \cref{lem:sizes} $\E_F\abs{B_f(a)}\le\max p_e\cdot n\le G$ for each basis vector $a$. Outside a fraction $2/G$ of the centres, $\abs{B_f}\le2G^2$ on all segments.
+For each segment and each integer $0\le q\le10G^2/d+1$ consider the interval $\{s:\cK(z(s))\le qd\}$, and mark its two end points if it is not empty. There are $O(G^6)$ marked points. By \eqref{eq:lossmean} and Markov's inequality, the condition
+\begin{equation}\label{eq:marked}
+   \sum_{x\in f}d_x(z(s))\le d\quad\text{at all marked points}
+\end{equation}
+fails for a fraction $O(G^6\cdot G^2/(Qd))=O(G^{-8})$ of the centres. We call the centres satisfying the two conditions \emph{ordinary}. They are more than $\frac56\card F$.
+
+We claim that
+\begin{equation}\label{eq:dx}
+   d_x(z(s))\le2d\quad\text{if }x\text{ belongs to an ordinary centre and }\cK(z(s))\le10G^2 .
+\end{equation}
+Let $q$ be the least integer with $\cK(z(s))\le qd$, and let $s_-\le s\le s_+$ be the end points for $q$. Compare functions at $s$ with their linear interpolation between $s_-$ and $s_+$, which we call the \emph{chord}. Let $\epsilon_v\ge0$ be the
+amount by which $m_v$ exceeds its chord at $s$. Since the first part of $\cK$ is convex, $\cK(z(s))$ is at most its chord minus $2\sum\epsilon_v$. The chord is at most $qd\le\cK(z(s))+d$. So $\sum_v\epsilon_v\le\frac d2$. In $d_x$ the terms from $S_0$ are convex, and the terms $(m_v-a_{v,x})_+$ exceed their chords by at most
+$\epsilon_v$. So $d_x(z(s))\le d+\frac d2$.
+
+\smallskip\emph{Step 4. What failure means.} Let $f$ be an ordinary centre that does not fit. The linear forms on $\cV$ given by the right side of \eqref{eq:fits}, where on $S_v$ we restrict to $w=2(l\nu_v+(1-l)\nu')$ with probabilities $\nu'\le Q\nu_v$, form a compact convex set. It does not contain
+$B_f$. By strict separation there is $z\in\cV$ such that $B_f(z)$ is smaller than the minimum of these forms at $z$. That is,
+\[
+ B_f(z)<l\sum_{S_0}p_ez_e-Q\sum_{S_0}p_e(z_e)_-+2(1-l)\sum_vm_v(z)-\frac{\abs{\mathsf b(z)}}G .
+\]
+This is homogeneous in $z$, so we may take $z=z(s)$ on one of the segments. There $\abs{B_f(z)}\le2G^2$ and $\sum_{S_0}p_e\abs{z_e}\le2G$. The right side equals
+$l\sum_{S_0}p_ez_e-\cK-2l\sum_vm_v-\abs{\mathsf b}/G$, and $-2\sum m_v\le\cK$. We first get $(1-l)\cK(z)\le2G^2+2lG$, so $\cK(z)\le3G^2$. Then \eqref{eq:balance} gives
+\[
+ \sum_{x\in f}(g_x-d_x)+\varphi(z)\le2lG+l\cK(z)\le d,\qquad \varphi(z):=Q\sum_{S_0}p_e(z_e)_-+\frac{\abs{\mathsf b(z)}}G .
+\]
+With \eqref{eq:dx} we obtain
+\begin{equation}\label{eq:witness}
+    \sum_{x\in f}g_x(z)\le7d,\qquad\varphi(z)\le7d,\qquad\cK(z)\le10G^2 .
+\end{equation}
+
+\smallskip\emph{Step 5. A common point.} Suppose that fewer than half of the centres fit. Then at least $\frac13\card F$ ordinary centres do not fit. Choose a segment that contains points $z(s)$ with \eqref{eq:witness} for a set $F_1$ of at least $\frac1{12}\card F$ of them. For each letter $x$ of a centre in $F_1$ the set
+\[
+   K_x=\{s\in[-1,1]:g_x(z(s))\le7d,\ \varphi(z(s))\le7d,\ \cK(z(s))\le10G^2\}
+\]
+is a compact interval, since $g_x$, $\varphi$ and $\cK$ are convex. For $f\in F_1$ the three intervals $K_x$, $x\in f$, have a common point. So the largest of their left end points belongs to all three. Choose a letter $x(f)$ for which it is attained, and a type such that
+$x(f)$ has this type for a set $F_2$ of at least $\frac1{36}\card F$ centres. For $x$ of this type let $t_x$ be the number of $f\in F_2$ containing $x$, and let $u_x$ be the left end point of $K_x$.
+
+Let $y$ and $y'$ be independent uniform letters of the two other types. Fix $x$. The $t_x$ centres at $x$ have different letters of each other type. So with probability at least $(t_x/n)^2$, $y$ and $y'$ each belong to one of these centres, possibly to different ones. Then $u_x\in K_y\cap K_{y'}$. The expected number of $f\in F_2$ with $u_{x(f)}\in K_y\cap K_{y'}$, where $y$ and $y'$ belong to ordinary centres, is thus at least
+$\sum_xt_x^3/n^2\ge(\sum_xt_x)^3/n^4$. Fix $y,y'$ so that this holds for a set $F_3\subseteq F_2$ with $\card{F_3}\ge\card{F_2}^3/n^4$.
+
+\smallskip\emph{Step 6. An end point.} On the interval $K_y\cap K_{y'}=[s_-,s_+]$ both $g_y-d_y$ and $g_{y'}-d_{y'}$ lie between $-2d$ and $7d$, by \eqref{eq:dx}. As a function of $s$, $g_y-d_y$ is a linear function minus the sum of $m_v$ over the $v\in Z'$ whose type is not that of $y$. So at each $s$ the excesses $\epsilon_v$ over the chords between $s_-$ and $s_+$ satisfy $\sum\epsilon_v\le9d$, if we sum over these $v$. The same holds for $y'$. Every type differs from that of $y$ or from that of $y'$. Hence
+$\sum_{v\in Z'}\epsilon_v\le18d$.
+
+Let $f\in F_3$. The function $L_f=\sum_{x\in f}(g_x-d_x)$ is linear minus $2\sum_vm_v$, by \eqref{eq:balance}. So it lies at most $36d$ below its chord. At $s=u_{x(f)}$ it is at most $21d$. So $L_f\le57d$ at $s_-$ or at $s_+$. Choose the end point $s_*$ that works for a set $F'$ of at least half of $F_3$. Then
+\[
+  \card{F'}\ge\frac12\cdot\frac{\card F^3}{36^3n^4}\ge\frac{\card F^3}{10^5n^4} .
+\]
+At $s_*$ we have $\sum_{x\in f}(g_x+d_x)=L_f+2\sum_{x\in f}d_x\le57d+12d$ for $f\in F'$. Put $z=z(s_*)$ and $m_v=m_v(z)$. The last sum is at least the left side of the last inequality in the proposition. Moreover $\sum\abs{m_v}\le\frac12\cK(z)\le5G^2$, and $\varphi(z)\le7d$ gives
+$\norm z_{1,D}=n\abs{\mathsf b(z)}\le7dGn$.
+\end{proof}

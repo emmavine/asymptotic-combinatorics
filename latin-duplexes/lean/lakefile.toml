@@ -1,0 +1,52 @@
+name = "latinDuplexes"
+version = "1.0.0"
+description = "Every large Latin square has a duplex: on a conjecture of Rodney"
+keywords = ["mathematics","combinatorics","Latin squares","duplex","plex","Rodney's conjecture","Lean 4"]
+license = "Apache-2.0"
+defaultTargets = ["Duplex","Solution"]
+packagesDir = ".lake/packages"
+
+# Style only: these linters say nothing about correctness.
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The proofs for this article.
+[[lean_lib]]
+name = "Duplex"
+globs = ["Duplex.+"]
+
+# Partial copies of four libraries of the same repository, see the file NOTICE.
+[[lean_lib]]
+name = "NearTransversals"
+globs = ["NearTransversals.+"]
+
+[[lean_lib]]
+name = "PerfectCovers"
+globs = ["PerfectCovers.+"]
+
+[[lean_lib]]
+name = "SteinerMatchings"
+globs = ["SteinerMatchings.+"]
+
+[[lean_lib]]
+name = "ProperPlex"
+globs = ["ProperPlex.+"]
+
+# Statements and proofs are compared in separate environments.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

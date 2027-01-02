@@ -1,0 +1,67 @@
+name: Check latin duplexes
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths: ["latin-duplexes/lean/**", ".github/workflows/latin-duplexes.yml"]
+  pull_request:
+    paths: ["latin-duplexes/lean/**", ".github/workflows/latin-duplexes.yml"]
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Also submit every module to the kernel again (slow)"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Installs Lean in the version of `lean-toolchain` and downloads the compiled files of Mathlib.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          lake-package-directory: "latin-duplexes/lean"
+      - name: Build, statements and axioms
+        working-directory: latin-duplexes/lean
+        run: bash check.sh
+
+  # The optional replay divides the 323 proof modules and Solution into four groups.
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kernel }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          lake-package-directory: "latin-duplexes/lean"
+      - name: Build
+        working-directory: latin-duplexes/lean
+        run: lake build Duplex NearTransversals PerfectCovers SteinerMatchings ProperPlex Solution
+      - name: Second check by the kernel, part ${{ matrix.part }} of 4
+        working-directory: latin-duplexes/lean
+        run: bash scripts/kernel_check.sh --part ${{ matrix.part }}/4

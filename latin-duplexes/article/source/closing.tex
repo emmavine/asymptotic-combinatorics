@@ -1,0 +1,222 @@
+\section{Closing the domain}\label{sec:closing}
+
+We now run a procedure that removes cells, letters and centres until the domain $\Xi$ is
+stable. At the end, few additional letters can be masked without creating new small phases or decreasing old
+ones, and half of the centres fit.
+
+\subsection{A norm modulo additive functions}\label{sec:section}
+Consider a permitted state. For a real function $z$ on a set containing $\Xi$ put
+\[
+  \qn z\Xi=\min_{b\in\R^V}\sum_{e\in \Xi}\abs{z_e-b(e)} .
+\]
+This is a seminorm that vanishes exactly on the functions that are additive on $\Xi$. It does not increase if $\Xi$ is replaced by a subset.
+
+We choose representatives modulo additive functions linearly. Let $b=\pot_Dz$, where $b$ vanishes outside $V\setminus(Z\cup X)$, and $y=z-b(\cdot)$ on $\Xi$. For $v\in Z'$ let
+$a_v=\sum_{e\in S_v}\frac{p_e}{\bar p_v}y_e$, and $a_v=0$ for the other letters. Put
+\[
+      \cQ_\Xi z=y-a(\cdot)\qquad\text{on }\Xi .
+\]
+
+\begin{lemma}\label[lemma]{lem:section}
+The map $\cQ_\Xi$ is linear, $z-\cQ_\Xi z$ is additive on $\Xi$, and $\cQ_\Xi z=0$ if and only if $\qn z\Xi=0$. On $D$ we have $\cQ_\Xi z=\pi_Dz$, and
+$\sum_{S_v}p_e(\cQ_\Xi z)_e=0$ for $v\in Z'$. Moreover
+\begin{equation}\label{eq:section}
+   \norm{\cQ_\Xi z}_\infty\le C\norm z_\infty,\quad \norm a_\infty+\norm b_\infty\le C\norm z_\infty,\quad \norm{\cQ_\Xi z}_{1}\le n^{\upsilon}\qn z\Xi .
+\end{equation}
+If $z$ is a small lift on $\Xi$ of a phase $\theta$ and $\cQ_\Xi z\ne0$, then $\theta$ is not near $0$.
+\end{lemma}
+
+\begin{proof}
+On $S_v$ we have $a(e)=a_v$. This gives the statement on the weighted sums. To see that additive functions are annihilated, let $z=c(\cdot)$ on $\Xi$. By \cref{lem:inverse} $c-b$ agrees on the active letters of $D$ with a real gauge. Subtract this gauge from $c-b$ and call the result $c'$. Then $y=c'(\cdot)$ on $\Xi$ and $c'$ vanishes at the active letters of $D$. So $y=c'_v$ on $S_v$, $a_v=c'_v$ for $v\in Z'$, and $\cQ_\Xi z=0$.
+
+The bounds for the maximum follow from \eqref{eq:pot}. For the last bound in \eqref{eq:section} we may replace $z$ by an optimal representative, so that $\norm z_{1,\Xi}=\qn z\Xi$. By \eqref{eq:pot} $\norm y_{1,\Xi}\le\norm z_1+n\norm b_1\le C\norm z_1$. The sets $S_v$ are disjoint and
+$p_e/\bar p_v\le3n^{-1+\upsilon/2}$. So $\sum_v\abs{a_v}\le3n^{-1+\upsilon/2}\norm y_1$, and each $a_v$ acts on at most $n$ cells. The last statement is (a) in \cref{sec:dense}.
+\end{proof}
+
+If $z$ is a lift on $\Xi$ of a phase $\theta$, we correct $\theta$ by the potentials $a+b$ and obtain a phase with lift $\cQ_\Xi z$. We always give corrected phases the value $0$ at the letters of $X$. No cell of $\Xi$ contains such letters.
+
+\begin{lemma}\label[lemma]{lem:box}
+Let $z_1,\dots,z_r$ be lifts on $\Xi$ of phases, with $r\le3$, such that $\cQ_\Xi z_1,\dots,\cQ_\Xi z_r$ are linearly independent, and let $q_1,\dots,q_r\ge1$ be integers with
+$\sum_iq_i\norm{z_i}_{\infty}\le n^{-c}$, where $c>0$ is fixed. Then
+$\card{\Gamma_\Xi}\,q_1\cdots q_r\le C\,n$.
+Also, if $z$ is a lift on $\Xi$ of some phase and $\qn z\Xi\le n^{-2}$, then $\qn z\Xi=0$.
+\end{lemma}
+
+\begin{proof}
+Let $z_i$ be a lift of $\theta_i$. The phases $\chi+\sum_ix_i\theta_i$ with $\chi\in\Gamma_\Xi$, $0\le x_i<q_i$ have lifts $\sum x_iz_i$. If two of them are near, \cref{lem:section} gives $\sum(x_i-x_i')\cQ_\Xi z_i=0$, so $x=x'$, and then the
+elements of $\Gamma_\Xi$ agree. Their cost on $\Xi$ is at most $n^{2-c}$. By \cref{lem:sizes} the defect of $\Xi$ is at most $n^{-\sigma/2}$. Apply \cref{lem:walk}.
+
+For the second statement we may replace $z$ by an optimal representative. It is a lift of another phase, and $\norm z_1\le n^{-2}$. If $\cQ_\Xi z\ne0$ we get a contradiction from the first statement with $r=1$ and $q_1=\lfloor n^{3/2}\rfloor$.
+\end{proof}
+
+\subsection{The list of phases}
+During the procedure we maintain a list $\phi_1,\dots,\phi_\ell$ of phases with lifts $\delta_i$ on $\Xi$ such that
+\begin{equation}\label{eq:list}
+  \norm{\delta_i}_\infty\le n^{-s_0/5},\qquad
+  \phi_i\text{ is not near any }\textstyle\sum_{j<i}c_j\phi_j,\ c_j\in\{0,\pm1\} .
+\end{equation}
+The second property does not depend on the domain. As in the proof of \cref{lem:collect}, the combinations with coefficients $0$ or $1$ are pairwise not near. Hence
+$2^\ell\le Cn$ and $\ell<4\log n$.
+
+For $x\in\R^\ell$ put $z_x=\sum x_i\delta_i$. If $x\in\Z^\ell$ this is a lift of $\sum x_i\phi_i$. Let
+\[
+   \nu=n^{-100(1+\lceil\log n\rceil)},\qquad \cN_\Xi(x)=\qn{z_x}\Xi+\nu\norm x_\infty .
+\]
+The seminorm $\qn{z_x}\Xi$ may vanish for $x\ne0$. The next lemma shows that we can always choose $x$ of reasonable size.
+
+\begin{lemma}\label[lemma]{lem:antecedent}
+For each $x\in\R^\ell$ there is $x'\in\R^\ell$ with $\qn{z_x-z_{x'}}\Xi=0$ and $\cN_\Xi(x')\le2\qn{z_x}\Xi$.
+\end{lemma}
+
+\begin{proof}
+Let $K=\{y:\qn{z_y}\Xi=0\}$ and let $x'$ be the orthogonal projection of $x$ to $K^\perp$. It suffices to show $\qn{z_{x'}}\Xi\ge n^{-8\ell-5}\norm{x'}_\infty$, since $8\ell+5\le100(1+\lceil\log n\rceil)$. Suppose that this fails. Then $x'\ne0$, and we normalize $\norm{x'}_\infty=1$. By Dirichlet's theorem there are an integer $1\le k\le n^{8\ell}$ and
+$a\in\Z^\ell$ with $\norm{kx'-a}_\infty\le n^{-8}$. Then
+\[
+  \ip a{x'}\ge k\abs{x'}^2-\ell n^{-8}\ge1-\ell n^{-8}>0 ,
+\]
+so $a\notin K$. But $\qn{z_a}\Xi\le k\qn{z_{x'}}\Xi+\ell n^{-8}n^2<n^{-5}+\ell n^{-6}<n^{-2}$. This contradicts \cref{lem:box}.
+\end{proof}
+
+\subsection{Testing the maximum}\label{sec:test}
+Small phases should also have a small maximum. Let $s=s_i$ be the exponent of the current layer. A \emph{round} starts with the current domain
+$\Xi_\circ$ and the current list. Choose vectors $x_1,\dots,x_\ell$ in the unit ball of $\cN_{\Xi_\circ}$ with maximal $\abs{\det(x_1,\dots,x_\ell)}$. By replacing one vector we see that every $x$ satisfies
+\begin{equation}\label{eq:coordinates}
+   x=\sum c_jx_j,\qquad\abs{c_j}\le\cN_{\Xi_\circ}(x) .
+\end{equation}
+Let $y_j$ be an optimal representative of $z_{x_j}$, so that $z_{x_j}-y_j$ is additive on $\Xi_\circ$ and $\norm{y_j}_{1,\Xi_\circ}\le1$. Add to $R$ the cells where $\sum_j\abs{y_j}>n^{-1-s}$. There are at most $\ell n^{1+s}$ of them.
+While the list and the layer remain the same, $\Xi$ may become smaller. We start a new round as soon as
+\begin{equation}\label{eq:restart}
+    \cN_\Xi(x)<\frac{\cN_{\Xi_\circ}(x)}{2\ell}\quad\text{for some }x\in\R^\ell .
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:rounds}
+For a fixed list and a fixed layer there are at most $C(\log n)^3$ rounds. As long as \eqref{eq:restart} does not hold, we have for every $x\in\R^\ell$
+\begin{equation}\label{eq:sup}
+  \norm{\cQ_\Xi z_x}_\infty\le C\ell\,n^{-1-s}\qn{z_x}\Xi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose \eqref{eq:restart} holds for $x=\sum c_jx_j$. Since $\cN_{\Xi_\circ}(x)\le\sum\abs{c_j}$, some $\abs{c_j}>2\cN_\Xi(x)$. Replace $x_j$ by $x/\cN_\Xi(x)$. All vectors are now in the unit ball of $\cN_\Xi\le\cN_{\Xi_\circ}$, and the determinant has more than doubled. So the maximal determinant at least doubles from one round to the next. Since $\nu\norm x_\infty\le\cN_\Xi(x)\le n^3\norm x_\infty$, it always lies between $n^{-3\ell}$ and $\ell!\,\nu^{-\ell}$. This gives the bound on the number of rounds.
+
+For \eqref{eq:sup} we may replace $x$ by the vector $x'$ from \cref{lem:antecedent}, because $\cQ_\Xi$ annihilates additive functions. Then \eqref{eq:coordinates} gives $x'=\sum c_jx_j$ with
+$\abs{c_j}\le\cN_{\Xi_\circ}(x')\le2\ell\cN_\Xi(x')\le4\ell\qn{z_x}\Xi$. On $\Xi$ the function $z_{x'}$ differs from $\sum c_jy_j$ by an additive function, and
+$\abs{\sum c_jy_j}\le4\ell\qn{z_x}\Xi\,n^{-1-s}$ since the cells with large values have been removed. Apply \eqref{eq:section}.
+\end{proof}
+
+Put
+\[
+  \cL_\Xi=\{\cQ_\Xi z_x:x\in\Z^\ell\},\qquad
+  \cV_\Xi=\operatorname{span}_\R\{\zeta\in\cL_\Xi:\qn\zeta \Xi\le n^{1+\gamma}\} .
+\]
+We call the elements of $\cL_\Xi$ with $\qn\zeta \Xi\le n^{1+\gamma}$ \emph{generators}. Each of them is a lift on $\Xi$ of a phase, namely of an integer combination of the list corrected by potentials. By \cref{lem:box} a non-zero $\zeta\in\cL_\Xi$ has $\qn\zeta \Xi>n^{-2}$. In particular $\cL_\Xi\cap\cV_\Xi$ is a discrete subgroup of $\cV_\Xi$.
+
+\begin{lemma}\label[lemma]{lem:plane}
+Suppose that \eqref{eq:restart} does not hold.
+\begin{enumerate}
+\item[(i)] There is a function $k$ on $D$ such that each $\zeta\in\cV_\Xi$ is on $D$ a multiple of $k$. In case \textup{(M)} we can take $k=\wh h=\pi_D(h|_D)$. In the other cases $\zeta|_D=0$.
+\item[(ii)] If $s=0.34$ then $\dim\cV_\Xi\le2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\zeta$ be a generator. By \eqref{eq:sup} $\norm\zeta_\infty\le C\ell n^{\gamma-s}$, so $\zeta$ is a small lift. If $z'$ is its optimal representative, then $\zeta|_D=\pi_Dz'$ has norm at most $Cn^{1+\gamma}$. Since $\gamma<\xi/4$, and $\gamma<\omega/400$ in the second and third sets, (i) follows from (M2) or (F1) and $\pi_D\zeta=\zeta$ on $D$. If there were three linearly independent generators at $s=0.34$, then \cref{lem:box} with $q_i=\lfloor n^{s-2\gamma}\rfloor$ would give $n^{1.02-6\gamma}\le Cn$.
+\end{proof}
+
+\subsection{The procedure}\label{sec:procedure}
+Start in layer $0$ with $F=F_0$, $R=\emptyset$, and the empty list. Let $X=\emptyset$, except in case (F$'$), where $X=\{v_*\}$. First restore the conditions \eqref{eq:permitted}, in the way described below the list. This is necessary because $F_0$ may contain centres with letters of small degree in $F_0$. Then perform the first of the following operations that is possible, where $s=s_i$ in layer $i$, restore the conditions again, and continue in this way.
+
+\begin{enumerate}
+\item[(P1)] \emph{Extend the list.} Suppose that there are $A\subseteq V$ with $\card A\le n^{s-\beta/10}$ and a phase $\phi$ that is not near any combination of the list with coefficients in $\{0,\pm1\}$, with
+\begin{equation}\label{eq:energy}
+   \sum_{e\in \Xi\setminus E(A)}\tn{\phi(e)}^2\le n^{1+\gamma/5} .
+\end{equation}
+Add $\phi$ to the list, add $A$ to $X$, and add to $R$ the at most $n^{1+\gamma/5+2s_0/5}$ cells $e\in \Xi\setminus E(A)$ with $\tn{\phi(e)}>n^{-s_0/5}$.
+\item[(P2)] \emph{New round.} If no round has been started for the current list and layer, or if \eqref{eq:restart} holds, start a new round.
+\item[(P3)] \emph{Next layer.} If $\dim\cV_\Xi\ge3$, replace $i$ by $i+1$.
+\item[(P4)] \emph{Reduce.} If $\dim\cV_\Xi\le2$ and fewer than half of the centres fit $\cV_\Xi$, replace $F$ by the set $F'$ of \cref{prop:plane}. We use $\cV=\cV_\Xi$ and the function $k$ of \cref{lem:plane}. Condition \eqref{eq:meanzero} holds by \cref{lem:section}.
+\end{enumerate}
+If none is possible, stop. \emph{Restoring} the conditions means the following three steps, in this order. Add to $X$ every letter $v\notin X$ whose degree in $R$ exceeds $n^{1-\Delta}$ in layer $0$, or $n^{1-\beta}$ in later layers. Remove from $F$ the centres that are in $R\cup E(X)$. Finally, as long as some letter $x$ has $0<\deg_F(x)<n^{1-\upsilon}$, remove all centres containing $x$. This takes care of all conditions in \eqref{eq:permitted} except the bounds for $\card F$, $\card X$ and $\card R$, which we prove below. By the \emph{states of the procedure} we mean the state after the first restoration and the states after the restoration that follows an operation. The operations are defined only if the state is permitted.
+
+Let $R_i$ and $X_i$ be the sets of cells and letters added to $R$ and $X$ in layer $i$. The initial letter $v_*$ belongs to $X_0$.
+
+\begin{lemma}\label[lemma]{lem:reduction}
+There are fewer than $k_0=\lceil2/\kappa\rceil$ reductions \textup{(P4)} as long as the states are permitted.
+\end{lemma}
+
+\begin{proof}
+\emph{The gain.} Let $\Xi$ be the domain before a reduction and $\widetilde \Xi$ the domain after it, when \eqref{eq:permitted} has been restored with the final set $\widetilde F\subseteq F'$. Let $z$ and $m_v$ be as in \cref{prop:plane}. Since $\cQ_\Xi z=z$, \eqref{eq:section} gives
+$\qn z\Xi\ge n^{1-\upsilon}$. On $\widetilde \Xi$ subtract the additive function with values $m_v$ at $v\in Z'$. On $D$ this function is $0$ and $\norm z_{1,D}\le7nG^{-3}$. Each cell $e\in\widetilde \Xi\setminus D$ contains a letter of degree at least $n^{1-\upsilon}$ in $\widetilde F$, so
+$\sum_{f\in\widetilde F}\card{e\cap f}\ge n^{1-\upsilon}$. Summing the last inequality of \cref{prop:plane} over $\widetilde F$ we get
+\[
+   \sum_{e\in\widetilde \Xi\cap S_0}\abs{z_e}+\sum_v\sum_{e\in\widetilde \Xi\cap S_v}\abs{z_e-m_v}\le n^{-1+\upsilon}\cdot n^2\cdot69G^{-4} .
+\]
+On $S_0$ the additive function costs at most $\sum_v\abs{m_v}\deg_{S_0}(v)\le5G^2n^{1-\sigma}$. Altogether $\qn z{\widetilde \Xi}\le n^{1-3\kappa+2\upsilon}$. Hence $\zeta=\frac{n^{1+\gamma}}{\qn z\Xi}z\in\cV_\Xi$ satisfies
+\begin{equation}\label{eq:gain}
+    \qn\zeta \Xi=n^{1+\gamma},\qquad \qn\zeta{\widetilde \Xi}\le n^{1+\gamma-\kappa} .
+\end{equation}
+
+\emph{Many phases.} Let $q=\lfloor n^\kappa/(20k_0)\rfloor$. We claim that after $j\le k_0$ reductions there are $q^j$ phases, no two of which are near, each with a lift $z$ on the current domain $\Xi$ such that $\norm z_\infty\le jn^{-s_0/2}$ and $\qn z\Xi\le3jn^{1+\gamma}$. For $j=0$ take the phase $0$. The claim remains true when $\Xi$ becomes smaller, because nearness does not refer to the domain. Suppose it holds for $j<k_0$ before the next reduction. Write
+$\zeta=c_1\zeta_1+c_2\zeta_2$ with generators $\zeta_1,\zeta_2$, where a term may be absent. For $0\le a<q$ let
+\[
+   \zeta^{(a)}=\sum_i[10k_0a\,c_i]\,\zeta_i\in\cL_\Xi,
+\]
+where $[\cdot]$ is a nearest integer. Then $\qn{\zeta^{(a)}-10k_0a\zeta}\Xi\le n^{1+\gamma}$. By \eqref{eq:gain}
+\[
+  \qn{\zeta^{(a)}}\Xi\le n^{1+\gamma+\kappa},\quad
+  \qn{\zeta^{(a)}-\zeta^{(a')}}\Xi\ge(10k_0-2)n^{1+\gamma}\ (a\ne a'),\quad
+  \qn{\zeta^{(a)}}{\widetilde \Xi}\le2n^{1+\gamma} .
+\]
+By \eqref{eq:sup} $\norm{\zeta^{(a)}}_\infty\le C\ell n^{-s_0+\gamma+\kappa}\le n^{-s_0/2}$. Add to each old phase a phase with lift $\zeta^{(a)}$, in all $q^{j+1}$ ways. The bounds for the lifts on $\widetilde \Xi$ are as claimed. Consider two of the new phases. If they have the same $a$, they are not near, since the old phases are not. If $a\ne a'$, their difference has on $\Xi$ a small lift of norm
+$\qn\cdot\Xi$ at least $(10k_0-2-6j)n^{1+\gamma}>0$. By \cref{lem:section} it is not near $0$. This proves the claim.
+
+For $j=k_0$ there would be $q^{k_0}\ge n^{3/2}$ phases, whose cost on $\Xi$ is at most $C n^{2-s_0/2}$. This contradicts \cref{lem:walk}.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:closing}
+All states of the procedure are permitted, and it stops in some layer $I$, in a state where at least half of the centres fit $\cV_\Xi$, and \eqref{eq:sup} holds with $s=s_I$. For all $i\le I$ we have
+\begin{equation}\label{eq:budget}
+\begin{gathered}
+ \card{R_i}\le n^{1+s_i+\beta/50},\quad \card{X_0}\le n^{s_0+\Delta+\beta/50}\le n^{2\Delta},\quad \card{X_i}\le n^{s_i+\beta+\beta/50}\ (i\ge1),\\
+ \deg_{R_0}(v)\le n^{1-\Delta}\ (v\notin X_0),\qquad \deg_R(v)\le n^{1-\beta}\ (v\notin X).
+\end{gathered}
+\end{equation}
+Moreover:
+\begin{enumerate}
+\item[(i)] For $i<I$ let $\Xi_i$ be the domain at the end of layer $i$. Then $\dim\cV_{\Xi_i}\ge3$, and \eqref{eq:sup} holds for $\Xi_i$ with $s=s_i$. The list at that time is an initial part of the final list, and $\Xi_0\supseteq \Xi_1\supseteq\dots\supseteq \Xi$.
+\item[(ii)] If $\card A\le n^{s_I-\beta/10}$, then every phase with \eqref{eq:energy} for the final domain $\Xi$ is near a combination of the final list with coefficients in $\{0,\pm1\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We show by induction on the number of operations that the states are permitted. The centres are counted below, for all states at once. Apart from this the first state is permitted, since there $R=\emptyset$ and $\card X\le1$, and in case (F$'$) no centre contains $v_*$. Suppose now that all states so far are permitted, and consider the next operation. There are at most $4\log n$ extensions of the list, a bounded number of layers, at most $C(\log n)^3$ rounds for each list and layer, and fewer than $k_0$ reductions. So there are at most $(\log n)^5$ operations, including the next one. In layer $i$ each operation adds at most $\ell n^{1+s_i}$ cells to $R$, since $\gamma/5+2s_0/5<s_0$. This gives the bound for $\card{R_i}$. The sets $A$ in (P1) contribute at most $(\log n)^5n^{s_i-\beta/10}$ letters to $X_i$. In addition, at most $3\card R/n^{1-\Delta}$ letters have large degree in layer $0$, and at most $3\card R/n^{1-\beta}$ in layer $i\ge1$, where $\card R\le Cn^{1+s_i}(\log n)^6$. This proves \eqref{eq:budget}, and in particular $\card X\le n^{0.35}$ and $\card R\le n^{1.35}$.
+
+We turn to the centres. Except in reductions, the total number of centres lost in the whole procedure, including the first restoration, is at most $\card R+n\card X+3n\cdot n^{1-\upsilon}\le4n^{2-\upsilon}$. In the last step of the restoration each letter is used at most once, because its degree in $F$ is $0$ afterwards. We claim that $\card F\ge n^{2-4^{j+1}\iota}$ in every state after $j$ reductions. For $j=0$ we have $\card F\ge n^{2-\iota}-4n^{2-\upsilon}\ge n^{2-4\iota}$, in particular in the first state. By \cref{prop:plane} the next reduction leaves at least
+\[
+   \frac{n^{6-3\cdot4^{j+1}\iota}}{10^5n^4}-4n^{2-\upsilon}\ge n^{2-4^{j+2}\iota}
+\]
+centres, as long as $4^{j+2}\iota<\upsilon/2$. This holds for $j\le k_0$ by \eqref{eq:chain}, as $k_0+2\le\lceil5/\kappa\rceil$. So $\card F\ge n^{2-\upsilon/2}$ in the first state and in the new state, and these states are permitted.
+
+Since there are at most $(\log n)^5$ operations, the procedure stops. In layer $i$ with $s_i=0.34$, (P3) is impossible by \cref{lem:plane}. At the end none of the operations is possible. This gives (ii), \eqref{eq:sup}, and the statement on the fitting centres. At the end of a layer $i<I$, (P1) and (P2) were impossible and $\dim\cV_\Xi\ge3$. This is (i).
+\end{proof}
+
+From now on $F,R,X,D,S,\Xi$ and the list refer to the final state, and $s=s_I$.
+
+\subsection{Stability under a last mask}
+\begin{lemma}\label[lemma]{lem:resist}
+Let $A\subseteq V$ with $\card A\le n^{s-\beta/10}$ and $\Xi'=\Xi\setminus E(A)$. Then $\qn{z_x}\Xi\le2\qn{z_x}{\Xi'}$ for all $x\in\R^\ell$.
+\end{lemma}
+
+\begin{proof}
+Let $z=\cQ_\Xi z_x$ and $q=\qn z\Xi$. Let $c\in\R^V$ be optimal on $\Xi'$, that is, $\sum_{\Xi'}\abs{z_e-c(e)}=\qn z{\Xi'}$. By \eqref{eq:section}
+$\sum_{\Xi'}\abs{c(e)}\le2\norm z_1\le2n^\upsilon q$. The set $D'=D\cap \Xi'$ is again a masked domain. Since $c(\cdot)$ is additive, we can change $c$ by a real gauge so that on the active letters of $D'$ it equals $\pot_{D'}c(\cdot)$. So \eqref{eq:pot} gives $\sum\abs{c_y}\le Cn^{-1+\upsilon}q$ over these letters. For $v\in Z'\setminus A$
+\[
+   \card{S_v\cap \Xi'}\,\abs{c_v}\le\sum_{e\in S_v\cap \Xi'}\Big(\abs{c(e)}+\sum_{y\in e\setminus v}\abs{c_y}\Big) .
+\]
+Here $\card{S_v\cap \Xi'}\ge n^{1-\upsilon}-\card A\ge\frac12n^{1-\upsilon}$. Sum over $v$. Each $y$ occurs in at most $n$ cells. So $\sum_{v\in Z'\setminus A}\abs{c_v}\le n^{-1+3\upsilon}q$. Now let $c$ be $0$ at the other letters, that is, on $A\cup X$. Every remaining letter lies in at most $\card A$ cells of $E(A)$. Hence by \eqref{eq:sup}
+\[
+   \qn z\Xi\le\qn z{\Xi'}+\sum_{e\in \Xi\cap E(A)}(\abs{z_e}+\abs{c(e)})
+   \le\qn z{\Xi'}+\card A\big(n\cdot C\ell n^{-1-s}+2n^{-1+3\upsilon}\big)q ,
+\]
+and the last term is at most $\frac q2$.
+\end{proof}

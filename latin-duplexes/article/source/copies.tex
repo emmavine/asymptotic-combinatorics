@@ -1,0 +1,213 @@
+\section{Perfect matchings of copies, and the end of the proof}\label{sec:copies}
+
+\subsection{The analytic theorem}\label{sec:analytic}
+This subsection does not refer to Latin squares. Let $\Omega_1,\Omega_2,\Omega_3$ be disjoint sets of size $m$ and $\Omega=\Omega_1\cup\Omega_2\cup\Omega_3$. A \emph{triple} contains one element of each $\Omega_i$. Let $\mu$ be a probability on the triples with uniform marginals, so that $\mu\{e:x\in e\}=\frac1m$ for each $x\in\Omega$. For $x\in\Omega_i$, $y\in\Omega_j$, $i\ne j$, let
+\[
+   d(x,y)=m^2\mu\{e:x,y\in e\},\qquad d_*=\max d .
+\]
+Let $B_0$ be the symmetric matrix on $\Omega$ with entries $\frac1m(d(x,y)-1)$ if $x,y$ are in different parts and $0$ otherwise. For functions $u,w\colon\Omega\to\C$ put
+\[
+  \ip{u}{w}_i=\frac1m\sum_{x\in\Omega_i}u_x\ov{w_x},\qquad\norm u_i^2=\ip uu_i .
+\]
+We say that $u$ is \emph{unit} if $\norm u_i=1$ for $i=1,2,3$. For a triple $e$ we write $u[e]=\prod_{x\in e}u_x$, and we put
+$\Lambda(u)=\E_\mu u[e]$.
+The distance of two unit functions, modulo unimodular constants on the parts, is
+\[
+    \varrho(u,w)=\Big(\sum_{i=1}^3\big(1-\abs{\ip uw_i}^2\big)\Big)^{1/2} .
+\]
+It satisfies the triangle inequality, since $(1-\abs{\ip uw_i}^2)^{1/2}$ is the operator norm of the difference of the orthogonal projections to the lines spanned by $u|_{\Omega_i}$ and $w|_{\Omega_i}$. The \emph{deficit} of a unit function $u$ is
+$\mathsf T(u)=\varrho(\abs u,1)$. It measures how far the modulus of $u$ is from the constant $1$.
+
+A unit function $u$ is a \emph{stationary point} of value $\lambda>0$ if
+\begin{equation}\label{eq:stationary}
+   \E_\mu\Big[\prod_{y\in e\setminus x}u_y\,\Big|\,x\in e\Big]=\lambda\,\ov{u_x}\qquad(x\in\Omega) .
+\end{equation}
+Then $\Lambda(u)=\lambda$. Two stationary points are \emph{equivalent} if they differ by unimodular constants on the three parts, with product $1$. Let $0<g\le1$. A stationary point is \emph{central} if $\mathsf T(u)\le g/100$ and $m(1-\lambda)\le30\log m$. The function $1$ is a central stationary point of value $1$.
+
+A \emph{perfect matching} is a set of $m$ pairwise disjoint triples. Let $\cP(\mu)$ be the sum of $\prod_{e\in N}\mu(e)$ over all perfect matchings $N$. Finally put
+\[
+   \eta=10^{-7},\qquad\zeta=m^{-1/400},\qquad \sigma_\mu=m^2\sum_e\mu(e)^2 .
+\]
+
+\begin{theorem}\label[theorem]{thm:matchings}
+For each $g\in(0,1]$ there is $c_g>0$ with the following property. Let $m\to\infty$ and let $\mu$ run through a sequence of probabilities as above such that
+\begin{enumerate}
+\item[\textup{(H1)}] $d_*\le m^{\eta}$, $\frac1{m^2}\sum_{x\in\Omega_i,y\in\Omega_j}(d(x,y)-1)^2\le0.51^2$ for $i\ne j$, $\norm{B_0}_\op\le1-g$, and $\abs{\Lambda(u)}\le\frac52$ for all unit functions $u$,
+\item[\textup{(H2)}] every set of unimodular functions $\phi$ with $\E_\mu\abs{1-\phi[e]}^2\le\zeta^{1/2}$ whose mutual distances $\varrho$ are at least $c_g$ has at most $m^3$ elements,
+\item[\textup{(H3)}] uniformly over the central stationary points $u$,
+\[
+   \prod_{x\in\Omega}\ov{u_x}=1+o(1),\qquad\max_x\big|\abs{u_x}-1\big|=o(1),\qquad\max_{\mu(e)>0}\abs{u[e]-1}=o(1).
+\]
+\end{enumerate}
+Then
+\begin{equation}\label{eq:matchings}
+   \cP(\mu)=(1+o(1))\,\frac{(m!)^2}{m^{3m}}\,e^{-\sigma_\mu/2}\,\cD(B_0)\sum_u\lambda(u)^m ,
+\end{equation}
+where $u$ runs over the classes of central stationary points, and
+\[
+  \cD(B_0)=\exp\Big(\sum_{q\ge2}\frac{(-1)^q}{2q}\tr(B_0^q)\Big)
+\]
+lies between two positive constants depending only on $g$. The $o(1)$ depends only on $g$, on $m$ and on the error terms in \textup{(H3)}.
+\end{theorem}
+
+The bound for $\cD(B_0)$ follows from $\abs{\tr(B_0^q)}\le\norm{B_0}_\HS^2(1-g)^{q-2}$ and $\norm{B_0}_\HS^2\le6\cdot0.51^2$. We also note that
+\begin{equation}\label{eq:sigma}
+  \sigma_\mu\le\frac1{m^2}\sum_{x\in\Omega_1,y\in\Omega_2}d(x,y)^2\le1+0.51^2=1.2601 .
+\end{equation}
+
+\Cref{thm:matchings} is proved in \cref{sec:stationary,sec:words} and \appref{}. Only the following simple facts about stationary points are needed before. They are contained in \cref{lem:near,lem:drops}. Let $u$ be a central stationary point, $a=\abs u$ and $\phi=u/\abs u$, with $\phi_x=1$ if $u_x=0$. Under (H1), for large $m$ and with $C$ depending on $g$,
+\begin{equation}\label{eq:simplefacts}
+\begin{gathered}
+  0\le1-\lambda,\qquad \sum_{x}(a_x-1)^2\le Cm(1-\lambda),\qquad \E_\mu\abs{1-\phi[e]}^2\le C(1-\lambda),\\
+   \sum_x\abs{a_x^2-1}\le Cd_*\,m(1-\lambda) .
+\end{gathered}
+\end{equation}
+
+\subsection{The law on copies}
+We return to the Latin square and to $q$, $\rho$, $T$, $\mathsf r$ from \cref{prop:weights}. For each letter $v$ take $\mathsf r_v\in\{0,1,2\}$ \emph{copies}. Let $\Omega_i$ be the set of copies of the letters of type $i$. Then $\card{\Omega_i}=m:=2n-\card T$. A triple of copies lies over a set of three letters. If this is a cell $e\in \Xi'$ put
+\[
+   \mu(\widetilde e)=\frac{q_e}{m\prod_{v\in e}\mathsf r_v}
+\]
+for each of the $\prod_{v\in e}\mathsf r_v$ triples $\widetilde e$ over $e$. All other triples get $\mu=0$. By \cref{prop:weights}(i) $\mu$ is a probability with uniform marginals. Every function $\Psi$ on the cells satisfies
+$\E_\mu\Psi=\frac1m\sum_eq_e\Psi(e)$. We verify the hypotheses of \cref{thm:matchings} with $g=g_0/4$.
+
+\begin{lemma}\label[lemma]{lem:hone}
+\textup{(H1)} holds, and $d_*\le2n^{22\kappa}$.
+\end{lemma}
+
+\begin{proof}
+Let $x,x'$ be copies of letters $v,v'$ of different types, and let $e$ be the cell through $v$ and $v'$. Then $d(x,x')=mq_e/(\mathsf r_v\mathsf r_{v'})$, where $q_e=0$ for $e\notin \Xi'$. So $d\le2n\cdot n^{-1+22\kappa}$. This is at most $m^\eta$. If $e\in D'$ and $y$ is the third letter of $e$, \cref{prop:weights}(iii) gives
+\begin{equation}\label{eq:maindensity}
+   d(x,x')=\frac{m\,\mathsf r_y}{4n}\rho_e+O(n^{-\gamma/2})\le6.06+o(1) .
+\end{equation}
+
+Let $b_v=1$ for principal letters and $b_v=0$ for $v\in Z$, and put
+\[
+   \epsilon(x,x')=d(x,x')-1-\frac m{2n}b_vb_{v'}(\rho_e-1) .
+\]
+Call $e$ \emph{ordinary} if $e\notin S\cup R$ and $e$ contains no letter of $X\cup A_1\cup Z$. Then $\mathsf r=2$ on $e$. Either $e\in D'$ and $d=\frac m{2n}\rho_e+O(n^{-\gamma/2})$, or $e\notin H$ and $d=\rho_e=0$. In both cases $\abs{\epsilon}\le\abs{\frac m{2n}-1}+O(n^{-\gamma/2})=O(n^{-\gamma/2})$. Every cell of $S$ contains a letter of a centre, which is principal. So \cref{lem:sizes}(iii) gives $\card S\le3n^{2-\sigma}$. Thus at most
+\[
+   3n^{2-\sigma}+n^{1.35}+n(n^{0.35}+3n^{0.45}+n^{1-\sigma})\le n^{2-\sigma/2}
+\]
+cells are not ordinary. For these $\abs\epsilon\le Cn^{22\kappa}$. Hence $\frac1{m^2}\sum\epsilon(x,x')^2=O(n^{-\gamma}+n^{-\sigma/2+44\kappa})=o(1)$ for each pair of parts. Each cell corresponds to at most $4$ pairs $(x,x')$ of given types. So by \eqref{eq:density}
+\[
+  \Big(\frac1{m^2}\sum(d-1)^2\Big)^{1/2}\le\Big(\frac{4}{m^2}\cdot\frac{m^2}{4n^2}\sum_E(\rho_e-1)^2\Big)^{1/2}+o(1)\le0.505+o(1) .
+\]
+
+Let $y\in\R^\Omega$ and put $Y_v=b_v\sum y_x$, where the sum is over the copies $x$ of $v$. Then $\abs Y^2\le2\abs y^2$, and by \eqref{eq:density}
+\[
+  \abs{y^tB_0y}\le\frac1m\cdot\frac m{2n}\Big|\sum_E(\rho_e-1)\cross_Y(e)\Big|+o(1)\abs y^2
+  \le\Big(1-\frac{g_0}3+o(1)\Big)\abs y^2 .
+\]
+For the error term use Cauchy--Schwarz as in \eqref{eq:hs}. So $\norm{B_0}_\op\le1-g$.
+
+Finally let $u$ be unit, and consider first the triples over $D'$. Group $u_1u_2$ and use Cauchy--Schwarz. By \eqref{eq:maindensity} their contribution to $\Lambda(u)$ is at most $(6.06+o(1))^{1/2}$. Divide the triples over $S'$ into three sets, according to the type $i$ of some principal letter that we choose in each cell. Given a copy $x$ of a principal letter, the conditional probability of the $i$-th set is at most $2n^{1-\sigma}n^{-1+22\kappa}$. So Cauchy--Schwarz for $u_ju_k$ and $u_i$ gives at most
+$(2n^{22\kappa}\cdot2n^{-\sigma+22\kappa})^{1/2}=o(1)$ for its contribution. As $\sqrt{6.06}<2.47$, we get $\abs{\Lambda(u)}\le\frac52$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:htwo}
+Every set of unimodular functions $\phi$ on $\Omega$ with $\E_\mu\abs{1-\phi[e]}^2\le2\zeta^{1/2}$ and mutual distances at least $c_g$ has at most $Cn$ elements. In particular \textup{(H2)} holds.
+\end{lemma}
+
+\begin{proof}
+Choose one copy $x(v)$ of each letter $v$ with $\mathsf r_v\ge1$. For $\phi$ as above let $\ee(\theta_v)=\phi_{x(v)}$, and $\theta_v=0$ if $\mathsf r_v=0$. Let $\varepsilon=\E_\mu\abs{1-\phi[e]}^2$. Over each cell of $\Xi'$ there are at most $8$ triples of equal weight, and one of them consists of chosen copies. So $\frac1m\sum_eq_e\abs{1-\ee(\theta(e))}^2\le8\varepsilon$. By \cref{prop:weights}(ii)
+\[
+   \sum_{e\in \Xi'}\tn{\theta(e)}^2\le n^{1+9\kappa}m\varepsilon\le n^{2-1/900} ,
+\]
+since $\zeta^{1/2}=m^{-1/800}$. So $\cost_{D'}(\theta)\le n^{2-1/1800}$. Let $x,x'$ be the two copies of one letter. The conditional law of the other two elements of a triple is the same for both. Exchanging $x$ and $x'$ we get $\abs{\phi_x-\phi_{x'}}\le\abs{1-\phi[e]}+\abs{1-\phi[e']}$, where $e'$ is $e$ with $x$ replaced by $x'$. Hence
+$\frac1m\sum_x\abs{\phi_x-\ee(\theta_{v(x)})}^2\le C\varepsilon$, where $v(x)$ is the letter of $x$.
+
+Let $\phi^1,\phi^2$ be in the set, with phases $\theta^1,\theta^2$. Suppose that $\theta^1,\theta^2$ are near. The domain $D'$ is a masked domain and has defect at most $n^{-c}$. By \cref{lem:dichotomy} there is a gauge $\gau$ with
+$\sum_v\tn{\theta^1_v-\theta^2_v-\gau_v}^2\le n^{1-c'}$ for some constant $c'>0$. So on each part $\phi^1$ differs from a constant times $\phi^2$ by $o(1)$ in quadratic mean, and $\varrho(\phi^1,\phi^2)=o(1)<c_g$. Therefore the phases of different elements are not near, and \cref{lem:walk} applies.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:hthree}
+\textup{(H3)} holds.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be a central stationary point of value $\lambda$, $a=\abs u$. By \eqref{eq:stationary} $u$ has the same value at two copies of a letter. So $u_x=a_x\ee(\theta_v)$ for the copies $x$ of $v$, with a phase $\theta$. Put $\theta_v=0$ if $\mathsf r_v=0$ or if $a_x=0$.
+
+\emph{The phase is near a listed one.} By \eqref{eq:simplefacts} $\sum_{\Xi'}q_e\tn{\theta(e)}^2\le Cm(1-\lambda)\le C\log n$. So
+\[
+   \sum_{e\in \Xi'}\tn{\theta(e)}^2\le Cn^{1+9\kappa}\log n\le n^{1+\gamma/5} .
+\]
+Here $\Xi'=\Xi\setminus E(A)$ and $\card A\le n^{s-\beta/10}$. By \cref{prop:closing}(ii) $\theta$ is near a combination $\sum c_i\phi_i$ with $c_i\in\{0,\pm1\}$. Put $\theta'=\theta-\sum_ic_i\phi'_i$. By \eqref{eq:corrected} and Cauchy--Schwarz
+\[
+   \cost_{D'}(\theta')\le(n^2n^{1+\gamma/5})^{1/2}+n^2\ell\,Cn^{-s_0/5}\le n^{2-s_0/6} .
+\]
+By \eqref{eq:corrected}, and since $\card X\le n^{0.35}$, $\theta'$ is at a distance less than $\frac1{50}$ from a gauge, in quadratic mean. So its means $m_i$ in \cref{lem:dichotomy} are not small, and the lemma gives a gauge $\gau$ with
+\[
+  \sum_v\xi_v^2\le Cn^{1-s_0/6},\qquad\xi_v\in(-\tfrac12,\tfrac12],\quad\xi_v\equiv\theta'_v-\gau_v .
+\]
+
+\emph{Uniform bounds.} Consider \eqref{eq:stationary} at a copy $x$ of $v$, and multiply it by $\ee(\gau_v+\sum_ic_i\phi'_i(v))$. The gauge vanishes on cells, and $\phi_i'(e)\equiv\zeta_i(e)$ for $e\in \Xi'$. So
+\[
+   \lambda a_x\ee(-\xi_v)=\E_\mu\Big[\ee\Big(\sum_ic_i\zeta_i(e)\Big)\prod_{y\in e\setminus x}b_y\,\Big|\,x\in e\Big],\qquad b_y=a_y\ee(\xi_{v(y)}) .
+\]
+By \eqref{eq:simplefacts} $\frac1m\sum_y\abs{b_y-1}^2\le C(1-\lambda)+Cn^{-s_0/6}$. The conditional law of each of the other two elements has density at most $d_*$ with respect to the uniform law. So conditionally on $x$ the quadratic mean of $b_y-1$ is at most $(d_*\cdot Cn^{-s_0/6})^{1/2}\le n^{-s_0/13}$. Expand the product of $b_y=1+(b_y-1)$ and use Cauchy--Schwarz for the product of the two differences. With $\norm{\zeta_i}_\infty\le Cn^{-s_0/5}$ we get
+\begin{equation}\label{eq:uniform}
+    \abs{1-\lambda a_x\ee(-\xi_v)}\le n^{-s_0/14}
+\end{equation}
+for every $x$. So $a_x\ne0$, and $\abs{a_x-1}$ and $\abs{\xi_v}$ are at most $2n^{-s_0/14}$ if $\mathsf r_v\ge1$. For $e\in \Xi'$ put $t_e=\sum_ic_i\zeta_i(e)+\xi(e)$. Then $\abs{t_e}\le Cn^{-s_0/14}$ and $t_e\equiv\theta(e)$.
+
+\emph{The sum of the phases.} Since $\sum_{v\in V_i}\mathsf r_v=m$ for each $i$, we have $\sum_v\mathsf r_v\gau_v=0$. By \cref{prop:weights}(i) $\sum_v\mathsf r_v\xi_v=\sum_eq_e\xi(e)$. So \cref{prop:weights}(iv) gives
+\begin{equation}\label{eq:phasesum}
+   \Big\lVert\sum_v\mathsf r_v\theta_v-\sum_{e\in \Xi'}q_et_e\Big\rVert\le\ell n^{-20} .
+\end{equation}
+Let $w_x=a_x-1$. Since $d_*\le2n^{22\kappa}$, the last bound in \eqref{eq:simplefacts} gives
+\begin{equation}\label{eq:wsquares}
+  \sum_xw_x^2\le\max\abs{w_x}\sum_x\abs{w_x}\le Cn^{-s_0/14+22\kappa}\log n=o\Big(\frac1{\log m}\Big) .
+\end{equation}
+Since $\Lambda(u)$ is real, $\sum_eq_e\,a[e]\sin(2\pi t_e)=0$, where $a[e]$ is the product for any triple over $e$. Moreover $\sum_eq_et_e^2=\sum_eq_e\tn{\theta(e)}^2\le C\log m$. If we replace $a[e]$ by $1$ in this sum, the error is at most
+\[
+   C\Big(\sum_eq_e(a[e]-1)^2\Big)^{1/2}\Big(\sum_eq_et_e^2\Big)^{1/2}\le C\Big(\sum_xw_x^2\Big)^{1/2}(\log m)^{1/2}=o(1) .
+\]
+If we then replace $\sin(2\pi t_e)$ by $2\pi t_e$, the error is at most $C\max\abs{t_e}\sum q_et_e^2=o(1)$. Hence $\sum_eq_et_e=o(1)$, and by \eqref{eq:phasesum} $\tn{\sum_v\mathsf r_v\theta_v}=o(1)$.
+
+Finally $\sum_xa_x^2=3m$ gives $\sum_xw_x=-\frac12\sum_xw_x^2$. So $\sum_x\log a_x=O(\sum w_x^2)=o(1)$, and
+$\prod_x\ov{u_x}=\prod_xa_x\cdot\ee(-\sum_v\mathsf r_v\theta_v)=1+o(1)$. The other two statements of (H3) follow from \eqref{eq:uniform} and $u[\widetilde e]=a[e]\ee(t_e)$. All bounds are uniform.
+\end{proof}
+
+\subsection{No repeated cells}\label{sec:signs}
+Let $E_2$ be the set of all $e\in \Xi'$ whose three letters have two copies. Give the two copies of such a letter the signs $+1$ and $-1$, and write $\epsilon_x$ for the sign of $x$. For $\mathbf t\in\{-1,1\}^{E_2}$ let $\mu_{\mathbf t}$ be the following law. Above a cell $e\in E_2$ put
+\[
+   \mu_{\mathbf t}(\widetilde e)=\mu(\widetilde e)\Big(1+\frac14\,\mathbf t_e\prod_{x\in\widetilde e}\epsilon_x\Big) ,
+\]
+and elsewhere $\mu_{\mathbf t}=\mu$. Summing over the two copies of one letter, we see that $\mu_{\mathbf t}$ and $\mu$ have the same two-letter marginals $d(x,y)$.
+
+\begin{lemma}\label[lemma]{lem:signed}
+Uniformly in $\mathbf t$, the laws $\mu_{\mathbf t}$ satisfy \textup{(H1)}--\textup{(H3)} with $g=g_0/4$. They have the same central stationary points as $\mu$, with the same values.
+\end{lemma}
+
+\begin{proof}
+For a function $u$ on $\Omega$ let $u^+_x$ be the average of $u$ over the copies of the letter of $x$. If this letter has two copies, let $u^-_x$ be half of the difference of the value at the copy with sign $+1$ and the value at the other one. If it has only one copy, let $u^-_x=0$. So $u=u^++\epsilon u^-$, and $\norm u_i^2=\norm{u^+}_i^2+\norm{u^-}_i^2$. Above a cell the signs $\epsilon_x$ behave like independent signs under $\mu$. So
+\begin{equation}\label{eq:parity}
+  \E_{\mu_{\mathbf t}}u[e]=\E_\mu u^+[e]+\tfrac14\E_\mu\bOne_{\{e\in E_2\}}\mathbf t_e\,u^-[e] .
+\end{equation}
+Let $a_i=\norm{u^+}_i$ and $b_i=\norm{u^-}_i$. For a unit function $a_i^2+b_i^2=1$. Use (H1) for $\mu$, in the second term with the moduli of $u^-$. Then $\abs{\E_{\mu_{\mathbf t}}u[e]}\le\frac52(a_1a_2a_3+\frac14b_1b_2b_3)\le\frac52(a_1a_2+b_1b_2)\le\frac52$. The other conditions of (H1) concern $d$ only.
+
+Since $\mu\le\frac43\mu_{\mathbf t}$, (H2) for $\mu_{\mathbf t}$ follows from \cref{lem:htwo}.
+
+Let $u$ be a stationary point of $\mu_{\mathbf t}$ of value $\lambda>\frac58$. Multiply \eqref{eq:stationary} by $\epsilon_xu^-_x$ and average over $x\in\Omega_i$. On the left we get, as in \eqref{eq:parity}, $\frac14\E_\mu\bOne_{\{e\in E_2\}}\mathbf t_eu^-[e]$, and on the right $\lambda b_i^2$. So $\lambda b_i^2\le\frac58b_1b_2b_3$ for each $i$. If $b_i$ is the largest of the three and is not $0$, we get $\lambda b_i\le\frac58b_jb_k\le\frac58b_i$, a contradiction. So $u^-=0$, and $u$ is constant on the copies of each letter. For such functions the equations \eqref{eq:stationary} for $\mu$ and $\mu_{\mathbf t}$ agree. Stationary points of $\mu$ are constant on copies anyway. Since both laws have the same support, (H3) for $\mu_{\mathbf t}$ follows from \cref{lem:hthree}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Suppose the theorem is false. Then there are Latin squares of arbitrarily large order without a duplex. We apply all constructions to them. \Cref{thm:matchings} gives asymptotic formulas for $\cP(\mu)$ and, for an arbitrary choice of $\mathbf t$ for each square, for $\cP(\mu_{\mathbf t})$. The right sides of \eqref{eq:matchings} differ only in $\sigma$. The sum over $u$ is at least $1$, because of $u=1$. So $\cP(\mu)>0$ for large $n$. Above a cell of $E_2$ there are $8$ triples. Hence
+\[
+  \sigma_{\mu_{\mathbf t}}-\sigma_\mu=\frac1{16}\,m^2\sum_{\widetilde e\text{ over }E_2}\mu(\widetilde e)^2\le\frac{\sigma_\mu}{16}\le\frac{1.2601}{16} .
+\]
+Choosing $\mathbf t$ such that $\cP(\mu_{\mathbf t})$ is minimal, we get uniformly in $\mathbf t$
+\begin{equation}\label{eq:lower}
+   \frac{\cP(\mu_{\mathbf t})}{\cP(\mu)}\ge(1+o(1))\exp\Big(-\frac{1.2601}{32}\Big)\ge0.96 .
+\end{equation}
+
+Call a perfect matching with $\mu(\widetilde e)>0$ for all its triples \emph{simple} if its triples lie over different cells. Suppose there is a simple one. Let $T'$ be the set of the $m$ cells below its triples. They belong to $\Xi'$, and each letter $v$ lies in exactly $\mathsf r_v=2-\deg_T(v)$ of them. The patch $T$ is disjoint from $\Xi\supseteq \Xi'$. So $T\cup T'$ is a duplex, contrary to our assumption.
+
+So no such matching $N$ is simple. Choose the signs $\mathbf t_e$ independently and uniformly, and consider the expectation of $\prod_{\widetilde e\in N}\mu_{\mathbf t}(\widetilde e)/\mu(\widetilde e)$. It is a product over the cells. A cell of $E_2$ below exactly one triple of $N$ contributes $1$. At least one cell $e$ lies below two triples of $N$. They are disjoint, so the letters of $e$ have two copies each, and the two triples consist of complementary copies. The products of their three signs are opposite. So this cell contributes
+$(1+\frac14)(1-\frac14)=1-\frac1{16}$, for both values of $\mathbf t_e$. No cell lies below three triples. Therefore
+\[
+  \E_{\mathbf t}\,\cP(\mu_{\mathbf t})\le\Big(1-\frac1{16}\Big)\cP(\mu)=0.9375\,\cP(\mu) .
+\]
+This contradicts \eqref{eq:lower}.
+\end{proof}

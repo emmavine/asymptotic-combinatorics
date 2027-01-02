@@ -1,0 +1,111 @@
+\section{Signatures}\label{sec:signatures}
+
+We encode all small phases of the final domain in one compact group, and count how many
+small boxes of this group are occupied by removed cells.
+
+\subsection{An integral basis}
+\begin{lemma}\label[lemma]{lem:basis}
+Let $d=\dim\cV_\Xi\le2$. The group $\cL_\Xi\cap\cV_\Xi$ has a $\Z$-basis $w_1,\dots,w_d$ such that the numbers $t_j=\qn{w_j}\Xi$ satisfy
+$t_j\le2n^{1+\gamma}$ and
+\begin{equation}\label{eq:basis}
+   \abs{a_j}\,t_j\le3\,\Big\lVert\sum_ia_iw_i\Big\rVert_{/\Xi}\qquad(a\in\R^d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The seminorm is a norm on $\cV_\Xi$, and the group is discrete. Let $d\ge1$ and let $w_1$ be a non-zero element of smallest norm. Then $t_1\le n^{1+\gamma}$. By division with remainder $w_1$ generates the elements on the line $\R w_1$. This is enough for $d=1$.
+
+Let $d=2$. Modulo $\R w_1$ every element of the group has a representative in the group whose norm exceeds the quotient norm by at most $t_1/2$. So the image of the group in the quotient is discrete, and cyclic. Let $r$ be the quotient norm of a generator, and let $w_2$ be a representative with $t_2\le r+\frac{t_1}2$. Then $w_1,w_2$ is a basis. Since
+$t_1\le t_2$ we get $t_2\le2r$. Some generator of $\cV_\Xi$ is not in $\R w_1$, so $r\le n^{1+\gamma}$. Finally $\qn{a_1w_1+a_2w_2}\Xi\ge\abs{a_2}r\ge\frac12\abs{a_2}t_2$, and the triangle inequality gives the bound for $a_1$.
+\end{proof}
+
+By \eqref{eq:sup} $\norm{w_j}_\infty\le C\ell n^{-1-s}t_j\le n^{-s+2\gamma}$. Let $\theta_j$ be the phase with lift $w_j$. It is an integer combination of the list, corrected by potentials, and it is $0$ on $X$. Let $\Gamma_\Xi$ be as in (c) of \cref{sec:dense}. For
+$v\notin X$ let $\ev_v$ be the element $\chi\mapsto\chi_v$ of the dual group $\wh\Gamma_\Xi$.
+
+\begin{definition}\label[definition]{def:signature}
+The \emph{signature} of a letter $v\notin X$ is
+\[
+   \sg(v)=\big(\ev_v,\theta_1(v),\dots,\theta_d(v)\big)\in\cG:=\wh\Gamma_\Xi\times\T^d,
+\]
+and $\sg(v)=0$ for $v\in X$. The signature of a cell $e$ is $\sg(e)=\sum_{v\in e}\sg(v)$. The \emph{load} of a letter is
+\[
+   c_v=\sum_j\frac1{t_j}\sum_{e\in \Xi,\,e\ni v}\abs{w_j(e)} .
+\]
+\end{definition}
+
+For $r\ge0$ let $\cB(r)$ be the set of elements $(0,x_1,\dots,x_d)$ of $\cG$ with $\tn{x_j}\le rt_j$ for all $j$. So the finite part must vanish. Two elements are \emph{$r$-close} if their difference is in $\cB(r)$.
+
+\begin{lemma}\label[lemma]{lem:loads}
+We have $c_v=0$ for $v\in X$, $\sum_vc_v\le6n^{\upsilon}$, and
+\begin{equation}\label{eq:volume}
+   \card{\Gamma_\Xi}\prod_j\frac{n^{1+s-2\gamma}}{t_j}\le Cn .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $w_j=\cQ_\Xi w_j$, \eqref{eq:section} gives $\norm{w_j}_1\le n^{\upsilon}t_j$. This proves the first bounds. For \eqref{eq:volume} use \cref{lem:box} with the integer parts of the factors. They are at least $1$, and the multiples have maximum at most $C\ell n^{-2\gamma}$.
+\end{proof}
+
+\subsection{Boxes}
+For a layer $0\le i\le I$ put
+\begin{equation}\label{eq:grid}
+   r_i=n^{-1-s_i-100\beta},\qquad N_{ij}=\Big\lceil\frac1{r_it_j}\Big\rceil .
+\end{equation}
+Divide the $j$-th circle into $N_{ij}$ equal half-open arcs, beginning at $0$. A \emph{box of level $i$} is a product of one point of $\wh\Gamma_\Xi$ and one arc in each circle. Since $r_it_j\le2n^{\gamma-s_0}<1$, \eqref{eq:volume} shows that the number of boxes of level $i$ is
+at most
+\begin{equation}\label{eq:allboxes}
+   \card{\Gamma_\Xi}\prod_j\frac2{r_it_j}\le Cn^{1+2(s_i-s)+200\beta+4\gamma}\le n^{1+201\beta} .
+\end{equation}
+If $d<2$, this bound is even better. Two elements of a box of level $i$ are $r_i$-close. Since the arcs of a circle are equal, a translate of a box meets at most $4$ boxes.
+
+For $i\ge1$ we can do much better for the cells that were still present at the end of the previous layer, because at that time
+there were three independent directions.
+
+\begin{lemma}\label[lemma]{lem:boxes}
+Let $1\le i\le I$. Each of the following families occupies at most $n^{1-3s_{i-1}+300\beta}$ boxes of level $i$.
+\begin{enumerate}
+\item[(a)] The signatures $\sg(e)$ of the cells $e\in \Xi_{i-1}$ without letters in $X$.
+\item[(b)] For a fixed $v\in X$, the signatures $\sg(e)$ of the cells $e\in \Xi_{i-1}$ with $e\cap X=\{v\}$.
+\item[(c)] The differences $\sg(e)-\sg(e')$, where $e,e'\in \Xi_{i-1}$ have a common letter $v$, which may vary with the pair, and $e\setminus v$, $e'\setminus v$ contain no letters of $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $\Xi_-=\Xi_{i-1}$, $s_-=s_{i-1}$, and let $X_-$ be the set $X$ at the end of layer $i-1$. By \cref{prop:closing} $\cV_{\Xi_-}$ contains three linearly independent generators $y_1,y_2,y_3$. So $y_l=\cQ_{\Xi_-}z_{x_l}$ for integer vectors $x_l$, $\qn{y_l}{\Xi_-}\le n^{1+\gamma}$, and by \eqref{eq:sup}
+\[
+   \norm{y_l}_\infty\le\mu:=C\ell n^{\gamma-s_-} .
+\]
+Let $\psi_l$ be the phase with lift $y_l$ on $\Xi_-$. It is defined at the letters outside $X_-$.
+
+\emph{Three characters.} Restrict $y_l$ to $\Xi$. Since $y_l$ differs from $z_{x_l}$ by an additive function, $\cQ_\Xi y_l=\cQ_\Xi z_{x_l}\in\cL_\Xi$, and $\qn{y_l}\Xi\le n^{1+\gamma}$. Therefore
+\[
+  \cQ_\Xi y_l=\sum_jh_{lj}w_j,\qquad h_{lj}\in\Z,\quad\abs{h_{lj}}t_j\le3n^{1+\gamma} .
+\]
+By \eqref{eq:section} the phase $\psi_l-\sum_jh_{lj}\theta_j$ becomes exact on $\Xi$ after a correction by potentials of size $O(\mu)$. So there are $\chi_l\in\Gamma_\Xi$ and a gauge $\gau_l$ such that
+\begin{equation}\label{eq:reading}
+   \psi_l(v)=\Psi_l(\sg(v))+\gau_l(v)+O(\mu)\quad(v\notin X),\qquad\Psi_l(f,x)=f(\chi_l)+\sum_jh_{lj}x_j .
+\end{equation}
+Here $\Psi_l\colon\cG\to\T$ is a homomorphism.
+
+\emph{Independence.} Let $O=\wh\Gamma_\Xi\times\prod_j(\frac1{N_{ij}}\Z/\Z)$. This is the finite group of the lower corners of the boxes. Let $q=\lfloor n^{s_--2\gamma}\rfloor$. We claim that for $0\ne c\in\Z^3$ with $\abs{c_l}<q$ the homomorphism
+$\sum_lc_l\Psi_l$ is not trivial on $O$. Suppose it is. On $\wh\Gamma_\Xi$ it is evaluation at $\sum c_l\chi_l$, so this element is trivial. On the $j$-th circle we find that $N_{ij}$ divides $\sum_lc_lh_{lj}$. But
+\[
+   \Big|\sum_lc_lh_{lj}\Big|\le\frac{9qn^{1+\gamma}}{t_j}<\frac1{r_it_j}\le N_{ij},
+\]
+because $9qn^{1+\gamma}r_i\le9n^{-\gamma-100\beta+s_--s_i}<1$. So this sum is $0$, and $\sum c_l\Psi_l=0$ on $\cG$. By \eqref{eq:reading} the phase $\sum c_l\psi_l$ is within $O(q\mu)\le n^{-\gamma/2}$ of a gauge at all letters outside $X$. As $\card X\le n^{0.35}$, it is near $0$. But on $\Xi_-$ it has the lift $\sum c_ly_l$, which is small and is a non-zero value of $\cQ_{\Xi_-}$. This contradicts \cref{lem:section} for $\Xi_-$.
+
+\emph{Values on the families.} Let $e\in \Xi_-$, $v\in e$, and suppose that $e\setminus v$ contains no letter of $X$. Since $\sum_{x\in e}\psi_l(x)\equiv y_l(e)=O(\mu)$ and $\gau_l$ is a gauge, \eqref{eq:reading} gives
+\begin{equation}\label{eq:angles}
+  \sum_{x\in e\setminus v}\Psi_l(\sg(x))=\gau_l(v)-\psi_l(v)+O(\mu) .
+\end{equation}
+In (b) the signature of $v$ is $0$, so $\Psi_l(\sg(e))$ is within $O(\mu)$ of an angle $u_l$ that depends only on $v$. In (c) the signatures of $v$ cancel, and the difference of \eqref{eq:angles} for $e$ and $e'$ gives $u_l=0$. In (a) use \eqref{eq:angles} and \eqref{eq:reading} at $v$. Again $u_l=0$.
+
+Replacing an element of $\cG$ by the lower corner of its box changes $\Psi_l$ by at most $\sum_j\abs{h_{lj}}r_it_j\le6n^{1+\gamma}r_i\le\mu$. So in each of the three cases, the corners $o$ of the occupied boxes satisfy $\tn{\Psi_l(o)-u_l}\le C\mu$ for $l=1,2,3$.
+
+\emph{Counting.} For $o\in O$ let
+\[
+  \Sigma(o)=\sum_{k\in\{0,\dots,q-1\}^3}\ee\Big(\sum_lk_l(\Psi_l(o)-u_l)\Big) .
+\]
+By independence, different $k$ give different characters of $O$. Hence $\sum_{o\in O}\abs{\Sigma(o)}^2=q^3\card O$. At the corners of occupied boxes the phases in the sum are $O(q\mu)=O(n^{-\gamma/2})$, so $\abs{\Sigma(o)}^2\ge\frac14q^6$. The number of occupied boxes is therefore at most
+$4q^{-3}\card O\le4q^{-3}n^{1+201\beta}\le n^{1-3s_-+300\beta}$, by \eqref{eq:allboxes}.
+\end{proof}
